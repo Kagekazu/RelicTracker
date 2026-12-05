@@ -104,7 +104,7 @@ public sealed partial class PluginUI
             foreach (var line in lines)
             {
                 ImGui.TableNextColumn();
-                int slot = IndexOfJob(line.EffectiveJobList, job);
+                int slot = IndexOfJob(line.JobList, job);
                 uint itemId = slot >= 0 ? line.RelicId(slot, 0) : 0;
                 if (itemId == 0 || !items.TryGetRow(itemId, out var item))
                 {
@@ -142,7 +142,7 @@ public sealed partial class PluginUI
 
         return
         [
-            .. lines.SelectMany(line => line.EffectiveJobList)
+            .. lines.SelectMany(line => line.JobList)
                 .Distinct(StringComparer.Ordinal)
                 .OrderBy(job => priority.GetValueOrDefault(job, int.MaxValue))
         ];

@@ -1,0 +1,60 @@
+{
+  "Eureka Job Armor": {
+    "Protean Crystal": "From Gerolt in Eureka Anemos."
+  },
+  "Eureka Anemos Armor": {
+    "Anemos Crystal": "The final Eurekan stage: dyeable, with 5 materia slots."
+  },
+  "Elemental Armor +1": {
+    "Hydatos Crystal": "Body and legs cost more than the other pieces."
+  },
+  "Elemental Armor +2": {
+    "Eureka Fragment": "Body and legs cost more than the other pieces."
+  },
+  "Bozjan Armor": {
+    "Bozjan Coin": "From the Resistance Supplier on the Bozjan Southern Front. Body and legs cost more."
+  },
+  "Augmented Bozjan Armor": {
+    "Bozjan Runner's Secrets (Head Gear)": "Plus the matching Bozjan piece. Buy for 500 Bozjan Coins on the Bozjan Southern Front, or get it from Castrum Lacus Litore.",
+    "Bozjan Runner's Secrets (Body Gear)": "Plus the matching Bozjan piece. Buy for 999 Bozjan Coins on the Bozjan Southern Front, or get it from Castrum Lacus Litore.",
+    "Bozjan Runner's Secrets (Hand Gear)": "Plus the matching Bozjan piece. Buy for 500 Bozjan Coins on the Bozjan Southern Front, or get it from Castrum Lacus Litore.",
+    "Bozjan Runner's Secrets (Leg Gear)": "Plus the matching Bozjan piece. Buy for 999 Bozjan Coins on the Bozjan Southern Front, or get it from Castrum Lacus Litore.",
+    "Bozjan Runner's Secrets (Foot Gear)": "Plus the matching Bozjan piece. Buy for 500 Bozjan Coins on the Bozjan Southern Front, or get it from Castrum Lacus Litore."
+  },
+  "Law's Order": {
+    "Bozjan Gold Coin": "From Gangos. 1 Bozjan Gold Coin = 100 Bozjan Silver Coins. Body and legs cost more."
+  },
+  "Augmented Law's Order": {
+    "Runner's Plating (Head Gear)": "10 plating trade for the Head Gear Orderly Runner's Secrets. Plating drops in Delubrum Reginae (Savage). The upgrade also needs the matching Law's Order and Augmented Bozjan pieces.",
+    "Runner's Plating (Body Gear)": "10 plating trade for the Body Gear Orderly Runner's Secrets. Plating drops in Delubrum Reginae (Savage).",
+    "Runner's Plating (Hand Gear)": "10 plating trade for the Hand Gear Orderly Runner's Secrets. Plating drops in Delubrum Reginae (Savage).",
+    "Runner's Plating (Leg Gear)": "10 plating trade for the Leg Gear Orderly Runner's Secrets. Plating drops in Delubrum Reginae (Savage).",
+    "Runner's Plating (Foot Gear)": "10 plating trade for the Foot Gear Orderly Runner's Secrets. Plating drops in Delubrum Reginae (Savage)."
+  },
+  "Blade's Armor": {
+    "Bozjan Platinum Coin": "From Zadnor. 1 Bozjan Platinum Coin = 100 Bozjan Mythril Coins. A separate set without the Save the Queen effects. Body and legs cost more."
+  },
+  "Arcanaut's Armor": {
+    "Enlightenment Silver Piece": "From the South Horn in the Occult Crescent."
+  },
+  "Arcanaut's Armor +1": {
+    "Aetherspun Silver": "Needs the base piece. Aetherspun Silver costs about 1,200 Enlightenment Silver Pieces.",
+    "Aetherial Fixative": "Aetherial Fixative costs about 1,600 Enlightenment Gold Pieces."
+  },
+  "Arcanaut's Armor +2": {
+    "Aetherspun Gold": "Needs the +1 piece. Aetherspun Gold drops from treasure chests.",
+    "X-Fixative": "Each X-Fixative costs 10 Sanguinite."
+  },
+  "Phantom Vision": {
+    "Enlightenment Silver Obol": "From the North Horn in the Occult Crescent."
+  },
+  "Phantom Vision +1": {
+    "Final Final Fixative": "Needs the base piece, or exchange the matching Arcanaut's +1 piece with no materials. Fixatives come from North Horn currencies, coffers and the Forked Tower: Magic."
+  },
+  "Phantom Vision +2": {
+    "Final Final Fixative": "Needs the +1 piece, or exchange the matching Arcanaut's +2 piece with no materials."
+  },
+  "Phantom Vision +3": {
+    "Final Final Fixative": "Needs the +2 piece."
+  }
+}

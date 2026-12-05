@@ -1,16 +1,14 @@
-"""Emit Artisan RelicToolPremadeLists definitions from gen_tool_materials.py.
+"""Emit Artisan RelicToolPremadeLists definitions from tool_extra_materials.json.
 
 Prints the C# file to stdout, and also writes it into a sibling Artisan checkout if one exists.
 """
 import csv
 import json
-import re
 import sys
 from pathlib import Path
 
 from item_lookup import load_item_index
 
-text = Path(__file__).with_name("gen_tool_materials.py").read_text(encoding="utf-8")
 C = ["CRP", "BSM", "ARM", "GSM", "LTW", "WVR", "ALC", "CUL"]
 
 # In Artisan's RelicToolStep enum order; the definitions are written in this order.
@@ -41,48 +39,10 @@ RESPLENDENT_PER_TIER = 30
 STEP_ORDER = list(STEP_ENUM.keys())
 
 
-def extract_brace_block(s, start):
-    depth = 0
-    for i in range(start, len(s)):
-        if s[i] == "{":
-            depth += 1
-        elif s[i] == "}":
-            depth -= 1
-            if depth == 0:
-                return s[start : i + 1]
-    raise ValueError("unbalanced braces")
-
-
-def parse_crafter(step, cnt, block):
-    out = []
-    for cls in C:
-        pat = rf'"{cls}":\(".*?",\[.*?\],"([^"]+)"\)'
-        m = re.search(pat, block, re.S)
-        if m:
-            out.append((step, cls, m.group(1), cnt))
-    return out
-
-
-def parse_craft_tree(step, cnt, block):
-    out = []
-    for cls in C:
-        pat = rf'"{cls}":\s*\{{[^}}]*"collectable":\s*"([^"]+)"'
-        m = re.search(pat, block)
-        if m:
-            out.append((step, cls, m.group(1), cnt))
-    return out
-
-
-entries = []
-for m in re.finditer(r'crafter\("([^"]+)",(\d+),\d+,\{', text):
-    step, cnt = m.group(1), int(m.group(2))
-    block = extract_brace_block(text, m.end() - 1)
-    entries.extend(parse_crafter(step, cnt, block))
-
-for m in re.finditer(r'craft_tree\("([^"]+)",\s*(\d+),\s*\{', text):
-    step, cnt = m.group(1), int(m.group(2))
-    block = extract_brace_block(text, m.end() - 1)
-    entries.extend(parse_craft_tree(step, cnt, block))
+extracted = Path(__file__).with_name("extracted")
+materials = json.loads((extracted / "tool_extra_materials.json").read_text(encoding="utf-8"))
+entries = [(row["step"], C[row["jobs"].index(True)], row["material"], row["perUnit"])
+           for row in materials["DoHDoL"] if row.get("role") == "craft"]
 
 for tier in "ABC":
     for cls, name in zip(C, CLASS_NAME):
@@ -150,8 +110,6 @@ WEAPON_STEP_ENUM = {
     ("DT", "Obscurum"): "Obscurum",
     ("DT", "Eclipticum"): "Eclipticum",
 }
-extracted = Path(__file__).with_name("extracted")
-materials = json.loads((extracted / "tool_extra_materials.json").read_text(encoding="utf-8"))
 relic_lines = json.loads((extracted / "relic_lines.json").read_text(encoding="utf-8"))
 relic_lines = relic_lines if isinstance(relic_lines, list) else relic_lines.get("lines", list(relic_lines.values()))
 job_list_by_expansion = {line["expansion"]: line["jobList"] for line in relic_lines if line["expansion"] != "DoHDoL"}

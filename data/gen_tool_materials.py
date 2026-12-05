@@ -1,21 +1,37 @@
 """
 Generates data/extracted/tool_extra_materials.json - the curated material source for relic
-weapons and DoH/DoL relic tools - and refreshes item IDs in armor_costs.json.
+weapons and DoH/DoL relic tools.
 
 One row per (step, material, discipline); on tool lines the `jobs` flags pick the relic job
 slot (0-7 crafters, 8 MIN, 9 BTN, 10 FSH). Weapon-line flags are placeholders (all true).
-For crafter steps, `craft_tree()` emits collectable -> optional scrip row -> precrafts -> raw
-materials, linked through `craftOf`; `crafter()` is shorthand for scrip + direct materials only.
+For crafter steps, `craft_step()` takes the turn-in items and reads the rest from the game's Recipe
+sheet: collectable -> optional scrip row -> precrafts -> raw materials, linked through `craftOf`.
 Collectability-gated steps use best-case (max collectability) counts.
 
 Re-run after editing; do not hand-edit the JSON.
 """
 import csv
 import json
+import math
 from pathlib import Path
 
-from item_lookup import attach_armor_costs, attach_tool_extra_materials, load_item_index
-from obtain_lookup import CURRENCY_PREFERENCE, ObtainIndex
+from item_lookup import attach_tool_extra_materials, load_item_index
+from obtain_lookup import CURRENCY_PREFERENCE, ObtainIndex, _load as load_sheet
+
+data_dir = Path(__file__).resolve().parent / "extracted"
+item_index = load_item_index(data_dir / "_item.csv")
+with open(data_dir / "_item.csv", encoding="utf-8-sig") as handle:
+    item_rows = [row for row in csv.DictReader(handle) if row["#"].isdigit()]
+item_names = {int(row["#"]): row["Name"] for row in item_rows}
+
+header, recipe_rows = load_sheet(data_dir / "_sheets", "Recipe")
+recipes = {}  # item -> [(craft type, yield, {ingredient: amount})]
+for row in recipe_rows:
+    recipe = dict(zip(header, row))
+    parts = {int(recipe[f"Ingredient[{i}]"]): int(recipe[f"AmountIngredient[{i}]"]) for i in range(8)
+             if int(recipe[f"Ingredient[{i}]"] or 0) > 19 and int(recipe[f"AmountIngredient[{i}]"] or 0) > 0}
+    if parts and int(recipe["ItemResult"] or 0) > 0:
+        recipes.setdefault(int(recipe["ItemResult"]), []).append((int(recipe["CraftType"]), int(recipe["AmountResult"]), parts))
 
 # Must match KnightshopperIpc.TryParseCurrency.
 KNIGHTSHOPPER_CURRENCIES = {"Gil", "Tomestones", "Scrips", "Bicolor Gemstones", "Skybuilders' Scrips",
@@ -57,129 +73,99 @@ talan_seal("Lucis", "BTN", "Talan's Seal of Botany Mastery", [("Bamboo Paper", 1
 talan_seal("Lucis", "FSH", "Talan's Seal of Fishing Mastery", [("Glacier Crystal", 15), ("Gigant Clam", 10)])
 
 C=["CRP","BSM","ARM","GSM","LTW","WVR","ALC","CUL"]
-def crafter(step, craft_cnt, trade_cnt, data):
-    """Two-level tree: collectable, scrip currency, then direct gathered materials."""
-    craft_tree(step, craft_cnt, {
-        cls: {"collectable": trade, "scrip": (cur, craft_cnt), "direct": gaths}
-        for cls, (cur, gaths, trade) in data.items()
-    })
+SCRIP_ITEMS = ("Select ", "Oddly Specific ", "Oddly Delicate ")
 
-def craft_tree(step, craft_cnt, data):
-    """Three-level tree: collectable -> precrafts -> raw materials (plus optional scrip row)."""
-    for cls in C:
-        if cls not in data:
-            continue
-        entry = data[cls]
-        s = SLOT[cls]
-        coll = entry["collectable"]
-        add(step, coll, craft_cnt, s, role="craft")
-        if scrip := entry.get("scrip"):
-            add(step, scrip[0], scrip[1], s, role="scrip", craft_of=coll)
-        for pname, ptotal, raws in entry.get("precrafts", []):
-            add(step, pname, ptotal, s, role="precraft", craft_of=coll)
-            for rname, rtotal in raws:
-                add(step, rname, rtotal, s, craft_of=pname)
-        for dname, dtotal in entry.get("direct", []):
-            add(step, dname, dtotal, s, craft_of=coll)
+def ingredients(item_id, quantity, craft_type=None):
+    """Ingredients without crystals (IDs 2-19) for crafting `quantity` of an item; empty when it has no recipe."""
+    options = recipes.get(item_id, [])
+    if not options:
+        return {}
+    _, result_yield, parts = next((r for r in options if r[0] == craft_type), options[0])
+    crafts = math.ceil(quantity / result_yield)
+    return {part: amount * crafts for part, amount in parts.items()}
 
-# Lucis Tools crafters craft a class turn-in each step (recipes from the game's Recipe sheet; the
-# shared demimateria / Moonstone rows above cover the rest). Supra precrafts are flattened to raws.
-craft_tree("Supra", 1, {
- "CRP":{"collectable":"Reinforced Spruce Plywood","precrafts":[("Spruce Plywood",1,[("Spruce Log",3),("Aldgoat Horn",4)])]},
- "BSM":{"collectable":"Balanced Darksteel Hook","precrafts":[("Darksteel Hook",1,[("Darksteel Ore",6)])]},
- "ARM":{"collectable":"Reinforced Darksteel Wire","precrafts":[("Darksteel Wire",1,[("Darksteel Ore",6)])]},
- "GSM":{"collectable":"Calibrated Rose Gold Cog","precrafts":[("Rose Gold Cog",1,[("Gold Ore",6),("Copper Ore",2)])]},
- "LTW":{"collectable":"Water-hardened Hippogryph Strap","precrafts":[("Gryphonskin Strap",1,[("Hippogryph Skin",2),("Black Alumen",2)])]},
- "WVR":{"collectable":"Intricate Silver Brocade","precrafts":[("Silver Brocade",1,[("Silkworm Cocoon",2),("Effervescent Water",1),("Silver Ore",3)])]},
- "ALC":{"collectable":"Concentrated Spirits of Salt","precrafts":[("Spirits of Salt",1,[("Volcanic Rock Salt",2),("Vitriol",1)])]},
- "CUL":{"collectable":"Rich Tomato Relish","precrafts":[("Spicy Tomato Relish",1,[("Dzemael Tomato",1),("Cinnamon",1),("Table Salt",1),("Noble Grapes",4)])]},
-})
-# Talan takes 5 of the class item per Lucis tool. One Diluted Vitriol craft yields enough for all 5.
-craft_tree("Lucis", 5, {
- "CRP":{"collectable":"Petrified Orb","direct":[("Urushi",15),("Petrified Log",5),("Scarlet Sap",5)]},
- "BSM":{"collectable":"Mummer's Daggers","direct":[("Composite Whetstone",15),("Scheelite",5),("Ferberite",5)]},
- "ARM":{"collectable":"Lapdog Collar Bell","direct":[("Heat-resistant Plaster",15),("Scheelite",5),("Ferberite",5)]},
- "GSM":{"collectable":"Fluorite Lens","direct":[("Clear Fluorite",15),("Emery",5)],
-        "precrafts":[("Basilisk Whetstone",5,[("Basilisk Egg",5)]),("Siltstone Whetstone",5,[("Siltstone",10)])]},
- "LTW":{"collectable":"Patent Leather","direct":[("Lampblack Linseed Oil",15),("Saurian Skin",5),("Shroud Tea Leaves",5)]},
- "WVR":{"collectable":"Camlet","direct":[("Camel Hair",15),("Cashmere Fleece",5)],
-        "precrafts":[("Diluted Vitriol",5,[("Filtered Water",9),("Vitriol",6)])]},
- "ALC":{"collectable":"Enchanted Quicksilver","direct":[("Black Cinnabar",15),("Raziqsand",5),("Tarantula",10)]},
- "CUL":{"collectable":"Duck Broth","direct":[("Duck Bones",15),("Canard Breast",5),("Thyme",5),("Wild Onion",20),("Garlean Garlic",10)]},
-})
+def raw_materials(item_id, quantity):
+    parts = ingredients(item_id, quantity)
+    if not parts:
+        return {item_id: quantity}
+    total = {}
+    for part, amount in parts.items():
+        for raw, raw_amount in raw_materials(part, amount).items():
+            total[raw] = total.get(raw, 0) + raw_amount
+    return total
+
+def craft_step(step, count, products, flatten=False):
+    """One turn-in item per crafter (CRP..CUL) with its game recipe; flatten lists raws without their precrafts."""
+    shared = {row["material"] for row in rows if row["step"] == step and all(row["jobs"])}
+    for s, product in enumerate(products):
+        add(step, product, count, s, role="craft")
+        for part, amount in ingredients(item_index.resolve(product), count, s).items():
+            name = item_names[part]
+            if name in shared:
+                continue
+            if name.startswith(SCRIP_ITEMS):
+                add(step, name, amount, s, role="scrip", craft_of=product)
+                continue
+            precraft = part in recipes and not flatten
+            if precraft:
+                add(step, name, amount, s, role="precraft", craft_of=product)
+            for raw, raw_amount in raw_materials(part, amount).items():
+                add(step, item_names[raw], raw_amount, s, craft_of=name if precraft else product)
+
+# Lucis Tools crafters craft a class turn-in each step; the shared demimateria / Moonstone rows above
+# cover the rest.
+craft_step("Supra", 1, [
+    "Reinforced Spruce Plywood", "Balanced Darksteel Hook", "Reinforced Darksteel Wire", "Calibrated Rose Gold Cog",
+    "Water-hardened Hippogryph Strap", "Intricate Silver Brocade", "Concentrated Spirits of Salt", "Rich Tomato Relish",
+])
+# Talan takes 5 of the class item per Lucis tool.
+craft_step("Lucis", 5, [
+    "Petrified Orb", "Mummer's Daggers", "Lapdog Collar Bell", "Fluorite Lens",
+    "Patent Leather", "Camlet", "Enchanted Quicksilver", "Duck Broth",
+])
 
 # ===== Skysteel +1 (IL455) - craft 20 =====
-crafter("Skysteel +1",20,20,{
- "CRP":("Oddly Specific Petrified Log",[("White Ash Log",20)],"Oddly Specific Petrified Orb"),
- "BSM":("Oddly Specific Iron Sand",[("Manasilver Sand",20)],"Oddly Specific Rivets"),
- "ARM":("Oddly Specific Iron Ore",[("Manasilver Sand",20)],"Oddly Specific Wire"),
- "GSM":("Oddly Specific Uncut Gemstone",[("Manasilver Sand",20)],"Oddly Specific Whetstone"),
- "LTW":("Oddly Specific Skin",[("Atrociraptor Skin",20)],"Oddly Specific Leather"),
- "WVR":("Oddly Specific Cotton",[("Pixie Floss Boll",20)],"Oddly Specific Moonbeam Silk"),
- "ALC":("Oddly Specific Quartz",[("Vampire Vine Sap",20)],"Oddly Specific Synthetic Resin"),
- "CUL":("Oddly Specific Seeds",[("Highland Spring Water",20)],"Oddly Specific Seed Extract"),
-})
+craft_step("Skysteel +1", 20, [
+    "Oddly Specific Petrified Orb", "Oddly Specific Rivets", "Oddly Specific Wire", "Oddly Specific Whetstone",
+    "Oddly Specific Leather", "Oddly Specific Moonbeam Silk", "Oddly Specific Synthetic Resin", "Oddly Specific Seed Extract",
+])
 add("Skysteel +1","Oddly Specific Obsidian",340,SLOT["MIN"]); add("Skysteel +1","Oddly Specific Mineral Sand",120,SLOT["MIN"])
 add("Skysteel +1","Oddly Specific Latex",340,SLOT["BTN"]); add("Skysteel +1","Oddly Specific Fossil Dust",120,SLOT["BTN"])
 add("Skysteel +1","Thinker's Coral",40,SLOT["FSH"])
 
 # ===== Dragonsung (IL475) - craft 30 =====
-crafter("Dragonsung",30,30,{
- "CRP":("Oddly Specific Petrified Log",[("Sandteak Log",120)],"Oddly Specific Shaft"),
- "BSM":("Oddly Specific Iron Sand",[("Titancopper Ore",120),("Titanium Ore",30)],"Oddly Specific Fitting"),
- "ARM":("Oddly Specific Iron Ore",[("Titancopper Ore",120),("Titanium Ore",30)],"Oddly Specific Chainmail Sheet"),
- "GSM":("Oddly Specific Uncut Gemstone",[("Volcanic Tuff",90)],"Oddly Specific Gemstone"),
- "LTW":("Oddly Specific Skin",[("Zonure Skin",120),("Yellow Alumen",30)],"Oddly Specific Vellum"),
- "WVR":("Oddly Specific Cotton",[("Ovim Fleece",120),("Extra Effervescent Water",30),("Ala Mhigan Salt Crystal",30)],"Oddly Specific Velvet"),
- "ALC":("Oddly Specific Quartz",[("Extra Effervescent Water",30),("Ala Mhigan Salt Crystal",30)],"Oddly Specific Glass"),
- "CUL":("Oddly Specific Seeds",[("Royal Grapes",50)],"Oddly Specific Seed Flour"),
-})
+craft_step("Dragonsung", 30, [
+    "Oddly Specific Shaft", "Oddly Specific Fitting", "Oddly Specific Chainmail Sheet", "Oddly Specific Gemstone",
+    "Oddly Specific Vellum", "Oddly Specific Velvet", "Oddly Specific Glass", "Oddly Specific Seed Flour",
+], flatten=True)
 add("Dragonsung","Oddly Specific Dark Matter",510,SLOT["MIN"]); add("Dragonsung","Oddly Specific Striking Stone",180,SLOT["MIN"])
 add("Dragonsung","Oddly Specific Amber",510,SLOT["BTN"]); add("Dragonsung","Oddly Specific Bauble",180,SLOT["BTN"])
 add("Dragonsung","Dragonspine",60,SLOT["FSH"])
 
 # ===== Augmented Dragonsung (IL485) - best case 18 (gathered 36) =====
-crafter("Augmented Dragonsung",18,18,{
- "CRP":("Oddly Specific Cedar Log",[("Lignum Vitae Log",36)],"Oddly Specific Cedar Lumber"),
- "BSM":("Oddly Specific Coerthan Iron Ore",[("Dimythrite Ore",36)],"Oddly Specific Iron Nails"),
- "ARM":("Oddly Specific Mythrite Sand",[("Dimythrite Ore",36)],"Oddly Specific Mythril Rings"),
- "GSM":("Oddly Specific Silver Ore",[("Dimythrite Sand",36)],"Oddly Specific Silver Nugget"),
- "LTW":("Oddly Specific Gagana Skin",[("Yellow Alumen",36)],"Oddly Specific Gaganaskin Strap"),
- "WVR":("Oddly Specific Fleece",[("Dwarven Cotton Boll",36)],"Oddly Specific Cloth"),
- "ALC":("Oddly Specific Sap",[("Vampire Cup Vine",36)],"Oddly Specific Glue"),
- "CUL":("Oddly Specific Aloe",[("Frantoio",36)],"Oddly Specific Oil"),
-})
+craft_step("Augmented Dragonsung", 18, [
+    "Oddly Specific Cedar Lumber", "Oddly Specific Iron Nails", "Oddly Specific Mythril Rings", "Oddly Specific Silver Nugget",
+    "Oddly Specific Gaganaskin Strap", "Oddly Specific Cloth", "Oddly Specific Glue", "Oddly Specific Oil",
+])
 add("Augmented Dragonsung","Oddly Specific Schorl",500,SLOT["MIN"]); add("Augmented Dragonsung","Oddly Specific Landborne Aethersand",180,SLOT["MIN"])
 add("Augmented Dragonsung","Oddly Specific Dark Chestnut Log",500,SLOT["BTN"]); add("Augmented Dragonsung","Oddly Specific Leafborne Aethersand",180,SLOT["BTN"])
 add("Augmented Dragonsung","Petal Shell",60,SLOT["FSH"])
 
 # ===== Skysung (IL500) - best case 21 =====
-crafter("Skysung",21,21,{
- "CRP":("Oddly Specific Cedar Log",[("Lignum Vitae Log",84)],"Oddly Specific Cedar Plank"),
- "BSM":("Oddly Specific Coerthan Iron Ore",[("Dimythrite Ore",84),("Mythrite Ore",21)],"Oddly Specific Iron Ingot"),
- "ARM":("Oddly Specific Mythrite Sand",[("Dimythrite Ore",84),("Mythrite Ore",21)],"Oddly Specific Mythril Plate"),
- "GSM":("Oddly Specific Silver Ore",[("Dimythrite Sand",84),("Mythrite Sand",21)],"Oddly Specific Silver Ingot"),
- "LTW":("Oddly Specific Gagana Skin",[("Sea Swallow Skin",84),("Yellow Alumen",21)],"Oddly Specific Gagana Leather"),
- "WVR":("Oddly Specific Fleece",[("Dwarven Cotton Boll",84)],"Oddly Specific Undyed Woolen Cloth"),
- "ALC":("Oddly Specific Sap",[("Extra Effervescent Water",21),("Ala Mhigan Salt Crystal",21)],"Oddly Specific Rubber"),
- "CUL":("Oddly Specific Aloe",[("Royal Grapes",35)],"Oddly Specific Paste"),
-})
+craft_step("Skysung", 21, [
+    "Oddly Specific Cedar Plank", "Oddly Specific Iron Ingot", "Oddly Specific Mythril Plate", "Oddly Specific Silver Ingot",
+    "Oddly Specific Gagana Leather", "Oddly Specific Undyed Woolen Cloth", "Oddly Specific Rubber", "Oddly Specific Paste",
+], flatten=True)
 add("Skysung","Oddly Specific Primordial Ore",600,SLOT["MIN"]); add("Skysung","Oddly Specific Primordial Asphaltum",200,SLOT["MIN"])
 add("Skysung","Oddly Specific Primordial Log",600,SLOT["BTN"]); add("Skysung","Oddly Specific Primordial Resin",200,SLOT["BTN"])
 add("Skysung","Allagan Hunter",70,SLOT["FSH"])
 
 # ===== Skybuilders' (IL510) - best case 20 (gathered 100 each, Diadem) =====
 AG="Approved Grade 4 Artisanal Skybuilders' "
-crafter("Skybuilders'",20,20,{
- "CRP":("Oddly Delicate Pine Log",[(AG+"Log",100),(AG+"Barbgrass",100)],"Oddly Delicate Pine Lumber"),
- "BSM":("Oddly Delicate Silvergrace Ore",[(AG+"Cloudstone",100),(AG+"Silex",100)],"Oddly Delicate Silver Gear"),
- "ARM":("Oddly Delicate Scheelite",[(AG+"Cloudstone",100),(AG+"Prismstone",100)],"Oddly Delicate Wolfram Square"),
- "GSM":("Oddly Delicate Raw Celestine",[(AG+"Silex",100),(AG+"Barbgrass",100)],"Oddly Delicate Celestine"),
- "LTW":("Oddly Delicate Gazelle Hide",[(AG+"Log",100),(AG+"Caiman",100)],"Oddly Delicate Gazelle Leather"),
- "WVR":("Oddly Delicate Rhea",[(AG+"Cocoon",100),(AG+"Ice Stalagmite",100)],"Oddly Delicate Rhea Cloth"),
- "ALC":("Oddly Delicate Mistletoe",[(AG+"Spring Water",100),(AG+"Raspberry",100)],"Oddly Delicate Holy Water"),
- "CUL":("Oddly Delicate Hammerhead Shark",[(AG+"Spring Water",100),(AG+"Ice Stalagmite",100)],"Oddly Delicate Shark Oil"),
-})
+craft_step("Skybuilders'", 20, [
+    "Oddly Delicate Pine Lumber", "Oddly Delicate Silver Gear", "Oddly Delicate Wolfram Square", "Oddly Delicate Celestine",
+    "Oddly Delicate Gazelle Leather", "Oddly Delicate Rhea Cloth", "Oddly Delicate Holy Water", "Oddly Delicate Shark Oil",
+])
 add("Skybuilders'","Oddly Delicate Adamantite Ore",36,SLOT["MIN"]); add("Skybuilders'","Oddly Delicate Raw Jade",750,SLOT["MIN"])
 add("Skybuilders'","Oddly Delicate Feather",36,SLOT["BTN"]); add("Skybuilders'","Oddly Delicate Birch Log",750,SLOT["BTN"])
 add("Skybuilders'","Flintstrike",50,SLOT["FSH"]); add("Skybuilders'","Pickled Pom",50,SLOT["FSH"])
@@ -187,248 +173,36 @@ add("Skybuilders'","Flintstrike",50,SLOT["FSH"]); add("Skybuilders'","Pickled Po
 # ===== Splendorous Tools (EW) =====
 # Splendorous (base IL570) = note only (Splendorous Coffer from the quest; extras 750 scrips).
 # Augmented (IL590): craft 20 first-tier collectables -> 60 splendorous components. Best case 20.
-crafter("Augmented",20,20,{
- "CRP":("Select Ironwood Lumber",[("Ironwood Log",40)],"Connoisseur's Chair"),
- "BSM":("Select Manganese Ingot",[("Phrygian Gold Ore",40)],"Connoisseur's Wall Lantern"),
- "ARM":("Select Titanium Plate",[("Ironwood Log",40)],"Connoisseur's Ornate Door"),
- "GSM":("Select Crystal Glass",[("Bismuth Ore",40)],"Connoisseur's Vanity Mirror"),
- "LTW":("Select Smilodon Leather",[("Almasty Fur",40)],"Connoisseur's Rug"),
- "WVR":("Select Scarlet Moko Cloth",[("Almasty Fur",40)],"Connoisseur's Swag Valance"),
- "ALC":("Select Hoptrap Leaf",[("Petalouda Scales",40)],"Connoisseur's Cosmetics Box"),
- "CUL":("Select Pixieberry",[("Sideritis Leaves",40)],"Connoisseur's Pixieberry Tea"),
-})
+craft_step("Augmented", 20, [
+    "Connoisseur's Chair", "Connoisseur's Wall Lantern", "Connoisseur's Ornate Door", "Connoisseur's Vanity Mirror",
+    "Connoisseur's Rug", "Connoisseur's Swag Valance", "Connoisseur's Cosmetics Box", "Connoisseur's Pixieberry Tea",
+])
 # Crystalline (IL620): craft 30 second-tier collectables -> 90 adaptive components. Best case 30.
-craft_tree("Crystalline", 30, {
- "CRP": {
-  "collectable": "Connoisseur's Marimba",
-  "scrip": ("Select Ironwood Lumber", 30),
-  "precrafts": [
-   ("Integral Lumber", 30, [("Integral Log", 150)]),
-   ("Chondrite Ingot", 30, [("Chondrite", 150), ("Dimythrite Ore", 30)]),
-  ],
- },
- "BSM": {
-  "collectable": "Connoisseur's Coffee Brewer",
-  "scrip": ("Select Manganese Ingot", 30),
-  "precrafts": [
-   ("Star Quartz", 30, [("Raw Star Quartz", 90), ("Annite", 120)]),
-   ("Chondrite Ingot", 30, [("Chondrite", 150), ("Dimythrite Ore", 30)]),
-  ],
- },
- "ARM": {
-  "collectable": "Connoisseur's Bench",
-  "scrip": ("Select Titanium Plate", 30),
-  "precrafts": [
-   ("Integral Lumber", 30, [("Integral Log", 150)]),
-   ("Chondrite Ingot", 30, [("Chondrite", 150), ("Dimythrite Ore", 30)]),
-  ],
- },
- "GSM": {
-  "collectable": "Connoisseur's Astroscope",
-  "scrip": ("Select Crystal Glass", 30),
-  "precrafts": [
-   ("Star Quartz", 30, [("Raw Star Quartz", 90), ("Annite", 120)]),
-   ("Chondrite Ingot", 30, [("Chondrite", 150), ("Dimythrite Ore", 30)]),
-  ],
- },
- "LTW": {
-  "collectable": "Connoisseur's Leather Sofa",
-  "scrip": ("Select Smilodon Leather", 30),
-  "precrafts": [
-   ("Integral Lumber", 30, [("Integral Log", 150)]),
-   ("AR-Caean Velvet", 30, [("AR-Caean Cotton Boll", 150)]),
-  ],
- },
- "WVR": {
-  "collectable": "Connoisseur's Red Carpet",
-  "scrip": ("Select Scarlet Moko Cloth", 30),
-  "precrafts": [
-   ("AR-Caean Velvet", 30, [("AR-Caean Cotton Boll", 150)]),
-   ("Ophiotauros Leather", 30, [("Ophiotauros Hide", 120), ("Eblan Alumen", 30)]),
-  ],
- },
- "ALC": {
-  "collectable": "Connoisseur's Elixir Bottle",
-  "scrip": ("Select Hoptrap Leaf", 30),
-  "precrafts": [
-   ("Grade 5 Vitality Alkahest", 60, [("Underground Spring Water", 40), ("Lunatender Blossom", 20), ("Lime Basil", 40)]),
-   ("Grade 5 Mind Alkahest", 60, [("Underground Spring Water", 40), ("Lunatender Blossom", 20), ("Tiger Lily", 40)]),
-  ],
- },
- "CUL": {
-  "collectable": "Connoisseur's Pixieberry Tart",
-  "scrip": ("Select Pixieberry", 30),
-  "precrafts": [
-   ("Dark Rye Flour", 60, [("Dark Rye", 120)]),
-   ("Palm Sugar", 60, [("Palm Syrup", 120)]),
-  ],
- },
-})
+craft_step("Crystalline", 30, [
+    "Connoisseur's Marimba", "Connoisseur's Coffee Brewer", "Connoisseur's Bench", "Connoisseur's Astroscope",
+    "Connoisseur's Leather Sofa", "Connoisseur's Red Carpet", "Connoisseur's Elixir Bottle", "Connoisseur's Pixieberry Tart",
+])
 
 # Chora-Zoi's (IL625): craft 30 -> 90 customized components. Best case 30.
-craft_tree("Chora-Zoi's", 30, {
- "CRP": {
-  "collectable": "Connoisseur's Picture Frame",
-  "scrip": ("Select Dark Chestnut Lumber", 30),
-  "precrafts": [
-   ("Red Pine Lumber", 30, [("Red Pine Log", 150)]),
-   ("Linen Canvas", 30, [("Flax", 60), ("Cotton Boll", 30), ("Beehive Chip", 90)]),
-  ],
- },
- "BSM": {
-  "collectable": "Connoisseur's Samurai Blade",
-  "scrip": ("Select Bismuth Ingot", 30),
-  "precrafts": [
-   ("Pewter Ingot", 30, [("Pewter Ore", 150), ("Tin Ore", 30)]),
-   ("Oroshigane Ingot", 30, [("Doman Iron Ore", 120), ("Iron Ore", 30)]),
-  ],
- },
- "ARM": {
-  "collectable": "Connoisseur's Aquarium",
-  "scrip": ("Select Cobalt Plate", 30),
-  "precrafts": [
-   ("Manganese Ingot", 30, [("Manganese Ore", 150), ("Molybdenum Ore", 30)]),
-   ("Crystal Glass", 30, [("Silex", 90), ("Effervescent Water", 30), ("Rock Salt", 30), ("Minium", 30)]),
-  ],
- },
- "GSM": {
-  "collectable": "Connoisseur's Glaives",
-  "scrip": ("Select Bluespirit Tile", 30),
-  "precrafts": [
-   ("Pewter Ingot", 30, [("Pewter Ore", 150), ("Tin Ore", 30)]),
-   ("Manasilver Nugget", 30, [("Manasilver Sand", 120), ("Silver Ore", 30)]),
-  ],
- },
- "LTW": {
-  "collectable": "Connoisseur's Varsity Shoes",
-  "scrip": ("Select Green Glider Leather", 30),
-  "precrafts": [
-   ("Kumbhira Leather", 30, [("Kumbhira Skin", 120), ("Eblan Alumen", 30)]),
-   ("Iridescent Silk", 30, [("Iridescent Cocoon", 120), ("Effervescent Water", 30)]),
-  ],
- },
- "WVR": {
-  "collectable": "Connoisseur's Linen Parasol",
-  "scrip": ("Select Waterproof Cloth", 30),
-  "precrafts": [
-   ("Manganese Ingot", 30, [("Manganese Ore", 150), ("Molybdenum Ore", 30)]),
-   ("Linen Canvas", 30, [("Flax", 60), ("Cotton Boll", 30), ("Beehive Chip", 90)]),
-  ],
- },
- "ALC": {
-  "collectable": "Connoisseur's Topiary Moogle",
-  "scrip": ("Select Rak'tika Seedling", 30),
-  "precrafts": [
-   ("Grade 5 Intelligence Alkahest", 90, [("Underground Spring Water", 60), ("Lunatender Blossom", 30), ("Fernleaf Lavender", 60)]),
-   ("Growth Formula Kappa", 30, [("Underground Spring Water", 30), ("Hoptrap Leaf", 60), ("Vampire Vine Sap", 60)]),
-  ],
- },
- "CUL": {
-  "collectable": "Connoisseur's Squid Baguette",
-  "scrip": ("Select Squid Ink", 30),
-  "precrafts": [
-   ("Northern Sea Salt", 90, [("Sharlayan Rock Salt", 180)]),
-   ("Upland Wheat Flour", 90, [("Upland Wheat", 150)]),
-  ],
- },
-})
+craft_step("Chora-Zoi's", 30, [
+    "Connoisseur's Picture Frame", "Connoisseur's Samurai Blade", "Connoisseur's Aquarium", "Connoisseur's Glaives",
+    "Connoisseur's Varsity Shoes", "Connoisseur's Linen Parasol", "Connoisseur's Topiary Moogle", "Connoisseur's Squid Baguette",
+])
 # Brilliant (IL630): craft 30 -> 90 brilliant components. Best case 30.
-craft_tree("Brilliant", 30, {
- "CRP": {
-  "collectable": "Connoisseur's Bookshelf",
-  "scrip": ("Select Dark Chestnut Lumber", 30),
-  "precrafts": [
-   ("Integral Lumber", 30, [("Integral Log", 150)]),
-   ("Ironwood Lumber", 30, [("Ironwood Log", 150)]),
-   ("Manganese Ingot", 30, [("Manganese Ore", 150), ("Molybdenum Ore", 30)]),
-  ],
- },
- "BSM": {
-  "collectable": "Connoisseur's Chandelier",
-  "scrip": ("Select Bismuth Ingot", 30),
-  "precrafts": [
-   ("Chondrite Ingot", 30, [("Chondrite", 150), ("Dimythrite Ore", 30)]),
-   ("Manganese Ingot", 30, [("Manganese Ore", 150), ("Molybdenum Ore", 30)]),
-   ("Phrygian Gold Ingot", 30, [("Phrygian Gold Ore", 150), ("Zinc Ore", 30)]),
-  ],
- },
- "ARM": {
-  "collectable": "Connoisseur's Escutcheon",
-  "scrip": ("Select Cobalt Plate", 30),
-  "precrafts": [
-   ("Chondrite Ingot", 30, [("Chondrite", 150), ("Dimythrite Ore", 30)]),
-   ("Manganese Ingot", 30, [("Manganese Ore", 150), ("Molybdenum Ore", 30)]),
-   ("Ironwood Lumber", 30, [("Ironwood Log", 150)]),
-  ],
- },
- "GSM": {
-  "collectable": "Connoisseur's Baghnakhs",
-  "scrip": ("Select Bluespirit Tile", 30),
-  "precrafts": [
-   ("Star Quartz", 30, [("Raw Star Quartz", 90), ("Annite", 120)]),
-   ("Phrygian Gold Ingot", 30, [("Phrygian Gold Ore", 150), ("Zinc Ore", 30)]),
-   ("Manganese Ingot", 30, [("Manganese Ore", 150), ("Molybdenum Ore", 30)]),
-  ],
- },
- "LTW": {
-  "collectable": "Connoisseur's Drinking Apkallu",
-  "scrip": ("Select Green Glider Leather", 30),
-  "precrafts": [
-   ("Ophiotauros Leather", 30, [("Ophiotauros Hide", 120), ("Eblan Alumen", 30)]),
-   ("Phrygian Gold Ingot", 30, [("Phrygian Gold Ore", 150), ("Zinc Ore", 30)]),
-  ],
-  "direct": [("Apkallu Down", 60)],
- },
- "WVR": {
-  "collectable": "Connoisseur's Jacket",
-  "scrip": ("Select Waterproof Cloth", 30),
-  "precrafts": [
-   ("AR-Caean Velvet", 30, [("AR-Caean Cotton Boll", 150)]),
-   ("Scarlet Moko Cloth", 30, [("Scarlet Moko Grass", 150)]),
-   ("Saiga Leather", 30, [("Saiga Hide", 120), ("Eblan Alumen", 30)]),
-  ],
- },
- "ALC": {
-  "collectable": "Connoisseur's Planter Partition",
-  "scrip": ("Select Rak'tika Seedling", 30),
-  "precrafts": [
-   ("Ironwood Lumber", 30, [("Ironwood Log", 150)]),
-   ("Grade 5 Vitality Alkahest", 90, [("Underground Spring Water", 60), ("Lunatender Blossom", 30), ("Lime Basil", 60)]),
-   ("Growth Formula Kappa", 60, [("Underground Spring Water", 60), ("Hoptrap Leaf", 120), ("Vampire Vine Sap", 120)]),
-  ],
- },
- "CUL": {
-  "collectable": "Connoisseur's Spaghetti al Nero",
-  "scrip": ("Select Squid Ink", 30),
-  "precrafts": [
-   ("Perilla Oil", 90, [("Thavnairian Perilla Leaf", 180)]),
-   ("Garlean Cheese", 90, [("Ovibos Milk", 150)]),
-   ("Vermicelli", 60, [("Highland Wheat", 100), ("Dravanian Spring Water", 20), ("Abalathian Rock Salt", 20)]),
-  ],
- },
-})
+craft_step("Brilliant", 30, [
+    "Connoisseur's Bookshelf", "Connoisseur's Chandelier", "Connoisseur's Escutcheon", "Connoisseur's Baghnakhs",
+    "Connoisseur's Drinking Apkallu", "Connoisseur's Jacket", "Connoisseur's Planter Partition", "Connoisseur's Spaghetti al Nero",
+])
 # Vrandtic Visionary's (IL635): craft 20 -> 60 inspirational components. Best case 20. Expert recipes.
-crafter("Vrandtic",20,20,{
- "CRP":("Select Bamboo Stick",[("Integral Log",20),("Limestone",20)],"Connoisseur's Bamboo Fence"),
- "BSM":("Select Duraluminum Ingot",[("Chondrite",20),("Raw Star Quartz",20)],"Connoisseur's Rousing Chronometer"),
- "ARM":("Select Brashgold Plate",[("Truegold Ore",20),("Horse Chestnut Log",20)],"Connoisseur's Trumpet"),
- "GSM":("Select Marble",[("Pewter Ore",20),("Bismuth Ore",20)],"Connoisseur's Washbasin"),
- "LTW":("Select Chalicotherium Leather",[("Horse Chestnut Log",20),("Manganese Ore",20)],"Connoisseur's Targe"),
- "WVR":("Select Duskcourt Cloth",[("Ruby Cotton Boll",20),("AR-Caean Cotton Boll",20)],"Connoisseur's Petasos"),
- "ALC":("Select Cudweed",[("Lunatender Blossom",20),("Mousse Flesh",20)],"Connoisseur's Lunar Curtain"),
- "CUL":("Select Blue Crab",[("Upland Wheat",20),("Egg of Elpis",20)],"Connoisseur's Crab Cakes"),
-})
+craft_step("Vrandtic", 20, [
+    "Connoisseur's Bamboo Fence", "Connoisseur's Rousing Chronometer", "Connoisseur's Trumpet", "Connoisseur's Washbasin",
+    "Connoisseur's Targe", "Connoisseur's Petasos", "Connoisseur's Lunar Curtain", "Connoisseur's Crab Cakes",
+])
 # Lodestar (IL640): craft 20 -> 60 nightforged components. Best case 20. Expert recipes (final).
-crafter("Lodestar",20,20,{
- "CRP":("Select Bamboo Stick",[("Ambrosial Water",20),("Siltstone",20),("Granite",20)],"Connoisseur's Shishi-odoshi"),
- "BSM":("Select Duraluminum Ingot",[("Integral Log",20),("Pewter Ore",20),("Wildfowl Feather",20)],"Connoisseur's Retainer Bell"),
- "ARM":("Select Brashgold Plate",[("Mahogany Log",20),("Bismuth Ore",20),("Manganese Ore",20)],"Connoisseur's Marching Horn"),
- "GSM":("Select Marble",[("Ambrosial Water",20),("Annite",20),("Granite",20)],"Connoisseur's Marble Fountain"),
- "LTW":("Select Chalicotherium Leather",[("Ruby Cotton Boll",20),("Almasty Fur",20),("AR-Caean Cotton Boll",20)],"Connoisseur's Leather Jacket"),
- "WVR":("Select Duskcourt Cloth",[("Almasty Fur",20),("AR-Caean Cotton Boll",20),("Scarlet Moko Grass",20)],"Connoisseur's Fat Cat Sofa"),
- "ALC":("Select Cudweed",[("Petalouda Scales",20),("Berkanan Sap",20),("Amra",20)],"Connoisseur's Tincture of Vitality"),
- "CUL":("Select Blue Crab",[("Thavnairian Perilla Leaf",20),("Blood Tomato",20),("Pearl Ginger",20)],"Connoisseur's Chili Crab"),
-})
+craft_step("Lodestar", 20, [
+    "Connoisseur's Shishi-odoshi", "Connoisseur's Retainer Bell", "Connoisseur's Marching Horn", "Connoisseur's Marble Fountain",
+    "Connoisseur's Leather Jacket", "Connoisseur's Fat Cat Sofa", "Connoisseur's Tincture of Vitality", "Connoisseur's Chili Crab",
+])
 # Splendorous Miner/Botanist: one collectable each per step (count = collectables gathered; best
 # case via Aetherial Reduction for Vrandtic/Lodestar). Hidden "shard/crystal" pairs -> notes.
 SPL_GATH={
@@ -613,12 +387,10 @@ shb_add("Blade's", "Raw Emotion", 15)                       # Dalriada 3 / DR 2 
 def shb_once(step, material, per):
     shb_add(step, material, per)
     shb_rows[-1]["oneTime"] = True
-shb_once("Augmented Law's Order", "Haunting Memory of the Dying", 18)   # 'The Resistance Remembers'
+shb_once("Augmented Law's Order", "Haunting Memory of the Dying", 18)
 shb_once("Augmented Law's Order", "Vexatious Memory of the Dying", 18)
-for m in ["Compact Axle", "Compact Spring",                            # 'Spare Parts'
-          "A Day in the Life: Battles for the Realm",                   # 'Tell Me a Story'
-          "A Day in the Life: Beyond the Rift",
-          "Bleak Memory of the Dying", "Lurid Memory of the Dying"]:    # 'A Fond Memory'
+for m in ["Compact Axle", "Compact Spring", "A Day in the Life: Battles for the Realm", "A Day in the Life: Beyond the Rift",
+          "Bleak Memory of the Dying", "Lurid Memory of the Dying"]:
     shb_once("Blade's", m, 30)
 
 # ===== EW Manderville weapons ===== Each tier = 3 of a Poetics item (500 each) from Jubrunnah.
@@ -646,22 +418,18 @@ dt_add("Obscurum", "Waning Arcanite")
 dt_add("Eclipticum", "Ecliptic Arcanite")
 # One-time gate quests per tier (once per character, before the first weapon of that tier). The
 # Umbrae aether array is duty progress, not a stockpile -> note.
-def dt_once(step, material, per=1):
-    dt_rows.append({"step":step,"material":material,"perUnit":per,"jobs":[True]*21,"oneTime":True})
-for atma in ["Azurite","Verdigris","Malachite","Realgar","Caput Mortuum","Orpiment"]:
-    dt_once("Penumbrae", f"{atma} Demiatma", 3)                      # 'Forging the Phantasmal'
-for m in ["Rroneek Glue","Ut'ohmu Siderite",                          # 'Keeping the Old Ways Alive'
-          "Synthetic Dark Matter Alpha","Synthetic Dark Matter Beta","Synthetic Dark Matter Gamma"]:
-    dt_once("Umbrae", m)
-for m in ["Umbral Clay","Aspected Aetheroconductor",                  # 'Timeworn Techniques'
-          "Aspected Aether Agglomerate","Aspected Aetherocatalyst"]:
-    dt_once("Obscurum", m)
-dt_once("Obscurum", "Crystal Paste", 1200)                            # 'In Pursuit of Perfection'
-for m in ["Monarch Whetstone","Ascendant Twine",                      # 'Under No Illusion'
-          "Ancestral Alloy Ingot","Majestic Polish"]:
-    dt_once("Eclipticum", m)
-for d in ["α", "β", "γ"]:                                             # 'Phantoms to Fillet'
-    dt_once("Eclipticum", f"Phantom Dispeller {d}", 100)              # North Horn FATEs 3 / CEs 10
+def dt_once(step, per, *materials):
+    for material in materials:
+        dt_rows.append({"step":step,"material":material,"perUnit":per,"jobs":[True]*21,"oneTime":True})
+dt_once("Penumbrae", 3, *[f"{atma} Demiatma" for atma in
+        ["Azurite","Verdigris","Malachite","Realgar","Caput Mortuum","Orpiment"]])
+dt_once("Umbrae", 1, "Rroneek Glue", "Ut'ohmu Siderite",
+        "Synthetic Dark Matter Alpha", "Synthetic Dark Matter Beta", "Synthetic Dark Matter Gamma")
+dt_once("Obscurum", 1, "Umbral Clay", "Aspected Aetheroconductor", "Aspected Aether Agglomerate", "Aspected Aetherocatalyst")
+dt_once("Obscurum", 1200, "Crystal Paste")
+dt_once("Eclipticum", 1, "Monarch Whetstone", "Ascendant Twine", "Ancestral Alloy Ingot", "Majestic Polish")
+# North Horn FATEs give 3 dispellers, CEs 10.
+dt_once("Eclipticum", 100, *[f"Phantom Dispeller {d}" for d in ["α", "β", "γ"]])
 
 # RelicDataService loads each expansion's rows wholesale.
 data={
@@ -673,8 +441,6 @@ data={
  "EW":ew_rows,
  "DT":dt_rows,
 }
-data_dir = Path(__file__).resolve().parent / "extracted"
-item_index = load_item_index(data_dir / "_item.csv")
 aliases = json.loads((data_dir / "material_aliases.json").read_text(encoding="utf-8"))
 attach_tool_extra_materials(data, item_index, aliases)
 
@@ -694,9 +460,6 @@ OBTAIN_OVERRIDES = {
     **{item: ("content", "") for item in
        ["Protean Crystal", "Pazuzu's Feather", "Louhi's Ice", "Penthesilea's Flame"]},
 }
-with open(data_dir / "_item.csv", encoding="utf-8-sig") as handle:
-    item_rows = [row for row in csv.DictReader(handle) if row["#"].isdigit()]
-item_names = {int(row["#"]): row["Name"] for row in item_rows}
 market_items = {int(row["#"]) for row in item_rows
                 if row["IsUntradable"] == "False" and int(row["ItemSearchCategory"]) > 0}
 obtain_index = ObtainIndex(data_dir / "_sheets", item_names)
@@ -737,13 +500,16 @@ for expansion_rows in data.values():
         if kind != "craft" and any(way == "craft" for way, _ in obtain_index.ways(row.get("materialIds", []))):
             row["craftable"] = True
 
+# The quest that takes a one-time material names it in its script parameters.
+quest_header, quest_rows = load_sheet(data_dir / "_sheets", "Quest")
+params = [(quest_header.index(f"QuestParams[{i}].ScriptInstruction"), quest_header.index(f"QuestParams[{i}].ScriptArg")) for i in range(50)]
+taken_by = {int(row[arg]): int(row[0]) for row in quest_rows for name, arg in params if "ITEM" in row[name]}
+for expansion_rows in data.values():
+    for row in expansion_rows:
+        if row.get("oneTime"):
+            row["unlockQuest"] = taken_by[row["materialIds"][0]]
+
 out = data_dir / "tool_extra_materials.json"
 json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-
-armor_path = data_dir / "armor_costs.json"
-armor = json.loads(armor_path.read_text(encoding="utf-8"))
-armor_aliases = json.loads((data_dir / "armor_currency_aliases.json").read_text(encoding="utf-8"))
-attach_armor_costs(armor, item_index, armor_aliases)
-json.dump(armor, open(armor_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 print(" · ".join(f"{expansion} {len(expansion_rows)}" for expansion, expansion_rows in data.items()))

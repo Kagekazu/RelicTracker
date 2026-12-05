@@ -23,8 +23,8 @@ public sealed class RelicLine
     [JsonPropertyName("relicIds")]
     public List<uint> RelicIds { get; set; } = [];
 
-    [JsonPropertyName("slotRelicIds")]
-    public List<uint> SlotRelicIds { get; set; } = [];
+    [JsonPropertyName("achievementIds")]
+    public List<uint> AchievementIds { get; set; } = [];
 
     [JsonPropertyName("relicReplicaIds")]
     public List<List<uint>> RelicReplicaIds { get; set; } = [];
@@ -34,13 +34,6 @@ public sealed class RelicLine
 
     [JsonPropertyName("typeOrder")]
     public int TypeOrder { get; set; }
-
-    [JsonIgnore]
-    public List<string> ResolvedJobs { get; set; } = [];
-
-    [JsonIgnore]
-    public IReadOnlyList<string> EffectiveJobList =>
-        Jobs > 0 && ResolvedJobs.Count == Jobs ? ResolvedJobs : JobList;
 
     public string StepName(int tierIndex) =>
         tierIndex >= 0 && tierIndex < Steps.Count ? Steps[tierIndex] : $"Step {tierIndex + 1}";
@@ -213,42 +206,8 @@ public sealed class RelicCatalog
         return byStep.TryGetValue("_line", out var lineNote) && !string.IsNullOrWhiteSpace(lineNote) ? lineNote : null;
     }
 
-    public void ResolveJobs()
+    public void LinkCosmicStages()
     {
-        var resolvedLines = 0;
-        foreach (var line in Lines.Concat(UltimateLines))
-        {
-            if (line.Jobs <= 0 || line.SlotRelicIds.Count != line.Jobs)
-            {
-                continue;
-            }
-
-            List<string> resolved = new(line.Jobs);
-            foreach (uint itemId in line.SlotRelicIds)
-            {
-                if (!ClassJobEquipResolver.TryResolveEquipJobByItemId(itemId, out var abbrev))
-                {
-                    resolved.Clear();
-                    break;
-                }
-
-                resolved.Add(abbrev);
-            }
-
-            if (resolved.Count == line.Jobs)
-            {
-                line.ResolvedJobs = resolved;
-                resolvedLines++;
-            }
-            else
-            {
-                Svc.Log.Warning(
-                    "[RelicTracker] Could not resolve all jobs for {Line}; using bundled order.",
-                    line.CollectType);
-            }
-        }
-
-        Svc.Log.Information("[RelicTracker] Resolved job order from game data for {Count}/{Total} relic lines.", resolvedLines, Lines.Count + UltimateLines.Count);
         try
         {
             WksCosmicTools.AttachStageReplicas(Lines);

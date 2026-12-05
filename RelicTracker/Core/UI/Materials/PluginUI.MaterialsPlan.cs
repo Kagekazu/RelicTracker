@@ -308,21 +308,22 @@ public sealed partial class PluginUI
             foreach (var tier in set.Tiers)
             {
                 string tierName = $"{set.Name} {tier.Label}";
-                var tierCosts = costs.Where(cost => ArmorCostCalculator.CostAppliesTo(cost, set.Name, tier, null))
+                var tierCosts = costs.Where(cost => cost.CollectType == tier.CollectType)
                     .Select(cost =>
                     {
-                        var (inventory, credit, owned) = ArmorCurrencyOwned(armor.Expansion, cost, ownedLookup);
-                        uint need = (uint)Math.Max(0, cost.AllTotal);
-                        return (Cost: cost, Currency: ItemDisplayNames.Label(cost.CurrencyIds, cost.Currency),
-                            Inventory: inventory, Credit: credit, Remaining: need > owned ? need - owned : 0);
+                        uint inventory = ownedLookup(cost.CurrencyId);
+                        uint credit = ArmorCostCalculator.ArmorPieceCredit(armor, set, tier, cost, ownedLookup, ownership);
+                        uint owned = inventory + credit;
+                        return (Cost: cost, Currency: ItemDisplayNames.Resolve(cost.CurrencyId, cost.Currency),
+                            Inventory: inventory, Credit: credit, Remaining: cost.AllTotal > owned ? cost.AllTotal - owned : 0);
                     })
-                    .Where(row => Matches(tierName, query) || Matches(row.Currency, query) || Matches(row.Cost.Set, query))
+                    .Where(row => Matches(tierName, query) || Matches(row.Currency, query) || Matches(row.Cost.CollectType, query))
                     .ToArray();
                 var purchases = canShop && (Matches(tierName, query) || tierCosts.Length > 0)
                     ? GetPhantomArmorPurchases(armor, set, tier, ownership, ownedLookup)
                     : [];
                 var visibleCosts = tierCosts.Where(row =>
-                    !config.HideCompleteMaterials || row.Cost.CurrencyIds.Count == 0 || row.Remaining > 0).ToArray();
+                    !config.HideCompleteMaterials || row.Remaining > 0).ToArray();
                 if (visibleCosts.Length == 0 && purchases.Count == 0)
                 {
                     continue;
@@ -352,20 +353,16 @@ public sealed partial class PluginUI
                 }
                 foreach (var row in visibleCosts)
                 {
-                    bool resolved = row.Cost.CurrencyIds.Count > 0;
-                    var state = resolved ? row.Remaining == 0 ? "Ready" : $"{row.Remaining:N0} left" : "Check inventory";
-                    string source = ArmorCostPerPiece(armor.Expansion, row.Cost);
-                    using var id = ImRaii.PushId($"{row.Cost.Set}/{row.Cost.Currency}");
-                    using var detail = DrawMaterialTask(row.Cost.CurrencyIds.FirstOrDefault(), row.Currency, state, source,
-                        resolved && row.Remaining == 0);
+                    var state = row.Remaining == 0 ? "Ready" : $"{row.Remaining:N0} left";
+                    using var id = ImRaii.PushId(row.Cost.Currency);
+                    using var detail = DrawMaterialTask(row.Cost.CurrencyId, row.Currency, state, ArmorCostPerPiece(row.Cost),
+                        row.Remaining == 0);
                     if (!detail)
                     {
                         continue;
                     }
 
-                    ImGui.TextWrapped(resolved
-                        ? $"Total cost {row.Cost.AllTotal:N0} · In inventory {row.Inventory:N0} · Covered by owned pieces {row.Credit:N0}"
-                        : $"Total cost {row.Cost.AllTotal:N0} · Inventory count unavailable");
+                    ImGui.TextWrapped($"Total cost {row.Cost.AllTotal:N0} · In inventory {row.Inventory:N0} · Covered by owned pieces {row.Credit:N0}");
                     ImGui.TextWrapped("Each tier counts all of this currency in your bags, so the same currency shows under every tier that uses it.");
                     if (!string.IsNullOrWhiteSpace(row.Cost.Note))
                     {
@@ -382,17 +379,17 @@ public sealed partial class PluginUI
         }
     }
 
-    private string ArmorCostPerPiece(string expansionId, ArmorCostRow cost)
+    private static string ArmorCostPerPiece(ArmorCostRow cost)
     {
-        if (ArmorCostCalculator.TryResolveCostTarget(expansionId, cost.Set, catalog, out _, out _, out _, out var slot)
-            && slot is not null)
+        var prices = cost.SlotPrices;
+        if (prices.Contains(0u))
         {
-            return $"{cost.PerPiece:N0} per matching piece";
+            return $"{prices.Max():N0} per matching piece";
         }
 
-        return ArmorCostCalculator.HasSplitSlotCost(cost)
-            ? $"{cost.PerPiece:N0} for body or legs · {ArmorCostCalculator.OtherSlotCost(cost):N0} for other pieces"
-            : $"{cost.PerPiece:N0} per piece";
+        return prices[1] != prices[0]
+            ? $"{prices[1]:N0} for body or legs · {prices[0]:N0} for other pieces"
+            : $"{prices[0]:N0} per piece";
     }
 
     private static ImRaii.TreeNodeDisposable DrawMaterialTask(uint itemId, string name, string state, string source, bool ready)

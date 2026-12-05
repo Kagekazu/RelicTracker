@@ -209,7 +209,7 @@ public sealed partial class PluginUI
         }
 
         var ownership = GetOwnership();
-        var jobs = line.EffectiveJobList;
+        var jobs = line.JobList;
         var drewLabel = false;
         foreach (var category in LucisToolShortcut.CategoryNames)
         {

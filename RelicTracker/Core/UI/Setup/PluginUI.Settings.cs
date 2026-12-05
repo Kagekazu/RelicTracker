@@ -104,8 +104,8 @@ public sealed partial class PluginUI
             using (ImRaii.PushColor(ImGuiCol.Text, MutedColor))
             {
                 ImGui.TextWrapped(
-                    "Only needed if you finished relics but no longer have the items in inventory (sold, desynthed, etc.). "
-                    + "MogVault already covers relics and replicas you still own. Linking a profile lets RelicTracker fetch its public relic lists.");
+                    "MogVault covers relics you still own, and your achievements cover most of the others. "
+                    + "Link a profile if you no longer have some Zodiac weapons, Lucis tools, ultimate weapons or relic armor.");
             }
 
             ImGui.Spacing();

@@ -46,7 +46,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        var jobList = weapon.EffectiveJobList;
+        var jobList = weapon.JobList;
         var job = jobList.Contains(config.DetailJob, StringComparer.Ordinal)
             ? config.DetailJob
             : jobList.FirstOrDefault() ?? string.Empty;
@@ -339,7 +339,7 @@ public sealed partial class PluginUI
                 continue;
             }
 
-            if (row.PerUnitCount == 0 || (row.OneTime && oneTimeUnlocked))
+            if (row.PerUnitCount == 0 || (row.OneTime && (oneTimeUnlocked || IsQuestDone(row.UnlockQuest))))
             {
                 continue;
             }
@@ -584,7 +584,7 @@ public sealed partial class PluginUI
         {
             var category = LucisToolShortcut.CategoryFor(slotIndex);
             var first = LucisToolShortcut.FirstSlot(line, ownership, category, config.LucisFirstJob.GetValueOrDefault(category));
-            var jobs = line.EffectiveJobList;
+            var jobs = line.JobList;
             ImGui.TextColored(
                 MutedColor,
                 first == slotIndex || first < 0 || first >= jobs.Count

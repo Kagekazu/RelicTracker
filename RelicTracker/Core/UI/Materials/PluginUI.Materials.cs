@@ -130,7 +130,8 @@ public sealed partial class PluginUI
                 data.MaterialSources,
                 data.MaterialIdsByName,
                 lineFilter,
-                config.LucisFirstJob)
+                config.LucisFirstJob,
+                IsQuestDone)
             : [];
 
         cachedShoppingMaterials = materials;
@@ -171,16 +172,6 @@ public sealed partial class PluginUI
             ShoppingTableFlags,
             ownedColumnWidth: 64,
             showResolvedTooltip: true);
-    }
-
-    private (uint Inventory, uint ArmorCredit, uint Owned) ArmorCurrencyOwned(
-        string expansionId,
-        ArmorCostRow cost,
-        Func<uint, uint> ownedLookup)
-    {
-        uint inventory = ShoppingListBuilder.SumOwned(cost.CurrencyIds, ownedLookup);
-        uint armorCredit = ArmorCostCalculator.ArmorPieceCredit(expansionId, cost, catalog, ownedLookup, GetOwnership());
-        return (inventory, armorCredit, inventory + armorCredit);
     }
 
     private static string Plural(int count, string noun) => $"{count} {noun}{(count == 1 ? string.Empty : "s")}";

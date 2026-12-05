@@ -14,6 +14,8 @@ public sealed class CharacterProgress
 
     public HashSet<string> InventoryArmorPieceDone { get; set; } = new(StringComparer.Ordinal);
 
+    public HashSet<string> AchievementStepDone { get; set; } = new(StringComparer.Ordinal);
+
     public ulong FfxivCollectCharacterId { get; set; }
 }
 

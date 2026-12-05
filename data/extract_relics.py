@@ -14,17 +14,21 @@ many jobs sit at each step.
 
 from __future__ import annotations
 
+import csv
 import json
+import shutil
 import sys
 import urllib.request
 from pathlib import Path
 
 from item_lookup import ItemIndex, load_item_index
+from obtain_lookup import _load as load_sheet
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "extracted" / "relic_lines.json"
 RAW_CACHE = ROOT / "extracted" / "_relics_index_raw.json"
 ITEM_CSV = ROOT / "extracted" / "_item.csv"
+SHEETS = ROOT / "extracted" / "_sheets"
 API_URL = "https://ffxivcollect.com/api/relics?limit=3000"
 
 # Map each FFXIV Collect relic type to the plugin's expansion tab.
@@ -60,26 +64,6 @@ STEP_NAMES = {
     "Resplendent Tools": ["Resplendent"],
     "Splendorous Tools": ["Splendorous", "Augmented", "Crystalline", "Chora-Zoi's", "Brilliant", "Vrandtic", "Lodestar"],
     "Cosmic Tools": ["Cosmic", "Stellar", "Hyper", "Stellar (final)"],
-}
-
-# Per-line job slot lists, ordered to match FFXIV Collect's within-tier slot order,
-# verified against tier-0 relic names (weapon types identify the job: DT slot 12 is the
-# "Star Globe" = AST, slot 9 the "Staff" = BLM; EW slot 17 "Milpreves" = SGE nouliths,
-# slot 18 "Scythe" = RPR). Casters run WHM, BLM, SMN, SCH, then AST - classic class
-# order with AST appended - and SGE sits before RPR. Length must equal `jobs`.
-DOH_DOL = ["CRP", "BSM", "ARM", "GSM", "LTW", "WVR", "ALC", "CUL", "MIN", "BTN", "FSH"]
-JOB_LISTS = {
-    "A Relic Reborn": ["PLD", "MNK", "WAR", "DRG", "BRD", "WHM", "BLM", "SMN", "SCH", "NIN"],
-    "Anima Weapons": ["PLD", "MNK", "WAR", "DRG", "BRD", "NIN", "DRK", "MCH", "WHM", "BLM", "SMN", "SCH", "AST"],
-    "Eureka Weapons": ["PLD", "MNK", "WAR", "DRG", "BRD", "NIN", "DRK", "MCH", "WHM", "BLM", "SMN", "SCH", "AST", "SAM", "RDM"],
-    "Resistance Weapons": ["PLD", "MNK", "WAR", "DRG", "BRD", "NIN", "DRK", "MCH", "WHM", "BLM", "SMN", "SCH", "AST", "SAM", "RDM", "GNB", "DNC"],
-    "Manderville Weapons": ["PLD", "MNK", "WAR", "DRG", "BRD", "NIN", "DRK", "MCH", "WHM", "BLM", "SMN", "SCH", "AST", "SAM", "RDM", "GNB", "DNC", "SGE", "RPR"],
-    "Phantom Weapons": ["PLD", "MNK", "WAR", "DRG", "BRD", "NIN", "DRK", "MCH", "WHM", "BLM", "SMN", "SCH", "AST", "SAM", "RDM", "GNB", "DNC", "SGE", "RPR", "VPR", "PCT"],
-    "Lucis Tools": DOH_DOL,
-    "Skysteel Tools": DOH_DOL,
-    "Resplendent Tools": DOH_DOL,
-    "Splendorous Tools": DOH_DOL,
-    "Cosmic Tools": DOH_DOL,
 }
 
 # Field-operation relic armor, curated by expansion. Each line groups DISTINCT armor
@@ -147,6 +131,8 @@ def load_index() -> list[dict]:
         request = urllib.request.Request(API_URL, headers={"User-Agent": "RelicTracker"})
         payload = json.loads(urllib.request.urlopen(request, timeout=30).read())
         RAW_CACHE.write_text(json.dumps(payload), encoding="utf-8")
+        ITEM_CSV.unlink(missing_ok=True)
+        shutil.rmtree(SHEETS, ignore_errors=True)
     return payload.get("results", payload) if isinstance(payload, dict) else payload
 
 
@@ -168,25 +154,18 @@ def build_lines(relics: list[dict]) -> list[dict]:
                 "relics": [],
             },
         )
-        entry["relics"].append((relic.get("order") or 0, relic.get("name") or ""))
+        entry["relics"].append(relic)
 
     lines: list[dict] = []
     for name, entry in grouped.items():
         jobs = entry["jobs"]
-        ordered = sorted(entry["relics"])
+        ordered = sorted(entry["relics"], key=lambda relic: relic["order"])
         total = len(ordered)
         tier_count = total // jobs if jobs else 0
-        # Tier-0 relic names in slot order - used at runtime to resolve slot -> job.
-        slot_relics = [relic_name for _, relic_name in ordered[:jobs]]
-        # Full FFXIV Collect order - tier = index // jobs, slot = index % jobs.
-        relic_names = [relic_name for _, relic_name in ordered]
         authored = STEP_NAMES.get(name, [])
         if authored and len(authored) != tier_count:
             raise ValueError(f"{name}: {len(authored)} step names, but FFXIV Collect has {tier_count} tiers")
         steps = authored or [f"Step {i + 1}" for i in range(tier_count)]
-        job_list = JOB_LISTS.get(name, [])
-        if job_list and len(job_list) != jobs:
-            raise ValueError(f"{name}: job list has {len(job_list)} entries, expected {jobs}")
         lines.append(
             {
                 "collectType": name,
@@ -196,10 +175,8 @@ def build_lines(relics: list[dict]) -> list[dict]:
                 "tierCount": tier_count,
                 "relicCount": total,
                 "steps": steps,
-                "jobList": job_list,
-                "slotRelics": slot_relics,
-                "relicNames": relic_names,
                 "typeOrder": entry["typeOrder"],
+                "relics": ordered,
             }
         )
 
@@ -207,18 +184,27 @@ def build_lines(relics: list[dict]) -> list[dict]:
     return lines
 
 
-def attach_relic_ids(lines: list[dict], index: ItemIndex) -> None:
-    for line in lines:
-        relic_names = line["relicNames"]
-        relic_ids: list[int] = []
-        relic_replica_ids: list[list[int]] = []
-        for name in relic_names:
-            relic_ids.append(index.resolve(name))
-            relic_replica_ids.append(index.replicas_for(name))
+def relic_jobs() -> dict[int, str]:
+    """Item ID -> job abbreviation; a weapon its base class can also use belongs to that class's job."""
+    header, rows = load_sheet(SHEETS, "ClassJob")
+    table = [dict(zip(header, row)) for row in rows]
+    jobs = {row["#"]: row["Abbreviation"] for row in table}
+    for row in reversed(table):
+        if row["ClassJobParent"] != row["#"]:
+            jobs[row["ClassJobParent"]] = row["Abbreviation"]
+    with ITEM_CSV.open(encoding="utf-8-sig", newline="") as handle:
+        return {int(row["#"]): jobs.get(row["ClassJobUse"], "") for row in csv.DictReader(handle) if row["#"].isdigit()}
 
-        line["relicIds"] = relic_ids
-        line["relicReplicaIds"] = relic_replica_ids
-        line["slotRelicIds"] = [index.resolve(name) for name in line["slotRelics"]]
+
+def attach_relic_ids(lines: list[dict], index: ItemIndex, jobs: dict[int, str]) -> None:
+    """FFXIV Collect relic IDs are item IDs, in tier * jobs + slot order."""
+    for line in lines:
+        relics = line.pop("relics")
+        line["jobList"] = [jobs[relic["id"]] for relic in relics[:line["jobs"]]]
+        line["relicIds"] = [relic["id"] for relic in relics]
+        line["relicReplicaIds"] = [index.replicas_for(relic["name"]) for relic in relics]
+        if any(relic.get("achievement_id") for relic in relics):
+            line["achievementIds"] = [relic.get("achievement_id") or 0 for relic in relics]
 
 
 def build_ultimates(relics: list[dict]) -> list[dict]:
@@ -229,17 +215,16 @@ def build_ultimates(relics: list[dict]) -> list[dict]:
             continue
         name = type_info.get("name") or ""
         entry = grouped.setdefault(name, {"order": type_info.get("order") or 0, "jobs": type_info.get("jobs") or 0, "relics": []})
-        entry["relics"].append((relic.get("order") or 0, relic.get("name") or ""))
+        entry["relics"].append(relic)
 
-    all_jobs = JOB_LISTS["Phantom Weapons"]
     lines: list[dict] = []
     for name, entry in sorted(grouped.items(), key=lambda item: item[1]["order"]):
         if name not in ULTIMATE_SHORT_NAMES:
             raise ValueError(f"Ultimate type without a short name: {name}")
         jobs = entry["jobs"]
-        relic_names = [relic_name for _, relic_name in sorted(entry["relics"])]
-        if len(relic_names) != jobs or jobs > len(all_jobs):
-            raise ValueError(f"{name}: {len(relic_names)} weapons, expected {jobs}")
+        ordered = sorted(entry["relics"], key=lambda relic: relic["order"])
+        if len(ordered) != jobs:
+            raise ValueError(f"{name}: {len(ordered)} weapons, expected {jobs}")
         lines.append(
             {
                 "collectType": name,
@@ -250,33 +235,22 @@ def build_ultimates(relics: list[dict]) -> list[dict]:
                 "tierCount": 1,
                 "relicCount": jobs,
                 "steps": ["Ultimate"],
-                # Collect slot order follows the relic job order; the game's job data replaces it at load.
-                "jobList": all_jobs[:jobs],
-                "slotRelics": relic_names,
-                "relicNames": relic_names,
                 "typeOrder": entry["order"],
+                "relics": ordered,
             }
         )
     return lines
 
 
-def piece_names_for_type(relics: list[dict], collect_type: str) -> list[str]:
+def piece_ids_for_type(relics: list[dict], collect_type: str) -> list[int]:
     ordered = sorted(
-        (relic.get("order") or 0, relic.get("name") or "")
+        (relic.get("order") or 0, relic["id"])
         for relic in relics
         if (relic.get("type") or {}).get("name") == collect_type
     )
     if not ordered:
         raise ValueError(f"Armor type not found in index: {collect_type}")
-    return [name for _, name in ordered]
-
-
-def attach_armor_ids(lines: list[dict], index: ItemIndex) -> None:
-    for line in lines:
-        for armor_set in line["sets"]:
-            for tier in armor_set["tiers"]:
-                names = tier.pop("pieceNames")
-                tier["pieceIds"] = [index.resolve(name) for name in names]
+    return [item_id for _, item_id in ordered]
 
 
 def build_armor(relics: list[dict]) -> list[dict]:
@@ -286,14 +260,13 @@ def build_armor(relics: list[dict]) -> list[dict]:
         for set_name, tiers in sets:
             resolved_tiers = []
             for collect_type, label in tiers:
-                piece_names = piece_names_for_type(relics, collect_type)
+                piece_ids = piece_ids_for_type(relics, collect_type)
                 resolved_tiers.append(
                     {
                         "collectType": collect_type,
                         "label": label,
-                        "pieces": len(piece_names),
-                        # Replaced by pieceIds in attach_armor_ids.
-                        "pieceNames": piece_names,
+                        "pieces": len(piece_ids),
+                        "pieceIds": piece_ids,
                     }
                 )
             resolved_sets.append({"name": set_name, "tiers": resolved_tiers})
@@ -304,15 +277,16 @@ def build_armor(relics: list[dict]) -> list[dict]:
 def main() -> None:
     relics = load_index()
     item_index = load_item_index(ITEM_CSV)
+    jobs = relic_jobs()
     lines = build_lines(relics)
-    attach_relic_ids(lines, item_index)
+    attach_relic_ids(lines, item_index, jobs)
     OUT.write_text(json.dumps(lines, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(lines)} relic lines to {OUT}")
     for line in lines:
         print(f"  {line['expansion']:7} {line['collectType']:20} jobs={line['jobs']:2} tiers={line['tierCount']}")
 
     ultimates = build_ultimates(relics)
-    attach_relic_ids(ultimates, item_index)
+    attach_relic_ids(ultimates, item_index, jobs)
     ultimate_out = OUT.parent / "ultimate_weapons.json"
     ultimate_out.write_text(json.dumps(ultimates, indent=2) + "\n", encoding="utf-8")
     print(f"\nWrote {len(ultimates)} ultimate lines to {ultimate_out}")
@@ -320,7 +294,6 @@ def main() -> None:
         print(f"  {line['shortName']:5} {line['collectType']:30} jobs={line['jobs']:2}")
 
     armor = build_armor(relics)
-    attach_armor_ids(armor, item_index)
     armor_out = OUT.parent / "relic_armor.json"
     armor_out.write_text(json.dumps(armor, indent=2) + "\n", encoding="utf-8")
     print(f"\nWrote {len(armor)} armor lines to {armor_out}")

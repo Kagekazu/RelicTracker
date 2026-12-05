@@ -1,5 +1,6 @@
 using Dalamud.Game.Inventory.InventoryEventArgTypes;
 using FFXIVClientStructs.FFXIV.Client.Game;
+using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using RelicTracker.IPC;
 
 namespace RelicTracker;
@@ -77,9 +78,9 @@ public sealed partial class PluginUI
         }
         else if (target.Tab == RelicTrackerDestinationTab.Relic && !string.IsNullOrEmpty(target.CollectType))
         {
-            var currentJob = Svc.PlayerState.ClassJob.ValueNullable?.Abbreviation.ToString();
+            var currentJob = EnglishJobs.Current;
             var relic = catalog.LinesFor(target.ExpansionId).FirstOrDefault(line => line.CollectType == target.CollectType);
-            if (currentJob is not null && relic?.EffectiveJobList.Contains(currentJob, StringComparer.Ordinal) == true)
+            if (currentJob is not null && relic?.JobList.Contains(currentJob, StringComparer.Ordinal) == true)
             {
                 config.DetailJob = currentJob;
             }
@@ -164,6 +165,17 @@ public sealed partial class PluginUI
                 inventoryArmorDone = new HashSet<string>(progress.InventoryArmorPieceDone, StringComparer.Ordinal);
             }
 
+            if (localContentId != 0 && AchievementsLoaded())
+            {
+                int saved = progress.AchievementStepDone.Count;
+                progress.AchievementStepDone.UnionWith(RelicStatusService.BuildAchievementStepKeys(catalog, IsAchievementComplete));
+                if (progress.AchievementStepDone.Count != saved)
+                {
+                    config.OnSettingChanged();
+                }
+            }
+
+            inventoryDone.UnionWith(progress.AchievementStepDone);
             cachedOwnership = new(
                 snapshot,
                 progress.RelicStepDone,
@@ -191,8 +203,20 @@ public sealed partial class PluginUI
         InvalidateOwnedCountCache();
     }
 
-    private static long InventoryCacheStamp() =>
-        MogVaultIpc.IsBound ? Environment.TickCount64 / InventoryCacheBucketMs : 0;
+    private static long InventoryCacheStamp() => Environment.TickCount64 / InventoryCacheBucketMs;
+
+    private static unsafe bool AchievementsLoaded()
+    {
+        Achievement* achievements = Achievement.Instance();
+        if (achievements->State == Achievement.AchievementState.Invalid)
+        {
+            achievements->RequestCompletedAchievements();
+        }
+
+        return achievements->IsLoaded();
+    }
+
+    private static unsafe bool IsAchievementComplete(uint id) => Achievement.Instance()->IsComplete((int)id);
 
     private long OwnedCountRefreshStamp()
     {

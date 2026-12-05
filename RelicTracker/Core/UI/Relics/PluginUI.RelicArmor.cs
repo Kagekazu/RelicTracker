@@ -37,7 +37,7 @@ public sealed partial class PluginUI
     private (string Set, int Tier, int Piece)? pendingArmorFocus;
     private int? inspectedArmorTier;
 
-    private string ArmorPieceCostLabel(ArmorLine line, ArmorSet set, ArmorTier tier, int pieceIndex)
+    private string ArmorPieceCostLabel(ArmorLine line, ArmorTier tier, int pieceIndex)
     {
         if (!data.ArmorCosts.TryGetValue(line.Expansion, out var costs))
         {
@@ -47,14 +47,11 @@ public sealed partial class PluginUI
         List<string> labels = [];
         foreach (var cost in costs)
         {
-            if (!ArmorCostCalculator.CostAppliesTo(cost, set.Name, tier, pieceIndex))
+            uint quantity = cost.SlotPrices[pieceIndex % ArmorCostCalculator.PiecesPerSet];
+            if (cost.CollectType == tier.CollectType && quantity > 0)
             {
-                continue;
+                labels.Add($"{quantity:N0} {ItemDisplayNames.Resolve(cost.CurrencyId, cost.Currency)}");
             }
-
-            var currency = ItemDisplayNames.Label(cost.CurrencyIds, cost.Currency);
-            uint quantity = ArmorCostCalculator.PieceCost(cost, pieceIndex % ArmorCostCalculator.PiecesPerSet);
-            labels.Add($"{quantity:N0} {currency}");
         }
 
         return string.Join(" · ", labels);

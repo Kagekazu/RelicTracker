@@ -28,7 +28,8 @@ def expand_name_variants(name: str):
 
 
 def replica_base(name: str) -> str:
-    """Relic name a replica item copies: 'Replica X', 'Replica of (the) X', 'X Replica' or 'X Replicas'."""
+    """Relic name a replica item copies: 'Replica X', 'Replica of (the) X', 'X Replica' or 'X Replicas', matte or not."""
+    name = name.replace("Matte Replica", "Replica")
     for prefix in ("Replica of the ", "Replica of ", "Replica "):
         if name.startswith(prefix):
             return name[len(prefix):].strip()
@@ -136,15 +137,6 @@ def attach_tool_extra_materials(data: dict, index: ItemIndex, aliases: dict) -> 
     for rows in data.values():
         for row in rows:
             attach_material_row(row, index, aliases)
-
-
-def attach_armor_costs(data: dict, index: ItemIndex, aliases: dict | None = None) -> None:
-    aliases = aliases or {}
-    for costs in data.values():
-        for cost in costs:
-            currency = (cost.get("currency") or "").strip()
-            if currency:
-                cost["currencyIds"] = material_ids_for(index, aliases, currency)
 
 
 def load_item_index(csv_path: Path, *, allow_download: bool = True) -> ItemIndex:

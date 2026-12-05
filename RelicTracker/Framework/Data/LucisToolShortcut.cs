@@ -42,7 +42,7 @@ public static class LucisToolShortcut
             return -1;
         }
 
-        var jobs = line.EffectiveJobList;
+        var jobs = line.JobList;
         if (!string.IsNullOrEmpty(preferredJob))
         {
             foreach (var slot in unfinished)

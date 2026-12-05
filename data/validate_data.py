@@ -6,7 +6,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import math
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -45,95 +44,6 @@ def bundled_data_files() -> list[Path]:
 
 
 MATERIAL_ROLES = {"craft", "precraft", "scrip", "quest", "covers"}
-SLOTS = ["Head", "Body", "Hands", "Legs", "Feet"]
-
-# Mirror of ArmorCostCalculator.CostLinks: armor_costs set -> (armor set name, tier label, slot).
-ARMOR_COST_LINKS = {
-    "Artifact (base)": ("Eurekan", "Base", None),
-    "Artifact +1": ("Eurekan", "+1", None),
-    "Artifact +2": ("Eurekan", "+2", None),
-    "Anemos (final)": ("Eurekan", "Anemos", None),
-    "Elemental (base)": ("Elemental", "Base", None),
-    "Elemental +1": ("Elemental", "+1", None),
-    "Elemental +2": ("Elemental", "+2", None),
-    "Bozjan": ("Bozjan", "Base", None),
-    **{f"Aug. Bozjan ({s})": ("Bozjan", "Augmented", i) for i, s in enumerate(SLOTS)},
-    "Law's Order": ("Law's Order", "Base", None),
-    **{f"Aug. Law's Order ({s})": ("Law's Order", "Augmented", i) for i, s in enumerate(SLOTS)},
-    "Blade's": ("Blade's", "Base", None),
-    "Arcanaut's (base)": ("Arcanaut's", "Base", None),
-    "Arcanaut's +1": ("Arcanaut's", "+1", None),
-    "Arcanaut's +2": ("Arcanaut's", "+2", None),
-    "Phantom Vision (base)": ("Phantom Vision", "Base", None),
-    "Phantom Vision +1": ("Phantom Vision", "+1", None),
-    "Phantom Vision +2": ("Phantom Vision", "+2", None),
-    "Phantom Vision +3": ("Phantom Vision", "+3", None),
-}
-
-
-def check_recipes(extra: dict[str, list[dict]], recipe_csv: Path, warnings: list[str]) -> list[str]:
-    """Each precraft's raw rows must match the game recipe, expanding intermediate crafts the data skips."""
-    if not recipe_csv.exists():
-        warnings.append(f"Skipped recipe check: {recipe_csv} not found.")
-        return []
-
-    with recipe_csv.open("r", encoding="utf-8", errors="replace", newline="") as handle:
-        table = list(csv.reader(handle))
-    col = {name: i for i, name in enumerate(table[0])}
-    recipes: dict[int, list[tuple[int, int, dict[int, int]]]] = {}
-    for record in table[1:]:
-        if not record or not record[0].isdigit() or int(record[col["ItemResult"]] or 0) <= 0:
-            continue
-        ingredients: dict[int, int] = {}
-        for k in range(8):
-            item_id = int(record[col[f"Ingredient[{k}]"]] or 0)
-            amount = int(record[col[f"AmountIngredient[{k}]"]] or 0)
-            if item_id > 19 and amount > 0:  # ids 2-19 are crystals, which the data leaves out
-                ingredients[item_id] = ingredients.get(item_id, 0) + amount
-        recipes.setdefault(int(record[col["ItemResult"]]), []).append(
-            (int(record[col["CraftType"]] or 0), int(record[col["AmountResult"]] or 1), ingredients))
-
-    errors: list[str] = []
-    for expansion, rows in extra.items():
-        for product in rows:
-            ids = product.get("materialIds") or []
-            if product.get("role") != "precraft" or len(ids) != 1:
-                continue
-            slots = [i for i, flag in enumerate(product.get("jobs") or []) if flag and i < 8]
-            candidates = [r for r in recipes.get(ids[0], []) if r[0] in slots] or recipes.get(ids[0], [])
-            if not candidates:
-                continue
-            actual: dict[int, int] = {}
-            for row in rows:
-                row_ids = row.get("materialIds") or []
-                if (row.get("craftOf") == product.get("material") and row.get("step") == product.get("step")
-                        and row.get("jobs") == product.get("jobs") and len(row_ids) == 1):
-                    actual[row_ids[0]] = actual.get(row_ids[0], 0) + int(row.get("perUnit") or 0)
-            if not actual:
-                continue
-
-            expected: dict[int, int] = {}
-
-            def expand(item_id: int, quantity: int, depth: int) -> None:
-                sub = recipes.get(item_id)
-                if item_id in actual or not sub or depth > 3:
-                    expected[item_id] = expected.get(item_id, 0) + quantity
-                    return
-                _, result_yield, sub_ingredients = sub[0]
-                crafts = math.ceil(quantity / result_yield)
-                for sub_id, amount in sub_ingredients.items():
-                    expand(sub_id, amount * crafts, depth + 1)
-
-            _, product_yield, ingredients = candidates[0]
-            crafts = math.ceil(int(product.get("perUnit") or 0) / product_yield)
-            for item_id, amount in ingredients.items():
-                expand(item_id, amount * crafts, 0)
-            if actual != expected:
-                errors.append(
-                    f"{expansion} {product.get('step')} {product.get('material')}: raw materials {actual} "
-                    f"do not match the game recipe {expected}")
-    return errors
-
 
 QUOTED = re.compile(r"(?<![A-Za-z])'([^'\n]{3,80}?)'(?![A-Za-z])|\"([^\"\n]{3,80})\"")
 NAME_SHEETS = ["Quest", "Fate", "ContentFinderCondition", "WKSMissionUnit"]
@@ -223,16 +133,9 @@ def main() -> int:
     extra = load_json(DATA / "tool_extra_materials.json")
     sources = load_json(DATA / "material_sources.json")
     aliases = load_json(DATA / "material_aliases.json")
-    armor_costs = load_json(DATA / "armor_costs.json")
+    armor_notes = load_json(DATA / "armor_notes.json")
 
     expansions = set(manifest.get("expansions") or [])
-    armor_tier_pieces = {
-        (line.get("expansion"), armor_set.get("name"), key): int(tier.get("pieces") or 0)
-        for line in relic_armor
-        for armor_set in line.get("sets") or []
-        for tier in armor_set.get("tiers") or []
-        for key in (tier.get("label"), tier.get("collectType"))
-    }
     jobs_by_expansion = {line.get("expansion"): int(line.get("jobs") or 0) for line in relic_lines}
 
     line_files = (("relic_lines", relic_lines), ("ultimate_weapons", ultimates))
@@ -242,7 +145,6 @@ def main() -> int:
         tier_count = int(line.get("tierCount") or 0)
         relic_count = int(line.get("relicCount") or 0)
         steps = line.get("steps") or []
-        relic_names = line.get("relicNames") or []
 
         if label == "ultimate_weapons":
             if tier_count != 1 or not line.get("shortName"):
@@ -255,31 +157,22 @@ def main() -> int:
             fail(errors, f"{label}[{index}] step count does not match tierCount")
         if relic_count != jobs * tier_count:
             fail(errors, f"{label}[{index}] relicCount does not equal jobs * tierCount")
-        if len(relic_names) != relic_count:
-            fail(errors, f"{label}[{index}] relicNames count does not match relicCount")
-        if any(not isinstance(name, str) or not name.strip() for name in relic_names):
-            fail(errors, f"{label}[{index}] has blank relicNames entries")
-
         job_list = line.get("jobList") or []
-        slot_relics = line.get("slotRelics") or []
         if len(job_list) != jobs:
             fail(errors, f"{label}[{index}] jobList length does not match jobs")
-        if len(slot_relics) != jobs:
-            fail(errors, f"{label}[{index}] slotRelics length does not match jobs")
+        if not all(job_list):
+            fail(errors, f"{label}[{index}] has a relic without a job")
 
         relic_ids = line.get("relicIds") or []
-        slot_relic_ids = line.get("slotRelicIds") or []
         relic_replica_ids = line.get("relicReplicaIds") or []
         if len(relic_ids) != relic_count:
             fail(errors, f"{label}[{index}] relicIds count does not match relicCount")
-        if len(slot_relic_ids) != jobs:
-            fail(errors, f"{label}[{index}] slotRelicIds length does not match jobs")
+        if len(line.get("achievementIds") or relic_ids) != relic_count:
+            fail(errors, f"{label}[{index}] achievementIds count does not match relicCount")
         if len(relic_replica_ids) != relic_count:
             fail(errors, f"{label}[{index}] relicReplicaIds count does not match relicCount")
         if any(not isinstance(item_id, int) or item_id <= 0 for item_id in relic_ids):
             fail(errors, f"{label}[{index}] has invalid relicIds entries")
-        if any(not isinstance(item_id, int) or item_id <= 0 for item_id in slot_relic_ids):
-            fail(errors, f"{label}[{index}] has invalid slotRelicIds entries")
         for replica_index, replicas in enumerate(relic_replica_ids):
             if not isinstance(replicas, list):
                 fail(errors, f"{label}[{index}] relicReplicaIds[{replica_index}] is not a list")
@@ -353,8 +246,8 @@ def main() -> int:
         craft_of = (row.get("craftOf") or "").strip()
         if craft_of and role != "covers" and (expansion, step.casefold(), craft_of.casefold()) not in products:
             fail(errors, f"{expansion}[{index}] craftOf {craft_of!r} is not a material in step {step!r}")
-        if "oneTime" in row and not isinstance(row["oneTime"], bool):
-            fail(errors, f"{expansion}[{index}] has non-boolean oneTime")
+        if bool(row.get("oneTime")) != bool(row.get("unlockQuest")):
+            fail(errors, f"{expansion}[{index}] needs both oneTime and unlockQuest, or neither")
 
         material_ids = row.get("materialIds") or []
         if not isinstance(material_ids, list) or not material_ids:
@@ -412,39 +305,9 @@ def main() -> int:
         if alias not in material_names:
             warnings.append(f"Alias key is not currently used by tracked materials: {alias}")
 
-    for expansion, costs in armor_costs.items():
-        if expansion not in expansions:
-            fail(errors, f"Armor costs use expansion not in manifest: {expansion}")
-        for index, cost in enumerate(costs):
-            if not (cost.get("set") or "").strip():
-                fail(errors, f"armor_costs {expansion}[{index}] has no set")
-            if not (cost.get("currency") or "").strip():
-                fail(errors, f"armor_costs {expansion}[{index}] has no currency")
-            if int(cost.get("allTotal") or 0) < 0:
-                fail(errors, f"armor_costs {expansion}[{index}] has negative allTotal")
-            per_piece = int(cost.get("perPiece") or 0)
-            set_total = int(cost.get("setTotal") or 0)
-            single_slot = set_total == per_piece
-            if not single_slot and set_total != per_piece * 5 and (set_total - 2 * per_piece) % 3 != 0:
-                fail(errors, f"armor_costs {expansion}[{index}] setTotal does not split into 2 body/legs + 3 other pieces")
-            if not single_slot and set_total - 2 * per_piece < 0:
-                fail(errors, f"armor_costs {expansion}[{index}] setTotal is below the body/legs cost")
-            currency_ids = cost.get("currencyIds") or []
-            link = ARMOR_COST_LINKS.get((cost.get("set") or "").strip())
-            if link is None:
-                fail(errors, f"armor_costs {expansion}[{index}] set {cost.get('set')!r} is not in ArmorCostCalculator.CostLinks")
-            else:
-                pieces = armor_tier_pieces.get((expansion, link[0], link[1]))
-                if pieces is None:
-                    fail(errors, f"armor_costs {expansion}[{index}] links to a missing armour tier {link[:2]}")
-                elif int(cost.get("allTotal") or 0) != int(cost.get("setTotal") or 0) * (pieces // 5):
-                    fail(errors, f"armor_costs {expansion}[{index}] allTotal is not setTotal x {pieces // 5} sets")
-            if not isinstance(currency_ids, list) or not currency_ids:
-                fail(errors, f"armor_costs {expansion}[{index}] has no currencyIds")
-            elif any(not isinstance(item_id, int) or item_id <= 0 for item_id in currency_ids):
-                fail(errors, f"armor_costs {expansion}[{index}] has invalid currencyIds entries")
-
-    errors.extend(check_recipes(extra, DATA / "_sheets" / "Recipe.csv", warnings))
+    armor_tiers = {tier.get("collectType") for line in relic_armor for armor_set in line.get("sets") or [] for tier in armor_set.get("tiers") or []}
+    for tier in armor_notes.keys() - armor_tiers:
+        fail(errors, f"armor_notes.json key is not an armor tier: {tier}")
 
     item_names, item_warning = load_item_names(args.item_csv)
     if item_warning:

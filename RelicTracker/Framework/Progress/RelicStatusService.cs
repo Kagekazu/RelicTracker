@@ -95,7 +95,7 @@ public sealed class RelicOwnership
 
     public bool IsInventoryStepDone(RelicLine line, int slotIndex, int tier)
     {
-        var jobs = line.EffectiveJobList;
+        var jobs = line.JobList;
         return slotIndex >= 0 && slotIndex < jobs.Count
                               && inventoryDone.Contains(ProgressKeys.Step(line.CollectType, jobs[slotIndex], tier));
     }
@@ -115,7 +115,7 @@ public sealed class RelicOwnership
             return false;
         }
 
-        var jobs = line.EffectiveJobList;
+        var jobs = line.JobList;
         return slotIndex >= 0 && slotIndex < jobs.Count
                               && manualDone.Contains(ProgressKeys.Step(line.CollectType, jobs[slotIndex], tier));
     }
@@ -162,7 +162,7 @@ public static class RelicStatusService
         HashSet<string> done = new(StringComparer.Ordinal);
         foreach (RelicLine line in catalog.Lines.Concat(catalog.UltimateLines))
         {
-            IReadOnlyList<string> jobs = line.EffectiveJobList;
+            IReadOnlyList<string> jobs = line.JobList;
             for (int slot = 0; slot < line.Jobs && slot < jobs.Count; slot++)
             {
                 for (int tier = 0; tier < line.TierCount; tier++)
@@ -179,6 +179,28 @@ public static class RelicStatusService
                     {
                         done.Add(ProgressKeys.Step(line.CollectType, jobs[slot], completedTier));
                     }
+                }
+            }
+        }
+
+        return done;
+    }
+
+    public static HashSet<string> BuildAchievementStepKeys(RelicCatalog catalog, Func<uint, bool> isComplete)
+    {
+        HashSet<string> done = new(StringComparer.Ordinal);
+        foreach (RelicLine line in catalog.Lines)
+        {
+            for (int index = 0; index < line.AchievementIds.Count; index++)
+            {
+                if (line.AchievementIds[index] == 0 || !isComplete(line.AchievementIds[index]))
+                {
+                    continue;
+                }
+
+                for (int tier = 0; tier <= index / line.Jobs; tier++)
+                {
+                    done.Add(ProgressKeys.Step(line.CollectType, line.JobList[index % line.Jobs], tier));
                 }
             }
         }

@@ -59,43 +59,62 @@ public class AuditFixTests
     }
 
     [Fact]
-    public void ShopOverlayRescalesTotalsForOneSlotAndWholeSetRows()
+    public void ArmorCostsComeFromShopPricesPerSlot()
     {
-        var apply = typeof(ArmorCostRow).Assembly.GetType("RelicTracker.Framework.ArmorShopResolver")!
-            .GetMethod("ApplyMaterial", BindingFlags.NonPublic | BindingFlags.Static)!;
+        var line = new ArmorLine
+        {
+            Sets =
+            [
+                new()
+                {
+                    Tiers =
+                    [
+                        new() { CollectType = "Bozjan Armor", Pieces = 35, PieceIds = [1, 2, 3, 4, 5] },
+                        new() { CollectType = "Augmented Law's Order", Pieces = 35, PieceIds = [11, 12, 13, 14, 15] },
+                    ],
+                },
+            ],
+        };
+        IEnumerable<(uint, string, uint)> Prices(uint id) => id switch
+        {
+            <= 5 => [(100, "Coin", id is 2 or 4 ? 28u : 14u)],
+            <= 15 => [(id + 10, "Token", 1)],
+            _ => [(id + 10, "Plating", 10)],
+        };
 
-        var head = new ArmorCostRow { Set = "Aug. Law's Order (Head)", Currency = "Plating", CurrencyIds = [32181], PerPiece = 10, SetTotal = 10, AllTotal = 70 };
-        apply.Invoke(null, [head, ((uint)32181, (uint)12, "Plating")]);
-        Assert.Equal((12, 12, 84), (head.PerPiece, head.SetTotal, head.AllTotal));
+        var costs = ArmorShopResolver.BuildCosts(line, Prices, new() { ["Bozjan Armor"] = new() { ["Coin"] = "Note" } });
 
-        var eurekan = new ArmorCostRow { Set = "Artifact (base)", Currency = "Crystal", CurrencyIds = [1], PerPiece = 50, SetTotal = 250, AllTotal = 3750 };
-        apply.Invoke(null, [eurekan, ((uint)1, (uint)60, "Crystal")]);
-        Assert.Equal((60, 300, 4500), (eurekan.PerPiece, eurekan.SetTotal, eurekan.AllTotal));
-
-        var split = new ArmorCostRow { Set = "Elemental +1", Currency = "Crystal", CurrencyIds = [1], PerPiece = 50, SetTotal = 190, AllTotal = 1330 };
-        apply.Invoke(null, [split, ((uint)1, (uint)100, "Crystal")]);
-        Assert.Equal((50, 190, 1330), (split.PerPiece, split.SetTotal, split.AllTotal));
+        Assert.Equal(new uint[] { 14, 28, 14, 28, 14 }, costs[0].SlotPrices);
+        Assert.Equal((686u, "Note"), (costs[0].AllTotal, costs[0].Note));
+        Assert.Equal(6, costs.Count);
+        Assert.All(costs.Skip(1), cost => Assert.Equal(("Plating", 70u), (cost.Currency, cost.AllTotal)));
     }
 
     [Fact]
-    public void EveryBundledArmorCostLinksToATierAndAddsUpToItsTotal()
+    public void FinishedUnlockQuestDropsItsMaterials()
     {
-        var catalog = Catalog();
-        var costs = JsonSerializer.Deserialize<Dictionary<string, List<ArmorCostRow>>>(File.ReadAllText(RepoFile("data", "extracted", "armor_costs.json")))!;
-        foreach ((string expansion, var rows) in costs)
+        var line = WeaponLine();
+        var sheet = Sheet("ARR", new ExpansionMaterialRow
         {
-            foreach (var row in rows)
-            {
-                Assert.True(
-                    ArmorCostCalculator.TryResolveCostTarget(expansion, row.Set, catalog, out _, out var set, out int tierIndex, out int? slot),
-                    $"{expansion} {row.Set} has no armour tier");
-                int pieces = set.Tiers[tierIndex].Pieces;
-                uint total = slot is not null
-                    ? (uint)(row.PerPiece * pieces / ArmorCostCalculator.PiecesPerSet)
-                    : (uint)Enumerable.Range(0, pieces).Sum(piece => ArmorCostCalculator.PieceCost(row, piece % ArmorCostCalculator.PiecesPerSet));
-                Assert.True(total == (uint)row.AllTotal, $"{expansion} {row.Set}: pieces add up to {total}, row says {row.AllTotal}");
-            }
-        }
+            Step = "Relic", Material = "Axle", MaterialIds = [0], PerUnit = 30, Jobs = [true, true], OneTime = true, UnlockQuest = 7,
+        });
+
+        Assert.Equal(30u, Assert.Single(Build("ARR", sheet, line, _ => 0u, quest => quest == 8)).Need);
+        Assert.Empty(Build("ARR", sheet, line, _ => 0u, quest => quest == 7));
+    }
+
+    [Fact]
+    public void AchievementCompletesItsStepAndEarlierOnes()
+    {
+        var catalog = new RelicCatalog();
+        Set(catalog, nameof(RelicCatalog.Lines), new List<RelicLine>
+        {
+            new() { CollectType = "Test Weapons", Jobs = 2, TierCount = 3, JobList = ["PLD", "WAR"], AchievementIds = [0, 0, 50, 51, 0, 0] },
+        });
+
+        Assert.Equal(
+            new[] { "Test Weapons|WAR|0", "Test Weapons|WAR|1" },
+            RelicStatusService.BuildAchievementStepKeys(catalog, id => id == 51).Order());
     }
 
     [Fact]
@@ -114,8 +133,10 @@ public class AuditFixTests
             tier => Assert.Contains($"{tier.CollectType}|7", done));
         Assert.DoesNotContain("Phantom Vision|8", done);
 
-        var fixative = new ArmorCostRow { Set = "Arcanaut's +2", Currency = "X-Fixative", CurrencyIds = [1], PerPiece = 6, SetTotal = 30, AllTotal = 210 };
-        Assert.Equal(6u, ArmorCostCalculator.ArmorPieceCredit("DT", fixative, catalog, lookup));
+        var fixative = new ArmorCostRow { CollectType = "Arcanaut's Armor +2", CurrencyId = 1, Currency = "X-Fixative", Sets = 7 };
+        Array.Fill(fixative.SlotPrices, 6u);
+        var arcanauts = line.Sets.Single(set => set.Name == ArmorCostCalculator.ArcanautsSet);
+        Assert.Equal(6u, ArmorCostCalculator.ArmorPieceCredit(line, arcanauts, arcanauts.Tiers[2], fixative, lookup));
     }
 
     [Fact]
@@ -152,7 +173,8 @@ public class AuditFixTests
         Assert.Equal(2, new RelicLine { TierCount = 2, Steps = ["Base", "Anemos"] }.EffectiveTierCount(hidePhyseos: true));
     }
 
-    private static List<ShoppingMaterialRow> Build(string expansion, ExpansionSheet sheet, RelicLine line, Func<uint, uint> owned)
+    private static List<ShoppingMaterialRow> Build(string expansion, ExpansionSheet sheet, RelicLine line, Func<uint, uint> owned,
+        Func<uint, bool>? isQuestDone = null)
     {
         var catalog = new RelicCatalog();
         Set(catalog, nameof(RelicCatalog.Lines), new List<RelicLine> { line });
@@ -162,7 +184,7 @@ public class AuditFixTests
             .GroupBy(row => row.Material!)
             .ToDictionary(group => group.Key, group => (IReadOnlyList<uint>)group.First().MaterialIds, StringComparer.OrdinalIgnoreCase);
         return ShoppingListBuilder.Build(expansion, sheet, RelicStatusService.Build(ownership, catalog), ownership, owned,
-            new Dictionary<string, string>(), ids);
+            new Dictionary<string, string>(), ids, isQuestDone: isQuestDone);
     }
 
     private static RelicLine WeaponLine() => new()

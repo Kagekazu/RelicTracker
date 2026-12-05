@@ -62,7 +62,7 @@ public sealed partial class PluginUI
             bool wholeExpansion = Matches(title, query) || Matches(expansion, query);
             var lines = statuses.Where(status => status.Line.Expansion == expansion
                 && (wholeExpansion || Matches(status.Line.CollectType, query)
-                    || status.Line.EffectiveJobList.Any(job => Matches(job, query)))).ToArray();
+                    || status.Line.JobList.Any(job => Matches(job, query)))).ToArray();
             var armors = catalog.ArmorLinesFor(expansion).Where(armor => wholeExpansion
                 || Matches(armor.LineName, query) || armor.Sets.Any(set => Matches(set.Name, query))).ToArray();
 

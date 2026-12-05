@@ -1344,7 +1344,7 @@
     },
     {
       "step": "Supra",
-      "material": "Table Salt",
+      "material": "Rock Salt",
       "perUnit": 1,
       "jobs": [
         false,
@@ -1361,11 +1361,10 @@
       ],
       "craftOf": "Spicy Tomato Relish",
       "materialIds": [
-        4847
+        5518
       ],
-      "obtain": "buy",
-      "obtainVia": "Gil",
-      "craftable": true
+      "obtain": "gather",
+      "buyAlternative": "Gil"
     },
     {
       "step": "Supra",
@@ -1700,6 +1699,55 @@
     },
     {
       "step": "Lucis",
+      "material": "Clear Fluorite",
+      "perUnit": 15,
+      "jobs": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "craftOf": "Fluorite Lens",
+      "materialIds": [
+        10115
+      ],
+      "obtain": "buy",
+      "obtainVia": "GC seals",
+      "buyAlternative": "Hunt seals"
+    },
+    {
+      "step": "Lucis",
+      "material": "Emery",
+      "perUnit": 5,
+      "jobs": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "craftOf": "Fluorite Lens",
+      "materialIds": [
+        7601
+      ],
+      "obtain": "buy",
+      "obtainVia": "GC seals"
+    },
+    {
+      "step": "Lucis",
       "material": "Basilisk Whetstone",
       "perUnit": 5,
       "jobs": [
@@ -1791,55 +1839,6 @@
         5231
       ],
       "obtain": "gather"
-    },
-    {
-      "step": "Lucis",
-      "material": "Clear Fluorite",
-      "perUnit": 15,
-      "jobs": [
-        false,
-        false,
-        false,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "craftOf": "Fluorite Lens",
-      "materialIds": [
-        10115
-      ],
-      "obtain": "buy",
-      "obtainVia": "GC seals",
-      "buyAlternative": "Hunt seals"
-    },
-    {
-      "step": "Lucis",
-      "material": "Emery",
-      "perUnit": 5,
-      "jobs": [
-        false,
-        false,
-        false,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "craftOf": "Fluorite Lens",
-      "materialIds": [
-        7601
-      ],
-      "obtain": "buy",
-      "obtainVia": "GC seals"
     },
     {
       "step": "Lucis",
@@ -1961,6 +1960,55 @@
     },
     {
       "step": "Lucis",
+      "material": "Camel Hair",
+      "perUnit": 15,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "craftOf": "Camlet",
+      "materialIds": [
+        10117
+      ],
+      "obtain": "buy",
+      "obtainVia": "GC seals",
+      "buyAlternative": "Hunt seals"
+    },
+    {
+      "step": "Lucis",
+      "material": "Cashmere Fleece",
+      "perUnit": 5,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "craftOf": "Camlet",
+      "materialIds": [
+        7600
+      ],
+      "obtain": "buy",
+      "obtainVia": "GC seals"
+    },
+    {
+      "step": "Lucis",
       "material": "Diluted Vitriol",
       "perUnit": 5,
       "jobs": [
@@ -2030,55 +2078,6 @@
       ],
       "obtain": "buy",
       "obtainVia": "Gil"
-    },
-    {
-      "step": "Lucis",
-      "material": "Camel Hair",
-      "perUnit": 15,
-      "jobs": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "craftOf": "Camlet",
-      "materialIds": [
-        10117
-      ],
-      "obtain": "buy",
-      "obtainVia": "GC seals",
-      "buyAlternative": "Hunt seals"
-    },
-    {
-      "step": "Lucis",
-      "material": "Cashmere Fleece",
-      "perUnit": 5,
-      "jobs": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "craftOf": "Camlet",
-      "materialIds": [
-        7600
-      ],
-      "obtain": "buy",
-      "obtainVia": "GC seals"
     },
     {
       "step": "Lucis",
@@ -9528,29 +9527,6 @@
     },
     {
       "step": "Chora-Zoi's",
-      "material": "Underground Spring Water",
-      "perUnit": 30,
-      "jobs": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        false,
-        false,
-        false,
-        false
-      ],
-      "craftOf": "Growth Formula Kappa",
-      "materialIds": [
-        27782
-      ],
-      "obtain": "gather"
-    },
-    {
-      "step": "Chora-Zoi's",
       "material": "Hoptrap Leaf",
       "perUnit": 60,
       "jobs": [
@@ -9596,6 +9572,29 @@
       ],
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
+    },
+    {
+      "step": "Chora-Zoi's",
+      "material": "Underground Spring Water",
+      "perUnit": 30,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "craftOf": "Growth Formula Kappa",
+      "materialIds": [
+        27782
+      ],
+      "obtain": "gather"
     },
     {
       "step": "Chora-Zoi's",
@@ -11346,29 +11345,6 @@
     },
     {
       "step": "Brilliant",
-      "material": "Underground Spring Water",
-      "perUnit": 60,
-      "jobs": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        false,
-        false,
-        false,
-        false
-      ],
-      "craftOf": "Growth Formula Kappa",
-      "materialIds": [
-        27782
-      ],
-      "obtain": "gather"
-    },
-    {
-      "step": "Brilliant",
       "material": "Hoptrap Leaf",
       "perUnit": 120,
       "jobs": [
@@ -11414,6 +11390,29 @@
       ],
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
+    },
+    {
+      "step": "Brilliant",
+      "material": "Underground Spring Water",
+      "perUnit": 60,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "craftOf": "Growth Formula Kappa",
+      "materialIds": [
+        27782
+      ],
+      "obtain": "gather"
     },
     {
       "step": "Brilliant",
@@ -17047,7 +17046,8 @@
       "materialIds": [
         32957
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 69575
     },
     {
       "step": "Augmented Law's Order",
@@ -17076,7 +17076,8 @@
       "materialIds": [
         32958
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 69575
     },
     {
       "step": "Blade's",
@@ -17105,7 +17106,8 @@
       "materialIds": [
         33757
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 69633
     },
     {
       "step": "Blade's",
@@ -17134,7 +17136,8 @@
       "materialIds": [
         33758
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 69633
     },
     {
       "step": "Blade's",
@@ -17163,7 +17166,8 @@
       "materialIds": [
         33759
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 69634
     },
     {
       "step": "Blade's",
@@ -17192,7 +17196,8 @@
       "materialIds": [
         33760
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 69634
     },
     {
       "step": "Blade's",
@@ -17221,7 +17226,8 @@
       "materialIds": [
         33763
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 69635
     },
     {
       "step": "Blade's",
@@ -17250,7 +17256,8 @@
       "materialIds": [
         33764
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 69635
     }
   ],
   "EW": [
@@ -17543,7 +17550,8 @@
       "materialIds": [
         47744
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 70855
     },
     {
       "step": "Penumbrae",
@@ -17576,7 +17584,8 @@
       "materialIds": [
         47745
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 70855
     },
     {
       "step": "Penumbrae",
@@ -17609,7 +17618,8 @@
       "materialIds": [
         47746
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 70855
     },
     {
       "step": "Penumbrae",
@@ -17642,7 +17652,8 @@
       "materialIds": [
         47747
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 70855
     },
     {
       "step": "Penumbrae",
@@ -17675,7 +17686,8 @@
       "materialIds": [
         47748
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 70855
     },
     {
       "step": "Penumbrae",
@@ -17708,7 +17720,8 @@
       "materialIds": [
         47749
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 70855
     },
     {
       "step": "Umbrae",
@@ -17743,7 +17756,8 @@
       ],
       "obtain": "buy",
       "obtainVia": "Gil",
-      "buyAlternativeQuest": 70856
+      "buyAlternativeQuest": 70856,
+      "unlockQuest": 70916
     },
     {
       "step": "Umbrae",
@@ -17777,7 +17791,8 @@
         46852
       ],
       "obtain": "buy",
-      "obtainVia": "Bicolor Gemstones"
+      "obtainVia": "Bicolor Gemstones",
+      "unlockQuest": 70916
     },
     {
       "step": "Umbrae",
@@ -17810,7 +17825,8 @@
       "materialIds": [
         46855
       ],
-      "obtain": "craft"
+      "obtain": "craft",
+      "unlockQuest": 70916
     },
     {
       "step": "Umbrae",
@@ -17843,7 +17859,8 @@
       "materialIds": [
         46856
       ],
-      "obtain": "craft"
+      "obtain": "craft",
+      "unlockQuest": 70916
     },
     {
       "step": "Umbrae",
@@ -17876,7 +17893,8 @@
       "materialIds": [
         46857
       ],
-      "obtain": "craft"
+      "obtain": "craft",
+      "unlockQuest": 70916
     },
     {
       "step": "Obscurum",
@@ -17911,7 +17929,8 @@
       ],
       "obtain": "buy",
       "obtainVia": "Gil",
-      "buyAlternativeQuest": 70918
+      "buyAlternativeQuest": 70918,
+      "unlockQuest": 70990
     },
     {
       "step": "Obscurum",
@@ -17944,7 +17963,8 @@
       "materialIds": [
         50056
       ],
-      "obtain": "craft"
+      "obtain": "craft",
+      "unlockQuest": 70990
     },
     {
       "step": "Obscurum",
@@ -17977,7 +17997,8 @@
       "materialIds": [
         50055
       ],
-      "obtain": "craft"
+      "obtain": "craft",
+      "unlockQuest": 70990
     },
     {
       "step": "Obscurum",
@@ -18010,7 +18031,8 @@
       "materialIds": [
         50057
       ],
-      "obtain": "craft"
+      "obtain": "craft",
+      "unlockQuest": 70990
     },
     {
       "step": "Obscurum",
@@ -18043,7 +18065,8 @@
       "materialIds": [
         50059
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 70991
     },
     {
       "step": "Eclipticum",
@@ -18078,7 +18101,8 @@
       ],
       "obtain": "buy",
       "obtainVia": "Gil",
-      "buyAlternativeQuest": 70992
+      "buyAlternativeQuest": 70992,
+      "unlockQuest": 71038
     },
     {
       "step": "Eclipticum",
@@ -18111,7 +18135,8 @@
       "materialIds": [
         50971
       ],
-      "obtain": "craft"
+      "obtain": "craft",
+      "unlockQuest": 71038
     },
     {
       "step": "Eclipticum",
@@ -18144,7 +18169,8 @@
       "materialIds": [
         50972
       ],
-      "obtain": "craft"
+      "obtain": "craft",
+      "unlockQuest": 71038
     },
     {
       "step": "Eclipticum",
@@ -18177,7 +18203,8 @@
       "materialIds": [
         50973
       ],
-      "obtain": "craft"
+      "obtain": "craft",
+      "unlockQuest": 71038
     },
     {
       "step": "Eclipticum",
@@ -18210,7 +18237,8 @@
       "materialIds": [
         50974
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 71039
     },
     {
       "step": "Eclipticum",
@@ -18243,7 +18271,8 @@
       "materialIds": [
         50975
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 71039
     },
     {
       "step": "Eclipticum",
@@ -18276,7 +18305,8 @@
       "materialIds": [
         50976
       ],
-      "obtain": "content"
+      "obtain": "content",
+      "unlockQuest": 71039
     }
   ]
 }

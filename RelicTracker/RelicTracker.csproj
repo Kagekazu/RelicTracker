@@ -2,7 +2,7 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
     <PropertyGroup>
         <Authors>Kagekazu</Authors>
-        <Version>2.0.0.0</Version>
+        <Version>2.0.0.1</Version>
     </PropertyGroup>
 
     <PropertyGroup>
@@ -53,7 +53,7 @@
         <None Include="..\data\extracted\material_sources.json" Link="Data\material_sources.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
-        <None Include="..\data\extracted\armor_costs.json" Link="Data\armor_costs.json">
+        <None Include="..\data\extracted\armor_notes.json" Link="Data\armor_notes.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
         <None Include="..\data\extracted\tool_extra_materials.json" Link="Data\tool_extra_materials.json">

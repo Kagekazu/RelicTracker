@@ -1,6 +1,4 @@
 using System.Reflection;
-using System.Runtime.CompilerServices;
-using System.Text.Json;
 using RelicTracker.Framework;
 using Xunit;
 
@@ -16,41 +14,6 @@ public class RelicLogicTests
         // Changing these strings makes every player's saved progress unreadable.
         Assert.Equal("Zodiac|PLD|2", ProgressKeys.Step("Zodiac", "PLD", 2));
         Assert.Equal("Bozjan Armor|7", ProgressKeys.ArmorPiece("Bozjan Armor", 7));
-    }
-
-    [Fact]
-    public void BundledArmorCostsGiveSanePerPieceCosts()
-    {
-        var costs = JsonSerializer.Deserialize<Dictionary<string, List<ArmorCostRow>>>(
-            File.ReadAllText(RepoFile("data", "extracted", "armor_costs.json")))!;
-        Assert.NotEmpty(costs);
-        foreach (var row in costs.Values.SelectMany(rows => rows))
-        {
-            var perSlot = Enumerable.Range(0, ArmorCostCalculator.PiecesPerSet)
-                .Select(slot => ArmorCostCalculator.PieceCost(row, slot))
-                .ToArray();
-            Assert.All(perSlot, cost => Assert.InRange(cost, 1u, (uint)row.SetTotal));
-            if (row.SetTotal != row.PerPiece)
-            {
-                Assert.Equal((uint)row.SetTotal, (uint)perSlot.Sum(cost => cost));
-            }
-        }
-    }
-
-    [Fact]
-    public void SingleSlotArmorRowCostsItsOwnPrice()
-    {
-        var row = new ArmorCostRow { Set = "Aug. Law's Order (Head)", PerPiece = 10, SetTotal = 10 };
-        Assert.Equal(10u, ArmorCostCalculator.PieceCost(row, 0));
-        Assert.False(ArmorCostCalculator.HasSplitSlotCost(row));
-    }
-
-    [Fact]
-    public void SplitArmorRowChargesBodyAndLegsMore()
-    {
-        var row = new ArmorCostRow { Set = "Elemental +1", PerPiece = 50, SetTotal = 190 };
-        Assert.Equal(new uint[] { 30, 50, 30, 50, 30 },
-            Enumerable.Range(0, 5).Select(slot => ArmorCostCalculator.PieceCost(row, slot)));
     }
 
     [Theory]
@@ -157,7 +120,4 @@ public class RelicLogicTests
 
     private static RelicOwnership Owning(params string[] stepKeys) =>
         new(FfxivCollectSnapshot.Empty, inventoryDone: new HashSet<string>(stepKeys, StringComparer.Ordinal));
-
-    private static string RepoFile(string a, string b, string c, [CallerFilePath] string self = "") =>
-        Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(self))!, a, b, c);
 }

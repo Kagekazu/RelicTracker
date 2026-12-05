@@ -65,6 +65,9 @@ public sealed class ExpansionMaterialRow
     [JsonPropertyName("oneTime")]
     public bool OneTime { get; set; }
 
+    [JsonPropertyName("unlockQuest")]
+    public uint UnlockQuest { get; set; }
+
     // Has a recipe although it's usually obtained another way (bought Anima crafts).
     [JsonPropertyName("craftable")]
     public bool Craftable { get; set; }
@@ -109,26 +112,19 @@ public sealed class ExpansionSheet
 
 public sealed class ArmorCostRow
 {
-    [JsonPropertyName("set")]
-    public string Set { get; set; } = string.Empty;
+    public required string CollectType { get; init; }
 
-    [JsonPropertyName("currency")]
-    public string Currency { get; set; } = string.Empty;
+    public required uint CurrencyId { get; init; }
 
-    [JsonPropertyName("currencyIds")]
-    public List<uint> CurrencyIds { get; set; } = [];
+    public required string Currency { get; init; }
 
-    [JsonPropertyName("perPiece")]
-    public int PerPiece { get; set; }
+    public required int Sets { get; init; }
 
-    [JsonPropertyName("setTotal")]
-    public int SetTotal { get; set; }
+    public string? Note { get; init; }
 
-    [JsonPropertyName("allTotal")]
-    public int AllTotal { get; set; }
+    public uint[] SlotPrices { get; } = new uint[ArmorCostCalculator.PiecesPerSet];
 
-    [JsonPropertyName("note")]
-    public string? Note { get; set; }
+    public uint AllTotal => (uint)(SlotPrices.Sum(price => price) * Sets);
 }
 
 internal sealed class FlexibleDoubleJsonConverter : JsonConverter<double?>
@@ -183,7 +179,7 @@ public sealed class RelicDataService
     public Dictionary<string, IReadOnlyList<uint>> MaterialIdsByName { get; private set; } =
         new(StringComparer.OrdinalIgnoreCase);
 
-    public Dictionary<string, List<ArmorCostRow>> ArmorCosts { get; private set; } = new(StringComparer.Ordinal);
+    public Dictionary<string, List<ArmorCostRow>> ArmorCosts { get; } = new(StringComparer.Ordinal);
 
     public void Load()
     {
@@ -191,8 +187,6 @@ public sealed class RelicDataService
         MaterialSources = new(
             BundledData.ReadJson<Dictionary<string, string>>("material_sources.json", JsonOptions) ?? [],
             StringComparer.OrdinalIgnoreCase);
-        ArmorCosts = BundledData.ReadJson<Dictionary<string, List<ArmorCostRow>>>("armor_costs.json", JsonOptions)
-                     ?? new(StringComparer.Ordinal);
         LoadMaterials();
         BuildMaterialIdIndex();
         Svc.Log.Information(

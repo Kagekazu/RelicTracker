@@ -394,7 +394,7 @@ public sealed partial class PluginUI
             drewPiece = true;
             uint itemId = index < tier.PieceIds.Count ? tier.PieceIds[index] : 0;
             string name = ItemDisplayNames.Resolve(itemId, $"Piece {index % ArmorCostCalculator.PiecesPerSet + 1}");
-            string cost = ArmorPieceCostLabel(armor, set, tier, index);
+            string cost = ArmorPieceCostLabel(armor, tier, index);
             using var id = ImRaii.PushId(index);
             using var detail = DrawMaterialTask(itemId, name, owned ? "Owned" : "Missing", owned ? string.Empty : cost, owned);
             if (!detail || owned || exchangeTier is null || index >= exchangeTier.PieceIds.Count)
@@ -447,15 +447,11 @@ public sealed partial class PluginUI
 
     private static bool IsJobArmorSet(ArmorSet set) => set.Name == "Eurekan";
 
-    private int? DefaultArmorGroup(ArmorSet set)
+    private static int? DefaultArmorGroup(ArmorSet set)
     {
-        string? job = Svc.PlayerState.ClassJob.ValueNullable?.Abbreviation.ToString();
-        if (!IsJobArmorSet(set))
-        {
-            return ArmorRoleForJob(job);
-        }
-
-        int index = Array.IndexOf(ArmorGroups(set), job);
+        string? job = EnglishJobs.Current;
+        int index = set.Tiers[0].PieceIds.Chunk(ArmorCostCalculator.PiecesPerSet).ToList()
+            .FindIndex(pieces => EnglishJobs.ForItem(pieces[0]).Contains(job));
         return index >= 0 ? index : null;
     }
 
@@ -468,26 +464,12 @@ public sealed partial class PluginUI
         if (!jobArmorGroups.TryGetValue(set, out var groups))
         {
             groups = set.Tiers[0].PieceIds.Chunk(ArmorCostCalculator.PiecesPerSet)
-                .Select((pieces, index) => ClassJobEquipResolver.TryResolveEquipJobByItemId(pieces[0], out var job)
-                    ? job : $"Job set {index + 1}")
+                .Select((pieces, index) => EnglishJobs.ForItem(pieces[0]).FirstOrDefault() ?? $"Job set {index + 1}")
                 .ToArray();
             jobArmorGroups[set] = groups;
         }
         return groups;
     }
-
-    private static int? ArmorRoleForJob(string? job) =>
-        job switch
-        {
-            "PLD" or "WAR" or "DRK" or "GNB" => 0,
-            "DRG" or "RPR" => 1,
-            "MNK" or "SAM" => 2,
-            "BRD" or "MCH" or "DNC" => 3,
-            "NIN" or "VPR" => 4,
-            "WHM" or "SCH" or "AST" or "SGE" => 5,
-            "BLM" or "SMN" or "RDM" or "PCT" or "BLU" => 6,
-            _ => null,
-        };
 
     private static int DrawUpgradeTierRow(IReadOnlyList<UpgradeTier> tiers, int selected)
     {

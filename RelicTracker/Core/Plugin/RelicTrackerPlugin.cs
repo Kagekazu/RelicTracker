@@ -37,7 +37,7 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         relicData.Load();
         relicCatalog.Load();
         cancellationToken.ThrowIfCancellationRequested();
-        relicCatalog.ResolveJobs();
+        relicCatalog.LinkCosmicStages();
         ArmorShopResolver.Apply(relicData, relicCatalog);
         cancellationToken.ThrowIfCancellationRequested();
 

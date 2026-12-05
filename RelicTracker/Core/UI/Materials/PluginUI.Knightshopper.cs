@@ -253,8 +253,10 @@ public sealed partial class PluginUI
     }
 
     private static bool VendorAlternativeUnlocked(ShoppingMaterialRow row) =>
-        row.BuyAlternativeQuest == 0
-        || (CharacterScope.CurrentContentId != 0 && QuestManager.IsQuestComplete(row.BuyAlternativeQuest));
+        row.BuyAlternativeQuest == 0 || IsQuestDone(row.BuyAlternativeQuest);
+
+    private static bool IsQuestDone(uint questId) =>
+        questId != 0 && CharacterScope.CurrentContentId != 0 && QuestManager.IsQuestComplete(questId);
 
     private void StartKnightshopper(KnightshopperCurrency currency, IReadOnlyList<KnightshopperPurchase> items)
     {
@@ -287,7 +289,7 @@ public sealed partial class PluginUI
 
         return tier.Label == "Base"
             ? PhantomBasePiecePurchases(tier, missing)
-            : PhantomUpgradeMaterialPurchases(armor, set, tier, missing, ownedLookup);
+            : PhantomUpgradeMaterialPurchases(armor, tier, missing, ownedLookup);
     }
 
     private void DrawPhantomArmorShoppingButton(ArmorSet set, ArmorTier tier, IReadOnlyList<KnightshopperPurchase> purchases)
@@ -311,7 +313,7 @@ public sealed partial class PluginUI
     ];
 
     private List<KnightshopperPurchase> PhantomUpgradeMaterialPurchases(
-        ArmorLine armor, ArmorSet set, ArmorTier tier, IReadOnlyList<int> missing, Func<uint, uint> ownedLookup)
+        ArmorLine armor, ArmorTier tier, IReadOnlyList<int> missing, Func<uint, uint> ownedLookup)
     {
         if (!data.ArmorCosts.TryGetValue(armor.Expansion, out var costs))
         {
@@ -321,16 +323,16 @@ public sealed partial class PluginUI
         List<KnightshopperPurchase> purchases = [];
         foreach (var cost in costs)
         {
-            uint itemId = cost.CurrencyIds.FirstOrDefault();
+            uint itemId = cost.CurrencyId;
             // These materials have direct offers for Knightshopper's supported Occult Crescent currencies.
             if (itemId is not (47864 or 47865 or 51978)
-                || !ArmorCostCalculator.CostAppliesTo(cost, set.Name, tier, null))
+                || cost.CollectType != tier.CollectType)
             {
                 continue;
             }
 
             uint need = missing.Aggregate(0u, (sum, piece) =>
-                sum + ArmorCostCalculator.PieceCost(cost, piece % ArmorCostCalculator.PiecesPerSet));
+                sum + cost.SlotPrices[piece % ArmorCostCalculator.PiecesPerSet]);
             uint owned = ownedLookup(itemId);
             if (owned < need)
             {

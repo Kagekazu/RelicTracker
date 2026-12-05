@@ -62,7 +62,8 @@ public static class ShoppingListBuilder
         IReadOnlyDictionary<string, string> sources,
         IReadOnlyDictionary<string, IReadOnlyList<uint>> materialIdsByName,
         string? lineFilter = null,
-        IReadOnlyDictionary<string, string>? lucisFirstJobs = null)
+        IReadOnlyDictionary<string, string>? lucisFirstJobs = null,
+        Func<uint, bool>? isQuestDone = null)
     {
         var isTools = ExpansionNames.IsTools(expansionId);
 
@@ -197,7 +198,7 @@ public static class ShoppingListBuilder
 
             // One-time unlocks are needed once, and only until any job has reached the step.
             var need = row.OneTime
-                ? (jobsNeeding > 0 && info.Status.ReachedPerStep[info.Tier] == 0 ? perUnit : 0)
+                ? (jobsNeeding > 0 && info.Status.ReachedPerStep[info.Tier] == 0 && isQuestDone?.Invoke(row.UnlockQuest) != true ? perUnit : 0)
                 : perUnit * (uint)jobsNeeding;
             var craftOf = row.CraftOf?.Trim();
             if (isTools && need > 0 && !string.IsNullOrEmpty(craftOf)
@@ -283,7 +284,7 @@ public static class ShoppingListBuilder
                     continue;
                 }
 
-                var name = ItemDisplayNames.Label([toolId], $"{line.EffectiveJobList[slot]} Lucis tool");
+                var name = ItemDisplayNames.Label([toolId], $"{line.JobList[slot]} Lucis tool");
                 result.Add(new()
                 {
                     Step = step,

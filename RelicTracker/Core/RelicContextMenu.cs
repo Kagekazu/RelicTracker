@@ -90,20 +90,11 @@ public sealed class RelicItemNavigationIndex
         {
             foreach (ArmorCostRow cost in costs)
             {
-                if (cost.CurrencyIds.Count == 0)
-                {
-                    continue;
-                }
-
-                var target = new RelicItemTarget(
+                Add(cost.CurrencyId, new RelicItemTarget(
                     RelicTrackerDestinationTab.Tracker,
                     expansionId,
                     $"Open Materials - {ExpansionNames.LongName(expansionId)}",
-                    Search: cost.Currency);
-                foreach (uint itemId in cost.CurrencyIds)
-                {
-                    Add(itemId, target);
-                }
+                    Search: cost.Currency));
             }
         }
     }
@@ -138,7 +129,7 @@ public sealed class RelicItemNavigationIndex
     {
         foreach (RelicLine line in catalog.Lines)
         {
-            IReadOnlyList<string> jobs = line.EffectiveJobList;
+            IReadOnlyList<string> jobs = line.JobList;
             for (int slot = 0; slot < line.Jobs; slot++)
             {
                 string? job = slot < jobs.Count ? jobs[slot] : null;
