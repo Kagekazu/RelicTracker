@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NoUpgradesAvailable" xml:space="preserve">
+    <value>No upgrades available.</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="NextUpgrade" xml:space="preserve">
+    <value>Next upgrade</value>
+  </data>
+  <data name="LaterUpgrade" xml:space="preserve">
+    <value>Later upgrade</value>
+  </data>
+  <data name="StepAndJob" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="UpgradeComplete" xml:space="preserve">
+    <value>Upgrade complete</value>
+  </data>
+  <data name="MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter" xml:space="preserve">
+    <value>MogVault is off. Counts only include items on this character.</value>
+  </data>
+  <data name="UnlockOnce" xml:space="preserve">
+    <value>Unlock once</value>
+  </data>
+  <data name="GetMaterials" xml:space="preserve">
+    <value>Get materials</value>
+  </data>
+  <data name="MaterialsReady" xml:space="preserve">
+    <value>Materials ready</value>
+  </data>
+  <data name="TurnIn" xml:space="preserve">
+    <value>Turn in</value>
+  </data>
+  <data name="Arcanite" xml:space="preserve">
+    <value>Arcanite</value>
+  </data>
+  <data name="BringItemToDodokkuli" xml:space="preserve">
+    <value>Bring the {0} to Dodokkuli in Phantom Village.</value>
+  </data>
+  <data name="BringItemAndWeaponToDodokkuli" xml:space="preserve">
+    <value>Bring the {0} and your {1} weapon to Dodokkuli in Phantom Village.</value>
+  </data>
+  <data name="ThePreviousUpgradeIsStillIncomplete" xml:space="preserve">
+    <value>The previous upgrade is still incomplete.</value>
+  </data>
+  <data name="CountNeeded" xml:space="preserve">
+    <value>{0:N0} needed</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="InBags" xml:space="preserve">
+    <value>In bags</value>
+  </data>
+  <data name="CountLeft" xml:space="preserve">
+    <value>{0:N0} left</value>
+  </data>
+  <data name="Precraft" xml:space="preserve">
+    <value>Precraft</value>
+  </data>
+  <data name="Scrips" xml:space="preserve">
+    <value>Scrips</value>
+  </data>
+  <data name="NeedHave" xml:space="preserve">
+    <value>Need {0:N0} · Have {1:N0}</value>
+  </data>
+  <data name="NeedInventoryCountUnavailable" xml:space="preserve">
+    <value>Need {0:N0} · Inventory count unavailable</value>
+  </data>
+  <data name="CoveredByQuestRewards" xml:space="preserve">
+    <value>Covered by quest rewards {0:N0}</value>
+  </data>
+  <data name="NoArmorSetsAvailable" xml:space="preserve">
+    <value>No armor sets available.</value>
+  </data>
+  <data name="AllJobs" xml:space="preserve">
+    <value>All jobs</value>
+  </data>
+  <data name="AllRoles" xml:space="preserve">
+    <value>All roles</value>
+  </data>
+  <data name="ShowOwned" xml:space="preserve">
+    <value>Show owned</value>
+  </data>
+  <data name="OwnedTotalNext" xml:space="preserve">
+    <value>{0}/{1} · Next</value>
+  </data>
+  <data name="OwnedTotalPieces" xml:space="preserve">
+    <value>{0}/{1} pieces</value>
+  </data>
+  <data name="EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn" xml:space="preserve">
+    <value>Enable MogVault or link FFXIV Collect in Setup to see which pieces you own.</value>
+  </data>
+  <data name="Pieces" xml:space="preserve">
+    <value>Pieces</value>
+  </data>
+  <data name="MissingPieces" xml:space="preserve">
+    <value>Missing pieces</value>
+  </data>
+  <data name="SetNumber" xml:space="preserve">
+    <value>Set {0}</value>
+  </data>
+  <data name="Owned" xml:space="preserve">
+    <value>Owned</value>
+  </data>
+  <data name="Missing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="TheMatchingArcanautsPiece" xml:space="preserve">
+    <value>the matching Arcanaut&apos;s piece</value>
+  </data>
+  <data name="OrExchangeItemAtTheNorthHornArmorer" xml:space="preserve">
+    <value>Or exchange {0} at the North Horn armorer.</value>
+  </data>
+  <data name="EveryPieceInThisSelectionIsOwned" xml:space="preserve">
+    <value>Every piece in this selection is owned.</value>
+  </data>
+  <data name="QuestDetails" xml:space="preserve">
+    <value>Quest details</value>
+  </data>
+  <data name="Fending" xml:space="preserve">
+    <value>Fending</value>
+  </data>
+  <data name="Maiming" xml:space="preserve">
+    <value>Maiming</value>
+  </data>
+  <data name="Striking" xml:space="preserve">
+    <value>Striking</value>
+  </data>
+  <data name="Aiming" xml:space="preserve">
+    <value>Aiming</value>
+  </data>
+  <data name="Scouting" xml:space="preserve">
+    <value>Scouting</value>
+  </data>
+  <data name="Healing" xml:space="preserve">
+    <value>Healing</value>
+  </data>
+  <data name="Casting" xml:space="preserve">
+    <value>Casting</value>
+  </data>
+  <data name="AllRelics" xml:space="preserve">
+    <value>‹ All Relics</value>
+  </data>
+  <data name="UpgradePath" xml:space="preserve">
+    <value>Upgrade path</value>
+  </data>
+  <data name="NoRelicLinesAvailable" xml:space="preserve">
+    <value>No relic lines available.</value>
+  </data>
+  <data name="Job" xml:space="preserve">
+    <value>Job</value>
+  </data>
+  <data name="SavedProgress" xml:space="preserve">
+    <value>Saved progress</value>
+  </data>
+  <data name="CompletedTotalJobs" xml:space="preserve">
+    <value>{0}/{1} jobs</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>Syncing…</value>
+  </data>
+  <data name="AllJobsSeries" xml:space="preserve">
+    <value>All jobs · {0}</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>Step</value>
+  </data>
+  <data name="WhatToDo" xml:space="preserve">
+    <value>What to do</value>
+  </data>
+  <data name="CraftWithArtisan" xml:space="preserve">
+    <value>Craft with Artisan</value>
+  </data>
+  <data name="CraftComponentWithArtisan" xml:space="preserve">
+    <value>Craft Component {0} with Artisan</value>
+  </data>
+  <data name="ArtisanDidntStartTheList" xml:space="preserve">
+    <value>Artisan didn&apos;t start the list.</value>
+  </data>
+  <data name="PrefarmedQuestRewards" xml:space="preserve">
+    <value>Prefarmed quest rewards ({0}/{1} in inventory)</value>
+  </data>
+  <data name="OwningTheseCreditsTheirTurnInMaterialsBelowForOneUpgrade" xml:space="preserve">
+    <value>Owning these credits their turn-in materials below (for one upgrade).</value>
+  </data>
+  <data name="SkipTheGrindBuyThisLucisToolFromACalamitySalvagerForGil" xml:space="preserve">
+    <value>Skip the grind: buy this Lucis tool from a Calamity Salvager for {0:N0} gil.</value>
+  </data>
+  <data name="CalamitySalvagerPurchaseJobSpecificGearPurchaseLv50ArmsAndToolsAlsoNeedsThisClassLevel50ClassQuest" xml:space="preserve">
+    <value>Calamity Salvager &gt; Purchase Job-specific Gear &gt; Purchase Lv.50 Arms &amp; Tools. Also needs this class&apos;s level 50 class quest.</value>
+  </data>
+  <data name="TipOnceLucisToolIsDoneSalvagerSellsOtherCategoryLucisToolsForGilEach" xml:space="preserve">
+    <value>Tip: once this Lucis tool is done, a Calamity Salvager sells the other {0} Lucis tools for {1:N0} gil each.</value>
+  </data>
+  <data name="MaterialsCountsJobToolAsFirstCategoryLucisThenBuyThisToolForGil" xml:space="preserve">
+    <value>Materials counts {0}&apos;s tool as your first {1} Lucis. After that, buy this tool from a Calamity Salvager for {2:N0} gil. You can change your first tool in Materials.</value>
+  </data>
+  <data name="EnableMogVaultOrLinkFfxivCollectInSetupToUpdateYourProgress" xml:space="preserve">
+    <value>Enable MogVault or link FFXIV Collect in Setup to update your progress.</value>
+  </data>
+  <data name="FollowGeroltsRelicRebornQuestForThisJob" xml:space="preserve">
+    <value>Follow Gerolt&apos;s A Relic Reborn quest for this job.</value>
+  </data>
+  <data name="TurnInWeaponMeldedWithMateria" xml:space="preserve">
+    <value>Turn in the {0} melded with {1} × {2}.</value>
+  </data>
+  <data name="BuyOilForPoeticsFromAurianaThenHandItToGerolt" xml:space="preserve">
+    <value>Buy {0} for 15 Poetics from Auriana in Mor Dhona, then hand it in to Gerolt.</value>
+  </data>
+  <data name="ArtisanResplendentTooltip" xml:space="preserve">
+    <value>Crafts Component {0} from the Material {0} in your bags (up to 30, best case).&#xA;Turn the components in to Limbeth, then press again for the next tier.</value>
+  </data>
+  <data name="ArtisanToolTooltip" xml:space="preserve">
+    <value>Starts Artisan&apos;s premade list for this step (precrafts and turn-in crafts).&#xA;Vendor mats (scrip, GC seal, gil) are not included - buy those first.</value>
+  </data>
+  <data name="ArtisanPerJobTooltip" xml:space="preserve">
+    <value>Starts Artisan&apos;s premade list for this job&apos;s crafted weapon, precrafts included.&#xA;Meld the materia yourself before handing it in.</value>
+  </data>
+  <data name="ArtisanStepTooltip" xml:space="preserve">
+    <value>Starts Artisan&apos;s premade list for this step&apos;s crafts - one weapon&apos;s worth, across crafter classes, precrafts included.&#xA;Vendor mats are not included - buy those first.</value>
+  </data>  <data name="StepCompletionRow" xml:space="preserve">
+    <value>{0}. {1} ({2}/{3})</value>
+  </data>
+  <data name="TurnInSource" xml:space="preserve">
+    <value>Turn-in</value>
+  </data>
+  <data name="StepNumber" xml:space="preserve">
+    <value>Step {0}</value>
+  </data>
+  <data name="CrafterLower" xml:space="preserve">
+    <value>crafter</value>
+  </data>
+  <data name="GathererLower" xml:space="preserve">
+    <value>gatherer</value>
+  </data>
+</root>

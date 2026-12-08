@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NoUpgradesAvailable" xml:space="preserve">
+    <value>暂无可升级项目。</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="NextUpgrade" xml:space="preserve">
+    <value>下一阶段</value>
+  </data>
+  <data name="LaterUpgrade" xml:space="preserve">
+    <value>后续阶段</value>
+  </data>
+  <data name="StepAndJob" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="UpgradeComplete" xml:space="preserve">
+    <value>升级完成</value>
+  </data>
+  <data name="MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter" xml:space="preserve">
+    <value>MogVault 已关闭。数量仅包含该角色持有的物品。</value>
+  </data>
+  <data name="UnlockOnce" xml:space="preserve">
+    <value>解锁一次</value>
+  </data>
+  <data name="GetMaterials" xml:space="preserve">
+    <value>获取材料</value>
+  </data>
+  <data name="MaterialsReady" xml:space="preserve">
+    <value>材料已齐</value>
+  </data>
+  <data name="TurnIn" xml:space="preserve">
+    <value>交付</value>
+  </data>
+  <data name="Arcanite" xml:space="preserve">
+    <value>Arcanite</value>
+  </data>
+  <data name="BringItemToDodokkuli" xml:space="preserve">
+    <value>将{0}交给Phantom Village的Dodokkuli。</value>
+  </data>
+  <data name="BringItemAndWeaponToDodokkuli" xml:space="preserve">
+    <value>将{0}和你的{1}武器交给Phantom Village的Dodokkuli。</value>
+  </data>
+  <data name="ThePreviousUpgradeIsStillIncomplete" xml:space="preserve">
+    <value>上一个升级阶段尚未完成。</value>
+  </data>
+  <data name="CountNeeded" xml:space="preserve">
+    <value>需要 {0:N0}</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>就绪</value>
+  </data>
+  <data name="InBags" xml:space="preserve">
+    <value>背包中</value>
+  </data>
+  <data name="CountLeft" xml:space="preserve">
+    <value>剩余 {0:N0}</value>
+  </data>
+  <data name="Precraft" xml:space="preserve">
+    <value>预制</value>
+  </data>
+  <data name="Scrips" xml:space="preserve">
+    <value>票据</value>
+  </data>
+  <data name="NeedHave" xml:space="preserve">
+    <value>需要 {0:N0} · 持有 {1:N0}</value>
+  </data>
+  <data name="NeedInventoryCountUnavailable" xml:space="preserve">
+    <value>需要 {0:N0} · 无法获取库存数量</value>
+  </data>
+  <data name="CoveredByQuestRewards" xml:space="preserve">
+    <value>任务奖励可满足 {0:N0}</value>
+  </data>
+  <data name="NoArmorSetsAvailable" xml:space="preserve">
+    <value>暂无可用的防具套装。</value>
+  </data>
+  <data name="AllJobs" xml:space="preserve">
+    <value>所有职业</value>
+  </data>
+  <data name="AllRoles" xml:space="preserve">
+    <value>所有职能</value>
+  </data>
+  <data name="ShowOwned" xml:space="preserve">
+    <value>显示已拥有</value>
+  </data>
+  <data name="OwnedTotalNext" xml:space="preserve">
+    <value>{0}/{1} · 下一件</value>
+  </data>
+  <data name="OwnedTotalPieces" xml:space="preserve">
+    <value>{0}/{1} 件</value>
+  </data>
+  <data name="EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn" xml:space="preserve">
+    <value>在设置中启用 MogVault 或关联 FFXIV Collect，即可查看已拥有的部件。</value>
+  </data>
+  <data name="Pieces" xml:space="preserve">
+    <value>部件</value>
+  </data>
+  <data name="MissingPieces" xml:space="preserve">
+    <value>缺少部件</value>
+  </data>
+  <data name="SetNumber" xml:space="preserve">
+    <value>第 {0} 套</value>
+  </data>
+  <data name="Owned" xml:space="preserve">
+    <value>已拥有</value>
+  </data>
+  <data name="Missing" xml:space="preserve">
+    <value>缺少</value>
+  </data>
+  <data name="TheMatchingArcanautsPiece" xml:space="preserve">
+    <value>对应的新月航海士部件</value>
+  </data>
+  <data name="OrExchangeItemAtTheNorthHornArmorer" xml:space="preserve">
+    <value>或在North Horn的防具商处兑换{0}。</value>
+  </data>
+  <data name="EveryPieceInThisSelectionIsOwned" xml:space="preserve">
+    <value>此选择中的部件均已拥有。</value>
+  </data>
+  <data name="QuestDetails" xml:space="preserve">
+    <value>任务详情</value>
+  </data>
+  <data name="Fending" xml:space="preserve">
+    <value>防护</value>
+  </data>
+  <data name="Maiming" xml:space="preserve">
+    <value>重斩</value>
+  </data>
+  <data name="Striking" xml:space="preserve">
+    <value>强攻</value>
+  </data>
+  <data name="Aiming" xml:space="preserve">
+    <value>精准</value>
+  </data>
+  <data name="Scouting" xml:space="preserve">
+    <value>侦察</value>
+  </data>
+  <data name="Healing" xml:space="preserve">
+    <value>治疗</value>
+  </data>
+  <data name="Casting" xml:space="preserve">
+    <value>咏术</value>
+  </data>
+  <data name="AllRelics" xml:space="preserve">
+    <value>‹ 所有遗器</value>
+  </data>
+  <data name="UpgradePath" xml:space="preserve">
+    <value>升级路线</value>
+  </data>
+  <data name="NoRelicLinesAvailable" xml:space="preserve">
+    <value>暂无可用的遗器系列。</value>
+  </data>
+  <data name="Job" xml:space="preserve">
+    <value>职业</value>
+  </data>
+  <data name="SavedProgress" xml:space="preserve">
+    <value>已保存进度</value>
+  </data>
+  <data name="CompletedTotalJobs" xml:space="preserve">
+    <value>{0}/{1} 个职业</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>同步中…</value>
+  </data>
+  <data name="AllJobsSeries" xml:space="preserve">
+    <value>所有职业 · {0}</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>阶段</value>
+  </data>
+  <data name="WhatToDo" xml:space="preserve">
+    <value>需要完成的事项</value>
+  </data>
+  <data name="CraftWithArtisan" xml:space="preserve">
+    <value>使用 Artisan 制作</value>
+  </data>
+  <data name="CraftComponentWithArtisan" xml:space="preserve">
+    <value>使用 Artisan 制作组件 {0}</value>
+  </data>
+  <data name="ArtisanDidntStartTheList" xml:space="preserve">
+    <value>Artisan 未能启动列表。</value>
+  </data>
+  <data name="PrefarmedQuestRewards" xml:space="preserve">
+    <value>预先收集的任务奖励（背包中 {0}/{1}）</value>
+  </data>
+  <data name="OwningTheseCreditsTheirTurnInMaterialsBelowForOneUpgrade" xml:space="preserve">
+    <value>拥有这些物品后，下方列出的交付材料即可满足一次升级所需。</value>
+  </data>
+  <data name="SkipTheGrindBuyThisLucisToolFromACalamitySalvagerForGil" xml:space="preserve">
+    <value>跳过刷取：可花费 {0:N0} 金币向遗失物品管理人购买这件卢克斯工具。</value>
+  </data>
+  <data name="CalamitySalvagerPurchaseJobSpecificGearPurchaseLv50ArmsAndToolsAlsoNeedsThisClassLevel50ClassQuest" xml:space="preserve">
+    <value>遗失物品管理人 > 购买职业专用装备 > 购买 50 级武器与工具。还需要完成该职业 50 级职业任务。</value>
+  </data>
+  <data name="TipOnceLucisToolIsDoneSalvagerSellsOtherCategoryLucisToolsForGilEach" xml:space="preserve">
+    <value>提示：完成这件卢克斯工具后，可向遗失物品管理人购买其余 {0} 件同类卢克斯工具，每件 {1:N0} 金币。</value>
+  </data>
+  <data name="MaterialsCountsJobToolAsFirstCategoryLucisThenBuyThisToolForGil" xml:space="preserve">
+    <value>材料页将{0}的工具计为你的第一件{1}卢克斯工具。之后可花费 {2:N0} 金币向遗失物品管理人购买这件工具。你可以在材料页更改第一件工具。</value>
+  </data>
+  <data name="EnableMogVaultOrLinkFfxivCollectInSetupToUpdateYourProgress" xml:space="preserve">
+    <value>在设置中启用 MogVault 或关联 FFXIV Collect，即可更新进度。</value>
+  </data>
+  <data name="FollowGeroltsRelicRebornQuestForThisJob" xml:space="preserve">
+    <value>按照Gerolt为该职业发布的“A Relic Reborn”任务进行。</value>
+  </data>
+  <data name="TurnInWeaponMeldedWithMateria" xml:space="preserve">
+    <value>交付镶嵌了 {1} × {2} 的{0}。</value>
+  </data>
+  <data name="BuyOilForPoeticsFromAurianaThenHandItToGerolt" xml:space="preserve">
+    <value>在摩杜纳向Auriana花费 15 诗学神典石购买{0}，然后交给Gerolt。</value>
+  </data>
+  <data name="ArtisanResplendentTooltip" xml:space="preserve">
+    <value>使用背包中的材料 {0} 制作组件 {0}（最多 30 个，理想情况下）。&#xA;将组件交给Limbeth，然后再次点击以制作下一阶段。</value>
+  </data>
+  <data name="ArtisanToolTooltip" xml:space="preserve">
+    <value>启动 Artisan 为此阶段预设的制作列表（预制品和交付品）。&#xA;列表不包含商店材料（票据、军票、金币），请先购买。</value>
+  </data>
+  <data name="ArtisanPerJobTooltip" xml:space="preserve">
+    <value>启动 Artisan 为此职业制作武器的预设列表，包含预制品。&#xA;交付前请自行镶嵌魔晶石。</value>
+  </data>
+  <data name="ArtisanStepTooltip" xml:space="preserve">
+    <value>启动 Artisan 为此阶段预设的制作列表，包含制作一把武器所需的各制作职业配方和预制品。&#xA;列表不包含商店材料，请先购买。</value>
+  </data>
+  <data name="StepCompletionRow" xml:space="preserve">
+    <value>{0}. {1} ({2}/{3})</value>
+  </data>
+  <data name="TurnInSource" xml:space="preserve">
+    <value>交付</value>
+  </data>
+  <data name="StepNumber" xml:space="preserve">
+    <value>第 {0} 阶段</value>
+  </data>
+  <data name="CrafterLower" xml:space="preserve">
+    <value>能工巧匠</value>
+  </data>
+  <data name="GathererLower" xml:space="preserve">
+    <value>采集工</value>
+  </data>
+</root>

@@ -1,0 +1,60 @@
+{
+  "Eureka Job Armor": {
+    "Protean Crystal": "Von Gerolt in Eureka Anemos."
+  },
+  "Eureka Anemos Armor": {
+    "Anemos Crystal": "Die letzte Eureka-Stufe: färbbar und mit 5 Materia-Plätzen."
+  },
+  "Elemental Armor +1": {
+    "Hydatos Crystal": "Brust- und Beinschutz kosten mehr als die übrigen Teile."
+  },
+  "Elemental Armor +2": {
+    "Eureka Fragment": "Brust- und Beinschutz kosten mehr als die übrigen Teile."
+  },
+  "Bozjan Armor": {
+    "Bozjan Coin": "Vom Widerstandshändler an der Bozja-Südfront. Brust- und Beinschutz kosten mehr."
+  },
+  "Augmented Bozjan Armor": {
+    "Bozjan Runner's Secrets (Head Gear)": "Zusätzlich zum passenden Bozja-Teil. Für 500 Bozja-Münzen an der Bozja-Südfront kaufen oder aus Castrum Lacus Litore erhalten.",
+    "Bozjan Runner's Secrets (Body Gear)": "Zusätzlich zum passenden Bozja-Teil. Für 999 Bozja-Münzen an der Bozja-Südfront kaufen oder aus Castrum Lacus Litore erhalten.",
+    "Bozjan Runner's Secrets (Hand Gear)": "Zusätzlich zum passenden Bozja-Teil. Für 500 Bozja-Münzen an der Bozja-Südfront kaufen oder aus Castrum Lacus Litore erhalten.",
+    "Bozjan Runner's Secrets (Leg Gear)": "Zusätzlich zum passenden Bozja-Teil. Für 999 Bozja-Münzen an der Bozja-Südfront kaufen oder aus Castrum Lacus Litore erhalten.",
+    "Bozjan Runner's Secrets (Foot Gear)": "Zusätzlich zum passenden Bozja-Teil. Für 500 Bozja-Münzen an der Bozja-Südfront kaufen oder aus Castrum Lacus Litore erhalten."
+  },
+  "Law's Order": {
+    "Bozjan Gold Coin": "In Gangos erhältlich. 1 Bozja-Goldmünze = 100 Bozja-Silbermünzen. Brust- und Beinschutz kosten mehr."
+  },
+  "Augmented Law's Order": {
+    "Runner's Plating (Head Gear)": "10 Platten gegen die Richterspruch-Gehilfen-Geheimnisse für den Kopfschutz eintauschen. Platten erhältst du in Delubrum Reginae (episch). Für die Aufwertung brauchst du außerdem das passende Richterspruch- und modifizierte Bozja-Teil.",
+    "Runner's Plating (Body Gear)": "10 Platten gegen die Richterspruch-Gehilfen-Geheimnisse für den Körperschutz eintauschen. Platten erhältst du in Delubrum Reginae (episch).",
+    "Runner's Plating (Hand Gear)": "10 Platten gegen die Richterspruch-Gehilfen-Geheimnisse für den Handschutz eintauschen. Platten erhältst du in Delubrum Reginae (episch).",
+    "Runner's Plating (Leg Gear)": "10 Platten gegen die Richterspruch-Gehilfen-Geheimnisse für den Beinschutz eintauschen. Platten erhältst du in Delubrum Reginae (episch).",
+    "Runner's Plating (Foot Gear)": "10 Platten gegen die Richterspruch-Gehilfen-Geheimnisse für den Fußschutz eintauschen. Platten erhältst du in Delubrum Reginae (episch)."
+  },
+  "Blade's Armor": {
+    "Bozjan Platinum Coin": "In der Zadnor-Hochebene erhältlich. 1 Bozja-Platinmünze = 100 Bozja-Mithrilmünzen. Ein eigenes Set ohne die Effekte von „Save the Queen“. Brust- und Beinschutz kosten mehr."
+  },
+  "Arcanaut's Armor": {
+    "Enlightenment Silver Piece": "Vom Südlichen Kreszentia im Occult Crescent."
+  },
+  "Arcanaut's Armor +1": {
+    "Aetherspun Silver": "Benötigt das Basisteil. Schimmersilberfaden kostet etwa 1.200 Silbermünzen der Zwölf Städte.",
+    "Aetherial Fixative": "Fixiermittel kostet etwa 1.600 Goldmünzen der Zwölf Städte."
+  },
+  "Arcanaut's Armor +2": {
+    "Aetherspun Gold": "Benötigt das +1-Teil. Glanzgoldfaden erhältst du aus Schatztruhen.",
+    "X-Fixative": "Jedes Starkfixiermittel kostet 10 Blutsteine."
+  },
+  "Phantom Vision": {
+    "Enlightenment Silver Obol": "Vom Nördlichen Kreszentia im Occult Crescent."
+  },
+  "Phantom Vision +1": {
+    "Final Final Fixative": "Benötigt das Basisteil. Alternativ kannst du das passende Arkanaut-Teil +1 ohne Materialien eintauschen. Finalfixiermittel erhältst du über Währungen des Nördlichen Kreszentia, Schatztruhen und den Verzweigten Turm: Magie."
+  },
+  "Phantom Vision +2": {
+    "Final Final Fixative": "Benötigt das +1-Teil. Alternativ kannst du das passende Arkanaut-Teil +2 ohne Materialien eintauschen."
+  },
+  "Phantom Vision +3": {
+    "Final Final Fixative": "Benötigt das +2-Teil."
+  }
+}

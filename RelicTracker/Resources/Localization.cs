@@ -1,0 +1,83 @@
+using System.Globalization;
+using System.Reflection;
+
+namespace RelicTracker.Resources;
+
+internal static class Localization
+{
+    internal static readonly (string Code, string Name, string EnglishName)[] SupportedLanguages =
+    [
+        ("en", "English", "English"),
+        ("de", "Deutsch", "German"),
+        ("fr", "Français", "French"),
+        ("ja", "日本語", "Japanese"),
+        ("zh", "简体中文", "Chinese (Simplified)"),
+        ("tw", "繁體中文", "Chinese (Traditional)"),
+        ("ko", "한국어", "Korean"),
+    ];
+
+    private static Configuration? config;
+
+    internal static CultureInfo Current { get; private set; } = CultureInfo.GetCultureInfo("en");
+
+    internal static event Action? Changed;
+
+    internal static CultureInfo CultureFor(string code) => CultureInfo.GetCultureInfo(CultureNameFor(code));
+
+    private static string CultureNameFor(string code) => code switch
+    {
+        "zh" => "zh-Hans",
+        "tw" => "zh-Hant",
+        _ => code,
+    };
+
+    internal static void Init(Configuration configuration)
+    {
+        config = configuration;
+        Svc.PluginInterface.LanguageChanged += OnDalamudLanguageChanged;
+        Apply();
+    }
+
+    internal static void Dispose() => Svc.PluginInterface.LanguageChanged -= OnDalamudLanguageChanged;
+
+    internal static void Apply()
+    {
+        var code = string.IsNullOrEmpty(config?.Language) ? Svc.PluginInterface.UiLanguage : config.Language;
+        Current = ResolveCulture(code);
+
+        foreach (var property in CultureProperties.Value)
+        {
+            property.SetValue(null, Current);
+        }
+
+        Changed?.Invoke();
+    }
+
+    private static readonly Lazy<PropertyInfo[]> CultureProperties = new(() =>
+        typeof(Localization).Assembly.GetTypes()
+            .Where(t => t.Namespace is { } ns && ns.StartsWith(typeof(Localization).Namespace!, StringComparison.Ordinal) && t.Name.EndsWith("Strings", StringComparison.Ordinal))
+            .Select(t => t.GetProperty("Culture", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
+            .Where(p => p is not null && p.PropertyType == typeof(CultureInfo) && p.CanWrite)
+            .ToArray()!);
+
+    private static void OnDalamudLanguageChanged(string langCode)
+    {
+        if (string.IsNullOrEmpty(config?.Language))
+        {
+            Apply();
+        }
+    }
+
+    private static CultureInfo ResolveCulture(string? code)
+    {
+        foreach (var (supported, _, _) in SupportedLanguages)
+        {
+            if (string.Equals(supported, code, StringComparison.OrdinalIgnoreCase))
+            {
+                return CultureFor(supported);
+            }
+        }
+
+        return CultureInfo.GetCultureInfo("en");
+    }
+}

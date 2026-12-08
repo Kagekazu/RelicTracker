@@ -22,7 +22,7 @@ internal static class GameSheets
 
 internal static class ItemDisplayNames
 {
-    // Client language for display only; matching uses the English sheets.
+    // Display only; matching uses the English sheets.
     public static string Label(IReadOnlyList<uint> itemIds, string bundledName)
     {
         if (itemIds.Count != 1)
@@ -40,7 +40,7 @@ internal static class ItemDisplayNames
             return fallback;
         }
 
-        var item = Svc.Data.GetExcelSheet<Item>().GetRowOrDefault(itemId);
+        var item = Resources.GameText.Sheet<Item>().GetRowOrDefault(itemId);
         if (item is null)
         {
             return fallback;

@@ -1,4 +1,6 @@
 using RelicTracker.IPC;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Setup;
 using static ECommons.GenericHelpers;
 namespace RelicTracker;
 
@@ -10,18 +12,18 @@ public sealed partial class PluginUI
 
     private void DrawSettingsTab()
     {
-        ImGui.TextColored(HeaderColor, "Inventory");
+        ImGui.TextColored(HeaderColor, SetupStrings.Inventory);
         DrawIntegration(new("MogVault",
-            "Counts relics and materials in your bags, retainers, dresser, and armoire.",
-            "Wait for MogVault to finish loading, or update it in /xlplugins.",
+            SetupStrings.MogVaultCountsRelicsAndMaterials,
+            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "MogVault"),
             false, MogVaultIpc.IsInstalled, MogVaultIpc.IsEnabled, MogVaultIpc.IsReady, null));
 
         ImGui.Spacing();
-        ImGui.TextColored(HeaderColor, "Optional progress source");
+        ImGui.TextColored(HeaderColor, SetupStrings.OptionalProgressSource);
         DrawCollectSettings();
 
         ImGui.Spacing();
-        ImGui.TextColored(HeaderColor, "Optional helpers");
+        ImGui.TextColored(HeaderColor, SetupStrings.OptionalHelpers);
         DrawOptionalHelpers();
 
         ImGui.Spacing();
@@ -32,10 +34,11 @@ public sealed partial class PluginUI
     {
         if (BeginPanel("settings_display"))
         {
-            ImGui.TextColored(HeaderColor, "Display");
+            ImGui.TextColored(HeaderColor, SetupStrings.Display);
             ImGui.Spacing();
+            DrawLanguageSelector();
             var hidePhyseos = config.HidePhyseosRelics;
-            if (ImGui.Checkbox("Hide Physeos (Eureka Weapons)", ref hidePhyseos))
+            if (ImGui.Checkbox(SetupStrings.HidePhyseosEurekaWeapons + "##hide_physeos", ref hidePhyseos))
             {
                 config.HidePhyseosRelics = hidePhyseos;
                 config.OnSettingChanged();
@@ -43,15 +46,87 @@ public sealed partial class PluginUI
 
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(
-                    "Physeos is the Baldesion Arsenal upgrade after Eureka. Same look/stats outside Eureka, "
-                    + "and it does not count as a new relic for achievements. When enabled, Eureka counts as "
-                    + "finished in All Relics, on upgrade pages, and in Materials.");
+                ImGui.SetTooltip(SetupStrings.PhyseosTooltip);
             }
 
             DrawClearManualMarks();
             EndPanel();
         }
+    }
+
+    private void DrawLanguageSelector()
+    {
+        var languages = Localization.SupportedLanguages;
+        var current = Array.FindIndex(languages, language => language.Code == config.Language);
+        ImGui.SetNextItemWidth(ImGui.GetFontSize() * 13);
+        using (var combo = ImRaii.Combo(SetupStrings.Language + "##language", current < 0 ? SetupStrings.Automatic : LanguageLabel(languages[current])))
+        {
+            if (combo)
+            {
+                if (ImGui.Selectable(SetupStrings.Automatic, current < 0))
+                {
+                    SetLanguage(string.Empty);
+                }
+
+                foreach (var language in languages)
+                {
+                    // Dalamud only loads Korean / Chinese glyphs when Dalamud itself uses that language; without them the whole window is boxes.
+                    var drawable = CanDrawLanguage(language.Code);
+                    if (ImGui.Selectable(LanguageLabel(language), language.Code == config.Language, drawable ? ImGuiSelectableFlags.None : ImGuiSelectableFlags.Disabled))
+                    {
+                        SetLanguage(language.Code);
+                    }
+
+                    if (!drawable && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                    {
+                        ImGui.SetTooltip(Loc.Format(SetupStrings.SetDalamudLanguageToX, language.EnglishName));
+                    }
+                }
+            }
+        }
+    }
+
+    private static string LanguageLabel((string Code, string Name, string EnglishName) language) =>
+        CanDraw(language.Name) ? language.Name : language.EnglishName;
+
+    private void SetLanguage(string code)
+    {
+        config.Language = code;
+        Localization.Apply();
+        config.OnSettingChanged();
+    }
+
+    private static bool CanDrawLanguage(string code)
+    {
+        if (!CanDraw(Localization.SupportedLanguages.First(language => language.Code == code).Name))
+        {
+            return false;
+        }
+
+        var culture = Localization.CultureFor(code);
+        foreach (var key in new[] { nameof(SetupStrings.Language), nameof(SetupStrings.Automatic) })
+        {
+            if (!CanDraw(SetupStrings.ResourceManager.GetString(key, culture) ?? string.Empty))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static unsafe bool CanDraw(string text)
+    {
+        var font = ImGui.GetFont();
+        foreach (var character in text)
+        {
+            if (character > 0x7F && font.FindGlyphNoFallback(character) == null)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     // Version 1 let players tick steps by hand. Those marks still count, and this is the only way to remove them.
@@ -68,7 +143,7 @@ public sealed partial class PluginUI
         bool ctrl = ImGui.GetIO().KeyCtrl;
         using (ImRaii.Disabled(!ctrl))
         {
-            if (ImGui.Button($"Clear old manual marks ({marks})"))
+            if (ImGui.Button(Loc.Format(SetupStrings.ClearOldManualMarks, marks) + "##clear_manual_marks"))
             {
                 progress.RelicStepDone.Clear();
                 progress.ArmorPieceDone.Clear();
@@ -80,9 +155,7 @@ public sealed partial class PluginUI
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
-            ImGui.SetTooltip(
-                "Steps and armor pieces you ticked by hand in an older version still count as done.\n"
-                + "Hold Ctrl and click to remove them for this character. Items you own still count.");
+            ImGui.SetTooltip(SetupStrings.ManualMarksTooltip);
         }
     }
 
@@ -90,22 +163,20 @@ public sealed partial class PluginUI
     {
         if (BeginPanel("settings_collect"))
         {
-            ImGui.TextColored(HeaderColor, "FFXIV Collect");
+            ImGui.TextColored(HeaderColor, SetupStrings.FfxivCollect);
             ImGui.SameLine();
             if (config.CollectCharacterId != 0)
             {
-                DrawStatusChip(ffxivCollect.IsLoading ? "Syncing…" : "Linked", ffxivCollect.IsLoading ? StatusChipKind.Warn : StatusChipKind.Ok);
+                DrawStatusChip(ffxivCollect.IsLoading ? SetupStrings.Syncing : SetupStrings.Linked, ffxivCollect.IsLoading ? StatusChipKind.Warn : StatusChipKind.Ok);
             }
             else
             {
-                DrawStatusChip("Off", StatusChipKind.Muted);
+                DrawStatusChip(SetupStrings.Off, StatusChipKind.Muted);
             }
 
             using (ImRaii.PushColor(ImGuiCol.Text, MutedColor))
             {
-                ImGui.TextWrapped(
-                    "MogVault covers relics you still own, and your achievements cover most of the others. "
-                    + "Link a profile if you no longer have some Zodiac weapons, Lucis tools, ultimate weapons or relic armor.");
+                ImGui.TextWrapped(SetupStrings.FfxivCollectDescription);
             }
 
             ImGui.Spacing();
@@ -127,13 +198,13 @@ public sealed partial class PluginUI
         RefreshCollectIfStale();
 
         ImGui.SetNextItemWidth(180);
-        ImGui.InputTextWithHint("##collectCharacterId", "Character ID", ref collectCharacterIdInput, 32);
+        ImGui.InputTextWithHint("##collectCharacterId", SetupStrings.CharacterId, ref collectCharacterIdInput, 32);
 
         ImGui.SameLine();
         bool loggedIn = CharacterScope.CurrentContentId != 0;
         using (ImRaii.Disabled(!loggedIn))
         {
-            if (ImGui.Button("Save ID"))
+            if (ImGui.Button(SetupStrings.SaveId + "##save_id"))
             {
                 var input = collectCharacterIdInput.Trim();
                 ulong parsed = 0;
@@ -155,13 +226,13 @@ public sealed partial class PluginUI
 
         if (!loggedIn && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
-            ImGui.SetTooltip("Log in first: the FFXIV Collect link is saved for each character.");
+            ImGui.SetTooltip(SetupStrings.LogInFirstFfxivCollectLinkPerCharacter);
         }
 
         ImGui.SameLine();
         using (ImRaii.Disabled(config.CollectCharacterId == 0 && !MogVaultIpc.IsReady))
         {
-            if (ImGui.Button("Recheck"))
+            if (ImGui.Button(SetupStrings.Recheck + "##recheck"))
             {
                 TriggerProgressRecheck();
             }
@@ -170,7 +241,7 @@ public sealed partial class PluginUI
         if (config.CollectCharacterId > 0)
         {
             ImGui.SameLine();
-            if (ImGui.Button("Open profile"))
+            if (ImGui.Button(SetupStrings.OpenProfile + "##open_profile"))
             {
                 ShellStart($"https://ffxivcollect.com/characters/{config.CollectCharacterId}");
             }
@@ -178,12 +249,12 @@ public sealed partial class PluginUI
 
         if (collectIdInvalid)
         {
-            ImGui.TextColored(WarningColor, "A character ID is the number at the end of your ffxivcollect.com profile link.");
+            ImGui.TextColored(WarningColor, SetupStrings.CharacterIdNumberInProfileLink);
         }
 
         if (ffxivCollect.IsLoading)
         {
-            ImGui.TextColored(MutedColor, "Loading…");
+            ImGui.TextColored(MutedColor, SetupStrings.Loading);
         }
         else if (!string.IsNullOrWhiteSpace(ffxivCollect.StatusMessage)
                  && config.CollectCharacterId != 0
@@ -196,15 +267,13 @@ public sealed partial class PluginUI
         {
             ImGui.TextColored(
                 GoodColor,
-                $"{ffxivCollect.Snapshot.Owned.Count} relics found · Updated {refreshed.ToLocalTime():t}");
+                Loc.Format(SetupStrings.RelicsFoundUpdated, ffxivCollect.Snapshot.Owned.Count, refreshed.ToLocalTime()));
         }
 
         if (config.CollectCharacterId == 0)
         {
             ImGui.Spacing();
-            ImGui.TextWrapped(
-                "Find your character ID in the URL on ffxivcollect.com when viewing your public profile, e.g. ffxivcollect.com/characters/123456. "
-                + "The link is saved for this character only. Clear the box and press Save ID to unlink.");
+            ImGui.TextWrapped(SetupStrings.FindCharacterIdUnlink);
         }
     }
 
@@ -221,26 +290,26 @@ public sealed partial class PluginUI
     private void DrawOptionalHelpers()
     {
         bool artisanReady = ArtisanIpc.SupportsRelicToolLists;
-        DrawIntegration(new("Artisan", "Crafts relic weapon and tool turn-ins from upgrade pages and Materials.",
-            "Update Artisan in /xlplugins to use relic crafting lists.", true,
+        DrawIntegration(new("Artisan", SetupStrings.CraftsRelicWeaponTurnIns,
+            SetupStrings.UpdateArtisanForRelicLists, true,
             ArtisanIpc.IsInstalled, ArtisanIpc.IsEnabled, artisanReady,
-            artisanReady && ArtisanIpc.IsBusy() ? "Crafting" : null));
+            artisanReady && ArtisanIpc.IsBusy() ? SetupStrings.Crafting : null));
 
         bool knightshopperReady = KnightshopperIpc.IsReady;
         DrawIntegration(new("Knightshopper",
-            "Save a list to review in Knightshopper, or buy missing materials right away. In Knightshopper Settings, open IPC, turn on both purchase options, and add RelicTracker to the allowed plugins.",
-            "Wait for Knightshopper to finish loading, or update it in /xlplugins.", true,
+            SetupStrings.SaveKnightshopperListOrBuyMaterials,
+            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "Knightshopper"), true,
             KnightshopperIpc.IsInstalled, KnightshopperIpc.IsEnabled, knightshopperReady,
-            knightshopperReady && KnightshopperIpc.IsBusy() ? "Shopping" : null));
+            knightshopperReady && KnightshopperIpc.IsBusy() ? SetupStrings.Shopping : null));
 
         // Gather & Chill isn't released yet: only list it for people who have a build installed.
         if (GatherChillIpc.IsInstalled)
         {
             bool gatherChillReady = GatherChillIpc.IsReady;
-            DrawIntegration(new("Gather & Chill", "Gather missing materials now or save them to your gather list for later.",
-                "Wait for Gather & Chill to finish loading, or update it in /xlplugins.", true,
+            DrawIntegration(new("Gather & Chill", SetupStrings.GatherMaterialsOrSaveGatherList,
+                Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "Gather & Chill"), true,
                 true, GatherChillIpc.IsEnabled, gatherChillReady,
-                gatherChillReady && GatherChillIpc.IsBusy() ? "Gathering" : null));
+                gatherChillReady && GatherChillIpc.IsBusy() ? SetupStrings.Gathering : null));
         }
     }
 
@@ -257,11 +326,11 @@ public sealed partial class PluginUI
 
         (string label, StatusChipKind kind, string? recovery) = (integration.Installed, integration.Enabled, integration.Ready) switch
         {
-            (false, _, _) => ("Not installed", integration.Optional ? StatusChipKind.Muted : StatusChipKind.Warn,
-                $"Install {integration.Name} in /xlplugins."),
-            (_, false, _) => ("Disabled", StatusChipKind.Warn, $"Enable {integration.Name} in /xlplugins."),
-            (_, _, false) => ("Not ready", StatusChipKind.Warn, integration.Setup),
-            _ => (integration.BusyLabel ?? "Ready", StatusChipKind.Ok, null),
+            (false, _, _) => (SetupStrings.NotInstalled, integration.Optional ? StatusChipKind.Muted : StatusChipKind.Warn,
+                Loc.Format(SetupStrings.InstallPluginInXlplugins, integration.Name)),
+            (_, false, _) => (SetupStrings.Disabled, StatusChipKind.Warn, Loc.Format(SetupStrings.EnablePluginInXlplugins, integration.Name)),
+            (_, _, false) => (SetupStrings.NotReady, StatusChipKind.Warn, integration.Setup),
+            _ => (integration.BusyLabel ?? SetupStrings.Ready, StatusChipKind.Ok, null),
         };
         DrawStatusChip(label, kind);
 

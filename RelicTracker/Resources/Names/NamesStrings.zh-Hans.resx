@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ARelicReborn" xml:space="preserve">
+    <value>重生之兵装</value>
+  </data>
+  <data name="Amazing" xml:space="preserve">
+    <value>惊异</value>
+  </data>
+  <data name="Anemos" xml:space="preserve">
+    <value>风神岛</value>
+  </data>
+  <data name="Anima" xml:space="preserve">
+    <value>魂武</value>
+  </data>
+  <data name="AnimaWeapons" xml:space="preserve">
+    <value>魂武</value>
+  </data>
+  <data name="Animated" xml:space="preserve">
+    <value>觉醒</value>
+  </data>
+  <data name="Animus" xml:space="preserve">
+    <value>灵魂</value>
+  </data>
+  <data name="Arcanauts" xml:space="preserve">
+    <value>新月航海士</value>
+  </data>
+  <data name="Atma" xml:space="preserve">
+    <value>阿特玛</value>
+  </data>
+  <data name="Augmented" xml:space="preserve">
+    <value>强化</value>
+  </data>
+  <data name="AugmentedDragonsung" xml:space="preserve">
+    <value>强化龙诗</value>
+  </data>
+  <data name="AugmentedLawsOrder" xml:space="preserve">
+    <value>强化审判</value>
+  </data>
+  <data name="Awoken" xml:space="preserve">
+    <value>唤醒</value>
+  </data>
+  <data name="Base" xml:space="preserve">
+    <value>基础</value>
+  </data>
+  <data name="Base1" xml:space="preserve">
+    <value>基础 +1</value>
+  </data>
+  <data name="Base2" xml:space="preserve">
+    <value>基础 +2</value>
+  </data>
+  <data name="BasePhyseos" xml:space="preserve">
+    <value>基础（菲西斯）</value>
+  </data>
+  <data name="Blades" xml:space="preserve">
+    <value>女王之刃</value>
+  </data>
+  <data name="Bozjan" xml:space="preserve">
+    <value>博兹雅</value>
+  </data>
+  <data name="Brilliant" xml:space="preserve">
+    <value>辉煌</value>
+  </data>
+  <data name="ChoraZois" xml:space="preserve">
+    <value>佐伊的</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>完全</value>
+  </data>
+  <data name="Cosmic" xml:space="preserve">
+    <value>宇宙</value>
+  </data>
+  <data name="CosmicTools" xml:space="preserve">
+    <value>宇宙工具</value>
+  </data>
+  <data name="CraftersGatherers" xml:space="preserve">
+    <value>制作与采集</value>
+  </data>
+  <data name="Crystalline" xml:space="preserve">
+    <value>结晶</value>
+  </data>
+  <data name="Dragonsung" xml:space="preserve">
+    <value>龙诗</value>
+  </data>
+  <data name="Eclipticum" xml:space="preserve">
+    <value>蚀刻</value>
+  </data>
+  <data name="Elemental" xml:space="preserve">
+    <value>元素</value>
+  </data>
+  <data name="Elemental1" xml:space="preserve">
+    <value>元素 +1</value>
+  </data>
+  <data name="Elemental2" xml:space="preserve">
+    <value>元素 +2</value>
+  </data>
+  <data name="Eureka" xml:space="preserve">
+    <value>优雷卡</value>
+  </data>
+  <data name="EurekaWeapons" xml:space="preserve">
+    <value>优雷卡兵装</value>
+  </data>
+  <data name="Eurekan" xml:space="preserve">
+    <value>优雷卡</value>
+  </data>
+  <data name="EurekanArmor" xml:space="preserve">
+    <value>优雷卡防具</value>
+  </data>
+  <data name="Hydatos" xml:space="preserve">
+    <value>丰水</value>
+  </data>
+  <data name="Hydatos1" xml:space="preserve">
+    <value>丰水 +1</value>
+  </data>
+  <data name="Hyper" xml:space="preserve">
+    <value>超空间</value>
+  </data>
+  <data name="Hyperconductive" xml:space="preserve">
+    <value>超导</value>
+  </data>
+  <data name="LawsOrder" xml:space="preserve">
+    <value>审判</value>
+  </data>
+  <data name="Lodestar" xml:space="preserve">
+    <value>指路明星</value>
+  </data>
+  <data name="Lucis" xml:space="preserve">
+    <value>卢克斯</value>
+  </data>
+  <data name="LucisTools" xml:space="preserve">
+    <value>卢克斯工具</value>
+  </data>
+  <data name="Lux" xml:space="preserve">
+    <value>卢克斯</value>
+  </data>
+  <data name="Majestic" xml:space="preserve">
+    <value>威严</value>
+  </data>
+  <data name="Manderville" xml:space="preserve">
+    <value>曼德维尔</value>
+  </data>
+  <data name="MandervilleWeapons" xml:space="preserve">
+    <value>曼德维尔兵装</value>
+  </data>
+  <data name="Mandervillous" xml:space="preserve">
+    <value>超曼德维尔</value>
+  </data>
+  <data name="Mastercraft" xml:space="preserve">
+    <value>名匠</value>
+  </data>
+  <data name="Nexus" xml:space="preserve">
+    <value>尼克斯</value>
+  </data>
+  <data name="Novus" xml:space="preserve">
+    <value>诺伍斯</value>
+  </data>
+  <data name="Obscurum" xml:space="preserve">
+    <value>暗影</value>
+  </data>
+  <data name="Occultum" xml:space="preserve">
+    <value>奥库鲁姆</value>
+  </data>
+  <data name="Pagos" xml:space="preserve">
+    <value>寒冰</value>
+  </data>
+  <data name="Pagos1" xml:space="preserve">
+    <value>寒冰 +1</value>
+  </data>
+  <data name="Penumbrae" xml:space="preserve">
+    <value>半影</value>
+  </data>
+  <data name="PhantomArmor" xml:space="preserve">
+    <value>幻影防具</value>
+  </data>
+  <data name="PhantomVision" xml:space="preserve">
+    <value>幻景</value>
+  </data>
+  <data name="PhantomWeapons" xml:space="preserve">
+    <value>幻影兵装</value>
+  </data>
+  <data name="Physeos" xml:space="preserve">
+    <value>菲西斯</value>
+  </data>
+  <data name="Pyros" xml:space="preserve">
+    <value>涌火</value>
+  </data>
+  <data name="Recollection" xml:space="preserve">
+    <value>记忆</value>
+  </data>
+  <data name="Reconditioned" xml:space="preserve">
+    <value>重整</value>
+  </data>
+  <data name="Relic" xml:space="preserve">
+    <value>古武</value>
+  </data>
+  <data name="Resistance" xml:space="preserve">
+    <value>义军</value>
+  </data>
+  <data name="ResistanceArmor" xml:space="preserve">
+    <value>义军防具</value>
+  </data>
+  <data name="ResistanceWeapons" xml:space="preserve">
+    <value>义军兵装</value>
+  </data>
+  <data name="Resplendent" xml:space="preserve">
+    <value>炫耀</value>
+  </data>
+  <data name="ResplendentTools" xml:space="preserve">
+    <value>炫耀工具</value>
+  </data>
+  <data name="Sharpened" xml:space="preserve">
+    <value>锋利</value>
+  </data>
+  <data name="Skybuilders" xml:space="preserve">
+    <value>天穹街重建团</value>
+  </data>
+  <data name="Skysteel" xml:space="preserve">
+    <value>天钢</value>
+  </data>
+  <data name="Skysteel1" xml:space="preserve">
+    <value>天钢 +1</value>
+  </data>
+  <data name="SkysteelTools" xml:space="preserve">
+    <value>天钢工具</value>
+  </data>
+  <data name="Skysung" xml:space="preserve">
+    <value>天歌</value>
+  </data>
+  <data name="Splendorous" xml:space="preserve">
+    <value>绚丽</value>
+  </data>
+  <data name="SplendorousTools" xml:space="preserve">
+    <value>绚丽工具</value>
+  </data>
+  <data name="Stellar" xml:space="preserve">
+    <value>星空</value>
+  </data>
+  <data name="Stellarfinal" xml:space="preserve">
+    <value>星空（最终）</value>
+  </data>
+  <data name="Supra" xml:space="preserve">
+    <value>斯普拉</value>
+  </data>
+  <data name="Umbrae" xml:space="preserve">
+    <value>本影</value>
+  </data>
+  <data name="Vrandtic" xml:space="preserve">
+    <value>沃兰德</value>
+  </data>
+  <data name="Zenith" xml:space="preserve">
+    <value>天极</value>
+  </data>
+  <data name="Zeta" xml:space="preserve">
+    <value>泽塔</value>
+  </data>
+  <data name="Zodiac" xml:space="preserve">
+    <value>黄道</value>
+  </data>
+  <data name="BicolorGemstones" xml:space="preserve">
+    <value>双色宝石</value>
+  </data>
+  <data name="Diadem" xml:space="preserve">
+    <value>云冠群岛</value>
+  </data>
+  <data name="GCseals" xml:space="preserve">
+    <value>军票</value>
+  </data>
+  <data name="Gil" xml:space="preserve">
+    <value>金币</value>
+  </data>
+  <data name="Huntseals" xml:space="preserve">
+    <value>狩猎印章</value>
+  </data>
+  <data name="MarketBoard" xml:space="preserve">
+    <value>交易板</value>
+  </data>
+  <data name="Scrips" xml:space="preserve">
+    <value>票据</value>
+  </data>
+  <data name="Tomestones" xml:space="preserve">
+    <value>神典石</value>
+  </data>
+  <data name="CalamitySalvager" xml:space="preserve">
+    <value>遗失物品管理人</value>
+  </data>
+</root>

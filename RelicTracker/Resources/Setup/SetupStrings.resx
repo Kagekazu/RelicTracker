@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="SetDalamudLanguageToX" xml:space="preserve">
+    <value>Set Dalamud's own language to {0} (or use Automatic) to show these characters.</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>Inventory</value>
+  </data>
+  <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
+    <value>Counts relics and materials in your bags, retainers, dresser, and armoire.</value>
+  </data>
+  <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
+    <value>Wait for {0} to finish loading, or update it in /xlplugins.</value>
+  </data>
+  <data name="OptionalProgressSource" xml:space="preserve">
+    <value>Optional progress source</value>
+  </data>
+  <data name="OptionalHelpers" xml:space="preserve">
+    <value>Optional helpers</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="HidePhyseosEurekaWeapons" xml:space="preserve">
+    <value>Hide Physeos (Eureka Weapons)</value>
+  </data>
+  <data name="PhyseosTooltip" xml:space="preserve">
+    <value>Physeos is the Baldesion Arsenal upgrade after Eureka. Same look/stats outside Eureka, and it does not count as a new relic for achievements. When enabled, Eureka counts as finished in All Relics, on upgrade pages, and in Materials.</value>
+  </data>
+  <data name="ClearOldManualMarks" xml:space="preserve">
+    <value>Clear old manual marks ({0})</value>
+  </data>
+  <data name="ManualMarksTooltip" xml:space="preserve">
+    <value>Steps and armor pieces you ticked by hand in an older version still count as done.&#xA;Hold Ctrl and click to remove them for this character. Items you own still count.</value>
+  </data>
+  <data name="FfxivCollect" xml:space="preserve">
+    <value>FFXIV Collect</value>
+  </data>
+  <data name="Linked" xml:space="preserve">
+    <value>Linked</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="FfxivCollectDescription" xml:space="preserve">
+    <value>MogVault covers relics you still own, and your achievements cover most of the others. Link a profile if you no longer have some Zodiac weapons, Lucis tools, ultimate weapons or relic armor.</value>
+  </data>
+  <data name="CharacterId" xml:space="preserve">
+    <value>Character ID</value>
+  </data>
+  <data name="SaveId" xml:space="preserve">
+    <value>Save ID</value>
+  </data>
+  <data name="LogInFirstFfxivCollectLinkPerCharacter" xml:space="preserve">
+    <value>Log in first: the FFXIV Collect link is saved for each character.</value>
+  </data>
+  <data name="Recheck" xml:space="preserve">
+    <value>Recheck</value>
+  </data>
+  <data name="OpenProfile" xml:space="preserve">
+    <value>Open profile</value>
+  </data>
+  <data name="CharacterIdNumberInProfileLink" xml:space="preserve">
+    <value>A character ID is the number at the end of your ffxivcollect.com profile link.</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="RelicsFoundUpdated" xml:space="preserve">
+    <value>{0} relics found · Updated {1:t}</value>
+  </data>
+  <data name="FindCharacterIdUnlink" xml:space="preserve">
+    <value>Find your character ID in the URL on ffxivcollect.com when viewing your public profile, e.g. ffxivcollect.com/characters/123456. The link is saved for this character only. Clear the box and press Save ID to unlink.</value>
+  </data>
+  <data name="CraftsRelicWeaponTurnIns" xml:space="preserve">
+    <value>Crafts relic weapon and tool turn-ins from upgrade pages and Materials.</value>
+  </data>
+  <data name="UpdateArtisanForRelicLists" xml:space="preserve">
+    <value>Update Artisan in /xlplugins to use relic crafting lists.</value>
+  </data>
+  <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
+    <value>Save a list to review in Knightshopper, or buy missing materials right away. In Knightshopper Settings, open IPC, turn on both purchase options, and add RelicTracker to the allowed plugins.</value>
+  </data>
+  <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
+    <value>Gather missing materials now or save them to your gather list for later.</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>Not installed</value>
+  </data>
+  <data name="InstallPluginInXlplugins" xml:space="preserve">
+    <value>Install {0} in /xlplugins.</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="EnablePluginInXlplugins" xml:space="preserve">
+    <value>Enable {0} in /xlplugins.</value>
+  </data>
+  <data name="NotReady" xml:space="preserve">
+    <value>Not ready</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="Crafting" xml:space="preserve">
+    <value>Crafting</value>
+  </data>
+  <data name="Shopping" xml:space="preserve">
+    <value>Shopping</value>
+  </data>
+  <data name="Gathering" xml:space="preserve">
+    <value>Gathering</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>Syncing…</value>
+  </data>
+</root>

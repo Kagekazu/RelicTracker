@@ -1,5 +1,7 @@
 using RelicTracker.IPC;
 using FFXIVClientStructs.FFXIV.Client.Game;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Materials;
 
 namespace RelicTracker;
 
@@ -26,7 +28,7 @@ public sealed partial class PluginUI
         ImGui.Spacing();
         if (groups.Count == 0)
         {
-            ImGui.TextColored(MutedColor, "None of the items you still need can be bought through Knightshopper.");
+            ImGui.TextColored(MutedColor, MaterialsStrings.NeededItemsUnavailableInKnightshopper);
             return;
         }
 
@@ -36,7 +38,7 @@ public sealed partial class PluginUI
             : currencies[0];
 
         ImGui.AlignTextToFramePadding();
-        ImGui.TextColored(HeaderColor, "Knightshopper");
+        ImGui.TextColored(HeaderColor, MaterialsStrings.Knightshopper);
         ImGui.SameLine();
 
         if (currencies.Length == 1)
@@ -64,7 +66,7 @@ public sealed partial class PluginUI
         ImGui.SameLine();
         DrawKnightshopperSaveButton(selected, items, listPurpose);
         ImGui.SameLine();
-        DrawKnightshopperBuyButton(selected, items, "Buy now");
+        DrawKnightshopperBuyButton(selected, items, MaterialsStrings.BuyNow);
     }
 
     // True while a purchase is running, so callers can hide their buy buttons.
@@ -80,7 +82,7 @@ public sealed partial class PluginUI
             }
             else
             {
-                knightshopperResult = new("Saving was interrupted. Try again.", true);
+                knightshopperResult = new(MaterialsStrings.SavingWasInterruptedTryAgain, true);
             }
         }
 
@@ -95,7 +97,7 @@ public sealed partial class PluginUI
 
     private void DrawKnightshopperSaveButton(
         KnightshopperCurrency currency, IReadOnlyList<KnightshopperPurchase> items, string? listPurpose = null,
-        string label = "Save shopping list")
+        string? label = null)
     {
         var scope = string.IsNullOrEmpty(config.TrackerLineFilter)
             ? ExpansionNames.LongName(config.SelectedExpansionId)
@@ -107,13 +109,13 @@ public sealed partial class PluginUI
         }
         using (ImRaii.Disabled(knightshopperSync is not null))
         {
-            if (ImGui.SmallButton($"{label}##ks_save_{currency}"))
+            if (ImGui.SmallButton($"{label ?? MaterialsStrings.SaveShoppingList}##ks_save_{currency}"))
             {
                 ulong character = CharacterScope.CurrentContentId;
                 var itemsToSave = items.ToArray();
                 knightshopperSync = Svc.Framework.RunOnFrameworkThread(() =>
                     character == 0 || character != CharacterScope.CurrentContentId
-                        ? (false, "Your character changed. Reopen this page and save the list.")
+                        ? (false, MaterialsStrings.CharacterChangedReopenPageAndSaveList)
                         : KnightshopperIpc.SyncList(currency, name, KnightshopperTargets(itemsToSave)));
             }
         }
@@ -121,8 +123,8 @@ public sealed partial class PluginUI
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
             ImGui.SetTooltip(
-                $"Find {name} in Knightshopper under {KnightshopperIpc.CurrencyLabel(currency)}.\n"
-                + "Saving again replaces that shopping list. Nothing is purchased.\n\n"
+                Loc.Format(MaterialsStrings.FindListInKnightshopperUnderCurrency, name, KnightshopperIpc.CurrencyLabel(currency)) + "\n"
+                + MaterialsStrings.SavingAgainReplacesListNothingPurchased + "\n\n"
                 + string.Join("\n", items.Select(item => $"  {item.Short:N0} × {item.Name}")));
         }
     }
@@ -140,8 +142,8 @@ public sealed partial class PluginUI
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
             ImGui.SetTooltip(
-                (KnightshopperIpc.IsBusy() ? "Knightshopper is busy.\n\n" : string.Empty)
-                + $"Starts buying these items with {KnightshopperIpc.CurrencyLabel(currency)} right away:\n"
+                (KnightshopperIpc.IsBusy() ? MaterialsStrings.KnightshopperIsBusy + "\n\n" : string.Empty)
+                + Loc.Format(MaterialsStrings.StartsBuyingItemsWithCurrency, KnightshopperIpc.CurrencyLabel(currency)) + "\n"
                 + string.Join("\n", items.Select(item => $"  {item.Short:N0} × {item.Name}")));
         }
     }
@@ -168,11 +170,11 @@ public sealed partial class PluginUI
                 knightshopperResult = new(
                     finished.State switch
                     {
-                        KnightshopperPurchaseState.Succeeded => "Knightshopper finished buying.",
-                        KnightshopperPurchaseState.Cancelled => "Knightshopper run cancelled.",
+                        KnightshopperPurchaseState.Succeeded => MaterialsStrings.KnightshopperFinishedBuying,
+                        KnightshopperPurchaseState.Cancelled => MaterialsStrings.KnightshopperRunCancelled,
                         _ => string.IsNullOrWhiteSpace(finished.Message)
-                            ? "Knightshopper stopped before finishing."
-                            : $"Knightshopper failed: {finished.Message}",
+                            ? MaterialsStrings.KnightshopperStoppedBeforeFinishing
+                            : Loc.Format(MaterialsStrings.KnightshopperFailed, finished.Message),
                     },
                     finished.State != KnightshopperPurchaseState.Succeeded);
             }
@@ -182,15 +184,15 @@ public sealed partial class PluginUI
             return false;
         }
 
-        var currencyLabel = KnightshopperIpc.ActiveCurrency is { } currency ? KnightshopperIpc.CurrencyLabel(currency) : "items";
+        var currencyLabel = KnightshopperIpc.ActiveCurrency is { } currency ? KnightshopperIpc.CurrencyLabel(currency) : MaterialsStrings.Items;
         var item = status.CurrentItemId != 0 ? ItemDisplayNames.Label([status.CurrentItemId], string.Empty) : string.Empty;
         ImGui.TextColored(
             WarningColor,
-            $"Knightshopper buying with {currencyLabel}: {Math.Min(status.CurrentIndex + 1, status.TotalItems)}/{status.TotalItems} {item}".TrimEnd());
+            Loc.Format(MaterialsStrings.KnightshopperBuyingWithCurrency, currencyLabel, Math.Min(status.CurrentIndex + 1, status.TotalItems), status.TotalItems, item).TrimEnd());
         ImGui.SameLine();
         using (ImRaii.Disabled(status.State == KnightshopperPurchaseState.CancellationRequested))
         {
-            if (ImGui.SmallButton("Cancel##ks_cancel"))
+            if (ImGui.SmallButton(MaterialsStrings.Cancel + "##ks_cancel"))
             {
                 KnightshopperIpc.CancelActive();
             }
@@ -300,7 +302,7 @@ public sealed partial class PluginUI
         }
 
         DrawKnightshopperSaveButton(KnightshopperCurrency.OccultCrescent, purchases, $"{set.Name} {tier.Label}",
-            tier.Label == "Base" ? "Save missing pieces to Knightshopper" : "Save upgrade materials to Knightshopper");
+            tier.Label == "Base" ? MaterialsStrings.SaveMissingPiecesToKnightshopper : MaterialsStrings.SaveUpgradeMaterialsToKnightshopper);
     }
 
     private static List<KnightshopperPurchase> PhantomBasePiecePurchases(ArmorTier tier, IReadOnlyList<int> missing) =>
@@ -309,7 +311,7 @@ public sealed partial class PluginUI
             .Select(index => tier.PieceIds[index])
             .Where(id => id != 0 && GetOnCharacterItemCount(id) == 0)
             .Distinct()
-            .Select(id => new KnightshopperPurchase(id, ItemDisplayNames.Resolve(id, $"Item {id}"), 1)),
+            .Select(id => new KnightshopperPurchase(id, ItemDisplayNames.Resolve(id, Loc.Format(MaterialsStrings.ItemNumber, id)), 1)),
     ];
 
     private List<KnightshopperPurchase> PhantomUpgradeMaterialPurchases(

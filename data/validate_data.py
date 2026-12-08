@@ -36,7 +36,7 @@ def bundled_data_files() -> list[Path]:
     files: list[Path] = []
     for node in project.findall(".//None"):
         include = node.attrib.get("Include")
-        if not include or not include.startswith("..\\data\\") or not include.endswith(".json"):
+        if not include or "*" in include or not include.startswith("..\\data\\") or not include.endswith(".json"):
             continue
         # csproj paths use Windows separators; normalize so this also runs on Linux.
         files.append((PROJECT.parent / include.replace("\\", "/")).resolve())
@@ -102,6 +102,29 @@ def load_item_names(path: Path | None) -> tuple[set[str], str | None]:
                 names.add(name.casefold())
 
     return names, None
+
+
+MARKERS = re.compile(r"\[\[[A-Za-z]+\]\]|^Tip:|^Once: ", re.M)
+
+
+def check_translation(english, translated, where: str, path: str = "", same_lines: bool = False) -> list[str]:
+    if not isinstance(translated, dict):
+        return [f"{where}{path} should be an object like the English file"]
+    errors = []
+    for key, value in translated.items():
+        here = f"{path}/{key}"
+        if key not in english:
+            errors.append(f"{where}{here} is not in the English file")
+        elif isinstance(english[key], dict):
+            errors.extend(check_translation(english[key], value, where, here, same_lines))
+        elif not isinstance(value, str):
+            errors.append(f"{where}{here} should be text")
+        elif sorted(MARKERS.findall(value)) != sorted(MARKERS.findall(english[key])):
+            errors.append(f"{where}{here} must keep the markers {sorted(MARKERS.findall(english[key]))} as written")
+        elif same_lines and len([l for l in value.splitlines() if l.strip()]) != len([l for l in english[key].splitlines() if l.strip()]):
+            # The upgrade page reads checklist lines by position against the English ones.
+            errors.append(f"{where}{here} must have the same lines as the English checklist")
+    return errors
 
 
 def main() -> int:
@@ -321,6 +344,31 @@ def main() -> int:
         # Series names and the Select button are quoted in the text but are not game names.
         known = {line.get("collectType") or "" for line in relic_lines} | {"Select"}
         errors.extend(check_quoted_names(player_texts, item_names, known, warnings))
+
+    # GameText.Name looks names up by their letters and digits; a name without an entry shows in English.
+    names_resx = ROOT / "RelicTracker" / "Resources" / "Names" / "NamesStrings.resx"
+    name_keys = {data.get("name") for data in ET.parse(names_resx).getroot().findall("data")}
+    shown_names = {line.get("collectType") or "" for line in relic_lines}
+    shown_names |= {step for line in relic_lines for step in line.get("steps", [])}
+    for armor in relic_armor:
+        shown_names.add(armor.get("lineName") or "")
+        for armor_set in armor.get("sets", []):
+            shown_names.add(armor_set.get("name") or "")
+            shown_names |= {tier.get("label") or "" for tier in armor_set.get("tiers", [])}
+    tool_rows = [row for rows in load_json(DATA / "tool_extra_materials.json").values() for row in rows]
+    shown_names |= {row.get(field) or "" for row in tool_rows for field in ("obtainVia", "buyAlternative")}
+    for name in sorted(shown_names):
+        key = re.sub(r"[^A-Za-z0-9]", "", name)
+        if key and key[0].isalpha() and key not in name_keys:
+            fail(errors, f"NamesStrings.resx has no entry {key} for '{name}'")
+
+    # Translated notes: <file>.<culture>.json, same keys as the English file, markers kept as written.
+    for english_path in (DATA / "relic_step_notes.json", DATA / "armor_notes.json",
+                         DATA / "material_sources.json", ROOT / "data" / "relic_checklists.json"):
+        english = load_json(english_path)
+        for translated_path in sorted(english_path.parent.glob(english_path.stem + ".*.json")):
+            errors.extend(check_translation(english, load_json(translated_path), translated_path.name,
+                                            same_lines=english_path.name == "relic_checklists.json"))
 
     for warning in warnings:
         print(f"warning: {warning}")

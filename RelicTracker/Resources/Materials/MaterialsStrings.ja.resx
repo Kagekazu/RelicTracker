@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Materials" xml:space="preserve">
+    <value>素材</value>
+  </data>
+  <data name="AllRelicsInExpansion" xml:space="preserve">
+    <value>拡張パッケージのすべてのレリック</value>
+  </data>
+  <data name="FindAMaterial" xml:space="preserve">
+    <value>素材を検索</value>
+  </data>
+  <data name="IncludeReadyItems" xml:space="preserve">
+    <value>準備完了のアイテムを含める</value>
+  </data>
+  <data name="AlsoShowMaterialsYouAlreadyHaveEnoughOf" xml:space="preserve">
+    <value>すでに必要数を所持している素材も表示します。</value>
+  </data>
+  <data name="PurchaseSummary" xml:space="preserve">
+    <value>1個あたり {0:N0} {1}
+必要数 {2:N0} → {3:N0} {4}</value>
+  </data>
+  <data name="PurchaseSummaryShortfall" xml:space="preserve">
+    <value>
+まだ {0:N0} 不足 → {1:N0} {2}</value>
+  </data>
+  <data name="RelicTools" xml:space="preserve">
+    <value>レリック道具</value>
+  </data>
+  <data name="RelicWeapons" xml:space="preserve">
+    <value>レリック武器</value>
+  </data>
+  <data name="NoMaterialsOrQuestsLeftToShow" xml:space="preserve">
+    <value>表示する素材やクエストは残っていません。</value>
+  </data>
+  <data name="NoMatchingMaterialsOrQuests" xml:space="preserve">
+    <value>一致する素材やクエストはありません。</value>
+  </data>
+  <data name="BuyAndTrade" xml:space="preserve">
+    <value>購入・交換</value>
+  </data>
+  <data name="Craft" xml:space="preserve">
+    <value>製作</value>
+  </data>
+  <data name="GatherAndFish" xml:space="preserve">
+    <value>採集・釣り</value>
+  </data>
+  <data name="QuestsAndDuties" xml:space="preserve">
+    <value>クエスト・コンテンツ</value>
+  </data>
+  <data name="ActivityJobsLeft" xml:space="preserve">
+    <value>{0} · 残り{1}</value>
+  </data>
+  <data name="QuestDetails" xml:space="preserve">
+    <value>クエスト詳細</value>
+  </data>
+  <data name="OneTimeUnlocks" xml:space="preserve">
+    <value>初回のみの解放</value>
+  </data>
+  <data name="Crafters" xml:space="preserve">
+    <value>クラフター</value>
+  </data>
+  <data name="MinerAndBotanist" xml:space="preserve">
+    <value>採掘師＆園芸師</value>
+  </data>
+  <data name="Fisher" xml:space="preserve">
+    <value>漁師</value>
+  </data>
+  <data name="CompleteEachUnlockOnceToUpgradeAllJobs" xml:space="preserve">
+    <value>各解放を一度済ませると、すべてのジョブで強化できます。</value>
+  </data>
+  <data name="CollectFromContent" xml:space="preserve">
+    <value>コンテンツで入手</value>
+  </data>
+  <data name="LocationVia" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="NpcShopCurrency" xml:space="preserve">
+    <value>NPCショップ · {0}</value>
+  </data>
+  <data name="NpcShopCurrencyQuestUnlockRequired" xml:space="preserve">
+    <value>NPCショップ · {0} · クエストによる解放が必要</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
+  <data name="CountNeeded" xml:space="preserve">
+    <value>{0:N0} 必要</value>
+  </data>
+  <data name="CountLeft" xml:space="preserve">
+    <value>残り {0:N0}</value>
+  </data>
+  <data name="TotalNeededInInventory" xml:space="preserve">
+    <value>必要数合計 {0:N0} · 所持 {1:N0}</value>
+  </data>
+  <data name="InventoryCouldNotBeMatchedForThisItem" xml:space="preserve">
+    <value>このアイテムの所持数を照合できませんでした。</value>
+  </data>
+  <data name="CoveredByQuestRewards" xml:space="preserve">
+    <value>クエスト報酬で入手 {0:N0}</value>
+  </data>
+  <data name="NeededForSteps" xml:space="preserve">
+    <value>{0}に必要</value>
+  </data>
+  <data name="NoArmorCostsAreAvailable" xml:space="preserve">
+    <value>防具の費用はありません。</value>
+  </data>
+  <data name="TierPieceCount" xml:space="preserve">
+    <value>{0} · {1}/{2}部位</value>
+  </data>
+  <data name="TotalCostInventoryCoveredByOwnedPieces" xml:space="preserve">
+    <value>費用合計 {0:N0} · 所持 {1:N0} · 所持部位で充当 {2:N0}</value>
+  </data>
+  <data name="NoArmorCostsLeftToShow" xml:space="preserve">
+    <value>表示する防具の費用は残っていません。</value>
+  </data>
+  <data name="NoMatchingArmorTiersOrCurrencies" xml:space="preserve">
+    <value>一致する防具の段階や通貨はありません。</value>
+  </data>
+  <data name="CountPerMatchingPiece" xml:space="preserve">
+    <value>対応する部位1つにつき {0:N0}</value>
+  </data>
+  <data name="BodyOrLegsAndOtherPieces" xml:space="preserve">
+    <value>胴・脚は {0:N0} · その他の部位は {1:N0}</value>
+  </data>
+  <data name="CountPerPiece" xml:space="preserve">
+    <value>1部位につき {0:N0}</value>
+  </data>
+  <data name="CraftStepWithArtisan" xml:space="preserve">
+    <value>Artisanで{0}を製作</value>
+  </data>
+  <data name="ArtisanDidntStartTheList" xml:space="preserve">
+    <value>Artisanでリストを開始できませんでした。</value>
+  </data>
+  <data name="ArtisanIsAlreadyCrafting" xml:space="preserve">
+    <value>Artisanはすでに製作中です。</value>
+  </data>
+  <data name="StartsArtisanPremadeStepList" xml:space="preserve">
+    <value>Artisanの登録済みリスト「{0}」を開始します。武器1個分で、中間素材も含みます。
+</value>
+  </data>
+  <data name="VendorMatsAreNotIncludedBuyThoseFirst" xml:space="preserve">
+    <value>交換素材は含まれません。先に購入してください。</value>
+  </data>
+  <data name="AddCountToGatherAndChill" xml:space="preserve">
+    <value>{0}をGather &amp; Chillに追加</value>
+  </data>
+  <data name="AddedOneItemToGatherChillList" xml:space="preserve">
+    <value>Gather &amp; Chillの採集リストに{0}個のアイテムを追加しました。</value>
+  </data>
+  <data name="AddedItemsToGatherChillList" xml:space="preserve">
+    <value>Gather &amp; Chillの採集リストに{0}個のアイテムを追加しました。</value>
+  </data>
+  <data name="GatherAndChillDidntAcceptTheList" xml:space="preserve">
+    <value>Gather &amp; Chillがリストを受け付けませんでした。</value>
+  </data>
+  <data name="AddsShortfallToGatherChillList" xml:space="preserve">
+    <value>不足分をGather &amp; Chillの採集リストに追加します（すでにリストにあるアイテムは多い方の数を保持）:</value>
+  </data>
+  <data name="NothingShortHereHasAGatherAndChillRoute" xml:space="preserve">
+    <value>ここで不足しているものに、Gather &amp; Chillの採集ルートはありません。</value>
+  </data>
+  <data name="StopGathering" xml:space="preserve">
+    <value>採集を停止</value>
+  </data>
+  <data name="StoppingRelicTrackersGatheringJob" xml:space="preserve">
+    <value>RelicTrackerの採集ジョブを停止します。</value>
+  </data>
+  <data name="GatherAndChillDidntStop" xml:space="preserve">
+    <value>Gather &amp; Chillが停止しませんでした。</value>
+  </data>
+  <data name="GatherNow" xml:space="preserve">
+    <value>今すぐ採集</value>
+  </data>
+  <data name="GatherAndChillIsGathering" xml:space="preserve">
+    <value>Gather &amp; Chillが{0}を採集中です。</value>
+  </data>
+  <data name="GatherAndChillDidntAcceptTheItem" xml:space="preserve">
+    <value>Gather &amp; Chillがアイテムを受け付けませんでした。</value>
+  </data>
+  <data name="GatherAndChillIsAlreadyGathering" xml:space="preserve">
+    <value>Gather &amp; Chillはすでに採集中です。</value>
+  </data>
+  <data name="GathersWithoutChangingSavedList" xml:space="preserve">
+    <value>保存済みの採集リストを変更せずに{0}を採集します。</value>
+  </data>
+  <data name="FirstLucisTool" xml:space="preserve">
+    <value>最初のルキスツール</value>
+  </data>
+  <data name="OnceLucisToolSalvagerSellsOthers" xml:space="preserve">
+    <value>ルキスツールを1つ入手すると、遺失物管理人から他のものを各{0:N0}ギルで購入できます。</value>
+  </data>
+  <data name="Crafter" xml:space="preserve">
+    <value>クラフター</value>
+  </data>
+  <data name="Gatherer" xml:space="preserve">
+    <value>ギャザラー</value>
+  </data>
+  <data name="Gatherers" xml:space="preserve">
+    <value>ギャザラー</value>
+  </data>
+  <data name="Knightshopper" xml:space="preserve">
+    <value>Knightshopper</value>
+  </data>
+  <data name="BuyNow" xml:space="preserve">
+    <value>今すぐ購入</value>
+  </data>
+  <data name="SavingWasInterruptedTryAgain" xml:space="preserve">
+    <value>保存が中断されました。もう一度お試しください。</value>
+  </data>
+  <data name="SaveShoppingList" xml:space="preserve">
+    <value>買い物リストを保存</value>
+  </data>
+  <data name="CharacterChangedReopenPageAndSaveList" xml:space="preserve">
+    <value>キャラクターが変わりました。このページを開き直してリストを保存してください。</value>
+  </data>
+  <data name="FindListInKnightshopperUnderCurrency" xml:space="preserve">
+    <value>Knightshopperの{1}から{0}を探してください。</value>
+  </data>
+  <data name="SavingAgainReplacesListNothingPurchased" xml:space="preserve">
+    <value>もう一度保存するとその買い物リストが置き換わります。購入は行われません。</value>
+  </data>
+  <data name="KnightshopperIsBusy" xml:space="preserve">
+    <value>Knightshopperは処理中です。</value>
+  </data>
+  <data name="StartsBuyingItemsWithCurrency" xml:space="preserve">
+    <value>{0}でこれらのアイテムをすぐに購入し始めます:</value>
+  </data>
+  <data name="KnightshopperFinishedBuying" xml:space="preserve">
+    <value>Knightshopperの購入が完了しました。</value>
+  </data>
+  <data name="KnightshopperRunCancelled" xml:space="preserve">
+    <value>Knightshopperの実行をキャンセルしました。</value>
+  </data>
+  <data name="KnightshopperStoppedBeforeFinishing" xml:space="preserve">
+    <value>Knightshopperが完了前に停止しました。</value>
+  </data>
+  <data name="KnightshopperFailed" xml:space="preserve">
+    <value>Knightshopperが失敗しました: {0}</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>個</value>
+  </data>
+  <data name="KnightshopperBuyingWithCurrency" xml:space="preserve">
+    <value>Knightshopperが{0}で購入中: {1}/{2} {3}</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="SaveMissingPiecesToKnightshopper" xml:space="preserve">
+    <value>未所持の部位をKnightshopperに保存</value>
+  </data>
+  <data name="SaveUpgradeMaterialsToKnightshopper" xml:space="preserve">
+    <value>強化素材をKnightshopperに保存</value>
+  </data>
+  <data name="LucisToolForJob" xml:space="preserve">
+    <value>{0}のルキスツール</value>
+  </data>
+  <data name="BuyVia" xml:space="preserve">
+    <value>購入 · {0}</value>
+  </data>
+  <data name="Buy" xml:space="preserve">
+    <value>購入</value>
+  </data>
+  <data name="GatherVia" xml:space="preserve">
+    <value>採集 · {0}</value>
+  </data>
+  <data name="Gather" xml:space="preserve">
+    <value>採集</value>
+  </data>
+  <data name="Fish" xml:space="preserve">
+    <value>釣り</value>
+  </data>
+  <data name="TradeVia" xml:space="preserve">
+    <value>{0}で交換</value>
+  </data>
+  <data name="Trade" xml:space="preserve">
+    <value>交換</value>
+  </data>
+  <data name="ContentDrop" xml:space="preserve">
+    <value>コンテンツで入手</value>
+  </data>
+  <data name="ChooseCrafterForToolArtisanList" xml:space="preserve">
+    <value>道具の強化ページでクラフターを選ぶと、そのArtisanリストを開始できます。</value>
+  </data>
+  <data name="EachTierCountsCurrencyInBags" xml:space="preserve">
+    <value>各段階で所持品内のこの通貨をすべて数えるため、同じ通貨はそれを使うすべての段階に表示されます。</value>
+  </data>
+  <data name="OnlyJobLucisToProviders" xml:space="preserve">
+    <value>このジョブのスプラとルキスの素材のみを数えます（Knightshopper / Gather &amp; Chillにもそれだけを送ります）。
+</value>
+  </data>
+  <data name="OnlyJobLucisToKnightshopper" xml:space="preserve">
+    <value>このジョブのスプラとルキスの素材のみを数えます（Knightshopperにもそれだけを送ります）。
+</value>
+  </data>
+  <data name="NeededItemsUnavailableInKnightshopper" xml:space="preserve">
+    <value>まだ必要なアイテムは、どれもKnightshopperで購入できません。</value>
+  </data>
+  <data name="RewardsInInventory" xml:space="preserve">
+    <value>所持 {0}/{1}</value>
+  </data>
+  <data name="OneReward" xml:space="preserve">
+    <value>報酬{0}個</value>
+  </data>
+  <data name="CountRewards" xml:space="preserve">
+    <value>報酬{0}個</value>
+  </data>
+  <data name="PrefarmedQuestRewards" xml:space="preserve">
+    <value>事前に集めたクエスト報酬  （{0}）</value>
+  </data>
+  <data name="OneJob" xml:space="preserve">
+    <value>{0}ジョブ</value>
+  </data>
+  <data name="CountJobs" xml:space="preserve">
+    <value>{0}ジョブ</value>
+  </data>
+  <data name="OneItem" xml:space="preserve">
+    <value>{0}個</value>
+  </data>
+  <data name="CountItems" xml:space="preserve">
+    <value>{0}個</value>
+  </data>
+  <data name="SetAtSouthHorn" xml:space="preserve">
+    <value>{0} · 三日月島南部</value>
+  </data>
+  <data name="SetAtNorthHorn" xml:space="preserve">
+    <value>{0} · 三日月島北部</value>
+  </data>
+  <data name="RewardsYouHaveCountTowardUpgrades" xml:space="preserve">
+    <value>すでに所持している報酬は、その強化に必要な素材として数えられます。</value>
+  </data>
+  <data name="ItemNumber" xml:space="preserve">
+    <value>アイテム{0}</value>
+  </data>
+</root>

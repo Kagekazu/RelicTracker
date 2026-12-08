@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ARelicReborn" xml:space="preserve">
+    <value>되살아난 유물</value>
+  </data>
+  <data name="Amazing" xml:space="preserve">
+    <value>어메이징</value>
+  </data>
+  <data name="Anemos" xml:space="preserve">
+    <value>아네모스</value>
+  </data>
+  <data name="Anima" xml:space="preserve">
+    <value>아니마</value>
+  </data>
+  <data name="AnimaWeapons" xml:space="preserve">
+    <value>아니마 웨폰</value>
+  </data>
+  <data name="Animated" xml:space="preserve">
+    <value>애니메이티드</value>
+  </data>
+  <data name="Animus" xml:space="preserve">
+    <value>아니무스</value>
+  </data>
+  <data name="Arcanauts" xml:space="preserve">
+    <value>Arcanaut's</value>
+  </data>
+  <data name="Atma" xml:space="preserve">
+    <value>아트마</value>
+  </data>
+  <data name="Augmented" xml:space="preserve">
+    <value>보강</value>
+  </data>
+  <data name="AugmentedDragonsung" xml:space="preserve">
+    <value>보강 드래곤송</value>
+  </data>
+  <data name="AugmentedLawsOrder" xml:space="preserve">
+    <value>보강 로즈 오더</value>
+  </data>
+  <data name="Awoken" xml:space="preserve">
+    <value>어웨이큰</value>
+  </data>
+  <data name="Base" xml:space="preserve">
+    <value>기본</value>
+  </data>
+  <data name="Base1" xml:space="preserve">
+    <value>기본 +1</value>
+  </data>
+  <data name="Base2" xml:space="preserve">
+    <value>기본 +2</value>
+  </data>
+  <data name="BasePhyseos" xml:space="preserve">
+    <value>기본 (피세오스)</value>
+  </data>
+  <data name="Blades" xml:space="preserve">
+    <value>블레이드</value>
+  </data>
+  <data name="Bozjan" xml:space="preserve">
+    <value>보즈야</value>
+  </data>
+  <data name="Brilliant" xml:space="preserve">
+    <value>브릴리언트</value>
+  </data>
+  <data name="ChoraZois" xml:space="preserve">
+    <value>코라조이</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>완성</value>
+  </data>
+  <data name="Cosmic" xml:space="preserve">
+    <value>코스믹</value>
+  </data>
+  <data name="CosmicTools" xml:space="preserve">
+    <value>코스믹 도구</value>
+  </data>
+  <data name="CraftersGatherers" xml:space="preserve">
+    <value>제작자 &amp; 채집가</value>
+  </data>
+  <data name="Crystalline" xml:space="preserve">
+    <value>크리스탈라인</value>
+  </data>
+  <data name="Dragonsung" xml:space="preserve">
+    <value>드래곤송</value>
+  </data>
+  <data name="Eclipticum" xml:space="preserve">
+    <value>Eclipticum</value>
+  </data>
+  <data name="Elemental" xml:space="preserve">
+    <value>엘리멘탈</value>
+  </data>
+  <data name="Elemental1" xml:space="preserve">
+    <value>엘리멘탈 +1</value>
+  </data>
+  <data name="Elemental2" xml:space="preserve">
+    <value>엘리멘탈 +2</value>
+  </data>
+  <data name="Eureka" xml:space="preserve">
+    <value>에우레카</value>
+  </data>
+  <data name="EurekaWeapons" xml:space="preserve">
+    <value>에우레카 무기</value>
+  </data>
+  <data name="Eurekan" xml:space="preserve">
+    <value>에우레카</value>
+  </data>
+  <data name="EurekanArmor" xml:space="preserve">
+    <value>에우레카 방어구</value>
+  </data>
+  <data name="Hydatos" xml:space="preserve">
+    <value>히다토스</value>
+  </data>
+  <data name="Hydatos1" xml:space="preserve">
+    <value>히다토스 +1</value>
+  </data>
+  <data name="Hyper" xml:space="preserve">
+    <value>하이퍼</value>
+  </data>
+  <data name="Hyperconductive" xml:space="preserve">
+    <value>하이퍼컨덕티브</value>
+  </data>
+  <data name="LawsOrder" xml:space="preserve">
+    <value>로즈 오더</value>
+  </data>
+  <data name="Lodestar" xml:space="preserve">
+    <value>로드스타</value>
+  </data>
+  <data name="Lucis" xml:space="preserve">
+    <value>루시스</value>
+  </data>
+  <data name="LucisTools" xml:space="preserve">
+    <value>루시스 도구</value>
+  </data>
+  <data name="Lux" xml:space="preserve">
+    <value>룩스</value>
+  </data>
+  <data name="Majestic" xml:space="preserve">
+    <value>머제스틱</value>
+  </data>
+  <data name="Manderville" xml:space="preserve">
+    <value>맨더빌</value>
+  </data>
+  <data name="MandervilleWeapons" xml:space="preserve">
+    <value>맨더빌 무기</value>
+  </data>
+  <data name="Mandervillous" xml:space="preserve">
+    <value>맨더빌러스</value>
+  </data>
+  <data name="Mastercraft" xml:space="preserve">
+    <value>마스터크래프트</value>
+  </data>
+  <data name="Nexus" xml:space="preserve">
+    <value>넥서스</value>
+  </data>
+  <data name="Novus" xml:space="preserve">
+    <value>노부스</value>
+  </data>
+  <data name="Obscurum" xml:space="preserve">
+    <value>Obscurum</value>
+  </data>
+  <data name="Occultum" xml:space="preserve">
+    <value>Occultum</value>
+  </data>
+  <data name="Pagos" xml:space="preserve">
+    <value>파고스</value>
+  </data>
+  <data name="Pagos1" xml:space="preserve">
+    <value>파고스 +1</value>
+  </data>
+  <data name="Penumbrae" xml:space="preserve">
+    <value>Penumbrae</value>
+  </data>
+  <data name="PhantomArmor" xml:space="preserve">
+    <value>팬텀 방어구</value>
+  </data>
+  <data name="PhantomVision" xml:space="preserve">
+    <value>Phantom Vision</value>
+  </data>
+  <data name="PhantomWeapons" xml:space="preserve">
+    <value>팬텀 무기</value>
+  </data>
+  <data name="Physeos" xml:space="preserve">
+    <value>피세오스</value>
+  </data>
+  <data name="Pyros" xml:space="preserve">
+    <value>피로스</value>
+  </data>
+  <data name="Recollection" xml:space="preserve">
+    <value>리콜렉션</value>
+  </data>
+  <data name="Reconditioned" xml:space="preserve">
+    <value>리컨디션</value>
+  </data>
+  <data name="Relic" xml:space="preserve">
+    <value>유물</value>
+  </data>
+  <data name="Resistance" xml:space="preserve">
+    <value>레지스탕스</value>
+  </data>
+  <data name="ResistanceArmor" xml:space="preserve">
+    <value>레지스탕스 방어구</value>
+  </data>
+  <data name="ResistanceWeapons" xml:space="preserve">
+    <value>레지스탕스 무기</value>
+  </data>
+  <data name="Resplendent" xml:space="preserve">
+    <value>레스플렌던트</value>
+  </data>
+  <data name="ResplendentTools" xml:space="preserve">
+    <value>레스플렌던트 도구</value>
+  </data>
+  <data name="Sharpened" xml:space="preserve">
+    <value>샤픈드</value>
+  </data>
+  <data name="Skybuilders" xml:space="preserve">
+    <value>스카이빌더스</value>
+  </data>
+  <data name="Skysteel" xml:space="preserve">
+    <value>스카이스틸</value>
+  </data>
+  <data name="Skysteel1" xml:space="preserve">
+    <value>스카이스틸 +1</value>
+  </data>
+  <data name="SkysteelTools" xml:space="preserve">
+    <value>스카이스틸 도구</value>
+  </data>
+  <data name="Skysung" xml:space="preserve">
+    <value>스카이송</value>
+  </data>
+  <data name="Splendorous" xml:space="preserve">
+    <value>스플렌더러스</value>
+  </data>
+  <data name="SplendorousTools" xml:space="preserve">
+    <value>스플렌더러스 도구</value>
+  </data>
+  <data name="Stellar" xml:space="preserve">
+    <value>스텔라</value>
+  </data>
+  <data name="Stellarfinal" xml:space="preserve">
+    <value>스텔라 (최종)</value>
+  </data>
+  <data name="Supra" xml:space="preserve">
+    <value>수프라</value>
+  </data>
+  <data name="Umbrae" xml:space="preserve">
+    <value>Umbrae</value>
+  </data>
+  <data name="Vrandtic" xml:space="preserve">
+    <value>브랜틱</value>
+  </data>
+  <data name="Zenith" xml:space="preserve">
+    <value>제니스</value>
+  </data>
+  <data name="Zeta" xml:space="preserve">
+    <value>제타</value>
+  </data>
+  <data name="Zodiac" xml:space="preserve">
+    <value>조디악</value>
+  </data>
+  <data name="BicolorGemstones" xml:space="preserve">
+    <value>바이컬러 젬</value>
+  </data>
+  <data name="Diadem" xml:space="preserve">
+    <value>디아뎀 제도</value>
+  </data>
+  <data name="GCseals" xml:space="preserve">
+    <value>군표</value>
+  </data>
+  <data name="Gil" xml:space="preserve">
+    <value>길</value>
+  </data>
+  <data name="Huntseals" xml:space="preserve">
+    <value>마물 사냥 기장</value>
+  </data>
+  <data name="MarketBoard" xml:space="preserve">
+    <value>장터 게시판</value>
+  </data>
+  <data name="Scrips" xml:space="preserve">
+    <value>스크립</value>
+  </data>
+  <data name="Tomestones" xml:space="preserve">
+    <value>석판</value>
+  </data>
+  <data name="CalamitySalvager" xml:space="preserve">
+    <value>유실물 관리인</value>
+  </data>
+</root>

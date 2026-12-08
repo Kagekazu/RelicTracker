@@ -1,4 +1,6 @@
 using RelicTracker.IPC;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Relics;
 
 namespace RelicTracker;
 
@@ -19,15 +21,15 @@ public sealed partial class PluginUI
         var expansion = config.DetailExpansionId;
         var armor = catalog.ArmorLinesFor(expansion).FirstOrDefault(line => line.LineName == config.DetailCollectType);
         var weapon = catalog.LinesFor(expansion).FirstOrDefault(line => line.CollectType == config.DetailCollectType);
-        if (ImGui.SmallButton("‹ All Relics"))
+        if (ImGui.SmallButton(RelicsStrings.AllRelics + "##all_relics"))
         {
             restoreCollectionScroll = true;
             page = Page.Collection;
             return;
         }
         ImGui.SameLine();
-        ImGui.TextColored(HeaderColor, armor?.LineName ?? weapon?.CollectType ?? "Upgrade path");
-        ImGui.TextColored(MutedColor, ExpansionNames.LongName(expansion));
+        ImGui.TextColored(HeaderColor, armor is not null || weapon is not null ? GameText.Name(armor?.LineName ?? weapon?.CollectType) : RelicsStrings.UpgradePath);
+        ImGui.TextColored(MutedColor, GameText.Expansion(expansion));
 
         var ownership = GetOwnership();
 
@@ -41,7 +43,7 @@ public sealed partial class PluginUI
 
         if (weapon is null)
         {
-            ImGui.TextColored(MutedColor, "No relic lines available.");
+            ImGui.TextColored(MutedColor, RelicsStrings.NoRelicLinesAvailable);
             EndStickyHeader();
             return;
         }
@@ -52,14 +54,14 @@ public sealed partial class PluginUI
             : jobList.FirstOrDefault() ?? string.Empty;
 
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted("Job");
+        ImGui.TextUnformatted(RelicsStrings.Job);
         ImGui.SameLine();
         ImGui.SetNextItemWidth(90);
-        if (ImGui.BeginCombo("##job-detail", string.IsNullOrEmpty(job) ? "-" : job))
+        if (ImGui.BeginCombo("##job-detail", string.IsNullOrEmpty(job) ? "-" : GameText.Job(job)))
         {
             foreach (var candidate in jobList)
             {
-                if (ImGui.Selectable(candidate, candidate == job))
+                if (ImGui.Selectable(GameText.Job(candidate) + "##" + candidate, candidate == job))
                 {
                     config.DetailJob = candidate;
                     config.OnSettingChanged();
@@ -99,16 +101,16 @@ public sealed partial class PluginUI
         }
         else
         {
-            DrawStatusChip("Saved progress", StatusChipKind.Muted);
+            DrawStatusChip(RelicsStrings.SavedProgress, StatusChipKind.Muted);
         }
 
         ImGui.SameLine();
-        DrawStatusChip($"{complete}/{line.Jobs} jobs", complete == line.Jobs ? StatusChipKind.Ok : StatusChipKind.Muted);
+        DrawStatusChip(Loc.Format(RelicsStrings.CompletedTotalJobs, complete, line.Jobs), complete == line.Jobs ? StatusChipKind.Ok : StatusChipKind.Muted);
 
         if (collectLinked && ffxivCollect.IsLoading)
         {
             ImGui.SameLine();
-            DrawStatusChip("Syncing…", StatusChipKind.Warn);
+            DrawStatusChip(RelicsStrings.Syncing, StatusChipKind.Warn);
         }
 
         DrawProgressRecheckButton();
@@ -141,7 +143,7 @@ public sealed partial class PluginUI
 
     private void DrawAllJobsGrid(RelicLine line, IReadOnlyList<string> jobList, string selectedJob, RelicOwnership ownership)
     {
-        if (!ImGui.CollapsingHeader($"All jobs · {line.CollectType}###alljobs"))
+        if (!ImGui.CollapsingHeader(Loc.Format(RelicsStrings.AllJobsSeries, GameText.Name(line.CollectType)) + "###alljobs"))
         {
             return;
         }
@@ -159,10 +161,10 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.TableSetupColumn("Step", ImGuiTableColumnFlags.WidthFixed, 200);
+        ImGui.TableSetupColumn(RelicsStrings.Step, ImGuiTableColumnFlags.WidthFixed, 200);
         foreach (var jobName in jobList)
         {
-            ImGui.TableSetupColumn(jobName, ImGuiTableColumnFlags.WidthFixed, 34);
+            ImGui.TableSetupColumn(GameText.Job(jobName), ImGuiTableColumnFlags.WidthFixed, 34);
         }
 
         ImGui.TableSetupScrollFreeze(1, 1);
@@ -182,7 +184,7 @@ public sealed partial class PluginUI
             }
 
             ImGui.TableNextColumn();
-            ImGui.TextUnformatted($"{tier + 1}. {line.StepName(tier)} ({doneCount}/{jobList.Count})");
+            ImGui.TextUnformatted(Loc.Format(RelicsStrings.StepCompletionRow, tier + 1, GameText.Name(line.StepName(tier)), doneCount, jobList.Count));
 
             for (var slot = 0; slot < jobList.Count; slot++)
             {
@@ -195,20 +197,23 @@ public sealed partial class PluginUI
         }
     }
 
+    private static string LucisCategoryLabel(string category) =>
+        category == "crafter" ? RelicsStrings.CrafterLower : RelicsStrings.GathererLower;
+
     private static IEnumerable<string> ZodiacQuestChecklist(IReadOnlyList<StepItem> items)
     {
         var weapon = items.FirstOrDefault(item => item.Obtain == "craft");
         var materia = items.FirstOrDefault(item => item.ObtainVia == "Market Board");
         var oil = items.FirstOrDefault(item => item.ObtainVia == "Tomestones");
 
-        yield return "Follow Gerolt's A Relic Reborn quest for this job.";
+        yield return RelicsStrings.FollowGeroltsRelicRebornQuestForThisJob;
         if (weapon.Name is not null && materia.Name is not null)
         {
-            yield return $"Turn in the {weapon.Name} melded with {materia.Need} × {materia.Name}.";
+            yield return Loc.Format(RelicsStrings.TurnInWeaponMeldedWithMateria, weapon.Name, materia.Need, materia.Name);
         }
         if (oil.Name is not null)
         {
-            yield return $"Buy {oil.Name} for 15 Poetics from Auriana in Mor Dhona, then hand it in to Gerolt.";
+            yield return Loc.Format(RelicsStrings.BuyOilForPoeticsFromAurianaThenHandItToGerolt, oil.Name);
         }
     }
 
@@ -223,7 +228,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.TextColored(HeaderColor, "What to do");
+        ImGui.TextColored(HeaderColor, RelicsStrings.WhatToDo);
         do
         {
             ImGui.Bullet();
@@ -257,27 +262,23 @@ public sealed partial class PluginUI
         var resplendentTier = artisanStep.StartsWith("Resplendent ", StringComparison.Ordinal) ? artisanStep[^1..] : null;
         using (ImRaii.Disabled(ArtisanIpc.IsBusy()))
         {
-            if (ImGui.Button(resplendentTier is null ? "Craft with Artisan" : $"Craft Component {resplendentTier} with Artisan"))
+            if (ImGui.Button(resplendentTier is null ? RelicsStrings.CraftWithArtisan + "##craft_artisan" : Loc.Format(RelicsStrings.CraftComponentWithArtisan, resplendentTier) + "##craft_artisan"))
             {
                 artisanResult = ArtisanIpc.TryStartRelicToolList(artisanStep, craftSlot, out string? error)
                     ? null
-                    : new(error ?? "Artisan didn't start the list.", true);
+                    : new(error ?? RelicsStrings.ArtisanDidntStartTheList, true);
             }
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
             ImGui.SetTooltip(resplendentTier is not null
-                ? $"Crafts Component {resplendentTier} from the Material {resplendentTier} in your bags (up to 30, best case).\n"
-                  + "Turn the components in to Limbeth, then press again for the next tier."
-                : isTools
-                    ? "Starts Artisan's premade list for this step (precrafts and turn-in crafts).\n"
-                      + "Vendor mats (scrip, GC seal, gil) are not included - buy those first."
-                    : ArtisanIpc.IsPerJobStep(stepName)
-                        ? "Starts Artisan's premade list for this job's crafted weapon, precrafts included.\n"
-                          + "Meld the materia yourself before handing it in."
-                        : "Starts Artisan's premade list for this step's crafts - one weapon's worth, across crafter classes, precrafts included.\n"
-                          + "Vendor mats are not included - buy those first.");
+            ? Loc.Format(RelicsStrings.ArtisanResplendentTooltip, resplendentTier)
+            : isTools
+                ? RelicsStrings.ArtisanToolTooltip
+                : ArtisanIpc.IsPerJobStep(stepName)
+                    ? RelicsStrings.ArtisanPerJobTooltip
+                    : RelicsStrings.ArtisanStepTooltip);
         }
 
         if (artisanResult is not null)
@@ -466,7 +467,7 @@ public sealed partial class PluginUI
                 questIndex,
                 ownedLookup);
             var displayName = ItemDisplayNames.Label(itemIds, name);
-            var where = data.MaterialSources.TryGetValue(name, out var src) ? src : row.ObtainLabel;
+            var where = data.MaterialSources.TryGetValue(name, out var src) ? DataText.Get("material_sources", src, name) : row.ObtainLabel;
             return new(
                 displayName,
                 where,
@@ -491,8 +492,8 @@ public sealed partial class PluginUI
         DrawQuestRewardsSection(
             configKey,
             rewards,
-            $"Prefarmed quest rewards ({ownedCount}/{rewards.Count} in inventory)",
-            "Owning these credits their turn-in materials below (for one upgrade).",
+            Loc.Format(RelicsStrings.PrefarmedQuestRewards, ownedCount, rewards.Count),
+            RelicsStrings.OwningTheseCreditsTheirTurnInMaterialsBelowForOneUpgrade,
             ImGuiTableFlags.BordersInnerV | ImGuiTableFlags.RowBg,
             ownedColumnWidth: 52,
             showResolvedTooltip: false);
@@ -574,11 +575,10 @@ public sealed partial class PluginUI
         {
             ImGui.TextColored(
                 GoodColor,
-                $"Skip the grind: buy this Lucis tool from a Calamity Salvager for {LucisToolShortcut.SalvagerGil:N0} gil.");
+                Loc.Format(RelicsStrings.SkipTheGrindBuyThisLucisToolFromACalamitySalvagerForGil, LucisToolShortcut.SalvagerGil));
             ImGui.TextColored(
                 MutedColor,
-                "Calamity Salvager > Purchase Job-specific Gear > Purchase Lv.50 Arms & Tools. "
-                + "Also needs this class's level 50 class quest.");
+                RelicsStrings.CalamitySalvagerPurchaseJobSpecificGearPurchaseLv50ArmsAndToolsAlsoNeedsThisClassLevel50ClassQuest);
         }
         else
         {
@@ -588,10 +588,8 @@ public sealed partial class PluginUI
             ImGui.TextColored(
                 MutedColor,
                 first == slotIndex || first < 0 || first >= jobs.Count
-                    ? $"Tip: once this Lucis tool is done, a Calamity Salvager sells the other {category} Lucis tools "
-                      + $"for {LucisToolShortcut.SalvagerGil:N0} gil each."
-                    : $"Materials counts {jobs[first]}'s tool as your first {category} Lucis. After that, "
-                      + $"buy this tool from a Calamity Salvager for {LucisToolShortcut.SalvagerGil:N0} gil. You can change your first tool in Materials.");
+                    ? Loc.Format(RelicsStrings.TipOnceLucisToolIsDoneSalvagerSellsOtherCategoryLucisToolsForGilEach, LucisCategoryLabel(category), LucisToolShortcut.SalvagerGil)
+                    : Loc.Format(RelicsStrings.MaterialsCountsJobToolAsFirstCategoryLucisThenBuyThisToolForGil, GameText.Job(jobs[first]), LucisCategoryLabel(category), LucisToolShortcut.SalvagerGil));
         }
 
         ImGui.PopTextWrapPos();

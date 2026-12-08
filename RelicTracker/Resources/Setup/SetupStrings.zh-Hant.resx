@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Language" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="SetDalamudLanguageToX" xml:space="preserve">
+    <value>將 Dalamud 的語言設為 {0}（或選擇「自動」）即可顯示這些字元。</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>物品欄</value>
+  </data>
+  <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
+    <value>統計你在背包、雇員、投影台和收藏櫃中的遺物與素材。</value>
+  </data>
+  <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
+    <value>請等候 {0} 載入完成，或在 /xlplugins 更新。</value>
+  </data>
+  <data name="OptionalProgressSource" xml:space="preserve">
+    <value>其他進度來源</value>
+  </data>
+  <data name="OptionalHelpers" xml:space="preserve">
+    <value>輔助插件</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>顯示</value>
+  </data>
+  <data name="HidePhyseosEurekaWeapons" xml:space="preserve">
+    <value>隱藏 Physeos（優雷卡武器）</value>
+  </data>
+  <data name="PhyseosTooltip" xml:space="preserve">
+    <value>Physeos 是優雷卡之後的巴爾德西昂兵武庫強化階段。在優雷卡外觀與能力值相同，且不會在成就中視為新的遺物。啟用後，「所有遺物」、強化頁面和素材頁面都會將優雷卡視為已完成。</value>
+  </data>
+  <data name="ClearOldManualMarks" xml:space="preserve">
+    <value>清除舊版手動標記（{0}）</value>
+  </data>
+  <data name="ManualMarksTooltip" xml:space="preserve">
+    <value>你在舊版手動勾選的步驟與防具仍會計為完成。&#xA;按住 Ctrl 並點擊即可移除此角色的標記。你持有的物品仍會計入。</value>
+  </data>
+  <data name="FfxivCollect" xml:space="preserve">
+    <value>FFXIV Collect</value>
+  </data>
+  <data name="Linked" xml:space="preserve">
+    <value>已連結</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="FfxivCollectDescription" xml:space="preserve">
+    <value>MogVault 可追蹤你仍持有的遺物，成就則涵蓋大部分其他項目。如果你已不持有某些十二宮武器、Lucis 工具、絕境戰武器或遺物防具，請連結個人檔案。</value>
+  </data>
+  <data name="CharacterId" xml:space="preserve">
+    <value>角色 ID</value>
+  </data>
+  <data name="SaveId" xml:space="preserve">
+    <value>儲存 ID</value>
+  </data>
+  <data name="LogInFirstFfxivCollectLinkPerCharacter" xml:space="preserve">
+    <value>請先登入：FFXIV Collect 連結會按角色分別儲存。</value>
+  </data>
+  <data name="Recheck" xml:space="preserve">
+    <value>重新檢查</value>
+  </data>
+  <data name="OpenProfile" xml:space="preserve">
+    <value>開啟個人檔案</value>
+  </data>
+  <data name="CharacterIdNumberInProfileLink" xml:space="preserve">
+    <value>角色 ID 是 ffxivcollect.com 個人檔案連結結尾的數字。</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>載入中…</value>
+  </data>
+  <data name="RelicsFoundUpdated" xml:space="preserve">
+    <value>找到 {0} 件遺物 · 更新時間 {1:t}</value>
+  </data>
+  <data name="FindCharacterIdUnlink" xml:space="preserve">
+    <value>查看公開個人檔案時，可在 ffxivcollect.com 網址中找到角色 ID，例如 ffxivcollect.com/characters/123456。連結僅會儲存給此角色。清空欄位並按「儲存 ID」即可解除連結。</value>
+  </data>
+  <data name="CraftsRelicWeaponTurnIns" xml:space="preserve">
+    <value>從強化頁面和素材頁面製作遺物武器與工具的繳交物品。</value>
+  </data>
+  <data name="UpdateArtisanForRelicLists" xml:space="preserve">
+    <value>請在 /xlplugins 更新 Artisan，以使用遺物製作清單。</value>
+  </data>
+  <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
+    <value>將清單儲存至 Knightshopper 以便查看，或立即購買缺少的素材。在 Knightshopper 設定中開啟 IPC，啟用兩項購買選項，並將 RelicTracker 加入允許的插件。</value>
+  </data>
+  <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
+    <value>立即採集缺少的素材，或儲存至採集清單以便稍後處理。</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>尚未安裝</value>
+  </data>
+  <data name="InstallPluginInXlplugins" xml:space="preserve">
+    <value>請在 /xlplugins 安裝 {0}。</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>已停用</value>
+  </data>
+  <data name="EnablePluginInXlplugins" xml:space="preserve">
+    <value>請在 /xlplugins 啟用 {0}。</value>
+  </data>
+  <data name="NotReady" xml:space="preserve">
+    <value>尚未就緒</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>就緒</value>
+  </data>
+  <data name="Crafting" xml:space="preserve">
+    <value>製作中</value>
+  </data>
+  <data name="Shopping" xml:space="preserve">
+    <value>購買中</value>
+  </data>
+  <data name="Gathering" xml:space="preserve">
+    <value>採集中</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>同步中…</value>
+  </data>
+</root>

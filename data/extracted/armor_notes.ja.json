@@ -1,0 +1,60 @@
+{
+  "Eureka Job Armor": {
+    "Protean Crystal": "エウレカ：アネモス帯のゲロルトから。"
+  },
+  "Eureka Anemos Armor": {
+    "Anemos Crystal": "エウレカ防具の最終段階。染色可能で、マテリア穴は5つです。"
+  },
+  "Elemental Armor +1": {
+    "Hydatos Crystal": "胴と脚は他の部位より多く必要です。"
+  },
+  "Elemental Armor +2": {
+    "Eureka Fragment": "胴と脚は他の部位より多く必要です。"
+  },
+  "Bozjan Armor": {
+    "Bozjan Coin": "南方ボズヤ戦線のレジスタンスの整備兵から。胴と脚は多く必要です。"
+  },
+  "Augmented Bozjan Armor": {
+    "Bozjan Runner's Secrets (Head Gear)": "対応するボズヤン防具も必要です。南方ボズヤ戦線でボズヤ古銭500枚で購入するか、カストルム・ラクスリトレで入手します。",
+    "Bozjan Runner's Secrets (Body Gear)": "対応するボズヤン防具も必要です。南方ボズヤ戦線でボズヤ古銭999枚で購入するか、カストルム・ラクスリトレで入手します。",
+    "Bozjan Runner's Secrets (Hand Gear)": "対応するボズヤン防具も必要です。南方ボズヤ戦線でボズヤ古銭500枚で購入するか、カストルム・ラクスリトレで入手します。",
+    "Bozjan Runner's Secrets (Leg Gear)": "対応するボズヤン防具も必要です。南方ボズヤ戦線でボズヤ古銭999枚で購入するか、カストルム・ラクスリトレで入手します。",
+    "Bozjan Runner's Secrets (Foot Gear)": "対応するボズヤン防具も必要です。南方ボズヤ戦線でボズヤ古銭500枚で購入するか、カストルム・ラクスリトレで入手します。"
+  },
+  "Law's Order": {
+    "Bozjan Gold Coin": "ガンゴッシュで入手。ボズヤ古金貨1枚 = ボズヤ古銀貨100枚。胴と脚は多く必要です。"
+  },
+  "Augmented Law's Order": {
+    "Runner's Plating (Head Gear)": "軽合金板:頭防具10個でジャッジ軽量補材:頭防具と交換します。軽合金板はグンヒルド・ディルーブラム零式でドロップします。強化には対応するジャッジオーダー防具とボズヤン防具REも必要です。",
+    "Runner's Plating (Body Gear)": "軽合金板:胴防具10個でジャッジ軽量補材:胴防具と交換します。軽合金板はグンヒルド・ディルーブラム零式でドロップします。",
+    "Runner's Plating (Hand Gear)": "軽合金板:手防具10個でジャッジ軽量補材:手防具と交換します。軽合金板はグンヒルド・ディルーブラム零式でドロップします。",
+    "Runner's Plating (Leg Gear)": "軽合金板:脚防具10個でジャッジ軽量補材:脚防具と交換します。軽合金板はグンヒルド・ディルーブラム零式でドロップします。",
+    "Runner's Plating (Foot Gear)": "軽合金板:足防具10個でジャッジ軽量補材:足防具と交換します。軽合金板はグンヒルド・ディルーブラム零式でドロップします。"
+  },
+  "Blade's Armor": {
+    "Bozjan Platinum Coin": "ザトゥノル高原で入手。ボズヤ古白金貨1枚 = ボズヤ古霊銀貨100枚。セイブ・ザ・クイーンの効果がない別セットです。胴と脚は多く必要です。"
+  },
+  "Arcanaut's Armor": {
+    "Enlightenment Silver Piece": "クレセントアイルの三日月島南部で入手。"
+  },
+  "Arcanaut's Armor +1": {
+    "Aetherspun Silver": "ベースの部位が必要です。妖銀糸は十二都市銀貨約1,200枚です。",
+    "Aetherial Fixative": "フィキサチーフは十二都市金貨約1,600枚です。"
+  },
+  "Arcanaut's Armor +2": {
+    "Aetherspun Gold": "+1の部位が必要です。妖金糸は宝箱から入手します。",
+    "X-Fixative": "エクスフィキサチーフは1個につき力の魔石10個です。"
+  },
+  "Phantom Vision": {
+    "Enlightenment Silver Obol": "クレセントアイルの三日月島北部で入手。"
+  },
+  "Phantom Vision +1": {
+    "Final Final Fixative": "ベースの部位が必要です。または、対応するクレセントノート+1の部位を素材なしで交換できます。フィキサチーフ類は三日月島北部の通貨、宝箱、フォークタワー：魔の塔から入手します。"
+  },
+  "Phantom Vision +2": {
+    "Final Final Fixative": "+1の部位が必要です。または、対応するクレセントノート+2の部位を素材なしで交換できます。"
+  },
+  "Phantom Vision +3": {
+    "Final Final Fixative": "+2の部位が必要です。"
+  }
+}

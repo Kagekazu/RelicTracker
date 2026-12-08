@@ -1,6 +1,7 @@
 using Dalamud.Interface;
 using Dalamud.Interface.Windowing;
 using RelicTracker.IPC;
+using RelicTracker.Resources.Shared;
 using System.Numerics;
 using static ECommons.GenericHelpers;
 namespace RelicTracker;
@@ -49,13 +50,13 @@ public sealed partial class PluginUI : Window
         TitleBarButtons.Add(new()
         {
             Icon = FontAwesomeIcon.Heart,
-            ShowTooltip = () => ImGui.SetTooltip("Ko-fi (because relics are thirsty work)"),
+            ShowTooltip = () => ImGui.SetTooltip(SharedStrings.KoFiTooltip),
             Click = _ => ShellStart("https://ko-fi.com/kagekazu")
         });
         TitleBarButtons.Add(new()
         {
             Icon = FontAwesomeIcon.Cog,
-            ShowTooltip = () => ImGui.SetTooltip(page == Page.Setup ? "Close Setup" : "Setup"),
+            ShowTooltip = () => ImGui.SetTooltip(page == Page.Setup ? SharedStrings.CloseSetup : SharedStrings.Setup),
             Click = _ => ToggleSetup()
         });
     }
@@ -80,11 +81,11 @@ public sealed partial class PluginUI : Window
     {
         FlushInventoryCountInvalidation();
         trackerTabVisible = false;
-        DrawPageButton("All Relics", Page.Collection);
+        DrawPageButton(SharedStrings.AllRelics + "##all_relics", Page.Collection);
         ImGui.SameLine();
-        DrawPageButton("Ultimates", Page.Ultimates);
+        DrawPageButton(SharedStrings.Ultimates + "##ultimates", Page.Ultimates);
         ImGui.SameLine();
-        DrawPageButton("Materials", Page.Materials);
+        DrawPageButton(SharedStrings.Materials + "##materials", Page.Materials);
         ImGui.Separator();
 
         switch (page)

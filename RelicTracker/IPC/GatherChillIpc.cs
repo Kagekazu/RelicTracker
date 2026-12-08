@@ -1,5 +1,7 @@
 using Dalamud.Plugin.Ipc;
 using ECommons.Reflection;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.IPC;
 
@@ -141,7 +143,7 @@ internal static class GatherChillIpc
         error = null;
         if (!IsReady || _addToGatherList == null)
         {
-            error = "Gather & Chill isn't loaded, or is too old.";
+            error = IntegrationsStrings.GatherAndChillIsntLoadedOrIsTooOld;
             return false;
         }
 
@@ -153,7 +155,7 @@ internal static class GatherChillIpc
         catch (Exception ex)
         {
             Svc.Log.Warning(ex, "[RelicTracker] GatherChill.AddToGatherList failed.");
-            error = "Gather & Chill didn't accept the list. Try again.";
+            error = IntegrationsStrings.GatherAndChillDidntAcceptTheListTryAgain;
             return false;
         }
     }
@@ -163,7 +165,7 @@ internal static class GatherChillIpc
         error = null;
         if (!IsReady || _startJob == null)
         {
-            error = "Gather & Chill's temporary jobs aren't available.";
+            error = IntegrationsStrings.GatherAndChillsTemporaryJobsArentAvailable;
             return false;
         }
 
@@ -179,17 +181,17 @@ internal static class GatherChillIpc
             Svc.Log.Debug("[RelicTracker] GatherChill.StartJob refused {ItemId}: {Result} {Message}", itemId, result.Result, result.Message);
             error = result.Result switch
             {
-                1 => "Gather & Chill is already gathering.",
-                2 => "Gather & Chill has no gathering route for this item.",
-                4 => "Gather & Chill isn't ready. Log in and try again.",
-                _ => "Gather & Chill didn't start gathering. Try again.",
+                1 => IntegrationsStrings.GatherAndChillIsAlreadyGathering,
+                2 => IntegrationsStrings.GatherAndChillHasNoGatheringRouteForThisItem,
+                4 => IntegrationsStrings.GatherAndChillIsntReadyLogInAndTryAgain,
+                _ => IntegrationsStrings.GatherAndChillDidntStartGatheringTryAgain,
             };
             return false;
         }
         catch (Exception ex)
         {
             Svc.Log.Warning(ex, "[RelicTracker] GatherChill.StartJob failed for {ItemId}.", itemId);
-            error = "Gather & Chill didn't start gathering. Try again.";
+            error = IntegrationsStrings.GatherAndChillDidntStartGatheringTryAgain;
             return false;
         }
     }
@@ -223,7 +225,7 @@ internal static class GatherChillIpc
         error = null;
         if (!IsReady || _jobId == Guid.Empty || _cancelJob == null)
         {
-            error = "No RelicTracker gathering job is available to stop.";
+            error = IntegrationsStrings.NoRelicTrackerGatheringJobIsAvailableToStop;
             return false;
         }
 
@@ -234,13 +236,13 @@ internal static class GatherChillIpc
                 return true;
             }
 
-            error = "Gather & Chill couldn't stop the RelicTracker job.";
+            error = IntegrationsStrings.GatherAndChillCouldntStopTheRelicTrackerJob;
             return false;
         }
         catch (Exception ex)
         {
             Svc.Log.Warning(ex, "[RelicTracker] GatherChill.CancelJob failed.");
-            error = "Gather & Chill didn't stop. Try again.";
+            error = IntegrationsStrings.GatherAndChillDidntStopTryAgain;
             return false;
         }
     }

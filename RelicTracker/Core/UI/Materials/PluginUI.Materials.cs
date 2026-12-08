@@ -1,3 +1,6 @@
+using RelicTracker.Resources;
+using RelicTracker.Resources.Materials;
+
 namespace RelicTracker;
 
 public sealed partial class PluginUI
@@ -17,16 +20,16 @@ public sealed partial class PluginUI
         trackerTabVisible = true;
         RefreshCollectIfStale();
 
-        ImGui.TextColored(HeaderColor, "Materials");
+        ImGui.TextColored(HeaderColor, MaterialsStrings.Materials);
         float controlWidth = Math.Min(208, (ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2);
         ImGui.SetNextItemWidth(controlWidth);
-        using (var expansionPicker = ImRaii.Combo("##MaterialExpansion", ExpansionNames.LongName(config.SelectedExpansionId)))
+        using (var expansionPicker = ImRaii.Combo("##MaterialExpansion", GameText.Expansion(config.SelectedExpansionId)))
         {
             if (expansionPicker)
             {
                 foreach (var expansion in data.Manifest.Expansions)
                 {
-                    if (ImGui.Selectable(ExpansionNames.LongName(expansion), expansion == config.SelectedExpansionId))
+                    if (ImGui.Selectable(GameText.Expansion(expansion) + "##" + expansion, expansion == config.SelectedExpansionId))
                     {
                         config.SelectedExpansionId = expansion;
                         config.TrackerLineFilter = string.Empty;
@@ -46,18 +49,18 @@ public sealed partial class PluginUI
         ImGui.SameLine();
         ImGui.SetNextItemWidth(controlWidth);
         using (var scopePicker = ImRaii.Combo("##MaterialScope",
-            config.TrackerLineFilter.Length == 0 ? "All relics in expansion" : config.TrackerLineFilter))
+            config.TrackerLineFilter.Length == 0 ? MaterialsStrings.AllRelicsInExpansion : GameText.Name(config.TrackerLineFilter)))
         {
             if (scopePicker)
             {
-                if (ImGui.Selectable("All relics in expansion", config.TrackerLineFilter.Length == 0))
+                if (ImGui.Selectable(MaterialsStrings.AllRelicsInExpansion, config.TrackerLineFilter.Length == 0))
                 {
                     config.TrackerLineFilter = string.Empty;
                     config.OnSettingChanged();
                 }
                 foreach (var scope in scopes)
                 {
-                    if (ImGui.Selectable(scope, scope == config.TrackerLineFilter))
+                    if (ImGui.Selectable(GameText.Name(scope) + "##" + scope, scope == config.TrackerLineFilter))
                     {
                         config.TrackerLineFilter = scope;
                         config.OnSettingChanged();
@@ -67,10 +70,10 @@ public sealed partial class PluginUI
         }
 
         ImGui.SetNextItemWidth(controlWidth);
-        ImGui.InputTextWithHint("##MaterialSearch", "Find a material", ref materialFilter, 128);
+        ImGui.InputTextWithHint("##MaterialSearch", MaterialsStrings.FindAMaterial, ref materialFilter, 128);
         ImGui.SameLine();
         bool showOwned = !config.HideCompleteMaterials;
-        if (ImGui.Checkbox("Include ready items", ref showOwned))
+        if (ImGui.Checkbox(MaterialsStrings.IncludeReadyItems + "##include_ready_items", ref showOwned))
         {
             config.HideCompleteMaterials = !showOwned;
             config.OnSettingChanged();
@@ -78,7 +81,7 @@ public sealed partial class PluginUI
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip("Also show materials you already have enough of.");
+            ImGui.SetTooltip(MaterialsStrings.AlsoShowMaterialsYouAlreadyHaveEnoughOf);
         }
 
         EndStickyHeader();
@@ -93,6 +96,8 @@ public sealed partial class PluginUI
             .Where(status => string.IsNullOrEmpty(lineFilter)
                              || string.Equals(status.Line.CollectType, lineFilter, StringComparison.Ordinal))
     ];
+
+    public void OnLanguageChanged() => InvalidateShoppingCache();
 
     private void InvalidateShoppingCache()
     {
@@ -151,10 +156,10 @@ public sealed partial class PluginUI
 
         long unit = purchase.Unit;
         var currency = purchase.Currency;
-        var summary = $"{unit:N0} {currency} each\nNeed {row.Need:N0} \u2192 {unit * row.Need:N0} {currency}";
+        var summary = Loc.Format(MaterialsStrings.PurchaseSummary, unit, currency, row.Need, unit * row.Need, currency);
         if (row.Short > 0)
         {
-            summary += $"\nStill short {row.Short:N0} \u2192 {unit * row.Short:N0} {currency}";
+            summary += Loc.Format(MaterialsStrings.PurchaseSummaryShortfall, row.Short, unit * row.Short, currency);
         }
 
         return summary;
@@ -163,18 +168,28 @@ public sealed partial class PluginUI
     private void DrawQuestRewardsSubsection(string configKey, IReadOnlyList<ShoppingQuestRewardRow> rewards)
     {
         var ownedCount = rewards.Count(row => row.Owned > 0);
-        var badge = ownedCount > 0 ? $"{ownedCount}/{rewards.Count} in inventory" : Plural(rewards.Count, "reward");
+        var badge = ownedCount > 0
+            ? Loc.Format(MaterialsStrings.RewardsInInventory, ownedCount, rewards.Count)
+            : Loc.Format(rewards.Count == 1 ? MaterialsStrings.OneReward : MaterialsStrings.CountRewards, rewards.Count);
         DrawQuestRewardsSection(
             configKey,
             rewards,
-            $"Prefarmed quest rewards  ({badge})###{configKey}",
-            "Rewards you already have count toward the materials needed for those upgrades.",
+            Loc.Format(MaterialsStrings.PrefarmedQuestRewards, badge) + $"###{configKey}",
+            MaterialsStrings.RewardsYouHaveCountTowardUpgrades,
             ShoppingTableFlags,
             ownedColumnWidth: 64,
             showResolvedTooltip: true);
     }
 
-    private static string Plural(int count, string noun) => $"{count} {noun}{(count == 1 ? string.Empty : "s")}";
+    private static string Plural(int count, string noun) => Loc.Format(
+        (noun, count == 1) switch
+        {
+            ("job", true) => MaterialsStrings.OneJob,
+            ("job", false) => MaterialsStrings.CountJobs,
+            ("item", true) => MaterialsStrings.OneItem,
+            ("item", false) => MaterialsStrings.CountItems,
+            _ => count == 1 ? MaterialsStrings.OneReward : MaterialsStrings.CountRewards,
+        }, count);
 
     private bool DrawCollapsingSection(string configKey, string header, bool defaultOpen)
     {

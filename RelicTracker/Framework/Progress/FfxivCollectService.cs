@@ -1,5 +1,7 @@
 using System.Net;
 using System.Net.Http;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.Framework;
 
@@ -93,7 +95,7 @@ internal static class FfxivCollectClient
             return DeserializeRelicList(results.GetRawText());
         }
 
-        throw new FfxivCollectException("Unexpected response format from FFXIV Collect.");
+        throw new FfxivCollectException(IntegrationsStrings.UnexpectedResponseFormatFromFfxivCollect);
     }
 
     private static List<FfxivCollectRelic> DeserializeRelicList(string json)
@@ -105,7 +107,7 @@ internal static class FfxivCollectClient
         catch (JsonException ex)
         {
             Svc.Log.Warning(ex, "[RelicTracker] FFXIV Collect relic list did not parse.");
-            throw new FfxivCollectException("FFXIV Collect sent relic data RelicTracker couldn't read. Try Recheck later.");
+            throw new FfxivCollectException(IntegrationsStrings.FfxivCollectSentRelicDataRelicTrackerCouldntReadTryRecheckLater);
         }
     }
 
@@ -125,9 +127,9 @@ internal static class FfxivCollectClient
 
         return statusCode switch
         {
-            HttpStatusCode.NotFound => "Character not found on FFXIV Collect.",
-            HttpStatusCode.Forbidden => "Character or relic collection is private on FFXIV Collect.",
-            var _ => $"FFXIV Collect request failed ({(int)statusCode})."
+            HttpStatusCode.NotFound => IntegrationsStrings.CharacterNotFoundOnFfxivCollect,
+            HttpStatusCode.Forbidden => IntegrationsStrings.CharacterOrRelicCollectionIsPrivateOnFfxivCollect,
+            var _ => Loc.Format(IntegrationsStrings.FfxivCollectRequestFailedX, (int)statusCode)
         };
     }
 }
@@ -165,7 +167,7 @@ public sealed class FfxivCollectService
     {
         if (characterId == 0)
         {
-            StatusMessage = "Enter your FFXIV Collect character ID.";
+            StatusMessage = IntegrationsStrings.EnterYourFfxivCollectCharacterId;
             return;
         }
 
@@ -183,7 +185,7 @@ public sealed class FfxivCollectService
             generation = ++refreshGeneration;
         }
 
-        StatusMessage = "Fetching from FFXIV Collect…";
+        StatusMessage = IntegrationsStrings.FetchingFromFfxivCollect;
 
         Task.Run(async () =>
         {
@@ -230,7 +232,7 @@ public sealed class FfxivCollectService
                         return;
                     }
 
-                    StatusMessage = "FFXIV Collect timed out. MogVault inventory progress still works - press Recheck later.";
+                    StatusMessage = IntegrationsStrings.FfxivCollectTimedOutMogVaultProgressStillWorksPressRecheckLater;
                 }
 
                 Svc.Log.Warning("[RelicTracker] FFXIV Collect timed out for character {CharacterId}.", characterId);
@@ -244,7 +246,7 @@ public sealed class FfxivCollectService
                         return;
                     }
 
-                    StatusMessage = "Could not reach FFXIV Collect. MogVault inventory progress still works.";
+                    StatusMessage = IntegrationsStrings.CouldNotReachFfxivCollectMogVaultProgressStillWorks;
                 }
 
                 Svc.Log.Warning(ex, "[RelicTracker] FFXIV Collect request failed.");

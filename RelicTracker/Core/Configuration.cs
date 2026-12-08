@@ -58,6 +58,9 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool HidePhyseosRelics { get; set; }
 
+    // Empty follows Dalamud's language.
+    public string Language { get; set; } = string.Empty;
+
     public string TrackerLineFilter { get; set; } = string.Empty;
 
     // Per category ("crafter"/"gatherer"): job abbreviation that makes the first Lucis tool. Missing = furthest along.

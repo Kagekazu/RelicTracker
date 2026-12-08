@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="KoFiTooltip" xml:space="preserve">
+    <value>Ko-fi (유물에는 많은 노력이 필요합니다)</value>
+  </data>
+  <data name="CloseSetup" xml:space="preserve">
+    <value>설정 닫기</value>
+  </data>
+  <data name="Setup" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="AllRelics" xml:space="preserve">
+    <value>모든 유물</value>
+  </data>
+  <data name="Ultimates" xml:space="preserve">
+    <value>절 토벌전</value>
+  </data>
+  <data name="Materials" xml:space="preserve">
+    <value>재료</value>
+  </data>
+  <data name="MogVaultIsRequired" xml:space="preserve">
+    <value>MogVault가 필요합니다</value>
+  </data>
+  <data name="MaterialsPageUsesMogVault" xml:space="preserve">
+    <value>재료 페이지에서는 MogVault를 사용해 소지품의 아이템 수를 셉니다.</value>
+  </data>
+  <data name="InstallMogVaultFromXlplugins" xml:space="preserve">
+    <value>/xlplugins에서 MogVault를 설치하세요.</value>
+  </data>
+  <data name="MogVaultInstalledButDisabled" xml:space="preserve">
+    <value>MogVault가 설치되어 있지만 비활성화되어 있습니다.</value>
+  </data>
+  <data name="EnableMogVaultInXlplugins" xml:space="preserve">
+    <value>/xlplugins에서 MogVault를 활성화하세요.</value>
+  </data>
+  <data name="MogVaultInstalledButNotReady" xml:space="preserve">
+    <value>MogVault가 설치되어 있지만 아직 준비되지 않았습니다.</value>
+  </data>
+  <data name="WaitForMogVaultLoading" xml:space="preserve">
+    <value>로드가 끝날 때까지 기다리세요. 계속되면 MogVault를 업데이트하세요.</value>
+  </data>
+  <data name="MaterialsListAppearsWhenMogVaultReady" xml:space="preserve">
+    <value>MogVault가 준비되면 재료 목록이 표시됩니다.</value>
+  </data>
+  <data name="RelicDataFailedToLoad" xml:space="preserve">
+    <value>유물 데이터를 불러오지 못했습니다. /xlplugins에서 RelicTracker를 다시 불러오거나 Dalamud 로그를 확인하세요.</value>
+  </data>
+  <data name="Recheck" xml:space="preserve">
+    <value>다시 확인</value>
+  </data>
+  <data name="RefreshCollectAndMogVault" xml:space="preserve">
+    <value>FFXIV Collect를 새로 고치고 MogVault 소지품 수를 다시 읽습니다.</value>
+  </data>
+  <data name="FetchLatestRelicProgress" xml:space="preserve">
+    <value>FFXIV Collect에서 최신 유물 진행도를 가져옵니다.</value>
+  </data>
+  <data name="RereadOwnedRelicItems" xml:space="preserve">
+    <value>MogVault 소지품에서 보유한 유물 아이템과 복제품을 다시 읽습니다.</value>
+  </data>
+  <data name="MogVaultPlusCollect" xml:space="preserve">
+    <value>MogVault + Collect</value>
+  </data>
+  <data name="MogVault" xml:space="preserve">
+    <value>MogVault</value>
+  </data>
+  <data name="FfxivCollect" xml:space="preserve">
+    <value>FFXIV Collect</value>
+  </data>
+  <data name="ProgressFromMogVaultAndCollect" xml:space="preserve">
+    <value>여기의 진행도는 MogVault 소지품과 FFXIV Collect 정보를 읽어 표시합니다.</value>
+  </data>
+  <data name="ProgressFromMogVault" xml:space="preserve">
+    <value>여기의 진행도는 MogVault 소지품 정보를 읽어 표시합니다.</value>
+  </data>
+  <data name="ProgressFromFfxivCollect" xml:space="preserve">
+    <value>여기의 진행도는 FFXIV Collect 정보를 읽어 표시합니다.</value>
+  </data>
+  <data name="Reward" xml:space="preserve">
+    <value>보상</value>
+  </data>
+  <data name="Owned" xml:space="preserve">
+    <value>보유</value>
+  </data>
+  <data name="CountsTowardComponentMaterials" xml:space="preserve">
+    <value>소지품에 남아 있으면 이 단계의 구성 재료에 포함됩니다.</value>
+  </data>
+  <data name="OpenMaterialsX" xml:space="preserve">
+    <value>재료 열기 - {0}</value>
+  </data>
+  <data name="OpenRelicX" xml:space="preserve">
+    <value>유물 열기 - {0}</value>
+  </data>
+  <data name="Tip" xml:space="preserve">
+    <value>팁:</value>
+  </data>
+</root>

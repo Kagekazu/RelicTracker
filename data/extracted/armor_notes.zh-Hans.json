@@ -1,0 +1,60 @@
+{
+  "Eureka Job Armor": {
+    "Protean Crystal": "在优雷卡风神岛向Gerolt兑换。"
+  },
+  "Eureka Anemos Armor": {
+    "Anemos Crystal": "优雷卡防具的最终阶段：可染色，有5个魔晶石孔。"
+  },
+  "Elemental Armor +1": {
+    "Hydatos Crystal": "身体和腿部比其他部位花费更多。"
+  },
+  "Elemental Armor +2": {
+    "Eureka Fragment": "身体和腿部比其他部位花费更多。"
+  },
+  "Bozjan Armor": {
+    "Bozjan Coin": "在南方博兹雅战线向义军补给兵兑换。身体和腿部花费更多。"
+  },
+  "Augmented Bozjan Armor": {
+    "Bozjan Runner's Secrets (Head Gear)": "还需要对应的博兹雅部位。在南方博兹雅战线花费500枚Bozjan Coin购买，或从Castrum Lacus Litore获得。",
+    "Bozjan Runner's Secrets (Body Gear)": "还需要对应的博兹雅部位。在南方博兹雅战线花费999枚Bozjan Coin购买，或从Castrum Lacus Litore获得。",
+    "Bozjan Runner's Secrets (Hand Gear)": "还需要对应的博兹雅部位。在南方博兹雅战线花费500枚Bozjan Coin购买，或从Castrum Lacus Litore获得。",
+    "Bozjan Runner's Secrets (Leg Gear)": "还需要对应的博兹雅部位。在南方博兹雅战线花费999枚Bozjan Coin购买，或从Castrum Lacus Litore获得。",
+    "Bozjan Runner's Secrets (Foot Gear)": "还需要对应的博兹雅部位。在南方博兹雅战线花费500枚Bozjan Coin购买，或从Castrum Lacus Litore获得。"
+  },
+  "Law's Order": {
+    "Bozjan Gold Coin": "在甘戈斯兑换。1枚Bozjan Gold Coin = 100枚Bozjan Silver Coin。身体和腿部花费更多。"
+  },
+  "Augmented Law's Order": {
+    "Runner's Plating (Head Gear)": "10个镀层可兑换头部用的Orderly Runner's Secrets。镀层在女王古殿（零式）掉落。升级还需要对应的审判和强化博兹雅部位。",
+    "Runner's Plating (Body Gear)": "10个镀层可兑换身体用的Orderly Runner's Secrets。镀层在女王古殿（零式）掉落。",
+    "Runner's Plating (Hand Gear)": "10个镀层可兑换手部用的Orderly Runner's Secrets。镀层在女王古殿（零式）掉落。",
+    "Runner's Plating (Leg Gear)": "10个镀层可兑换腿部用的Orderly Runner's Secrets。镀层在女王古殿（零式）掉落。",
+    "Runner's Plating (Foot Gear)": "10个镀层可兑换脚部用的Orderly Runner's Secrets。镀层在女王古殿（零式）掉落。"
+  },
+  "Blade's Armor": {
+    "Bozjan Platinum Coin": "在扎杜诺尔高原获得。1枚Bozjan Platinum Coin = 100枚Bozjan Mythril Coin。这是独立的一套，不带Save the Queen效果。身体和腿部花费更多。"
+  },
+  "Arcanaut's Armor": {
+    "Enlightenment Silver Piece": "在蜃景幻界新月岛的South Horn获得。"
+  },
+  "Arcanaut's Armor +1": {
+    "Aetherspun Silver": "需要基础部位。Aetherspun Silver约需1,200枚Enlightenment Silver Piece。",
+    "Aetherial Fixative": "Aetherial Fixative约需1,600枚Enlightenment Gold Piece。"
+  },
+  "Arcanaut's Armor +2": {
+    "Aetherspun Gold": "需要 +1 部位。Aetherspun Gold从宝箱中获得。",
+    "X-Fixative": "每个X-Fixative需要10个Sanguinite。"
+  },
+  "Phantom Vision": {
+    "Enlightenment Silver Obol": "在蜃景幻界新月岛的North Horn获得。"
+  },
+  "Phantom Vision +1": {
+    "Final Final Fixative": "需要基础部位，或不消耗材料直接用对应的新月航海士 +1 部位兑换。固定剂来自North Horn的货币、宝箱和Forked Tower: Magic。"
+  },
+  "Phantom Vision +2": {
+    "Final Final Fixative": "需要 +1 部位，或不消耗材料直接用对应的新月航海士 +2 部位兑换。"
+  },
+  "Phantom Vision +3": {
+    "Final Final Fixative": "需要 +2 部位。"
+  }
+}

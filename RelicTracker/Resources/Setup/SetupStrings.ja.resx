@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="SetDalamudLanguageToX" xml:space="preserve">
+    <value>これらの文字を表示するには、Dalamud自体の言語を{0}に設定してください（または「自動」を使用）。</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>所持品</value>
+  </data>
+  <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
+    <value>所持品、リテイナー、ミラージュドレッサー、愛蔵品キャビネットのレリックと素材を数えます。</value>
+  </data>
+  <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
+    <value>{0}の読み込みが終わるまで待つか、/xlpluginsで更新してください。</value>
+  </data>
+  <data name="OptionalProgressSource" xml:space="preserve">
+    <value>任意の進行状況ソース</value>
+  </data>
+  <data name="OptionalHelpers" xml:space="preserve">
+    <value>任意の補助プラグイン</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="HidePhyseosEurekaWeapons" xml:space="preserve">
+    <value>カスタムを非表示（エウレカウェポン）</value>
+  </data>
+  <data name="PhyseosTooltip" xml:space="preserve">
+    <value>カスタムは、エウレカの後にバルデシオンアーセナルで行う強化です。エウレカ外では見た目も性能も同じで、アチーブメント上は新しいレリックとして数えられません。有効にすると、すべてのレリック、強化ページ、素材でエウレカが完了扱いになります。</value>
+  </data>
+  <data name="ClearOldManualMarks" xml:space="preserve">
+    <value>古い手動チェックを消去（{0}）</value>
+  </data>
+  <data name="ManualMarksTooltip" xml:space="preserve">
+    <value>旧バージョンで手動でチェックした段階や防具は、引き続き完了として数えられます。
+Ctrlを押しながらクリックすると、このキャラクターのチェックを消去します。所持しているアイテムは引き続き数えられます。</value>
+  </data>
+  <data name="FfxivCollect" xml:space="preserve">
+    <value>FFXIV Collect</value>
+  </data>
+  <data name="Linked" xml:space="preserve">
+    <value>連携済み</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="FfxivCollectDescription" xml:space="preserve">
+    <value>MogVaultは所持中のレリックを、アチーブメントはそれ以外のほとんどを把握します。ゾディアックウェポン、ルキスツール、絶武器、レリック防具を手放している場合は、プロフィールを連携してください。</value>
+  </data>
+  <data name="CharacterId" xml:space="preserve">
+    <value>キャラクターID</value>
+  </data>
+  <data name="SaveId" xml:space="preserve">
+    <value>IDを保存</value>
+  </data>
+  <data name="LogInFirstFfxivCollectLinkPerCharacter" xml:space="preserve">
+    <value>先にログインしてください。FFXIV Collectの連携はキャラクターごとに保存されます。</value>
+  </data>
+  <data name="Recheck" xml:space="preserve">
+    <value>再確認</value>
+  </data>
+  <data name="OpenProfile" xml:space="preserve">
+    <value>プロフィールを開く</value>
+  </data>
+  <data name="CharacterIdNumberInProfileLink" xml:space="preserve">
+    <value>キャラクターIDは、ffxivcollect.comのプロフィールリンクの末尾にある数字です。</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>読み込み中…</value>
+  </data>
+  <data name="RelicsFoundUpdated" xml:space="preserve">
+    <value>レリック{0}件 · {1:t}に更新</value>
+  </data>
+  <data name="FindCharacterIdUnlink" xml:space="preserve">
+    <value>キャラクターIDは、ffxivcollect.comで公開プロフィールを表示したときのURLにあります（例: ffxivcollect.com/characters/123456）。連携はこのキャラクターにのみ保存されます。連携を解除するには、欄を空にして「IDを保存」を押してください。</value>
+  </data>
+  <data name="CraftsRelicWeaponTurnIns" xml:space="preserve">
+    <value>強化ページと素材から、レリック武器・道具の納品アイテムを製作します。</value>
+  </data>
+  <data name="UpdateArtisanForRelicLists" xml:space="preserve">
+    <value>レリックの製作リストを使うには、/xlpluginsでArtisanを更新してください。</value>
+  </data>
+  <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
+    <value>リストを保存してKnightshopperで確認するか、不足素材をすぐに購入できます。Knightshopperの設定でIPCを開き、購入オプションを両方オンにして、許可するプラグインにRelicTrackerを追加してください。</value>
+  </data>
+  <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
+    <value>不足素材を今すぐ採集するか、採集リストに保存して後で採集できます。</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>未インストール</value>
+  </data>
+  <data name="InstallPluginInXlplugins" xml:space="preserve">
+    <value>/xlpluginsで{0}をインストールしてください。</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="EnablePluginInXlplugins" xml:space="preserve">
+    <value>/xlpluginsで{0}を有効にしてください。</value>
+  </data>
+  <data name="NotReady" xml:space="preserve">
+    <value>準備中</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
+  <data name="Crafting" xml:space="preserve">
+    <value>製作</value>
+  </data>
+  <data name="Shopping" xml:space="preserve">
+    <value>購入</value>
+  </data>
+  <data name="Gathering" xml:space="preserve">
+    <value>採集</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>同期中…</value>
+  </data>
+</root>

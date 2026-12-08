@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="NoArtisanPremadeListForThisStep" xml:space="preserve">
+    <value>이 단계에 사용할 Artisan 사전 제작 목록이 없습니다.</value>
+  </data>
+  <data name="ArtisanIsAlreadyCrafting" xml:space="preserve">
+    <value>Artisan이 이미 제작 중입니다.</value>
+  </data>
+  <data name="ArtisanIsntReadyReloadOrUpdateItInXlplugins" xml:space="preserve">
+    <value>Artisan이 준비되지 않았습니다. /xlplugins에서 다시 불러오거나 업데이트하세요.</value>
+  </data>
+  <data name="ArtisanDidntStartTheListTryAgain" xml:space="preserve">
+    <value>Artisan이 목록을 시작하지 못했습니다. 다시 시도하세요.</value>
+  </data>
+  <data name="GatherAndChillIsntLoadedOrIsTooOld" xml:space="preserve">
+    <value>Gather &amp; Chill이 로드되지 않았거나 버전이 너무 낮습니다.</value>
+  </data>
+  <data name="GatherAndChillDidntAcceptTheListTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill이 목록을 받지 않았습니다. 다시 시도하세요.</value>
+  </data>
+  <data name="GatherAndChillsTemporaryJobsArentAvailable" xml:space="preserve">
+    <value>Gather &amp; Chill의 임시 작업을 사용할 수 없습니다.</value>
+  </data>
+  <data name="GatherAndChillIsAlreadyGathering" xml:space="preserve">
+    <value>Gather &amp; Chill이 이미 채집 중입니다.</value>
+  </data>
+  <data name="GatherAndChillHasNoGatheringRouteForThisItem" xml:space="preserve">
+    <value>Gather &amp; Chill에 이 아이템의 채집 경로가 없습니다.</value>
+  </data>
+  <data name="GatherAndChillIsntReadyLogInAndTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill이 준비되지 않았습니다. 로그인한 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="GatherAndChillDidntStartGatheringTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill이 채집을 시작하지 못했습니다. 다시 시도하세요.</value>
+  </data>
+  <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
+    <value>중지할 RelicTracker 채집 작업이 없습니다.</value>
+  </data>
+  <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
+    <value>Gather &amp; Chill이 RelicTracker 작업을 중지하지 못했습니다.</value>
+  </data>
+  <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill이 중지되지 않았습니다. 다시 시도하세요.</value>
+  </data>
+  <data name="EnableOrUpdateKnightshopperInXlpluginsToBuyMaterials" xml:space="preserve">
+    <value>재료를 구매하려면 /xlplugins에서 Knightshopper를 활성화하거나 업데이트하세요.</value>
+  </data>
+  <data name="KnightshopperDidntStartBuyingTryAgain" xml:space="preserve">
+    <value>Knightshopper가 구매를 시작하지 못했습니다. 다시 시도하세요.</value>
+  </data>
+  <data name="BicolorGemstones" xml:space="preserve">
+    <value>바이컬러 젬</value>
+  </data>
+  <data name="HuntSeals" xml:space="preserve">
+    <value>마물 사냥 기장</value>
+  </data>
+  <data name="PvpCurrency" xml:space="preserve">
+    <value>PvP 화폐</value>
+  </data>
+  <data name="Scrips" xml:space="preserve">
+    <value>스크립</value>
+  </data>
+  <data name="Tomestones" xml:space="preserve">
+    <value>석판</value>
+  </data>
+  <data name="SkybuildersScrips" xml:space="preserve">
+    <value>창천 거리 진흥권</value>
+  </data>
+  <data name="OccultCrescent" xml:space="preserve">
+    <value>Occult Crescent</value>
+  </data>
+  <data name="EnableOrUpdateKnightshopperInXlpluginsToSaveShoppingLists" xml:space="preserve">
+    <value>쇼핑 목록을 저장하려면 /xlplugins에서 Knightshopper를 활성화하거나 업데이트하세요.</value>
+  </data>
+  <data name="KnightshopperCouldNotSaveYourListReloadOrUpdateInXlplugins" xml:space="preserve">
+    <value>/xlplugins에서 Knightshopper를 다시 불러오거나 업데이트하세요. 목록을 저장하지 못했습니다.</value>
+  </data>
+  <data name="ShoppingListSavedOpenKnightshopperAndSelectXUnderY" xml:space="preserve">
+    <value>쇼핑 목록을 저장했습니다. Knightshopper를 열고 {0}을(를) {1} 아래에서 선택하세요.</value>
+  </data>
+  <data name="InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker" xml:space="preserve">
+    <value>Knightshopper 설정에서 IPC를 열고 두 구매 옵션을 모두 켠 다음 허용된 플러그인에 RelicTracker를 추가하세요.</value>
+  </data>
+  <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
+    <value>Knightshopper가 목록을 저장하지 못했습니다. 다시 시도하세요.</value>
+  </data>
+  <data name="KnightshopperCouldNotSaveTheListTryAgainAfterReopening" xml:space="preserve">
+    <value>Knightshopper를 다시 연 뒤 목록 저장을 다시 시도하세요.</value>
+  </data>
+  <data name="KnightshopperIsAlreadyBusy" xml:space="preserve">
+    <value>Knightshopper가 이미 작업 중입니다.</value>
+  </data>
+  <data name="KnightshopperCantBuyOneOfTheseItemsWithThisCurrency" xml:space="preserve">
+    <value>Knightshopper에서 이 화폐로 구매할 수 없는 아이템이 있습니다.</value>
+  </data>
+  <data name="NotLoggedIn" xml:space="preserve">
+    <value>로그인되어 있지 않습니다.</value>
+  </data>
+  <data name="NothingToBuy" xml:space="preserve">
+    <value>구매할 항목이 없습니다.</value>
+  </data>
+  <data name="KnightshopperIsntReadyYetTryAgainInAMoment" xml:space="preserve">
+    <value>Knightshopper가 아직 준비되지 않았습니다. 잠시 후 다시 시도하세요.</value>
+  </data>
+  <data name="KnightshopperDidNotStartTryAgain" xml:space="preserve">
+    <value>Knightshopper가 시작하지 않았습니다. 다시 시도하세요.</value>
+  </data>
+  <data name="ReasonAndText" xml:space="preserve">
+    <value>{0}
+{1}</value>
+  </data>
+  <data name="UnexpectedResponseFormatFromFfxivCollect" xml:space="preserve">
+    <value>FFXIV Collect의 응답 형식이 올바르지 않습니다.</value>
+  </data>
+  <data name="FfxivCollectSentRelicDataRelicTrackerCouldntReadTryRecheckLater" xml:space="preserve">
+    <value>FFXIV Collect가 보낸 유물 데이터를 RelicTracker에서 읽을 수 없습니다. 나중에 다시 확인하세요.</value>
+  </data>
+  <data name="CharacterNotFoundOnFfxivCollect" xml:space="preserve">
+    <value>FFXIV Collect에서 캐릭터를 찾을 수 없습니다.</value>
+  </data>
+  <data name="CharacterOrRelicCollectionIsPrivateOnFfxivCollect" xml:space="preserve">
+    <value>캐릭터 또는 유물 수집 정보가 비공개입니다.</value>
+  </data>
+  <data name="FfxivCollectRequestFailedX" xml:space="preserve">
+    <value>FFXIV Collect 요청에 실패했습니다({0}).</value>
+  </data>
+  <data name="EnterYourFfxivCollectCharacterId" xml:space="preserve">
+    <value>FFXIV Collect 캐릭터 ID를 입력하세요.</value>
+  </data>
+  <data name="FetchingFromFfxivCollect" xml:space="preserve">
+    <value>FFXIV Collect에서 가져오는 중…</value>
+  </data>
+  <data name="FfxivCollectTimedOutMogVaultProgressStillWorksPressRecheckLater" xml:space="preserve">
+    <value>FFXIV Collect 요청 시간이 초과되었습니다. MogVault의 소지품 진행도는 계속 사용할 수 있습니다. 나중에 다시 확인하세요.</value>
+  </data>
+  <data name="CouldNotReachFfxivCollectMogVaultProgressStillWorks" xml:space="preserve">
+    <value>FFXIV Collect에 연결할 수 없습니다. MogVault의 소지품 진행도는 계속 사용할 수 있습니다.</value>
+  </data>
+</root>

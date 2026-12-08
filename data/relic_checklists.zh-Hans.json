@@ -1,0 +1,115 @@
+{
+  "A Relic Reborn": {
+    "Zenith": "在摩杜纳向Auriana购买3个Thavnairian Mist。\n在Gerolt旁边的熔炉交出雾和你的古武武器。",
+    "Atma": "完成“Up in Arms”以解锁阿特玛。\n装备天极武器，从危命任务中收集全部12个阿特玛。\n把阿特玛和天极武器交给Jalzahn。",
+    "Animus": "完成“Trials of the Braves”以结识G'jusana。\n装备阿特玛武器，逐本购买并完成全部9本书。\n回到Jalzahn处。",
+    "Novus": "通过Hubairtin解锁Sphere Scroll，并购买3个Superior Enchanted Ink。\n在卷轴中填满75个亚历山大石和75次成功的魔晶石合成。\n把填满的卷轴交给Jalzahn。",
+    "Nexus": "完成“Mmmmmm, Soulglazed Relics”，让Jalzahn为你的诺伍斯武器上光。\n装备武器，在副本中积累光芒，用Zodiac Glass查看进度。\n武器光芒充满后回到Jalzahn处。",
+    "Zodiac": "收集“获取材料”中列出的物品和优质制作品。\n在4个可重复的子任务中交纳。\n第一把武器把四件奖励和武器交给Gerolt，之后的武器交给Jalzahn。",
+    "Zeta": "完成“Rise and Shine”以结识Remon。\n逐个购买12个Mahatma，装备武器完成副本来唤醒。\n回到Jalzahn处。"
+  },
+  "Anima Weapons": {
+    "Animated": "在每个苍穹之禁城区域的危命任务中各获得1个Luminous Crystal，或交出一把黄道武器泽塔。\n在摩杜纳的Syndony处兑换Astral Nodule和Umbral Nodule。\n把两个结核交给Ardashir。",
+    "Awoken": "接受“Toughening Up”。\n按顺序通关列出的10个迷宫，点击出口传送门前装备觉醒武器。\n回到魔大陆阿济兹拉的Ardashir处。",
+    "Anima": "收集4种Unidentifiable物品和4种制作品。\n在摩杜纳交给Cristiana，兑换4件任务道具。\n把这些道具交给Gerolt。",
+    "Hyperconductive": "接受“Finding Your Voice”。\n用诗学神典石购买5个Aether Oil并交纳。",
+    "Reconditioned": "收集Umbrite和Crystal Sand。\n让田园郡的Ulan制作Refined Crystal Sand，然后分配武器属性。",
+    "Sharpened": "接受“Future Proof”，收集50个Singing Cluster。\n交给田园郡的Blamprest，然后交给Ardashir。",
+    "Complete": "以对应职业通关“Born Again Anima”的3个高难度迷宫。\n装备武器积累以太浓度，用Enhanced Anima Glass查看。\n用15个Pneumite兑换Newborn Soulstone，完成升级。",
+    "Lux": "如有需要，先完成“Body and Soul”和“Words of Wisdom”。\n为“Best Friends Forever”按列出的分组通关12个高难度讨伐战。\n购买1个Archaic Enchanted Ink并交纳。"
+  },
+  "Eureka Weapons": {
+    "Base": "通过70级职业任务获得Antiquated武器。\n在优雷卡风神岛刷取，在Gerolt处用风神岛水晶兑换Protean Crystal。\n把武器和100个Protean Crystal交给Gerolt。",
+    "Base +1": "在优雷卡风神岛收集400个Protean Crystal。\n连同基础武器交给Gerolt。",
+    "Base +2": "在优雷卡风神岛收集800个Protean Crystal。\n连同 +1 武器交给Gerolt。",
+    "Anemos": "从Pazuzu或远征队鸟类观察员处获得3个Pazuzu's Feather。\n以对应职业把羽毛和 +2 武器交给Gerolt。",
+    "Pagos": "在优雷卡寒冰地带解锁vitiated aether kettle。\n击败敌人填充，并在Crystal Forge兑换充能。\n把5个Frosted Protean Crystal和风神岛武器交给Gerolt。",
+    "Pagos +1": "在Crystal Forge用充能兑换10个Frosted Protean Crystal。\n从恶名精英获得500个寒冰水晶，全部交给Gerolt。",
+    "Elemental": "在优雷卡寒冰地带收集16个Frosted Protean Crystal和5个Louhi's Ice。\n连同寒冰 +1 武器交给Gerolt。",
+    "Elemental +1": "在优雷卡涌火地带解锁10种不同的文理技能。\n收集150个涌火水晶，连同元素武器一起交纳。",
+    "Elemental +2": "在优雷卡涌火地带解锁20种不同的文理技能。\n收集200个涌火水晶，连同元素 +1 武器一起交纳。",
+    "Pyros": "解锁30种不同的文理技能。\n收集300个涌火水晶和5个Penthesilea's Flame并交纳。",
+    "Hydatos": "在优雷卡丰水地带从恶名精英收集50个丰水水晶。\n连同涌火武器交给Gerolt。",
+    "Hydatos +1": "收集100个丰水水晶。\n连同丰水武器交给Gerolt。",
+    "Base (Physeos)": "收集100个丰水水晶。\n连同丰水 +1 武器交给Gerolt。",
+    "Eureka": "收集100个丰水水晶和5个Crystalline Scale。\n鳞片通过“Crystalline Provenance”获得，然后把两种材料交给Gerolt。",
+    "Physeos": "在巴尔德西昂兵武塔获得100个Eureka Fragment。\n连同优雷卡武器交给Gerolt，获得元素加成。"
+  },
+  "Resistance Weapons": {
+    "Resistance": "第一把武器：完成Save the Queen开篇任务直到“Fire in the Forge”。\n其他职业：在“Resistance Is (Not) Futile”中交纳4个Thavnairian Scalepowder。",
+    "Augmented": "接受“For Want of a Memory”。\n在博兹雅或苍穹之禁城的危命任务中各刷20个Tortured、Sorrowful和Harrowing Memory of the Dying。\n交纳记忆以完成升级。",
+    "Recollection": "接受“The Will to Resist”。\n从等级同步的苍穹之禁城迷宫、随机任务：练级或博兹雅收集6个Bitter Memory of the Dying并交纳。",
+    "Law's Order": "义军等级达到10，通关Castrum Lacus Litore，并完成剧情直到女王古殿。\n收集15个Loathsome Memory of the Dying，在“Change of Arms”中交纳。",
+    "Augmented Law's Order": "Once: 用18个Haunting和18个Vexatious Memory of the Dying完成“The Resistance Remembers”。\n每把武器：在“A New Path of Resistance”中交纳15个Timeworn Artifact。",
+    "Blade's": "Once: 解锁扎杜诺尔高原，完成“What Dreams Are Made Of”、其3个材料任务和“A Done Deal”。\n每把武器：收集15个Raw Emotion，在“Irresistible”中交纳。"
+  },
+  "Manderville Weapons": {
+    "Manderville": "完成希尔迪布兰德剧情直到“The Imperfect Gentleman”。\n从Jubrunnah购买3个Manderium Meteorite并交纳。",
+    "Amazing": "完成“Generational Bonding”，从Gerolt处接受“Well-oiled”（之后的武器：“The Next Mander-level”）。\n从Jubrunnah购买3个Complementary Chondrite并交纳。",
+    "Majestic": "完成“Not from Around Here”，从Gerolt处接受“A Spirited Reforging”（之后的武器：“In Need of Adjustment”）。\n从Jubrunnah购买3个Amplifying Achondrite并交纳，然后选择属性。",
+    "Mandervillous": "完成“Gentlemen at Heart”，从Gerolt处接受“Resonating with Perfection”（之后的武器：“Positively Mandervillous”）。\n从Jubrunnah购买3个Cosmic Crystallite并交纳，然后选择属性。"
+  },
+  "Phantom Weapons": {
+    "Penumbrae": "Once: 解锁蜃景幻界新月岛，6种Demiatma各收集3个。\n每把武器：从Ermina购买3个Arcanite，交给Dodokkuli。",
+    "Umbrae": "Once: 为“Keeping the Old Ways Alive”交纳材料，并通过随机任务填满Aetherwell Array。\n每把武器：把3个Waxing Arcanite和半影武器交给Dodokkuli。",
+    "Obscurum": "Once: 为“Timeworn Techniques”交纳材料，并从副本收集1,200个Crystal Paste。\n每把武器：把3个Waning Arcanite和本影武器交给Dodokkuli。",
+    "Eclipticum": "Once: 完成“Under No Illusion”的交纳，并从North Horn或随机任务中每种Phantom Dispeller各收集100个。\n每把武器：把3个Ecliptic Arcanite和暗影武器交给Dodokkuli。",
+    "Occultum": "完成“Final Phantasm”，转换你的蚀刻武器。\n之后职业的蚀刻武器交给Dodokkuli做同样的转换。\n完成“All Too Fleeting”结束剧情。"
+  },
+  "Lucis Tools": {
+    "Mastercraft": "完成50级能工巧匠或大地使者职业任务获得基础工具。",
+    "Supra": "把基础工具和1个Mastercraft Demimateria交给摩杜纳的Talan。\n[[Crafters]]\n制作“获取材料”中列出的职业专属交纳品。制作会用到2个Fieldcraft Demimateria III。\n[[Gatherers]]\n采矿工采集30个Antumbral Rock，园艺工采集30个Redolent Log，以换取Talan's Seal of Mining或Botany。还需带上2个Fieldcraft Demimateria III。\n[[Fisher]]\n在热浪天气下用Storm Rider以小钓大钓起Olgoi-Khorkhoi。还需带上2个Fieldcraft Demimateria III。",
+    "Lucis": "把斯普拉工具、5个Moonstone和职业交纳品交给Talan。\n[[Crafters]]\n制作5个“获取材料”中列出的职业专属最终物品。\n[[Gatherers]]\n采集职业材料，换取Talan's Seal of Mining或Botany Mastery。\n[[Fisher]]\n收集15个Glacier Crystal和10个Gigant Clam，换取Talan's Seal of Fishing Mastery。"
+  },
+  "Skysteel Tools": {
+    "Skysteel": "完成“Mislaid Plans”，以所选职业打开原型箱。\n其他职业的基础工具可从Denys处购买，每件80,000金币。",
+    "Skysteel +1": "[[Crafters]]\n制作20个第一阶段物品，交给Denys。\n[[Gatherers]]\n采集340个第一阶段物品和120个隐藏采集品，然后回到Denys处。\n[[Fisher]]\n在萨利亚克河钓40条Thinker's Coral，然后回到Denys处。",
+    "Dragonsung": "把职业物品交给Denys，并完成一次“In Everyone's Best Interests”。\n[[Crafters]]\n制作30个第二阶段物品。\n[[Gatherers]]\n采集510个第二阶段物品和180个隐藏采集品。\n[[Fisher]]\n在Dragonspit钓60条Dragonspine。",
+    "Augmented Dragonsung": "从Nimie处接受“Ever Skyward”。采集或钓鱼时装备当前工具。\n[[Crafters]]\n制作收藏品并兑换90个gobbiegoo，然后交给Nimie。\n[[Gatherers]]\n采集500个第三阶段物品换取50个gobbiegoo。连同180个隐藏采集品交给Nimie。\n[[Fisher]]\n在Plum Spring钓60个Petal Shell。兑换6个Fisher's Gobbiegoo并交给Nimie。",
+    "Skysung": "从Nimie处接受“The Tools of Tomorrow”，采集或钓鱼时装备当前工具。\n[[Crafters]]\n制作收藏品并兑换105个highly viscous gobbiegoo，交给Nimie。\n[[Gatherers]]\n采集600个第四阶段物品换取60个highly viscous gobbiegoo。连同200个隐藏采集品交给Nimie。\n[[Fisher]]\n在阿尔法管区钓70条Allagan Hunter。兑换7个Highly Viscous Fisher's Gobbiegoo并交给Nimie。",
+    "Skybuilders'": "从Emeny处接受“The Pinnacle of Possibility”。在Spanner处兑换交纳品，然后把部件交给Emeny。\n[[Crafters]]\n用专家配方制作足够的收藏品，换取60个oddly delicate parts。\n[[Gatherers]]\n采集36个高收藏价值物品和750个云冠群岛物品，换取两种部件。\n[[Fisher]]\n以最高收藏价值各钓50条Flintstrike和Pickled Pom，换取鱼竿和渔轮部件。"
+  },
+  "Resplendent Tools": {
+    "Resplendent": "[[Crafters]]\n用紫色巧手票据购买Material A。\n按顺序制作部件A、B和C，每批交给Limbeth换取下一种材料。\n用60个Final Material兑换工具。\n[[Gatherers]]\n登记220种不同的采矿工物品或340种不同的园艺工物品，获得对应工具。\n[[Fisher]]\n登记1,140种不同的鱼，获得鱼竿。"
+  },
+  "Splendorous Tools": {
+    "Splendorous": "完成“An Original Improvement”，以所选职业打开箱子。\n其他职业的基础工具可从Quinnana处购买，每件750票据。",
+    "Augmented": "接受“A Dedicated Tool”，在水晶都交纳材料。\n[[Crafters]]\n用Select材料制作第一阶段收藏品。\n[[Gatherers]]\n装备工具，采集60个收藏品和180个隐藏的碎晶。\n[[Fisher]]\n装备鱼竿，各钓30条Platinum Seahorse和Clavekeeper。",
+    "Crystalline": "接受“An Adaptive Tool”，在水晶都交纳材料。\n[[Crafters]]\n用Select材料制作第二阶段收藏品。\n[[Gatherers]]\n装备工具，采集70个收藏品和210个隐藏的水晶。\n[[Fisher]]\n装备鱼竿，各钓40条Mirror Image和Spangled Pirarucu。",
+    "Chora-Zoi's": "接受“A Tool of Her Own”，在水晶都交纳材料。\n[[Crafters]]\n用Select材料制作第三阶段收藏品。\n[[Gatherers]]\n装备工具，采集70个收藏品和210个隐藏的Custom Crystal。\n[[Fisher]]\n装备鱼竿，各钓40条Gold Dustfish和Forgiven Melancholy。",
+    "Brilliant": "接受“A Tool without Compare”，在水晶都交纳材料。\n[[Crafters]]\n用Select材料制作第四阶段收藏品。\n[[Gatherers]]\n装备工具，收集70个收藏品和210个Brilliant Cluster。\n[[Fisher]]\n装备鱼竿，各钓40条Oil Slick和Gonzalo's Grace。",
+    "Vrandtic": "接受“A Tool for the Ages”，在水晶都交纳材料。\n[[Crafters]]\n用专家配方制作第五阶段收藏品。\n[[Gatherers]]\n装备工具，收集所需物品和220个Inspirational Cluster。可用精选获得，或在Quinnana处兑换。\n[[Fisher]]\n装备鱼竿，钓约43条高收藏价值的Ronkan Bullion，换取170个Inspirational Fisher's Components。",
+    "Lodestar": "接受“Stand Tool, My Friend”，在水晶都交纳材料。\n[[Crafters]]\n用专家配方制作第六阶段收藏品。\n[[Gatherers]]\n装备工具，收集所需物品和220个Nightforged Cluster。可用精选获得，或在Quinnana处兑换。\n[[Fisher]]\n装备鱼竿，以最高收藏价值钓约43条Saint Fathric's Face，换取170个Nightforged Fisher's Components。"
+  },
+  "Cosmic Tools": {
+    "Cosmic": "通过“A Cosmic Homecoming”或Researchingway获得原型工具。\n以对应职业通过星空任务获得I-IV型研究数据。\n每次升级都回到Researchingway处。",
+    "Stellar": "以对应职业进行星空任务，获得V型数据并补足I-IV型。\n每次升级都回到Researchingway处。",
+    "Hyper": "进行A级星空任务获得VI型数据，并按需补足之前的数据类型。\n每次升级都回到Researchingway处。",
+    "Stellar (final)": "通过星空任务获得VII型数据并补足I-VI型。\n回到Researchingway处完成工具。"
+  },
+  "Eurekan Armor": {
+    "Eureka Job Armor": "把Antiquated职业防具和每件50个Protean Crystal交给优雷卡风神岛的Gerolt。",
+    "Eureka Job Armor +1": "把基础部位和150个Protean Crystal交给优雷卡风神岛的Gerolt。",
+    "Eureka Job Armor +2": "把 +1 部位和400个Protean Crystal交给优雷卡风神岛的Gerolt。",
+    "Eureka Anemos Armor": "把 +2 部位和150个风神岛水晶交给优雷卡风神岛的Gerolt。",
+    "Elemental Armor": "收集涌火水晶，在优雷卡涌火地带的远征队工匠处每件兑换40个。",
+    "Elemental Armor +1": "把基础部位和丰水水晶交给优雷卡丰水地带的远征队工匠。",
+    "Elemental Armor +2": "在巴尔德西昂兵武塔获得Eureka Fragment，连同 +1 部位交给优雷卡丰水地带的远征队工匠。"
+  },
+  "Resistance Armor": {
+    "Bozjan Armor": "在南方博兹雅战线收集Bozjan Coin，交给义军补给兵兑换。",
+    "Augmented Bozjan Armor": "为每个部位获取对应的Bozjan Runner's Secret。\n把基础部位和对应的Secret交给义军补给兵。",
+    "Law's Order": "收集Bozjan Gold Coin，从义军补给兵处购买审判部位。",
+    "Augmented Law's Order": "从女王古殿（零式）获取对应部位的Runner's Plating，换取Orderly Runner's Secret。\n交出Secret、审判部位和对应的强化博兹雅部位。",
+    "Blade's Armor": "在扎杜诺尔高原收集Bozjan Platinum Coin，兑换女王之刃防具。"
+  },
+  "Phantom Armor": {
+    "Arcanaut's Armor": "在South Horn获得Enlightenment Silver Piece，每件4,000个兑换新月航海士防具。",
+    "Arcanaut's Armor +1": "每个部位收集3个Aetherspun Silver和3个Aetherial Fixative。\n在South Horn连同基础部位一起兑换。",
+    "Arcanaut's Armor +2": "每个部位收集3个Aetherspun Gold和6个X-Fixative。\n在South Horn连同 +1 部位一起兑换。",
+    "Phantom Vision": "在North Horn获得Enlightenment Silver Obol，每件4,000个兑换幻景防具。",
+    "Phantom Vision +1": "把基础部位和3个Final Final Fixative交给North Horn的防具商，或用对应的新月航海士 +1 部位兑换。",
+    "Phantom Vision +2": "把 +1 部位和4个Final Final Fixative交给North Horn的防具商，或用对应的新月航海士 +2 部位兑换。",
+    "Phantom Vision +3": "把 +2 部位和8个Final Final Fixative交给North Horn的防具商。"
+  }
+}

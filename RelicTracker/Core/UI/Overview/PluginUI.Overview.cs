@@ -1,6 +1,8 @@
 using Dalamud.Interface.Textures;
 using Lumina.Excel.Sheets;
 using RelicTracker.IPC;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Overview;
 using System.Numerics;
 
 namespace RelicTracker;
@@ -23,11 +25,11 @@ public sealed partial class PluginUI
         var statuses = GetStatuses();
         string query = collectionSearch.Trim();
 
-        ImGui.TextColored(HeaderColor, "All Relics");
+        ImGui.TextColored(HeaderColor, OverviewStrings.AllRelics);
         ImGui.SameLine();
-        ImGui.TextColored(MutedColor, $"{statuses.Count + catalog.Expansions.Sum(id => catalog.ArmorLinesFor(id).Count())} series");
+        ImGui.TextColored(MutedColor, Loc.Format(OverviewStrings.SeriesCount, statuses.Count + catalog.Expansions.Sum(id => catalog.ArmorLinesFor(id).Count())));
         ImGui.SetNextItemWidth(Math.Min(340, ImGui.GetContentRegionAvail().X));
-        if (ImGui.InputTextWithHint("##CollectionSearch", "Search relics, expansions or jobs", ref collectionSearch, 128))
+        if (ImGui.InputTextWithHint("##CollectionSearch", OverviewStrings.SearchRelicsExpansionsOrJobs, ref collectionSearch, 128))
         {
             query = collectionSearch.Trim();
             collectionScroll = 0;
@@ -36,7 +38,7 @@ public sealed partial class PluginUI
 
         if (!MogVaultIpc.IsReady)
         {
-            ImGui.TextWrapped("MogVault is off. Showing saved progress.");
+            ImGui.TextWrapped(OverviewStrings.MogVaultIsOffShowingSavedProgress);
         }
 
         using var scroll = ImRaii.Child("##CollectionScroll", new(0, -1), false);
@@ -58,8 +60,8 @@ public sealed partial class PluginUI
         bool anyMatch = false;
         foreach (var expansion in catalog.Expansions)
         {
-            var title = ExpansionNames.LongName(expansion);
-            bool wholeExpansion = Matches(title, query) || Matches(expansion, query);
+            var title = GameText.Expansion(expansion);
+            bool wholeExpansion = Matches(title, query) || Matches(ExpansionNames.LongName(expansion), query) || Matches(expansion, query);
             var lines = statuses.Where(status => status.Line.Expansion == expansion
                 && (wholeExpansion || Matches(status.Line.CollectType, query)
                     || status.Line.JobList.Any(job => Matches(job, query)))).ToArray();
@@ -78,7 +80,7 @@ public sealed partial class PluginUI
             foreach (var status in lines)
             {
                 var line = status.Line;
-                var kind = ExpansionNames.IsTools(expansion) ? "Tools" : "Weapons";
+                var kind = ExpansionNames.IsTools(expansion) ? OverviewStrings.Tools : OverviewStrings.Weapons;
                 DrawCollectionEntry(expansion, line.CollectType, kind,
                     line.RelicIds.FirstOrDefault(id => id != 0), status.JobsComplete, line.Jobs, status.Percent);
             }
@@ -88,15 +90,15 @@ public sealed partial class PluginUI
                 int owned = OwnedPieces(armor, ownership);
                 int total = armor.TotalPieces;
                 uint iconItem = armor.AllTiers.SelectMany(tier => tier.PieceIds).FirstOrDefault(id => id != 0);
-                DrawCollectionEntry(expansion, armor.LineName, "Armor", iconItem, owned, total,
+                DrawCollectionEntry(expansion, armor.LineName, OverviewStrings.Armor, iconItem, owned, total,
                     total > 0 ? (float)owned / total : 0);
             }
         }
 
         if (!anyMatch)
         {
-            ImGui.TextUnformatted("No relics match your search.");
-            if (ImGui.Button("Clear search"))
+            ImGui.TextUnformatted(OverviewStrings.NoRelicsMatchYourSearch);
+            if (ImGui.Button(OverviewStrings.ClearSearch + "##clear_search"))
             {
                 collectionSearch = string.Empty;
             }
@@ -114,21 +116,21 @@ public sealed partial class PluginUI
         }
 
         float height = ImGui.GetTextLineHeightWithSpacing() * 1.6f;
-        ImGui.TableSetupColumn("Icon", ImGuiTableColumnFlags.WidthFixed, height);
-        ImGui.TableSetupColumn("Series", ImGuiTableColumnFlags.WidthStretch, 2);
-        ImGui.TableSetupColumn("Progress", ImGuiTableColumnFlags.WidthStretch, 1);
+        ImGui.TableSetupColumn(OverviewStrings.Icon, ImGuiTableColumnFlags.WidthFixed, height);
+        ImGui.TableSetupColumn(OverviewStrings.Series, ImGuiTableColumnFlags.WidthStretch, 2);
+        ImGui.TableSetupColumn(OverviewStrings.Progress, ImGuiTableColumnFlags.WidthStretch, 1);
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
         DrawSeriesIcon(itemId, height);
 
         ImGui.TableNextColumn();
-        if (ImGui.Selectable($"{name}##Open", false, ImGuiSelectableFlags.None, new Vector2(0, height)))
+        if (ImGui.Selectable($"{GameText.Name(name)}##Open", false, ImGuiSelectableFlags.None, new Vector2(0, height)))
         {
-            OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, expansion, string.Empty, name));
+            OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, expansion, name));
         }
 
         ImGui.TableNextColumn();
-        ImGui.TextColored(done == total && total > 0 ? GoodColor : MutedColor, $"{done}/{total} · {kind}");
+        ImGui.TextColored(done == total && total > 0 ? GoodColor : MutedColor, Loc.Format(OverviewStrings.ProgressCountAndKind, done, total, kind));
         using var fill = ImRaii.PushColor(ImGuiCol.PlotHistogram, progress >= 1f ? GoodColor : ProgressColor);
         ImGui.ProgressBar(Math.Clamp(progress, 0f, 1f), new Vector2(-1, ImGui.GetTextLineHeight() * 0.35f), string.Empty);
     }
@@ -149,7 +151,9 @@ public sealed partial class PluginUI
     }
 
     private static bool Matches(string text, string query) =>
-        text.Contains(query, StringComparison.OrdinalIgnoreCase);
+        text.Contains(query, StringComparison.OrdinalIgnoreCase)
+        || GameText.Name(text).Contains(query, StringComparison.OrdinalIgnoreCase)
+        || GameText.Job(text).Contains(query, StringComparison.OrdinalIgnoreCase);
 
     private static int OwnedPieces(ArmorLine armor, RelicOwnership ownership) =>
         armor.AllTiers.Sum(tier => ownership.OwnedPieceCount(tier.CollectType, tier.Pieces));

@@ -1,0 +1,115 @@
+{
+  "A Relic Reborn": {
+    "Zenith": "在摩杜納向 Auriana 購買 3 個 Thavnairian Mist。\n在 Gerolt 旁邊的 Furnace 交出 Mist 和你的遺物武器進行兌換。",
+    "Atma": "完成「Up in Arms」以解鎖 Atma。\n裝備 Zenith 武器，從危命任務收集全部 12 個 Atma。\n將 Atma 和 Zenith 武器交給 Jalzahn。",
+    "Animus": "完成「Trials of the Braves」以見到 G'jusana。\n裝備 Atma 武器，一次一本，購買並完成全部 9 本書。\n回到 Jalzahn 處。",
+    "Novus": "透過 Hubairtin 解鎖 Sphere Scroll，並購買 3 個 Superior Enchanted Ink。\n用 75 個 Alexandrite 和 75 次成功的魔晶石注入填滿卷軸。\n將填滿的卷軸交給 Jalzahn。",
+    "Nexus": "完成「Mmmmmm, Soulglazed Relics」，並請 Jalzahn 為你的 Novus 武器進行 Soulglaze。\n裝備武器並在副本中累積 Light，用 Zodiac Glass 確認。\n武器充滿後回到 Jalzahn 處。",
+    "Zodiac": "收集「取得素材」中列出的物品與 HQ 製作品。\n在四個可重複的子任務中繳交它們。\n第一把武器將四個獎勵和武器交給 Gerolt，之後的武器交給 Jalzahn。",
+    "Zeta": "完成「Rise and Shine」以見到 Remon。\n一次一個，購買並覺醒 12 個 Mahatma，方法是裝備武器進行副本。\n回到 Jalzahn 處。"
+  },
+  "Anima Weapons": {
+    "Animated": "在每個蒼穹之禁城區域的危命任務中取得一個 Luminous Crystal，或交出一把十二宮 Zeta 武器。\n在摩杜納向 Syndony 兌換 Astral Nodule 和 Umbral Nodule。\n將兩個 Nodule 交給 Ardashir。",
+    "Awoken": "接受「Toughening Up」。\n依序攻略列出的 10 個迷宮。每次使用出口傳送點前，先裝備 Animated 武器。\n回到魔大陸阿濟茲拉的 Ardashir 處。",
+    "Anima": "收集四種 Unidentifiable 物品和四種製作品。\n在摩杜納交給 Cristiana，兌換四種任務道具。\n將這些道具交給 Gerolt。",
+    "Hyperconductive": "接受「Finding Your Voice」。\n用詩學神典石購買 5 個 Aether Oil 並繳交。",
+    "Reconditioned": "收集 Umbrite 和 Crystal Sand。\n請田園郡的 Ulan 製作 Refined Crystal Sand，然後分配武器屬性。",
+    "Sharpened": "接受「Future Proof」並收集 50 個 Singing Cluster。\n在田園郡交給 Blamprest，再交給 Ardashir。",
+    "Complete": "以對應職業攻略「Born Again Anima」的三個困難迷宮。\n裝備武器累積以太密度，用 Enhanced Anima Glass 確認。\n以 15 個 Pneumite 兌換 Newborn Soulstone，完成強化。",
+    "Lux": "如有需要，先完成「Body and Soul」和「Words of Wisdom」。\n依照列出的分組，為「Best Friends Forever」攻略 12 個困難討伐殲滅戰。\n購買 1 個 Archaic Enchanted Ink 並繳交。"
+  },
+  "Eureka Weapons": {
+    "Base": "從 70 級職業任務取得 Antiquated 武器。\n在優雷卡常風之地刷 Anemos Crystal，並向 Gerolt 兌換 Protean Crystal。\n將武器和 100 個 Protean Crystal 交給 Gerolt。",
+    "Base +1": "在優雷卡常風之地收集 400 個 Protean Crystal。\n將它們和基礎武器交給 Gerolt。",
+    "Base +2": "在優雷卡常風之地收集 800 個 Protean Crystal。\n將它們和 +1 武器交給 Gerolt。",
+    "Anemos": "從 Pazuzu 或 Expedition Birdwatcher 取得 3 個 Pazuzu's Feather。\n以對應職業將羽毛和 +2 武器交給 Gerolt。",
+    "Pagos": "在優雷卡恆冰之地解鎖 vitiated aether kettle。\n擊倒敵人填滿它，並在 Crystal Forge 兌換充能。\n將 5 個 Frosted Protean Crystal 和常風武器交給 Gerolt。",
+    "Pagos +1": "在 Crystal Forge 用 kettle 充能兌換 10 個 Frosted Protean Crystal。\n從惡名精英取得 500 個 Pagos Crystal，全部交給 Gerolt。",
+    "Elemental": "在優雷卡恆冰之地收集 16 個 Frosted Protean Crystal 和 5 個 Louhi's Ice。\n將它們和恆冰 +1 武器交給 Gerolt。",
+    "Elemental +1": "在優雷卡湧火之地解鎖 10 種不同的文理技能。\n收集 150 個 Pyros Crystal，連同元素武器一起兌換。",
+    "Elemental +2": "在優雷卡湧火之地解鎖 20 種不同的文理技能。\n收集 200 個 Pyros Crystal，連同元素 +1 武器一起兌換。",
+    "Pyros": "解鎖 30 種不同的文理技能。\n收集 300 個 Pyros Crystal 和 5 個 Penthesilea's Flame 並繳交。",
+    "Hydatos": "在優雷卡豐水之地從惡名精英收集 50 個 Hydatos Crystal。\n將它們和湧火武器交給 Gerolt。",
+    "Hydatos +1": "收集 100 個 Hydatos Crystal。\n將它們和豐水武器交給 Gerolt。",
+    "Base (Physeos)": "收集 100 個 Hydatos Crystal。\n將它們和豐水 +1 武器交給 Gerolt。",
+    "Eureka": "收集 100 個 Hydatos Crystal 和 5 個 Crystalline Scale。\n從「Crystalline Provenance」取得 Scale，然後將兩種素材交給 Gerolt。",
+    "Physeos": "在巴爾德西昂兵武庫取得 100 個 Eureka Fragment。\n將它們和優雷卡武器交給 Gerolt，獲得元素加成。"
+  },
+  "Resistance Weapons": {
+    "Resistance": "第一把武器：完成天佑女王的開頭任務，直到「Fire in the Forge」。\n其他職業：在「Resistance Is (Not) Futile」中繳交 4 個 Thavnairian Scalepowder。",
+    "Augmented": "接受「For Want of a Memory」。\n在博茲雅或蒼穹之禁城危命任務中，Tortured、Sorrowful、Harrowing Memories 各刷 20 個。\n繳交這些 Memories 進行強化。",
+    "Recollection": "接受「The Will to Resist」。\n從同步的蒼穹之禁城迷宮、隨機任務：練級或博茲雅收集 6 個 Bitter Memories 並繳交。",
+    "Law's Order": "將義軍等級提升至 10，攻略 Castrum Lacus Litore，並完成到女王古殿的劇情。\n收集 15 個 Loathsome Memories，在「Change of Arms」中繳交。",
+    "Augmented Law's Order": "Once: 以 18 個 Haunting Memories 和 18 個 Vexatious Memories 完成「The Resistance Remembers」。\n每把武器：在「A New Path of Resistance」中繳交 15 個 Timeworn Artifact。",
+    "Blade's": "Once: 解鎖紮杜諾爾高原，完成「What Dreams Are Made Of」、它的三個素材任務以及「A Done Deal」。\n每把武器：收集 15 個 Raw Emotion，在「Irresistible」中繳交。"
+  },
+  "Manderville Weapons": {
+    "Manderville": "完成希爾迪布蘭德劇情，直到「The Imperfect Gentleman」。\n向 Jubrunnah 購買 3 個 Manderium Meteorite 並繳交。",
+    "Amazing": "完成「Generational Bonding」，並向 Gerolt 接受「Well-oiled」（之後的武器：「The Next Mander-level」）。\n向 Jubrunnah 購買 3 個 Complementary Chondrite 並繳交。",
+    "Majestic": "完成「Not from Around Here」，並向 Gerolt 接受「A Spirited Reforging」（之後的武器：「In Need of Adjustment」）。\n向 Jubrunnah 購買 3 個 Amplifying Achondrite，繳交後選擇屬性。",
+    "Mandervillous": "完成「Gentlemen at Heart」，並向 Gerolt 接受「Resonating with Perfection」（之後的武器：「Positively Mandervillous」）。\n向 Jubrunnah 購買 3 個 Cosmic Crystallite，繳交後選擇屬性。"
+  },
+  "Phantom Weapons": {
+    "Penumbrae": "Once: 解鎖 Occult Crescent，六種 Demiatma 各收集 3 個。\n每把武器：向 Ermina 購買 3 個 Arcanite，交給 Dodokkuli 兌換。",
+    "Umbrae": "Once: 繳交「Keeping the Old Ways Alive」的素材，並透過隨機任務填滿 Aetherwell Array。\n每把武器：將 3 個 Waxing Arcanite 和 Penumbrae 武器交給 Dodokkuli 兌換。",
+    "Obscurum": "Once: 繳交「Timeworn Techniques」的素材，並從副本收集 1,200 個 Crystal Paste。\n每把武器：將 3 個 Waning Arcanite 和 Umbrae 武器交給 Dodokkuli 兌換。",
+    "Eclipticum": "Once: 完成「Under No Illusion」的繳交，並從 North Horn 或隨機任務收集每種 Phantom Dispeller 各 100 個。\n每把武器：將 3 個 Ecliptic Arcanite 和 Obscurum 武器交給 Dodokkuli 兌換。",
+    "Occultum": "完成「Final Phantasm」，轉換你的 Eclipticum 武器。\n之後其他職業的 Eclipticum 武器交給 Dodokkuli 進行同樣的轉換。\n完成「All Too Fleeting」結束劇情。"
+  },
+  "Lucis Tools": {
+    "Mastercraft": "完成 50 級製作或採集職業任務，取得基礎工具。",
+    "Supra": "將基礎工具和 1 個 Mastercraft Demimateria 交給摩杜納的 Talan。\n[[Crafters]]\n製作「取得素材」中列出的職業專屬繳交品。製作時會用到 2 個 Fieldcraft Demimateria III。\n[[Gatherers]]\n以採礦工採集 30 個 Antumbral Rock，或以園藝工採集 30 個 Redolent Log，換取 Talan's Seal of Mining 或 Botany。另需 2 個 Fieldcraft Demimateria III。\n[[Fisher]]\n在熱浪天氣以 Storm Rider 泳釣釣起 Olgoi-Khorkhoi。另需 2 個 Fieldcraft Demimateria III。",
+    "Lucis": "將 Supra 工具、5 個 Moonstone 和職業繳交品交給 Talan。\n[[Crafters]]\n製作 5 個「取得素材」中列出的職業專屬最終物品。\n[[Gatherers]]\n採集職業素材，換取 Talan's Seal of Mining 或 Botany Mastery。\n[[Fisher]]\n收集 15 個 Glacier Crystal 和 10 個 Gigant Clam，換取 Talan's Seal of Fishing Mastery。"
+  },
+  "Skysteel Tools": {
+    "Skysteel": "完成「Mislaid Plans」，以所選職業打開原型寶箱。\n其他職業的基礎工具可向 Denys 以每件 80,000 金幣購買。",
+    "Skysteel +1": "[[Crafters]]\n製作 20 個第一階段物品並交給 Denys。\n[[Gatherers]]\n採集 340 個第一階段物品和 120 個隱藏物品，然後回到 Denys 處。\n[[Fisher]]\n在 Thaliak River 釣 40 條 Thinker's Coral，然後回到 Denys 處。",
+    "Dragonsung": "將職業物品交給 Denys，並完成一次「In Everyone's Best Interests」。\n[[Crafters]]\n製作 30 個第二階段物品。\n[[Gatherers]]\n採集 510 個第二階段物品和 180 個隱藏物品。\n[[Fisher]]\n在 Dragonspit 釣 60 條 Dragonspine。",
+    "Augmented Dragonsung": "向 Nimie 接受「Ever Skyward」。採集或釣魚時裝備目前的工具。\n[[Crafters]]\n製作收藏品並兌換 90 個 gobbiegoo，然後交給 Nimie。\n[[Gatherers]]\n採集 500 個第三階段物品換取 50 個 gobbiegoo。將它和 180 個隱藏物品交給 Nimie。\n[[Fisher]]\n在 Plum Spring 釣 60 個 Petal Shell。兌換 6 個 Fisher's Gobbiegoo 並交給 Nimie。",
+    "Skysung": "向 Nimie 接受「The Tools of Tomorrow」，採集或釣魚時裝備目前的工具。\n[[Crafters]]\n製作收藏品並兌換 105 個 highly viscous gobbiegoo，交給 Nimie。\n[[Gatherers]]\n採集 600 個第四階段物品換取 60 個 highly viscous gobbiegoo。將它和 200 個隱藏物品交給 Nimie。\n[[Fisher]]\n在 Alpha Quadrant 釣 70 條 Allagan Hunter。兌換 7 個 Highly Viscous Fisher's Gobbiegoo 並交給 Nimie。",
+    "Skybuilders'": "向 Emeny 接受「The Pinnacle of Possibility」。在 Spanner 處兌換繳交品，再將零件交給 Emeny。\n[[Crafters]]\n使用專家配方製作足夠的收藏品，換取 60 個 oddly delicate parts。\n[[Gatherers]]\n採集 36 個高收藏價值物品和 750 個雲冠群島物品，換取兩種零件。\n[[Fisher]]\n以最高收藏價值各釣 50 條 Flintstrike 和 Pickled Pom，換取釣竿與捲線器零件。"
+  },
+  "Resplendent Tools": {
+    "Resplendent": "[[Crafters]]\n用巧手紫色票據購買 Material A。\n依序製作 Component A、B、C，每批交給 Limbeth 換取下一種素材。\n以 60 個 Final Material 兌換工具。\n[[Gatherers]]\n記錄 220 種不同的採礦工物品或 340 種不同的園藝工物品，獲得對應工具。\n[[Fisher]]\n記錄 1,140 種不同的魚，獲得釣竿。"
+  },
+  "Splendorous Tools": {
+    "Splendorous": "完成「An Original Improvement」，以所選職業打開寶箱。\n其他職業的基礎工具可向 Quinnana 以每件 750 票據購買。",
+    "Augmented": "接受「A Dedicated Tool」，並在水晶都繳交素材。\n[[Crafters]]\n使用 Select 素材製作第一階段收藏品。\n[[Gatherers]]\n裝備工具，採集 60 個收藏品以及 180 個隱藏 Shard。\n[[Fisher]]\n裝備釣竿，各釣 30 條 Platinum Seahorse 和 Clavekeeper。",
+    "Crystalline": "接受「An Adaptive Tool」，並在水晶都繳交素材。\n[[Crafters]]\n使用 Select 素材製作第二階段收藏品。\n[[Gatherers]]\n裝備工具，採集 70 個收藏品以及 210 個隱藏 Crystal。\n[[Fisher]]\n裝備釣竿，各釣 40 條 Mirror Image 和 Spangled Pirarucu。",
+    "Chora-Zoi's": "接受「A Tool of Her Own」，並在水晶都繳交素材。\n[[Crafters]]\n使用 Select 素材製作第三階段收藏品。\n[[Gatherers]]\n裝備工具，採集 70 個收藏品以及 210 個隱藏 Custom Crystal。\n[[Fisher]]\n裝備釣竿，各釣 40 條 Gold Dustfish 和 Forgiven Melancholy。",
+    "Brilliant": "接受「A Tool without Compare」，並在水晶都繳交素材。\n[[Crafters]]\n使用 Select 素材製作第四階段收藏品。\n[[Gatherers]]\n裝備工具，收集 70 個收藏品以及 210 個 Brilliant Cluster。\n[[Fisher]]\n裝備釣竿，各釣 40 條 Oil Slick 和 Gonzalo's Grace。",
+    "Vrandtic": "接受「A Tool for the Ages」，並在水晶都繳交素材。\n[[Crafters]]\n使用專家配方製作第五階段收藏品。\n[[Gatherers]]\n裝備工具，收集物品以及 220 個 Inspirational Cluster。可使用精選，或向 Quinnana 兌換。\n[[Fisher]]\n裝備釣竿，釣約 43 條高收藏價值的 Ronkan Bullion，換取 170 個 Inspirational Fisher's Components。",
+    "Lodestar": "接受「Stand Tool, My Friend」，並在水晶都繳交素材。\n[[Crafters]]\n使用專家配方製作第六階段收藏品。\n[[Gatherers]]\n裝備工具，收集物品以及 220 個 Nightforged Cluster。可使用精選，或向 Quinnana 兌換。\n[[Fisher]]\n裝備釣竿，以最高收藏價值釣約 43 條 Saint Fathric's Face，換取 170 個 Nightforged Fisher's Components。"
+  },
+  "Cosmic Tools": {
+    "Cosmic": "從「A Cosmic Homecoming」或 Researchingway 取得原型工具。\n以對應職業在 Stellar Missions 中取得 Type I-IV 研究資料。\n每次強化都回到 Researchingway 處。",
+    "Stellar": "以對應職業進行 Stellar Missions，取得 Type V 並補足 Type I-IV。\n每次強化都回到 Researchingway 處。",
+    "Hyper": "進行 A 級 Stellar Missions 取得 Type VI，並視需要補足較早的資料類型。\n每次強化都回到 Researchingway 處。",
+    "Stellar (final)": "透過 Stellar Missions 取得 Type VII 並補足 Type I-VI。\n回到 Researchingway 處完成工具。"
+  },
+  "Eurekan Armor": {
+    "Eureka Job Armor": "在優雷卡常風之地將 Antiquated 職業防具和每件 50 個 Protean Crystal 交給 Gerolt。",
+    "Eureka Job Armor +1": "在優雷卡常風之地將基礎部位和 150 個 Protean Crystal 交給 Gerolt。",
+    "Eureka Job Armor +2": "在優雷卡常風之地將 +1 部位和 400 個 Protean Crystal 交給 Gerolt。",
+    "Eureka Anemos Armor": "在優雷卡常風之地將 +2 部位和 150 個 Anemos Crystal 交給 Gerolt。",
+    "Elemental Armor": "收集 Pyros Crystal，在優雷卡湧火之地向 Expedition Artisan 以每件 40 個兌換。",
+    "Elemental Armor +1": "在優雷卡豐水之地將基礎部位和 Hydatos Crystal 交給 Expedition Artisan。",
+    "Elemental Armor +2": "在巴爾德西昂兵武庫取得 Eureka Fragment，連同 +1 部位交給優雷卡豐水之地的 Expedition Artisan 兌換。"
+  },
+  "Resistance Armor": {
+    "Bozjan Armor": "在南方博茲雅戰線收集 Bozjan Coin，向 Resistance Supplier 兌換。",
+    "Augmented Bozjan Armor": "為每個部位取得對應的 Bozjan Runner's Secret。\n將基礎部位和其 Secret 交給 Resistance Supplier 兌換。",
+    "Law's Order": "收集 Bozjan Gold Coin，向 Resistance Supplier 購買 Law's Order 部位。",
+    "Augmented Law's Order": "從女王古殿（零式）取得對應部位的 Runner's Plating，換取 Orderly Runner's Secret。\n交出 Secret、Law's Order 部位和對應的強化博茲雅部位進行兌換。",
+    "Blade's Armor": "在紮杜諾爾高原收集 Bozjan Platinum Coin，兌換 Blade's 防具。"
+  },
+  "Phantom Armor": {
+    "Arcanaut's Armor": "在 South Horn 取得 Enlightenment Silver Piece，以每件 4,000 個兌換 Arcanaut's 防具。",
+    "Arcanaut's Armor +1": "每個部位收集 3 個 Aetherspun Silver 和 3 個 Aetherial Fixative。\n在 South Horn 連同基礎部位一起兌換。",
+    "Arcanaut's Armor +2": "每個部位收集 3 個 Aetherspun Gold 和 6 個 X-Fixative。\n在 South Horn 連同 +1 部位一起兌換。",
+    "Phantom Vision": "在 North Horn 取得 Enlightenment Silver Obol，以每件 4,000 個兌換 Phantom Vision 防具。",
+    "Phantom Vision +1": "將基礎部位和 3 個 Final Final Fixative 交給 North Horn 的防具商，或以對應的 Arcanaut's +1 部位兌換。",
+    "Phantom Vision +2": "將 +1 部位和 4 個 Final Final Fixative 交給 North Horn 的防具商，或以對應的 Arcanaut's +2 部位兌換。",
+    "Phantom Vision +3": "將 +2 部位和 8 個 Final Final Fixative 交給 North Horn 的防具商。"
+  }
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllRelics" xml:space="preserve">
+    <value>所有遺物</value>
+  </data>
+  <data name="SeriesCount" xml:space="preserve">
+    <value>{0} 個系列</value>
+  </data>
+  <data name="SearchRelicsExpansionsOrJobs" xml:space="preserve">
+    <value>搜尋遺物、資料片或職業</value>
+  </data>
+  <data name="MogVaultIsOffShowingSavedProgress" xml:space="preserve">
+    <value>MogVault 已關閉。正在顯示已儲存的進度。</value>
+  </data>
+  <data name="NoRelicsMatchYourSearch" xml:space="preserve">
+    <value>找不到符合搜尋條件的遺物。</value>
+  </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>清除搜尋</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>圖示</value>
+  </data>
+  <data name="Series" xml:space="preserve">
+    <value>系列</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>進度</value>
+  </data>
+  <data name="ProgressCountAndKind" xml:space="preserve">
+    <value>{0}/{1} · {2}</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>工具</value>
+  </data>
+  <data name="Weapons" xml:space="preserve">
+    <value>武器</value>
+  </data>
+  <data name="Armor" xml:space="preserve">
+    <value>防具</value>
+  </data>
+</root>

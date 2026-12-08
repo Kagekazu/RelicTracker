@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NoUpgradesAvailable" xml:space="preserve">
+    <value>強化できる項目はありません。</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="NextUpgrade" xml:space="preserve">
+    <value>次の強化</value>
+  </data>
+  <data name="LaterUpgrade" xml:space="preserve">
+    <value>後続の強化</value>
+  </data>
+  <data name="StepAndJob" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="UpgradeComplete" xml:space="preserve">
+    <value>強化完了</value>
+  </data>
+  <data name="MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter" xml:space="preserve">
+    <value>MogVaultが無効です。所持数にはこのキャラクターのアイテムのみ表示されます。</value>
+  </data>
+  <data name="UnlockOnce" xml:space="preserve">
+    <value>一度だけ解放</value>
+  </data>
+  <data name="GetMaterials" xml:space="preserve">
+    <value>素材を集める</value>
+  </data>
+  <data name="MaterialsReady" xml:space="preserve">
+    <value>素材の準備完了</value>
+  </data>
+  <data name="TurnIn" xml:space="preserve">
+    <value>納品</value>
+  </data>
+  <data name="Arcanite" xml:space="preserve">
+    <value>三日月鉱石</value>
+  </data>
+  <data name="BringItemToDodokkuli" xml:space="preserve">
+    <value>{0}を蜃気楼の町のドドックリに渡してください。</value>
+  </data>
+  <data name="BringItemAndWeaponToDodokkuli" xml:space="preserve">
+    <value>{0}と{1}の武器を蜃気楼の町のドドックリに渡してください。</value>
+  </data>
+  <data name="ThePreviousUpgradeIsStillIncomplete" xml:space="preserve">
+    <value>前の強化が完了していません。</value>
+  </data>
+  <data name="CountNeeded" xml:space="preserve">
+    <value>{0:N0} 必要</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
+  <data name="InBags" xml:space="preserve">
+    <value>所持数</value>
+  </data>
+  <data name="CountLeft" xml:space="preserve">
+    <value>残り {0:N0}</value>
+  </data>
+  <data name="Precraft" xml:space="preserve">
+    <value>中間素材</value>
+  </data>
+  <data name="Scrips" xml:space="preserve">
+    <value>スクリップ</value>
+  </data>
+  <data name="NeedHave" xml:space="preserve">
+    <value>必要 {0:N0} · 所持 {1:N0}</value>
+  </data>
+  <data name="NeedInventoryCountUnavailable" xml:space="preserve">
+    <value>必要 {0:N0} · 所持数を取得できません</value>
+  </data>
+  <data name="CoveredByQuestRewards" xml:space="preserve">
+    <value>クエスト報酬で入手 {0:N0}</value>
+  </data>
+  <data name="NoArmorSetsAvailable" xml:space="preserve">
+    <value>防具セットはありません。</value>
+  </data>
+  <data name="AllJobs" xml:space="preserve">
+    <value>すべてのジョブ</value>
+  </data>
+  <data name="AllRoles" xml:space="preserve">
+    <value>すべてのロール</value>
+  </data>
+  <data name="ShowOwned" xml:space="preserve">
+    <value>所持品を表示</value>
+  </data>
+  <data name="OwnedTotalNext" xml:space="preserve">
+    <value>{0}/{1} · 次</value>
+  </data>
+  <data name="OwnedTotalPieces" xml:space="preserve">
+    <value>{0}/{1}部位</value>
+  </data>
+  <data name="EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn" xml:space="preserve">
+    <value>所持部位を確認するには、MogVaultを有効にするか、セットアップでFFXIV Collectを連携してください。</value>
+  </data>
+  <data name="Pieces" xml:space="preserve">
+    <value>部位</value>
+  </data>
+  <data name="MissingPieces" xml:space="preserve">
+    <value>未所持の部位</value>
+  </data>
+  <data name="SetNumber" xml:space="preserve">
+    <value>セット {0}</value>
+  </data>
+  <data name="Owned" xml:space="preserve">
+    <value>所持</value>
+  </data>
+  <data name="Missing" xml:space="preserve">
+    <value>未所持</value>
+  </data>
+  <data name="TheMatchingArcanautsPiece" xml:space="preserve">
+    <value>対応するクレセントノート装備</value>
+  </data>
+  <data name="OrExchangeItemAtTheNorthHornArmorer" xml:space="preserve">
+    <value>または、三日月島北部の防具商で{0}と交換してください。</value>
+  </data>
+  <data name="EveryPieceInThisSelectionIsOwned" xml:space="preserve">
+    <value>選択中の部位はすべて所持しています。</value>
+  </data>
+  <data name="QuestDetails" xml:space="preserve">
+    <value>クエスト詳細</value>
+  </data>
+  <data name="Fending" xml:space="preserve">
+    <value>ディフェンダー</value>
+  </data>
+  <data name="Maiming" xml:space="preserve">
+    <value>スレイヤー</value>
+  </data>
+  <data name="Striking" xml:space="preserve">
+    <value>ストライカー</value>
+  </data>
+  <data name="Aiming" xml:space="preserve">
+    <value>レンジャー</value>
+  </data>
+  <data name="Scouting" xml:space="preserve">
+    <value>スカウト</value>
+  </data>
+  <data name="Healing" xml:space="preserve">
+    <value>ヒーラー</value>
+  </data>
+  <data name="Casting" xml:space="preserve">
+    <value>キャスター</value>
+  </data>
+  <data name="AllRelics" xml:space="preserve">
+    <value>‹ すべてのレリック</value>
+  </data>
+  <data name="UpgradePath" xml:space="preserve">
+    <value>強化ルート</value>
+  </data>
+  <data name="NoRelicLinesAvailable" xml:space="preserve">
+    <value>レリックシリーズはありません。</value>
+  </data>
+  <data name="Job" xml:space="preserve">
+    <value>ジョブ</value>
+  </data>
+  <data name="SavedProgress" xml:space="preserve">
+    <value>保存済みの進行状況</value>
+  </data>
+  <data name="CompletedTotalJobs" xml:space="preserve">
+    <value>{0}/{1}ジョブ</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>同期中…</value>
+  </data>
+  <data name="AllJobsSeries" xml:space="preserve">
+    <value>すべてのジョブ · {0}</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>段階</value>
+  </data>
+  <data name="WhatToDo" xml:space="preserve">
+    <value>手順</value>
+  </data>
+  <data name="CraftWithArtisan" xml:space="preserve">
+    <value>Artisanで製作</value>
+  </data>
+  <data name="CraftComponentWithArtisan" xml:space="preserve">
+    <value>Artisanで中間素材{0}を製作</value>
+  </data>
+  <data name="ArtisanDidntStartTheList" xml:space="preserve">
+    <value>Artisanでリストを開始できませんでした。</value>
+  </data>
+  <data name="PrefarmedQuestRewards" xml:space="preserve">
+    <value>事前に集めたクエスト報酬（所持数 {0}/{1}）</value>
+  </data>
+  <data name="OwningTheseCreditsTheirTurnInMaterialsBelowForOneUpgrade" xml:space="preserve">
+    <value>これを所持している場合、下記の納品素材（強化1回分）に充当されます。</value>
+  </data>
+  <data name="SkipTheGrindBuyThisLucisToolFromACalamitySalvagerForGil" xml:space="preserve">
+    <value>手間を省くなら、遺失物管理人からこのルキスツールを{0:N0}ギルで購入できます。</value>
+  </data>
+  <data name="CalamitySalvagerPurchaseJobSpecificGearPurchaseLv50ArmsAndToolsAlsoNeedsThisClassLevel50ClassQuest" xml:space="preserve">
+    <value>遺失物管理人 ＞ ジョブ専用装備の購入 ＞ Lv50の武器・道具の購入。このクラスのレベル50クラスクエストも必要です。</value>
+  </data>
+  <data name="TipOnceLucisToolIsDoneSalvagerSellsOtherCategoryLucisToolsForGilEach" xml:space="preserve">
+    <value>ヒント: このルキスツールが完成すると、遺失物管理人から他の{0}のルキスツールを各{1:N0}ギルで購入できます。</value>
+  </data>
+  <data name="MaterialsCountsJobToolAsFirstCategoryLucisThenBuyThisToolForGil" xml:space="preserve">
+    <value>素材ページでは、{0}の道具を最初の{1}のルキスツールとして数えます。その後は、遺失物管理人からこの道具を{2:N0}ギルで購入できます。最初の道具は素材ページで変更できます。</value>
+  </data>
+  <data name="EnableMogVaultOrLinkFfxivCollectInSetupToUpdateYourProgress" xml:space="preserve">
+    <value>進行状況を更新するには、MogVaultを有効にするか、セットアップでFFXIV Collectを連携してください。</value>
+  </data>
+  <data name="FollowGeroltsRelicRebornQuestForThisJob" xml:space="preserve">
+    <value>このジョブ用の、ゲロルトのレリック武器クエストを進めてください。</value>
+  </data>
+  <data name="TurnInWeaponMeldedWithMateria" xml:space="preserve">
+    <value>{0}に{1} × {2}を装着して納品してください。</value>
+  </data>
+  <data name="BuyOilForPoeticsFromAurianaThenHandItToGerolt" xml:space="preserve">
+    <value>モードゥナのオーリアナからアラガントームストーン:詩学15で{0}を購入し、ゲロルトに渡してください。</value>
+  </data>
+  <data name="ArtisanResplendentTooltip" xml:space="preserve">
+    <value>所持品の素材{0}から中間素材{0}を製作します（最大30個、条件による）。
+リンベスに中間素材を納品し、次の段階でもう一度押してください。</value>
+  </data>
+  <data name="ArtisanToolTooltip" xml:space="preserve">
+    <value>この段階のArtisan登録済みリスト（中間素材と納品用製作）を開始します。
+交換素材（スクリップ、軍票、ギル）は含まれません。先に購入してください。</value>
+  </data>
+  <data name="ArtisanPerJobTooltip" xml:space="preserve">
+    <value>このジョブの製作武器用にArtisan登録済みリストを開始します（中間素材を含む）。
+納品前にマテリアを自分で装着してください。</value>
+  </data>
+  <data name="ArtisanStepTooltip" xml:space="preserve">
+    <value>この段階の製作に使うArtisan登録済みリストを開始します。製作者クラスをまたいだ武器1個分の素材製作も含みます。
+交換素材は含まれません。先に購入してください。</value>
+  </data>
+  <data name="StepCompletionRow" xml:space="preserve">
+    <value>{0}. {1} ({2}/{3})</value>
+  </data>
+  <data name="TurnInSource" xml:space="preserve">
+    <value>納品</value>
+  </data>
+  <data name="StepNumber" xml:space="preserve">
+    <value>段階 {0}</value>
+  </data>
+  <data name="CrafterLower" xml:space="preserve">
+    <value>クラフター</value>
+  </data>
+  <data name="GathererLower" xml:space="preserve">
+    <value>ギャザラー</value>
+  </data>
+</root>

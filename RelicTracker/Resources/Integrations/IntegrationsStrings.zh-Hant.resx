@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NoArtisanPremadeListForThisStep" xml:space="preserve">
+    <value>Artisan 沒有此步驟的預設清單。</value>
+  </data>
+  <data name="ArtisanIsAlreadyCrafting" xml:space="preserve">
+    <value>Artisan 正在製作物品。</value>
+  </data>
+  <data name="ArtisanIsntReadyReloadOrUpdateItInXlplugins" xml:space="preserve">
+    <value>Artisan 尚未就緒。請重新載入，或在 /xlplugins 更新。</value>
+  </data>
+  <data name="ArtisanDidntStartTheListTryAgain" xml:space="preserve">
+    <value>Artisan 未能開始清單。請再試一次。</value>
+  </data>
+  <data name="GatherAndChillIsntLoadedOrIsTooOld" xml:space="preserve">
+    <value>Gather &amp; Chill 尚未載入或版本過舊。</value>
+  </data>
+  <data name="GatherAndChillDidntAcceptTheListTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill 未接受清單。請再試一次。</value>
+  </data>
+  <data name="GatherAndChillsTemporaryJobsArentAvailable" xml:space="preserve">
+    <value>Gather &amp; Chill 的暫存工作目前無法使用。</value>
+  </data>
+  <data name="GatherAndChillIsAlreadyGathering" xml:space="preserve">
+    <value>Gather &amp; Chill 正在採集。</value>
+  </data>
+  <data name="GatherAndChillHasNoGatheringRouteForThisItem" xml:space="preserve">
+    <value>Gather &amp; Chill 沒有此物品的採集路線。</value>
+  </data>
+  <data name="GatherAndChillIsntReadyLogInAndTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill 尚未就緒。請登入後再試一次。</value>
+  </data>
+  <data name="GatherAndChillDidntStartGatheringTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill 未能開始採集。請再試一次。</value>
+  </data>
+  <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
+    <value>目前沒有可停止的 RelicTracker 採集工作。</value>
+  </data>
+  <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
+    <value>Gather &amp; Chill 無法停止 RelicTracker 的工作。</value>
+  </data>
+  <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill 未能停止。請再試一次。</value>
+  </data>
+  <data name="EnableOrUpdateKnightshopperInXlpluginsToBuyMaterials" xml:space="preserve">
+    <value>請在 /xlplugins 啟用或更新 Knightshopper，以購買素材。</value>
+  </data>
+  <data name="KnightshopperDidntStartBuyingTryAgain" xml:space="preserve">
+    <value>Knightshopper 未能開始購買。請再試一次。</value>
+  </data>
+  <data name="BicolorGemstones" xml:space="preserve">
+    <value>雙色寶石</value>
+  </data>
+  <data name="HuntSeals" xml:space="preserve">
+    <value>狩獵徽章</value>
+  </data>
+  <data name="PvpCurrency" xml:space="preserve">
+    <value>PvP 貨幣</value>
+  </data>
+  <data name="Scrips" xml:space="preserve">
+    <value>票據</value>
+  </data>
+  <data name="Tomestones" xml:space="preserve">
+    <value>神典石</value>
+  </data>
+  <data name="SkybuildersScrips" xml:space="preserve">
+    <value>重建票據</value>
+  </data>
+  <data name="OccultCrescent" xml:space="preserve">
+    <value>Occult Crescent</value>
+  </data>
+  <data name="EnableOrUpdateKnightshopperInXlpluginsToSaveShoppingLists" xml:space="preserve">
+    <value>請在 /xlplugins 啟用或更新 Knightshopper，以儲存購物清單。</value>
+  </data>
+  <data name="KnightshopperCouldNotSaveYourListReloadOrUpdateInXlplugins" xml:space="preserve">
+    <value>Knightshopper 無法儲存清單。請在 /xlplugins 重新載入或更新 Knightshopper。</value>
+  </data>
+  <data name="ShoppingListSavedOpenKnightshopperAndSelectXUnderY" xml:space="preserve">
+    <value>購物清單已儲存。請開啟 Knightshopper，並在「{1}」下選取「{0}」。</value>
+  </data>
+  <data name="InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker" xml:space="preserve">
+    <value>請在 Knightshopper 設定中開啟 IPC，啟用兩項購買選項，並將 RelicTracker 加入允許的插件。</value>
+  </data>
+  <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
+    <value>Knightshopper 無法儲存清單。請再試一次。</value>
+  </data>
+  <data name="KnightshopperCouldNotSaveTheListTryAgainAfterReopening" xml:space="preserve">
+    <value>Knightshopper 無法儲存清單。請重新開啟 Knightshopper 後再試一次。</value>
+  </data>
+  <data name="KnightshopperIsAlreadyBusy" xml:space="preserve">
+    <value>Knightshopper 目前正在處理其他工作。</value>
+  </data>
+  <data name="KnightshopperCantBuyOneOfTheseItemsWithThisCurrency" xml:space="preserve">
+    <value>Knightshopper 無法使用此貨幣購買其中一項物品。</value>
+  </data>
+  <data name="NotLoggedIn" xml:space="preserve">
+    <value>尚未登入。</value>
+  </data>
+  <data name="NothingToBuy" xml:space="preserve">
+    <value>沒有要購買的物品。</value>
+  </data>
+  <data name="KnightshopperIsntReadyYetTryAgainInAMoment" xml:space="preserve">
+    <value>Knightshopper 尚未就緒。請稍後再試。</value>
+  </data>
+  <data name="KnightshopperDidNotStartTryAgain" xml:space="preserve">
+    <value>Knightshopper 未能開始。請再試一次。</value>
+  </data>
+  <data name="ReasonAndText" xml:space="preserve">
+    <value>{0}&#xA;{1}</value>
+  </data>
+  <data name="UnexpectedResponseFormatFromFfxivCollect" xml:space="preserve">
+    <value>FFXIV Collect 回應格式不正確。</value>
+  </data>
+  <data name="FfxivCollectSentRelicDataRelicTrackerCouldntReadTryRecheckLater" xml:space="preserve">
+    <value>FFXIV Collect 傳來的遺物資料無法由 RelicTracker 讀取。請稍後再試。</value>
+  </data>
+  <data name="CharacterNotFoundOnFfxivCollect" xml:space="preserve">
+    <value>在 FFXIV Collect 找不到角色。</value>
+  </data>
+  <data name="CharacterOrRelicCollectionIsPrivateOnFfxivCollect" xml:space="preserve">
+    <value>該角色或遺物收藏在 FFXIV Collect 設為私人。</value>
+  </data>
+  <data name="FfxivCollectRequestFailedX" xml:space="preserve">
+    <value>FFXIV Collect 要求失敗（{0}）。</value>
+  </data>
+  <data name="EnterYourFfxivCollectCharacterId" xml:space="preserve">
+    <value>輸入你的 FFXIV Collect 角色 ID。</value>
+  </data>
+  <data name="FetchingFromFfxivCollect" xml:space="preserve">
+    <value>正在從 FFXIV Collect 取得資料…</value>
+  </data>
+  <data name="FfxivCollectTimedOutMogVaultProgressStillWorksPressRecheckLater" xml:space="preserve">
+    <value>FFXIV Collect 逾時。MogVault 的物品進度仍可正常使用，請稍後按「重新檢查」。</value>
+  </data>
+  <data name="CouldNotReachFfxivCollectMogVaultProgressStillWorks" xml:space="preserve">
+    <value>無法連線至 FFXIV Collect。MogVault 的物品進度仍可正常使用。</value>
+  </data>
+</root>

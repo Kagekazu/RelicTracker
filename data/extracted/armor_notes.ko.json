@@ -1,0 +1,60 @@
+{
+  "Eureka Job Armor": {
+    "Protean Crystal": "에우레카 아네모스의 게롤트에게서 얻습니다."
+  },
+  "Eureka Anemos Armor": {
+    "Anemos Crystal": "에우레카 방어구의 마지막 단계: 염색 가능, 마테리아 슬롯 5개."
+  },
+  "Elemental Armor +1": {
+    "Hydatos Crystal": "몸통과 다리는 다른 부위보다 비용이 더 듭니다."
+  },
+  "Elemental Armor +2": {
+    "Eureka Fragment": "몸통과 다리는 다른 부위보다 비용이 더 듭니다."
+  },
+  "Bozjan Armor": {
+    "Bozjan Coin": "남부 보즈야 전선의 Resistance Supplier에게서 구매합니다. 몸통과 다리는 비용이 더 듭니다."
+  },
+  "Augmented Bozjan Armor": {
+    "Bozjan Runner's Secrets (Head Gear)": "같은 부위의 보즈야 장비도 필요합니다. 남부 보즈야 전선에서 Bozjan Coin 500개로 구매하거나 카스트룸 라쿠스리토레에서 얻으세요.",
+    "Bozjan Runner's Secrets (Body Gear)": "같은 부위의 보즈야 장비도 필요합니다. 남부 보즈야 전선에서 Bozjan Coin 999개로 구매하거나 카스트룸 라쿠스리토레에서 얻으세요.",
+    "Bozjan Runner's Secrets (Hand Gear)": "같은 부위의 보즈야 장비도 필요합니다. 남부 보즈야 전선에서 Bozjan Coin 500개로 구매하거나 카스트룸 라쿠스리토레에서 얻으세요.",
+    "Bozjan Runner's Secrets (Leg Gear)": "같은 부위의 보즈야 장비도 필요합니다. 남부 보즈야 전선에서 Bozjan Coin 999개로 구매하거나 카스트룸 라쿠스리토레에서 얻으세요.",
+    "Bozjan Runner's Secrets (Foot Gear)": "같은 부위의 보즈야 장비도 필요합니다. 남부 보즈야 전선에서 Bozjan Coin 500개로 구매하거나 카스트룸 라쿠스리토레에서 얻으세요."
+  },
+  "Law's Order": {
+    "Bozjan Gold Coin": "강고시에서 구매합니다. Bozjan Gold Coin 1개 = Bozjan Silver Coin 100개. 몸통과 다리는 비용이 더 듭니다."
+  },
+  "Augmented Law's Order": {
+    "Runner's Plating (Head Gear)": "Plating 10개를 머리 방어구용 Orderly Runner's Secrets로 교환합니다. Plating은 군힐드 사원(영웅)에서 나옵니다. 강화에는 같은 부위의 로즈 오더 장비와 보강 보즈야 장비도 필요합니다.",
+    "Runner's Plating (Body Gear)": "Plating 10개를 몸통 방어구용 Orderly Runner's Secrets로 교환합니다. Plating은 군힐드 사원(영웅)에서 나옵니다.",
+    "Runner's Plating (Hand Gear)": "Plating 10개를 손 방어구용 Orderly Runner's Secrets로 교환합니다. Plating은 군힐드 사원(영웅)에서 나옵니다.",
+    "Runner's Plating (Leg Gear)": "Plating 10개를 다리 방어구용 Orderly Runner's Secrets로 교환합니다. Plating은 군힐드 사원(영웅)에서 나옵니다.",
+    "Runner's Plating (Foot Gear)": "Plating 10개를 발 방어구용 Orderly Runner's Secrets로 교환합니다. Plating은 군힐드 사원(영웅)에서 나옵니다."
+  },
+  "Blade's Armor": {
+    "Bozjan Platinum Coin": "자트노르 고원에서 얻습니다. Bozjan Platinum Coin 1개 = Bozjan Mythril Coin 100개. 세이브 더 퀸 효과가 없는 별도의 세트입니다. 몸통과 다리는 비용이 더 듭니다."
+  },
+  "Arcanaut's Armor": {
+    "Enlightenment Silver Piece": "Occult Crescent의 South Horn에서 얻습니다."
+  },
+  "Arcanaut's Armor +1": {
+    "Aetherspun Silver": "기본 장비가 필요합니다. Aetherspun Silver는 Enlightenment Silver Piece 약 1,200개입니다.",
+    "Aetherial Fixative": "Aetherial Fixative는 Enlightenment Gold Piece 약 1,600개입니다."
+  },
+  "Arcanaut's Armor +2": {
+    "Aetherspun Gold": "+1 장비가 필요합니다. Aetherspun Gold는 보물상자에서 나옵니다.",
+    "X-Fixative": "X-Fixative 1개당 Sanguinite 10개가 듭니다."
+  },
+  "Phantom Vision": {
+    "Enlightenment Silver Obol": "Occult Crescent의 North Horn에서 얻습니다."
+  },
+  "Phantom Vision +1": {
+    "Final Final Fixative": "기본 장비가 필요합니다. 또는 같은 부위의 Arcanaut's +1 장비를 재료 없이 교환하세요. Fixative는 North Horn 화폐, 보물상자, Forked Tower: Magic에서 얻습니다."
+  },
+  "Phantom Vision +2": {
+    "Final Final Fixative": "+1 장비가 필요합니다. 또는 같은 부위의 Arcanaut's +2 장비를 재료 없이 교환하세요."
+  },
+  "Phantom Vision +3": {
+    "Final Final Fixative": "+2 장비가 필요합니다."
+  }
+}

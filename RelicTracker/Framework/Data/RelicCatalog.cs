@@ -36,7 +36,7 @@ public sealed class RelicLine
     public int TypeOrder { get; set; }
 
     public string StepName(int tierIndex) =>
-        tierIndex >= 0 && tierIndex < Steps.Count ? Steps[tierIndex] : $"Step {tierIndex + 1}";
+        tierIndex >= 0 && tierIndex < Steps.Count ? Steps[tierIndex] : Resources.Loc.Format(Resources.Relics.RelicsStrings.StepNumber, tierIndex + 1);
 
     // Baldesion Arsenal upgrade: same as Eureka outside Eureka zones, and not a new relic for achievements.
     [JsonIgnore]
@@ -186,9 +186,9 @@ public sealed class RelicCatalog
     public IEnumerable<ArmorLine> ArmorLinesFor(string expansionId) =>
         ArmorLines.Where(line => string.Equals(line.Expansion, expansionId, StringComparison.Ordinal));
 
-    public string? StepChecklist(string series, string step) =>
+    public string? StepChecklist(string series, string step, bool english = false) =>
         stepChecklists.TryGetValue(series, out var steps) && steps.TryGetValue(step, out var checklist)
-            ? checklist
+            ? english ? checklist : Resources.DataText.Get("relic_checklists", checklist, series, step)
             : null;
 
     public string? StepNote(string collectType, string stepName)
@@ -200,10 +200,12 @@ public sealed class RelicCatalog
 
         if (byStep.TryGetValue(stepName, out var note) && !string.IsNullOrWhiteSpace(note))
         {
-            return note;
+            return Resources.DataText.Get("relic_step_notes", note, collectType, stepName);
         }
 
-        return byStep.TryGetValue("_line", out var lineNote) && !string.IsNullOrWhiteSpace(lineNote) ? lineNote : null;
+        return byStep.TryGetValue("_line", out var lineNote) && !string.IsNullOrWhiteSpace(lineNote)
+            ? Resources.DataText.Get("relic_step_notes", lineNote, collectType, "_line")
+            : null;
     }
 
     public void LinkCosmicStages()

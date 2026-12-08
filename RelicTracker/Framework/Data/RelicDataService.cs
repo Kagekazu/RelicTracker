@@ -1,4 +1,6 @@
 using System.Globalization;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Materials;
 
 namespace RelicTracker.Framework;
 
@@ -83,12 +85,12 @@ public static class MaterialObtain
         var hasVia = !string.IsNullOrWhiteSpace(via);
         return obtain switch
         {
-            "buy" => hasVia ? $"Buy · {via}" : "Buy",
-            "craft" => "Craft",
-            "gather" => hasVia ? $"Gather · {via}" : "Gather",
-            "fish" => "Fish",
-            "trade" => hasVia ? $"Trade {via}" : "Trade",
-            "content" => "Content drop",
+            "buy" => hasVia ? Loc.Format(MaterialsStrings.BuyVia, GameText.Name(via)) : MaterialsStrings.Buy,
+            "craft" => MaterialsStrings.Craft,
+            "gather" => hasVia ? Loc.Format(MaterialsStrings.GatherVia, GameText.Name(via)) : MaterialsStrings.Gather,
+            "fish" => MaterialsStrings.Fish,
+            "trade" => hasVia ? Loc.Format(MaterialsStrings.TradeVia, GameText.Name(via)) : MaterialsStrings.Trade,
+            "content" => MaterialsStrings.ContentDrop,
             _ => string.Empty,
         };
     }

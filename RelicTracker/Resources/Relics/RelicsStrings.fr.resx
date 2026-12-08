@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="NoUpgradesAvailable" xml:space="preserve">
+    <value>Aucune amélioration disponible.</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="NextUpgrade" xml:space="preserve">
+    <value>Amélioration suivante</value>
+  </data>
+  <data name="LaterUpgrade" xml:space="preserve">
+    <value>Amélioration ultérieure</value>
+  </data>
+  <data name="StepAndJob" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="UpgradeComplete" xml:space="preserve">
+    <value>Amélioration terminée</value>
+  </data>
+  <data name="MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter" xml:space="preserve">
+    <value>MogVault est désactivé. Seuls les objets de ce personnage sont comptés.</value>
+  </data>
+  <data name="UnlockOnce" xml:space="preserve">
+    <value>Débloquer une fois</value>
+  </data>
+  <data name="GetMaterials" xml:space="preserve">
+    <value>Obtenir les matériaux</value>
+  </data>
+  <data name="MaterialsReady" xml:space="preserve">
+    <value>Matériaux prêts</value>
+  </data>
+  <data name="TurnIn" xml:space="preserve">
+    <value>Remettre</value>
+  </data>
+  <data name="Arcanite" xml:space="preserve">
+    <value>Lunulite</value>
+  </data>
+  <data name="BringItemToDodokkuli" xml:space="preserve">
+    <value>Apportez {0} à Dodokkuli, à la Ville fantôme.</value>
+  </data>
+  <data name="BringItemAndWeaponToDodokkuli" xml:space="preserve">
+    <value>Apportez {0} et votre arme {1} à Dodokkuli, à la Ville fantôme.</value>
+  </data>
+  <data name="ThePreviousUpgradeIsStillIncomplete" xml:space="preserve">
+    <value>L'amélioration précédente n'est pas encore terminée.</value>
+  </data>
+  <data name="CountNeeded" xml:space="preserve">
+    <value>{0:N0} requis</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Prêt</value>
+  </data>
+  <data name="InBags" xml:space="preserve">
+    <value>Dans les sacs</value>
+  </data>
+  <data name="CountLeft" xml:space="preserve">
+    <value>{0:N0} restants</value>
+  </data>
+  <data name="Precraft" xml:space="preserve">
+    <value>Fabrication intermédiaire</value>
+  </data>
+  <data name="Scrips" xml:space="preserve">
+    <value>Assignats</value>
+  </data>
+  <data name="NeedHave" xml:space="preserve">
+    <value>Requis {0:N0} · Possédés {1:N0}</value>
+  </data>
+  <data name="NeedInventoryCountUnavailable" xml:space="preserve">
+    <value>Requis {0:N0} · Quantité en inventaire indisponible</value>
+  </data>
+  <data name="CoveredByQuestRewards" xml:space="preserve">
+    <value>Couvert par les récompenses de quête {0:N0}</value>
+  </data>
+  <data name="NoArmorSetsAvailable" xml:space="preserve">
+    <value>Aucun ensemble d'armure disponible.</value>
+  </data>
+  <data name="AllJobs" xml:space="preserve">
+    <value>Tous les jobs</value>
+  </data>
+  <data name="AllRoles" xml:space="preserve">
+    <value>Tous les rôles</value>
+  </data>
+  <data name="ShowOwned" xml:space="preserve">
+    <value>Afficher les possédées</value>
+  </data>
+  <data name="OwnedTotalNext" xml:space="preserve">
+    <value>{0}/{1} · Suivant</value>
+  </data>
+  <data name="OwnedTotalPieces" xml:space="preserve">
+    <value>{0}/{1} pièces</value>
+  </data>
+  <data name="EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn" xml:space="preserve">
+    <value>Activez MogVault ou liez FFXIV Collect dans la configuration pour voir les pièces que vous possédez.</value>
+  </data>
+  <data name="Pieces" xml:space="preserve">
+    <value>Pièces</value>
+  </data>
+  <data name="MissingPieces" xml:space="preserve">
+    <value>Pièces manquantes</value>
+  </data>
+  <data name="SetNumber" xml:space="preserve">
+    <value>Ensemble {0}</value>
+  </data>
+  <data name="Owned" xml:space="preserve">
+    <value>Possédée</value>
+  </data>
+  <data name="Missing" xml:space="preserve">
+    <value>Manquante</value>
+  </data>
+  <data name="TheMatchingArcanautsPiece" xml:space="preserve">
+    <value>la pièce de naufragé du croissant correspondante</value>
+  </data>
+  <data name="OrExchangeItemAtTheNorthHornArmorer" xml:space="preserve">
+    <value>Ou échangez {0} auprès de l'armurier de l'île de Lunule septentrionale.</value>
+  </data>
+  <data name="EveryPieceInThisSelectionIsOwned" xml:space="preserve">
+    <value>Vous possédez toutes les pièces de cette sélection.</value>
+  </data>
+  <data name="QuestDetails" xml:space="preserve">
+    <value>Détails de la quête</value>
+  </data>
+  <data name="Fending" xml:space="preserve">
+    <value>Protecteur</value>
+  </data>
+  <data name="Maiming" xml:space="preserve">
+    <value>Abatteur</value>
+  </data>
+  <data name="Striking" xml:space="preserve">
+    <value>Agresseur</value>
+  </data>
+  <data name="Aiming" xml:space="preserve">
+    <value>Pisteur</value>
+  </data>
+  <data name="Scouting" xml:space="preserve">
+    <value>Éclaireur</value>
+  </data>
+  <data name="Healing" xml:space="preserve">
+    <value>Soigneur</value>
+  </data>
+  <data name="Casting" xml:space="preserve">
+    <value>Incantateur</value>
+  </data>
+  <data name="AllRelics" xml:space="preserve">
+    <value>‹ Toutes les reliques</value>
+  </data>
+  <data name="UpgradePath" xml:space="preserve">
+    <value>Parcours d'amélioration</value>
+  </data>
+  <data name="NoRelicLinesAvailable" xml:space="preserve">
+    <value>Aucune série de reliques disponible.</value>
+  </data>
+  <data name="Job" xml:space="preserve">
+    <value>Job</value>
+  </data>
+  <data name="SavedProgress" xml:space="preserve">
+    <value>Progression enregistrée</value>
+  </data>
+  <data name="CompletedTotalJobs" xml:space="preserve">
+    <value>{0}/{1} jobs</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>Synchronisation…</value>
+  </data>
+  <data name="AllJobsSeries" xml:space="preserve">
+    <value>Tous les jobs · {0}</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>Étape</value>
+  </data>
+  <data name="WhatToDo" xml:space="preserve">
+    <value>Que faire</value>
+  </data>
+  <data name="CraftWithArtisan" xml:space="preserve">
+    <value>Fabriquer avec Artisan</value>
+  </data>
+  <data name="CraftComponentWithArtisan" xml:space="preserve">
+    <value>Fabriquer le composant {0} avec Artisan</value>
+  </data>
+  <data name="ArtisanDidntStartTheList" xml:space="preserve">
+    <value>Artisan n'a pas lancé la liste.</value>
+  </data>
+  <data name="PrefarmedQuestRewards" xml:space="preserve">
+    <value>Récompenses de quête déjà obtenues ({0}/{1} dans l'inventaire)</value>
+  </data>
+  <data name="OwningTheseCreditsTheirTurnInMaterialsBelowForOneUpgrade" xml:space="preserve">
+    <value>Les posséder déduit leurs matériaux à remettre ci-dessous (pour une amélioration).</value>
+  </data>
+  <data name="SkipTheGrindBuyThisLucisToolFromACalamitySalvagerForGil" xml:space="preserve">
+    <value>Évitez le farm : achetez cet outil lucis à un consigneur pour {0:N0} gils.</value>
+  </data>
+  <data name="CalamitySalvagerPurchaseJobSpecificGearPurchaseLv50ArmsAndToolsAlsoNeedsThisClassLevel50ClassQuest" xml:space="preserve">
+    <value>Consigneur &gt; équipement de job &gt; armes et outils Nv 50. Nécessite aussi la quête de classe de niveau 50 de cette classe.</value>
+  </data>
+  <data name="TipOnceLucisToolIsDoneSalvagerSellsOtherCategoryLucisToolsForGilEach" xml:space="preserve">
+    <value>Astuce : une fois cet outil lucis terminé, un consigneur vend les autres outils lucis de {0} pour {1:N0} gils chacun.</value>
+  </data>
+  <data name="MaterialsCountsJobToolAsFirstCategoryLucisThenBuyThisToolForGil" xml:space="preserve">
+    <value>Matériaux compte l'outil de {0} comme votre premier outil lucis de {1}. Ensuite, achetez cet outil à un consigneur pour {2:N0} gils. Vous pouvez changer votre premier outil dans Matériaux.</value>
+  </data>
+  <data name="EnableMogVaultOrLinkFfxivCollectInSetupToUpdateYourProgress" xml:space="preserve">
+    <value>Activez MogVault ou liez FFXIV Collect dans la configuration pour mettre à jour votre progression.</value>
+  </data>
+  <data name="FollowGeroltsRelicRebornQuestForThisJob" xml:space="preserve">
+    <value>Suivez la quête de restauration de relique de Gerolt pour ce job.</value>
+  </data>
+  <data name="TurnInWeaponMeldedWithMateria" xml:space="preserve">
+    <value>Remettez {0} (sertissage : {1} × {2}).</value>
+  </data>
+  <data name="BuyOilForPoeticsFromAurianaThenHandItToGerolt" xml:space="preserve">
+    <value>Achetez {0} pour 15 mémoquartz allagois poétiques auprès d'Auriana à Mor Dhona, puis remettez-la à Gerolt.</value>
+  </data>
+  <data name="ArtisanResplendentTooltip" xml:space="preserve">
+    <value>Fabrique le composant {0} à partir du matériau {0} dans vos sacs (jusqu'à 30, au mieux).
+Remettez les composants à Limbeth, puis cliquez à nouveau pour le niveau suivant.</value>
+  </data>
+  <data name="ArtisanToolTooltip" xml:space="preserve">
+    <value>Lance la liste Artisan prédéfinie de cette étape (fabrications intermédiaires et objets à remettre).
+Les matériaux vendus par les marchands (assignats, sceaux de compagnie, gils) ne sont pas inclus - achetez-les d'abord.</value>
+  </data>
+  <data name="ArtisanPerJobTooltip" xml:space="preserve">
+    <value>Lance la liste Artisan prédéfinie pour l'arme fabriquée de ce job, fabrications intermédiaires comprises.
+Sertissez vous-même la matéria avant de la remettre.</value>
+  </data>
+  <data name="ArtisanStepTooltip" xml:space="preserve">
+    <value>Lance la liste Artisan prédéfinie des fabrications de cette étape - de quoi faire une arme, toutes classes d'artisan confondues, fabrications intermédiaires comprises.
+Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord.</value>
+  </data>
+  <data name="StepCompletionRow" xml:space="preserve">
+    <value>{0}. {1} ({2}/{3})</value>
+  </data>
+  <data name="TurnInSource" xml:space="preserve">
+    <value>À remettre</value>
+  </data>
+  <data name="StepNumber" xml:space="preserve">
+    <value>Étape {0}</value>
+  </data>
+  <data name="CrafterLower" xml:space="preserve">
+    <value>artisan</value>
+  </data>
+  <data name="GathererLower" xml:space="preserve">
+    <value>récolteur</value>
+  </data>
+</root>

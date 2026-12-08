@@ -7,6 +7,7 @@
 
     <PropertyGroup>
         <LangVersion>preview</LangVersion>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     </PropertyGroup>
 
     <PropertyGroup Condition="'$(Configuration)' == 'Debug' Or '$(CI)' == 'true'">
@@ -59,6 +60,84 @@
         <None Include="..\data\extracted\tool_extra_materials.json" Link="Data\tool_extra_materials.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
+        <None Include="..\data\extracted\relic_step_notes.*.json;..\data\extracted\armor_notes.*.json;..\data\extracted\material_sources.*.json;..\data\relic_checklists.*.json" Link="Data\%(Filename)%(Extension)">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Update="Resources\Integrations\IntegrationsStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>IntegrationsStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Integrations\IntegrationsStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>IntegrationsStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Materials\MaterialsStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>MaterialsStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Materials\MaterialsStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>MaterialsStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Names\NamesStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>NamesStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Names\NamesStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>NamesStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Overview\OverviewStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>OverviewStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Overview\OverviewStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>OverviewStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Relics\RelicsStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>RelicsStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Relics\RelicsStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>RelicsStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Setup\SetupStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>SetupStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Setup\SetupStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>SetupStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Shared\SharedStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>SharedStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Shared\SharedStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>SharedStrings.resx</DependentUpon>
+        </Compile>
+        <EmbeddedResource Update="Resources\Ultimates\UltimatesStrings.resx">
+            <Generator>ResXFileCodeGenerator</Generator>
+            <LastGenOutput>UltimatesStrings.Designer.cs</LastGenOutput>
+        </EmbeddedResource>
+        <Compile Update="Resources\Ultimates\UltimatesStrings.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>UltimatesStrings.resx</DependentUpon>
+        </Compile>
     </ItemGroup>
 
     <Target Name="RelicTrackerClearPackagerReadOnly"

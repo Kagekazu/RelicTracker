@@ -1,5 +1,7 @@
 using Dalamud.Plugin.Ipc;
 using ECommons.Reflection;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.IPC;
 
@@ -132,7 +134,7 @@ internal static class KnightshopperIpc
     {
         if (!IsReady || _startItems == null)
         {
-            message = "Enable or update Knightshopper in /xlplugins to buy materials.";
+            message = IntegrationsStrings.EnableOrUpdateKnightshopperInXlpluginsToBuyMaterials;
             return false;
         }
 
@@ -154,7 +156,7 @@ internal static class KnightshopperIpc
         catch (Exception ex)
         {
             Svc.Log.Warning(ex, "[RelicTracker] Knightshopper.Purchase.StartItems failed.");
-            message = "Knightshopper didn't start buying. Try again.";
+            message = IntegrationsStrings.KnightshopperDidntStartBuyingTryAgain;
             return false;
         }
     }
@@ -224,13 +226,13 @@ internal static class KnightshopperIpc
 
     public static string CurrencyLabel(KnightshopperCurrency currency) => currency switch
     {
-        KnightshopperCurrency.BicolorGemstone => "Bicolor Gemstones",
-        KnightshopperCurrency.Hunt => "Hunt seals",
-        KnightshopperCurrency.PVP => "PvP currency",
-        KnightshopperCurrency.Scrip => "Scrips",
-        KnightshopperCurrency.Tomestone => "Tomestones",
-        KnightshopperCurrency.Firmament => "Skybuilders' Scrips",
-        KnightshopperCurrency.OccultCrescent => "Occult Crescent",
+        KnightshopperCurrency.BicolorGemstone => IntegrationsStrings.BicolorGemstones,
+        KnightshopperCurrency.Hunt => IntegrationsStrings.HuntSeals,
+        KnightshopperCurrency.PVP => IntegrationsStrings.PvpCurrency,
+        KnightshopperCurrency.Scrip => IntegrationsStrings.Scrips,
+        KnightshopperCurrency.Tomestone => IntegrationsStrings.Tomestones,
+        KnightshopperCurrency.Firmament => IntegrationsStrings.SkybuildersScrips,
+        KnightshopperCurrency.OccultCrescent => IntegrationsStrings.OccultCrescent,
         _ => currency.ToString(),
     };
 
@@ -241,35 +243,35 @@ internal static class KnightshopperIpc
         {
             if (!IsReady)
             {
-                return (false, "Enable or update Knightshopper in /xlplugins to save shopping lists.");
+                return (false, IntegrationsStrings.EnableOrUpdateKnightshopperInXlpluginsToSaveShoppingLists);
             }
 
             _syncList ??= Svc.PluginInterface.GetIpcSubscriber<int, string, (uint ItemId, uint Quantity)[], (int Result, Guid ListId, string Message)>(
                 "Knightshopper.List.SyncShoppingList");
             if (!_syncList.HasFunction)
             {
-                return (false, "Knightshopper could not save your list. Reload or update Knightshopper in /xlplugins.");
+                return (false, IntegrationsStrings.KnightshopperCouldNotSaveYourListReloadOrUpdateInXlplugins);
             }
 
             var response = _syncList.InvokeFunc((int)currency, name, items);
             if (response.Result == 0)
             {
-                return (true, $"Shopping list saved. Open Knightshopper and select {name} under {CurrencyLabel(currency)}.");
+                return (true, Loc.Format(IntegrationsStrings.ShoppingListSavedOpenKnightshopperAndSelectXUnderY, name, CurrencyLabel(currency)));
             }
 
             if (response.Result == 6)
             {
-                return (false, "In Knightshopper Settings, open IPC, turn on both purchase options, and add RelicTracker to the allowed plugins.");
+                return (false, IntegrationsStrings.InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker);
             }
 
             return (false, string.IsNullOrWhiteSpace(response.Message)
-                ? "Knightshopper could not save the list. Try again."
+                ? IntegrationsStrings.KnightshopperCouldNotSaveTheListTryAgain
                 : response.Message);
         }
         catch (Exception ex)
         {
             Svc.Log.Warning(ex, "[RelicTracker] Knightshopper.List.SyncShoppingList failed.");
-            return (false, "Knightshopper could not save the list. Try again after reopening Knightshopper.");
+            return (false, IntegrationsStrings.KnightshopperCouldNotSaveTheListTryAgainAfterReopening);
         }
     }
 
@@ -277,17 +279,17 @@ internal static class KnightshopperIpc
     {
         var reason = result switch
         {
-            KnightshopperStartResult.Busy => "Knightshopper is already busy.",
+            KnightshopperStartResult.Busy => IntegrationsStrings.KnightshopperIsAlreadyBusy,
             KnightshopperStartResult.NotAllowed =>
-                "In Knightshopper Settings, open IPC, turn on both purchase options, and add RelicTracker to the allowed plugins.",
-            KnightshopperStartResult.ItemUnavailable => "Knightshopper can't buy one of these items with this currency.",
-            KnightshopperStartResult.NotLoggedIn => "Not logged in.",
-            KnightshopperStartResult.EmptyList => "Nothing to buy.",
-            KnightshopperStartResult.NotReady => "Knightshopper isn't ready yet. Try again in a moment.",
-            _ => "Knightshopper did not start. Try again.",
+                IntegrationsStrings.InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker,
+            KnightshopperStartResult.ItemUnavailable => IntegrationsStrings.KnightshopperCantBuyOneOfTheseItemsWithThisCurrency,
+            KnightshopperStartResult.NotLoggedIn => IntegrationsStrings.NotLoggedIn,
+            KnightshopperStartResult.EmptyList => IntegrationsStrings.NothingToBuy,
+            KnightshopperStartResult.NotReady => IntegrationsStrings.KnightshopperIsntReadyYetTryAgainInAMoment,
+            _ => IntegrationsStrings.KnightshopperDidNotStartTryAgain,
         };
 
-        return string.IsNullOrWhiteSpace(text) ? reason : $"{reason}\n{text}";
+        return string.IsNullOrWhiteSpace(text) ? reason : Loc.Format(IntegrationsStrings.ReasonAndText, reason, text);
     }
 
     private static bool HasRequiredApi()

@@ -3,6 +3,8 @@ using Dalamud.Game.Inventory;
 using Dalamud.Game.Text.SeStringHandling;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Shared;
 
 namespace RelicTracker;
 
@@ -15,13 +17,17 @@ public enum RelicTrackerDestinationTab
 public sealed record RelicItemTarget(
     RelicTrackerDestinationTab Tab,
     string ExpansionId,
-    string MenuLabel,
     string? CollectType = null,
     string? Job = null,
     string? Search = null,
     string? ArmorSet = null,
     int ArmorTier = -1,
-    int ArmorPiece = -1);
+    int ArmorPiece = -1)
+{
+    public string MenuLabel => Tab == RelicTrackerDestinationTab.Tracker
+        ? Loc.Format(SharedStrings.OpenMaterialsX, GameText.Expansion(ExpansionId))
+        : Loc.Format(SharedStrings.OpenRelicX, GameText.Name(CollectType));
+}
 
 public sealed class RelicItemNavigationIndex
 {
@@ -71,7 +77,6 @@ public sealed class RelicItemNavigationIndex
                 var target = new RelicItemTarget(
                     RelicTrackerDestinationTab.Tracker,
                     expansionId,
-                    $"Open Materials - {ExpansionNames.LongName(expansionId)}",
                     Search: material);
                 foreach (uint itemId in row.MaterialIds)
                 {
@@ -93,7 +98,6 @@ public sealed class RelicItemNavigationIndex
                 Add(cost.CurrencyId, new RelicItemTarget(
                     RelicTrackerDestinationTab.Tracker,
                     expansionId,
-                    $"Open Materials - {ExpansionNames.LongName(expansionId)}",
                     Search: cost.Currency));
             }
         }
@@ -103,7 +107,6 @@ public sealed class RelicItemNavigationIndex
     {
         foreach (ArmorLine line in catalog.ArmorLines)
         {
-            var label = $"Open Relic - {line.LineName}";
             foreach (ArmorSet set in line.Sets)
             {
                 for (int tierIndex = 0; tierIndex < set.Tiers.Count; tierIndex++)
@@ -114,7 +117,6 @@ public sealed class RelicItemNavigationIndex
                         Add(pieceIds[piece], new RelicItemTarget(
                             RelicTrackerDestinationTab.Relic,
                             line.Expansion,
-                            label,
                             CollectType: line.LineName,
                             ArmorSet: set.Name,
                             ArmorTier: tierIndex,
@@ -157,7 +159,6 @@ public sealed class RelicItemNavigationIndex
             new RelicItemTarget(
                 RelicTrackerDestinationTab.Relic,
                 line.Expansion,
-                $"Open Relic - {line.CollectType}",
                 CollectType: line.CollectType,
                 Job: job),
             preferRelic: true);

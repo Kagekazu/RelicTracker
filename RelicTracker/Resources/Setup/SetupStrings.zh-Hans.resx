@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="SetDalamudLanguageToX" xml:space="preserve">
+    <value>将 Dalamud 的语言设为 {0}（或选择“自动”）以显示这些字符。</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>背包</value>
+  </data>
+  <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
+    <value>统计背包、雇员、投影台和军械库中的遗器与材料。</value>
+  </data>
+  <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
+    <value>请等待 {0} 加载完成，或在 /xlplugins 中更新。</value>
+  </data>
+  <data name="OptionalProgressSource" xml:space="preserve">
+    <value>可选进度来源</value>
+  </data>
+  <data name="OptionalHelpers" xml:space="preserve">
+    <value>可选辅助插件</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="HidePhyseosEurekaWeapons" xml:space="preserve">
+    <value>隐藏菲西斯（优雷卡兵装）</value>
+  </data>
+  <data name="PhyseosTooltip" xml:space="preserve">
+    <value>菲西斯是优雷卡之后、在巴尔德西昂兵武塔进行的升级。在优雷卡之外，外观和属性相同，且成就不会将其计作新的遗器。启用后，“全部遗器”、升级页面和材料页面中的优雷卡进度都会视为已完成。</value>
+  </data>
+  <data name="ClearOldManualMarks" xml:space="preserve">
+    <value>清除旧版手动标记（{0}）</value>
+  </data>
+  <data name="ManualMarksTooltip" xml:space="preserve">
+    <value>你在旧版本中手动勾选的步骤和防具部件仍会计为已完成。&#xA;按住 Ctrl 并点击可为此角色移除这些标记。你拥有的物品仍会计入。</value>
+  </data>
+  <data name="FfxivCollect" xml:space="preserve">
+    <value>FFXIV Collect</value>
+  </data>
+  <data name="Linked" xml:space="preserve">
+    <value>已关联</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="FfxivCollectDescription" xml:space="preserve">
+    <value>MogVault 可统计你仍持有的遗器，其余大多数进度可通过成就确认。如果你已不再持有某些黄道武器、卢克斯工具、究极神兵武器或遗器防具，可关联个人资料。</value>
+  </data>
+  <data name="CharacterId" xml:space="preserve">
+    <value>角色 ID</value>
+  </data>
+  <data name="SaveId" xml:space="preserve">
+    <value>保存 ID</value>
+  </data>
+  <data name="LogInFirstFfxivCollectLinkPerCharacter" xml:space="preserve">
+    <value>请先登录：FFXIV Collect 链接按角色分别保存。</value>
+  </data>
+  <data name="Recheck" xml:space="preserve">
+    <value>重新检查</value>
+  </data>
+  <data name="OpenProfile" xml:space="preserve">
+    <value>打开个人资料</value>
+  </data>
+  <data name="CharacterIdNumberInProfileLink" xml:space="preserve">
+    <value>角色 ID 是 ffxivcollect.com 个人资料链接末尾的数字。</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>正在加载…</value>
+  </data>
+  <data name="RelicsFoundUpdated" xml:space="preserve">
+    <value>找到 {0} 件遗器 · 更新于 {1:t}</value>
+  </data>
+  <data name="FindCharacterIdUnlink" xml:space="preserve">
+    <value>查看公开个人资料时，可在 ffxivcollect.com 的网址中找到角色 ID，例如 ffxivcollect.com/characters/123456。链接仅为此角色保存。清空输入框并点击“保存 ID”即可解除关联。</value>
+  </data>
+  <data name="CraftsRelicWeaponTurnIns" xml:space="preserve">
+    <value>可从升级页面和材料页面制作遗器武器与工具的交纳物品。</value>
+  </data>
+  <data name="UpdateArtisanForRelicLists" xml:space="preserve">
+    <value>请在 /xlplugins 中更新 Artisan，以使用遗器制作清单。</value>
+  </data>
+  <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
+    <value>保存清单以便在 Knightshopper 中查看，或立即购买缺少的材料。在 Knightshopper 设置中打开 IPC，启用两项购买选项，并将 RelicTracker 添加到允许的插件中。</value>
+  </data>
+  <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
+    <value>立即采集缺少的材料，或保存到采集清单以便之后采集。</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>未安装</value>
+  </data>
+  <data name="InstallPluginInXlplugins" xml:space="preserve">
+    <value>在 /xlplugins 中安装 {0}。</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>已禁用</value>
+  </data>
+  <data name="EnablePluginInXlplugins" xml:space="preserve">
+    <value>在 /xlplugins 中启用 {0}。</value>
+  </data>
+  <data name="NotReady" xml:space="preserve">
+    <value>尚未就绪</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>就绪</value>
+  </data>
+  <data name="Crafting" xml:space="preserve">
+    <value>制作中</value>
+  </data>
+  <data name="Shopping" xml:space="preserve">
+    <value>购买中</value>
+  </data>
+  <data name="Gathering" xml:space="preserve">
+    <value>采集中</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>同步中…</value>
+  </data>
+</root>

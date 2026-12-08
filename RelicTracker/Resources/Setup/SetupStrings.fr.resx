@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>Automatique</value>
+  </data>
+  <data name="SetDalamudLanguageToX" xml:space="preserve">
+    <value>Réglez la langue de Dalamud sur {0} (ou sur Automatique) pour afficher ces caractères.</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>Inventaire</value>
+  </data>
+  <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
+    <value>Compte les reliques et les matériaux dans vos sacs, chez vos servants, dans votre commode et votre bahut personnel.</value>
+  </data>
+  <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
+    <value>Attendez que {0} ait fini de charger, ou mettez-le à jour dans /xlplugins.</value>
+  </data>
+  <data name="OptionalProgressSource" xml:space="preserve">
+    <value>Source de progression facultative</value>
+  </data>
+  <data name="OptionalHelpers" xml:space="preserve">
+    <value>Assistants facultatifs</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>Affichage</value>
+  </data>
+  <data name="HidePhyseosEurekaWeapons" xml:space="preserve">
+    <value>Masquer le stade personnalisé (armes d'Eurêka)</value>
+  </data>
+  <data name="PhyseosTooltip" xml:space="preserve">
+    <value>Le stade personnalisé est l'amélioration de l'Arsenal de Baldesion qui suit le stade Eurêka. Même apparence et mêmes statistiques hors d'Eurêka, et il ne compte pas comme une nouvelle relique pour les hauts faits. Si l'option est activée, le stade Eurêka compte comme terminé dans Toutes les reliques, sur les pages d'amélioration et dans Matériaux.</value>
+  </data>
+  <data name="ClearOldManualMarks" xml:space="preserve">
+    <value>Effacer les anciennes coches manuelles ({0})</value>
+  </data>
+  <data name="ManualMarksTooltip" xml:space="preserve">
+    <value>Les étapes et pièces d'armure cochées à la main dans une ancienne version comptent toujours comme terminées.
+Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que vous possédez comptent toujours.</value>
+  </data>
+  <data name="FfxivCollect" xml:space="preserve">
+    <value>FFXIV Collect</value>
+  </data>
+  <data name="Linked" xml:space="preserve">
+    <value>Lié</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="FfxivCollectDescription" xml:space="preserve">
+    <value>MogVault couvre les reliques que vous possédez encore, et vos hauts faits couvrent la plupart des autres. Liez un profil si vous n'avez plus certaines armes du zodiaque, outils lucis, armes ultimes ou armures reliques.</value>
+  </data>
+  <data name="CharacterId" xml:space="preserve">
+    <value>ID de personnage</value>
+  </data>
+  <data name="SaveId" xml:space="preserve">
+    <value>Enregistrer l'ID</value>
+  </data>
+  <data name="LogInFirstFfxivCollectLinkPerCharacter" xml:space="preserve">
+    <value>Connectez-vous d'abord : le lien FFXIV Collect est enregistré pour chaque personnage.</value>
+  </data>
+  <data name="Recheck" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="OpenProfile" xml:space="preserve">
+    <value>Ouvrir le profil</value>
+  </data>
+  <data name="CharacterIdNumberInProfileLink" xml:space="preserve">
+    <value>L'ID de personnage est le nombre à la fin du lien de votre profil ffxivcollect.com.</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Chargement…</value>
+  </data>
+  <data name="RelicsFoundUpdated" xml:space="preserve">
+    <value>{0} reliques trouvées · Mis à jour à {1:t}</value>
+  </data>
+  <data name="FindCharacterIdUnlink" xml:space="preserve">
+    <value>Votre ID de personnage figure dans l'URL de votre profil public sur ffxivcollect.com, p. ex. ffxivcollect.com/characters/123456. Le lien n'est enregistré que pour ce personnage. Videz le champ et cliquez sur Enregistrer l'ID pour le supprimer.</value>
+  </data>
+  <data name="CraftsRelicWeaponTurnIns" xml:space="preserve">
+    <value>Fabrique les objets à remettre pour les armes et outils reliques depuis les pages d'amélioration et Matériaux.</value>
+  </data>
+  <data name="UpdateArtisanForRelicLists" xml:space="preserve">
+    <value>Mettez à jour Artisan dans /xlplugins pour utiliser les listes de fabrication des reliques.</value>
+  </data>
+  <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
+    <value>Enregistrez une liste à vérifier dans Knightshopper, ou achetez tout de suite les matériaux manquants. Dans les paramètres de Knightshopper, ouvrez IPC, activez les deux options d'achat et ajoutez RelicTracker aux plugins autorisés.</value>
+  </data>
+  <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
+    <value>Récoltez maintenant les matériaux manquants ou enregistrez-les dans votre liste de récolte pour plus tard.</value>
+  </data>
+  <data name="NotInstalled" xml:space="preserve">
+    <value>Non installé</value>
+  </data>
+  <data name="InstallPluginInXlplugins" xml:space="preserve">
+    <value>Installez {0} dans /xlplugins.</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="EnablePluginInXlplugins" xml:space="preserve">
+    <value>Activez {0} dans /xlplugins.</value>
+  </data>
+  <data name="NotReady" xml:space="preserve">
+    <value>Pas prêt</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Prêt</value>
+  </data>
+  <data name="Crafting" xml:space="preserve">
+    <value>Fabrication</value>
+  </data>
+  <data name="Shopping" xml:space="preserve">
+    <value>Achats</value>
+  </data>
+  <data name="Gathering" xml:space="preserve">
+    <value>Récolte</value>
+  </data>
+  <data name="Syncing" xml:space="preserve">
+    <value>Synchronisation…</value>
+  </data>
+</root>

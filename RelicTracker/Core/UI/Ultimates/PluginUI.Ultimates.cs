@@ -1,6 +1,8 @@
 using Dalamud.Interface.Textures;
 using Lumina.Excel.Sheets;
 using RelicTracker.IPC;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Ultimates;
 using System.Numerics;
 
 namespace RelicTracker;
@@ -21,7 +23,7 @@ public sealed partial class PluginUI
         var lines = catalog.UltimateLines;
         if (lines.Count == 0)
         {
-            ImGui.TextColored(MutedColor, "No ultimate weapons available.");
+            ImGui.TextColored(MutedColor, UltimatesStrings.NoUltimateWeaponsAvailable);
             return;
         }
 
@@ -38,9 +40,9 @@ public sealed partial class PluginUI
         }
 
         int total = lines.Sum(line => line.Jobs);
-        ImGui.TextColored(HeaderColor, "Ultimate Weapons");
+        ImGui.TextColored(HeaderColor, UltimatesStrings.UltimateWeapons);
         ImGui.SameLine();
-        ImGui.TextColored(owned.Sum() == total ? GoodColor : MutedColor, $"{owned.Sum()}/{total} owned");
+        ImGui.TextColored(owned.Sum() == total ? GoodColor : MutedColor, Loc.Format(UltimatesStrings.OwnedTotal, owned.Sum(), total));
 
         bool inventoryLinked = MogVaultIpc.IsReady;
         if (inventoryLinked || CollectActive)
@@ -49,13 +51,13 @@ public sealed partial class PluginUI
         }
         else
         {
-            DrawStatusChip("Saved progress", StatusChipKind.Muted);
+            DrawStatusChip(UltimatesStrings.SavedProgress, StatusChipKind.Muted);
         }
 
         DrawProgressRecheckButton();
         if (!inventoryLinked)
         {
-            ImGui.TextWrapped("MogVault is off. Showing saved progress.");
+            ImGui.TextWrapped(UltimatesStrings.MogVaultIsOffShowingSavedProgress);
         }
 
         EndStickyHeader();
@@ -73,7 +75,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.TableSetupColumn("Job", ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize("WWWW").X);
+        ImGui.TableSetupColumn(UltimatesStrings.Job, ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize("WWWW").X);
         foreach (var line in lines)
         {
             ImGui.TableSetupColumn(line.ShortName, ImGuiTableColumnFlags.WidthFixed, Math.Max(iconSize, ImGui.CalcTextSize("00/00").X));
@@ -88,19 +90,19 @@ public sealed partial class PluginUI
             ImGui.TextColored(HeaderColor, lines[i].ShortName);
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(lines[i].CollectType);
+                ImGui.SetTooltip(GameText.Duty(lines[i].CollectType));
             }
 
             ImGui.TextColored(owned[i] == lines[i].Jobs ? GoodColor : MutedColor, $"{owned[i]}/{lines[i].Jobs}");
         }
 
-        var items = Svc.Data.GetExcelSheet<Item>();
+        var items = GameText.Sheet<Item>();
         foreach (var job in ultimateJobRows)
         {
             ImGui.TableNextRow(ImGuiTableRowFlags.None, iconSize);
             ImGui.TableNextColumn();
             ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted(job);
+            ImGui.TextUnformatted(GameText.Job(job));
             foreach (var line in lines)
             {
                 ImGui.TableNextColumn();
@@ -126,7 +128,7 @@ public sealed partial class PluginUI
 
                 if (ImGui.IsItemHovered())
                 {
-                    ImGui.SetTooltip($"{item.Name}\n{(has ? "Owned" : "Not owned")}");
+                    ImGui.SetTooltip(Loc.Format(UltimatesStrings.ItemOwnership, item.Name, has ? UltimatesStrings.Owned : UltimatesStrings.NotOwned));
                 }
             }
         }

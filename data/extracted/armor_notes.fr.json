@@ -1,0 +1,60 @@
+{
+  "Eureka Job Armor": {
+    "Protean Crystal": "Auprès de Gerolt à Eurêka Anemos."
+  },
+  "Eureka Anemos Armor": {
+    "Anemos Crystal": "Le dernier stade d'Eurêka : teintable, avec 5 emplacements de matéria."
+  },
+  "Elemental Armor +1": {
+    "Hydatos Crystal": "Le torse et les jambes coûtent plus cher que les autres pièces."
+  },
+  "Elemental Armor +2": {
+    "Eureka Fragment": "Le torse et les jambes coûtent plus cher que les autres pièces."
+  },
+  "Bozjan Armor": {
+    "Bozjan Coin": "Auprès du technicien au Front sud de Bozja. Le torse et les jambes coûtent plus cher."
+  },
+  "Augmented Bozjan Armor": {
+    "Bozjan Runner's Secrets (Head Gear)": "En plus de la pièce bozjienne correspondante. S'achète pour 500 pièces bozjiennes au Front sud de Bozja, ou s'obtient à Castrum Lacus Litore.",
+    "Bozjan Runner's Secrets (Body Gear)": "En plus de la pièce bozjienne correspondante. S'achète pour 999 pièces bozjiennes au Front sud de Bozja, ou s'obtient à Castrum Lacus Litore.",
+    "Bozjan Runner's Secrets (Hand Gear)": "En plus de la pièce bozjienne correspondante. S'achète pour 500 pièces bozjiennes au Front sud de Bozja, ou s'obtient à Castrum Lacus Litore.",
+    "Bozjan Runner's Secrets (Leg Gear)": "En plus de la pièce bozjienne correspondante. S'achète pour 999 pièces bozjiennes au Front sud de Bozja, ou s'obtient à Castrum Lacus Litore.",
+    "Bozjan Runner's Secrets (Foot Gear)": "En plus de la pièce bozjienne correspondante. S'achète pour 500 pièces bozjiennes au Front sud de Bozja, ou s'obtient à Castrum Lacus Litore."
+  },
+  "Law's Order": {
+    "Bozjan Gold Coin": "À Gangos. 1 pièce bozjienne en or = 100 pièces bozjiennes en argent. Le torse et les jambes coûtent plus cher."
+  },
+  "Augmented Law's Order": {
+    "Runner's Plating (Head Gear)": "10 plaques d'alliage léger s'échangent contre les Matériaux ultralégers pour équipement du verdict des Juges (tête). Les plaques s'obtiennent dans Delubrum Reginae (sadique). L'amélioration nécessite aussi les pièces du verdict des Juges et bozjienne améliorée correspondantes.",
+    "Runner's Plating (Body Gear)": "10 plaques d'alliage léger s'échangent contre les Matériaux ultralégers pour équipement du verdict des Juges (torse). Les plaques s'obtiennent dans Delubrum Reginae (sadique).",
+    "Runner's Plating (Hand Gear)": "10 plaques d'alliage léger s'échangent contre les Matériaux ultralégers pour équipement du verdict des Juges (mains). Les plaques s'obtiennent dans Delubrum Reginae (sadique).",
+    "Runner's Plating (Leg Gear)": "10 plaques d'alliage léger s'échangent contre les Matériaux ultralégers pour équipement du verdict des Juges (jambes). Les plaques s'obtiennent dans Delubrum Reginae (sadique).",
+    "Runner's Plating (Foot Gear)": "10 plaques d'alliage léger s'échangent contre les Matériaux ultralégers pour équipement du verdict des Juges (pieds). Les plaques s'obtiennent dans Delubrum Reginae (sadique)."
+  },
+  "Blade's Armor": {
+    "Bozjan Platinum Coin": "Aux Hauts plateaux de Zadnor. 1 pièce bozjienne en platine = 100 pièces bozjiennes en mithril. Un ensemble à part, sans les effets de Save the Queen. Le torse et les jambes coûtent plus cher."
+  },
+  "Arcanaut's Armor": {
+    "Enlightenment Silver Piece": "À l'île de Lunule méridionale."
+  },
+  "Arcanaut's Armor +1": {
+    "Aetherspun Silver": "Nécessite la pièce de base. Le fil magique argenté coûte environ 1 200 pièces d'argent des douze cités.",
+    "Aetherial Fixative": "L'agent fixant coûte environ 1 600 pièces d'or des douze cités."
+  },
+  "Arcanaut's Armor +2": {
+    "Aetherspun Gold": "Nécessite la pièce +1. Le fil magique doré s'obtient dans les coffres au trésor.",
+    "X-Fixative": "Chaque agent fixant X coûte 10 gemmes mystiques de la Force."
+  },
+  "Phantom Vision": {
+    "Enlightenment Silver Obol": "À l'île de Lunule septentrionale."
+  },
+  "Phantom Vision +1": {
+    "Final Final Fixative": "Nécessite la pièce de base, ou échangez la pièce de naufragé du croissant +1 correspondante sans matériaux. Les agents fixants ultimes s'obtiennent avec les monnaies de l'île de Lunule septentrionale, dans les coffres et dans la Tour fourchue de la Magie."
+  },
+  "Phantom Vision +2": {
+    "Final Final Fixative": "Nécessite la pièce +1, ou échangez la pièce de naufragé du croissant +2 correspondante sans matériaux."
+  },
+  "Phantom Vision +3": {
+    "Final Final Fixative": "Nécessite la pièce +2."
+  }
+}

@@ -1,4 +1,6 @@
 using RelicTracker.IPC;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Materials;
 
 namespace RelicTracker;
 
@@ -82,20 +84,20 @@ public sealed partial class PluginUI
         {
             using (ImRaii.Disabled(ArtisanIpc.IsBusy()))
             {
-                if (ImGui.SmallButton($"Craft {step} with Artisan##artisan_{step}"))
+                if (ImGui.SmallButton(Loc.Format(MaterialsStrings.CraftStepWithArtisan, GameText.Name(step)) + $"##artisan_{step}"))
                 {
                     artisanResult = ArtisanIpc.TryStartRelicToolList(step, ArtisanIpc.AllClassesSlot, out var error)
                         ? null
-                        : new(error ?? "Artisan didn't start the list.", true);
+                        : new(error ?? MaterialsStrings.ArtisanDidntStartTheList, true);
                 }
             }
 
             if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             {
                 ImGui.SetTooltip(
-                    (ArtisanIpc.IsBusy() ? "Artisan is already crafting.\n\n" : string.Empty)
-                    + $"Starts Artisan's premade {step} list - one weapon's worth, precrafts included.\n"
-                    + "Vendor mats are not included - buy those first.");
+                    (ArtisanIpc.IsBusy() ? MaterialsStrings.ArtisanIsAlreadyCrafting + "\n\n" : string.Empty)
+                    + Loc.Format(MaterialsStrings.StartsArtisanPremadeStepList, step)
+                    + MaterialsStrings.VendorMatsAreNotIncludedBuyThoseFirst);
             }
 
             ImGui.SameLine();
@@ -130,36 +132,36 @@ public sealed partial class PluginUI
 
         if (items.Count > 0)
         {
-            if (ImGui.SmallButton($"Add {items.Count} to Gather & Chill##gnc_add"))
+            if (ImGui.SmallButton(Loc.Format(MaterialsStrings.AddCountToGatherAndChill, items.Count) + "##gnc_add"))
             {
                 gatherChillResult = GatherChillIpc.TryAddToGatherList(
                     [.. items.Select(item => (item.ItemId, item.Amount))],
                     out var added,
                     out var error)
-                    ? new($"Added {Plural(added, "item")} to Gather & Chill's gather list.", false)
-                    : new(error ?? "Gather & Chill didn't accept the list.", true);
+                    ? new(Loc.Format(added == 1 ? MaterialsStrings.AddedOneItemToGatherChillList : MaterialsStrings.AddedItemsToGatherChillList, added), false)
+                    : new(error ?? MaterialsStrings.GatherAndChillDidntAcceptTheList, true);
             }
 
             if (ImGui.IsItemHovered())
             {
                 ImGui.SetTooltip(
-                    "Adds what's still short to Gather & Chill's gather list (items already listed keep the larger amount):\n"
+                    MaterialsStrings.AddsShortfallToGatherChillList + "\n"
                     + string.Join("\n", items.Select(item => $"  {item.Amount:N0} × {item.Name}")));
             }
         }
         else
         {
-            ImGui.TextColored(MutedColor, "Nothing short here has a Gather & Chill route.");
+            ImGui.TextColored(MutedColor, MaterialsStrings.NothingShortHereHasAGatherAndChillRoute);
         }
 
         if (GatherChillIpc.CanCancelJob())
         {
             ImGui.SameLine();
-            if (ImGui.SmallButton("Stop gathering##gnc_stop"))
+            if (ImGui.SmallButton(MaterialsStrings.StopGathering + "##gnc_stop"))
             {
                 gatherChillResult = GatherChillIpc.TryCancelJob(out var error)
-                    ? new("Stopping RelicTracker's gathering job.", false)
-                    : new(error ?? "Gather & Chill didn't stop.", true);
+                    ? new(MaterialsStrings.StoppingRelicTrackersGatheringJob, false)
+                    : new(error ?? MaterialsStrings.GatherAndChillDidntStop, true);
             }
         }
 
@@ -183,19 +185,19 @@ public sealed partial class PluginUI
         ImGui.SameLine();
         using (ImRaii.Disabled(busy))
         {
-            if (ImGui.SmallButton($"Gather now##gnc_row_{itemId}"))
+            if (ImGui.SmallButton(MaterialsStrings.GatherNow + $"##gnc_row_{itemId}"))
             {
                 gatherChillResult = GatherChillIpc.TryStartJob(itemId, row.Short, out var error)
-                    ? new($"Gather & Chill is gathering {what}.", false)
-                    : new(error ?? "Gather & Chill didn't accept the item.", true);
+                    ? new(Loc.Format(MaterialsStrings.GatherAndChillIsGathering, what), false)
+                    : new(error ?? MaterialsStrings.GatherAndChillDidntAcceptTheItem, true);
             }
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
             ImGui.SetTooltip(busy
-                ? "Gather & Chill is already gathering."
-                : $"Gathers {what} without changing your saved gather list.");
+                ? MaterialsStrings.GatherAndChillIsAlreadyGathering
+                : Loc.Format(MaterialsStrings.GathersWithoutChangingSavedList, what));
         }
     }
 
@@ -221,13 +223,12 @@ public sealed partial class PluginUI
 
             if (!drewLabel)
             {
-                ImGui.TextColored(HeaderColor, "First Lucis tool");
+                ImGui.TextColored(HeaderColor, MaterialsStrings.FirstLucisTool);
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.SetTooltip(
-                        "Only this job's Supra and Lucis materials are counted"
-                        + (GatherChillIpc.IsInstalled ? " (and sent to Knightshopper / Gather & Chill).\n" : " (and sent to Knightshopper).\n")
-                        + $"Once it has its Lucis tool, a Calamity Salvager sells the others for {LucisToolShortcut.SalvagerGil:N0} gil each.");
+                        (GatherChillIpc.IsInstalled ? MaterialsStrings.OnlyJobLucisToProviders : MaterialsStrings.OnlyJobLucisToKnightshopper)
+                        + Loc.Format(MaterialsStrings.OnceLucisToolSalvagerSellsOthers, LucisToolShortcut.SalvagerGil));
                 }
 
                 drewLabel = true;
@@ -235,14 +236,14 @@ public sealed partial class PluginUI
 
             var first = LucisToolShortcut.FirstSlot(line, ownership, category, config.LucisFirstJob.GetValueOrDefault(category));
             ImGui.SameLine();
-            ImGui.TextUnformatted(category == "crafter" ? "Crafter" : "Gatherer");
+            ImGui.TextUnformatted(category == "crafter" ? MaterialsStrings.Crafter : MaterialsStrings.Gatherer);
             ImGui.SameLine();
             ImGui.SetNextItemWidth(80);
-            if (ImGui.BeginCombo($"##lucis_first_{category}", first >= 0 && first < jobs.Count ? jobs[first] : "-"))
+            if (ImGui.BeginCombo($"##lucis_first_{category}", first >= 0 && first < jobs.Count ? GameText.Job(jobs[first]) : "-"))
             {
                 foreach (var slot in unfinished.Where(slot => slot < jobs.Count))
                 {
-                    if (ImGui.Selectable(jobs[slot], slot == first))
+                    if (ImGui.Selectable(GameText.Job(jobs[slot]) + "##" + jobs[slot], slot == first))
                     {
                         config.LucisFirstJob[category] = jobs[slot];
                         config.OnSettingChanged();
@@ -336,9 +337,9 @@ public sealed partial class PluginUI
                     status.Line.CollectType,
                     step,
                     jobsLeft,
-                    note?.Replace("[[Crafters]]", "\nCrafters:\n")
-                        .Replace("[[Gatherers]]", "\nGatherers:\n")
-                        .Replace("[[Fisher]]", "\nFisher:\n")));
+                    note?.Replace("[[Crafters]]", $"\n{MaterialsStrings.Crafters}:\n")
+                        .Replace("[[Gatherers]]", $"\n{MaterialsStrings.Gatherers}:\n")
+                        .Replace("[[Fisher]]", $"\n{MaterialsStrings.Fisher}:\n")));
             }
         }
 

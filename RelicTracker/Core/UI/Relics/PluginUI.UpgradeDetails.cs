@@ -1,4 +1,6 @@
 using RelicTracker.IPC;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Relics;
 
 namespace RelicTracker;
 
@@ -16,7 +18,7 @@ public sealed partial class PluginUI
         int tierCount = VisibleTierCount(weapon);
         if (slot < 0 || tierCount == 0)
         {
-            ImGui.TextUnformatted("No upgrades available.");
+            ImGui.TextUnformatted(RelicsStrings.NoUpgradesAvailable);
             return;
         }
 
@@ -33,7 +35,7 @@ public sealed partial class PluginUI
         {
             bool complete = ownership.IsStepDoneOrManual(weapon, slot, index);
             return new UpgradeTier(weapon.StepName(index), weapon.RelicId(slot, index),
-                complete ? "Complete" : index == next ? "Next upgrade" : "Later upgrade", complete);
+                complete ? RelicsStrings.Complete : index == next ? RelicsStrings.NextUpgrade : RelicsStrings.LaterUpgrade, complete);
         }).ToArray();
 
         using var series = ImRaii.PushId(weapon.CollectType);
@@ -46,10 +48,10 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.TextColored(HeaderColor, $"{stepName} · {job}");
+        ImGui.TextColored(HeaderColor, Loc.Format(RelicsStrings.StepAndJob, GameText.Name(stepName), GameText.Job(job)));
         if (tiers[selected].Complete)
         {
-            ImGui.TextColored(GoodColor, "Upgrade complete");
+            ImGui.TextColored(GoodColor, RelicsStrings.UpgradeComplete);
         }
         else
         {
@@ -82,13 +84,13 @@ public sealed partial class PluginUI
         bool inventoryReady = MogVaultIpc.IsReady;
         if (!inventoryReady && items.Length > 0)
         {
-            ImGui.TextWrapped("MogVault is off. Counts only include items on this character.");
+            ImGui.TextWrapped(RelicsStrings.MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter);
         }
 
         if (!IsStepUnlockedOnAnyJob(weapon, stepName))
         {
             ImGui.Spacing();
-            ImGui.TextColored(HeaderColor, "Unlock once");
+            ImGui.TextColored(HeaderColor, RelicsStrings.UnlockOnce);
             foreach (var objective in checklist.Where(line => line.StartsWith("Once: ", StringComparison.Ordinal)))
             {
                 ImGui.TextWrapped(Sentence(objective[6..]));
@@ -101,28 +103,29 @@ public sealed partial class PluginUI
         }
 
         ImGui.Spacing();
-        ImGui.TextColored(HeaderColor, "Get materials");
+        ImGui.TextColored(HeaderColor, RelicsStrings.GetMaterials);
         if (inventoryReady && upgradeItems.Length > 0 && upgradeItems.All(item => item.Resolved && item.Owned >= item.Need))
         {
             ImGui.SameLine();
-            ImGui.TextColored(GoodColor, "Materials ready");
+            ImGui.TextColored(GoodColor, RelicsStrings.MaterialsReady);
         }
         DrawUpgradeItemTasks(upgradeItems, inventoryReady);
 
         ImGui.Spacing();
-        ImGui.TextColored(HeaderColor, "Turn in");
-        var arcanite = upgradeItems.FirstOrDefault(item => item.Name?.Contains("Arcanite", StringComparison.OrdinalIgnoreCase) == true).Name
-                       ?? "Arcanite";
+        ImGui.TextColored(HeaderColor, RelicsStrings.TurnIn);
+        var arcanite = upgradeItems.FirstOrDefault(item => GameSheets.English<Lumina.Excel.Sheets.Item>().GetRowOrDefault(item.ItemId)?.Name.ToString()
+                           .Contains("Arcanite", StringComparison.OrdinalIgnoreCase) == true).Name
+                       ?? RelicsStrings.Arcanite;
         if (tier == 0)
         {
-            ImGui.TextWrapped($"Bring the {arcanite} to Dodokkuli in Phantom Village.");
+            ImGui.TextWrapped(Loc.Format(RelicsStrings.BringItemToDodokkuli, arcanite));
         }
         else
         {
-            ImGui.TextWrapped($"Bring the {arcanite} and your {weapon.StepName(tier - 1)} weapon to Dodokkuli in Phantom Village.");
+            ImGui.TextWrapped(Loc.Format(RelicsStrings.BringItemAndWeaponToDodokkuli, arcanite, GameText.Name(weapon.StepName(tier - 1))));
             if (!ownership.IsStepDoneOrManual(weapon, slot, tier - 1))
             {
-                ImGui.TextColored(MutedColor, "The previous upgrade is still incomplete.");
+                ImGui.TextColored(MutedColor, RelicsStrings.ThePreviousUpgradeIsStillIncomplete);
             }
         }
     }
@@ -137,7 +140,7 @@ public sealed partial class PluginUI
         bool inventoryReady = MogVaultIpc.IsReady;
         if (!inventoryReady && items.Length > 0)
         {
-            ImGui.TextWrapped("MogVault is off. Counts only include items on this character.");
+            ImGui.TextWrapped(RelicsStrings.MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter);
         }
 
         var unlockItems = items.Where(item => item.OneTime).ToArray();
@@ -146,7 +149,7 @@ public sealed partial class PluginUI
         bool unlockHasCrafts = showUnlock && unlockItems.Any(item => item.Obtain == "craft");
         if (showUnlock)
         {
-            ImGui.TextColored(HeaderColor, "Unlock once");
+            ImGui.TextColored(HeaderColor, RelicsStrings.UnlockOnce);
             foreach (var objective in checklist.Where(line => line.StartsWith("Once: ", StringComparison.Ordinal)))
             {
                 ImGui.TextWrapped(Sentence(objective[6..]));
@@ -158,16 +161,29 @@ public sealed partial class PluginUI
             }
         }
 
-        var objectives = checklist.Where(line => !line.StartsWith("Once: ", StringComparison.Ordinal))
-            .Select(line => line.StartsWith("Per weapon: ", StringComparison.Ordinal) ? Sentence(line[12..]) : line)
+        // Translated checklists keep the English lines 1:1, so the English text decides which line is which.
+        string[] english = zodiacStart
+            ? checklist
+            : ChecklistLines(NoteForDiscipline(catalog.StepChecklist(weapon.CollectType, stepName, english: true), slot));
+        if (english.Length != checklist.Length)
+        {
+            english = checklist;
+        }
+
+        var objectiveLines = Enumerable.Range(0, checklist.Length)
+            .Where(index => !english[index].StartsWith("Once: ", StringComparison.Ordinal))
             .ToArray();
+        var objectives = objectiveLines
+            .Select(index => english[index].StartsWith("Per weapon: ", StringComparison.Ordinal) ? Sentence(WithoutLabel(checklist[index])) : checklist[index])
+            .ToArray();
+        var lastObjective = objectiveLines.Length > 0 ? english[objectiveLines[^1]] : string.Empty;
         bool endsWithTurnIn = objectives.Length > 1
-            && (objectives[^1].StartsWith("Return to ", StringComparison.Ordinal)
-                || objectives[^1].StartsWith("Bring ", StringComparison.Ordinal)
-                || objectives[^1].StartsWith("Hand ", StringComparison.Ordinal)
-                || objectives[^1].StartsWith("Deliver ", StringComparison.Ordinal)
-                || objectives[^1].StartsWith("Turn ", StringComparison.Ordinal)
-                || objectives[^1].StartsWith("Trade ", StringComparison.Ordinal));
+            && (lastObjective.StartsWith("Return to ", StringComparison.Ordinal)
+                || lastObjective.StartsWith("Bring ", StringComparison.Ordinal)
+                || lastObjective.StartsWith("Hand ", StringComparison.Ordinal)
+                || lastObjective.StartsWith("Deliver ", StringComparison.Ordinal)
+                || lastObjective.StartsWith("Turn ", StringComparison.Ordinal)
+                || lastObjective.StartsWith("Trade ", StringComparison.Ordinal));
         DrawRelicChecklist(endsWithTurnIn ? objectives[..^1] : objectives);
         DrawLucisSalvagerHint(weapon, slot);
 
@@ -183,12 +199,12 @@ public sealed partial class PluginUI
         bool craftBesideItem = zodiacStart && upgradeItems.Any(item => item.Obtain == "craft");
         if (upgradeItems.Length > 0)
         {
-            ImGui.TextColored(HeaderColor, "Get materials");
+            ImGui.TextColored(HeaderColor, RelicsStrings.GetMaterials);
             if (inventoryReady && upgradeItems.Any(item => item.Depth == 0)
                 && upgradeItems.All(item => item.Depth > 0 || (item.Resolved && item.Owned >= item.Need)))
             {
                 ImGui.SameLine();
-                ImGui.TextColored(GoodColor, "Materials ready");
+                ImGui.TextColored(GoodColor, RelicsStrings.MaterialsReady);
             }
             DrawUpgradeItemTasks(upgradeItems, inventoryReady,
                 craftBesideItem ? () => DrawArtisanCraftButton(weapon, stepName, slot) : null);
@@ -200,7 +216,7 @@ public sealed partial class PluginUI
         if (endsWithTurnIn)
         {
             ImGui.Spacing();
-            ImGui.TextColored(HeaderColor, "Turn in");
+            ImGui.TextColored(HeaderColor, RelicsStrings.TurnIn);
             ImGui.TextWrapped(objectives[^1]);
         }
     }
@@ -211,25 +227,25 @@ public sealed partial class PluginUI
         {
             uint remaining = item.Need > item.Owned ? item.Need - item.Owned : 0;
             bool ready = item.Resolved && inventoryReady && remaining == 0;
-            string state = !item.Resolved ? $"{item.Need:N0} needed"
-                : ready ? "Ready" : remaining == 0 ? "In bags" : $"{remaining:N0} left";
+            string state = !item.Resolved ? Loc.Format(RelicsStrings.CountNeeded, item.Need)
+                : ready ? RelicsStrings.Ready : remaining == 0 ? RelicsStrings.InBags : Loc.Format(RelicsStrings.CountLeft, remaining);
             float indent = ImGui.GetFontSize() * item.Depth;
             if (indent > 0)
             {
                 ImGui.Indent(indent);
             }
             using var id = ImRaii.PushId(item.Name);
-            string source = item.IsCraftProduct ? "Turn-in" : item.IsPrecraft ? "Precraft" : item.IsScrip ? "Scrips" : item.Where ?? string.Empty;
+            string source = item.IsCraftProduct ? RelicsStrings.TurnInSource : item.IsPrecraft ? RelicsStrings.Precraft : item.IsScrip ? RelicsStrings.Scrips : item.Where ?? string.Empty;
             using (var detail = DrawMaterialTask(item.ItemId, item.Name, state, source, ready))
             {
                 if (detail)
                 {
                     ImGui.TextWrapped(item.Resolved
-                        ? $"Need {item.Need:N0} · Have {item.OwnedInventory:N0}"
-                        : $"Need {item.Need:N0} · Inventory count unavailable");
+                        ? Loc.Format(RelicsStrings.NeedHave, item.Need, item.OwnedInventory)
+                        : Loc.Format(RelicsStrings.NeedInventoryCountUnavailable, item.Need));
                     if (item.OwnedQuestCredit > 0)
                     {
-                        ImGui.TextUnformatted($"Covered by quest rewards {item.OwnedQuestCredit:N0}");
+                        ImGui.TextUnformatted(Loc.Format(RelicsStrings.CoveredByQuestRewards, item.OwnedQuestCredit));
                     }
                 }
             }
@@ -250,7 +266,7 @@ public sealed partial class PluginUI
         var sets = armor.Sets.Where(set => set.Tiers.Count > 0).ToArray();
         if (sets.Length == 0)
         {
-            ImGui.TextUnformatted("No armor sets available.");
+            ImGui.TextUnformatted(RelicsStrings.NoArmorSetsAvailable);
             return;
         }
 
@@ -275,13 +291,13 @@ public sealed partial class PluginUI
         }
 
         ImGui.SetNextItemWidth(Math.Min(190, ImGui.GetContentRegionAvail().X));
-        using (var picker = ImRaii.Combo("##ArmorSet", sets[armorSetIndex].Name))
+        using (var picker = ImRaii.Combo("##ArmorSet", GameText.Name(sets[armorSetIndex].Name)))
         {
             if (picker)
             {
                 for (int index = 0; index < sets.Length; index++)
                 {
-                    if (ImGui.Selectable(sets[index].Name, armorSetIndex == index))
+                    if (ImGui.Selectable(GameText.Name(sets[index].Name) + "##" + index, armorSetIndex == index))
                     {
                         bool changedGroupType = IsJobArmorSet(sets[index]) != IsJobArmorSet(sets[armorSetIndex]);
                         armorSetIndex = index;
@@ -297,11 +313,11 @@ public sealed partial class PluginUI
 
         var set = sets[armorSetIndex];
         var groups = ArmorGroups(set);
-        string allGroups = IsJobArmorSet(set) ? "All jobs" : "All roles";
+        string allGroups = IsJobArmorSet(set) ? RelicsStrings.AllJobs : RelicsStrings.AllRoles;
         ImGui.SameLine();
         ImGui.SetNextItemWidth(Math.Min(150, ImGui.GetContentRegionAvail().X));
         using (var picker = ImRaii.Combo("##ArmorGroup",
-                   armorGroup is int group ? groups[group] : allGroups))
+                   armorGroup is int group ? GameText.Job(groups[group]) : allGroups))
         {
             if (picker)
             {
@@ -312,7 +328,7 @@ public sealed partial class PluginUI
                 }
                 for (int index = 0; index < groups.Length; index++)
                 {
-                    if (ImGui.Selectable($"{groups[index]}##{index}", armorGroup == index))
+                    if (ImGui.Selectable($"{GameText.Job(groups[index])}##{index}", armorGroup == index))
                     {
                         armorGroup = index;
                         inspectedArmorTier = null;
@@ -321,7 +337,7 @@ public sealed partial class PluginUI
             }
         }
         ImGui.SameLine();
-        ImGui.Checkbox("Show owned", ref showOwnedArmorPieces);
+        ImGui.Checkbox(RelicsStrings.ShowOwned + "##show_owned", ref showOwnedArmorPieces);
 
         int next = FirstIncompleteArmorTier(set, ownership, armorGroup);
         int automatic = Math.Min(next, set.Tiers.Count - 1);
@@ -332,7 +348,7 @@ public sealed partial class PluginUI
             uint icon = tier.PieceIds.Skip(start).Take(count).FirstOrDefault(id => id != 0);
             bool complete = total > 0 && owned >= total;
             return new UpgradeTier(tier.Label, icon,
-                index == next ? $"{owned}/{total} · Next" : $"{owned}/{total} pieces", complete);
+                index == next ? Loc.Format(RelicsStrings.OwnedTotalNext, owned, total) : Loc.Format(RelicsStrings.OwnedTotalPieces, owned, total), complete);
         }).ToArray();
 
         using var setScope = ImRaii.PushId(set.Name);
@@ -352,7 +368,7 @@ public sealed partial class PluginUI
         }
         else
         {
-            ImGui.TextWrapped("Enable MogVault or link FFXIV Collect in Setup to see which pieces you own.");
+            ImGui.TextWrapped(RelicsStrings.EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn);
         }
         DrawUpgradeQuestDetails(catalog.StepNote(armor.LineName, string.Empty));
     }
@@ -361,7 +377,7 @@ public sealed partial class PluginUI
         ArmorLine armor, ArmorSet set, ArmorTier tier, RelicOwnership ownership, IReadOnlyList<string> groups)
     {
         var (start, count) = ArmorGroupRange(tier, armorGroup);
-        string heading = showOwnedArmorPieces ? "Pieces" : "Missing pieces";
+        string heading = showOwnedArmorPieces ? RelicsStrings.Pieces : RelicsStrings.MissingPieces;
         ImGui.TextColored(HeaderColor, heading);
         var exchangeTier = set.Name == ArmorCostCalculator.PhantomVisionSet && tier.Label is "+1" or "+2"
             ? armor.Sets.FirstOrDefault(candidate => candidate.Name == ArmorCostCalculator.ArcanautsSet)?
@@ -387,7 +403,7 @@ public sealed partial class PluginUI
                     ImGui.Separator();
                 }
 
-                ImGui.TextColored(ProgressColor, role < groups.Count ? groups[role] : $"Set {role + 1}");
+                ImGui.TextColored(ProgressColor, role < groups.Count ? GameText.Job(groups[role]) : Loc.Format(RelicsStrings.SetNumber, role + 1));
                 previousRole = role;
             }
 
@@ -396,7 +412,7 @@ public sealed partial class PluginUI
             string name = ItemDisplayNames.Resolve(itemId, $"Piece {index % ArmorCostCalculator.PiecesPerSet + 1}");
             string cost = ArmorPieceCostLabel(armor, tier, index);
             using var id = ImRaii.PushId(index);
-            using var detail = DrawMaterialTask(itemId, name, owned ? "Owned" : "Missing", owned ? string.Empty : cost, owned);
+            using var detail = DrawMaterialTask(itemId, name, owned ? RelicsStrings.Owned : RelicsStrings.Missing, owned ? string.Empty : cost, owned);
             if (!detail || owned || exchangeTier is null || index >= exchangeTier.PieceIds.Count)
             {
                 continue;
@@ -405,14 +421,14 @@ public sealed partial class PluginUI
             uint exchangeId = exchangeTier.PieceIds[index];
             if (exchangeId != 0)
             {
-                string exchange = ItemDisplayNames.Resolve(exchangeId, "the matching Arcanaut's piece");
-                ImGui.TextWrapped($"Or exchange {exchange} at the North Horn armorer.");
+                string exchange = ItemDisplayNames.Resolve(exchangeId, RelicsStrings.TheMatchingArcanautsPiece);
+                ImGui.TextWrapped(Loc.Format(RelicsStrings.OrExchangeItemAtTheNorthHornArmorer, exchange));
             }
         }
 
         if (!drewPiece)
         {
-            ImGui.TextUnformatted("Every piece in this selection is owned.");
+            ImGui.TextUnformatted(RelicsStrings.EveryPieceInThisSelectionIsOwned);
         }
     }
 
@@ -474,7 +490,7 @@ public sealed partial class PluginUI
     private static int DrawUpgradeTierRow(IReadOnlyList<UpgradeTier> tiers, int selected)
     {
         ImGui.Spacing();
-        float cellWidth = tiers.Max(tier => ImGui.CalcTextSize(tier.Name).X)
+        float cellWidth = tiers.Max(tier => ImGui.CalcTextSize(GameText.Name(tier.Name)).X)
             + ImGui.GetFrameHeight() + ImGui.GetStyle().ItemSpacing.X + 2 * ImGui.GetStyle().CellPadding.X;
         cellWidth = Math.Max(cellWidth, ImGui.GetFontSize() * 8);
         int columns = Math.Clamp((int)(ImGui.GetContentRegionAvail().X / cellWidth), 1, tiers.Count);
@@ -492,7 +508,7 @@ public sealed partial class PluginUI
             var tier = tiers[index];
             DrawSeriesIcon(tier.ItemId, ImGui.GetFrameHeight());
             ImGui.SameLine();
-            if (ImGui.Selectable(tier.Name, index == selected))
+            if (ImGui.Selectable(GameText.Name(tier.Name), index == selected))
             {
                 selected = index;
             }
@@ -503,7 +519,7 @@ public sealed partial class PluginUI
 
     private void DrawUpgradeQuestDetails(string? note)
     {
-        if (!string.IsNullOrWhiteSpace(note) && ImGui.CollapsingHeader("Quest details"))
+        if (!string.IsNullOrWhiteSpace(note) && ImGui.CollapsingHeader(RelicsStrings.QuestDetails + "##quest_details"))
         {
             DrawNote(note);
         }

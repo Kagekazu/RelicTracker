@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="NoArtisanPremadeListForThisStep" xml:space="preserve">
+    <value>Aucune liste prédéfinie Artisan pour cette étape.</value>
+  </data>
+  <data name="ArtisanIsAlreadyCrafting" xml:space="preserve">
+    <value>Artisan est déjà en train de fabriquer.</value>
+  </data>
+  <data name="ArtisanIsntReadyReloadOrUpdateItInXlplugins" xml:space="preserve">
+    <value>Artisan n'est pas prêt. Rechargez-le ou mettez-le à jour dans /xlplugins.</value>
+  </data>
+  <data name="ArtisanDidntStartTheListTryAgain" xml:space="preserve">
+    <value>Artisan n'a pas lancé la liste. Réessayez.</value>
+  </data>
+  <data name="GatherAndChillIsntLoadedOrIsTooOld" xml:space="preserve">
+    <value>Gather &amp; Chill n'est pas chargé ou est obsolète.</value>
+  </data>
+  <data name="GatherAndChillDidntAcceptTheListTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill n'a pas accepté la liste. Réessayez.</value>
+  </data>
+  <data name="GatherAndChillsTemporaryJobsArentAvailable" xml:space="preserve">
+    <value>Les tâches temporaires de Gather &amp; Chill ne sont pas disponibles.</value>
+  </data>
+  <data name="GatherAndChillIsAlreadyGathering" xml:space="preserve">
+    <value>Gather &amp; Chill est déjà en train de récolter.</value>
+  </data>
+  <data name="GatherAndChillHasNoGatheringRouteForThisItem" xml:space="preserve">
+    <value>Gather &amp; Chill ne dispose d'aucun itinéraire de récolte pour cet objet.</value>
+  </data>
+  <data name="GatherAndChillIsntReadyLogInAndTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill n'est pas prêt. Connectez-vous et réessayez.</value>
+  </data>
+  <data name="GatherAndChillDidntStartGatheringTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill n'a pas lancé la récolte. Réessayez.</value>
+  </data>
+  <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
+    <value>Aucune tâche de récolte RelicTracker à arrêter.</value>
+  </data>
+  <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
+    <value>Gather &amp; Chill n'a pas pu arrêter la tâche RelicTracker.</value>
+  </data>
+  <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill ne s'est pas arrêté. Réessayez.</value>
+  </data>
+  <data name="EnableOrUpdateKnightshopperInXlpluginsToBuyMaterials" xml:space="preserve">
+    <value>Activez ou mettez à jour Knightshopper dans /xlplugins pour acheter des matériaux.</value>
+  </data>
+  <data name="KnightshopperDidntStartBuyingTryAgain" xml:space="preserve">
+    <value>Knightshopper n'a pas lancé les achats. Réessayez.</value>
+  </data>
+  <data name="BicolorGemstones" xml:space="preserve">
+    <value>Gemmes bicolores</value>
+  </data>
+  <data name="HuntSeals" xml:space="preserve">
+    <value>Insignes de chasse</value>
+  </data>
+  <data name="PvpCurrency" xml:space="preserve">
+    <value>Monnaie JcJ</value>
+  </data>
+  <data name="Scrips" xml:space="preserve">
+    <value>Assignats</value>
+  </data>
+  <data name="Tomestones" xml:space="preserve">
+    <value>Mémoquartz</value>
+  </data>
+  <data name="SkybuildersScrips" xml:space="preserve">
+    <value>Assignats d'Azurée</value>
+  </data>
+  <data name="OccultCrescent" xml:space="preserve">
+    <value>Île de Lunule</value>
+  </data>
+  <data name="EnableOrUpdateKnightshopperInXlpluginsToSaveShoppingLists" xml:space="preserve">
+    <value>Activez ou mettez à jour Knightshopper dans /xlplugins pour enregistrer les listes d'achats.</value>
+  </data>
+  <data name="KnightshopperCouldNotSaveYourListReloadOrUpdateInXlplugins" xml:space="preserve">
+    <value>Knightshopper n'a pas pu enregistrer votre liste. Rechargez-le ou mettez-le à jour dans /xlplugins.</value>
+  </data>
+  <data name="ShoppingListSavedOpenKnightshopperAndSelectXUnderY" xml:space="preserve">
+    <value>Liste d'achats enregistrée. Ouvrez Knightshopper et sélectionnez {0} sous {1}.</value>
+  </data>
+  <data name="InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker" xml:space="preserve">
+    <value>Dans les paramètres de Knightshopper, ouvrez IPC, activez les deux options d'achat et ajoutez RelicTracker aux plugins autorisés.</value>
+  </data>
+  <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
+    <value>Knightshopper n'a pas pu enregistrer la liste. Réessayez.</value>
+  </data>
+  <data name="KnightshopperCouldNotSaveTheListTryAgainAfterReopening" xml:space="preserve">
+    <value>Knightshopper n'a pas pu enregistrer la liste. Rouvrez Knightshopper, puis réessayez.</value>
+  </data>
+  <data name="KnightshopperIsAlreadyBusy" xml:space="preserve">
+    <value>Knightshopper est déjà occupé.</value>
+  </data>
+  <data name="KnightshopperCantBuyOneOfTheseItemsWithThisCurrency" xml:space="preserve">
+    <value>Knightshopper ne peut pas acheter l'un de ces objets avec cette monnaie.</value>
+  </data>
+  <data name="NotLoggedIn" xml:space="preserve">
+    <value>Vous n'êtes pas connecté.</value>
+  </data>
+  <data name="NothingToBuy" xml:space="preserve">
+    <value>Rien à acheter.</value>
+  </data>
+  <data name="KnightshopperIsntReadyYetTryAgainInAMoment" xml:space="preserve">
+    <value>Knightshopper n'est pas encore prêt. Réessayez dans un instant.</value>
+  </data>
+  <data name="KnightshopperDidNotStartTryAgain" xml:space="preserve">
+    <value>Knightshopper ne s'est pas lancé. Réessayez.</value>
+  </data>
+  <data name="ReasonAndText" xml:space="preserve">
+    <value>{0}
+{1}</value>
+  </data>
+  <data name="UnexpectedResponseFormatFromFfxivCollect" xml:space="preserve">
+    <value>Format de réponse inattendu de FFXIV Collect.</value>
+  </data>
+  <data name="FfxivCollectSentRelicDataRelicTrackerCouldntReadTryRecheckLater" xml:space="preserve">
+    <value>FFXIV Collect a envoyé des données de reliques que RelicTracker n'a pas pu lire. Réessayez plus tard avec « Actualiser ».</value>
+  </data>
+  <data name="CharacterNotFoundOnFfxivCollect" xml:space="preserve">
+    <value>Personnage introuvable sur FFXIV Collect.</value>
+  </data>
+  <data name="CharacterOrRelicCollectionIsPrivateOnFfxivCollect" xml:space="preserve">
+    <value>Le personnage ou la collection de reliques est privé sur FFXIV Collect.</value>
+  </data>
+  <data name="FfxivCollectRequestFailedX" xml:space="preserve">
+    <value>Échec de la requête à FFXIV Collect ({0}).</value>
+  </data>
+  <data name="EnterYourFfxivCollectCharacterId" xml:space="preserve">
+    <value>Saisissez votre identifiant de personnage FFXIV Collect.</value>
+  </data>
+  <data name="FetchingFromFfxivCollect" xml:space="preserve">
+    <value>Récupération des données de FFXIV Collect…</value>
+  </data>
+  <data name="FfxivCollectTimedOutMogVaultProgressStillWorksPressRecheckLater" xml:space="preserve">
+    <value>FFXIV Collect n'a pas répondu à temps. La progression d'inventaire de MogVault reste disponible. Réessayez plus tard avec « Actualiser ».</value>
+  </data>
+  <data name="CouldNotReachFfxivCollectMogVaultProgressStillWorks" xml:space="preserve">
+    <value>Impossible de joindre FFXIV Collect. La progression d'inventaire de MogVault reste disponible.</value>
+  </data>
+</root>

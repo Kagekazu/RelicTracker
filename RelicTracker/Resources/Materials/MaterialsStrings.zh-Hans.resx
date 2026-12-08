@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Materials" xml:space="preserve">
+    <value>材料</value>
+  </data>
+  <data name="AllRelicsInExpansion" xml:space="preserve">
+    <value>资料片中的所有遗器</value>
+  </data>
+  <data name="FindAMaterial" xml:space="preserve">
+    <value>查找材料</value>
+  </data>
+  <data name="IncludeReadyItems" xml:space="preserve">
+    <value>包含已满足需求的物品</value>
+  </data>
+  <data name="AlsoShowMaterialsYouAlreadyHaveEnoughOf" xml:space="preserve">
+    <value>也显示数量已经足够的材料。</value>
+  </data>
+  <data name="PurchaseSummary" xml:space="preserve">
+    <value>{0:N0} 个 {1}各需
+需要 {2:N0} → {3:N0} 个 {4}</value>
+  </data>
+  <data name="PurchaseSummaryShortfall" xml:space="preserve">
+    <value>
+仍缺少 {0:N0} → {1:N0} 个 {2}</value>
+  </data>
+  <data name="RelicTools" xml:space="preserve">
+    <value>遗器工具</value>
+  </data>
+  <data name="RelicWeapons" xml:space="preserve">
+    <value>遗器武器</value>
+  </data>
+  <data name="NoMaterialsOrQuestsLeftToShow" xml:space="preserve">
+    <value>没有剩余材料或任务可显示。</value>
+  </data>
+  <data name="NoMatchingMaterialsOrQuests" xml:space="preserve">
+    <value>没有符合条件的材料或任务。</value>
+  </data>
+  <data name="BuyAndTrade" xml:space="preserve">
+    <value>购买与兑换</value>
+  </data>
+  <data name="Craft" xml:space="preserve">
+    <value>制作</value>
+  </data>
+  <data name="GatherAndFish" xml:space="preserve">
+    <value>采集与钓鱼</value>
+  </data>
+  <data name="QuestsAndDuties" xml:space="preserve">
+    <value>任务与副本</value>
+  </data>
+  <data name="ActivityJobsLeft" xml:space="preserve">
+    <value>{0} · 剩余 {1}</value>
+  </data>
+  <data name="QuestDetails" xml:space="preserve">
+    <value>任务详情</value>
+  </data>
+  <data name="OneTimeUnlocks" xml:space="preserve">
+    <value>一次性解锁</value>
+  </data>
+  <data name="Crafters" xml:space="preserve">
+    <value>能工巧匠</value>
+  </data>
+  <data name="MinerAndBotanist" xml:space="preserve">
+    <value>采矿工与园艺工</value>
+  </data>
+  <data name="Fisher" xml:space="preserve">
+    <value>捕鱼人</value>
+  </data>
+  <data name="CompleteEachUnlockOnceToUpgradeAllJobs" xml:space="preserve">
+    <value>完成每项解锁一次即可强化所有职业。</value>
+  </data>
+  <data name="CollectFromContent" xml:space="preserve">
+    <value>从副本中获取</value>
+  </data>
+  <data name="LocationVia" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="NpcShopCurrency" xml:space="preserve">
+    <value>NPC商店 · {0}</value>
+  </data>
+  <data name="NpcShopCurrencyQuestUnlockRequired" xml:space="preserve">
+    <value>NPC商店 · {0} · 需要先完成任务解锁</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>就绪</value>
+  </data>
+  <data name="CountNeeded" xml:space="preserve">
+    <value>需要 {0:N0} 个</value>
+  </data>
+  <data name="CountLeft" xml:space="preserve">
+    <value>剩余 {0:N0} 个</value>
+  </data>
+  <data name="TotalNeededInInventory" xml:space="preserve">
+    <value>总需求 {0:N0} · 背包中 {1:N0}</value>
+  </data>
+  <data name="InventoryCouldNotBeMatchedForThisItem" xml:space="preserve">
+    <value>无法核对该物品的背包数量。</value>
+  </data>
+  <data name="CoveredByQuestRewards" xml:space="preserve">
+    <value>任务奖励可抵扣 {0:N0}</value>
+  </data>
+  <data name="NeededForSteps" xml:space="preserve">
+    <value>{0} 所需</value>
+  </data>
+  <data name="NoArmorCostsAreAvailable" xml:space="preserve">
+    <value>没有可用的防具费用。</value>
+  </data>
+  <data name="TierPieceCount" xml:space="preserve">
+    <value>{0} · {1}/{2} 件</value>
+  </data>
+  <data name="TotalCostInventoryCoveredByOwnedPieces" xml:space="preserve">
+    <value>总费用 {0:N0} · 背包中 {1:N0} · 已拥有部件抵扣 {2:N0}</value>
+  </data>
+  <data name="NoArmorCostsLeftToShow" xml:space="preserve">
+    <value>没有剩余防具费用可显示。</value>
+  </data>
+  <data name="NoMatchingArmorTiersOrCurrencies" xml:space="preserve">
+    <value>没有符合条件的防具阶级或货币。</value>
+  </data>
+  <data name="CountPerMatchingPiece" xml:space="preserve">
+    <value>每件符合条件的部件需 {0:N0}</value>
+  </data>
+  <data name="BodyOrLegsAndOtherPieces" xml:space="preserve">
+    <value>躯干或腿部需 {0:N0} · 其他部件需 {1:N0}</value>
+  </data>
+  <data name="CountPerPiece" xml:space="preserve">
+    <value>每件需 {0:N0}</value>
+  </data>
+  <data name="CraftStepWithArtisan" xml:space="preserve">
+    <value>使用 Artisan 制作 {0}</value>
+  </data>
+  <data name="ArtisanDidntStartTheList" xml:space="preserve">
+    <value>Artisan 未能开始清单。</value>
+  </data>
+  <data name="ArtisanIsAlreadyCrafting" xml:space="preserve">
+    <value>Artisan 已在制作中。</value>
+  </data>
+  <data name="StartsArtisanPremadeStepList" xml:space="preserve">
+    <value>开始 Artisan 预设的 {0} 清单——包含预制作材料，数量足够制作一把武器。
+</value>
+  </data>
+  <data name="VendorMatsAreNotIncludedBuyThoseFirst" xml:space="preserve">
+    <value>不包含商店出售的材料——请先购买。</value>
+  </data>
+  <data name="AddCountToGatherAndChill" xml:space="preserve">
+    <value>将 {0} 添加到 Gather &amp; Chill</value>
+  </data>
+  <data name="AddedOneItemToGatherChillList" xml:space="preserve">
+    <value>已将 {0} 件物品添加到 Gather &amp; Chill 的采集清单。</value>
+  </data>
+  <data name="AddedItemsToGatherChillList" xml:space="preserve">
+    <value>已将 {0} 件物品添加到 Gather &amp; Chill 的采集清单。</value>
+  </data>
+  <data name="GatherAndChillDidntAcceptTheList" xml:space="preserve">
+    <value>Gather &amp; Chill 未接受该清单。</value>
+  </data>
+  <data name="AddsShortfallToGatherChillList" xml:space="preserve">
+    <value>将尚缺的数量添加到 Gather &amp; Chill 的采集清单（清单中已有的物品会保留较大的数量）：</value>
+  </data>
+  <data name="NothingShortHereHasAGatherAndChillRoute" xml:space="preserve">
+    <value>这里没有缺少且可通过 Gather &amp; Chill 路线采集的物品。</value>
+  </data>
+  <data name="StopGathering" xml:space="preserve">
+    <value>停止采集</value>
+  </data>
+  <data name="StoppingRelicTrackersGatheringJob" xml:space="preserve">
+    <value>正在停止 RelicTracker 的采集任务。</value>
+  </data>
+  <data name="GatherAndChillDidntStop" xml:space="preserve">
+    <value>Gather &amp; Chill 未能停止。</value>
+  </data>
+  <data name="GatherNow" xml:space="preserve">
+    <value>立即采集</value>
+  </data>
+  <data name="GatherAndChillIsGathering" xml:space="preserve">
+    <value>Gather &amp; Chill 正在采集 {0}。</value>
+  </data>
+  <data name="GatherAndChillDidntAcceptTheItem" xml:space="preserve">
+    <value>Gather &amp; Chill 未接受该物品。</value>
+  </data>
+  <data name="GatherAndChillIsAlreadyGathering" xml:space="preserve">
+    <value>Gather &amp; Chill 已在采集。</value>
+  </data>
+  <data name="GathersWithoutChangingSavedList" xml:space="preserve">
+    <value>采集 {0}，不会更改已保存的采集清单。</value>
+  </data>
+  <data name="FirstLucisTool" xml:space="preserve">
+    <value>首件卢克斯工具</value>
+  </data>
+  <data name="OnceLucisToolSalvagerSellsOthers" xml:space="preserve">
+    <value>拥有卢克斯工具后，可从遗失物品管理人处购买其余工具，每件 {0:N0} 金币。</value>
+  </data>
+  <data name="Crafter" xml:space="preserve">
+    <value>能工巧匠</value>
+  </data>
+  <data name="Gatherer" xml:space="preserve">
+    <value>采集工</value>
+  </data>
+  <data name="Gatherers" xml:space="preserve">
+    <value>采集工</value>
+  </data>
+  <data name="Knightshopper" xml:space="preserve">
+    <value>Knightshopper</value>
+  </data>
+  <data name="BuyNow" xml:space="preserve">
+    <value>立即购买</value>
+  </data>
+  <data name="SavingWasInterruptedTryAgain" xml:space="preserve">
+    <value>保存中断，请重试。</value>
+  </data>
+  <data name="SaveShoppingList" xml:space="preserve">
+    <value>保存购物清单</value>
+  </data>
+  <data name="CharacterChangedReopenPageAndSaveList" xml:space="preserve">
+    <value>角色已切换。请重新打开此页面并保存清单。</value>
+  </data>
+  <data name="FindListInKnightshopperUnderCurrency" xml:space="preserve">
+    <value>在 Knightshopper 的“{1}”分类中查找 {0}。</value>
+  </data>
+  <data name="SavingAgainReplacesListNothingPurchased" xml:space="preserve">
+    <value>再次保存会替换该购物清单，不会购买任何物品。</value>
+  </data>
+  <data name="KnightshopperIsBusy" xml:space="preserve">
+    <value>Knightshopper 正忙。</value>
+  </data>
+  <data name="StartsBuyingItemsWithCurrency" xml:space="preserve">
+    <value>立即开始使用 {0} 购买以下物品：</value>
+  </data>
+  <data name="KnightshopperFinishedBuying" xml:space="preserve">
+    <value>Knightshopper 已完成购买。</value>
+  </data>
+  <data name="KnightshopperRunCancelled" xml:space="preserve">
+    <value>Knightshopper 操作已取消。</value>
+  </data>
+  <data name="KnightshopperStoppedBeforeFinishing" xml:space="preserve">
+    <value>Knightshopper 尚未完成便已停止。</value>
+  </data>
+  <data name="KnightshopperFailed" xml:space="preserve">
+    <value>Knightshopper 失败：{0}</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>件物品</value>
+  </data>
+  <data name="KnightshopperBuyingWithCurrency" xml:space="preserve">
+    <value>Knightshopper 正在使用 {0} 购买：{1}/{2} {3}</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="SaveMissingPiecesToKnightshopper" xml:space="preserve">
+    <value>将缺少的部件保存到 Knightshopper</value>
+  </data>
+  <data name="SaveUpgradeMaterialsToKnightshopper" xml:space="preserve">
+    <value>将强化材料保存到 Knightshopper</value>
+  </data>
+  <data name="LucisToolForJob" xml:space="preserve">
+    <value>{0}的卢克斯工具</value>
+  </data>
+  <data name="BuyVia" xml:space="preserve">
+    <value>购买 · {0}</value>
+  </data>
+  <data name="Buy" xml:space="preserve">
+    <value>购买</value>
+  </data>
+  <data name="GatherVia" xml:space="preserve">
+    <value>采集 · {0}</value>
+  </data>
+  <data name="Gather" xml:space="preserve">
+    <value>采集</value>
+  </data>
+  <data name="Fish" xml:space="preserve">
+    <value>钓鱼</value>
+  </data>
+  <data name="TradeVia" xml:space="preserve">
+    <value>兑换 {0}</value>
+  </data>
+  <data name="Trade" xml:space="preserve">
+    <value>兑换</value>
+  </data>
+  <data name="ContentDrop" xml:space="preserve">
+    <value>副本掉落</value>
+  </data>
+  <data name="ChooseCrafterForToolArtisanList" xml:space="preserve">
+    <value>在工具的强化页面选择一名能工巧匠，以开始对应的 Artisan 清单。</value>
+  </data>
+  <data name="EachTierCountsCurrencyInBags" xml:space="preserve">
+    <value>每个阶级都会统计背包中该货币的全部数量，因此使用该货币的每个阶级都会显示它。</value>
+  </data>
+  <data name="OnlyJobLucisToProviders" xml:space="preserve">
+    <value>只统计该职业的 斯普拉和卢克斯材料（并发送给 Knightshopper / Gather &amp; Chill）。
+</value>
+  </data>
+  <data name="OnlyJobLucisToKnightshopper" xml:space="preserve">
+    <value>只统计该职业的 斯普拉和卢克斯材料（并发送给 Knightshopper）。
+</value>
+  </data>
+  <data name="NeededItemsUnavailableInKnightshopper" xml:space="preserve">
+    <value>Knightshopper 无法购买任何仍需的物品。</value>
+  </data>
+  <data name="RewardsInInventory" xml:space="preserve">
+    <value>背包中 {0}/{1}</value>
+  </data>
+  <data name="OneReward" xml:space="preserve">
+    <value>{0} 个奖励</value>
+  </data>
+  <data name="CountRewards" xml:space="preserve">
+    <value>{0} 个奖励</value>
+  </data>
+  <data name="PrefarmedQuestRewards" xml:space="preserve">
+    <value>已提前取得的任务奖励  ({0})</value>
+  </data>
+  <data name="OneJob" xml:space="preserve">
+    <value>{0} 个职业</value>
+  </data>
+  <data name="CountJobs" xml:space="preserve">
+    <value>{0} 个职业</value>
+  </data>
+  <data name="OneItem" xml:space="preserve">
+    <value>{0} 件物品</value>
+  </data>
+  <data name="CountItems" xml:space="preserve">
+    <value>{0} 件物品</value>
+  </data>
+  <data name="SetAtSouthHorn" xml:space="preserve">
+    <value>{0} · South Horn</value>
+  </data>
+  <data name="SetAtNorthHorn" xml:space="preserve">
+    <value>{0} · North Horn</value>
+  </data>
+  <data name="RewardsYouHaveCountTowardUpgrades" xml:space="preserve">
+    <value>已持有的奖励会计入这些强化所需的材料数量。</value>
+  </data>
+  <data name="ItemNumber" xml:space="preserve">
+    <value>物品 {0}</value>
+  </data>
+</root>

@@ -1,0 +1,60 @@
+{
+  "Eureka Job Armor": {
+    "Protean Crystal": "在優雷卡常風之地向 Gerolt 取得。"
+  },
+  "Eureka Anemos Armor": {
+    "Anemos Crystal": "優雷卡防具的最終階段：可染色，有 5 個魔晶石孔。"
+  },
+  "Elemental Armor +1": {
+    "Hydatos Crystal": "身體與腿部的花費比其他部位多。"
+  },
+  "Elemental Armor +2": {
+    "Eureka Fragment": "身體與腿部的花費比其他部位多。"
+  },
+  "Bozjan Armor": {
+    "Bozjan Coin": "在南方博茲雅戰線向 Resistance Supplier 取得。身體與腿部花費較多。"
+  },
+  "Augmented Bozjan Armor": {
+    "Bozjan Runner's Secrets (Head Gear)": "另需對應的博茲雅部位。在南方博茲雅戰線以 500 Bozjan Coin 購買，或從 Castrum Lacus Litore 取得。",
+    "Bozjan Runner's Secrets (Body Gear)": "另需對應的博茲雅部位。在南方博茲雅戰線以 999 Bozjan Coin 購買，或從 Castrum Lacus Litore 取得。",
+    "Bozjan Runner's Secrets (Hand Gear)": "另需對應的博茲雅部位。在南方博茲雅戰線以 500 Bozjan Coin 購買，或從 Castrum Lacus Litore 取得。",
+    "Bozjan Runner's Secrets (Leg Gear)": "另需對應的博茲雅部位。在南方博茲雅戰線以 999 Bozjan Coin 購買，或從 Castrum Lacus Litore 取得。",
+    "Bozjan Runner's Secrets (Foot Gear)": "另需對應的博茲雅部位。在南方博茲雅戰線以 500 Bozjan Coin 購買，或從 Castrum Lacus Litore 取得。"
+  },
+  "Law's Order": {
+    "Bozjan Gold Coin": "在甘戈斯取得。1 Bozjan Gold Coin = 100 Bozjan Silver Coin。身體與腿部花費較多。"
+  },
+  "Augmented Law's Order": {
+    "Runner's Plating (Head Gear)": "10 個 Plating 可兌換頭部用的 Orderly Runner's Secrets。Plating 掉落於女王古殿（零式）。強化還需要對應的 Law's Order 與強化博茲雅部位。",
+    "Runner's Plating (Body Gear)": "10 個 Plating 可兌換身體用的 Orderly Runner's Secrets。Plating 掉落於女王古殿（零式）。",
+    "Runner's Plating (Hand Gear)": "10 個 Plating 可兌換手部用的 Orderly Runner's Secrets。Plating 掉落於女王古殿（零式）。",
+    "Runner's Plating (Leg Gear)": "10 個 Plating 可兌換腿部用的 Orderly Runner's Secrets。Plating 掉落於女王古殿（零式）。",
+    "Runner's Plating (Foot Gear)": "10 個 Plating 可兌換腳部用的 Orderly Runner's Secrets。Plating 掉落於女王古殿（零式）。"
+  },
+  "Blade's Armor": {
+    "Bozjan Platinum Coin": "在紮杜諾爾高原取得。1 Bozjan Platinum Coin = 100 Bozjan Mythril Coin。這是不帶天佑女王效果的獨立套裝。身體與腿部花費較多。"
+  },
+  "Arcanaut's Armor": {
+    "Enlightenment Silver Piece": "在 Occult Crescent 的 South Horn 取得。"
+  },
+  "Arcanaut's Armor +1": {
+    "Aetherspun Silver": "需要基礎部位。Aetherspun Silver 約需 1,200 Enlightenment Silver Piece。",
+    "Aetherial Fixative": "Aetherial Fixative 約需 1,600 Enlightenment Gold Piece。"
+  },
+  "Arcanaut's Armor +2": {
+    "Aetherspun Gold": "需要 +1 部位。Aetherspun Gold 從寶箱掉落。",
+    "X-Fixative": "每個 X-Fixative 需要 10 Sanguinite。"
+  },
+  "Phantom Vision": {
+    "Enlightenment Silver Obol": "在 Occult Crescent 的 North Horn 取得。"
+  },
+  "Phantom Vision +1": {
+    "Final Final Fixative": "需要基礎部位，或以對應的 Arcanaut's +1 部位直接兌換，不需素材。Fixative 來自 North Horn 貨幣、寶箱及 Forked Tower: Magic。"
+  },
+  "Phantom Vision +2": {
+    "Final Final Fixative": "需要 +1 部位，或以對應的 Arcanaut's +2 部位直接兌換，不需素材。"
+  },
+  "Phantom Vision +3": {
+    "Final Final Fixative": "需要 +2 部位。"
+  }
+}

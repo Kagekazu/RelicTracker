@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NoArtisanPremadeListForThisStep" xml:space="preserve">
+    <value>此步骤没有 Artisan 预设清单。</value>
+  </data>
+  <data name="ArtisanIsAlreadyCrafting" xml:space="preserve">
+    <value>Artisan 已在制作中。</value>
+  </data>
+  <data name="ArtisanIsntReadyReloadOrUpdateItInXlplugins" xml:space="preserve">
+    <value>Artisan 尚未就绪。请在 /xlplugins 中重新加载或更新。</value>
+  </data>
+  <data name="ArtisanDidntStartTheListTryAgain" xml:space="preserve">
+    <value>Artisan 未能开始清单。请重试。</value>
+  </data>
+  <data name="GatherAndChillIsntLoadedOrIsTooOld" xml:space="preserve">
+    <value>Gather &amp; Chill 未加载或版本过旧。</value>
+  </data>
+  <data name="GatherAndChillDidntAcceptTheListTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill 未接受清单。请重试。</value>
+  </data>
+  <data name="GatherAndChillsTemporaryJobsArentAvailable" xml:space="preserve">
+    <value>Gather &amp; Chill 的临时任务不可用。</value>
+  </data>
+  <data name="GatherAndChillIsAlreadyGathering" xml:space="preserve">
+    <value>Gather &amp; Chill 已在采集。</value>
+  </data>
+  <data name="GatherAndChillHasNoGatheringRouteForThisItem" xml:space="preserve">
+    <value>Gather &amp; Chill 没有此物品的采集路线。</value>
+  </data>
+  <data name="GatherAndChillIsntReadyLogInAndTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill 尚未就绪。请登录后重试。</value>
+  </data>
+  <data name="GatherAndChillDidntStartGatheringTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill 未能开始采集。请重试。</value>
+  </data>
+  <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
+    <value>没有可停止的 RelicTracker 采集任务。</value>
+  </data>
+  <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
+    <value>Gather &amp; Chill 无法停止 RelicTracker 任务。</value>
+  </data>
+  <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
+    <value>Gather &amp; Chill 未能停止。请重试。</value>
+  </data>
+  <data name="EnableOrUpdateKnightshopperInXlpluginsToBuyMaterials" xml:space="preserve">
+    <value>请在 /xlplugins 中启用或更新 Knightshopper，以购买材料。</value>
+  </data>
+  <data name="KnightshopperDidntStartBuyingTryAgain" xml:space="preserve">
+    <value>Knightshopper 未能开始购买。请重试。</value>
+  </data>
+  <data name="BicolorGemstones" xml:space="preserve">
+    <value>双色宝石</value>
+  </data>
+  <data name="HuntSeals" xml:space="preserve">
+    <value>狩猎印章</value>
+  </data>
+  <data name="PvpCurrency" xml:space="preserve">
+    <value>PvP 货币</value>
+  </data>
+  <data name="Scrips" xml:space="preserve">
+    <value>票据</value>
+  </data>
+  <data name="Tomestones" xml:space="preserve">
+    <value>神典石</value>
+  </data>
+  <data name="SkybuildersScrips" xml:space="preserve">
+    <value>天穹街振兴票</value>
+  </data>
+  <data name="OccultCrescent" xml:space="preserve">
+    <value>蜃景幻界新月岛</value>
+  </data>
+  <data name="EnableOrUpdateKnightshopperInXlpluginsToSaveShoppingLists" xml:space="preserve">
+    <value>请在 /xlplugins 中启用或更新 Knightshopper，以保存购物清单。</value>
+  </data>
+  <data name="KnightshopperCouldNotSaveYourListReloadOrUpdateInXlplugins" xml:space="preserve">
+    <value>Knightshopper 无法保存清单。请在 /xlplugins 中重新加载或更新。</value>
+  </data>
+  <data name="ShoppingListSavedOpenKnightshopperAndSelectXUnderY" xml:space="preserve">
+    <value>购物清单已保存。打开 Knightshopper，并在 {1} 下选择 {0}。</value>
+  </data>
+  <data name="InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker" xml:space="preserve">
+    <value>在 Knightshopper 设置中打开 IPC，启用两项购买选项，并将 RelicTracker 添加到允许的插件中。</value>
+  </data>
+  <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
+    <value>Knightshopper 无法保存清单。请重试。</value>
+  </data>
+  <data name="KnightshopperCouldNotSaveTheListTryAgainAfterReopening" xml:space="preserve">
+    <value>Knightshopper 无法保存清单。重新打开后请重试。</value>
+  </data>
+  <data name="KnightshopperIsAlreadyBusy" xml:space="preserve">
+    <value>Knightshopper 正忙。</value>
+  </data>
+  <data name="KnightshopperCantBuyOneOfTheseItemsWithThisCurrency" xml:space="preserve">
+    <value>Knightshopper 无法使用此货币购买其中一种物品。</value>
+  </data>
+  <data name="NotLoggedIn" xml:space="preserve">
+    <value>尚未登录。</value>
+  </data>
+  <data name="NothingToBuy" xml:space="preserve">
+    <value>没有要购买的物品。</value>
+  </data>
+  <data name="KnightshopperIsntReadyYetTryAgainInAMoment" xml:space="preserve">
+    <value>Knightshopper 尚未就绪。请稍后重试。</value>
+  </data>
+  <data name="KnightshopperDidNotStartTryAgain" xml:space="preserve">
+    <value>Knightshopper 未能开始。请重试。</value>
+  </data>
+  <data name="ReasonAndText" xml:space="preserve">
+    <value>{0}&#xA;{1}</value>
+  </data>
+  <data name="UnexpectedResponseFormatFromFfxivCollect" xml:space="preserve">
+    <value>FFXIV Collect 返回了无法识别的格式。</value>
+  </data>
+  <data name="FfxivCollectSentRelicDataRelicTrackerCouldntReadTryRecheckLater" xml:space="preserve">
+    <value>FFXIV Collect 返回的遗器数据无法由 RelicTracker 读取。请稍后点击“重新检查”。</value>
+  </data>
+  <data name="CharacterNotFoundOnFfxivCollect" xml:space="preserve">
+    <value>在 FFXIV Collect 上找不到该角色。</value>
+  </data>
+  <data name="CharacterOrRelicCollectionIsPrivateOnFfxivCollect" xml:space="preserve">
+    <value>该角色或遗器收藏集在 FFXIV Collect 上设为私密。</value>
+  </data>
+  <data name="FfxivCollectRequestFailedX" xml:space="preserve">
+    <value>FFXIV Collect 请求失败（{0}）。</value>
+  </data>
+  <data name="EnterYourFfxivCollectCharacterId" xml:space="preserve">
+    <value>请输入你的 FFXIV Collect 角色 ID。</value>
+  </data>
+  <data name="FetchingFromFfxivCollect" xml:space="preserve">
+    <value>正在从 FFXIV Collect 获取数据…</value>
+  </data>
+  <data name="FfxivCollectTimedOutMogVaultProgressStillWorksPressRecheckLater" xml:space="preserve">
+    <value>FFXIV Collect 请求超时。MogVault 背包进度仍可用，请稍后点击“重新检查”。</value>
+  </data>
+  <data name="CouldNotReachFfxivCollectMogVaultProgressStillWorks" xml:space="preserve">
+    <value>无法连接到 FFXIV Collect。MogVault 背包进度仍可用。</value>
+  </data>
+</root>

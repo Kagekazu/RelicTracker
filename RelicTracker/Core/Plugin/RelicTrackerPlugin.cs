@@ -28,6 +28,7 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
 
         Configuration = Svc.PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
         Configuration.Initialize(Svc.PluginInterface);
+        Resources.Localization.Init(Configuration);
 
         MogVaultIpc.Init();
         ArtisanIpc.Init();
@@ -48,6 +49,7 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         Svc.ClientState.Login += pluginUi.OnCharacterChanged;
         Svc.ClientState.Logout += pluginUi.OnCharacterLoggedOut;
         Svc.GameInventory.InventoryChanged += pluginUi.OnInventoryChanged;
+        Resources.Localization.Changed += pluginUi.OnLanguageChanged;
 
         foreach (var commandName in CommandNames)
         {
@@ -77,6 +79,7 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
             Svc.ClientState.Login -= pluginUi.OnCharacterChanged;
             Svc.ClientState.Logout -= pluginUi.OnCharacterLoggedOut;
             Svc.GameInventory.InventoryChanged -= pluginUi.OnInventoryChanged;
+            Resources.Localization.Changed -= pluginUi.OnLanguageChanged;
             try
             {
                 Configuration.PersistIfDirty();
@@ -101,6 +104,7 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         ArtisanIpc.Dispose();
         KnightshopperIpc.Dispose();
         GatherChillIpc.Dispose();
+        Resources.Localization.Dispose();
         ECommonsMain.Dispose();
         return ValueTask.CompletedTask;
     }

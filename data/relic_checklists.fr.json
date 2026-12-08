@@ -1,0 +1,115 @@
+{
+  "A Relic Reborn": {
+    "Zenith": "Achetez 3 lymphes de Thavnair auprès d'Auriana à Mor Dhona.\nÉchangez la lymphe et votre arme relique au fourneau à côté de Gerolt.",
+    "Atma": "Terminez « L'âme des armes » pour débloquer le stade âtma.\nÉquipez votre arme zénith et récupérez les 12 âtmas lors d'ALÉA.\nApportez les âtmas et votre arme zénith à Jalzahn.",
+    "Animus": "Terminez « Les Chroniques du zodiaque » pour rencontrer G'jusana.\nAchetez et terminez les 9 livres, un à la fois, avec votre arme âtma équipée.\nRetournez voir Jalzahn.",
+    "Novus": "Débloquez les parchemins stellaires auprès de Hubairtin et achetez 3 encres enchantées de haute qualité.\nRemplissez votre parchemin avec 75 alexandrites et 75 transmutations de matéria réussies.\nApportez le parchemin rempli à Jalzahn.",
+    "Nexus": "Terminez « L'harmonisation des âmes » et faites harmoniser votre arme novus par Jalzahn.\nÉquipez l'arme et accumulez de la lumière dans les missions. Vérifiez-la avec la Lunette du zodiaque.\nRetournez voir Jalzahn quand l'arme est pleine.",
+    "Zodiac": "Récoltez les objets et fabriquez les objets HQ listés sous Obtenir les matériaux.\nRemettez-les lors des quatre sous-quêtes répétables.\nApportez les quatre récompenses et votre arme à Gerolt pour votre première arme, ou à Jalzahn pour les suivantes.",
+    "Zeta": "Terminez « L'heure du réveil » pour rencontrer Remon.\nAchetez et éveillez 12 Mahatma, un à la fois, en faisant des missions avec votre arme équipée.\nRetournez voir Jalzahn."
+  },
+  "Anima Weapons": {
+    "Animated": "Obtenez un cristal lumineux lors d'ALÉA dans chaque zone de Heavensward, ou remettez une arme du zodiaque zêta.\nÉchangez-les contre le cristal astral et le cristal ombral auprès de Syndony à Mor Dhona.\nRemettez les deux cristaux à Ardashir.",
+    "Awoken": "Acceptez « Les marches de l'éveil ».\nTerminez les 10 donjons listés dans l'ordre. Équipez votre arme animée avant d'emprunter chaque portail de sortie.\nRetournez voir Ardashir à Azys Lla.",
+    "Anima": "Récupérez les quatre types d'objets mystérieux et les quatre objets fabriqués.\nÉchangez-les auprès de Cristiana à Mor Dhona contre les quatre objets de quête.\nRemettez ces objets à Gerolt.",
+    "Hyperconductive": "Acceptez « Parole à l'esprit ».\nAchetez 5 huiles isolantes avec des mémoquartz poétiques et remettez-les.",
+    "Reconditioned": "Récupérez de la roche ombrale dure et du sable de cristal.\nFaites fabriquer du sable de cristal raffiné par Ulan à Idyllée, puis répartissez les statistiques de votre arme.",
+    "Sharpened": "Acceptez « Souvenirs vivifiants » et récupérez 50 agrégats résonnants.\nÉchangez-les auprès de Blamprest à Idyllée, puis remettez le tout à Ardashir.",
+    "Complete": "Terminez les trois donjons brutaux de « Le dernier transfert » avec le job correspondant.\nÉquipez l'arme pour accumuler de la densité éthérée. Vérifiez-la avec la Lunette anima améliorée.\nÉchangez 15 agrégats obscurs contre une Pierre d'âme perpétuelle et terminez l'amélioration.",
+    "Lux": "Terminez « Un esprit qui fait corps » et « Un courrier qui fait autorité » si nécessaire.\nTerminez les 12 défis brutaux dans leurs groupes pour « Double complicité ».\nAchetez 1 encre enchantée ancienne et remettez-la."
+  },
+  "Eureka Weapons": {
+    "Base": "Obtenez l'arme vieillie lors de votre quête de job de niveau 70.\nFarmez à Eurêka Anemos et échangez les cristaux Anemos contre des cristaux instables auprès de Gerolt.\nÉchangez l'arme et 100 cristaux instables auprès de Gerolt.",
+    "Base +1": "Réunissez 400 cristaux instables à Eurêka Anemos.\nÉchangez-les avec l'arme de base auprès de Gerolt.",
+    "Base +2": "Réunissez 800 cristaux instables à Eurêka Anemos.\nÉchangez-les avec l'arme +1 auprès de Gerolt.",
+    "Anemos": "Obtenez 3 plumes de Pazuzu sur Pazuzu ou auprès de la sentinelle de l'expédition.\nApportez les plumes et votre arme +2 à Gerolt avec le job correspondant.",
+    "Pagos": "Débloquez la bouilloire à éther vicié à Eurêka Pagos.\nRemplissez-la en battant des ennemis et échangez les charges à la forge à cristaux.\nÉchangez 5 cristaux instables de glace et votre arme Anemos auprès de Gerolt.",
+    "Pagos +1": "Échangez des charges de bouilloire contre 10 cristaux instables de glace à la forge à cristaux.\nObtenez 500 cristaux Pagos sur les monstres notoires et remettez le tout à Gerolt.",
+    "Elemental": "Récupérez 16 cristaux instables de glace et 5 glaces de Louhi à Eurêka Pagos.\nÉchangez-les avec votre arme Pagos +1 auprès de Gerolt.",
+    "Elemental +1": "Débloquez 10 actions Logos différentes à Eurêka Pyros.\nRécupérez 150 cristaux Pyros et échangez-les avec votre arme élémentaire.",
+    "Elemental +2": "Débloquez 20 actions Logos différentes à Eurêka Pyros.\nRécupérez 200 cristaux Pyros et échangez-les avec votre arme élémentaire +1.",
+    "Pyros": "Débloquez 30 actions Logos différentes.\nRécupérez 300 cristaux Pyros et 5 braises de Penthésilée, puis remettez-les.",
+    "Hydatos": "Récupérez 50 cristaux Hydatos sur les monstres notoires d'Eurêka Hydatos.\nÉchangez-les avec votre arme Pyros auprès de Gerolt.",
+    "Hydatos +1": "Récupérez 100 cristaux Hydatos.\nÉchangez-les avec votre arme Hydatos auprès de Gerolt.",
+    "Base (Physeos)": "Récupérez 100 cristaux Hydatos.\nÉchangez-les avec votre arme Hydatos +1 auprès de Gerolt.",
+    "Eureka": "Récupérez 100 cristaux Hydatos et 5 écailles de dragon de cristal.\nObtenez les écailles avec « Défi : Provenance indéfinie », puis remettez les deux matériaux à Gerolt.",
+    "Physeos": "Obtenez 100 fragments d'Eurêka dans l'Arsenal de Baldesion.\nÉchangez-les avec votre arme Eurêka auprès de Gerolt pour obtenir son bonus élémentaire."
+  },
+  "Resistance Weapons": {
+    "Resistance": "Terminez les quêtes d'introduction de Save the Queen jusqu'à « Une nouvelle lame pour Gunnhildr » pour votre première arme.\nPour un autre job, échangez 4 écailles ombrales de Thavnair dans « L'arsenal des résistants ».",
+    "Augmented": "Acceptez « Une arme à mémoire d'éléphant ».\nFarmez 20 amas mémoriels de tourment, de peine et de terreur chacun à Bozja ou lors d'ALÉA de Heavensward.\nRemettez les amas mémoriels pour l'amélioration.",
+    "Recollection": "Acceptez « Et un soupçon de sauvagerie ».\nRécupérez et remettez 6 amas mémoriels de sauvagerie obtenus dans les donjons de Heavensward synchronisés, la mission aléatoire Montée en niveau ou à Bozja.",
+    "Law's Order": "Atteignez le rang 10 de la Résistance, terminez Castrum Lacus Litore et l'histoire jusqu'à Delubrum Reginae.\nRécupérez 15 amas mémoriels de répugnance et remettez-les pour « Les amas de la métamorphose ».",
+    "Augmented Law's Order": "Once: terminez « Une grosse bouboule bien utile » avec 18 amas mémoriels de menace et 18 amas mémoriels d'exécration.\nPar arme : remettez 15 reliques abandonnées pour « Armes à la carte ».",
+    "Blade's": "Once: débloquez les Hauts plateaux de Zadnor, terminez « Un vieux rêve de Bozjien », ses trois quêtes de matériaux et « Entourloupe à la loupe ».\nPar arme : récupérez 15 cristaux du volcan émotionnel et remettez-les pour « Résiste, prouve que tu existes »."
+  },
+  "Manderville Weapons": {
+    "Manderville": "Terminez l'histoire d'Hildibrand jusqu'à « Une armée de gentilshommes ».\nAchetez 3 météorites rarissimes auprès de Jubrunnah et remettez-les.",
+    "Amazing": "Terminez « Tel gentilhomme, tel gentilhomme » et acceptez « L'instinct combatif » auprès de Gerolt (armes suivantes : « Les armes éblouissantes des Manderville »).\nAchetez 3 chondrites rarissimes auprès de Jubrunnah et remettez-les.",
+    "Majestic": "Terminez « Un visiteur, venu d'ailleurs » et acceptez « Quand les forgerons boivent, les armes trinquent » auprès de Gerolt (armes suivantes : « Les armes majestueuses des Manderville »).\nAchetez 3 achondrites rarissimes auprès de Jubrunnah, remettez-les et choisissez vos statistiques.",
+    "Mandervillous": "Terminez « Le cadeau des Dieux » et acceptez « La dernière danse » auprès de Gerolt (armes suivantes : « Les armes manderveilleuses des Manderville »).\nAchetez 3 cristallites cosmiques auprès de Jubrunnah, remettez-les et choisissez vos statistiques."
+  },
+  "Phantom Weapons": {
+    "Penumbrae": "Once: débloquez l'île de Lunule et récupérez 3 exemplaires de chacun des six demi-âtmas.\nPar arme : achetez 3 lunulites auprès d'Ermina et échangez-les auprès de Dodokkuli.",
+    "Umbrae": "Once: remettez les matériaux pour « La tablette qui tombe à pic » et remplissez le Magi sphérier avec les missions aléatoires.\nPar arme : échangez 3 ombralites et votre arme penumbra auprès de Dodokkuli.",
+    "Obscurum": "Once: remettez les matériaux pour « Recherche technique désespérément » et récupérez 1 200 pâtes de cristal dans les missions.\nPar arme : échangez 3 alunites et votre arme umbra auprès de Dodokkuli.",
+    "Eclipticum": "Once: terminez les remises de « Aux frontières du mirage » et récupérez 100 exemplaires de chaque dissipateur spirituel à l'île de Lunule septentrionale ou dans les missions aléatoires.\nPar arme : échangez 3 écliptites et votre arme obscurum auprès de Dodokkuli.",
+    "Occultum": "Terminez « Les mémentos martiaux » pour convertir votre arme eclipticum.\nApportez les armes eclipticum des jobs suivants à Dodokkuli pour la même conversion.\nTerminez « Finale fantasmagorie » pour clore l'histoire."
+  },
+  "Lucis Tools": {
+    "Mastercraft": "Terminez votre quête de classe d'artisan ou de récolteur de niveau 50 pour obtenir l'outil de base.",
+    "Supra": "Apportez votre outil de base et 1 demi-matéria de la maîtrise divine à Talan à Mor Dhona.\n[[Crafters]]\nFabriquez l'objet à remettre propre à votre classe, listé sous Obtenir les matériaux. La fabrication utilise les 2 demi-matérias de l'artifice III.\n[[Gatherers]]\nRécoltez 30 roches antéombrales en tant que mineur ou 30 rondins fragrants en tant que botaniste pour un avoir minier de Talan ou un avoir botanique de Talan. Apportez aussi 2 demi-matérias de l'artifice III.\n[[Fisher]]\nAttrapez un Olgoi-Khorkhoi par vague de chaleur en pêchant au vif un poisson tempête. Apportez aussi 2 demi-matérias de l'artifice III.",
+    "Lucis": "Échangez votre outil supra, 5 pierres de lune et votre objet de classe auprès de Talan.\n[[Crafters]]\nFabriquez 5 exemplaires de l'objet final propre à votre classe, listé sous Obtenir les matériaux.\n[[Gatherers]]\nRécoltez les matériaux de classe pour un avoir minier expert de Talan ou un avoir botanique expert de Talan.\n[[Fisher]]\nRécupérez 15 cristaux de givre et 10 cocoquillages géants pour un avoir pêcheur expert de Talan."
+  },
+  "Skysteel Tools": {
+    "Skysteel": "Terminez « Un projet en acier trempé » et ouvrez la boîte à outils avec la classe de votre choix.\nAchetez les outils de base des autres classes auprès de Denys pour 80 000 gils chacun.",
+    "Skysteel +1": "[[Crafters]]\nFabriquez 20 objets de premier niveau et remettez-les à Denys.\n[[Gatherers]]\nRécoltez 340 objets de premier niveau et 120 objets cachés, puis retournez voir Denys.\n[[Fisher]]\nAttrapez 40 coraux sapients à la Rivière Thaliak et retournez voir Denys.",
+    "Dragonsung": "Remettez les objets de classe à Denys et terminez une fois « Une collaboratrice qui ne perd pas le nord ».\n[[Crafters]]\nFabriquez 30 objets de deuxième niveau.\n[[Gatherers]]\nRécoltez 510 objets de deuxième niveau et 180 objets cachés.\n[[Fisher]]\nAttrapez 60 coquillages draconiques à la Bouteille d'eau de source miraculeuse.",
+    "Augmented Dragonsung": "Acceptez « Des outils tels des étoiles » auprès de Nimie. Équipez l'outil actuel pendant la récolte ou la pêche.\n[[Crafters]]\nFabriquez des objets de collection et échangez-les contre 90 composants pour affinage, puis remettez-les à Nimie.\n[[Gatherers]]\nRécoltez 500 objets de troisième niveau pour 50 composants pour affinage. Remettez-les avec 180 objets cachés à Nimie.\n[[Fisher]]\nAttrapez 60 Fleur-de-prunier à la Source des Pruniers. Échangez-les contre 6 composants pour affinage d'outil de Cielacier de pêcheur et remettez-les à Nimie.",
+    "Skysung": "Acceptez « Un ciel nouveau à l'horizon » auprès de Nimie et équipez l'outil actuel pendant la récolte ou la pêche.\n[[Crafters]]\nFabriquez des objets de collection et échangez-les contre 105 composants annexes pour affinage. Remettez-les à Nimie.\n[[Gatherers]]\nRécoltez 600 objets de quatrième niveau pour 60 composants annexes pour affinage. Remettez-les avec 200 objets cachés à Nimie.\n[[Fisher]]\nAttrapez 70 chasseurs allagois au Quadrant alpha. Échangez-les contre 7 composants annexes pour affinage d'outil de Cielacier de pêcheur et remettez-les à Nimie.",
+    "Skybuilders'": "Acceptez « Amélioration ultime » auprès d'Emeny. Échangez vos objets à remettre auprès de Bras d'acier, puis remettez les composants à Emeny.\n[[Crafters]]\nUtilisez la recette d'expert pour fabriquer assez d'objets de collection pour 60 composants pour affinage final.\n[[Gatherers]]\nRécoltez 36 objets à haute valeur de collection et 750 objets du Diadème pour les deux types de composants.\n[[Fisher]]\nAttrapez 50 poissons follets et 50 morimogs à la valeur de collection maximale pour les composants de canne et de moulinet."
+  },
+  "Resplendent Tools": {
+    "Resplendent": "[[Crafters]]\nAchetez le matériau I avec des assignats mauves d'artisan.\nFabriquez les composants I, II et III dans l'ordre, en échangeant chaque lot auprès de Limbeth contre le matériau suivant.\nÉchangez 60 matériaux IV contre l'outil.\n[[Gatherers]]\nEnregistrez 220 objets différents de mineur ou 340 objets différents de botaniste pour obtenir l'outil correspondant.\n[[Fisher]]\nEnregistrez 1 140 poissons différents pour obtenir la canne."
+  },
+  "Splendorous Tools": {
+    "Splendorous": "Terminez « L'inspiration venue du for intérieur » et ouvrez la boîte à outils avec la classe de votre choix.\nAchetez les outils de base des autres classes auprès de Quinnana pour 750 assignats chacun.",
+    "Augmented": "Acceptez « L'intégrité comme outil de persuasion » et remettez les matériaux au Cristarium.\n[[Crafters]]\nFabriquez des objets de collection de premier niveau avec des matériaux des merveilles.\n[[Gatherers]]\nÉquipez l'outil et récoltez 60 objets de collection plus 180 éclats cachés.\n[[Fisher]]\nÉquipez la canne et attrapez 30 hippocampes platinés et 30 gardiennes du Clavis.",
+    "Crystalline": "Acceptez « Dites-le avec des outils » et remettez les matériaux au Cristarium.\n[[Crafters]]\nFabriquez des objets de collection de deuxième niveau avec des matériaux des merveilles.\n[[Gatherers]]\nÉquipez l'outil et récoltez 70 objets de collection plus 210 cristaux cachés.\n[[Fisher]]\nÉquipez la canne et attrapez 40 Moirure-de-Beaumiroir et 40 pirarucus royaux.",
+    "Chora-Zoi's": "Acceptez « Améliorés et bariolés » et remettez les matériaux au Cristarium.\n[[Crafters]]\nFabriquez des objets de collection de troisième niveau avec des matériaux des merveilles.\n[[Gatherers]]\nÉquipez l'outil et récoltez 70 objets de collection plus 210 cristaux d'affinage cachés.\n[[Fisher]]\nÉquipez la canne et attrapez 40 poissons dotons jaunes et 40 mélancolies pardonnées.",
+    "Brilliant": "Acceptez « Splendide, tel est son nom » et remettez les matériaux au Cristarium.\n[[Crafters]]\nFabriquez des objets de collection de quatrième niveau avec des matériaux des merveilles.\n[[Gatherers]]\nÉquipez l'outil et récoltez 70 objets de collection plus 210 agrégats d'affinage.\n[[Fisher]]\nÉquipez la canne et attrapez 40 Nappe-d'huile et 40 limaces Gonzalo.",
+    "Vrandtic": "Acceptez « Plus qu'un outil, un symbole » et remettez les matériaux au Cristarium.\n[[Crafters]]\nFabriquez des objets de collection de cinquième niveau avec la recette d'expert.\n[[Gatherers]]\nÉquipez l'outil et récoltez les objets et 220 agrégats d'affinage. Utilisez la réduction éthérée ou l'échange auprès de Quinnana.\n[[Fisher]]\nÉquipez la canne et attrapez environ 43 lingots ronkas à haute valeur de collection pour 170 matériaux de cinquième niveau pour outil des merveilles de pêcheur.",
+    "Lodestar": "Acceptez « Finition scintillante » et remettez les matériaux au Cristarium.\n[[Crafters]]\nFabriquez des objets de collection de sixième niveau avec la recette d'expert.\n[[Gatherers]]\nÉquipez l'outil et récoltez les objets et 220 agrégats d'affinage. Utilisez la réduction éthérée ou l'échange auprès de Quinnana.\n[[Fisher]]\nÉquipez la canne et attrapez environ 43 obstinations de Saint-Fathric à la valeur de collection maximale pour 170 matériaux de sixième niveau pour outil des merveilles de pêcheur."
+  },
+  "Cosmic Tools": {
+    "Cosmic": "Obtenez votre prototype avec « Un projet d'envergure cosmique » ou auprès de Researchingway.\nObtenez des données de recherche de types I à IV lors des missions stellaires avec la classe correspondante.\nRetournez voir Researchingway pour chaque amélioration.",
+    "Stellar": "Faites des missions stellaires avec la classe correspondante pour obtenir le type V et compléter les types I à IV.\nRetournez voir Researchingway pour chaque amélioration.",
+    "Hyper": "Faites des missions stellaires de classe A pour le type VI et complétez les types de données précédents si nécessaire.\nRetournez voir Researchingway pour chaque amélioration.",
+    "Stellar (final)": "Obtenez le type VII et complétez les types I à VI avec les missions stellaires.\nRetournez voir Researchingway pour terminer l'outil."
+  },
+  "Eurekan Armor": {
+    "Eureka Job Armor": "Apportez votre armure de job vieillie et 50 cristaux instables par pièce à Gerolt à Eurêka Anemos.",
+    "Eureka Job Armor +1": "Apportez la pièce de base et 150 cristaux instables à Gerolt à Eurêka Anemos.",
+    "Eureka Job Armor +2": "Apportez la pièce +1 et 400 cristaux instables à Gerolt à Eurêka Anemos.",
+    "Eureka Anemos Armor": "Apportez la pièce +2 et 150 cristaux Anemos à Gerolt à Eurêka Anemos.",
+    "Elemental Armor": "Récupérez des cristaux Pyros et échangez-en 40 par pièce auprès de l'artisan de l'expédition à Eurêka Pyros.",
+    "Elemental Armor +1": "Apportez les pièces de base et des cristaux Hydatos à l'artisan de l'expédition à Eurêka Hydatos.",
+    "Elemental Armor +2": "Obtenez des fragments d'Eurêka dans l'Arsenal de Baldesion et échangez-les avec vos pièces +1 auprès de l'artisan de l'expédition à Eurêka Hydatos."
+  },
+  "Resistance Armor": {
+    "Bozjan Armor": "Récupérez des pièces bozjiennes au Front sud de Bozja et échangez-les auprès du technicien.",
+    "Augmented Bozjan Armor": "Obtenez les matériaux ultralégers pour équipement bozjien correspondant à chaque pièce.\nÉchangez la pièce de base et ses matériaux auprès du technicien.",
+    "Law's Order": "Récupérez des pièces bozjiennes en or et achetez les pièces du verdict des Juges auprès du technicien.",
+    "Augmented Law's Order": "Obtenez dans Delubrum Reginae (sadique) les plaques d'alliage léger de l'emplacement voulu pour les matériaux ultralégers pour équipement du verdict des Juges.\nÉchangez les matériaux, la pièce du verdict des Juges et la pièce bozjienne améliorée correspondante.",
+    "Blade's Armor": "Récupérez des pièces bozjiennes en platine aux Hauts plateaux de Zadnor et échangez-les contre l'armure de Gunnhildr."
+  },
+  "Phantom Armor": {
+    "Arcanaut's Armor": "Obtenez des pièces d'argent des douze cités à l'île de Lunule méridionale et échangez-en 4 000 par pièce d'armure de naufragé du croissant.",
+    "Arcanaut's Armor +1": "Pour chaque pièce, récupérez 3 fils magiques argentés et 3 agents fixants.\nÉchangez-les avec la pièce de base à l'île de Lunule méridionale.",
+    "Arcanaut's Armor +2": "Pour chaque pièce, récupérez 3 fils magiques dorés et 6 agents fixants X.\nÉchangez-les avec la pièce +1 à l'île de Lunule méridionale.",
+    "Phantom Vision": "Obtenez des pièces de nickel des douze cités à l'île de Lunule septentrionale et échangez-en 4 000 par pièce d'armure de vision fantomatique.",
+    "Phantom Vision +1": "Apportez la pièce de base et 3 agents fixants ultimes à l'armurier de l'île de Lunule septentrionale, ou échangez une pièce de naufragé du croissant +1 correspondante.",
+    "Phantom Vision +2": "Apportez la pièce +1 et 4 agents fixants ultimes à l'armurier de l'île de Lunule septentrionale, ou échangez une pièce de naufragé du croissant +2 correspondante.",
+    "Phantom Vision +3": "Apportez la pièce +2 et 8 agents fixants ultimes à l'armurier de l'île de Lunule septentrionale."
+  }
+}

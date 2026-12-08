@@ -1,3 +1,6 @@
+using RelicTracker.Resources;
+using RelicTracker.Resources.Materials;
+
 namespace RelicTracker.Framework;
 
 public sealed class ShoppingMaterialRow
@@ -284,7 +287,7 @@ public static class ShoppingListBuilder
                     continue;
                 }
 
-                var name = ItemDisplayNames.Label([toolId], $"{line.JobList[slot]} Lucis tool");
+                var name = ItemDisplayNames.Label([toolId], Loc.Format(MaterialsStrings.LucisToolForJob, GameText.Job(line.JobList[slot])));
                 result.Add(new()
                 {
                     Step = step,

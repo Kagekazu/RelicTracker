@@ -1,0 +1,115 @@
+{
+  "A Relic Reborn": {
+    "Zenith": "모르도나의 오리아나에게서 Thavnairian Mist 3개를 구매하세요.\n게롤트 옆의 화로에서 Mist와 유물 무기를 교환하세요.",
+    "Atma": "'Up in Arms'를 완료해 아트마를 해금하세요.\n제니스 무기를 장비하고 돌발 임무에서 아트마 12개를 모두 모으세요.\n아트마와 제니스 무기를 Jalzahn에게 가져가세요.",
+    "Animus": "'Trials of the Braves'를 완료해 G'jusana를 만나세요.\n아트마 무기를 장비한 채 책 9권을 한 권씩 구매해 모두 완료하세요.\nJalzahn에게 돌아가세요.",
+    "Novus": "Hubairtin을 통해 Sphere Scroll을 해금하고 Superior Enchanted Ink 3개를 구매하세요.\n스크롤을 Alexandrite 75개와 마테리아 주입 성공 75회로 채우세요.\n채운 스크롤을 Jalzahn에게 가져가세요.",
+    "Nexus": "'Mmmmmm, Soulglazed Relics'를 완료하고 Jalzahn에게 노부스 무기를 Soulglaze 받으세요.\n무기를 장비하고 임무에서 빛을 모으세요. Zodiac Glass로 확인하세요.\n무기가 가득 차면 Jalzahn에게 돌아가세요.",
+    "Zodiac": "재료 모으기에 표시된 아이템과 HQ 제작품을 모으세요.\n반복 가능한 하위 퀘스트 4개에서 납품하세요.\n보상 4개와 무기를 첫 무기라면 게롤트에게, 이후 무기라면 Jalzahn에게 가져가세요.",
+    "Zeta": "'Rise and Shine'을 완료해 Remon을 만나세요.\n무기를 장비한 채 임무를 돌며 Mahatma 12개를 하나씩 구매해 각성시키세요.\nJalzahn에게 돌아가세요."
+  },
+  "Anima Weapons": {
+    "Animated": "창천의 이슈가르드 각 지역의 돌발 임무에서 Luminous Crystal을 하나씩 얻거나, 조디악 제타 무기를 납품하세요.\n모르도나의 Syndony에게서 Astral Nodule과 Umbral Nodule로 교환하세요.\n두 Nodule을 아르다시르에게 건네세요.",
+    "Awoken": "'Toughening Up'을 수락하세요.\n목록의 던전 10개를 순서대로 클리어하세요. 출구 포털을 사용하기 전에 매번 애니메이티드 무기를 장비하세요.\n아지스 라의 아르다시르에게 돌아가세요.",
+    "Anima": "Unidentifiable 아이템 4종과 제작품 4종을 모으세요.\n모르도나의 Cristiana에게 퀘스트 아이템 4개로 교환하세요.\n그 아이템을 게롤트에게 전달하세요.",
+    "Hyperconductive": "'Finding Your Voice'를 수락하세요.\n시학 석판으로 Aether Oil 5개를 구매해 납품하세요.",
+    "Reconditioned": "Umbrite와 Crystal Sand를 모으세요.\n이딜샤이어의 울란에게 Refined Crystal Sand를 만들어 받은 뒤 무기 능력치를 분배하세요.",
+    "Sharpened": "'Future Proof'를 수락하고 Singing Cluster 50개를 모으세요.\n이딜샤이어의 Blamprest와 교환한 뒤 아르다시르에게 전달하세요.",
+    "Complete": "'Born Again Anima'를 위해 해당 직업으로 어려움 던전 3개를 클리어하세요.\n무기를 장비해 에테르 밀도를 올리세요. Enhanced Anima Glass로 확인하세요.\nPneumite 15개를 Newborn Soulstone으로 교환해 강화를 마치세요.",
+    "Lux": "필요하면 'Body and Soul'과 'Words of Wisdom'을 완료하세요.\n'Best Friends Forever'를 위해 어려움 토벌전 12개를 목록의 그룹별로 클리어하세요.\nArchaic Enchanted Ink 1개를 구매해 납품하세요."
+  },
+  "Eureka Weapons": {
+    "Base": "70레벨 직업 퀘스트에서 Antiquated 무기를 받으세요.\n에우레카 아네모스에서 아네모스 크리스탈을 모아 게롤트에게서 Protean Crystal로 교환하세요.\n무기와 Protean Crystal 100개를 게롤트와 교환하세요.",
+    "Base +1": "에우레카 아네모스에서 Protean Crystal 400개를 모으세요.\n기본 무기와 함께 게롤트와 교환하세요.",
+    "Base +2": "에우레카 아네모스에서 Protean Crystal 800개를 모으세요.\n+1 무기와 함께 게롤트와 교환하세요.",
+    "Anemos": "Pazuzu 또는 Expedition Birdwatcher에게서 Pazuzu's Feather 3개를 얻으세요.\n해당 직업으로 깃털과 +2 무기를 게롤트에게 가져가세요.",
+    "Pagos": "에우레카 파고스에서 vitiated aether kettle을 해금하세요.\n적을 쓰러뜨려 채운 뒤 Crystal Forge에서 충전량을 교환하세요.\nFrosted Protean Crystal 5개와 아네모스 무기를 게롤트와 교환하세요.",
+    "Pagos +1": "Crystal Forge에서 kettle 충전량을 Frosted Protean Crystal 10개로 교환하세요.\nNM에게서 파고스 크리스탈 500개를 얻어 모두 게롤트에게 납품하세요.",
+    "Elemental": "에우레카 파고스에서 Frosted Protean Crystal 16개와 Louhi's Ice 5개를 모으세요.\n파고스 +1 무기와 함께 게롤트와 교환하세요.",
+    "Elemental +1": "에우레카 피로스에서 서로 다른 로고스 액션 10개를 해금하세요.\n피로스 크리스탈 150개를 모아 엘리멘탈 무기와 함께 교환하세요.",
+    "Elemental +2": "에우레카 피로스에서 서로 다른 로고스 액션 20개를 해금하세요.\n피로스 크리스탈 200개를 모아 엘리멘탈 +1 무기와 함께 교환하세요.",
+    "Pyros": "서로 다른 로고스 액션 30개를 해금하세요.\n피로스 크리스탈 300개와 Penthesilea's Flame 5개를 모아 납품하세요.",
+    "Hydatos": "에우레카 히다토스의 NM에게서 히다토스 크리스탈 50개를 모으세요.\n피로스 무기와 함께 게롤트와 교환하세요.",
+    "Hydatos +1": "히다토스 크리스탈 100개를 모으세요.\n히다토스 무기와 함께 게롤트와 교환하세요.",
+    "Base (Physeos)": "히다토스 크리스탈 100개를 모으세요.\n히다토스 +1 무기와 함께 게롤트와 교환하세요.",
+    "Eureka": "히다토스 크리스탈 100개와 Crystalline Scale 5개를 모으세요.\n'Crystalline Provenance'에서 Scale을 얻은 뒤 두 재료를 모두 게롤트에게 납품하세요.",
+    "Physeos": "발데시온 무기고에서 Eureka Fragment 100개를 얻으세요.\n원소 보너스를 위해 에우레카 무기와 함께 게롤트와 교환하세요."
+  },
+  "Resistance Weapons": {
+    "Resistance": "첫 무기는 세이브 더 퀸 도입 퀘스트를 'Fire in the Forge'까지 완료하세요.\n다른 직업은 'Resistance Is (Not) Futile'에서 Thavnairian Scalepowder 4개를 교환하세요.",
+    "Augmented": "'For Want of a Memory'를 수락하세요.\n보즈야 또는 창천의 이슈가르드 돌발 임무에서 Tortured, Sorrowful, Harrowing Memory를 각각 20개씩 모으세요.\nMemory를 납품해 강화하세요.",
+    "Recollection": "'The Will to Resist'를 수락하세요.\n레벨 동기화된 창천의 이슈가르드 던전, 무작위 임무: 레벨링 또는 보즈야에서 Bitter Memory 6개를 모아 납품하세요.",
+    "Law's Order": "레지스탕스 계급 10을 달성하고 카스트룸 라쿠스리토레를 클리어한 뒤 군힐드 사원까지 스토리를 완료하세요.\nLoathsome Memory 15개를 모아 'Change of Arms'에 납품하세요.",
+    "Augmented Law's Order": "Once: Haunting Memory 18개와 Vexatious Memory 18개로 'The Resistance Remembers'를 완료하세요.\n무기마다: 'A New Path of Resistance'에 Timeworn Artifact 15개를 납품하세요.",
+    "Blade's": "Once: 자트노르 고원을 해금하고 'What Dreams Are Made Of', 재료 퀘스트 3개, 'A Done Deal'을 완료하세요.\n무기마다: Raw Emotion 15개를 모아 'Irresistible'에 납품하세요."
+  },
+  "Manderville Weapons": {
+    "Manderville": "힐디브랜드 스토리를 'The Imperfect Gentleman'까지 완료하세요.\nJubrunnah에게서 Manderium Meteorite 3개를 구매해 납품하세요.",
+    "Amazing": "'Generational Bonding'을 완료하고 게롤트에게서 'Well-oiled'를 수락하세요(이후 무기: 'The Next Mander-level').\nJubrunnah에게서 Complementary Chondrite 3개를 구매해 납품하세요.",
+    "Majestic": "'Not from Around Here'를 완료하고 게롤트에게서 'A Spirited Reforging'을 수락하세요(이후 무기: 'In Need of Adjustment').\nJubrunnah에게서 Amplifying Achondrite 3개를 구매해 납품하고 능력치를 고르세요.",
+    "Mandervillous": "'Gentlemen at Heart'를 완료하고 게롤트에게서 'Resonating with Perfection'을 수락하세요(이후 무기: 'Positively Mandervillous').\nJubrunnah에게서 Cosmic Crystallite 3개를 구매해 납품하고 능력치를 고르세요."
+  },
+  "Phantom Weapons": {
+    "Penumbrae": "Once: Occult Crescent를 해금하고 Demiatma 6종을 각각 3개씩 모으세요.\n무기마다: Ermina에게서 Arcanite 3개를 구매해 Dodokkuli와 교환하세요.",
+    "Umbrae": "Once: 'Keeping the Old Ways Alive'에 재료를 납품하고 무작위 임무로 Aetherwell Array를 채우세요.\n무기마다: Waxing Arcanite 3개와 Penumbrae 무기를 Dodokkuli와 교환하세요.",
+    "Obscurum": "Once: 'Timeworn Techniques'에 재료를 납품하고 임무에서 Crystal Paste 1,200개를 모으세요.\n무기마다: Waning Arcanite 3개와 Umbrae 무기를 Dodokkuli와 교환하세요.",
+    "Eclipticum": "Once: 'Under No Illusion' 납품을 마치고 North Horn 또는 무작위 임무에서 Phantom Dispeller를 종류별로 100개씩 모으세요.\n무기마다: Ecliptic Arcanite 3개와 Obscurum 무기를 Dodokkuli와 교환하세요.",
+    "Occultum": "'Final Phantasm'을 완료해 Eclipticum 무기를 전환하세요.\n이후 직업의 Eclipticum 무기도 Dodokkuli에게 가져가 같은 방식으로 전환하세요.\n'All Too Fleeting'을 완료해 스토리를 마무리하세요."
+  },
+  "Lucis Tools": {
+    "Mastercraft": "50레벨 제작 또는 채집 클래스 퀘스트를 완료해 기본 도구를 받으세요.",
+    "Supra": "기본 도구와 Mastercraft Demimateria 1개를 모르도나의 Talan에게 가져가세요.\n[[Crafters]]\n재료 모으기에 표시된 클래스 전용 납품품을 제작하세요. 이 제작에는 Fieldcraft Demimateria III 2개가 쓰입니다.\n[[Gatherers]]\n광부는 Antumbral Rock 30개, 원예가는 Redolent Log 30개를 채집해 Talan's Seal of Mining 또는 Botany를 받으세요. Fieldcraft Demimateria III 2개도 가져가세요.\n[[Fisher]]\nHeat Waves 중에 Storm Rider로 생미끼 낚시를 해서 Olgoi-Khorkhoi를 낚으세요. Fieldcraft Demimateria III 2개도 가져가세요.",
+    "Lucis": "수프라 도구, Moonstone 5개, 클래스 납품품을 Talan과 교환하세요.\n[[Crafters]]\n재료 모으기에 표시된 클래스 전용 최종 아이템을 5개 제작하세요.\n[[Gatherers]]\n클래스 재료를 채집해 Talan's Seal of Mining 또는 Botany Mastery를 받으세요.\n[[Fisher]]\nGlacier Crystal 15개와 Gigant Clam 10개를 모아 Talan's Seal of Fishing Mastery를 받으세요."
+  },
+  "Skysteel Tools": {
+    "Skysteel": "'Mislaid Plans'를 완료하고 선택한 클래스로 시제품 상자를 여세요.\n다른 클래스의 기본 도구는 Denys에게서 개당 80,000길에 구매하세요.",
+    "Skysteel +1": "[[Crafters]]\n1단계 아이템 20개를 제작해 Denys에게 납품하세요.\n[[Gatherers]]\n1단계 아이템 340개와 숨겨진 아이템 120개를 채집한 뒤 Denys에게 돌아가세요.\n[[Fisher]]\n살리아크 강에서 Thinker's Coral 40개를 낚은 뒤 Denys에게 돌아가세요.",
+    "Dragonsung": "클래스 아이템을 Denys에게 납품하고 'In Everyone's Best Interests'를 한 번 완료하세요.\n[[Crafters]]\n2단계 아이템 30개를 제작하세요.\n[[Gatherers]]\n2단계 아이템 510개와 숨겨진 아이템 180개를 채집하세요.\n[[Fisher]]\nDragonspit에서 Dragonspine 60개를 낚으세요.",
+    "Augmented Dragonsung": "Nimie에게서 'Ever Skyward'를 수락하세요. 채집하거나 낚시할 때 현재 도구를 장비하세요.\n[[Crafters]]\n소장품을 제작해 gobbiegoo 90개로 교환한 뒤 Nimie에게 건네세요.\n[[Gatherers]]\n3단계 아이템 500개를 채집해 gobbiegoo 50개를 받으세요. 그것과 숨겨진 아이템 180개를 Nimie에게 건네세요.\n[[Fisher]]\nPlum Spring에서 Petal Shell 60개를 낚으세요. Fisher's Gobbiegoo 6개로 교환해 Nimie에게 건네세요.",
+    "Skysung": "Nimie에게서 'The Tools of Tomorrow'를 수락하고 채집하거나 낚시할 때 현재 도구를 장비하세요.\n[[Crafters]]\n소장품을 제작해 highly viscous gobbiegoo 105개로 교환하세요. Nimie에게 건네세요.\n[[Gatherers]]\n4단계 아이템 600개를 채집해 highly viscous gobbiegoo 60개를 받으세요. 그것과 숨겨진 아이템 200개를 Nimie에게 건네세요.\n[[Fisher]]\nAlpha Quadrant에서 Allagan Hunter 70개를 낚으세요. Highly Viscous Fisher's Gobbiegoo 7개로 교환해 Nimie에게 건네세요.",
+    "Skybuilders'": "Emeny에게서 'The Pinnacle of Possibility'를 수락하세요. 납품품을 Spanner에게서 교환한 뒤 부품을 Emeny에게 전달하세요.\n[[Crafters]]\n전문가 레시피로 oddly delicate parts 60개분의 소장품을 만드세요.\n[[Gatherers]]\n소장 가치가 높은 아이템 36개와 디아뎀 아이템 750개를 채집해 두 종류의 부품을 받으세요.\n[[Fisher]]\n낚싯대와 릴 부품을 위해 Flintstrike와 Pickled Pom을 최대 소장 가치로 각각 50개씩 낚으세요."
+  },
+  "Resplendent Tools": {
+    "Resplendent": "[[Crafters]]\n보라색 제작자 스크립으로 재료 A를 구매하세요.\n부품 A, B, C를 순서대로 제작하고, 각 묶음을 Limbeth에게 교환해 다음 재료를 받으세요.\n최종 재료 60개를 도구로 교환하세요.\n[[Gatherers]]\n광부 아이템 220종 또는 원예가 아이템 340종을 기록해 해당 도구를 얻으세요.\n[[Fisher]]\n물고기 1,140종을 기록해 낚싯대를 얻으세요."
+  },
+  "Splendorous Tools": {
+    "Splendorous": "'An Original Improvement'를 완료하고 선택한 클래스로 상자를 여세요.\n다른 클래스의 기본 도구는 Quinnana에게서 개당 750스크립에 구매하세요.",
+    "Augmented": "'A Dedicated Tool'을 수락하고 크리스타리움에서 재료를 납품하세요.\n[[Crafters]]\nSelect 재료로 1단계 소장품을 제작하세요.\n[[Gatherers]]\n도구를 장비하고 소장품 60개와 숨겨진 Shard 180개를 채집하세요.\n[[Fisher]]\n낚싯대를 장비하고 Platinum Seahorse와 Clavekeeper를 각각 30개씩 낚으세요.",
+    "Crystalline": "'An Adaptive Tool'을 수락하고 크리스타리움에서 재료를 납품하세요.\n[[Crafters]]\nSelect 재료로 2단계 소장품을 제작하세요.\n[[Gatherers]]\n도구를 장비하고 소장품 70개와 숨겨진 Crystal 210개를 채집하세요.\n[[Fisher]]\n낚싯대를 장비하고 Mirror Image와 Spangled Pirarucu를 각각 40개씩 낚으세요.",
+    "Chora-Zoi's": "'A Tool of Her Own'을 수락하고 크리스타리움에서 재료를 납품하세요.\n[[Crafters]]\nSelect 재료로 3단계 소장품을 제작하세요.\n[[Gatherers]]\n도구를 장비하고 소장품 70개와 숨겨진 Custom Crystal 210개를 채집하세요.\n[[Fisher]]\n낚싯대를 장비하고 Gold Dustfish와 Forgiven Melancholy를 각각 40개씩 낚으세요.",
+    "Brilliant": "'A Tool without Compare'를 수락하고 크리스타리움에서 재료를 납품하세요.\n[[Crafters]]\nSelect 재료로 4단계 소장품을 제작하세요.\n[[Gatherers]]\n도구를 장비하고 소장품 70개와 Brilliant Cluster 210개를 모으세요.\n[[Fisher]]\n낚싯대를 장비하고 Oil Slick과 Gonzalo's Grace를 각각 40개씩 낚으세요.",
+    "Vrandtic": "'A Tool for the Ages'를 수락하고 크리스타리움에서 재료를 납품하세요.\n[[Crafters]]\n전문가 레시피로 5단계 소장품을 제작하세요.\n[[Gatherers]]\n도구를 장비하고 아이템과 Inspirational Cluster 220개를 모으세요. 에테르 환원을 하거나 Quinnana에게서 교환하세요.\n[[Fisher]]\n낚싯대를 장비하고 소장 가치가 높은 Ronkan Bullion 약 43개를 낚아 Inspirational Fisher's Component 170개를 받으세요.",
+    "Lodestar": "'Stand Tool, My Friend'를 수락하고 크리스타리움에서 재료를 납품하세요.\n[[Crafters]]\n전문가 레시피로 6단계 소장품을 제작하세요.\n[[Gatherers]]\n도구를 장비하고 아이템과 Nightforged Cluster 220개를 모으세요. 에테르 환원을 하거나 Quinnana에게서 교환하세요.\n[[Fisher]]\n낚싯대를 장비하고 최대 소장 가치의 Saint Fathric's Face 약 43개를 낚아 Nightforged Fisher's Component 170개를 받으세요."
+  },
+  "Cosmic Tools": {
+    "Cosmic": "'A Cosmic Homecoming' 또는 Researchingway에게서 시제품을 받으세요.\n해당 클래스로 스텔라 미션을 해서 I-IV형 연구 데이터를 모으세요.\n강화할 때마다 Researchingway에게 돌아가세요.",
+    "Stellar": "해당 클래스로 스텔라 미션을 해서 V형을 모으고 I-IV형을 보충하세요.\n강화할 때마다 Researchingway에게 돌아가세요.",
+    "Hyper": "A등급 스텔라 미션으로 VI형을 모으고 필요하면 이전 데이터 형식을 보충하세요.\n강화할 때마다 Researchingway에게 돌아가세요.",
+    "Stellar (final)": "스텔라 미션으로 VII형을 모으고 I-VI형을 보충하세요.\nResearchingway에게 돌아가 도구를 완성하세요."
+  },
+  "Eurekan Armor": {
+    "Eureka Job Armor": "Antiquated 직업 방어구와 부위당 Protean Crystal 50개를 에우레카 아네모스의 게롤트에게 가져가세요.",
+    "Eureka Job Armor +1": "기본 장비와 Protean Crystal 150개를 에우레카 아네모스의 게롤트에게 가져가세요.",
+    "Eureka Job Armor +2": "+1 장비와 Protean Crystal 400개를 에우레카 아네모스의 게롤트에게 가져가세요.",
+    "Eureka Anemos Armor": "+2 장비와 아네모스 크리스탈 150개를 에우레카 아네모스의 게롤트에게 가져가세요.",
+    "Elemental Armor": "피로스 크리스탈을 모아 에우레카 피로스의 Expedition Artisan에게 부위당 40개씩 교환하세요.",
+    "Elemental Armor +1": "기본 장비와 히다토스 크리스탈을 에우레카 히다토스의 Expedition Artisan에게 가져가세요.",
+    "Elemental Armor +2": "발데시온 무기고에서 Eureka Fragment를 얻어 +1 장비와 함께 에우레카 히다토스의 Expedition Artisan과 교환하세요."
+  },
+  "Resistance Armor": {
+    "Bozjan Armor": "남부 보즈야 전선에서 Bozjan Coin을 모아 Resistance Supplier와 교환하세요.",
+    "Augmented Bozjan Armor": "부위마다 맞는 Bozjan Runner's Secret을 얻으세요.\n기본 장비와 Secret을 Resistance Supplier와 교환하세요.",
+    "Law's Order": "Bozjan Gold Coin을 모아 Resistance Supplier에게서 로즈 오더 장비를 구매하세요.",
+    "Augmented Law's Order": "군힐드 사원(영웅)에서 부위별 Runner's Plating을 얻어 Orderly Runner's Secret으로 바꾸세요.\nSecret, 로즈 오더 장비, 같은 부위의 보강 보즈야 장비를 교환하세요.",
+    "Blade's Armor": "자트노르 고원에서 Bozjan Platinum Coin을 모아 블레이드 방어구와 교환하세요."
+  },
+  "Phantom Armor": {
+    "Arcanaut's Armor": "South Horn에서 Enlightenment Silver Piece를 모아 부위당 4,000개로 Arcanaut's 방어구와 교환하세요.",
+    "Arcanaut's Armor +1": "부위마다 Aetherspun Silver 3개와 Aetherial Fixative 3개를 모으세요.\nSouth Horn에서 기본 장비와 함께 교환하세요.",
+    "Arcanaut's Armor +2": "부위마다 Aetherspun Gold 3개와 X-Fixative 6개를 모으세요.\nSouth Horn에서 +1 장비와 함께 교환하세요.",
+    "Phantom Vision": "North Horn에서 Enlightenment Silver Obol을 모아 부위당 4,000개로 Phantom Vision 방어구와 교환하세요.",
+    "Phantom Vision +1": "기본 장비와 Final Final Fixative 3개를 North Horn 방어구 상인에게 가져가거나, 같은 부위의 Arcanaut's +1 장비를 교환하세요.",
+    "Phantom Vision +2": "+1 장비와 Final Final Fixative 4개를 North Horn 방어구 상인에게 가져가거나, 같은 부위의 Arcanaut's +2 장비를 교환하세요.",
+    "Phantom Vision +3": "+2 장비와 Final Final Fixative 8개를 North Horn 방어구 상인에게 가져가세요."
+  }
+}

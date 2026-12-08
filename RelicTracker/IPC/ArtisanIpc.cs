@@ -1,5 +1,7 @@
 using Dalamud.Plugin.Ipc;
 using ECommons.Reflection;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.IPC;
 
@@ -130,19 +132,19 @@ internal static class ArtisanIpc
         error = null;
         if (!TryGetRelicToolListId(stepName, craftSlot, out int listId))
         {
-            error = "No Artisan premade list for this step.";
+            error = IntegrationsStrings.NoArtisanPremadeListForThisStep;
             return false;
         }
 
         if (IsBusy())
         {
-            error = "Artisan is already crafting.";
+            error = IntegrationsStrings.ArtisanIsAlreadyCrafting;
             return false;
         }
 
         if (_startListById == null)
         {
-            error = "Artisan isn't ready. Reload or update it in /xlplugins.";
+            error = IntegrationsStrings.ArtisanIsntReadyReloadOrUpdateItInXlplugins;
             return false;
         }
 
@@ -154,7 +156,7 @@ internal static class ArtisanIpc
         catch (Exception ex)
         {
             Svc.Log.Warning(ex, "[RelicTracker] Artisan.StartListById failed.");
-            error = "Artisan didn't start the list. Try again.";
+            error = IntegrationsStrings.ArtisanDidntStartTheListTryAgain;
             return false;
         }
     }

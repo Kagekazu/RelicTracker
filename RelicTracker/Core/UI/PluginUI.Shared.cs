@@ -1,4 +1,6 @@
 using RelicTracker.IPC;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Shared;
 using System.Numerics;
 using System.Reflection;
 
@@ -31,6 +33,10 @@ public sealed partial class PluginUI
     private static string Sentence(string text) =>
         text.Length == 0 ? text : string.Concat(char.ToUpperInvariant(text[0]).ToString(), text[1..]);
 
+    // Drops a short leading label such as "Per weapon: " (or its translation, incl. a full-width colon).
+    private static string WithoutLabel(string line) =>
+        line.IndexOfAny([':', '：']) is var colon and > 0 and < 25 ? line[(colon + 1)..].TrimStart() : line;
+
     private bool CollectActive => CollectIdLinked && ffxivCollect.Snapshot.CharacterId == config.CollectCharacterId;
 
     private bool ArmorAutoTracked => CollectActive || MogVaultIpc.IsReady;
@@ -42,27 +48,27 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.TextColored(HeaderColor, "MogVault is required");
+        ImGui.TextColored(HeaderColor, SharedStrings.MogVaultIsRequired);
         ImGui.Spacing();
 
         if (!MogVaultIpc.IsInstalled)
         {
-            ImGui.TextWrapped("The Materials page uses MogVault to count items across your inventory.");
-            ImGui.TextColored(WarningColor, "Install MogVault from /xlplugins.");
+            ImGui.TextWrapped(SharedStrings.MaterialsPageUsesMogVault);
+            ImGui.TextColored(WarningColor, SharedStrings.InstallMogVaultFromXlplugins);
         }
         else if (!MogVaultIpc.IsEnabled)
         {
-            ImGui.TextWrapped("MogVault is installed but disabled.");
-            ImGui.TextColored(WarningColor, "Enable MogVault in /xlplugins.");
+            ImGui.TextWrapped(SharedStrings.MogVaultInstalledButDisabled);
+            ImGui.TextColored(WarningColor, SharedStrings.EnableMogVaultInXlplugins);
         }
         else
         {
-            ImGui.TextWrapped("MogVault is installed but not ready yet.");
-            ImGui.TextColored(WarningColor, "Wait for it to finish loading. If this remains, update MogVault.");
+            ImGui.TextWrapped(SharedStrings.MogVaultInstalledButNotReady);
+            ImGui.TextColored(WarningColor, SharedStrings.WaitForMogVaultLoading);
         }
 
         ImGui.Spacing();
-        ImGui.TextColored(MutedColor, "The materials list will appear when MogVault is ready.");
+        ImGui.TextColored(MutedColor, SharedStrings.MaterialsListAppearsWhenMogVaultReady);
         EndPanel();
     }
 
@@ -76,7 +82,7 @@ public sealed partial class PluginUI
             return false;
         }
 
-        ImGui.TextColored(WarningColor, "Relic data failed to load. Reload RelicTracker in /xlplugins, or check Dalamud's log.");
+        ImGui.TextColored(WarningColor, SharedStrings.RelicDataFailedToLoad);
         return true;
     }
 
@@ -174,7 +180,7 @@ public sealed partial class PluginUI
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Recheck"))
+        if (ImGui.Button(SharedStrings.Recheck + "##recheck"))
         {
             TriggerProgressRecheck();
         }
@@ -182,10 +188,10 @@ public sealed partial class PluginUI
         if (ImGui.IsItemHovered())
         {
             var tooltip = config.CollectCharacterId != 0 && MogVaultIpc.IsReady
-                ? "Refresh FFXIV Collect and re-read MogVault inventory counts."
+                ? SharedStrings.RefreshCollectAndMogVault
                 : config.CollectCharacterId != 0
-                    ? "Fetch the latest relic progress from FFXIV Collect."
-                    : "Re-read owned relic items (and replicas) from MogVault inventory.";
+                    ? SharedStrings.FetchLatestRelicProgress
+                    : SharedStrings.RereadOwnedRelicItems;
             ImGui.SetTooltip(tooltip);
         }
     }
@@ -193,14 +199,14 @@ public sealed partial class PluginUI
     private void DrawProgressSourceChip(bool inventoryLinked, bool collectLinked)
     {
         var label = inventoryLinked && collectLinked
-            ? "MogVault + Collect"
+            ? SharedStrings.MogVaultPlusCollect
             : inventoryLinked
-                ? "MogVault"
-                : "FFXIV Collect";
+                ? SharedStrings.MogVault
+                : SharedStrings.FfxivCollect;
         DrawStatusChip(label, StatusChipKind.Ok);
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip($"Progress here is read from {(inventoryLinked && collectLinked ? "MogVault inventory and FFXIV Collect" : inventoryLinked ? "MogVault inventory" : "FFXIV Collect")}.");
+            ImGui.SetTooltip(inventoryLinked && collectLinked ? SharedStrings.ProgressFromMogVaultAndCollect : inventoryLinked ? SharedStrings.ProgressFromMogVault : SharedStrings.ProgressFromFfxivCollect);
         }
     }
 
@@ -233,8 +239,8 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.TableSetupColumn("Reward", ImGuiTableColumnFlags.WidthStretch);
-        ImGui.TableSetupColumn("Owned", ImGuiTableColumnFlags.WidthFixed, ownedColumnWidth);
+        ImGui.TableSetupColumn(SharedStrings.Reward, ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn(SharedStrings.Owned, ImGuiTableColumnFlags.WidthFixed, ownedColumnWidth);
         ImGui.TableHeadersRow();
 
         foreach (var reward in rewards)
@@ -246,7 +252,7 @@ public sealed partial class PluginUI
                 ImGui.TextUnformatted(reward.DisplayMaterial);
                 if (showResolvedTooltip && ImGui.IsItemHovered())
                 {
-                    ImGui.SetTooltip("Counts toward component materials for this step when still in inventory.");
+                    ImGui.SetTooltip(SharedStrings.CountsTowardComponentMaterials);
                 }
             }
             else
@@ -308,7 +314,7 @@ public sealed partial class PluginUI
             }
             else if (line.StartsWith("Tip:", StringComparison.Ordinal))
             {
-                ImGui.TextColored(TipColor, line);
+                ImGui.TextColored(TipColor, SharedStrings.Tip + line[4..]);
             }
             else if (line.EndsWith(':') && line.Length <= 40)
             {

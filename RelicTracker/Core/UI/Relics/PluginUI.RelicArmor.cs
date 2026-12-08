@@ -1,11 +1,13 @@
 using RelicTracker.IPC;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Relics;
 
 namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    private static readonly string[] ArmorRoleLabels =
-        ["Fending", "Maiming", "Striking", "Aiming", "Scouting", "Healing", "Casting"];
+    private static string[] ArmorRoleLabels =>
+        [RelicsStrings.Fending, RelicsStrings.Maiming, RelicsStrings.Striking, RelicsStrings.Aiming, RelicsStrings.Scouting, RelicsStrings.Healing, RelicsStrings.Casting];
 
     private void DrawRelicArmorStatusChips(ArmorLine armor, RelicOwnership ownership)
     {
@@ -20,13 +22,13 @@ public sealed partial class PluginUI
             DrawProgressSourceChip(inventory, CollectActive);
 
             ImGui.SameLine();
-            DrawStatusChip($"{owned}/{total} pieces", complete ? StatusChipKind.Ok : StatusChipKind.Muted);
+            DrawStatusChip(Loc.Format(RelicsStrings.OwnedTotalPieces, owned, total), complete ? StatusChipKind.Ok : StatusChipKind.Muted);
         }
         else
         {
-            DrawStatusChip("Saved progress", StatusChipKind.Muted);
+            DrawStatusChip(RelicsStrings.SavedProgress, StatusChipKind.Muted);
             ImGui.SameLine();
-            ImGui.TextWrapped("Enable MogVault or link FFXIV Collect in Setup to update your progress.");
+            ImGui.TextWrapped(RelicsStrings.EnableMogVaultOrLinkFfxivCollectInSetupToUpdateYourProgress);
         }
     }
 

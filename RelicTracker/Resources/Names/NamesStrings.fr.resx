@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+    <data name="ARelicReborn" xml:space="preserve">
+    <value>Armes reliques</value>
+  </data>
+  <data name="Amazing" xml:space="preserve">
+    <value>Éblouissant</value>
+  </data>
+  <data name="Anemos" xml:space="preserve">
+    <value>Anemos</value>
+  </data>
+  <data name="Anima" xml:space="preserve">
+    <value>Anima</value>
+  </data>
+  <data name="AnimaWeapons" xml:space="preserve">
+    <value>Armes anima</value>
+  </data>
+  <data name="Animated" xml:space="preserve">
+    <value>Animé</value>
+  </data>
+  <data name="Animus" xml:space="preserve">
+    <value>Animus</value>
+  </data>
+  <data name="Arcanauts" xml:space="preserve">
+    <value>Naufragé du croissant</value>
+  </data>
+  <data name="Atma" xml:space="preserve">
+    <value>Âtma</value>
+  </data>
+  <data name="Augmented" xml:space="preserve">
+    <value>Amélioré</value>
+  </data>
+  <data name="AugmentedDragonsung" xml:space="preserve">
+    <value>Chant des dragons amélioré</value>
+  </data>
+  <data name="AugmentedLawsOrder" xml:space="preserve">
+    <value>Verdict des Juges amélioré</value>
+  </data>
+  <data name="Awoken" xml:space="preserve">
+    <value>Éveillé</value>
+  </data>
+  <data name="Base" xml:space="preserve">
+    <value>Base</value>
+  </data>
+  <data name="Base1" xml:space="preserve">
+    <value>Base +1</value>
+  </data>
+  <data name="Base2" xml:space="preserve">
+    <value>Base +2</value>
+  </data>
+  <data name="BasePhyseos" xml:space="preserve">
+    <value>Base (personnalisé)</value>
+  </data>
+  <data name="Blades" xml:space="preserve">
+    <value>Gunnhildr</value>
+  </data>
+  <data name="Bozjan" xml:space="preserve">
+    <value>Bozjien</value>
+  </data>
+  <data name="Brilliant" xml:space="preserve">
+    <value>Splendide</value>
+  </data>
+  <data name="ChoraZois" xml:space="preserve">
+    <value>Chora-Zoi</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Achevé</value>
+  </data>
+  <data name="Cosmic" xml:space="preserve">
+    <value>Cosmique</value>
+  </data>
+  <data name="CosmicTools" xml:space="preserve">
+    <value>Outils cosmiques</value>
+  </data>
+  <data name="CraftersGatherers" xml:space="preserve">
+    <value>Artisans et récolteurs</value>
+  </data>
+  <data name="Crystalline" xml:space="preserve">
+    <value>Cristallin</value>
+  </data>
+  <data name="Dragonsung" xml:space="preserve">
+    <value>Chant des dragons</value>
+  </data>
+  <data name="Eclipticum" xml:space="preserve">
+    <value>Eclipticum</value>
+  </data>
+  <data name="Elemental" xml:space="preserve">
+    <value>Élémentaire</value>
+  </data>
+  <data name="Elemental1" xml:space="preserve">
+    <value>Élémentaire +1</value>
+  </data>
+  <data name="Elemental2" xml:space="preserve">
+    <value>Élémentaire +2</value>
+  </data>
+  <data name="Eureka" xml:space="preserve">
+    <value>Eurêka</value>
+  </data>
+  <data name="EurekaWeapons" xml:space="preserve">
+    <value>Armes d'Eurêka</value>
+  </data>
+  <data name="Eurekan" xml:space="preserve">
+    <value>Eurêka</value>
+  </data>
+  <data name="EurekanArmor" xml:space="preserve">
+    <value>Armures d'Eurêka</value>
+  </data>
+  <data name="Hydatos" xml:space="preserve">
+    <value>Hydatos</value>
+  </data>
+  <data name="Hydatos1" xml:space="preserve">
+    <value>Hydatos +1</value>
+  </data>
+  <data name="Hyper" xml:space="preserve">
+    <value>Hyperspatial</value>
+  </data>
+  <data name="Hyperconductive" xml:space="preserve">
+    <value>Hyperconducteur</value>
+  </data>
+  <data name="LawsOrder" xml:space="preserve">
+    <value>Verdict des Juges</value>
+  </data>
+  <data name="Lodestar" xml:space="preserve">
+    <value>Superstellaire</value>
+  </data>
+  <data name="Lucis" xml:space="preserve">
+    <value>Lucis</value>
+  </data>
+  <data name="LucisTools" xml:space="preserve">
+    <value>Outils lucis</value>
+  </data>
+  <data name="Lux" xml:space="preserve">
+    <value>Lux</value>
+  </data>
+  <data name="Majestic" xml:space="preserve">
+    <value>Majestueux</value>
+  </data>
+  <data name="Manderville" xml:space="preserve">
+    <value>Manderville</value>
+  </data>
+  <data name="MandervilleWeapons" xml:space="preserve">
+    <value>Armes des Manderville</value>
+  </data>
+  <data name="Mandervillous" xml:space="preserve">
+    <value>Manderveilleux</value>
+  </data>
+  <data name="Mastercraft" xml:space="preserve">
+    <value>Maîtrise</value>
+  </data>
+  <data name="Nexus" xml:space="preserve">
+    <value>Nexus</value>
+  </data>
+  <data name="Novus" xml:space="preserve">
+    <value>Novus</value>
+  </data>
+  <data name="Obscurum" xml:space="preserve">
+    <value>Obscurum</value>
+  </data>
+  <data name="Occultum" xml:space="preserve">
+    <value>Occultum</value>
+  </data>
+  <data name="Pagos" xml:space="preserve">
+    <value>Pagos</value>
+  </data>
+  <data name="Pagos1" xml:space="preserve">
+    <value>Pagos +1</value>
+  </data>
+  <data name="Penumbrae" xml:space="preserve">
+    <value>Penumbra</value>
+  </data>
+  <data name="PhantomArmor" xml:space="preserve">
+    <value>Armures fantômes</value>
+  </data>
+  <data name="PhantomVision" xml:space="preserve">
+    <value>Vision fantomatique</value>
+  </data>
+  <data name="PhantomWeapons" xml:space="preserve">
+    <value>Armes fantômes</value>
+  </data>
+  <data name="Physeos" xml:space="preserve">
+    <value>Personnalisé</value>
+  </data>
+  <data name="Pyros" xml:space="preserve">
+    <value>Pyros</value>
+  </data>
+  <data name="Recollection" xml:space="preserve">
+    <value>In memoriam</value>
+  </data>
+  <data name="Reconditioned" xml:space="preserve">
+    <value>Reconditionné</value>
+  </data>
+  <data name="Relic" xml:space="preserve">
+    <value>Relique</value>
+  </data>
+  <data name="Resistance" xml:space="preserve">
+    <value>Résistance</value>
+  </data>
+  <data name="ResistanceArmor" xml:space="preserve">
+    <value>Armures de la Résistance</value>
+  </data>
+  <data name="ResistanceWeapons" xml:space="preserve">
+    <value>Armes de la Résistance</value>
+  </data>
+  <data name="Resplendent" xml:space="preserve">
+    <value>Resplendissant</value>
+  </data>
+  <data name="ResplendentTools" xml:space="preserve">
+    <value>Outils resplendissants</value>
+  </data>
+  <data name="Sharpened" xml:space="preserve">
+    <value>Vivifié</value>
+  </data>
+  <data name="Skybuilders" xml:space="preserve">
+    <value>Forge céleste</value>
+  </data>
+  <data name="Skysteel" xml:space="preserve">
+    <value>Cielacier</value>
+  </data>
+  <data name="Skysteel1" xml:space="preserve">
+    <value>Cielacier +1</value>
+  </data>
+  <data name="SkysteelTools" xml:space="preserve">
+    <value>Outils de Cielacier</value>
+  </data>
+  <data name="Skysung" xml:space="preserve">
+    <value>Chant céleste</value>
+  </data>
+  <data name="Splendorous" xml:space="preserve">
+    <value>Merveilles</value>
+  </data>
+  <data name="SplendorousTools" xml:space="preserve">
+    <value>Outils des merveilles</value>
+  </data>
+  <data name="Stellar" xml:space="preserve">
+    <value>Spatial</value>
+  </data>
+  <data name="Stellarfinal" xml:space="preserve">
+    <value>Constellations (final)</value>
+  </data>
+  <data name="Supra" xml:space="preserve">
+    <value>Supra</value>
+  </data>
+  <data name="Umbrae" xml:space="preserve">
+    <value>Umbra</value>
+  </data>
+  <data name="Vrandtic" xml:space="preserve">
+    <value>Norvrandtesque</value>
+  </data>
+  <data name="Zenith" xml:space="preserve">
+    <value>Zénith</value>
+  </data>
+  <data name="Zeta" xml:space="preserve">
+    <value>Zêta</value>
+  </data>
+  <data name="Zodiac" xml:space="preserve">
+    <value>Zodiaque</value>
+  </data>
+  <data name="BicolorGemstones" xml:space="preserve">
+    <value>Gemmes bicolores</value>
+  </data>
+  <data name="Diadem" xml:space="preserve">
+    <value>Diadème</value>
+  </data>
+  <data name="GCseals" xml:space="preserve">
+    <value>Sceaux de compagnie</value>
+  </data>
+  <data name="Gil" xml:space="preserve">
+    <value>Gils</value>
+  </data>
+  <data name="Huntseals" xml:space="preserve">
+    <value>Insignes de chasse</value>
+  </data>
+  <data name="MarketBoard" xml:space="preserve">
+    <value>Tableau des ventes</value>
+  </data>
+  <data name="Scrips" xml:space="preserve">
+    <value>Assignats</value>
+  </data>
+  <data name="Tomestones" xml:space="preserve">
+    <value>Mémoquartz</value>
+  </data>
+  <data name="CalamitySalvager" xml:space="preserve">
+    <value>Consigneur</value>
+  </data>
+</root>

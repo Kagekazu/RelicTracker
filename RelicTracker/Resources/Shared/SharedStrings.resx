@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="KoFiTooltip" xml:space="preserve">
+    <value>Ko-fi (because relics are thirsty work)</value>
+  </data>
+  <data name="CloseSetup" xml:space="preserve">
+    <value>Close Setup</value>
+  </data>
+  <data name="Setup" xml:space="preserve">
+    <value>Setup</value>
+  </data>
+  <data name="AllRelics" xml:space="preserve">
+    <value>All Relics</value>
+  </data>
+  <data name="Ultimates" xml:space="preserve">
+    <value>Ultimates</value>
+  </data>
+  <data name="Materials" xml:space="preserve">
+    <value>Materials</value>
+  </data>
+  <data name="MogVaultIsRequired" xml:space="preserve">
+    <value>MogVault is required</value>
+  </data>
+  <data name="MaterialsPageUsesMogVault" xml:space="preserve">
+    <value>The Materials page uses MogVault to count items across your inventory.</value>
+  </data>
+  <data name="InstallMogVaultFromXlplugins" xml:space="preserve">
+    <value>Install MogVault from /xlplugins.</value>
+  </data>
+  <data name="MogVaultInstalledButDisabled" xml:space="preserve">
+    <value>MogVault is installed but disabled.</value>
+  </data>
+  <data name="EnableMogVaultInXlplugins" xml:space="preserve">
+    <value>Enable MogVault in /xlplugins.</value>
+  </data>
+  <data name="MogVaultInstalledButNotReady" xml:space="preserve">
+    <value>MogVault is installed but not ready yet.</value>
+  </data>
+  <data name="WaitForMogVaultLoading" xml:space="preserve">
+    <value>Wait for it to finish loading. If this remains, update MogVault.</value>
+  </data>
+  <data name="MaterialsListAppearsWhenMogVaultReady" xml:space="preserve">
+    <value>The materials list will appear when MogVault is ready.</value>
+  </data>
+  <data name="RelicDataFailedToLoad" xml:space="preserve">
+    <value>Relic data failed to load. Reload RelicTracker in /xlplugins, or check Dalamud&apos;s log.</value>
+  </data>
+  <data name="Recheck" xml:space="preserve">
+    <value>Recheck</value>
+  </data>
+  <data name="RefreshCollectAndMogVault" xml:space="preserve">
+    <value>Refresh FFXIV Collect and re-read MogVault inventory counts.</value>
+  </data>
+  <data name="FetchLatestRelicProgress" xml:space="preserve">
+    <value>Fetch the latest relic progress from FFXIV Collect.</value>
+  </data>
+  <data name="RereadOwnedRelicItems" xml:space="preserve">
+    <value>Re-read owned relic items (and replicas) from MogVault inventory.</value>
+  </data>
+  <data name="MogVaultPlusCollect" xml:space="preserve">
+    <value>MogVault + Collect</value>
+  </data>
+  <data name="MogVault" xml:space="preserve">
+    <value>MogVault</value>
+  </data>
+  <data name="FfxivCollect" xml:space="preserve">
+    <value>FFXIV Collect</value>
+  </data>
+  <data name="ProgressFromMogVaultAndCollect" xml:space="preserve">
+    <value>Progress here is read from MogVault inventory and FFXIV Collect.</value>
+  </data>
+  <data name="ProgressFromMogVault" xml:space="preserve">
+    <value>Progress here is read from MogVault inventory.</value>
+  </data>
+  <data name="ProgressFromFfxivCollect" xml:space="preserve">
+    <value>Progress here is read from FFXIV Collect.</value>
+  </data>
+  <data name="Reward" xml:space="preserve">
+    <value>Reward</value>
+  </data>
+  <data name="Owned" xml:space="preserve">
+    <value>Owned</value>
+  </data>
+  <data name="CountsTowardComponentMaterials" xml:space="preserve">
+    <value>Counts toward component materials for this step when still in inventory.</value>
+  </data>
+  <data name="OpenMaterialsX" xml:space="preserve">
+    <value>Open Materials - {0}</value>
+  </data>
+  <data name="OpenRelicX" xml:space="preserve">
+    <value>Open Relic - {0}</value>
+  </data>
+  <data name="Tip" xml:space="preserve">
+    <value>Tip:</value>
+  </data>
+</root>
