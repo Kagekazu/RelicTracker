@@ -87,6 +87,7 @@ public sealed partial class PluginUI : Window
         ImGui.SameLine();
         DrawPageButton(SharedStrings.Materials + "##materials", Page.Materials);
         ImGui.Separator();
+        DrawStepRunnerBar();
 
         switch (page)
         {

@@ -57,6 +57,7 @@ public sealed partial class PluginUI
     public void OnCharacterLoggedOut(int type, int code)
     {
         config.PersistIfDirty();
+        stepRunner.Clear();
         collectInputInitialized = false;
         InvalidateOwnershipCache();
     }

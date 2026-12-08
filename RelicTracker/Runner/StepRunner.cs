@@ -1,0 +1,168 @@
+namespace RelicTracker.Runner;
+
+public sealed record StepAction(
+    string Label,
+    Func<string?> Start,
+    Func<bool> IsBusy,
+    Func<bool> IsDone,
+    Action Cancel,
+    Action? Finished = null);
+
+public sealed class StepRunner(Func<long> clockMs)
+{
+    // Plugins can take a while (travel, teleports) to report busy after accepting work.
+    private const long StartGraceMs = 30_000;
+    private const long IdleSettleMs = 2_000;
+    private const long DoneCheckMs = 1_000;
+
+    private readonly Queue<StepAction> queue = new();
+    private StepAction? current;
+    private bool sawBusy;
+    private long startedAt;
+    private long idleSince = -1;
+    private long doneCheckedAt;
+
+    public string? Key { get; private set; }
+
+    public bool IsRunning => current is not null || queue.Count > 0;
+
+    public string? CurrentLabel => current?.Label;
+
+    public string? FailedAction { get; private set; }
+
+    public string? Error { get; private set; }
+
+    public bool Finished { get; private set; }
+
+    public IReadOnlyList<string> Manual { get; private set; } = [];
+
+    public void Start(string key, IEnumerable<StepAction> actions, IReadOnlyList<string> manual)
+    {
+        Stop();
+        Key = key;
+        Manual = manual;
+        FailedAction = null;
+        Error = null;
+        Finished = false;
+        foreach (var action in actions)
+        {
+            queue.Enqueue(action);
+        }
+
+        Finished = queue.Count == 0;
+    }
+
+    public void Stop()
+    {
+        current?.Cancel();
+        current = null;
+        queue.Clear();
+    }
+
+    public void Clear()
+    {
+        Stop();
+        Key = null;
+        FailedAction = null;
+        Error = null;
+        Finished = false;
+        Manual = [];
+    }
+
+    public void Update()
+    {
+        if (current is null)
+        {
+            if (queue.Count == 0)
+            {
+                return;
+            }
+
+            current = queue.Dequeue();
+            if (current.IsDone())
+            {
+                Complete();
+                return;
+            }
+
+            string? error;
+            try
+            {
+                error = current.Start();
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+            }
+
+            if (error is not null)
+            {
+                Fail(error);
+                return;
+            }
+
+            startedAt = doneCheckedAt = clockMs();
+            sawBusy = false;
+            idleSince = -1;
+            return;
+        }
+
+        long now = clockMs();
+        if (current.IsBusy())
+        {
+            sawBusy = true;
+            idleSince = -1;
+            return;
+        }
+
+        if (!sawBusy && now - startedAt < StartGraceMs)
+        {
+            if (now - doneCheckedAt < DoneCheckMs)
+            {
+                return;
+            }
+
+            doneCheckedAt = now;
+            if (!current.IsDone())
+            {
+                return;
+            }
+        }
+
+        if (idleSince < 0)
+        {
+            idleSince = now;
+            return;
+        }
+
+        if (now - idleSince < IdleSettleMs)
+        {
+            return;
+        }
+
+        if (!current.IsDone())
+        {
+            current.Cancel();
+            Fail(null);
+            return;
+        }
+
+        Complete();
+    }
+
+    private void Complete()
+    {
+        current?.Finished?.Invoke();
+        current = null;
+        Finished = queue.Count == 0;
+    }
+
+    private void Fail(string? error)
+    {
+        FailedAction = current?.Label;
+        current?.Finished?.Invoke();
+        current = null;
+        queue.Clear();
+        Error = error;
+    }
+}

@@ -220,6 +220,24 @@ internal static class GatherChillIpc
         }
     }
 
+    public static bool IsOwnJobActive()
+    {
+        if (_jobId == Guid.Empty || !IsReady || _getJob == null)
+        {
+            return false;
+        }
+
+        try
+        {
+            return _getJob.InvokeFunc(_jobId).State is JobRunning or JobStopping;
+        }
+        catch (Exception ex)
+        {
+            Svc.Log.Debug(ex, "[Reliquary] GatherChill.GetJob failed.");
+            return false;
+        }
+    }
+
     public static bool TryCancelJob(out string? error)
     {
         error = null;

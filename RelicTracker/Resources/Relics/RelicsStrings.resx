@@ -277,4 +277,59 @@
   <data name="GathererLower" xml:space="preserve">
     <value>gatherer</value>
   </data>
+  <data name="DoThisStep" xml:space="preserve">
+    <value>Do this step</value>
+  </data>
+  <data name="DoThisStepTooltip" xml:space="preserve">
+    <value>Buys, gathers, fishes and crafts what this step still needs, one after another, through your helper plugins.
+It stops before the trade at Talan and lists what is left for you.</value>
+  </data>
+  <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
+    <value>Another step is already running. Stop it first.</value>
+  </data>
+  <data name="RunnerWorking" xml:space="preserve">
+    <value>Working: {0}</value>
+  </data>
+  <data name="RunnerStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="RunnerStoppedAt" xml:space="preserve">
+    <value>Stopped at: {0}. It did not finish.</value>
+  </data>
+  <data name="RunnerStoppedAtBecause" xml:space="preserve">
+    <value>Stopped at: {0}. {1}</value>
+  </data>
+  <data name="RunnerDone" xml:space="preserve">
+    <value>Done with everything I can do for this step.</value>
+  </data>
+  <data name="RunnerStillYours" xml:space="preserve">
+    <value>Still for you to do:</value>
+  </data>
+  <data name="RunnerGather" xml:space="preserve">
+    <value>Gather {0}</value>
+  </data>
+  <data name="RunnerFish" xml:space="preserve">
+    <value>Catch {0}</value>
+  </data>
+  <data name="RunnerBuy" xml:space="preserve">
+    <value>Buy {0} with {1}</value>
+  </data>
+  <data name="RunnerCraft" xml:space="preserve">
+    <value>Craft {0} with Artisan</value>
+  </data>
+  <data name="RunnerManualBuy" xml:space="preserve">
+    <value>Buy {0} ({1})</value>
+  </data>
+  <data name="RunnerManualGet" xml:space="preserve">
+    <value>Get {0}</value>
+  </data>
+  <data name="RunnerTradeAtTalan" xml:space="preserve">
+    <value>Trade at Talan in Mor Dhona for the tool. Knightshopper can't do this trade yet.</value>
+  </data>
+  <data name="RunnerStopTooltip" xml:space="preserve">
+    <value>Stops buying, gathering and fishing that Reliquary started. A running Artisan list keeps going: stop it in Artisan.</value>
+  </data>
+  <data name="RunnerNeedsPlugin" xml:space="preserve">
+    <value>{0} (needs {1})</value>
+  </data>
 </root>

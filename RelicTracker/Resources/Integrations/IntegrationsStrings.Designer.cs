@@ -314,5 +314,29 @@ namespace RelicTracker.Resources.Integrations {
                 return ResourceManager.GetString("UnexpectedResponseFormatFromFfxivCollect", resourceCulture);
             }
         }
+
+        internal static string WahToolsDidntAcceptThisFish {
+            get {
+                return ResourceManager.GetString("WahToolsDidntAcceptThisFish", resourceCulture);
+            }
+        }
+
+        internal static string WahToolsDidntStartFishingTryAgain {
+            get {
+                return ResourceManager.GetString("WahToolsDidntStartFishingTryAgain", resourceCulture);
+            }
+        }
+
+        internal static string WahToolsIsAlreadyBusy {
+            get {
+                return ResourceManager.GetString("WahToolsIsAlreadyBusy", resourceCulture);
+            }
+        }
+
+        internal static string WahToolsIsntLoaded {
+            get {
+                return ResourceManager.GetString("WahToolsIsntLoaded", resourceCulture);
+            }
+        }
     }
 }

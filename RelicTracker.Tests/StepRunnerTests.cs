@@ -1,0 +1,128 @@
+using RelicTracker.Runner;
+using Xunit;
+
+namespace RelicTracker.Tests;
+
+public class StepRunnerTests
+{
+    private long now;
+
+    private sealed class FakeJob
+    {
+        public int Starts;
+        public int Cancels;
+        public bool Busy;
+        public bool Done;
+        public string? StartError;
+    }
+
+    private static StepAction Action(string label, FakeJob job) => new(
+        label,
+        () =>
+        {
+            job.Starts++;
+            return job.StartError;
+        },
+        () => job.Busy,
+        () => job.Done,
+        () => job.Cancels++);
+
+    private void Run(StepRunner runner, long ms)
+    {
+        for (long end = now + ms; now < end; now += 100)
+        {
+            runner.Update();
+        }
+    }
+
+    [Fact]
+    public void RunsActionsInOrderAndWaitsForEachToSettle()
+    {
+        var runner = new StepRunner(() => now);
+        FakeJob gather = new(), craft = new();
+        runner.Start("k", [Action("gather", gather), Action("craft", craft)], ["trade"]);
+
+        Run(runner, 100);
+        Assert.Equal(1, gather.Starts);
+        gather.Busy = true;
+        Run(runner, 5_000);
+        Assert.Equal(0, craft.Starts);
+
+        gather.Busy = false;
+        gather.Done = true;
+        Run(runner, 3_000);
+        Assert.Equal(1, craft.Starts);
+
+        craft.Done = true;
+        Run(runner, 15_000);
+        Assert.True(runner.Finished);
+        Assert.False(runner.IsRunning);
+        Assert.Null(runner.FailedAction);
+        Assert.Equal(["trade"], runner.Manual);
+    }
+
+    [Fact]
+    public void ActionThatGoesIdleUnfinishedStopsTheChain()
+    {
+        var runner = new StepRunner(() => now);
+        FakeJob gather = new(), craft = new();
+        runner.Start("k", [Action("gather", gather), Action("craft", craft)], []);
+
+        Run(runner, 100);
+        gather.Busy = true;
+        Run(runner, 1_000);
+        gather.Busy = false;
+        Run(runner, 3_000);
+
+        Assert.Equal("gather", runner.FailedAction);
+        Assert.Null(runner.Error);
+        Assert.False(runner.IsRunning);
+        Assert.Equal(1, gather.Cancels);
+        Assert.Equal(0, craft.Starts);
+    }
+
+    [Fact]
+    public void RefusedStartStopsWithTheReason()
+    {
+        var runner = new StepRunner(() => now);
+        FakeJob fish = new() { StartError = "busy" };
+        runner.Start("k", [Action("fish", fish)], []);
+
+        Run(runner, 100);
+
+        Assert.Equal("fish", runner.FailedAction);
+        Assert.Equal("busy", runner.Error);
+    }
+
+    [Fact]
+    public void AlreadyDoneActionIsSkippedAndStopCancelsOnlyTheRunningOne()
+    {
+        var runner = new StepRunner(() => now);
+        FakeJob buy = new() { Done = true }, gather = new(), craft = new();
+        runner.Start("k", [Action("buy", buy), Action("gather", gather), Action("craft", craft)], []);
+
+        Run(runner, 300);
+        Assert.Equal(0, buy.Starts);
+        Assert.Equal(1, gather.Starts);
+
+        runner.Stop();
+        Assert.Equal(1, gather.Cancels);
+        Assert.Equal(0, craft.Cancels);
+        Assert.False(runner.IsRunning);
+    }
+
+    [Fact]
+    public void ProviderThatNeverReportsBusyIsGivenTheStartGrace()
+    {
+        var runner = new StepRunner(() => now);
+        FakeJob gather = new();
+        runner.Start("k", [Action("gather", gather)], []);
+
+        Run(runner, 25_000);
+        Assert.True(runner.IsRunning);
+
+        Run(runner, 10_000);
+        Assert.Equal("gather", runner.FailedAction);
+        Assert.Equal(1, gather.Cancels);
+    }
+}

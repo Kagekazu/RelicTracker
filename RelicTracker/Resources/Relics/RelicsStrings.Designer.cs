@@ -189,6 +189,18 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string DoThisStep {
+            get {
+                return ResourceManager.GetString("DoThisStep", resourceCulture);
+            }
+        }
+
+        internal static string DoThisStepTooltip {
+            get {
+                return ResourceManager.GetString("DoThisStepTooltip", resourceCulture);
+            }
+        }
+
         internal static string EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn {
             get {
                 return ResourceManager.GetString("EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn", resourceCulture);
@@ -384,6 +396,102 @@ namespace RelicTracker.Resources.Relics {
         internal static string Ready {
             get {
                 return ResourceManager.GetString("Ready", resourceCulture);
+            }
+        }
+
+        internal static string RunnerAnotherStepIsRunning {
+            get {
+                return ResourceManager.GetString("RunnerAnotherStepIsRunning", resourceCulture);
+            }
+        }
+
+        internal static string RunnerBuy {
+            get {
+                return ResourceManager.GetString("RunnerBuy", resourceCulture);
+            }
+        }
+
+        internal static string RunnerCraft {
+            get {
+                return ResourceManager.GetString("RunnerCraft", resourceCulture);
+            }
+        }
+
+        internal static string RunnerDone {
+            get {
+                return ResourceManager.GetString("RunnerDone", resourceCulture);
+            }
+        }
+
+        internal static string RunnerFish {
+            get {
+                return ResourceManager.GetString("RunnerFish", resourceCulture);
+            }
+        }
+
+        internal static string RunnerGather {
+            get {
+                return ResourceManager.GetString("RunnerGather", resourceCulture);
+            }
+        }
+
+        internal static string RunnerManualBuy {
+            get {
+                return ResourceManager.GetString("RunnerManualBuy", resourceCulture);
+            }
+        }
+
+        internal static string RunnerManualGet {
+            get {
+                return ResourceManager.GetString("RunnerManualGet", resourceCulture);
+            }
+        }
+
+        internal static string RunnerNeedsPlugin {
+            get {
+                return ResourceManager.GetString("RunnerNeedsPlugin", resourceCulture);
+            }
+        }
+
+        internal static string RunnerStillYours {
+            get {
+                return ResourceManager.GetString("RunnerStillYours", resourceCulture);
+            }
+        }
+
+        internal static string RunnerStop {
+            get {
+                return ResourceManager.GetString("RunnerStop", resourceCulture);
+            }
+        }
+
+        internal static string RunnerStoppedAt {
+            get {
+                return ResourceManager.GetString("RunnerStoppedAt", resourceCulture);
+            }
+        }
+
+        internal static string RunnerStoppedAtBecause {
+            get {
+                return ResourceManager.GetString("RunnerStoppedAtBecause", resourceCulture);
+            }
+        }
+
+        internal static string RunnerStopTooltip {
+            get {
+                return ResourceManager.GetString("RunnerStopTooltip", resourceCulture);
+            }
+        }
+
+        internal static string RunnerTradeAtTalan {
+            get {
+                return ResourceManager.GetString("RunnerTradeAtTalan", resourceCulture);
+            }
+        }
+
+        internal static string RunnerWorking {
+            get {
+                return ResourceManager.GetString("RunnerWorking", resourceCulture);
             }
         }
 

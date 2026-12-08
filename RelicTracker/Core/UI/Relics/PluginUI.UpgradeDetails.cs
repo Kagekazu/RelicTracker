@@ -186,6 +186,7 @@ public sealed partial class PluginUI
                 || lastObjective.StartsWith("Trade ", StringComparison.Ordinal));
         DrawRelicChecklist(endsWithTurnIn ? objectives[..^1] : objectives);
         DrawLucisSalvagerHint(weapon, slot);
+        DrawStepRunner(weapon, stepName, slot);
 
         if (data.Expansions.TryGetValue(weapon.Expansion, out var sheet))
         {

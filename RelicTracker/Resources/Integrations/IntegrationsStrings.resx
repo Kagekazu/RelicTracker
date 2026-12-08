@@ -176,4 +176,16 @@
   <data name="CouldNotReachFfxivCollectMogVaultProgressStillWorks" xml:space="preserve">
     <value>Could not reach FFXIV Collect. MogVault inventory progress still works.</value>
   </data>
+  <data name="WahToolsIsntLoaded" xml:space="preserve">
+    <value>WahTools isn't loaded. Enable it in /xlplugins.</value>
+  </data>
+  <data name="WahToolsIsAlreadyBusy" xml:space="preserve">
+    <value>WahTools is already busy.</value>
+  </data>
+  <data name="WahToolsDidntAcceptThisFish" xml:space="preserve">
+    <value>WahTools didn't accept this fish.</value>
+  </data>
+  <data name="WahToolsDidntStartFishingTryAgain" xml:space="preserve">
+    <value>WahTools didn't start fishing. Try again.</value>
+  </data>
 </root>
