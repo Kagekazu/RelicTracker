@@ -204,7 +204,7 @@
     <value>採集を停止</value>
   </data>
   <data name="StoppingRelicTrackersGatheringJob" xml:space="preserve">
-    <value>RelicTrackerの採集ジョブを停止します。</value>
+    <value>Reliquaryの採集ジョブを停止します。</value>
   </data>
   <data name="GatherAndChillDidntStop" xml:space="preserve">
     <value>Gather &amp; Chillが停止しませんでした。</value>

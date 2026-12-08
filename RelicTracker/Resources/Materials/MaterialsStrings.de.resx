@@ -204,7 +204,7 @@ Noch {0:N0} → {1:N0} {2} fehlend</value>
     <value>Sammeln beenden</value>
   </data>
   <data name="StoppingRelicTrackersGatheringJob" xml:space="preserve">
-    <value>Der Sammelauftrag von RelicTracker wird beendet.</value>
+    <value>Der Sammelauftrag von Reliquary wird beendet.</value>
   </data>
   <data name="GatherAndChillDidntStop" xml:space="preserve">
     <value>Gather &amp; Chill hat nicht angehalten.</value>

@@ -127,7 +127,7 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
     <value>Mettez à jour Artisan dans /xlplugins pour utiliser les listes de fabrication des reliques.</value>
   </data>
   <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
-    <value>Enregistrez une liste à vérifier dans Knightshopper, ou achetez tout de suite les matériaux manquants. Dans les paramètres de Knightshopper, ouvrez IPC, activez les deux options d'achat et ajoutez RelicTracker aux plugins autorisés.</value>
+    <value>Enregistrez une liste à vérifier dans Knightshopper, ou achetez tout de suite les matériaux manquants. Dans les paramètres de Knightshopper, ouvrez IPC, activez les deux options d'achat et ajoutez Reliquary aux plugins autorisés.</value>
   </data>
   <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
     <value>Récoltez maintenant les matériaux manquants ou enregistrez-les dans votre liste de récolte pour plus tard.</value>

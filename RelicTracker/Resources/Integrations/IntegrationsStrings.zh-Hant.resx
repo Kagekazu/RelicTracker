@@ -46,10 +46,10 @@
     <value>Gather &amp; Chill 未能開始採集。請再試一次。</value>
   </data>
   <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
-    <value>目前沒有可停止的 RelicTracker 採集工作。</value>
+    <value>目前沒有可停止的 Reliquary 採集工作。</value>
   </data>
   <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
-    <value>Gather &amp; Chill 無法停止 RelicTracker 的工作。</value>
+    <value>Gather &amp; Chill 無法停止 Reliquary 的工作。</value>
   </data>
   <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
     <value>Gather &amp; Chill 未能停止。請再試一次。</value>
@@ -91,7 +91,7 @@
     <value>購物清單已儲存。請開啟 Knightshopper，並在「{1}」下選取「{0}」。</value>
   </data>
   <data name="InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker" xml:space="preserve">
-    <value>請在 Knightshopper 設定中開啟 IPC，啟用兩項購買選項，並將 RelicTracker 加入允許的插件。</value>
+    <value>請在 Knightshopper 設定中開啟 IPC，啟用兩項購買選項，並將 Reliquary 加入允許的插件。</value>
   </data>
   <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
     <value>Knightshopper 無法儲存清單。請再試一次。</value>
@@ -124,7 +124,7 @@
     <value>FFXIV Collect 回應格式不正確。</value>
   </data>
   <data name="FfxivCollectSentRelicDataRelicTrackerCouldntReadTryRecheckLater" xml:space="preserve">
-    <value>FFXIV Collect 傳來的遺物資料無法由 RelicTracker 讀取。請稍後再試。</value>
+    <value>FFXIV Collect 傳來的遺物資料無法由 Reliquary 讀取。請稍後再試。</value>
   </data>
   <data name="CharacterNotFoundOnFfxivCollect" xml:space="preserve">
     <value>在 FFXIV Collect 找不到角色。</value>

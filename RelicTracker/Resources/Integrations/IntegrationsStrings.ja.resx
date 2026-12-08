@@ -75,10 +75,10 @@
     <value>Gather &amp; Chillで採集を開始できませんでした。もう一度お試しください。</value>
   </data>
   <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
-    <value>停止できるRelicTrackerの採集ジョブはありません。</value>
+    <value>停止できるReliquaryの採集ジョブはありません。</value>
   </data>
   <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
-    <value>Gather &amp; ChillがRelicTrackerのジョブを停止できませんでした。</value>
+    <value>Gather &amp; ChillがReliquaryのジョブを停止できませんでした。</value>
   </data>
   <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
     <value>Gather &amp; Chillが停止しませんでした。もう一度お試しください。</value>
@@ -120,7 +120,7 @@
     <value>買い物リストを保存しました。Knightshopperを開き、{1}から{0}を選択してください。</value>
   </data>
   <data name="InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker" xml:space="preserve">
-    <value>Knightshopperの設定でIPCを開き、購入オプションを両方オンにして、許可するプラグインにRelicTrackerを追加してください。</value>
+    <value>Knightshopperの設定でIPCを開き、購入オプションを両方オンにして、許可するプラグインにReliquaryを追加してください。</value>
   </data>
   <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
     <value>Knightshopperでリストを保存できませんでした。もう一度お試しください。</value>
@@ -154,7 +154,7 @@
     <value>FFXIV Collectから予期しない形式の応答がありました。</value>
   </data>
   <data name="FfxivCollectSentRelicDataRelicTrackerCouldntReadTryRecheckLater" xml:space="preserve">
-    <value>FFXIV Collectから届いたレリックデータをRelicTrackerで読み取れませんでした。後で「再確認」をお試しください。</value>
+    <value>FFXIV Collectから届いたレリックデータをReliquaryで読み取れませんでした。後で「再確認」をお試しください。</value>
   </data>
   <data name="CharacterNotFoundOnFfxivCollect" xml:space="preserve">
     <value>FFXIV Collectにキャラクターが見つかりません。</value>

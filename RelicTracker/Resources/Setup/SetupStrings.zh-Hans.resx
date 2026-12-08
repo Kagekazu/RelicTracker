@@ -126,7 +126,7 @@
     <value>请在 /xlplugins 中更新 Artisan，以使用遗器制作清单。</value>
   </data>
   <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
-    <value>保存清单以便在 Knightshopper 中查看，或立即购买缺少的材料。在 Knightshopper 设置中打开 IPC，启用两项购买选项，并将 RelicTracker 添加到允许的插件中。</value>
+    <value>保存清单以便在 Knightshopper 中查看，或立即购买缺少的材料。在 Knightshopper 设置中打开 IPC，启用两项购买选项，并将 Reliquary 添加到允许的插件中。</value>
   </data>
   <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
     <value>立即采集缺少的材料，或保存到采集清单以便之后采集。</value>

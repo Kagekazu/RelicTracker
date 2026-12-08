@@ -97,7 +97,7 @@
     <value>請在 /xlplugins 更新 Artisan，以使用遺物製作清單。</value>
   </data>
   <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
-    <value>將清單儲存至 Knightshopper 以便查看，或立即購買缺少的素材。在 Knightshopper 設定中開啟 IPC，啟用兩項購買選項，並將 RelicTracker 加入允許的插件。</value>
+    <value>將清單儲存至 Knightshopper 以便查看，或立即購買缺少的素材。在 Knightshopper 設定中開啟 IPC，啟用兩項購買選項，並將 Reliquary 加入允許的插件。</value>
   </data>
   <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
     <value>立即採集缺少的素材，或儲存至採集清單以便稍後處理。</value>

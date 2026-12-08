@@ -1,0 +1,16 @@
+{
+  "Author": "Kagekazu",
+  "Name": "Reliquary",
+  "Punchline": "Track and work through relic weapons, tools and armor across every job.",
+  "Description": "Track relic weapon, tool, and armor progress across every job. Requires MogVault for current-character relic detection and material counts across bags, retainers, dresser, and armoire (replicas included). Optional FFXIV Collect sync covers relics you no longer have.",
+  "InternalName": "Reliquary",
+  "IconUrl": "https://raw.githubusercontent.com/Kagekazu/Reliquary/main/images/icon.png",
+  "RepoUrl": "https://github.com/Kagekazu/Reliquary",
+  "Tags": [
+    "relic",
+    "inventory",
+    "crafting",
+    "utility"
+  ],
+  "Changelog": "- RelicTracker is now called Reliquary. Your saved progress carries over automatically.\n- Open it with /reliquary; /relictracker and /rtracker still work.\n- If you buy materials through Knightshopper, allow Reliquary once in Knightshopper's IPC settings.\n- Reliquary is now available in German, French, Japanese, Korean, Simplified Chinese and Traditional Chinese, including the upgrade guides.\n- By default it follows Dalamud's language; you can pick a different one in Setup.\n- Item, job and duty names show in the language you picked.\n- Most relics you no longer own now count as done, based on your achievements.\n- One-time materials disappear from your list once you've finished the quest that needs them.\n- Matte replicas now count as their relic.\n- Relic pages open on your current job in German and French too.\n- Armor pages open on the right role for Beastmaster."
+}

@@ -84,7 +84,7 @@
     <value>MogVault 就绪后将显示材料清单。</value>
   </data>
   <data name="RelicDataFailedToLoad" xml:space="preserve">
-    <value>遗器数据加载失败。请在 /xlplugins 中重新加载 RelicTracker，或查看 Dalamud 日志。</value>
+    <value>遗器数据加载失败。请在 /xlplugins 中重新加载 Reliquary，或查看 Dalamud 日志。</value>
   </data>
   <data name="Recheck" xml:space="preserve">
     <value>重新检查</value>

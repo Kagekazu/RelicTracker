@@ -102,7 +102,7 @@ public sealed partial class PluginUI
         var scope = string.IsNullOrEmpty(config.TrackerLineFilter)
             ? ExpansionNames.LongName(config.SelectedExpansionId)
             : config.TrackerLineFilter;
-        var name = $"RelicTracker materials - {scope}";
+        var name = $"Reliquary materials - {scope}";
         if (listPurpose is not null)
         {
             name = $"{name} - {listPurpose}";

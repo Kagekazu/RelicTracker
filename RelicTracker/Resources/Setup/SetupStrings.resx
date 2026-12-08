@@ -126,7 +126,7 @@
     <value>Update Artisan in /xlplugins to use relic crafting lists.</value>
   </data>
   <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
-    <value>Save a list to review in Knightshopper, or buy missing materials right away. In Knightshopper Settings, open IPC, turn on both purchase options, and add RelicTracker to the allowed plugins.</value>
+    <value>Save a list to review in Knightshopper, or buy missing materials right away. In Knightshopper Settings, open IPC, turn on both purchase options, and add Reliquary to the allowed plugins.</value>
   </data>
   <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
     <value>Gather missing materials now or save them to your gather list for later.</value>

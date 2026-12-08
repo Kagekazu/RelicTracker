@@ -75,10 +75,10 @@
     <value>Gather &amp; Chill n'a pas lancé la récolte. Réessayez.</value>
   </data>
   <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
-    <value>Aucune tâche de récolte RelicTracker à arrêter.</value>
+    <value>Aucune tâche de récolte Reliquary à arrêter.</value>
   </data>
   <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
-    <value>Gather &amp; Chill n'a pas pu arrêter la tâche RelicTracker.</value>
+    <value>Gather &amp; Chill n'a pas pu arrêter la tâche Reliquary.</value>
   </data>
   <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
     <value>Gather &amp; Chill ne s'est pas arrêté. Réessayez.</value>
@@ -120,7 +120,7 @@
     <value>Liste d'achats enregistrée. Ouvrez Knightshopper et sélectionnez {0} sous {1}.</value>
   </data>
   <data name="InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker" xml:space="preserve">
-    <value>Dans les paramètres de Knightshopper, ouvrez IPC, activez les deux options d'achat et ajoutez RelicTracker aux plugins autorisés.</value>
+    <value>Dans les paramètres de Knightshopper, ouvrez IPC, activez les deux options d'achat et ajoutez Reliquary aux plugins autorisés.</value>
   </data>
   <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
     <value>Knightshopper n'a pas pu enregistrer la liste. Réessayez.</value>
@@ -154,7 +154,7 @@
     <value>Format de réponse inattendu de FFXIV Collect.</value>
   </data>
   <data name="FfxivCollectSentRelicDataRelicTrackerCouldntReadTryRecheckLater" xml:space="preserve">
-    <value>FFXIV Collect a envoyé des données de reliques que RelicTracker n'a pas pu lire. Réessayez plus tard avec « Actualiser ».</value>
+    <value>FFXIV Collect a envoyé des données de reliques que Reliquary n'a pas pu lire. Réessayez plus tard avec « Actualiser ».</value>
   </data>
   <data name="CharacterNotFoundOnFfxivCollect" xml:space="preserve">
     <value>Personnage introuvable sur FFXIV Collect.</value>

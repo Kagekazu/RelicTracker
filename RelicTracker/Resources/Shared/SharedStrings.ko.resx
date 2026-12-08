@@ -84,7 +84,7 @@
     <value>MogVault가 준비되면 재료 목록이 표시됩니다.</value>
   </data>
   <data name="RelicDataFailedToLoad" xml:space="preserve">
-    <value>유물 데이터를 불러오지 못했습니다. /xlplugins에서 RelicTracker를 다시 불러오거나 Dalamud 로그를 확인하세요.</value>
+    <value>유물 데이터를 불러오지 못했습니다. /xlplugins에서 Reliquary를 다시 불러오거나 Dalamud 로그를 확인하세요.</value>
   </data>
   <data name="Recheck" xml:space="preserve">
     <value>다시 확인</value>

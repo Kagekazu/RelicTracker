@@ -127,7 +127,7 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
     <value>유물 제작 목록을 사용하려면 /xlplugins에서 Artisan을 업데이트하세요.</value>
   </data>
   <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
-    <value>Knightshopper에서 목록을 검토하거나 부족한 재료를 바로 구매하세요. Knightshopper 설정에서 IPC를 열고 두 구매 옵션을 모두 켠 다음 허용된 플러그인에 RelicTracker를 추가하세요.</value>
+    <value>Knightshopper에서 목록을 검토하거나 부족한 재료를 바로 구매하세요. Knightshopper 설정에서 IPC를 열고 두 구매 옵션을 모두 켠 다음 허용된 플러그인에 Reliquary를 추가하세요.</value>
   </data>
   <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
     <value>부족한 재료를 지금 채집하거나 나중에 사용할 채집 목록에 저장하세요.</value>

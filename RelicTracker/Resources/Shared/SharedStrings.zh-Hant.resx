@@ -55,7 +55,7 @@
     <value>MogVault 就緒後，素材清單便會顯示。</value>
   </data>
   <data name="RelicDataFailedToLoad" xml:space="preserve">
-    <value>遺物資料載入失敗。請在 /xlplugins 重新載入 RelicTracker，或查看 Dalamud 記錄。</value>
+    <value>遺物資料載入失敗。請在 /xlplugins 重新載入 Reliquary，或查看 Dalamud 記錄。</value>
   </data>
   <data name="Recheck" xml:space="preserve">
     <value>重新檢查</value>

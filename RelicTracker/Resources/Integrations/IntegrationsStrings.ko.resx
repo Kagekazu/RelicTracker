@@ -75,10 +75,10 @@
     <value>Gather &amp; Chill이 채집을 시작하지 못했습니다. 다시 시도하세요.</value>
   </data>
   <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
-    <value>중지할 RelicTracker 채집 작업이 없습니다.</value>
+    <value>중지할 Reliquary 채집 작업이 없습니다.</value>
   </data>
   <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
-    <value>Gather &amp; Chill이 RelicTracker 작업을 중지하지 못했습니다.</value>
+    <value>Gather &amp; Chill이 Reliquary 작업을 중지하지 못했습니다.</value>
   </data>
   <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
     <value>Gather &amp; Chill이 중지되지 않았습니다. 다시 시도하세요.</value>
@@ -120,7 +120,7 @@
     <value>쇼핑 목록을 저장했습니다. Knightshopper를 열고 {0}을(를) {1} 아래에서 선택하세요.</value>
   </data>
   <data name="InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker" xml:space="preserve">
-    <value>Knightshopper 설정에서 IPC를 열고 두 구매 옵션을 모두 켠 다음 허용된 플러그인에 RelicTracker를 추가하세요.</value>
+    <value>Knightshopper 설정에서 IPC를 열고 두 구매 옵션을 모두 켠 다음 허용된 플러그인에 Reliquary를 추가하세요.</value>
   </data>
   <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
     <value>Knightshopper가 목록을 저장하지 못했습니다. 다시 시도하세요.</value>
@@ -154,7 +154,7 @@
     <value>FFXIV Collect의 응답 형식이 올바르지 않습니다.</value>
   </data>
   <data name="FfxivCollectSentRelicDataRelicTrackerCouldntReadTryRecheckLater" xml:space="preserve">
-    <value>FFXIV Collect가 보낸 유물 데이터를 RelicTracker에서 읽을 수 없습니다. 나중에 다시 확인하세요.</value>
+    <value>FFXIV Collect가 보낸 유물 데이터를 Reliquary에서 읽을 수 없습니다. 나중에 다시 확인하세요.</value>
   </data>
   <data name="CharacterNotFoundOnFfxivCollect" xml:space="preserve">
     <value>FFXIV Collect에서 캐릭터를 찾을 수 없습니다.</value>

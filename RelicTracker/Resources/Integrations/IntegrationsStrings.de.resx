@@ -46,10 +46,10 @@
     <value>Gather &amp; Chill hat das Sammeln nicht gestartet. Versuch es erneut.</value>
   </data>
   <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
-    <value>Es gibt keinen RelicTracker-Sammelauftrag, der beendet werden kann.</value>
+    <value>Es gibt keinen Reliquary-Sammelauftrag, der beendet werden kann.</value>
   </data>
   <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
-    <value>Gather &amp; Chill konnte den RelicTracker-Auftrag nicht beenden.</value>
+    <value>Gather &amp; Chill konnte den Reliquary-Auftrag nicht beenden.</value>
   </data>
   <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
     <value>Gather &amp; Chill wurde nicht beendet. Versuch es erneut.</value>
@@ -91,7 +91,7 @@
     <value>Einkaufsliste gespeichert. Öffne Knightshopper und wähle {0} unter {1} aus.</value>
   </data>
   <data name="InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker" xml:space="preserve">
-    <value>Öffne in den Knightshopper-Einstellungen den Bereich IPC, aktiviere beide Kaufoptionen und füge RelicTracker zu den erlaubten Plugins hinzu.</value>
+    <value>Öffne in den Knightshopper-Einstellungen den Bereich IPC, aktiviere beide Kaufoptionen und füge Reliquary zu den erlaubten Plugins hinzu.</value>
   </data>
   <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
     <value>Knightshopper konnte die Liste nicht speichern. Versuch es erneut.</value>
@@ -124,7 +124,7 @@
     <value>Unerwartetes Antwortformat von FFXIV Collect.</value>
   </data>
   <data name="FfxivCollectSentRelicDataRelicTrackerCouldntReadTryRecheckLater" xml:space="preserve">
-    <value>FFXIV Collect hat Relikt-Daten gesendet, die RelicTracker nicht lesen konnte. Versuch es später erneut.</value>
+    <value>FFXIV Collect hat Relikt-Daten gesendet, die Reliquary nicht lesen konnte. Versuch es später erneut.</value>
   </data>
   <data name="CharacterNotFoundOnFfxivCollect" xml:space="preserve">
     <value>Charakter auf FFXIV Collect nicht gefunden.</value>

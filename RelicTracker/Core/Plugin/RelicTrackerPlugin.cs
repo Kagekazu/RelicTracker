@@ -7,7 +7,7 @@ namespace RelicTracker;
 
 public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) : IAsyncDalamudPlugin
 {
-    private static readonly string[] CommandNames = ["/relictracker", "/rtracker"];
+    private static readonly string[] CommandNames = ["/reliquary", "/relictracker", "/rtracker"];
 
     private readonly FfxivCollectService ffxivCollect = new();
     private readonly RelicCatalog relicCatalog = new();
@@ -26,6 +26,7 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         ECommonsMain.Init(pluginInterface, this);
         ecommonsInitialized = true;
 
+        LegacyConfigMigration.Run(Svc.PluginInterface.ConfigFile);
         Configuration = Svc.PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
         Configuration.Initialize(Svc.PluginInterface);
         Resources.Localization.Init(Configuration);
@@ -55,7 +56,8 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         {
             Svc.Commands.AddHandler(commandName, new(OnCommand)
             {
-                HelpMessage = "Open or close RelicTracker"
+                HelpMessage = "Open or close Reliquary",
+                ShowInHelp = commandName == CommandNames[0]
             });
         }
 
@@ -86,7 +88,7 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
             }
             catch (Exception ex)
             {
-                Svc.Log.Warning(ex, "[RelicTracker] Could not save settings while unloading.");
+                Svc.Log.Warning(ex, "[Reliquary] Could not save settings while unloading.");
             }
         }
 

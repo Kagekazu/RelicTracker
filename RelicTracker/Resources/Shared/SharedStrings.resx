@@ -84,7 +84,7 @@
     <value>The materials list will appear when MogVault is ready.</value>
   </data>
   <data name="RelicDataFailedToLoad" xml:space="preserve">
-    <value>Relic data failed to load. Reload RelicTracker in /xlplugins, or check Dalamud&apos;s log.</value>
+    <value>Relic data failed to load. Reload Reliquary in /xlplugins, or check Dalamud&apos;s log.</value>
   </data>
   <data name="Recheck" xml:space="preserve">
     <value>Recheck</value>

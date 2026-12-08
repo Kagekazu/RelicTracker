@@ -13,7 +13,7 @@ internal static class GatherChillIpc
     private const int JobStarted = 0;
     private const int JobRunning = 1;
     private const int JobStopping = 2;
-    private const string JobOwner = "RelicTracker";
+    private const string JobOwner = "Reliquary";
     private const long BindRetryMs = 5_000;
 
     private static ICallGateSubscriber<int>? _apiVersion;

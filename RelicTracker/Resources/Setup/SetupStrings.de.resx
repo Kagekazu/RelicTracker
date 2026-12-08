@@ -97,7 +97,7 @@
     <value>Aktualisiere Artisan in /xlplugins, um Reliktherstellungslisten zu verwenden.</value>
   </data>
   <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
-    <value>Speichere eine Liste zur Ansicht in Knightshopper oder kaufe fehlende Materialien sofort. Öffne in den Knightshopper-Einstellungen den Bereich IPC, aktiviere beide Kaufoptionen und füge RelicTracker zu den erlaubten Plugins hinzu.</value>
+    <value>Speichere eine Liste zur Ansicht in Knightshopper oder kaufe fehlende Materialien sofort. Öffne in den Knightshopper-Einstellungen den Bereich IPC, aktiviere beide Kaufoptionen und füge Reliquary zu den erlaubten Plugins hinzu.</value>
   </data>
   <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
     <value>Sammle fehlende Materialien jetzt oder speichere sie für später in deiner Sammelliste.</value>

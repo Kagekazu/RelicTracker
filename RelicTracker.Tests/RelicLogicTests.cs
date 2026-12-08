@@ -6,6 +6,23 @@ namespace RelicTracker.Tests;
 
 public class RelicLogicTests
 {
+    [Fact]
+    public void LegacyConfigPointsSavedTypesAtTheRenamedAssembly()
+    {
+        const string old = """
+            { "$type": "RelicTracker.Configuration, RelicTracker",
+              "ProgressByCharacter": { "$type": "System.Collections.Generic.Dictionary`2[[System.UInt64, System.Private.CoreLib],[RelicTracker.CharacterProgress, RelicTracker]], System.Private.CoreLib",
+                "1": { "$type": "RelicTracker.CharacterProgress, RelicTracker", "Note": "RelicTracker, RelicTracker." } } }
+            """;
+
+        var migrated = LegacyConfigMigration.RewriteAssemblyName(old);
+
+        Assert.Contains("\"RelicTracker.Configuration, Reliquary\"", migrated);
+        Assert.Contains("[RelicTracker.CharacterProgress, Reliquary]]", migrated);
+        Assert.Contains("\"RelicTracker.CharacterProgress, Reliquary\"", migrated);
+        Assert.Contains("\"RelicTracker, RelicTracker.\"", migrated);
+    }
+
     private static readonly string[] LucisJobs = ["CRP", "BSM", "ARM", "GSM", "LTW", "WVR", "ALC", "CUL", "MIN", "BTN", "FSH"];
 
     [Fact]

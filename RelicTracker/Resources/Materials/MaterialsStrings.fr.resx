@@ -204,7 +204,7 @@ Il manque encore {0:N0} → {1:N0} {2}</value>
     <value>Arrêter la récolte</value>
   </data>
   <data name="StoppingRelicTrackersGatheringJob" xml:space="preserve">
-    <value>Arrêt de la tâche de récolte de RelicTracker.</value>
+    <value>Arrêt de la tâche de récolte de Reliquary.</value>
   </data>
   <data name="GatherAndChillDidntStop" xml:space="preserve">
     <value>Gather &amp; Chill ne s'est pas arrêté.</value>

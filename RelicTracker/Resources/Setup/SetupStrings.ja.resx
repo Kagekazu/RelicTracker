@@ -127,7 +127,7 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
     <value>レリックの製作リストを使うには、/xlpluginsでArtisanを更新してください。</value>
   </data>
   <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
-    <value>リストを保存してKnightshopperで確認するか、不足素材をすぐに購入できます。Knightshopperの設定でIPCを開き、購入オプションを両方オンにして、許可するプラグインにRelicTrackerを追加してください。</value>
+    <value>リストを保存してKnightshopperで確認するか、不足素材をすぐに購入できます。Knightshopperの設定でIPCを開き、購入オプションを両方オンにして、許可するプラグインにReliquaryを追加してください。</value>
   </data>
   <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
     <value>不足素材を今すぐ採集するか、採集リストに保存して後で採集できます。</value>

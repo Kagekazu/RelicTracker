@@ -84,7 +84,7 @@
     <value>La liste des matériaux apparaîtra quand MogVault sera prêt.</value>
   </data>
   <data name="RelicDataFailedToLoad" xml:space="preserve">
-    <value>Échec du chargement des données de reliques. Rechargez RelicTracker dans /xlplugins ou consultez le journal de Dalamud.</value>
+    <value>Échec du chargement des données de reliques. Rechargez Reliquary dans /xlplugins ou consultez le journal de Dalamud.</value>
   </data>
   <data name="Recheck" xml:space="preserve">
     <value>Actualiser</value>

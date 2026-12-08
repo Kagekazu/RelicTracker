@@ -84,7 +84,7 @@
     <value>MogVaultの準備ができると、素材リストが表示されます。</value>
   </data>
   <data name="RelicDataFailedToLoad" xml:space="preserve">
-    <value>レリックデータを読み込めませんでした。/xlpluginsでRelicTrackerを再読み込みするか、Dalamudのログを確認してください。</value>
+    <value>レリックデータを読み込めませんでした。/xlpluginsでReliquaryを再読み込みするか、Dalamudのログを確認してください。</value>
   </data>
   <data name="Recheck" xml:space="preserve">
     <value>再確認</value>

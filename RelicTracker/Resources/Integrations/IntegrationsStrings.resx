@@ -75,10 +75,10 @@
     <value>Gather &amp; Chill didn't start gathering. Try again.</value>
   </data>
   <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
-    <value>No RelicTracker gathering job is available to stop.</value>
+    <value>No Reliquary gathering job is available to stop.</value>
   </data>
   <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
-    <value>Gather &amp; Chill couldn't stop the RelicTracker job.</value>
+    <value>Gather &amp; Chill couldn't stop the Reliquary job.</value>
   </data>
   <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
     <value>Gather &amp; Chill didn't stop. Try again.</value>
@@ -120,7 +120,7 @@
     <value>Shopping list saved. Open Knightshopper and select {0} under {1}.</value>
   </data>
   <data name="InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker" xml:space="preserve">
-    <value>In Knightshopper Settings, open IPC, turn on both purchase options, and add RelicTracker to the allowed plugins.</value>
+    <value>In Knightshopper Settings, open IPC, turn on both purchase options, and add Reliquary to the allowed plugins.</value>
   </data>
   <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
     <value>Knightshopper could not save the list. Try again.</value>
@@ -153,7 +153,7 @@
     <value>Unexpected response format from FFXIV Collect.</value>
   </data>
   <data name="FfxivCollectSentRelicDataRelicTrackerCouldntReadTryRecheckLater" xml:space="preserve">
-    <value>FFXIV Collect sent relic data RelicTracker couldn't read. Try Recheck later.</value>
+    <value>FFXIV Collect sent relic data Reliquary couldn't read. Try Recheck later.</value>
   </data>
   <data name="CharacterNotFoundOnFfxivCollect" xml:space="preserve">
     <value>Character not found on FFXIV Collect.</value>

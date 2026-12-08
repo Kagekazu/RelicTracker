@@ -51,7 +51,7 @@ internal static class FfxivCollectClient
         NumberHandling = JsonNumberHandling.AllowReadingFromString
     };
 
-    static FfxivCollectClient() => Http.DefaultRequestHeaders.UserAgent.ParseAdd("RelicTracker");
+    static FfxivCollectClient() => Http.DefaultRequestHeaders.UserAgent.ParseAdd("Reliquary");
 
     public static async Task<FfxivCollectSnapshot> FetchCharacterRelicsAsync(ulong characterId) =>
         new()

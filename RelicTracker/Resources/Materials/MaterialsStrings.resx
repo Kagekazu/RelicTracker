@@ -204,7 +204,7 @@ Still short {0:N0} → {1:N0} {2}</value>
     <value>Stop gathering</value>
   </data>
   <data name="StoppingRelicTrackersGatheringJob" xml:space="preserve">
-    <value>Stopping RelicTracker&apos;s gathering job.</value>
+    <value>Stopping Reliquary&apos;s gathering job.</value>
   </data>
   <data name="GatherAndChillDidntStop" xml:space="preserve">
     <value>Gather &amp; Chill didn&apos;t stop.</value>

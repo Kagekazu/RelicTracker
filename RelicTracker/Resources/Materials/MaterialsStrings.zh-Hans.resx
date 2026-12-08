@@ -204,7 +204,7 @@
     <value>停止采集</value>
   </data>
   <data name="StoppingRelicTrackersGatheringJob" xml:space="preserve">
-    <value>正在停止 RelicTracker 的采集任务。</value>
+    <value>正在停止 Reliquary 的采集任务。</value>
   </data>
   <data name="GatherAndChillDidntStop" xml:space="preserve">
     <value>Gather &amp; Chill 未能停止。</value>

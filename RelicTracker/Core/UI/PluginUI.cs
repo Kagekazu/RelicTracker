@@ -32,7 +32,7 @@ public sealed partial class PluginUI : Window
     private Page pageBeforeSetup;
 
     public PluginUI(Configuration config, RelicDataService data, RelicCatalog catalog, FfxivCollectService ffxivCollect)
-        : base($"Relic Tracker###{WindowId}")
+        : base($"Reliquary###{WindowId}")
     {
         this.config = config;
         this.data = data;

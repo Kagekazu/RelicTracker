@@ -204,7 +204,7 @@
     <value>채집 중지</value>
   </data>
   <data name="StoppingRelicTrackersGatheringJob" xml:space="preserve">
-    <value>RelicTracker 채집 작업을 중지하는 중입니다.</value>
+    <value>Reliquary 채집 작업을 중지하는 중입니다.</value>
   </data>
   <data name="GatherAndChillDidntStop" xml:space="preserve">
     <value>Gather &amp; Chill이 중지되지 않았습니다.</value>
