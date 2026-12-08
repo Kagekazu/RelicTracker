@@ -161,6 +161,19 @@ def main() -> int:
     expansions = set(manifest.get("expansions") or [])
     jobs_by_expansion = {line.get("expansion"): int(line.get("jobs") or 0) for line in relic_lines}
 
+    steps_by_line = {line.get("collectType"): set(line.get("steps") or []) for line in relic_lines}
+    for collect_type, steps in load_json(DATA / "relic_actions.json").items():
+        for step, quests in steps.items():
+            if step not in steps_by_line.get(collect_type, set()):
+                fail(errors, f"relic_actions: {collect_type} / {step} is not a step in relic_lines")
+            ids = (quests.get("oneTime") or []) + (quests.get("repeatable") or [])
+            if not ids or any(not isinstance(quest, int) or quest <= 0 for quest in ids):
+                fail(errors, f"relic_actions: {collect_type} / {step} needs positive quest IDs")
+            for key in ("prerequisites", "mainScenario"):
+                listed = quests.get(key) or []
+                if any(not isinstance(quest, int) or quest <= 0 for quest in listed) or len(set(listed)) != len(listed):
+                    fail(errors, f"relic_actions: {collect_type} / {step} {key} needs unique positive quest IDs")
+
     line_files = (("relic_lines", relic_lines), ("ultimate_weapons", ultimates))
     for label, index, line in [(name, i, item) for name, lines in line_files for i, item in enumerate(lines)]:
         expansion = line.get("expansion")

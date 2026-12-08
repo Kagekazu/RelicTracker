@@ -59,6 +59,9 @@
         <None Include="..\data\extracted\armor_notes.json" Link="Data\armor_notes.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
+        <None Include="..\data\extracted\relic_actions.json" Link="Data\relic_actions.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
         <None Include="..\data\extracted\tool_extra_materials.json" Link="Data\tool_extra_materials.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>

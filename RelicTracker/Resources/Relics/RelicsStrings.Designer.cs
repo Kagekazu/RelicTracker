@@ -195,6 +195,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string DoThisStepQuestTooltip {
+            get {
+                return ResourceManager.GetString("DoThisStepQuestTooltip", resourceCulture);
+            }
+        }
+
         internal static string DoThisStepTooltip {
             get {
                 return ResourceManager.GetString("DoThisStepTooltip", resourceCulture);
@@ -423,6 +429,18 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerDoQuest {
+            get {
+                return ResourceManager.GetString("RunnerDoQuest", resourceCulture);
+            }
+        }
+
+        internal static string RunnerFinishMainScenario {
+            get {
+                return ResourceManager.GetString("RunnerFinishMainScenario", resourceCulture);
+            }
+        }
+
         internal static string RunnerFish {
             get {
                 return ResourceManager.GetString("RunnerFish", resourceCulture);
@@ -450,6 +468,18 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerNeedsPlugin {
             get {
                 return ResourceManager.GetString("RunnerNeedsPlugin", resourceCulture);
+            }
+        }
+
+        internal static string RunnerQuestHasNoPath {
+            get {
+                return ResourceManager.GetString("RunnerQuestHasNoPath", resourceCulture);
+            }
+        }
+
+        internal static string RunnerQuestNotUnlocked {
+            get {
+                return ResourceManager.GetString("RunnerQuestNotUnlocked", resourceCulture);
             }
         }
 
@@ -483,9 +513,21 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerSwitchJobFirst {
+            get {
+                return ResourceManager.GetString("RunnerSwitchJobFirst", resourceCulture);
+            }
+        }
+
         internal static string RunnerTradeAtTalan {
             get {
                 return ResourceManager.GetString("RunnerTradeAtTalan", resourceCulture);
+            }
+        }
+
+        internal static string RunnerTurnInQuest {
+            get {
+                return ResourceManager.GetString("RunnerTurnInQuest", resourceCulture);
             }
         }
 

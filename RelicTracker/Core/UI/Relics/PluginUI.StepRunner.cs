@@ -39,27 +39,40 @@ public sealed partial class PluginUI
     private void DrawStepRunner(RelicLine line, string stepName, int slot)
     {
         var ownership = GetOwnership();
-        if (!LucisToolShortcut.Applies(line)
-            || stepName == line.StepName(0)
-            || LucisToolShortcut.IsUnlocked(line, ownership, slot)
-            || LucisToolShortcut.SkippedSlots(line, ownership, config.LucisFirstJob).Contains(slot))
+        var lucis = LucisToolShortcut.Applies(line);
+        if (lucis
+                ? stepName == line.StepName(0)
+                  || LucisToolShortcut.IsUnlocked(line, ownership, slot)
+                  || LucisToolShortcut.SkippedSlots(line, ownership, config.LucisFirstJob).Contains(slot)
+                : catalog.QuestsFor(line.CollectType, stepName) is null)
         {
             return;
         }
 
+        if (CurrentStepTier(line, slot, ownership) != line.Steps.IndexOf(stepName))
+        {
+            return;
+        }
+
+        // Upgrade quests work on the job the player is on.
+        var job = slot < line.JobList.Count ? line.JobList[slot] : null;
+        var wrongJob = !lucis && !string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
         var key = $"{line.CollectType}|{stepName}|{slot}";
-        using (ImRaii.Disabled(stepRunner.IsRunning))
+        using (ImRaii.Disabled(stepRunner.IsRunning || wrongJob))
         {
             if (ImGui.Button(RelicsStrings.DoThisStep + "##runner_start"))
             {
-                var (actions, manual) = PlanLucisStep(line, stepName, slot);
+                var (actions, manual) = PlanStep(line, stepName, slot);
                 stepRunner.Start(key, actions, manual);
             }
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
-            ImGui.SetTooltip(stepRunner.IsRunning ? RelicsStrings.RunnerAnotherStepIsRunning : RelicsStrings.DoThisStepTooltip);
+            ImGui.SetTooltip(stepRunner.IsRunning ? RelicsStrings.RunnerAnotherStepIsRunning
+                : wrongJob ? Loc.Format(RelicsStrings.RunnerSwitchJobFirst, GameText.Job(job))
+                : lucis ? RelicsStrings.DoThisStepTooltip
+                : RelicsStrings.DoThisStepQuestTooltip);
         }
 
         if (stepRunner.Key == key && !stepRunner.IsRunning)
@@ -96,7 +109,7 @@ public sealed partial class PluginUI
         ImGui.PopTextWrapPos();
     }
 
-    private (List<StepAction> Actions, List<string> Manual) PlanLucisStep(RelicLine line, string stepName, int slot)
+    private (List<StepAction> Actions, List<string> Manual) PlanStep(RelicLine line, string stepName, int slot)
     {
         List<StepAction> buys = [];
         List<StepAction> gathers = [];
@@ -195,8 +208,93 @@ public sealed partial class PluginUI
             }
         }
 
-        manual.Add(RelicsStrings.RunnerTradeAtTalan);
-        return ([.. buys, .. gathers, .. fish, .. crafts], manual);
+        List<StepAction> unlock = [];
+        List<StepAction> turnIn = [];
+        if (LucisToolShortcut.Applies(line))
+        {
+            manual.Add(RelicsStrings.RunnerTradeAtTalan);
+        }
+        else if (catalog.QuestsFor(line.CollectType, stepName) is { } quests)
+        {
+            PlanUpgradeQuests(line, stepName, slot, quests, unlock, turnIn, manual);
+        }
+
+        return ([.. unlock, .. buys, .. gathers, .. fish, .. crafts, .. turnIn], manual);
+    }
+
+    // Earlier quests come first; the one-time quest makes the first weapon of a step, later jobs use the repeatable one.
+    private void PlanUpgradeQuests(
+        RelicLine line, string stepName, int slot, StepQuests quests, List<StepAction> unlock, List<StepAction> turnIn, List<string> manual)
+    {
+        var upgrade = quests.OneTime.FirstOrDefault(id => !IsQuestDone(id + 65536u));
+        if (upgrade == 0)
+        {
+            upgrade = quests.Repeatable.FirstOrDefault();
+        }
+
+        if (upgrade == 0)
+        {
+            return;
+        }
+
+        if (!QuestionableIpc.IsReady)
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerDoQuest, QuestName(upgrade)), "Questionable"));
+            return;
+        }
+
+        if (quests.MainScenario.FirstOrDefault(id => !IsQuestDone(id + 65536u)) is var gate and not 0)
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerFinishMainScenario, QuestName(gate)));
+            return;
+        }
+
+        foreach (var questId in quests.Prerequisites.Where(id => id != upgrade && !IsQuestDone(id + 65536u)))
+        {
+            if (!QuestionableIpc.HasPath(questId))
+            {
+                manual.Add(Loc.Format(RelicsStrings.RunnerQuestHasNoPath, QuestName(questId)));
+                return;
+            }
+
+            unlock.Add(QuestAction(questId, RelicsStrings.RunnerDoQuest, () => IsQuestDone(questId + 65536u)));
+        }
+
+        if (!QuestionableIpc.HasPath(upgrade))
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerQuestHasNoPath, QuestName(upgrade)));
+            return;
+        }
+
+        var tier = line.Steps.IndexOf(stepName);
+        turnIn.Add(QuestAction(upgrade, RelicsStrings.RunnerTurnInQuest, () =>
+        {
+            InvalidateOwnershipCache();
+            return GetOwnership().IsStepDoneOrManual(line, slot, tier);
+        }));
+    }
+
+    // Whether a quest can be accepted is checked when it starts: the quests before it unlock it.
+    private static StepAction QuestAction(uint questId, string label, Func<bool> isDone)
+    {
+        var name = QuestName(questId);
+        return new(
+            Loc.Format(label, name),
+            () => !QuestionableIpc.CanStart(questId) ? Loc.Format(RelicsStrings.RunnerQuestNotUnlocked, name)
+                : QuestionableIpc.TryStart(questId, out var error) ? null
+                : error,
+            QuestionableIpc.IsRunning,
+            isDone,
+            QuestionableIpc.StopOurs,
+            QuestionableIpc.Finished,
+            QuestionableIpc.StopReason);
+    }
+
+    private static string QuestName(uint questId)
+    {
+        var name = GameText.Sheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault(questId + 65536)?.Name.ToString() ?? string.Empty;
+        name = new string([.. name.Where(ch => ch is < '\uE000' or > '\uF8FF')]).Trim();
+        return name.Length > 0 ? name : questId.ToString();
     }
 
     private uint StepItemRemaining(RelicLine line, string stepName, int slot, uint itemId)

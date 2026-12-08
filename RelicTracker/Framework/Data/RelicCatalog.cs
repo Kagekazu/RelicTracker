@@ -133,6 +133,21 @@ public sealed class ArmorLine
     public int TotalPieces => AllTiers.Sum(tier => tier.Pieces);
 }
 
+public sealed class StepQuests
+{
+    [JsonPropertyName("oneTime")]
+    public List<uint> OneTime { get; set; } = [];
+
+    [JsonPropertyName("repeatable")]
+    public List<uint> Repeatable { get; set; } = [];
+
+    [JsonPropertyName("prerequisites")]
+    public List<uint> Prerequisites { get; set; } = [];
+
+    [JsonPropertyName("mainScenario")]
+    public List<uint> MainScenario { get; set; } = [];
+}
+
 public sealed class RelicCatalog
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -142,6 +157,7 @@ public sealed class RelicCatalog
 
     private Dictionary<string, Dictionary<string, string>> stepNotes = new(StringComparer.Ordinal);
     private Dictionary<string, Dictionary<string, string>> stepChecklists = new(StringComparer.Ordinal);
+    private Dictionary<string, Dictionary<string, StepQuests>> stepQuests = new(StringComparer.Ordinal);
 
     public IReadOnlyList<RelicLine> Lines { get; private set; } = [];
 
@@ -175,6 +191,8 @@ public sealed class RelicCatalog
         stepChecklists = BundledData.ReadJson<Dictionary<string, Dictionary<string, string>>>(
                              "relic_checklists.json", JsonOptions)
                          ?? new(StringComparer.Ordinal);
+        stepQuests = BundledData.ReadJson<Dictionary<string, Dictionary<string, StepQuests>>>("relic_actions.json", JsonOptions)
+                     ?? new(StringComparer.Ordinal);
         UltimateLines = BundledData.ReadJson<List<RelicLine>>("ultimate_weapons.json", JsonOptions) ?? [];
         ArmorLines = BundledData.ReadJson<List<ArmorLine>>("relic_armor.json", JsonOptions) ?? [];
         if (ArmorLines.Count > 0)
@@ -190,6 +208,9 @@ public sealed class RelicCatalog
         stepChecklists.TryGetValue(series, out var steps) && steps.TryGetValue(step, out var checklist)
             ? english ? checklist : Resources.DataText.Get("relic_checklists", checklist, series, step)
             : null;
+
+    public StepQuests? QuestsFor(string collectType, string stepName) =>
+        stepQuests.TryGetValue(collectType, out var steps) && steps.TryGetValue(stepName, out var quests) ? quests : null;
 
     public string? StepNote(string collectType, string stepName)
     {

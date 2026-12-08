@@ -82,6 +82,23 @@ public class StepRunnerTests
     }
 
     [Fact]
+    public void UnfinishedActionReportsTheProvidersReason()
+    {
+        var runner = new StepRunner(() => now);
+        FakeJob quest = new();
+        runner.Start("k", [Action("quest", quest) with { WhyUnfinished = () => "no materials" }], []);
+
+        Run(runner, 100);
+        quest.Busy = true;
+        Run(runner, 1_000);
+        quest.Busy = false;
+        Run(runner, 3_000);
+
+        Assert.Equal("quest", runner.FailedAction);
+        Assert.Equal("no materials", runner.Error);
+    }
+
+    [Fact]
     public void RefusedStartStopsWithTheReason()
     {
         var runner = new StepRunner(() => now);

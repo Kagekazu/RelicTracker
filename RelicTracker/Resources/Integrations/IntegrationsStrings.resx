@@ -188,4 +188,13 @@
   <data name="WahToolsDidntStartFishingTryAgain" xml:space="preserve">
     <value>WahTools didn't start fishing. Try again.</value>
   </data>
+  <data name="QuestionableIsntLoaded" xml:space="preserve">
+    <value>Questionable isn't loaded. Enable it in /xlplugins.</value>
+  </data>
+  <data name="QuestionableIsAlreadyRunning" xml:space="preserve">
+    <value>Questionable is already running something else.</value>
+  </data>
+  <data name="QuestionableDidntStartThisQuest" xml:space="preserve">
+    <value>Questionable didn't start this quest.</value>
+  </data>
 </root>

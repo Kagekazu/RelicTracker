@@ -279,6 +279,24 @@ namespace RelicTracker.Resources.Integrations {
             }
         }
 
+        internal static string QuestionableDidntStartThisQuest {
+            get {
+                return ResourceManager.GetString("QuestionableDidntStartThisQuest", resourceCulture);
+            }
+        }
+
+        internal static string QuestionableIsAlreadyRunning {
+            get {
+                return ResourceManager.GetString("QuestionableIsAlreadyRunning", resourceCulture);
+            }
+        }
+
+        internal static string QuestionableIsntLoaded {
+            get {
+                return ResourceManager.GetString("QuestionableIsntLoaded", resourceCulture);
+            }
+        }
+
         internal static string ReasonAndText {
             get {
                 return ResourceManager.GetString("ReasonAndText", resourceCulture);

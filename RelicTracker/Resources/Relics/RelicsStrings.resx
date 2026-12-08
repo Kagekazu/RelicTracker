@@ -332,4 +332,26 @@ It stops before the trade at Talan and lists what is left for you.</value>
   <data name="RunnerNeedsPlugin" xml:space="preserve">
     <value>{0} (needs {1})</value>
   </data>
+  <data name="RunnerTurnInQuest" xml:space="preserve">
+    <value>Turn in with Questionable: {0}</value>
+  </data>
+  <data name="RunnerDoQuest" xml:space="preserve">
+    <value>Do the quest "{0}"</value>
+  </data>
+  <data name="RunnerQuestHasNoPath" xml:space="preserve">
+    <value>Do the quest "{0}" (Questionable has no path for it yet)</value>
+  </data>
+  <data name="RunnerQuestNotUnlocked" xml:space="preserve">
+    <value>Quest "{0}" isn't available to accept yet</value>
+  </data>
+  <data name="DoThisStepQuestTooltip" xml:space="preserve">
+    <value>Runs any earlier quests this upgrade needs through Questionable, buys what it still needs through your helper plugins, then turns it in.
+Lists anything it can't do for you.</value>
+  </data>
+  <data name="RunnerSwitchJobFirst" xml:space="preserve">
+    <value>Switch to {0} first: the upgrade quest works on the job you are on.</value>
+  </data>
+  <data name="RunnerFinishMainScenario" xml:space="preserve">
+    <value>Finish the main scenario through "{0}" first</value>
+  </data>
 </root>

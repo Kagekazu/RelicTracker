@@ -6,7 +6,8 @@ public sealed record StepAction(
     Func<bool> IsBusy,
     Func<bool> IsDone,
     Action Cancel,
-    Action? Finished = null);
+    Action? Finished = null,
+    Func<string?>? WhyUnfinished = null);
 
 public sealed class StepRunner(Func<long> clockMs)
 {
@@ -142,8 +143,9 @@ public sealed class StepRunner(Func<long> clockMs)
 
         if (!current.IsDone())
         {
+            var why = current.WhyUnfinished?.Invoke();
             current.Cancel();
-            Fail(null);
+            Fail(why);
             return;
         }
 
