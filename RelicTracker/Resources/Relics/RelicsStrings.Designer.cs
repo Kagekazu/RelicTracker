@@ -417,6 +417,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerCouldntSwitchJob {
+            get {
+                return ResourceManager.GetString("RunnerCouldntSwitchJob", resourceCulture);
+            }
+        }
+
         internal static string RunnerCraft {
             get {
                 return ResourceManager.GetString("RunnerCraft", resourceCulture);
@@ -471,6 +477,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerNoGearsetFor {
+            get {
+                return ResourceManager.GetString("RunnerNoGearsetFor", resourceCulture);
+            }
+        }
+
         internal static string RunnerQuestHasNoPath {
             get {
                 return ResourceManager.GetString("RunnerQuestHasNoPath", resourceCulture);
@@ -513,9 +525,9 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string RunnerSwitchJobFirst {
+        internal static string RunnerSwitchJob {
             get {
-                return ResourceManager.GetString("RunnerSwitchJobFirst", resourceCulture);
+                return ResourceManager.GetString("RunnerSwitchJob", resourceCulture);
             }
         }
 

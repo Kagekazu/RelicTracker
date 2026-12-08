@@ -1,4 +1,8 @@
 using Dalamud.Plugin.Services;
+using ECommons;
+using ECommons.UIHelpers.AddonMasterImplementations;
+using FFXIVClientStructs.FFXIV.Client.UI.Misc;
+using Lumina.Excel.Sheets;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -57,12 +61,18 @@ public sealed partial class PluginUI
         // Upgrade quests work on the job the player is on.
         var job = slot < line.JobList.Count ? line.JobList[slot] : null;
         var wrongJob = !lucis && !string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
+        var gearset = wrongJob ? GearsetFor(job) : -1;
         var key = $"{line.CollectType}|{stepName}|{slot}";
-        using (ImRaii.Disabled(stepRunner.IsRunning || wrongJob))
+        using (ImRaii.Disabled(stepRunner.IsRunning || (wrongJob && gearset < 0)))
         {
             if (ImGui.Button(RelicsStrings.DoThisStep + "##runner_start"))
             {
                 var (actions, manual) = PlanStep(line, stepName, slot);
+                if (wrongJob)
+                {
+                    actions.Insert(0, SwitchJobAction(job!, gearset));
+                }
+
                 stepRunner.Start(key, actions, manual);
             }
         }
@@ -70,7 +80,7 @@ public sealed partial class PluginUI
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
             ImGui.SetTooltip(stepRunner.IsRunning ? RelicsStrings.RunnerAnotherStepIsRunning
-                : wrongJob ? Loc.Format(RelicsStrings.RunnerSwitchJobFirst, GameText.Job(job))
+                : wrongJob && gearset < 0 ? Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job))
                 : lucis ? RelicsStrings.DoThisStepTooltip
                 : RelicsStrings.DoThisStepQuestTooltip);
         }
@@ -288,6 +298,60 @@ public sealed partial class PluginUI
             QuestionableIpc.StopOurs,
             QuestionableIpc.Finished,
             QuestionableIpc.StopReason);
+    }
+
+    private static unsafe int GearsetFor(string? job)
+    {
+        uint classJob = 0;
+        foreach (var row in GameSheets.English<ClassJob>())
+        {
+            if (string.Equals(row.Abbreviation.ToString(), job, StringComparison.OrdinalIgnoreCase))
+            {
+                classJob = row.RowId;
+                break;
+            }
+        }
+
+        var module = RaptureGearsetModule.Instance();
+        if (classJob == 0 || module == null)
+        {
+            return -1;
+        }
+
+        foreach (ref var entry in module->Entries)
+        {
+            if (module->IsValidGearset(entry.Id) && entry.ClassJob == classJob)
+            {
+                return entry.Id;
+            }
+        }
+
+        return -1;
+    }
+
+    private static StepAction SwitchJobAction(string job, int gearset) => new(
+        Loc.Format(RelicsStrings.RunnerSwitchJob, GameText.Job(job)),
+        () => EquipGearset(gearset),
+        ConfirmMissingMainHand,
+        () => string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase),
+        () => { });
+
+    private static unsafe string? EquipGearset(int gearset)
+    {
+        var module = RaptureGearsetModule.Instance();
+        return module != null && module->EquipGearset(gearset) >= 0 ? null : RelicsStrings.RunnerCouldntSwitchJob;
+    }
+
+    // A gearset whose weapon was upgraded away asks "equip anyway?"; only answered while switching jobs.
+    private static bool ConfirmMissingMainHand()
+    {
+        if (!GenericHelpers.TryGetAddonMaster<AddonMaster.SelectYesno>("SelectYesno", out var dialog) || !dialog.IsAddonReady)
+        {
+            return false;
+        }
+
+        dialog.Yes();
+        return true;
     }
 
     private static string QuestName(uint questId)

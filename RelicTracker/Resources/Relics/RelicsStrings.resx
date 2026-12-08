@@ -348,10 +348,16 @@ It stops before the trade at Talan and lists what is left for you.</value>
     <value>Runs any earlier quests this upgrade needs through Questionable, buys what it still needs through your helper plugins, then turns it in.
 Lists anything it can't do for you.</value>
   </data>
-  <data name="RunnerSwitchJobFirst" xml:space="preserve">
-    <value>Switch to {0} first: the upgrade quest works on the job you are on.</value>
-  </data>
   <data name="RunnerFinishMainScenario" xml:space="preserve">
     <value>Finish the main scenario through "{0}" first</value>
+  </data>
+  <data name="RunnerSwitchJob" xml:space="preserve">
+    <value>Switch to {0}</value>
+  </data>
+  <data name="RunnerNoGearsetFor" xml:space="preserve">
+    <value>Make a gearset for {0} first: the upgrade quest works on the job you are on, and Reliquary switches with your gearset.</value>
+  </data>
+  <data name="RunnerCouldntSwitchJob" xml:space="preserve">
+    <value>The game refused the job change (in combat, a duty, or busy?).</value>
   </data>
 </root>
