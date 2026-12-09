@@ -177,6 +177,12 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string MappingTheRealmWalksToNpcs {
+            get {
+                return ResourceManager.GetString("MappingTheRealmWalksToNpcs", resourceCulture);
+            }
+        }
+
         internal static string MogVaultCountsRelicsAndMaterials {
             get {
                 return ResourceManager.GetString("MogVaultCountsRelicsAndMaterials", resourceCulture);
@@ -222,6 +228,12 @@ namespace RelicTracker.Resources.Setup {
         internal static string PhyseosTooltip {
             get {
                 return ResourceManager.GetString("PhyseosTooltip", resourceCulture);
+            }
+        }
+
+        internal static string QuestionableRunsRelicQuests {
+            get {
+                return ResourceManager.GetString("QuestionableRunsRelicQuests", resourceCulture);
             }
         }
 
@@ -273,9 +285,21 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string TextAdvanceFillsHandIns {
+            get {
+                return ResourceManager.GetString("TextAdvanceFillsHandIns", resourceCulture);
+            }
+        }
+
         internal static string UpdateArtisanForRelicLists {
             get {
                 return ResourceManager.GetString("UpdateArtisanForRelicLists", resourceCulture);
+            }
+        }
+
+        internal static string WahToolsCatchesFish {
+            get {
+                return ResourceManager.GetString("WahToolsCatchesFish", resourceCulture);
             }
         }
 

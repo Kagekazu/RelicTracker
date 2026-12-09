@@ -435,4 +435,7 @@ Lists anything it can't do for you.</value>
   <data name="TalkDidntFinish" xml:space="preserve">
     <value>The upgrade didn't finish. Check what the NPC said; nothing more was answered.</value>
   </data>
+  <data name="RunnerDismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
 </root>

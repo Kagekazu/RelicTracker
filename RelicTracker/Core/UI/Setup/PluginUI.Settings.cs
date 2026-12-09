@@ -311,7 +311,23 @@ public sealed partial class PluginUI
                 true, GatherChillIpc.IsEnabled, gatherChillReady,
                 gatherChillReady && GatherChillIpc.IsBusy() ? SetupStrings.Gathering : null));
         }
+
+        DrawIntegration(new("Questionable", SetupStrings.QuestionableRunsRelicQuests,
+            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "Questionable"), true,
+            IsPluginInstalled("Questionable"), QuestionableIpc.IsEnabled, QuestionableIpc.IsReady, null));
+        DrawIntegration(new("MappingTheRealm", SetupStrings.MappingTheRealmWalksToNpcs,
+            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "MappingTheRealm"), true,
+            IsPluginInstalled("MappingTheRealm"), MappingTheRealmIpc.IsEnabled, MappingTheRealmIpc.IsReady, null));
+        DrawIntegration(new("TextAdvance", SetupStrings.TextAdvanceFillsHandIns,
+            null, true,
+            IsPluginInstalled("TextAdvance"), TextAdvanceIpc.IsEnabled, TextAdvanceIpc.IsEnabled, null));
+        DrawIntegration(new("WahTools", SetupStrings.WahToolsCatchesFish,
+            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "WahTools"), true,
+            IsPluginInstalled("WahTools"), WahToolsIpc.IsEnabled, WahToolsIpc.IsReady, null));
     }
+
+    private static bool IsPluginInstalled(string internalName) =>
+        Svc.PluginInterface.InstalledPlugins.Any(plugin => plugin.InternalName == internalName);
 
     private void DrawIntegration(Integration integration)
     {

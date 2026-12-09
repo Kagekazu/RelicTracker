@@ -429,6 +429,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerDismiss {
+            get {
+                return ResourceManager.GetString("RunnerDismiss", resourceCulture);
+            }
+        }
+
         internal static string RunnerDone {
             get {
                 return ResourceManager.GetString("RunnerDone", resourceCulture);

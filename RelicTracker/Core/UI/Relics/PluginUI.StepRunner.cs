@@ -14,6 +14,7 @@ namespace RelicTracker;
 public sealed partial class PluginUI
 {
     private readonly StepRunner stepRunner = new(() => Environment.TickCount64);
+    private string stepRunnerTitle = string.Empty;
 
     public void OnFrameworkUpdate(IFramework framework) => stepRunner.Update();
 
@@ -21,21 +22,36 @@ public sealed partial class PluginUI
 
     private void DrawStepRunnerBar()
     {
-        if (!stepRunner.IsRunning)
+        if (stepRunner.Key is null)
         {
             return;
         }
 
-        ImGui.TextColored(HeaderColor, Loc.Format(RelicsStrings.RunnerWorking, stepRunner.CurrentLabel ?? string.Empty));
+        ImGui.TextColored(HeaderColor, stepRunnerTitle);
         ImGui.SameLine();
-        if (ImGui.SmallButton(RelicsStrings.RunnerStop + "##runner_stop"))
+        if (stepRunner.IsRunning)
         {
-            stepRunner.Stop();
-        }
+            ImGui.TextUnformatted(Loc.Format(RelicsStrings.RunnerWorking, stepRunner.CurrentLabel ?? string.Empty));
+            ImGui.SameLine();
+            if (ImGui.SmallButton(RelicsStrings.RunnerStop + "##runner_stop"))
+            {
+                stepRunner.Stop();
+            }
 
-        if (ImGui.IsItemHovered())
+            if (ImGui.IsItemHovered())
+            {
+                ImGui.SetTooltip(RelicsStrings.RunnerStopTooltip);
+            }
+        }
+        else
         {
-            ImGui.SetTooltip(RelicsStrings.RunnerStopTooltip);
+            if (ImGui.SmallButton(RelicsStrings.RunnerDismiss + "##runner_dismiss"))
+            {
+                stepRunner.Clear();
+                return;
+            }
+
+            DrawStepRunnerResult();
         }
 
         ImGui.Separator();
@@ -74,6 +90,7 @@ public sealed partial class PluginUI
                     actions.Insert(0, SwitchJobAction(job!, gearset));
                 }
 
+                stepRunnerTitle = $"{GameText.Name(stepName)} ({GameText.Job(job)})";
                 stepRunner.Start(key, actions, manual);
             }
         }
@@ -84,11 +101,6 @@ public sealed partial class PluginUI
                 : wrongJob && gearset < 0 ? Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job))
                 : catalog.QuestsFor(line.CollectType, stepName) is null ? RelicsStrings.DoThisStepTooltip
                 : RelicsStrings.DoThisStepQuestTooltip);
-        }
-
-        if (stepRunner.Key == key && !stepRunner.IsRunning)
-        {
-            DrawStepRunnerResult();
         }
 
         ImGui.Spacing();
