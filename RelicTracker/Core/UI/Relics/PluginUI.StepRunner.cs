@@ -235,7 +235,7 @@ public sealed partial class PluginUI
         {
             PlanUpgradeQuests(line, stepName, slot, quests, unlock, turnIn, manual);
         }
-        else if (trade is not null && slot < trade.Slots.Count)
+        else if (trade is not null && slot < trade.Slots.Count && (quests is null || PlanPrerequisites(quests, [], unlock, manual)))
         {
             PlanTrade(line, stepName, slot, trade, turnIn, manual);
         }
@@ -264,7 +264,7 @@ public sealed partial class PluginUI
 
         if (chain.Count == 0)
         {
-            manual.Add(RelicsStrings.RunnerTradeForWeapon);
+            manual.Add(stepName == "Zodiac" ? RelicsStrings.ZodiacRecreationManual : RelicsStrings.RunnerTradeForWeapon);
             return;
         }
 
@@ -274,21 +274,21 @@ public sealed partial class PluginUI
             return;
         }
 
-        if (quests.MainScenario.FirstOrDefault(id => !IsQuestDone(id + 65536u)) is var gate and not 0)
+        if (!PlanPrerequisites(quests, chain, unlock, manual))
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerFinishMainScenario, QuestName(gate)));
             return;
         }
 
-        foreach (var questId in quests.Prerequisites.Where(id => !chain.Contains(id) && !IsQuestDone(id + 65536u)))
+        foreach (var itemQuest in quests.ItemQuests.Where(entry => GetOnCharacterItemCount(entry.Item) == 0))
         {
-            if (!QuestionableIpc.HasPath(questId))
+            if (!QuestionableIpc.HasPath(itemQuest.Quest))
             {
-                manual.Add(Loc.Format(RelicsStrings.RunnerQuestHasNoPath, QuestName(questId)));
+                manual.Add(Loc.Format(RelicsStrings.RunnerQuestHasNoPath, QuestName(itemQuest.Quest)));
                 return;
             }
 
-            unlock.Add(QuestAction(questId, RelicsStrings.RunnerDoQuest, () => IsQuestDone(questId + 65536u)));
+            var item = itemQuest.Item;
+            unlock.Add(QuestAction(itemQuest.Quest, RelicsStrings.RunnerDoQuest, () => GetOnCharacterItemCount(item) > 0));
         }
 
         if (chain.FirstOrDefault(id => !QuestionableIpc.HasPath(id)) is var missing and not 0)
@@ -461,21 +461,7 @@ public sealed partial class PluginUI
             return null;
         }
 
-        List<string> parts = [];
-        foreach (var payload in text)
-        {
-            if (payload.Type == Lumina.Text.ReadOnly.ReadOnlySePayloadType.Text && System.Text.Encoding.UTF8.GetString(payload.Body.Span).Trim() is { Length: > 0 } part)
-            {
-                parts.Add(part);
-            }
-        }
-
-        // Only the outer fragments: the inner ones (" and ") only appear for two-piece relics.
-        var first = parts.FirstOrDefault() ?? string.Empty;
-        var last = parts.LastOrDefault() ?? string.Empty;
-        return question => question.Contains(weaponName, StringComparison.OrdinalIgnoreCase)
-                           && question.TrimStart().StartsWith(first, StringComparison.Ordinal)
-                           && question.TrimEnd().EndsWith(last, StringComparison.Ordinal);
+        return question => question.Contains(weaponName, StringComparison.OrdinalIgnoreCase) && TextMatches(text, question);
     }
 
     // The runner polls IsBusy every frame, so it also drives the trade.
@@ -519,6 +505,34 @@ public sealed partial class PluginUI
         TradeFailure.HandInTimedOut => RelicsStrings.TradeHandInDidntFinish,
         _ => string.Empty,
     };
+
+    private bool PlanPrerequisites(StepQuests quests, IReadOnlyCollection<uint> skip, List<StepAction> unlock, List<string> manual)
+    {
+        if (quests.MainScenario.FirstOrDefault(id => !IsQuestDone(id + 65536u)) is var gate and not 0)
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerFinishMainScenario, QuestName(gate)));
+            return false;
+        }
+
+        foreach (var questId in quests.Prerequisites.Where(id => !skip.Contains(id) && !IsQuestDone(id + 65536u)))
+        {
+            if (!QuestionableIpc.IsReady)
+            {
+                manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerDoQuest, QuestName(questId)), "Questionable"));
+                return false;
+            }
+
+            if (!QuestionableIpc.HasPath(questId))
+            {
+                manual.Add(Loc.Format(RelicsStrings.RunnerQuestHasNoPath, QuestName(questId)));
+                return false;
+            }
+
+            unlock.Add(QuestAction(questId, RelicsStrings.RunnerDoQuest, () => IsQuestDone(questId + 65536u)));
+        }
+
+        return true;
+    }
 
     // Whether a quest can be accepted is checked when it starts: the quests before it unlock it.
     private static StepAction QuestAction(uint questId, string label, Func<bool> isDone)
@@ -578,7 +592,9 @@ public sealed partial class PluginUI
         return module != null && module->EquipGearset(gearset) >= 0 ? null : RelicsStrings.RunnerCouldntSwitchJob;
     }
 
-    // A gearset whose weapon was upgraded away asks "equip anyway?"; only answered while switching jobs.
+    // A gearset whose weapon was upgraded away asks to equip a replacement (Addon 4384/4385/4388); only that prompt is answered.
+    private static readonly uint[] MissingGearPrompts = [4384, 4385, 4388];
+
     private static bool ConfirmMissingMainHand()
     {
         if (!GenericHelpers.TryGetAddonMaster<AddonMaster.SelectYesno>("SelectYesno", out var dialog) || !dialog.IsAddonReady)
@@ -586,8 +602,27 @@ public sealed partial class PluginUI
             return false;
         }
 
-        dialog.Yes();
+        var text = dialog.Text;
+        var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Addon>();
+        if (MissingGearPrompts.Any(row => sheet.GetRowOrDefault(row)?.Text is { } prompt && TextMatches(prompt, text)))
+        {
+            dialog.Yes();
+        }
+
         return true;
+    }
+
+    // Compares on-screen text with a sheet string whose macros (item names, numbers) are filled in by the game.
+    private static bool TextMatches(Lumina.Text.ReadOnly.ReadOnlySeString template, string shown)
+    {
+        List<(string Text, bool IsText)> pieces = [];
+        foreach (var payload in template)
+        {
+            var isText = payload.Type == Lumina.Text.ReadOnly.ReadOnlySePayloadType.Text;
+            pieces.Add((isText ? System.Text.Encoding.UTF8.GetString(payload.Body.Span).Trim() : string.Empty, isText));
+        }
+
+        return pieces.Count > 0 && ScriptMatch.Matches(pieces, shown);
     }
 
     // The game can't hand over an equipped item, and the main hand can't be left empty.
@@ -620,7 +655,8 @@ public sealed partial class PluginUI
             if (item != null && item->ItemId != 0 && item->ItemId != oldWeapon
                 && EnglishJobs.ForItem(item->ItemId).Contains(job, StringComparer.OrdinalIgnoreCase))
             {
-                return manager->MoveItemSlot(InventoryType.ArmoryMainHand, index, InventoryType.EquippedItems, 0, true) >= 0;
+                // 0 is success; failures are positive codes (IDA 0x14086F620).
+                return manager->MoveItemSlot(InventoryType.ArmoryMainHand, index, InventoryType.EquippedItems, 0, true) == 0;
             }
         }
 

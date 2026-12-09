@@ -34,7 +34,19 @@ CHECKED_LINES = {"Manderville Weapons", "Resistance Weapons", "Anima Weapons", "
 # Each job has its own quest for these steps; the quest whose reward is that job's relic.
 PER_JOB_STEPS = {("A Relic Reborn", "Relic")}
 # NPC upgrades with no quest (Zodiac Zenith to Zeta); unrelated quests that show these weapons are ignored.
-QUESTLESS_STEPS = {("A Relic Reborn", step) for step in ("Zenith", "Atma", "Animus", "Novus", "Nexus", "Zodiac", "Zeta")}
+QUESTLESS_STEPS = {("A Relic Reborn", step) for step in ("Zenith", "Atma", "Animus", "Novus", "Nexus", "Zeta")}
+# One-time quests that open an NPC upgrade step (from the step notes); they run before the trade.
+STEP_UNLOCKS = {
+    ("A Relic Reborn", "Atma"): [1435],  # Up in Arms
+    ("A Relic Reborn", "Animus"): [1436],  # Trials of the Braves
+    ("A Relic Reborn", "Novus"): [1462, 1464],  # Celestial Radiance, Star Light, Star Bright
+    ("A Relic Reborn", "Nexus"): [206],  # Mmmmmm, Soulglazed Relics
+    ("A Relic Reborn", "Zeta"): [560],  # Rise and Shine
+}
+# Quests whose PreviousQuest columns don't list what they need: His Dark Materia follows Wherefore Art Thou, Zodiac.
+EXTRA_PREVIOUS = {361: [356]}
+# Repeatable quests run for an item the step's quest takes; the item comes from the quest's Reward column.
+ITEM_QUESTS = {("A Relic Reborn", "Zodiac"): [357, 358, 359, 360]}
 # Steps finished at an NPC's exchange shop rather than through a quest.
 TRADE_NPCS = {
     ("Lucis Tools", "Supra"): 1006972,  # Talan
@@ -66,6 +78,7 @@ EOBJ_FIRST_ID = 2000000
 STEP_QUEST_OVERRIDES = {
     ("Anima Weapons", "Complete"): {2396, 2397},  # Born Again Anima, then Some Assembly Required
     ("Anima Weapons", "Lux"): {2404},  # Best Friends Forever
+    ("A Relic Reborn", "Zodiac"): {361},  # His Dark Materia: the first Zodiac weapon; later ones are recreated at Jalzahn
 }
 
 
@@ -156,6 +169,8 @@ def step_quests(line, quests):
 def build():
     lines = json.loads(LINES.read_text(encoding="utf-8"))
     quests, links = load_quests()
+    for quest, extra in EXTRA_PREVIOUS.items():
+        links[quest] = (links[quest][0] + extra, links[quest][1], links[quest][2])
     msq_genres = main_scenario_genres()
     repeatable = {quest_id: flag for quest_id, flag, _ in quests}
     rewards = quest_rewards()
@@ -167,6 +182,9 @@ def build():
         steps = {}
         for tier, name in enumerate(line["steps"]):
             if (line["collectType"], name) in QUESTLESS_STEPS:
+                if unlocks := STEP_UNLOCKS.get((line["collectType"], name)):
+                    order, gates = prerequisites(set(unlocks), links, msq_genres)
+                    steps[name] = {"oneTime": [], "repeatable": [], "prerequisites": order + unlocks, "mainScenario": gates}
                 continue
             if tier == 0:
                 making = per_step[0] - (per_step[1] if len(per_step) > 1 else set())
@@ -192,7 +210,14 @@ def build():
                     slots.append({"oneTime": own, "repeatable": [], "prerequisites": slot_order, "mainScenario": slot_gates})
                 steps[name] = {"oneTime": [], "repeatable": [], "prerequisites": [], "mainScenario": [], "slots": slots}
                 continue
+            item_quests = []
+            for quest in ITEM_QUESTS.get((line["collectType"], name), []):
+                given = sorted(rewards.get(quest, set()) - {0})
+                if len(given) != 1 or not repeatable[quest]:
+                    raise SystemExit(f"{line['collectType']} / {name}: item quest {quest} must be repeatable with one reward")
+                item_quests.append({"quest": quest, "item": given[0]})
             steps[name] = {
+                "itemQuests": item_quests,
                 "oneTime": sorted(quest for quest in making if not repeatable[quest]),
                 # Sorted by ID is the order they're done in (a later quest needs the earlier one).
                 "repeatable": sorted(quest for quest in making if repeatable[quest]),

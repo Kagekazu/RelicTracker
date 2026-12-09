@@ -18,12 +18,25 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
     private const int RowIndexes = 1310;
     private const int DialogReceivedItem = 8;
     private const float TalkRange = 6f;
+    private const float ObjectTalkRange = 3.6f;
 
-    public bool NearNpc =>
-        Svc.ClientState.TerritoryType == territory
-        && Npc() is { } target
-        && Svc.Objects.LocalPlayer is { } player
-        && Vector3.Distance(player.Position, target.Position) <= TalkRange;
+    // The game's check (0x140B8E050): flat distance minus both hitboxes, 6 y for NPCs, 3.6 y for objects; height -2 to +5.
+    public bool NearNpc
+    {
+        get
+        {
+            if (Svc.ClientState.TerritoryType != territory || Npc() is not { } target || Svc.Objects.LocalPlayer is not { } player)
+            {
+                return false;
+            }
+
+            var flat = Vector2.Distance(new(player.Position.X, player.Position.Z), new(target.Position.X, target.Position.Z))
+                       - player.HitboxRadius - target.HitboxRadius;
+            var height = target.Position.Y - player.Position.Y;
+            var limit = target.ObjectKind == Dalamud.Game.ClientState.Objects.Enums.ObjectKind.EventObj ? ObjectTalkRange : TalkRange;
+            return flat <= limit && height is >= -2f and <= 5f;
+        }
+    }
 
     public string? StartTravel() => MappingTheRealmIpc.TryTravelTo(territory, npc, out var error) ? null : error;
 
@@ -41,7 +54,9 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
         }
 
         Svc.Targets.Target = target;
-        return TargetSystem.Instance()->InteractWithObject((GameObject*)target.Address, false) != 0;
+        // Its return value means nothing for NPCs and objects; the window opening is the real answer.
+        TargetSystem.Instance()->InteractWithObject((GameObject*)target.Address, false);
+        return true;
     }
 
     public bool MenuOpen => Ready("SelectIconString", out _);

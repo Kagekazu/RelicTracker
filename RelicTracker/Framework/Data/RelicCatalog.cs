@@ -133,6 +133,10 @@ public sealed class ArmorLine
     public int TotalPieces => AllTiers.Sum(tier => tier.Pieces);
 }
 
+public sealed record ItemQuest(
+    [property: JsonPropertyName("quest")] uint Quest,
+    [property: JsonPropertyName("item")] uint Item);
+
 public sealed class StepQuests
 {
     [JsonPropertyName("oneTime")]
@@ -149,6 +153,9 @@ public sealed class StepQuests
 
     [JsonPropertyName("slots")]
     public List<StepQuests> Slots { get; set; } = [];
+
+    [JsonPropertyName("itemQuests")]
+    public List<ItemQuest> ItemQuests { get; set; } = [];
 
     public StepQuests ForSlot(int slot) => slot >= 0 && slot < Slots.Count ? Slots[slot] : this;
 }

@@ -171,9 +171,12 @@ def main() -> int:
             if slots and len(slots) != len(lines_by_type.get(collect_type, {}).get("jobList") or []):
                 fail(errors, f"relic_actions: {collect_type} / {step} needs one slot per job")
             for entry in slots or [quests]:
-                ids = (entry.get("oneTime") or []) + (entry.get("repeatable") or [])
+                ids = (entry.get("oneTime") or []) + (entry.get("repeatable") or []) + (entry.get("prerequisites") or [])
                 if not ids or any(not isinstance(quest, int) or quest <= 0 for quest in ids):
                     fail(errors, f"relic_actions: {collect_type} / {step} needs positive quest IDs")
+            for entry in quests.get("itemQuests") or []:
+                if not isinstance(entry.get("quest"), int) or not isinstance(entry.get("item"), int) or entry["quest"] <= 0 or entry["item"] <= 0:
+                    fail(errors, f"relic_actions: {collect_type} / {step} itemQuests need a quest and an item")
             for key in ("prerequisites", "mainScenario"):
                 listed = quests.get(key) or []
                 if any(not isinstance(quest, int) or quest <= 0 for quest in listed) or len(set(listed)) != len(listed):

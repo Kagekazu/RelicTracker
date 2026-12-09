@@ -312,10 +312,99 @@
           ]
         }
       ]
+    },
+    "Atma": {
+      "oneTime": [],
+      "repeatable": [],
+      "prerequisites": [
+        1435
+      ],
+      "mainScenario": []
+    },
+    "Animus": {
+      "oneTime": [],
+      "repeatable": [],
+      "prerequisites": [
+        1435,
+        1436
+      ],
+      "mainScenario": []
+    },
+    "Novus": {
+      "oneTime": [],
+      "repeatable": [],
+      "prerequisites": [
+        1435,
+        1436,
+        1462,
+        1464
+      ],
+      "mainScenario": []
+    },
+    "Nexus": {
+      "oneTime": [],
+      "repeatable": [],
+      "prerequisites": [
+        1435,
+        1436,
+        1462,
+        1464,
+        206
+      ],
+      "mainScenario": []
+    },
+    "Zodiac": {
+      "itemQuests": [
+        {
+          "quest": 357,
+          "item": 9506
+        },
+        {
+          "quest": 358,
+          "item": 9507
+        },
+        {
+          "quest": 359,
+          "item": 9508
+        },
+        {
+          "quest": 360,
+          "item": 9509
+        }
+      ],
+      "oneTime": [
+        361
+      ],
+      "repeatable": [],
+      "prerequisites": [
+        1435,
+        1436,
+        1462,
+        1464,
+        206,
+        356
+      ],
+      "mainScenario": []
+    },
+    "Zeta": {
+      "oneTime": [],
+      "repeatable": [],
+      "prerequisites": [
+        1435,
+        1436,
+        1462,
+        1464,
+        206,
+        356,
+        361,
+        560
+      ],
+      "mainScenario": []
     }
   },
   "Anima Weapons": {
     "Animated": {
+      "itemQuests": [],
       "oneTime": [],
       "repeatable": [
         2212
@@ -328,6 +417,7 @@
       ]
     },
     "Awoken": {
+      "itemQuests": [],
       "oneTime": [],
       "repeatable": [
         2213
@@ -340,6 +430,7 @@
       ]
     },
     "Anima": {
+      "itemQuests": [],
       "oneTime": [],
       "repeatable": [
         2214
@@ -352,6 +443,7 @@
       ]
     },
     "Hyperconductive": {
+      "itemQuests": [],
       "oneTime": [],
       "repeatable": [
         2284
@@ -364,6 +456,7 @@
       ]
     },
     "Reconditioned": {
+      "itemQuests": [],
       "oneTime": [],
       "repeatable": [
         2328
@@ -376,6 +469,7 @@
       ]
     },
     "Sharpened": {
+      "itemQuests": [],
       "oneTime": [],
       "repeatable": [
         2379
@@ -388,6 +482,7 @@
       ]
     },
     "Complete": {
+      "itemQuests": [],
       "oneTime": [],
       "repeatable": [
         2396,
@@ -401,6 +496,7 @@
       ]
     },
     "Lux": {
+      "itemQuests": [],
       "oneTime": [],
       "repeatable": [
         2404
@@ -417,6 +513,7 @@
   },
   "Resistance Weapons": {
     "Resistance": {
+      "itemQuests": [],
       "oneTime": [
         3844
       ],
@@ -442,6 +539,7 @@
       ]
     },
     "Augmented": {
+      "itemQuests": [],
       "oneTime": [],
       "repeatable": [
         3970
@@ -469,6 +567,7 @@
       ]
     },
     "Recollection": {
+      "itemQuests": [],
       "oneTime": [],
       "repeatable": [
         3971
@@ -496,6 +595,7 @@
       ]
     },
     "Law's Order": {
+      "itemQuests": [],
       "oneTime": [],
       "repeatable": [
         4038
@@ -536,6 +636,7 @@
       ]
     },
     "Augmented Law's Order": {
+      "itemQuests": [],
       "oneTime": [],
       "repeatable": [
         4040
@@ -577,6 +678,7 @@
       ]
     },
     "Blade's": {
+      "itemQuests": [],
       "oneTime": [],
       "repeatable": [
         4101
@@ -627,6 +729,7 @@
   },
   "Manderville Weapons": {
     "Manderville": {
+      "itemQuests": [],
       "oneTime": [
         4652
       ],
@@ -685,6 +788,7 @@
       ]
     },
     "Amazing": {
+      "itemQuests": [],
       "oneTime": [
         4725
       ],
@@ -746,6 +850,7 @@
       ]
     },
     "Majestic": {
+      "itemQuests": [],
       "oneTime": [
         4771
       ],
@@ -810,6 +915,7 @@
       ]
     },
     "Mandervillous": {
+      "itemQuests": [],
       "oneTime": [
         4806
       ],
@@ -879,6 +985,7 @@
   },
   "Phantom Weapons": {
     "Penumbrae": {
+      "itemQuests": [],
       "oneTime": [
         5320
       ],
@@ -894,6 +1001,7 @@
       ]
     },
     "Umbrae": {
+      "itemQuests": [],
       "oneTime": [
         5382
       ],
@@ -912,6 +1020,7 @@
       ]
     },
     "Obscurum": {
+      "itemQuests": [],
       "oneTime": [
         5456
       ],
@@ -933,6 +1042,7 @@
       ]
     },
     "Eclipticum": {
+      "itemQuests": [],
       "oneTime": [
         5504
       ],
@@ -957,6 +1067,7 @@
       ]
     },
     "Occultum": {
+      "itemQuests": [],
       "oneTime": [
         5505
       ],
