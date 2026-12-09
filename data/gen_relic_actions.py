@@ -30,7 +30,11 @@ TRADES_OUT = ROOT / "extracted" / "relic_trades.json"
 QUEST_ROW_BASE = 65536
 MAIN_SCENARIO_SECTIONS = {0, 1}
 # Lines whose quest matches were checked by hand; Zodiac also matches unrelated quests that show a relic.
-CHECKED_LINES = {"Manderville Weapons", "Resistance Weapons", "Anima Weapons", "Phantom Weapons"}
+CHECKED_LINES = {"Manderville Weapons", "Resistance Weapons", "Anima Weapons", "Phantom Weapons", "A Relic Reborn"}
+# Each job has its own quest for these steps; the quest whose reward is that job's relic.
+PER_JOB_STEPS = {("A Relic Reborn", "Relic")}
+# NPC upgrades with no quest (Zodiac Zenith to Zeta); unrelated quests that show these weapons are ignored.
+QUESTLESS_STEPS = {("A Relic Reborn", step) for step in ("Zenith", "Atma", "Animus", "Novus", "Nexus", "Zodiac", "Zeta")}
 # Steps finished at an NPC's exchange shop rather than through a quest.
 TRADE_NPCS = {
     ("Lucis Tools", "Supra"): 1006972,  # Talan
@@ -40,7 +44,14 @@ TRADE_NPCS = {
     ("Phantom Weapons", "Obscurum"): 1053905,
     ("Phantom Weapons", "Eclipticum"): 1053905,
     ("Phantom Weapons", "Occultum"): 1053905,
+    ("Skysteel Tools", "Skysteel +1"): 1032900,  # Denys
+    ("Skysteel Tools", "Dragonsung"): 1032900,
+    ("A Relic Reborn", "Zenith"): 2002555,  # furnace object, not an NPC
 }
+# NPCs the Level sheet doesn't place. Denys: quest 3849's path puts him 26 y from its issuer's Level row in 418.
+# The Zenith furnace has no Level row either; it stands beside Gerolt, whose Level row is in 154.
+NPC_TERRITORY_OVERRIDES = {1032900: 418, 2002555: 154}
+EOBJ_FIRST_ID = 2000000
 # These quests give the weapon from their script, so it isn't in their Reward or ScriptArg columns.
 STEP_QUEST_OVERRIDES = {
     ("Anima Weapons", "Complete"): {2396, 2397},  # Born Again Anima, then Some Assembly Required
@@ -113,6 +124,15 @@ def prerequisites(step_ids, links, msq_genres):
     return order, sorted(gates)
 
 
+def quest_rewards():
+    with QUESTS.open(encoding="utf-8") as handle:
+        reader = csv.reader(handle)
+        header = next(reader)
+        rewards = [index for index, name in enumerate(header) if re.fullmatch(r"Reward\[\d+\]", name)]
+        return {int(row[0]) - QUEST_ROW_BASE: {int(row[index]) for index in rewards if row[index].isdigit()}
+                for row in reader if row[0].isdigit()}
+
+
 def step_quests(line, quests):
     jobs = line["jobs"]
     ids = line["relicIds"]
@@ -128,6 +148,7 @@ def build():
     quests, links = load_quests()
     msq_genres = main_scenario_genres()
     repeatable = {quest_id: flag for quest_id, flag, _ in quests}
+    rewards = quest_rewards()
     result = {}
     for line in lines:
         if line["collectType"] not in CHECKED_LINES:
@@ -135,6 +156,8 @@ def build():
         per_step = step_quests(line, quests)
         steps = {}
         for tier, name in enumerate(line["steps"]):
+            if (line["collectType"], name) in QUESTLESS_STEPS:
+                continue
             if tier == 0:
                 making = per_step[0] - (per_step[1] if len(per_step) > 1 else set())
             else:
@@ -148,6 +171,17 @@ def build():
                 if earlier not in links[later][0]:
                     raise SystemExit(f"{line['collectType']} / {name}: quest {later} doesn't follow {earlier}")
             order, gates = prerequisites(making, links, msq_genres)
+            if (line["collectType"], name) in PER_JOB_STEPS:
+                slots = []
+                for slot in range(line["jobs"]):
+                    relic = line["relicIds"][tier * line["jobs"] + slot]
+                    own = [quest for quest in making if relic in rewards.get(quest, set())]
+                    if len(own) != 1 or repeatable[own[0]]:
+                        raise SystemExit(f"{line['collectType']} / {name} slot {slot}: {len(own)} one-time quests reward it")
+                    slot_order, slot_gates = prerequisites(set(own), links, msq_genres)
+                    slots.append({"oneTime": own, "repeatable": [], "prerequisites": slot_order, "mainScenario": slot_gates})
+                steps[name] = {"oneTime": [], "repeatable": [], "prerequisites": [], "mainScenario": [], "slots": slots}
+                continue
             steps[name] = {
                 "oneTime": sorted(quest for quest in making if not repeatable[quest]),
                 # Sorted by ID is the order they're done in (a later quest needs the earlier one).
@@ -183,6 +217,8 @@ def shop_offers():
 
 
 def npc_territory(npc):
+    if npc in NPC_TERRITORY_OVERRIDES:
+        return NPC_TERRITORY_OVERRIDES[npc]
     header, rows = load_sheet(SHEETS, "Level")
     columns = {name: index for index, name in enumerate(header)}
     territories = {int(row[columns["Territory"]]) for row in rows if row[columns["Object"]] == str(npc)}
@@ -192,6 +228,10 @@ def npc_territory(npc):
 
 
 def npc_events(npc):
+    if npc >= EOBJ_FIRST_ID:
+        header, rows = load_sheet(SHEETS, "EObj")
+        data = header.index("Data")
+        return {int(row[data]) for row in rows if row[0] == str(npc)}
     header, rows = load_sheet(SHEETS, "ENpcBase")
     columns = [index for index, name in enumerate(header) if re.fullmatch(r"ENpcData\[\d+\]", name)]
     row = next(row for row in rows if row[0] == str(npc))

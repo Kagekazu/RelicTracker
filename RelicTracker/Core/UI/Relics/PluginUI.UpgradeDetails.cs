@@ -187,6 +187,7 @@ public sealed partial class PluginUI
                 || lastObjective.StartsWith("Trade ", StringComparison.Ordinal));
         DrawRelicChecklist(endsWithTurnIn ? objectives[..^1] : objectives);
         DrawLucisSalvagerHint(weapon, slot);
+        DrawZodiacProgress(weapon, stepName, slot);
         DrawStepRunner(weapon, stepName, slot);
 
         if (data.Expansions.TryGetValue(weapon.Expansion, out var sheet))
@@ -221,6 +222,38 @@ public sealed partial class PluginUI
             ImGui.TextColored(HeaderColor, RelicsStrings.TurnIn);
             ImGui.TextWrapped(objectives[^1]);
         }
+    }
+
+    private static void DrawZodiacProgress(RelicLine weapon, string stepName, int slot)
+    {
+        if (weapon.CollectType != "A Relic Reborn")
+        {
+            return;
+        }
+
+        uint From(string step) => weapon.RelicId(slot, weapon.Steps.IndexOf(step));
+        string? text = stepName switch
+        {
+            "Animus" => ZodiacProgress.CurrentBook() is { } book
+                ? Loc.Format(RelicsStrings.ZodiacBookProgress, ZodiacProgress.BooksDone(From("Atma")), book.Kills, book.KillsNeeded, book.Dungeons, book.Fates, book.Leves)
+                : Loc.Format(RelicsStrings.ZodiacBooksDone, ZodiacProgress.BooksDone(From("Atma"))),
+            "Nexus" => ZodiacProgress.Light(From("Novus")) is { } light
+                ? Loc.Format(RelicsStrings.ZodiacLight, light, ZodiacProgress.FullLight)
+                : RelicsStrings.ZodiacNovusNotSoulglazed,
+            "Zeta" => ZodiacProgress.Mahatma(From("Zodiac")) is { } mahatma
+                ? mahatma.Complete ? RelicsStrings.ZodiacMahatmaComplete
+                : Loc.Format(RelicsStrings.ZodiacMahatma, mahatma.Mahatma, ZodiacProgress.MahatmaCount, mahatma.Resonance, ZodiacProgress.ResonancePerMahatma)
+                : null,
+            _ => null,
+        };
+        if (text is null)
+        {
+            return;
+        }
+
+        ImGui.TextColored(HeaderColor, RelicsStrings.ZodiacProgressHeader);
+        ImGui.TextWrapped(text);
+        ImGui.Spacing();
     }
 
     private static void DrawUpgradeItemTasks(IReadOnlyList<StepItem> items, bool inventoryReady, Action? drawCraft = null)

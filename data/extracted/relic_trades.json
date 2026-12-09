@@ -709,5 +709,187 @@
         }
       ]
     }
+  },
+  "Skysteel Tools": {
+    "Skysteel +1": {
+      "npc": 1032900,
+      "territory": 418,
+      "slots": [
+        {
+          "shop": 1770066,
+          "item": 29623,
+          "before": []
+        },
+        {
+          "shop": 1770066,
+          "item": 29624,
+          "before": []
+        },
+        {
+          "shop": 1770066,
+          "item": 29625,
+          "before": []
+        },
+        {
+          "shop": 1770066,
+          "item": 29626,
+          "before": []
+        },
+        {
+          "shop": 1770066,
+          "item": 29627,
+          "before": []
+        },
+        {
+          "shop": 1770066,
+          "item": 29628,
+          "before": []
+        },
+        {
+          "shop": 1770066,
+          "item": 29629,
+          "before": []
+        },
+        {
+          "shop": 1770066,
+          "item": 29630,
+          "before": []
+        },
+        {
+          "shop": 1770066,
+          "item": 29632,
+          "before": []
+        },
+        {
+          "shop": 1770066,
+          "item": 29631,
+          "before": []
+        },
+        {
+          "shop": 1770066,
+          "item": 29633,
+          "before": []
+        }
+      ]
+    },
+    "Dragonsung": {
+      "npc": 1032900,
+      "territory": 418,
+      "slots": [
+        {
+          "shop": 1770067,
+          "item": 29634,
+          "before": []
+        },
+        {
+          "shop": 1770067,
+          "item": 29635,
+          "before": []
+        },
+        {
+          "shop": 1770067,
+          "item": 29636,
+          "before": []
+        },
+        {
+          "shop": 1770067,
+          "item": 29637,
+          "before": []
+        },
+        {
+          "shop": 1770067,
+          "item": 29638,
+          "before": []
+        },
+        {
+          "shop": 1770067,
+          "item": 29639,
+          "before": []
+        },
+        {
+          "shop": 1770067,
+          "item": 29640,
+          "before": []
+        },
+        {
+          "shop": 1770067,
+          "item": 29641,
+          "before": []
+        },
+        {
+          "shop": 1770067,
+          "item": 29643,
+          "before": []
+        },
+        {
+          "shop": 1770067,
+          "item": 29642,
+          "before": []
+        },
+        {
+          "shop": 1770067,
+          "item": 29644,
+          "before": []
+        }
+      ]
+    }
+  },
+  "A Relic Reborn": {
+    "Zenith": {
+      "npc": 2002555,
+      "territory": 154,
+      "slots": [
+        {
+          "shop": 1769484,
+          "item": 6257,
+          "before": []
+        },
+        {
+          "shop": 1769484,
+          "item": 6258,
+          "before": []
+        },
+        {
+          "shop": 1769484,
+          "item": 6259,
+          "before": []
+        },
+        {
+          "shop": 1769484,
+          "item": 6260,
+          "before": []
+        },
+        {
+          "shop": 1769484,
+          "item": 6261,
+          "before": []
+        },
+        {
+          "shop": 1769484,
+          "item": 6262,
+          "before": []
+        },
+        {
+          "shop": 1769484,
+          "item": 6263,
+          "before": []
+        },
+        {
+          "shop": 1769484,
+          "item": 6264,
+          "before": []
+        },
+        {
+          "shop": 1769484,
+          "item": 6265,
+          "before": []
+        },
+        {
+          "shop": 1769484,
+          "item": 9250,
+          "before": []
+        }
+      ]
+    }
   }
 }

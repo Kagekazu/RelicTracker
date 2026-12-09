@@ -6,6 +6,18 @@ namespace RelicTracker.Tests;
 
 public class RelicLogicTests
 {
+    [Theory]
+    [InlineData(0, 1, 0, false)]
+    [InlineData(79, 1, 79, false)]
+    [InlineData(500, 2, 0, false)]
+    [InlineData(5579, 12, 79, false)]
+    [InlineData(5580, 12, 80, true)]
+    [InlineData(9000, 12, 80, true)]
+    public void MahatmaProgressDecodesLikeTheGame(int value, int mahatma, int resonance, bool complete)
+    {
+        Assert.Equal((mahatma, resonance, complete), ZodiacProgress.DecodeMahatma(value));
+    }
+
     [Fact]
     public void LegacyConfigPointsSavedTypesAtTheRenamedAssembly()
     {

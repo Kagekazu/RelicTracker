@@ -752,5 +752,47 @@ namespace RelicTracker.Resources.Relics {
                 return ResourceManager.GetString("WhatToDo", resourceCulture);
             }
         }
+
+        internal static string ZodiacBookProgress {
+            get {
+                return ResourceManager.GetString("ZodiacBookProgress", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacBooksDone {
+            get {
+                return ResourceManager.GetString("ZodiacBooksDone", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacLight {
+            get {
+                return ResourceManager.GetString("ZodiacLight", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacMahatma {
+            get {
+                return ResourceManager.GetString("ZodiacMahatma", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacMahatmaComplete {
+            get {
+                return ResourceManager.GetString("ZodiacMahatmaComplete", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacNovusNotSoulglazed {
+            get {
+                return ResourceManager.GetString("ZodiacNovusNotSoulglazed", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacProgressHeader {
+            get {
+                return ResourceManager.GetString("ZodiacProgressHeader", resourceCulture);
+            }
+        }
     }
 }

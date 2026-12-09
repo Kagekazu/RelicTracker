@@ -162,19 +162,23 @@ def main() -> int:
     jobs_by_expansion = {line.get("expansion"): int(line.get("jobs") or 0) for line in relic_lines}
 
     steps_by_line = {line.get("collectType"): set(line.get("steps") or []) for line in relic_lines}
+    lines_by_type = {line.get("collectType"): line for line in relic_lines}
     for collect_type, steps in load_json(DATA / "relic_actions.json").items():
         for step, quests in steps.items():
             if step not in steps_by_line.get(collect_type, set()):
                 fail(errors, f"relic_actions: {collect_type} / {step} is not a step in relic_lines")
-            ids = (quests.get("oneTime") or []) + (quests.get("repeatable") or [])
-            if not ids or any(not isinstance(quest, int) or quest <= 0 for quest in ids):
-                fail(errors, f"relic_actions: {collect_type} / {step} needs positive quest IDs")
+            slots = quests.get("slots") or []
+            if slots and len(slots) != len(lines_by_type.get(collect_type, {}).get("jobList") or []):
+                fail(errors, f"relic_actions: {collect_type} / {step} needs one slot per job")
+            for entry in slots or [quests]:
+                ids = (entry.get("oneTime") or []) + (entry.get("repeatable") or [])
+                if not ids or any(not isinstance(quest, int) or quest <= 0 for quest in ids):
+                    fail(errors, f"relic_actions: {collect_type} / {step} needs positive quest IDs")
             for key in ("prerequisites", "mainScenario"):
                 listed = quests.get(key) or []
                 if any(not isinstance(quest, int) or quest <= 0 for quest in listed) or len(set(listed)) != len(listed):
                     fail(errors, f"relic_actions: {collect_type} / {step} {key} needs unique positive quest IDs")
 
-    lines_by_type = {line.get("collectType"): line for line in relic_lines}
     for collect_type, steps in load_json(DATA / "relic_trades.json").items():
         line = lines_by_type.get(collect_type)
         for step, trade in steps.items():

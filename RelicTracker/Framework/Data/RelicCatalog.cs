@@ -146,6 +146,11 @@ public sealed class StepQuests
 
     [JsonPropertyName("mainScenario")]
     public List<uint> MainScenario { get; set; } = [];
+
+    [JsonPropertyName("slots")]
+    public List<StepQuests> Slots { get; set; } = [];
+
+    public StepQuests ForSlot(int slot) => slot >= 0 && slot < Slots.Count ? Slots[slot] : this;
 }
 
 public sealed record ShopExchange(

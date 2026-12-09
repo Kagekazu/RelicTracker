@@ -61,7 +61,7 @@ public sealed partial class PluginUI
 
         // Upgrade quests work on the job the player is on.
         var job = slot < line.JobList.Count ? line.JobList[slot] : null;
-        var wrongJob = !lucis && !string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
+        var wrongJob = catalog.QuestsFor(line.CollectType, stepName) is not null && !string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
         var gearset = wrongJob ? GearsetFor(job) : -1;
         var key = $"{line.CollectType}|{stepName}|{slot}";
         using (ImRaii.Disabled(stepRunner.IsRunning || (wrongJob && gearset < 0)))
@@ -82,7 +82,7 @@ public sealed partial class PluginUI
         {
             ImGui.SetTooltip(stepRunner.IsRunning ? RelicsStrings.RunnerAnotherStepIsRunning
                 : wrongJob && gearset < 0 ? Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job))
-                : lucis ? RelicsStrings.DoThisStepTooltip
+                : catalog.QuestsFor(line.CollectType, stepName) is null ? RelicsStrings.DoThisStepTooltip
                 : RelicsStrings.DoThisStepQuestTooltip);
         }
 
@@ -229,7 +229,7 @@ public sealed partial class PluginUI
         List<StepAction> unlock = [];
         List<StepAction> turnIn = [];
         var trade = catalog.TradeFor(line.CollectType, stepName);
-        var quests = catalog.QuestsFor(line.CollectType, stepName);
+        var quests = catalog.QuestsFor(line.CollectType, stepName)?.ForSlot(slot);
         // Phantom: a stage's one-time quest gives its first weapon; later jobs trade at the NPC.
         if (quests is not null && (trade is null || quests.OneTime.Any(id => !IsQuestDone(id + 65536u))))
         {

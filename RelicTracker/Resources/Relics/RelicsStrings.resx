@@ -282,7 +282,7 @@
   </data>
   <data name="DoThisStepTooltip" xml:space="preserve">
     <value>Buys, gathers, fishes and crafts what this step still needs, one after another, through your helper plugins.
-Then it trades at Talan for the tool, and lists anything it can't do for you.</value>
+Then it walks to the NPC and trades for the upgrade, and lists anything it can't do for you.</value>
   </data>
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>Another step is already running. Stop it first.</value>
@@ -395,5 +395,26 @@ Lists anything it can't do for you.</value>
   </data>
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>The hand-in didn't finish. Check the hand-in window: the items may be missing, high quality may be needed, or the old item may still be equipped.</value>
+  </data>
+  <data name="ZodiacProgressHeader" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="ZodiacBookProgress" xml:space="preserve">
+    <value>Books finished: {0}. Current book: {1}/{2} kills, {3}/4 dungeons, {4}/3 FATEs, {5}/3 leves.</value>
+  </data>
+  <data name="ZodiacBooksDone" xml:space="preserve">
+    <value>Books finished: {0}. No book in progress.</value>
+  </data>
+  <data name="ZodiacLight" xml:space="preserve">
+    <value>Light: {0:N0}/{1:N0}</value>
+  </data>
+  <data name="ZodiacNovusNotSoulglazed" xml:space="preserve">
+    <value>The Novus weapon isn't soulglazed yet (Jalzahn), so it can't gather light.</value>
+  </data>
+  <data name="ZodiacMahatma" xml:space="preserve">
+    <value>Mahatma {0}/{1}: {2}/{3} resonance</value>
+  </data>
+  <data name="ZodiacMahatmaComplete" xml:space="preserve">
+    <value>All 12 Mahatma are complete.</value>
   </data>
 </root>
