@@ -171,13 +171,26 @@ public sealed record SlotTrade(
 
 public sealed record StepTalk(
     [property: JsonPropertyName("customTalk")] uint CustomTalk,
-    [property: JsonPropertyName("script")] string Script);
+    [property: JsonPropertyName("script")] string Script,
+    [property: JsonPropertyName("option")] string? Option = null,
+    [property: JsonPropertyName("question")] string? Question = null,
+    [property: JsonPropertyName("notOptions")] List<string>? NotOptionKeys = null)
+{
+    public List<string> NotOptions => NotOptionKeys ?? [];
+}
+
+public sealed record ScriptMenu(
+    [property: JsonPropertyName("script")] string Script,
+    [property: JsonPropertyName("option")] string Option,
+    [property: JsonPropertyName("notOptions")] List<string> NotOptions);
 
 public sealed record StepTrade(
     [property: JsonPropertyName("npc")] uint Npc,
     [property: JsonPropertyName("territory")] uint Territory,
     [property: JsonPropertyName("slots")] List<SlotTrade> Slots,
-    [property: JsonPropertyName("talks")] List<StepTalk>? Talks = null);
+    [property: JsonPropertyName("talks")] List<StepTalk>? Talks = null,
+    [property: JsonPropertyName("menu")] ScriptMenu? Menu = null,
+    [property: JsonPropertyName("jobBound")] bool JobBound = false);
 
 public sealed class RelicCatalog
 {

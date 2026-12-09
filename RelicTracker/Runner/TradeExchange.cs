@@ -7,8 +7,6 @@ public interface ITradeWorld
     bool Travelling { get; }
     string? TravelError { get; }
     bool Interact();
-    bool MenuOpen { get; }
-    bool SelectMenu(string shopName);
     bool ShopOpen { get; }
     bool SelectRow(uint item);
     uint? DialogItem { get; }
@@ -38,7 +36,7 @@ public enum TradeFailure
 }
 
 // One exchange at an NPC's shop: walk there, talk, pick the shop, pick the row, check the dialog, hand in.
-public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, string shopName, uint item, Func<bool> received)
+public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received)
 {
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long StepTimeoutMs = 15_000;
@@ -104,7 +102,7 @@ public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, string 
                 {
                     Next(Phase.Shop);
                 }
-                else if (world.MenuOpen)
+                else if (world.ListEntries is not null)
                 {
                     Next(Phase.Menu);
                 }
@@ -125,11 +123,20 @@ public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, string 
                 }
                 else if (elapsed > StepTimeoutMs)
                 {
-                    Fail(TradeFailure.NoMenuEntry, shopName);
+                    Fail(TradeFailure.NoMenuEntry, null);
                 }
-                else if (world.MenuOpen && Due() && !world.SelectMenu(shopName))
+                else if (world.ListEntries is { } entries && Due())
                 {
-                    Fail(TradeFailure.NoMenuEntry, shopName);
+                    var index = -1;
+                    for (var entry = 0; entry < entries.Count && index < 0; entry++)
+                    {
+                        index = isMenuEntry(entries[entry].Trim()) ? entry : -1;
+                    }
+
+                    if (index < 0 || !world.SelectListEntry(index))
+                    {
+                        Fail(TradeFailure.NoMenuEntry, null);
+                    }
                 }
 
                 break;

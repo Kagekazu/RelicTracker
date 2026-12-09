@@ -59,27 +59,6 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
         return true;
     }
 
-    public bool MenuOpen => Ready("SelectIconString", out _);
-
-    public bool SelectMenu(string shopName)
-    {
-        if (!GenericHelpers.TryGetAddonByName<AddonSelectIconString>("SelectIconString", out var addon))
-        {
-            return false;
-        }
-
-        foreach (var entry in new AddonMaster.SelectIconString(addon).Entries)
-        {
-            if (string.Equals(entry.Text.Trim(), shopName, StringComparison.OrdinalIgnoreCase))
-            {
-                entry.Select();
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     public bool ShopOpen => Ready("ShopExchangeItem", out _);
 
     // The row comes from the open window by item, never from the sheet's order.

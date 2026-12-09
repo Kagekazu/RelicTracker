@@ -59,17 +59,42 @@ TRADE_NPCS = {
     ("Skysteel Tools", "Skysteel +1"): 1032900,  # Denys
     ("Skysteel Tools", "Dragonsung"): 1032900,
     ("A Relic Reborn", "Zenith"): 2002555,  # furnace object, not an NPC
+    ("Eureka Weapons", "Base"): 1025047,  # Gerolt in Anemos
+    ("Eureka Weapons", "Base +1"): 1025047,
+    ("Eureka Weapons", "Base +2"): 1025047,
 }
 # Zodiac upgrades at Jalzahn are CustomTalk scripts (menu, relic choice, yes/no), not shops.
 # Recreating later Zodiac weapons (721117) is left out on purpose: it gambles the relic at 1.4%.
 JALZAHN = 1008948
+# Talk steps: (NPC, [(CustomTalk, menu option key or None, yes/no key or None)]). Option and yes/no keys are
+# suffixes of the script's TEXT_<NAME>_ lines; with no option the NPC's menu entry is CustomTalk.MainOption.
 TALK_STEPS = {
-    ("A Relic Reborn", "Atma"): [721061],
-    ("A Relic Reborn", "Animus"): [721062],
-    ("A Relic Reborn", "Novus"): [721069],
-    ("A Relic Reborn", "Nexus"): [721103, 721104],  # soulglaze the Novus, then trade it once full of light
-    ("A Relic Reborn", "Zeta"): [721146],
+    ("A Relic Reborn", "Atma"): (JALZAHN, [(721061, None, "YESNO_MESSAGE")]),
+    ("A Relic Reborn", "Animus"): (JALZAHN, [(721062, None, "YESNO_MESSAGE")]),
+    ("A Relic Reborn", "Novus"): (JALZAHN, [(721069, None, "YESNO_MESSAGE")]),
+    # Soulglaze the Novus, then trade it once full of light.
+    ("A Relic Reborn", "Nexus"): (JALZAHN, [(721103, None, "YESNO_MESSAGE"), (721104, None, "YESNO_MESSAGE")]),
+    ("A Relic Reborn", "Zeta"): (JALZAHN, [(721146, None, "YESNO_MESSAGE")]),
+    # Eureka (Gerolt in each zone, from the zones' Lua scripts): the zone Gerolts have one event, so no NPC menu.
+    ("Eureka Weapons", "Anemos"): (1025047, [(721346, "A1_000_002", None)]),
+    ("Eureka Weapons", "Pagos"): (1025945, [(721388, "MENU_000_001", None)]),
+    ("Eureka Weapons", "Pagos +1"): (1025945, [(721388, "MENU_000_001", None)]),
+    ("Eureka Weapons", "Elemental"): (1025945, [(721388, "MENU_000_001", None)]),
+    ("Eureka Weapons", "Elemental +1"): (1026494, [(721410, "A1_000_001", "Q4_000_000")]),
+    ("Eureka Weapons", "Elemental +2"): (1026494, [(721410, "A1_000_001", "Q4_000_000")]),
+    ("Eureka Weapons", "Pyros"): (1026494, [(721410, "A1_000_001", "Q4_000_000")]),
+    ("Eureka Weapons", "Hydatos"): (1027119, [(721455, "A1_000_001", None)]),
+    ("Eureka Weapons", "Hydatos +1"): (1027119, [(721455, "A1_000_001", None)]),
+    ("Eureka Weapons", "Base (Physeos)"): (1027119, [(721455, "A1_000_001", None)]),
+    ("Eureka Weapons", "Eureka"): (1027119, [(721455, "A1_000_001", None)]),
+    ("Eureka Weapons", "Physeos"): (1027119, [(721455, "A1_000_002", None)]),
 }
+# Shops opened from an NPC's talk script rather than listed in ENpcData: the Anemos Gerolt's script registers the
+# job shops 1769820-1769834 as nested handlers; its "(<job>)" entry opens the current job's shop.
+EUREKA_GEROLT = 1025047
+SCRIPT_SHOPS = {EUREKA_GEROLT: ({*range(1769820, 1769835)}, 721346, "A1_000_001", ["A1_000_003", "A1_100_003"])}
+# Steps that only work on the page's own job.
+JOB_BOUND_STEPS = {("Eureka Weapons", step) for step in ("Base", "Base +1", "Base +2", "Anemos")}
 # NPCs the Level sheet doesn't place. Denys: quest 3849's path puts him 26 y from its issuer's Level row in 418.
 # The Zenith furnace has no Level row either; it stands beside Gerolt, whose Level row is in 154.
 NPC_TERRITORY_OVERRIDES = {1032900: 418, 2002555: 154}
@@ -279,22 +304,31 @@ def custom_talks():
     return {int(row[0]): row[name] for row in rows if row[0].isdigit()}
 
 
+def script_path(name):
+    return f"custom/{int(name.rsplit('_', 1)[1]) // 100:03d}/{name}"
+
+
 def build_talks(lines, result):
     talks = custom_talks()
-    events = npc_events(JALZAHN)
-    territory = npc_territory(JALZAHN)
-    for (collect_type, step), talk_ids in TALK_STEPS.items():
+    for (collect_type, step), (npc, entries) in TALK_STEPS.items():
         line = lines[collect_type]
         tier = line["steps"].index(step)
+        events = npc_events(npc)
         scripts = []
-        for talk in talk_ids:
-            if talk not in events or not talks.get(talk, "").startswith("CmnDefRelicWeapon"):
-                raise SystemExit(f"{collect_type} / {step}: Jalzahn has no relic CustomTalk {talk}")
-            script = talks[talk]
-            number = int(script.rsplit("_", 1)[1])
-            scripts.append({"customTalk": talk, "script": f"custom/{number // 100:03d}/{script}"})
+        for talk, option, question in entries:
+            if talk not in events or talk not in talks:
+                raise SystemExit(f"{collect_type} / {step}: NPC {npc} has no CustomTalk {talk}")
+            entry = {"customTalk": talk, "script": script_path(talks[talk])}
+            if option:
+                entry["option"] = option
+            if question:
+                entry["question"] = question
+            scripts.append(entry)
         slots = [{"shop": 0, "item": line["relicIds"][tier * line["jobs"] + slot], "before": []} for slot in range(line["jobs"])]
-        result.setdefault(collect_type, {})[step] = {"npc": JALZAHN, "territory": territory, "talks": scripts, "slots": slots}
+        result.setdefault(collect_type, {})[step] = {
+            "npc": npc, "territory": npc_territory(npc), "talks": scripts, "slots": slots,
+            "jobBound": (collect_type, step) in JOB_BOUND_STEPS,
+        }
 
 
 def build_trades():
@@ -312,13 +346,19 @@ def build_trades():
             if len(offers.get(item, [])) != 1:
                 raise SystemExit(f"{collect_type} / {step}: item {item} has {len(offers.get(item, []))} shop offers")
             shop, costs = offers[item][0]
-            if shop not in events:
+            script_shops = SCRIPT_SHOPS.get(npc)
+            if shop not in events and not (script_shops and shop in script_shops[0]):
                 raise SystemExit(f"{collect_type} / {step}: NPC {npc} doesn't offer shop {shop}")
             # A cost the same shop also sells (Talan's seals) is exchanged first.
+            # A previous-stage relic is handed in, never bought again.
             before = [{"shop": shop, "item": cost} for cost in costs
-                      if any(other == shop for other, _ in offers.get(cost, []))]
+                      if cost not in line["relicIds"] and any(other == shop for other, _ in offers.get(cost, []))]
             slots.append({"shop": shop, "item": item, "before": before})
-        result.setdefault(collect_type, {})[step] = {"npc": npc, "territory": territory, "slots": slots}
+        entry = {"npc": npc, "territory": territory, "slots": slots, "jobBound": (collect_type, step) in JOB_BOUND_STEPS}
+        if npc in SCRIPT_SHOPS:
+            _, talk, option, excluded = SCRIPT_SHOPS[npc]
+            entry["menu"] = {"script": script_path(custom_talks()[talk]), "option": option, "notOptions": excluded}
+        result.setdefault(collect_type, {})[step] = entry
     build_talks(lines, result)
     return result
 

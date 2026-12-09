@@ -77,7 +77,8 @@ public sealed partial class PluginUI
 
         // Upgrade quests work on the job the player is on.
         var job = slot < line.JobList.Count ? line.JobList[slot] : null;
-        var wrongJob = catalog.QuestsFor(line.CollectType, stepName) is not null && !string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
+        var jobBound = catalog.QuestsFor(line.CollectType, stepName) is not null || catalog.TradeFor(line.CollectType, stepName)?.JobBound == true;
+        var wrongJob = jobBound && !string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
         var gearset = wrongJob ? GearsetFor(job) : -1;
         var key = $"{line.CollectType}|{stepName}|{slot}";
         using (ImRaii.Disabled(stepRunner.IsRunning || (wrongJob && gearset < 0)))
@@ -420,12 +421,15 @@ public sealed partial class PluginUI
         TalkTrade? run = null;
         var mainOption = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CustomTalk>().GetRowOrDefault(talk.CustomTalk)?.MainOption.ExtractText() ?? string.Empty;
         var weaponName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(fromWeapon)?.Name.ExtractText() ?? string.Empty;
-        var expected = ScriptQuestion(talk.Script, weaponName);
+        var expected = ScriptQuestion(talk.Script, talk.Question ?? "YESNO_MESSAGE", weaponName);
+        var isMenuEntry = talk.Option is not null
+            ? ScriptOption(new ScriptMenu(talk.Script, talk.Option, talk.NotOptions))
+            : entry => string.Equals(entry, mainOption, StringComparison.OrdinalIgnoreCase);
         return new(
             Loc.Format(RelicsStrings.RunnerTalkTo, mainOption),
             () =>
             {
-                run = new(new GameTradeWorld(trade.Npc, trade.Territory, skipTalk: true), () => Environment.TickCount64, mainOption, weaponName, expected, isDone);
+                run = new(new GameTradeWorld(trade.Npc, trade.Territory, skipTalk: true), () => Environment.TickCount64, isMenuEntry, weaponName, expected, isDone);
                 run.Start();
                 return null;
             },
@@ -448,18 +452,36 @@ public sealed partial class PluginUI
     };
 
     // The yes/no the script asks, in the client language; its item names are macros, so match the text around them.
-    private static Func<string, bool>? ScriptQuestion(string script, string weaponName)
+    private static Func<string, bool>? ScriptQuestion(string script, string suffix, string weaponName)
     {
-        var key = $"TEXT_{script[(script.LastIndexOf('/') + 1)..].ToUpperInvariant()}_YESNO_MESSAGE";
-        Lumina.Text.ReadOnly.ReadOnlySeString? message = null;
+        if (ScriptLine(script, suffix) is not { } text || text.ExtractText().Contains('★'))
+        {
+            return null;
+        }
+
+        // Eureka's yes/no doesn't name the weapon; Jalzahn's does.
+        var namesWeapon = text.Any(payload => payload.Type != Lumina.Text.ReadOnly.ReadOnlySePayloadType.Text);
+        return question => (!namesWeapon || question.Contains(weaponName, StringComparison.OrdinalIgnoreCase)) && TextMatches(text, question);
+    }
+
+    // A script menu entry in the client language; NotOptions are plain lines that would also match (the DoW/DoM variants).
+    private static Func<string, bool> ScriptOption(ScriptMenu menu)
+    {
+        var option = ScriptLine(menu.Script, menu.Option);
+        var excluded = menu.NotOptions.Select(key => ScriptLine(menu.Script, key)?.ExtractText().Trim()).OfType<string>().ToList();
+        return entry => option is { } text && !excluded.Contains(entry, StringComparer.Ordinal) && TextMatches(text, entry);
+    }
+
+    private static Lumina.Text.ReadOnly.ReadOnlySeString? ScriptLine(string script, string suffix)
+    {
+        var key = $"TEXT_{script[(script.LastIndexOf('/') + 1)..].ToUpperInvariant()}_{suffix}";
         try
         {
             foreach (var row in Svc.Data.GetExcelSheet<ScriptText>(name: script))
             {
                 if (row.Key.ExtractText() == key)
                 {
-                    message = row.Value;
-                    break;
+                    return row.Value;
                 }
             }
         }
@@ -468,12 +490,7 @@ public sealed partial class PluginUI
             Svc.Log.Warning(ex, "[Reliquary] Could not read {Script}.", script);
         }
 
-        if (message is not { } text || text.ExtractText().Contains('★'))
-        {
-            return null;
-        }
-
-        return question => question.Contains(weaponName, StringComparison.OrdinalIgnoreCase) && TextMatches(text, question);
+        return null;
     }
 
     // The runner polls IsBusy every frame, so it also drives the trade.
@@ -481,6 +498,7 @@ public sealed partial class PluginUI
     {
         TradeExchange? run = null;
         var shopName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.SpecialShop>().GetRowOrDefault(exchange.Shop)?.Name.ToString() ?? string.Empty;
+        var isMenuEntry = trade.Menu is { } menu ? ScriptOption(menu) : entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase);
         bool received()
         {
             InvalidateOwnedCountCache();
@@ -490,7 +508,7 @@ public sealed partial class PluginUI
             Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(exchange.Item, string.Empty)),
             () =>
             {
-                run = new(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64, shopName, exchange.Item, received);
+                run = new(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64, isMenuEntry, exchange.Item, received);
                 run.Start();
                 return null;
             },

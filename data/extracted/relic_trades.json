@@ -74,7 +74,8 @@
             }
           ]
         }
-      ]
+      ],
+      "jobBound": false
     },
     "Lucis": {
       "npc": 1006972,
@@ -150,7 +151,8 @@
             }
           ]
         }
-      ]
+      ],
+      "jobBound": false
     }
   },
   "Phantom Weapons": {
@@ -263,7 +265,8 @@
           "item": 47889,
           "before": []
         }
-      ]
+      ],
+      "jobBound": false
     },
     "Umbrae": {
       "npc": 1053905,
@@ -374,7 +377,8 @@
           "item": 47026,
           "before": []
         }
-      ]
+      ],
+      "jobBound": false
     },
     "Obscurum": {
       "npc": 1053905,
@@ -485,7 +489,8 @@
           "item": 50052,
           "before": []
         }
-      ]
+      ],
+      "jobBound": false
     },
     "Eclipticum": {
       "npc": 1053905,
@@ -596,7 +601,8 @@
           "item": 50998,
           "before": []
         }
-      ]
+      ],
+      "jobBound": false
     },
     "Occultum": {
       "npc": 1053905,
@@ -707,7 +713,8 @@
           "item": 51020,
           "before": []
         }
-      ]
+      ],
+      "jobBound": false
     }
   },
   "Skysteel Tools": {
@@ -770,7 +777,8 @@
           "item": 29633,
           "before": []
         }
-      ]
+      ],
+      "jobBound": false
     },
     "Dragonsung": {
       "npc": 1032900,
@@ -831,7 +839,8 @@
           "item": 29644,
           "before": []
         }
-      ]
+      ],
+      "jobBound": false
     }
   },
   "A Relic Reborn": {
@@ -889,7 +898,8 @@
           "item": 9250,
           "before": []
         }
-      ]
+      ],
+      "jobBound": false
     },
     "Atma": {
       "npc": 1008948,
@@ -897,7 +907,8 @@
       "talks": [
         {
           "customTalk": 721061,
-          "script": "custom/001/CmnDefRelicWeapon020Trade_00165"
+          "script": "custom/001/CmnDefRelicWeapon020Trade_00165",
+          "question": "YESNO_MESSAGE"
         }
       ],
       "slots": [
@@ -951,7 +962,8 @@
           "item": 9251,
           "before": []
         }
-      ]
+      ],
+      "jobBound": false
     },
     "Animus": {
       "npc": 1008948,
@@ -959,7 +971,8 @@
       "talks": [
         {
           "customTalk": 721062,
-          "script": "custom/001/CmnDefRelicWeapon025Trade_00166"
+          "script": "custom/001/CmnDefRelicWeapon025Trade_00166",
+          "question": "YESNO_MESSAGE"
         }
       ],
       "slots": [
@@ -1013,7 +1026,8 @@
           "item": 9252,
           "before": []
         }
-      ]
+      ],
+      "jobBound": false
     },
     "Novus": {
       "npc": 1008948,
@@ -1021,7 +1035,8 @@
       "talks": [
         {
           "customTalk": 721069,
-          "script": "custom/001/CmnDefRelicWeapon030Trade_00173"
+          "script": "custom/001/CmnDefRelicWeapon030Trade_00173",
+          "question": "YESNO_MESSAGE"
         }
       ],
       "slots": [
@@ -1075,7 +1090,8 @@
           "item": 9253,
           "before": []
         }
-      ]
+      ],
+      "jobBound": false
     },
     "Nexus": {
       "npc": 1008948,
@@ -1083,11 +1099,13 @@
       "talks": [
         {
           "customTalk": 721103,
-          "script": "custom/002/CmnDefRelicWeapon040EnhanceMode_00207"
+          "script": "custom/002/CmnDefRelicWeapon040EnhanceMode_00207",
+          "question": "YESNO_MESSAGE"
         },
         {
           "customTalk": 721104,
-          "script": "custom/002/CmnDefRelicWeapon040Trade_00208"
+          "script": "custom/002/CmnDefRelicWeapon040Trade_00208",
+          "question": "YESNO_MESSAGE"
         }
       ],
       "slots": [
@@ -1141,7 +1159,8 @@
           "item": 9254,
           "before": []
         }
-      ]
+      ],
+      "jobBound": false
     },
     "Zeta": {
       "npc": 1008948,
@@ -1149,7 +1168,8 @@
       "talks": [
         {
           "customTalk": 721146,
-          "script": "custom/002/CmnDefRelicWeapon060Trade_00250"
+          "script": "custom/002/CmnDefRelicWeapon060Trade_00250",
+          "question": "YESNO_MESSAGE"
         }
       ],
       "slots": [
@@ -1203,7 +1223,1351 @@
           "item": 10064,
           "before": []
         }
-      ]
+      ],
+      "jobBound": false
+    }
+  },
+  "Eureka Weapons": {
+    "Base": {
+      "npc": 1025047,
+      "territory": 732,
+      "slots": [
+        {
+          "shop": 1769820,
+          "item": 21942,
+          "before": []
+        },
+        {
+          "shop": 1769824,
+          "item": 21943,
+          "before": []
+        },
+        {
+          "shop": 1769821,
+          "item": 21944,
+          "before": []
+        },
+        {
+          "shop": 1769823,
+          "item": 21945,
+          "before": []
+        },
+        {
+          "shop": 1769827,
+          "item": 21946,
+          "before": []
+        },
+        {
+          "shop": 1769825,
+          "item": 21947,
+          "before": []
+        },
+        {
+          "shop": 1769822,
+          "item": 21948,
+          "before": []
+        },
+        {
+          "shop": 1769828,
+          "item": 21949,
+          "before": []
+        },
+        {
+          "shop": 1769832,
+          "item": 21950,
+          "before": []
+        },
+        {
+          "shop": 1769829,
+          "item": 21951,
+          "before": []
+        },
+        {
+          "shop": 1769830,
+          "item": 21952,
+          "before": []
+        },
+        {
+          "shop": 1769833,
+          "item": 21953,
+          "before": []
+        },
+        {
+          "shop": 1769834,
+          "item": 21954,
+          "before": []
+        },
+        {
+          "shop": 1769826,
+          "item": 21955,
+          "before": []
+        },
+        {
+          "shop": 1769831,
+          "item": 21956,
+          "before": []
+        }
+      ],
+      "jobBound": true,
+      "menu": {
+        "script": "custom/004/CtsErkEureka1SpWeapon_00450",
+        "option": "A1_000_001",
+        "notOptions": [
+          "A1_000_003",
+          "A1_100_003"
+        ]
+      }
+    },
+    "Base +1": {
+      "npc": 1025047,
+      "territory": 732,
+      "slots": [
+        {
+          "shop": 1769820,
+          "item": 21958,
+          "before": []
+        },
+        {
+          "shop": 1769824,
+          "item": 21959,
+          "before": []
+        },
+        {
+          "shop": 1769821,
+          "item": 21960,
+          "before": []
+        },
+        {
+          "shop": 1769823,
+          "item": 21961,
+          "before": []
+        },
+        {
+          "shop": 1769827,
+          "item": 21962,
+          "before": []
+        },
+        {
+          "shop": 1769825,
+          "item": 21963,
+          "before": []
+        },
+        {
+          "shop": 1769822,
+          "item": 21964,
+          "before": []
+        },
+        {
+          "shop": 1769828,
+          "item": 21965,
+          "before": []
+        },
+        {
+          "shop": 1769832,
+          "item": 21966,
+          "before": []
+        },
+        {
+          "shop": 1769829,
+          "item": 21967,
+          "before": []
+        },
+        {
+          "shop": 1769830,
+          "item": 21968,
+          "before": []
+        },
+        {
+          "shop": 1769833,
+          "item": 21969,
+          "before": []
+        },
+        {
+          "shop": 1769834,
+          "item": 21970,
+          "before": []
+        },
+        {
+          "shop": 1769826,
+          "item": 21971,
+          "before": []
+        },
+        {
+          "shop": 1769831,
+          "item": 21972,
+          "before": []
+        }
+      ],
+      "jobBound": true,
+      "menu": {
+        "script": "custom/004/CtsErkEureka1SpWeapon_00450",
+        "option": "A1_000_001",
+        "notOptions": [
+          "A1_000_003",
+          "A1_100_003"
+        ]
+      }
+    },
+    "Base +2": {
+      "npc": 1025047,
+      "territory": 732,
+      "slots": [
+        {
+          "shop": 1769820,
+          "item": 21974,
+          "before": []
+        },
+        {
+          "shop": 1769824,
+          "item": 21975,
+          "before": []
+        },
+        {
+          "shop": 1769821,
+          "item": 21976,
+          "before": []
+        },
+        {
+          "shop": 1769823,
+          "item": 21977,
+          "before": []
+        },
+        {
+          "shop": 1769827,
+          "item": 21978,
+          "before": []
+        },
+        {
+          "shop": 1769825,
+          "item": 21979,
+          "before": []
+        },
+        {
+          "shop": 1769822,
+          "item": 21980,
+          "before": []
+        },
+        {
+          "shop": 1769828,
+          "item": 21981,
+          "before": []
+        },
+        {
+          "shop": 1769832,
+          "item": 21982,
+          "before": []
+        },
+        {
+          "shop": 1769829,
+          "item": 21983,
+          "before": []
+        },
+        {
+          "shop": 1769830,
+          "item": 21984,
+          "before": []
+        },
+        {
+          "shop": 1769833,
+          "item": 21985,
+          "before": []
+        },
+        {
+          "shop": 1769834,
+          "item": 21986,
+          "before": []
+        },
+        {
+          "shop": 1769826,
+          "item": 21987,
+          "before": []
+        },
+        {
+          "shop": 1769831,
+          "item": 21988,
+          "before": []
+        }
+      ],
+      "jobBound": true,
+      "menu": {
+        "script": "custom/004/CtsErkEureka1SpWeapon_00450",
+        "option": "A1_000_001",
+        "notOptions": [
+          "A1_000_003",
+          "A1_100_003"
+        ]
+      }
+    },
+    "Anemos": {
+      "npc": 1025047,
+      "territory": 732,
+      "talks": [
+        {
+          "customTalk": 721346,
+          "script": "custom/004/CtsErkEureka1SpWeapon_00450",
+          "option": "A1_000_002"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 21990,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 21991,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 21992,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 21993,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 21994,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 21995,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 21996,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 21997,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 21998,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 21999,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22000,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22001,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22002,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22003,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22004,
+          "before": []
+        }
+      ],
+      "jobBound": true
+    },
+    "Pagos": {
+      "npc": 1025945,
+      "territory": 763,
+      "talks": [
+        {
+          "customTalk": 721388,
+          "script": "custom/004/CtsErkEureka2EventGerolt_00492",
+          "option": "MENU_000_001"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 22925,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22926,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22927,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22928,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22929,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22930,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22931,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22932,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22933,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22934,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22935,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22936,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22937,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22938,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22939,
+          "before": []
+        }
+      ],
+      "jobBound": false
+    },
+    "Pagos +1": {
+      "npc": 1025945,
+      "territory": 763,
+      "talks": [
+        {
+          "customTalk": 721388,
+          "script": "custom/004/CtsErkEureka2EventGerolt_00492",
+          "option": "MENU_000_001"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 22941,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22942,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22943,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22944,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22945,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22946,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22947,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22948,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22949,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22950,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22951,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22952,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22953,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22954,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22955,
+          "before": []
+        }
+      ],
+      "jobBound": false
+    },
+    "Elemental": {
+      "npc": 1025945,
+      "territory": 763,
+      "talks": [
+        {
+          "customTalk": 721388,
+          "script": "custom/004/CtsErkEureka2EventGerolt_00492",
+          "option": "MENU_000_001"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 22957,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22958,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22959,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22960,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22961,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22962,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22963,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22964,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22965,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22966,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22967,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22968,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22969,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22970,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 22971,
+          "before": []
+        }
+      ],
+      "jobBound": false
+    },
+    "Elemental +1": {
+      "npc": 1026494,
+      "territory": 795,
+      "talks": [
+        {
+          "customTalk": 721410,
+          "script": "custom/005/CtsErkEureka3Gerolt_00514",
+          "option": "A1_000_001",
+          "question": "Q4_000_000"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 24039,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24040,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24041,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24042,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24043,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24044,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24045,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24046,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24047,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24048,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24049,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24050,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24051,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24052,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24053,
+          "before": []
+        }
+      ],
+      "jobBound": false
+    },
+    "Elemental +2": {
+      "npc": 1026494,
+      "territory": 795,
+      "talks": [
+        {
+          "customTalk": 721410,
+          "script": "custom/005/CtsErkEureka3Gerolt_00514",
+          "option": "A1_000_001",
+          "question": "Q4_000_000"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 24055,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24056,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24057,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24058,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24059,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24060,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24061,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24062,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24063,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24064,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24065,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24066,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24067,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24068,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24069,
+          "before": []
+        }
+      ],
+      "jobBound": false
+    },
+    "Pyros": {
+      "npc": 1026494,
+      "territory": 795,
+      "talks": [
+        {
+          "customTalk": 721410,
+          "script": "custom/005/CtsErkEureka3Gerolt_00514",
+          "option": "A1_000_001",
+          "question": "Q4_000_000"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 24071,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24072,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24073,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24074,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24075,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24076,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24077,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24078,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24079,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24080,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24081,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24082,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24083,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24084,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24085,
+          "before": []
+        }
+      ],
+      "jobBound": false
+    },
+    "Hydatos": {
+      "npc": 1027119,
+      "territory": 827,
+      "talks": [
+        {
+          "customTalk": 721455,
+          "script": "custom/005/CtsErkEureka4WeaponGerolt_00559",
+          "option": "A1_000_001"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 24643,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24644,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24645,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24646,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24647,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24648,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24649,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24650,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24651,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24652,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24653,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24654,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24655,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24656,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24657,
+          "before": []
+        }
+      ],
+      "jobBound": false
+    },
+    "Hydatos +1": {
+      "npc": 1027119,
+      "territory": 827,
+      "talks": [
+        {
+          "customTalk": 721455,
+          "script": "custom/005/CtsErkEureka4WeaponGerolt_00559",
+          "option": "A1_000_001"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 24659,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24660,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24661,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24662,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24663,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24664,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24665,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24666,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24667,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24668,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24669,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24670,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24671,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24672,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24673,
+          "before": []
+        }
+      ],
+      "jobBound": false
+    },
+    "Base (Physeos)": {
+      "npc": 1027119,
+      "territory": 827,
+      "talks": [
+        {
+          "customTalk": 721455,
+          "script": "custom/005/CtsErkEureka4WeaponGerolt_00559",
+          "option": "A1_000_001"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 24675,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24676,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24677,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24678,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24679,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24680,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24681,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24682,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24683,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24684,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24685,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24686,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24687,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24688,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24689,
+          "before": []
+        }
+      ],
+      "jobBound": false
+    },
+    "Eureka": {
+      "npc": 1027119,
+      "territory": 827,
+      "talks": [
+        {
+          "customTalk": 721455,
+          "script": "custom/005/CtsErkEureka4WeaponGerolt_00559",
+          "option": "A1_000_001"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 24691,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24692,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24693,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24694,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24695,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24696,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24697,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24698,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24699,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24700,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24701,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24702,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24703,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24704,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24705,
+          "before": []
+        }
+      ],
+      "jobBound": false
+    },
+    "Physeos": {
+      "npc": 1027119,
+      "territory": 827,
+      "talks": [
+        {
+          "customTalk": 721455,
+          "script": "custom/005/CtsErkEureka4WeaponGerolt_00559",
+          "option": "A1_000_002"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 24707,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24708,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24709,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24710,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24711,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24712,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24713,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24714,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24715,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24716,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24717,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24718,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24719,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24720,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 24721,
+          "before": []
+        }
+      ],
+      "jobBound": false
     }
   }
 }

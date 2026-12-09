@@ -14,6 +14,7 @@ public class TradeExchangeTests
         public bool Travelling { get; set; }
         public string? TravelError { get; set; }
         public bool MenuOpen { get; set; }
+        public IReadOnlyList<string>? ListEntries => MenuOpen ? [HasMenuEntry ? "Supra Tools (DoH)" : "Small Talk"] : null;
         public bool ShopOpen { get; set; }
         public uint? DialogItem { get; set; }
         public string? QuestionText { get; set; }
@@ -36,14 +37,9 @@ public class TradeExchangeTests
             return true;
         }
 
-        public bool SelectMenu(string shopName)
+        public bool SelectListEntry(int index)
         {
             MenuPicks++;
-            if (!HasMenuEntry)
-            {
-                return false;
-            }
-
             MenuOpen = false;
             ShopOpen = true;
             return true;
@@ -82,13 +78,11 @@ public class TradeExchangeTests
         public void ReleaseHandIn() => Releases++;
         public void CloseShop() => Closes++;
         public void StopTravel() => Stops++;
-        public IReadOnlyList<string>? ListEntries => null;
-        public bool SelectListEntry(int index) => false;
         public void AnswerYesNo(bool yes) { }
     }
 
     private TradeExchange Trade(FakeWorld world, Func<bool> received) =>
-        new(world, () => now, "Supra Tools (DoH)", Tool, received);
+        new(world, () => now, entry => entry == "Supra Tools (DoH)", Tool, received);
 
     private void Run(TradeExchange trade, long ms)
     {

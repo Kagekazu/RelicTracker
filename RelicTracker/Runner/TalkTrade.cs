@@ -1,28 +1,33 @@
 namespace RelicTracker.Runner;
 
-// An NPC's scripted upgrade: walk there, talk, pick the menu entry, pick the relic, answer the expected yes/no.
-// Any other question stops the run without answering it. TextAdvance is held throughout to click through the talk.
+// An NPC's scripted upgrade: walk there and talk, then answer each window as it appears: the menu entry,
+// the relic, the expected yes/no. Any other question stops the run without answering it.
+// TextAdvance is held throughout to click through the talk and fill the hand-in window.
 public sealed class TalkTrade(
     ITradeWorld world,
     Func<long> clockMs,
-    string mainOption,
+    Func<string, bool> isMenuEntry,
     string weaponName,
     Func<string, bool>? isExpectedQuestion,
     Func<bool> received)
 {
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long StepTimeoutMs = 15_000;
-    private const long FinishTimeoutMs = 60_000;
+    private const long ConverseTimeoutMs = 90_000;
     private const long RetryMs = 3_000;
+    private const long UnknownListMs = 1_500;
 
-    private enum Phase { Travel, Talk, Menu, Choice, Confirm, Finish, Done }
+    private enum Phase { Travel, Talk, Converse, Done }
 
     private Phase phase = Phase.Travel;
     private long phaseStarted;
     private long lastAction = long.MinValue;
+    private long lastPick;
     private bool travelStarted;
     private bool holdsTalk;
     private bool answered;
+    private bool pickedMenu;
+    private bool pickedWeapon;
 
     public bool Finished => phase == Phase.Done;
 
@@ -39,20 +44,8 @@ public sealed class TalkTrade(
             return;
         }
 
-        var elapsed = clockMs() - phaseStarted;
-        var question = world.QuestionText;
-        // The answered yes/no can stay on screen for a few frames after the click.
-        if (answered && question is null)
-        {
-            answered = false;
-        }
-
-        if (phase is not (Phase.Travel or Phase.Confirm) && question is not null && !answered)
-        {
-            Fail(TradeFailure.Question, question);
-            return;
-        }
-
+        var now = clockMs();
+        var elapsed = now - phaseStarted;
         switch (phase)
         {
             case Phase.Travel:
@@ -87,9 +80,9 @@ public sealed class TalkTrade(
 
                 break;
             case Phase.Talk:
-                if (world.ListEntries is not null)
+                if (world.ListEntries is not null || world.QuestionText is not null)
                 {
-                    Next(Phase.Menu);
+                    Next(Phase.Converse);
                 }
                 else if (elapsed > StepTimeoutMs)
                 {
@@ -101,76 +94,65 @@ public sealed class TalkTrade(
                 }
 
                 break;
-            case Phase.Menu:
-                // The game skips the NPC's menu when there is only one thing to offer.
-                if (Pick(weaponName, contains: true))
-                {
-                    Next(isExpectedQuestion is null ? Phase.Finish : Phase.Confirm);
-                }
-                else if (world.ListEntries is { } entries && Due())
-                {
-                    var index = IndexOf(entries, mainOption, contains: false);
-                    if (index < 0)
-                    {
-                        Fail(TradeFailure.NoMenuEntry, mainOption);
-                        break;
-                    }
-
-                    world.SelectListEntry(index);
-                    Next(Phase.Choice);
-                }
-                else if (elapsed > StepTimeoutMs)
-                {
-                    Fail(TradeFailure.NoMenuEntry, mainOption);
-                }
-
+            case Phase.Converse:
+                Converse(now, elapsed);
                 break;
-            case Phase.Choice:
-                if (Pick(weaponName, contains: true))
-                {
-                    Next(isExpectedQuestion is null ? Phase.Finish : Phase.Confirm);
-                }
-                else if (world.ListEntries is { } entries && IndexOf(entries, mainOption, contains: false) < 0 && elapsed > 1_000)
-                {
-                    Fail(TradeFailure.NoShopRow, weaponName);
-                }
-                else if (elapsed > StepTimeoutMs)
-                {
-                    Fail(TradeFailure.NoShopRow, weaponName);
-                }
+        }
+    }
 
-                break;
-            case Phase.Confirm:
-                if (question is not null)
-                {
-                    if (!isExpectedQuestion!(question))
-                    {
-                        Fail(TradeFailure.Question, question);
-                        break;
-                    }
+    private void Converse(long now, long elapsed)
+    {
+        if (received())
+        {
+            Release();
+            Next(Phase.Done);
+            return;
+        }
 
-                    world.AnswerYesNo(true);
-                    answered = true;
-                    Next(Phase.Finish);
-                }
-                else if (elapsed > StepTimeoutMs)
-                {
-                    Fail(TradeFailure.HandInTimedOut, null);
-                }
+        var question = world.QuestionText;
+        // The answered yes/no can stay on screen for a few frames after the click.
+        if (answered && question is null)
+        {
+            answered = false;
+        }
 
-                break;
-            case Phase.Finish:
-                if (received())
-                {
-                    Release();
-                    Next(Phase.Done);
-                }
-                else if (elapsed > FinishTimeoutMs)
-                {
-                    Fail(TradeFailure.HandInTimedOut, null);
-                }
+        if (question is not null && !answered)
+        {
+            if (isExpectedQuestion is null || !isExpectedQuestion(question))
+            {
+                Fail(TradeFailure.Question, question);
+                return;
+            }
 
-                break;
+            world.AnswerYesNo(true);
+            answered = true;
+            return;
+        }
+
+        if (world.ListEntries is { } entries && Due())
+        {
+            var weapon = pickedWeapon ? -1 : IndexOf(entries, entry => entry.Contains(weaponName, StringComparison.OrdinalIgnoreCase));
+            var menu = pickedMenu ? -1 : IndexOf(entries, isMenuEntry);
+            if (weapon >= 0 && world.SelectListEntry(weapon))
+            {
+                pickedWeapon = true;
+                lastPick = now;
+            }
+            else if (menu >= 0 && world.SelectListEntry(menu))
+            {
+                pickedMenu = true;
+                lastPick = now;
+            }
+            else if (now - lastPick > UnknownListMs)
+            {
+                Fail(pickedMenu ? TradeFailure.NoShopRow : TradeFailure.NoMenuEntry, pickedMenu ? weaponName : null);
+                return;
+            }
+        }
+
+        if (elapsed > ConverseTimeoutMs)
+        {
+            Fail(TradeFailure.HandInTimedOut, null);
         }
     }
 
@@ -194,23 +176,11 @@ public sealed class TalkTrade(
         }
     }
 
-    private bool Pick(string text, bool contains)
-    {
-        if (world.ListEntries is not { } entries)
-        {
-            return false;
-        }
-
-        var index = IndexOf(entries, text, contains);
-        return index >= 0 && world.SelectListEntry(index);
-    }
-
-    private static int IndexOf(IReadOnlyList<string> entries, string text, bool contains)
+    private static int IndexOf(IReadOnlyList<string> entries, Func<string, bool> match)
     {
         for (var index = 0; index < entries.Count; index++)
         {
-            var entry = entries[index].Trim();
-            if (contains ? entry.Contains(text, StringComparison.OrdinalIgnoreCase) : string.Equals(entry, text, StringComparison.OrdinalIgnoreCase))
+            if (match(entries[index].Trim()))
             {
                 return index;
             }
@@ -236,6 +206,7 @@ public sealed class TalkTrade(
         phase = next;
         phaseStarted = clockMs();
         lastAction = long.MinValue;
+        lastPick = phaseStarted;
     }
 
     private void Fail(TradeFailure failure, string? detail)

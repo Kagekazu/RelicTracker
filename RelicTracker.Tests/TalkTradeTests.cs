@@ -14,7 +14,6 @@ public class TalkTradeTests
         public bool NearNpc { get; set; } = true;
         public bool Travelling { get; set; }
         public string? TravelError => null;
-        public bool MenuOpen => false;
         public bool ShopOpen => false;
         public uint? DialogItem => null;
         public string? QuestionText { get; set; }
@@ -59,7 +58,6 @@ public class TalkTradeTests
             }
         }
 
-        public bool SelectMenu(string shopName) => false;
         public bool SelectRow(uint item) => false;
         public void ConfirmDialog() { }
         public void CancelDialog() { }
@@ -74,7 +72,7 @@ public class TalkTradeTests
     private static bool Expected(string text) => text.StartsWith("Have ", StringComparison.Ordinal) && text.Contains(Weapon, StringComparison.Ordinal);
 
     private TalkTrade Talk(FakeNpc npc, Func<bool> received, bool confirms = true) =>
-        new(npc, () => now, Main, Weapon, confirms ? Expected : null, received);
+        new(npc, () => now, entry => entry == Main, Weapon, confirms ? Expected : null, received);
 
     private void Run(TalkTrade trade, long ms)
     {
@@ -92,7 +90,7 @@ public class TalkTradeTests
         var trade = Talk(npc, () => done);
         trade.Start();
 
-        Run(trade, 1_000);
+        Run(trade, 8_000);
         Assert.Equal([Main, $"{Weapon} and Holy Shield Zenith."], npc.Picked);
         Assert.Equal([true], npc.Answers);
 
@@ -109,7 +107,7 @@ public class TalkTradeTests
         var trade = Talk(npc, () => false);
         trade.Start();
 
-        Run(trade, 2_000);
+        Run(trade, 8_000);
 
         Assert.Equal(TradeFailure.Question, trade.Failure);
         Assert.Empty(npc.Answers);
@@ -124,7 +122,7 @@ public class TalkTradeTests
         var trade = Talk(npc, () => done);
         trade.Start();
 
-        Run(trade, 1_000);
+        Run(trade, 8_000);
         Assert.False(trade.Finished);
         npc.QuestionText = null;
         Run(trade, 300);
@@ -143,7 +141,7 @@ public class TalkTradeTests
         var trade = Talk(npc, () => false);
         trade.Start();
 
-        Run(trade, 5_000);
+        Run(trade, 10_000);
 
         Assert.Equal(TradeFailure.NoMenuEntry, trade.Failure);
         Assert.Empty(npc.Picked);
@@ -156,7 +154,7 @@ public class TalkTradeTests
         var trade = Talk(npc, () => false);
         trade.Start();
 
-        Run(trade, 5_000);
+        Run(trade, 10_000);
 
         Assert.Equal(TradeFailure.NoShopRow, trade.Failure);
         Assert.Equal([Main], npc.Picked);
@@ -171,12 +169,31 @@ public class TalkTradeTests
         var trade = Talk(npc, () => done);
         trade.Start();
 
-        Run(trade, 1_000);
+        Run(trade, 8_000);
         done = true;
         Run(trade, 500);
 
         Assert.Equal(TradeFailure.None, trade.Failure);
         Assert.Equal([$"{Weapon} and Holy Shield Zenith."], npc.Picked);
+    }
+
+    [Fact]
+    public void MenuStraightToTheHandInNeedsNoRelicList()
+    {
+        var npc = new FakeNpc { Relics = [], Question = null! };
+        var done = false;
+        var trade = Talk(npc, () => done, confirms: false);
+        trade.Start();
+
+        Run(trade, 2_000);
+        npc.ListEntries = null;
+        npc.QuestionText = null;
+        Run(trade, 2_000);
+        done = true;
+        Run(trade, 500);
+
+        Assert.Equal(TradeFailure.None, trade.Failure);
+        Assert.Equal([Main], npc.Picked);
     }
 
     [Fact]
@@ -186,7 +203,7 @@ public class TalkTradeTests
         var trade = Talk(npc, () => false, confirms: false);
         trade.Start();
 
-        Run(trade, 2_000);
+        Run(trade, 8_000);
 
         Assert.Equal(TradeFailure.Question, trade.Failure);
         Assert.Empty(npc.Answers);
