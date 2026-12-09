@@ -191,7 +191,7 @@ def main() -> int:
             if not trade.get("npc") or not trade.get("territory") or len(slots) != jobs:
                 fail(errors, f"relic_trades: {collect_type} / {step} needs npc, territory and one slot per job")
             for slot, entry in enumerate(slots):
-                if entry.get("item") != line["relicIds"][tier * jobs + slot] or not entry.get("shop"):
+                if entry.get("item") != line["relicIds"][tier * jobs + slot] or not (entry.get("shop") or trade.get("talks")):
                     fail(errors, f"relic_trades: {collect_type} / {step} slot {slot} doesn't give that job's relic")
 
     line_files = (("relic_lines", relic_lines), ("ultimate_weapons", ultimates))

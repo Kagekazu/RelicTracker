@@ -543,6 +543,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerTalkTo {
+            get {
+                return ResourceManager.GetString("RunnerTalkTo", resourceCulture);
+            }
+        }
+
         internal static string RunnerTradeFor {
             get {
                 return ResourceManager.GetString("RunnerTradeFor", resourceCulture);
@@ -642,6 +648,18 @@ namespace RelicTracker.Resources.Relics {
         internal static string Syncing {
             get {
                 return ResourceManager.GetString("Syncing", resourceCulture);
+            }
+        }
+
+        internal static string TalkDidntFinish {
+            get {
+                return ResourceManager.GetString("TalkDidntFinish", resourceCulture);
+            }
+        }
+
+        internal static string TalkRelicNotListed {
+            get {
+                return ResourceManager.GetString("TalkRelicNotListed", resourceCulture);
             }
         }
 
@@ -765,6 +783,18 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string ZodiacFinishBooks {
+            get {
+                return ResourceManager.GetString("ZodiacFinishBooks", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacFinishMahatma {
+            get {
+                return ResourceManager.GetString("ZodiacFinishMahatma", resourceCulture);
+            }
+        }
+
         internal static string ZodiacLight {
             get {
                 return ResourceManager.GetString("ZodiacLight", resourceCulture);
@@ -792,6 +822,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string ZodiacProgressHeader {
             get {
                 return ResourceManager.GetString("ZodiacProgressHeader", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacRecreationManual {
+            get {
+                return ResourceManager.GetString("ZodiacRecreationManual", resourceCulture);
             }
         }
     }

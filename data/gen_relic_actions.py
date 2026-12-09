@@ -48,6 +48,16 @@ TRADE_NPCS = {
     ("Skysteel Tools", "Dragonsung"): 1032900,
     ("A Relic Reborn", "Zenith"): 2002555,  # furnace object, not an NPC
 }
+# Zodiac upgrades at Jalzahn are CustomTalk scripts (menu, relic choice, yes/no), not shops.
+# Recreating later Zodiac weapons (721117) is left out on purpose: it gambles the relic at 1.4%.
+JALZAHN = 1008948
+TALK_STEPS = {
+    ("A Relic Reborn", "Atma"): [721061],
+    ("A Relic Reborn", "Animus"): [721062],
+    ("A Relic Reborn", "Novus"): [721069],
+    ("A Relic Reborn", "Nexus"): [721103, 721104],  # soulglaze the Novus, then trade it once full of light
+    ("A Relic Reborn", "Zeta"): [721146],
+}
 # NPCs the Level sheet doesn't place. Denys: quest 3849's path puts him 26 y from its issuer's Level row in 418.
 # The Zenith furnace has no Level row either; it stands beside Gerolt, whose Level row is in 154.
 NPC_TERRITORY_OVERRIDES = {1032900: 418, 2002555: 154}
@@ -238,6 +248,30 @@ def npc_events(npc):
     return {int(row[index]) for index in columns if row[index] not in ("", "0")}
 
 
+def custom_talks():
+    header, rows = load_sheet(SHEETS, "CustomTalk")
+    name = header.index("Name")
+    return {int(row[0]): row[name] for row in rows if row[0].isdigit()}
+
+
+def build_talks(lines, result):
+    talks = custom_talks()
+    events = npc_events(JALZAHN)
+    territory = npc_territory(JALZAHN)
+    for (collect_type, step), talk_ids in TALK_STEPS.items():
+        line = lines[collect_type]
+        tier = line["steps"].index(step)
+        scripts = []
+        for talk in talk_ids:
+            if talk not in events or not talks.get(talk, "").startswith("CmnDefRelicWeapon"):
+                raise SystemExit(f"{collect_type} / {step}: Jalzahn has no relic CustomTalk {talk}")
+            script = talks[talk]
+            number = int(script.rsplit("_", 1)[1])
+            scripts.append({"customTalk": talk, "script": f"custom/{number // 100:03d}/{script}"})
+        slots = [{"shop": 0, "item": line["relicIds"][tier * line["jobs"] + slot], "before": []} for slot in range(line["jobs"])]
+        result.setdefault(collect_type, {})[step] = {"npc": JALZAHN, "territory": territory, "talks": scripts, "slots": slots}
+
+
 def build_trades():
     lines = {line["collectType"]: line for line in json.loads(LINES.read_text(encoding="utf-8"))}
     offers = shop_offers()
@@ -260,6 +294,7 @@ def build_trades():
                       if any(other == shop for other, _ in offers.get(cost, []))]
             slots.append({"shop": shop, "item": item, "before": before})
         result.setdefault(collect_type, {})[step] = {"npc": npc, "territory": territory, "slots": slots}
+    build_talks(lines, result)
     return result
 
 

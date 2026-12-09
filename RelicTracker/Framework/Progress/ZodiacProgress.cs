@@ -71,6 +71,35 @@ public static unsafe class ZodiacProgress
         return done;
     }
 
+    // The game's rule (0x140C337F0): each of the four book groups is full when its slot's count matches the Relic sheet.
+    public static bool BooksComplete(uint atmaWeapon)
+    {
+        var item = Find(atmaWeapon);
+        var row = GameSheets.English<Lumina.Excel.Sheets.Relic>().FirstOrDefault(relic => relic.ItemAtma.RowId == atmaWeapon);
+        if (item == null || row.RowId == 0)
+        {
+            return false;
+        }
+
+        uint[][] groups =
+        [
+            [row.NoteMain0.RowId, row.NoteSub0.RowId, row.NoteSelection10.RowId],
+            [row.NoteMain1.RowId, row.NoteSub1.RowId, row.NoteSelection1.RowId],
+            [row.NoteMain2.RowId, row.NoteSub2.RowId],
+            [row.NoteSelection3.RowId],
+        ];
+        for (byte slot = 0; slot < groups.Length; slot++)
+        {
+            var done = item->Materia[slot] != 0 ? item->MateriaGrades[slot] + 1 : 0;
+            if (done != groups[slot].Count(note => note != 0))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public static int? Light(uint novusWeapon) => Soulglazed(novusWeapon) is { } value ? Math.Min(value, FullLight) : null;
 
     public static (int Mahatma, int Resonance, bool Complete)? Mahatma(uint zodiacWeapon)

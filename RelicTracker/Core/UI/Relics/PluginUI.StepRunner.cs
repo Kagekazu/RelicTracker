@@ -318,6 +318,12 @@ public sealed partial class PluginUI
 
     private void PlanTrade(RelicLine line, string stepName, int slot, StepTrade trade, List<StepAction> turnIn, List<string> manual)
     {
+        if (trade.Talks is { Count: > 0 } talks)
+        {
+            PlanTalk(line, stepName, slot, trade, talks, turnIn, manual);
+            return;
+        }
+
         var missing = !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : !TextAdvanceIpc.IsEnabled ? "TextAdvance" : null;
         if (missing is not null)
         {
@@ -343,6 +349,133 @@ public sealed partial class PluginUI
             InvalidateOwnershipCache();
             return GetOwnership().IsStepDoneOrManual(line, slot, tier);
         }));
+    }
+
+    // Zodiac at Jalzahn: Nexus soulglazes the Novus first and needs full light; Zeta needs all twelve Mahatma.
+    private void PlanTalk(RelicLine line, string stepName, int slot, StepTrade trade, List<StepTalk> talks, List<StepAction> turnIn, List<string> manual)
+    {
+        var tier = line.Steps.IndexOf(stepName);
+        var from = line.RelicId(slot, tier - 1);
+        var job = slot < line.JobList.Count ? line.JobList[slot] : string.Empty;
+        var missing = !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : !TextAdvanceIpc.IsEnabled ? "TextAdvance" : null;
+        if (missing is not null)
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(trade.Slots[slot].Item, string.Empty)), missing));
+            return;
+        }
+
+        if (stepName == "Animus" && !ZodiacProgress.BooksComplete(from))
+        {
+            manual.Add(Loc.Format(RelicsStrings.ZodiacFinishBooks, ZodiacProgress.BooksDone(from)));
+            return;
+        }
+
+        bool StepDone()
+        {
+            InvalidateOwnershipCache();
+            return GetOwnership().IsStepDoneOrManual(line, slot, tier);
+        }
+
+        var talk = talks[^1];
+        if (talks.Count > 1)
+        {
+            if (ZodiacProgress.Light(from) is not { } light)
+            {
+                turnIn.Add(TalkAction(trade, talks[0], from, () => ZodiacProgress.Light(from) is not null));
+                manual.Add(Loc.Format(RelicsStrings.ZodiacLight, 0, ZodiacProgress.FullLight));
+                return;
+            }
+
+            if (light < ZodiacProgress.FullLight)
+            {
+                manual.Add(Loc.Format(RelicsStrings.ZodiacLight, light, ZodiacProgress.FullLight));
+                return;
+            }
+        }
+
+        if (stepName == "Zeta" && ZodiacProgress.Mahatma(from) is not { Complete: true })
+        {
+            manual.Add(RelicsStrings.ZodiacFinishMahatma);
+            return;
+        }
+
+        turnIn.Add(SwapOutWeaponAction(from, job));
+        turnIn.Add(TalkAction(trade, talk, from, StepDone));
+    }
+
+    private StepAction TalkAction(StepTrade trade, StepTalk talk, uint fromWeapon, Func<bool> isDone)
+    {
+        TalkTrade? run = null;
+        var mainOption = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CustomTalk>().GetRowOrDefault(talk.CustomTalk)?.MainOption.ExtractText() ?? string.Empty;
+        var weaponName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(fromWeapon)?.Name.ExtractText() ?? string.Empty;
+        var expected = ScriptQuestion(talk.Script, weaponName);
+        return new(
+            Loc.Format(RelicsStrings.RunnerTalkTo, mainOption),
+            () =>
+            {
+                run = new(new GameTradeWorld(trade.Npc, trade.Territory, skipTalk: true), () => Environment.TickCount64, mainOption, weaponName, expected, isDone);
+                run.Start();
+                return null;
+            },
+            () =>
+            {
+                run?.Update();
+                return run is { Finished: false };
+            },
+            isDone,
+            () => run?.Abort(),
+            null,
+            () => run is { Failure: not TradeFailure.None } failed ? TalkFailureText(failed.Failure, failed.Detail, weaponName) : null);
+    }
+
+    private static string TalkFailureText(TradeFailure failure, string? detail, string weaponName) => failure switch
+    {
+        TradeFailure.NoShopRow => Loc.Format(RelicsStrings.TalkRelicNotListed, weaponName),
+        TradeFailure.HandInTimedOut => RelicsStrings.TalkDidntFinish,
+        _ => TradeFailureText(failure, detail),
+    };
+
+    // The yes/no the script asks, in the client language; its item names are macros, so match the text around them.
+    private static Func<string, bool>? ScriptQuestion(string script, string weaponName)
+    {
+        var key = $"TEXT_{script[(script.LastIndexOf('/') + 1)..].ToUpperInvariant()}_YESNO_MESSAGE";
+        Lumina.Text.ReadOnly.ReadOnlySeString? message = null;
+        try
+        {
+            foreach (var row in Svc.Data.GetExcelSheet<ScriptText>(name: script))
+            {
+                if (row.Key.ExtractText() == key)
+                {
+                    message = row.Value;
+                    break;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Svc.Log.Warning(ex, "[Reliquary] Could not read {Script}.", script);
+        }
+
+        if (message is not { } text || text.ExtractText().Contains('★'))
+        {
+            return null;
+        }
+
+        List<string> parts = [];
+        foreach (var payload in text)
+        {
+            if (payload.Type == Lumina.Text.ReadOnly.ReadOnlySePayloadType.Text && System.Text.Encoding.UTF8.GetString(payload.Body.Span).Trim() is { Length: > 0 } part)
+            {
+                parts.Add(part);
+            }
+        }
+
+        // Only the outer fragments: the inner ones (" and ") only appear for two-piece relics.
+        var first = parts.FirstOrDefault() ?? string.Empty;
+        var last = parts.LastOrDefault() ?? string.Empty;
+        return question => question.Contains(weaponName, StringComparison.OrdinalIgnoreCase)
+                           && question.TrimStart().StartsWith(first, StringComparison.Ordinal)
+                           && question.TrimEnd().EndsWith(last, StringComparison.Ordinal);
     }
 
     // The runner polls IsBusy every frame, so it also drives the trade.
@@ -371,17 +504,17 @@ public sealed partial class PluginUI
             received,
             () => run?.Abort(),
             null,
-            () => run is { Failure: not TradeFailure.None } failed ? TradeFailureText(failed) : null);
+            () => run is { Failure: not TradeFailure.None } failed ? TradeFailureText(failed.Failure, failed.Detail) : null);
     }
 
-    private static string TradeFailureText(TradeExchange trade) => trade.Failure switch
+    private static string TradeFailureText(TradeFailure failure, string? detail) => failure switch
     {
-        TradeFailure.Travel => trade.Detail ?? RelicsStrings.TradeCouldntReachNpc,
+        TradeFailure.Travel => detail ?? RelicsStrings.TradeCouldntReachNpc,
         TradeFailure.NoNpc => RelicsStrings.TradeNpcDidntAnswer,
-        TradeFailure.NoMenuEntry => Loc.Format(RelicsStrings.TradeNoMenuEntry, trade.Detail ?? string.Empty),
+        TradeFailure.NoMenuEntry => Loc.Format(RelicsStrings.TradeNoMenuEntry, detail ?? string.Empty),
         TradeFailure.NoShopRow => RelicsStrings.TradeItemNotInShop,
         TradeFailure.WrongItem => RelicsStrings.TradeWrongItemCancelled,
-        TradeFailure.Question => Loc.Format(RelicsStrings.TradeGameAsked, trade.Detail ?? string.Empty),
+        TradeFailure.Question => Loc.Format(RelicsStrings.TradeGameAsked, detail ?? string.Empty),
         TradeFailure.NoHandIn => RelicsStrings.TradeTextAdvanceBusy,
         TradeFailure.HandInTimedOut => RelicsStrings.TradeHandInDidntFinish,
         _ => string.Empty,

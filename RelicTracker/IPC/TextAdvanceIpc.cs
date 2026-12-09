@@ -17,7 +17,7 @@ internal static class TextAdvanceIpc
         DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
 
     // Fills and hands over the game's hand-in window; only while this plugin holds it.
-    public static bool TryTakeHandIn()
+    public static bool TryTakeHandIn(bool skipTalk = false)
     {
         if (!IsEnabled)
         {
@@ -41,6 +41,7 @@ internal static class TextAdvanceIpc
                 EnableRequestHandin = true,
                 EnableRequestFill = true,
                 EnableAutoInteract = false,
+                EnableTalkSkip = skipTalk ? true : null,
             });
             return _holding;
         }
@@ -86,6 +87,7 @@ internal static class TextAdvanceIpc
         public bool? EnableRewardPick;
         public bool? EnableRequestHandin;
         public bool? EnableRequestFill;
+        public bool? EnableTalkSkip;
         public bool? EnableAutoInteract;
     }
 }

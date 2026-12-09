@@ -890,6 +890,320 @@
           "before": []
         }
       ]
+    },
+    "Atma": {
+      "npc": 1008948,
+      "territory": 154,
+      "talks": [
+        {
+          "customTalk": 721061,
+          "script": "custom/001/CmnDefRelicWeapon020Trade_00165"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 7824,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7825,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7826,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7827,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7828,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7829,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7830,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7831,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7832,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 9251,
+          "before": []
+        }
+      ]
+    },
+    "Animus": {
+      "npc": 1008948,
+      "territory": 154,
+      "talks": [
+        {
+          "customTalk": 721062,
+          "script": "custom/001/CmnDefRelicWeapon025Trade_00166"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 7834,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7835,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7836,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7837,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7838,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7839,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7840,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7841,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7842,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 9252,
+          "before": []
+        }
+      ]
+    },
+    "Novus": {
+      "npc": 1008948,
+      "territory": 154,
+      "talks": [
+        {
+          "customTalk": 721069,
+          "script": "custom/001/CmnDefRelicWeapon030Trade_00173"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 7863,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7864,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7865,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7866,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7867,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7868,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7869,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7870,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 7871,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 9253,
+          "before": []
+        }
+      ]
+    },
+    "Nexus": {
+      "npc": 1008948,
+      "territory": 154,
+      "talks": [
+        {
+          "customTalk": 721103,
+          "script": "custom/002/CmnDefRelicWeapon040EnhanceMode_00207"
+        },
+        {
+          "customTalk": 721104,
+          "script": "custom/002/CmnDefRelicWeapon040Trade_00208"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 8649,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 8650,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 8651,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 8652,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 8653,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 8654,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 8655,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 8656,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 8657,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 9254,
+          "before": []
+        }
+      ]
+    },
+    "Zeta": {
+      "npc": 1008948,
+      "territory": 154,
+      "talks": [
+        {
+          "customTalk": 721146,
+          "script": "custom/002/CmnDefRelicWeapon060Trade_00250"
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 10054,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 10055,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 10056,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 10057,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 10058,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 10059,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 10060,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 10061,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 10062,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 10064,
+          "before": []
+        }
+      ]
     }
   }
 }

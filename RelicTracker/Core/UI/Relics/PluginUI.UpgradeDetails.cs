@@ -240,6 +240,7 @@ public sealed partial class PluginUI
             "Nexus" => ZodiacProgress.Light(From("Novus")) is { } light
                 ? Loc.Format(RelicsStrings.ZodiacLight, light, ZodiacProgress.FullLight)
                 : RelicsStrings.ZodiacNovusNotSoulglazed,
+            "Zodiac" => RelicsStrings.ZodiacRecreationManual,
             "Zeta" => ZodiacProgress.Mahatma(From("Zodiac")) is { } mahatma
                 ? mahatma.Complete ? RelicsStrings.ZodiacMahatmaComplete
                 : Loc.Format(RelicsStrings.ZodiacMahatma, mahatma.Mahatma, ZodiacProgress.MahatmaCount, mahatma.Resonance, ZodiacProgress.ResonancePerMahatma)

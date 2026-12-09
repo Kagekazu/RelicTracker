@@ -162,10 +162,15 @@ public sealed record SlotTrade(
     [property: JsonPropertyName("item")] uint Item,
     [property: JsonPropertyName("before")] List<ShopExchange> Before);
 
+public sealed record StepTalk(
+    [property: JsonPropertyName("customTalk")] uint CustomTalk,
+    [property: JsonPropertyName("script")] string Script);
+
 public sealed record StepTrade(
     [property: JsonPropertyName("npc")] uint Npc,
     [property: JsonPropertyName("territory")] uint Territory,
-    [property: JsonPropertyName("slots")] List<SlotTrade> Slots);
+    [property: JsonPropertyName("slots")] List<SlotTrade> Slots,
+    [property: JsonPropertyName("talks")] List<StepTalk>? Talks = null);
 
 public sealed class RelicCatalog
 {

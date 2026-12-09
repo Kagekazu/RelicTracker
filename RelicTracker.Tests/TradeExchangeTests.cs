@@ -82,6 +82,9 @@ public class TradeExchangeTests
         public void ReleaseHandIn() => Releases++;
         public void CloseShop() => Closes++;
         public void StopTravel() => Stops++;
+        public IReadOnlyList<string>? ListEntries => null;
+        public bool SelectListEntry(int index) => false;
+        public void AnswerYesNo(bool yes) { }
     }
 
     private TradeExchange Trade(FakeWorld world, Func<bool> received) =>

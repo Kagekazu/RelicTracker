@@ -11,7 +11,7 @@ using GameObject = FFXIVClientStructs.FFXIV.Client.Game.Object.GameObject;
 namespace RelicTracker.Runner;
 
 // AtkValue layout from IDA (AgentShop 0x140C9A930, AddonShopExchangeItem.OnRefresh 0x1412C4130, ReceiveEvent 0x1412C49F0).
-public sealed unsafe class GameTradeWorld(uint npc, uint territory) : ITradeWorld
+public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTalk = false) : ITradeWorld
 {
     private const int RowCount = 4;
     private const int ReceivedItems = 1066;
@@ -112,7 +112,65 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory) : ITradeWorl
             ? new AddonMaster.SelectYesno(addon).Text
             : null;
 
-    public bool TakeHandIn() => TextAdvanceIpc.TryTakeHandIn();
+    public IReadOnlyList<string>? ListEntries
+    {
+        get
+        {
+            if (GenericHelpers.TryGetAddonByName<AddonSelectString>("SelectString", out var select) && GenericHelpers.IsAddonReady(&select->AtkUnitBase))
+            {
+                return [.. new AddonMaster.SelectString(select).Entries.Select(entry => entry.Text)];
+            }
+
+            if (GenericHelpers.TryGetAddonByName<AddonSelectIconString>("SelectIconString", out var icons) && GenericHelpers.IsAddonReady(&icons->AtkUnitBase))
+            {
+                return [.. new AddonMaster.SelectIconString(icons).Entries.Select(entry => entry.Text)];
+            }
+
+            return null;
+        }
+    }
+
+    public bool SelectListEntry(int index)
+    {
+        if (GenericHelpers.TryGetAddonByName<AddonSelectString>("SelectString", out var select) && GenericHelpers.IsAddonReady(&select->AtkUnitBase))
+        {
+            var entries = new AddonMaster.SelectString(select).Entries;
+            if (index < entries.Length)
+            {
+                entries[index].Select();
+                return true;
+            }
+        }
+        else if (GenericHelpers.TryGetAddonByName<AddonSelectIconString>("SelectIconString", out var icons) && GenericHelpers.IsAddonReady(&icons->AtkUnitBase))
+        {
+            var entries = new AddonMaster.SelectIconString(icons).Entries;
+            if (index < entries.Length)
+            {
+                entries[index].Select();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void AnswerYesNo(bool yes)
+    {
+        if (GenericHelpers.TryGetAddonByName<AddonSelectYesno>("SelectYesno", out var addon) && GenericHelpers.IsAddonReady(&addon->AtkUnitBase))
+        {
+            var dialog = new AddonMaster.SelectYesno(addon);
+            if (yes)
+            {
+                dialog.Yes();
+            }
+            else
+            {
+                dialog.No();
+            }
+        }
+    }
+
+    public bool TakeHandIn() => TextAdvanceIpc.TryTakeHandIn(skipTalk);
 
     public void ReleaseHandIn() => TextAdvanceIpc.ReleaseHandIn();
 

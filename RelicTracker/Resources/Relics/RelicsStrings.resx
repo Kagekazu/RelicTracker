@@ -417,4 +417,22 @@ Lists anything it can't do for you.</value>
   <data name="ZodiacMahatmaComplete" xml:space="preserve">
     <value>All 12 Mahatma are complete.</value>
   </data>
+  <data name="RunnerTalkTo" xml:space="preserve">
+    <value>{0} at the NPC</value>
+  </data>
+  <data name="ZodiacFinishMahatma" xml:space="preserve">
+    <value>Finish all twelve Mahatma before the Zeta upgrade.</value>
+  </data>
+  <data name="ZodiacRecreationManual" xml:space="preserve">
+    <value>Recreating another Zodiac weapon is yours to do at Jalzahn: it turns your relic into materia with a 1.4% chance, and the relic is lost if it fails.</value>
+  </data>
+  <data name="ZodiacFinishBooks" xml:space="preserve">
+    <value>Finish your Trials of the Braves books first ({0} finished so far).</value>
+  </data>
+  <data name="TalkRelicNotListed" xml:space="preserve">
+    <value>The NPC didn't list your {0}. It may not be ready yet, still be equipped, or not be in your bags or Armoury Chest. Nothing was handed over.</value>
+  </data>
+  <data name="TalkDidntFinish" xml:space="preserve">
+    <value>The upgrade didn't finish. Check what the NPC said; nothing more was answered.</value>
+  </data>
 </root>

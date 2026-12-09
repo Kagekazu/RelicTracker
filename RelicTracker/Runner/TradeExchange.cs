@@ -19,6 +19,9 @@ public interface ITradeWorld
     void ReleaseHandIn();
     void CloseShop();
     void StopTravel();
+    IReadOnlyList<string>? ListEntries { get; }
+    bool SelectListEntry(int index);
+    void AnswerYesNo(bool yes);
 }
 
 public enum TradeFailure
