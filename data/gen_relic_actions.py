@@ -35,6 +35,11 @@ CHECKED_LINES = {"Manderville Weapons", "Resistance Weapons", "Anima Weapons", "
 TRADE_NPCS = {
     ("Lucis Tools", "Supra"): 1006972,  # Talan
     ("Lucis Tools", "Lucis"): 1006972,  # Talan
+    ("Phantom Weapons", "Penumbrae"): 1053905,  # Dodokkuli
+    ("Phantom Weapons", "Umbrae"): 1053905,
+    ("Phantom Weapons", "Obscurum"): 1053905,
+    ("Phantom Weapons", "Eclipticum"): 1053905,
+    ("Phantom Weapons", "Occultum"): 1053905,
 }
 # These quests give the weapon from their script, so it isn't in their Reward or ScriptArg columns.
 STEP_QUEST_OVERRIDES = {
@@ -155,12 +160,17 @@ def build():
     return result
 
 
+# The game opens ShopExchangeItem when Unknown3 is off or UseCurrencyType is 2 or 3 (IDA 0x141768DC0).
+def opens_item_exchange(row, columns):
+    return row[columns["Unknown3"]] != "True" or int(row[columns["UseCurrencyType"]] or 0) & 0xFE == 2
+
+
 def shop_offers():
     header, rows = load_sheet(SHEETS, "SpecialShop")
     columns = {name: index for index, name in enumerate(header)}
     offers = {}
     for row in rows:
-        if not row[0].isdigit():
+        if not row[0].isdigit() or not opens_item_exchange(row, columns):
             continue
         for slot in range(60):
             if f"Item[{slot}].Item[0]" not in columns:

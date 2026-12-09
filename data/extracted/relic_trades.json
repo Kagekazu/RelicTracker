@@ -1,0 +1,713 @@
+{
+  "Lucis Tools": {
+    "Supra": {
+      "npc": 1006972,
+      "territory": 156,
+      "slots": [
+        {
+          "shop": 1769554,
+          "item": 8436,
+          "before": []
+        },
+        {
+          "shop": 1769554,
+          "item": 8437,
+          "before": []
+        },
+        {
+          "shop": 1769554,
+          "item": 8438,
+          "before": []
+        },
+        {
+          "shop": 1769554,
+          "item": 8439,
+          "before": []
+        },
+        {
+          "shop": 1769554,
+          "item": 8440,
+          "before": []
+        },
+        {
+          "shop": 1769554,
+          "item": 8441,
+          "before": []
+        },
+        {
+          "shop": 1769554,
+          "item": 8442,
+          "before": []
+        },
+        {
+          "shop": 1769554,
+          "item": 8443,
+          "before": []
+        },
+        {
+          "shop": 1769521,
+          "item": 8444,
+          "before": [
+            {
+              "shop": 1769521,
+              "item": 8040
+            }
+          ]
+        },
+        {
+          "shop": 1769521,
+          "item": 8445,
+          "before": [
+            {
+              "shop": 1769521,
+              "item": 8041
+            }
+          ]
+        },
+        {
+          "shop": 1769521,
+          "item": 8446,
+          "before": [
+            {
+              "shop": 1769521,
+              "item": 8042
+            }
+          ]
+        }
+      ]
+    },
+    "Lucis": {
+      "npc": 1006972,
+      "territory": 156,
+      "slots": [
+        {
+          "shop": 1769555,
+          "item": 10132,
+          "before": []
+        },
+        {
+          "shop": 1769555,
+          "item": 10133,
+          "before": []
+        },
+        {
+          "shop": 1769555,
+          "item": 10134,
+          "before": []
+        },
+        {
+          "shop": 1769555,
+          "item": 10135,
+          "before": []
+        },
+        {
+          "shop": 1769555,
+          "item": 10136,
+          "before": []
+        },
+        {
+          "shop": 1769555,
+          "item": 10137,
+          "before": []
+        },
+        {
+          "shop": 1769555,
+          "item": 10138,
+          "before": []
+        },
+        {
+          "shop": 1769555,
+          "item": 10139,
+          "before": []
+        },
+        {
+          "shop": 1769551,
+          "item": 10140,
+          "before": [
+            {
+              "shop": 1769551,
+              "item": 10108
+            }
+          ]
+        },
+        {
+          "shop": 1769551,
+          "item": 10141,
+          "before": [
+            {
+              "shop": 1769551,
+              "item": 10109
+            }
+          ]
+        },
+        {
+          "shop": 1769551,
+          "item": 10142,
+          "before": [
+            {
+              "shop": 1769551,
+              "item": 10110
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "Phantom Weapons": {
+    "Penumbrae": {
+      "npc": 1053905,
+      "territory": 1278,
+      "slots": [
+        {
+          "shop": 1770926,
+          "item": 47869,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47870,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47871,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47872,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47873,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47878,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47879,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47880,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47874,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47875,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47876,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47877,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47881,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47882,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47883,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47884,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47885,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47887,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47886,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47888,
+          "before": []
+        },
+        {
+          "shop": 1770926,
+          "item": 47889,
+          "before": []
+        }
+      ]
+    },
+    "Umbrae": {
+      "npc": 1053905,
+      "territory": 1278,
+      "slots": [
+        {
+          "shop": 1770967,
+          "item": 47006,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47007,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47008,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47009,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47010,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47015,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47016,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47017,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47011,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47012,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47013,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47014,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47018,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47019,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47020,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47021,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47022,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47024,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47023,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47025,
+          "before": []
+        },
+        {
+          "shop": 1770967,
+          "item": 47026,
+          "before": []
+        }
+      ]
+    },
+    "Obscurum": {
+      "npc": 1053905,
+      "territory": 1278,
+      "slots": [
+        {
+          "shop": 1770993,
+          "item": 50032,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50033,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50034,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50035,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50036,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50041,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50042,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50043,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50037,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50038,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50039,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50040,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50044,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50045,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50046,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50047,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50048,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50050,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50049,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50051,
+          "before": []
+        },
+        {
+          "shop": 1770993,
+          "item": 50052,
+          "before": []
+        }
+      ]
+    },
+    "Eclipticum": {
+      "npc": 1053905,
+      "territory": 1278,
+      "slots": [
+        {
+          "shop": 1771014,
+          "item": 50978,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50979,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50980,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50981,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50982,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50987,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50988,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50989,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50983,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50984,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50985,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50986,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50990,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50991,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50992,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50993,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50994,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50996,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50995,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50997,
+          "before": []
+        },
+        {
+          "shop": 1771014,
+          "item": 50998,
+          "before": []
+        }
+      ]
+    },
+    "Occultum": {
+      "npc": 1053905,
+      "territory": 1278,
+      "slots": [
+        {
+          "shop": 1771015,
+          "item": 51000,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51001,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51002,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51003,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51004,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51009,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51010,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51011,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51005,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51006,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51007,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51008,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51012,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51013,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51014,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51015,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51016,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51018,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51017,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51019,
+          "before": []
+        },
+        {
+          "shop": 1771015,
+          "item": 51020,
+          "before": []
+        }
+      ]
+    }
+  }
+}

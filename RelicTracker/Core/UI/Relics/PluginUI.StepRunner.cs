@@ -49,7 +49,7 @@ public sealed partial class PluginUI
                 ? stepName == line.StepName(0)
                   || LucisToolShortcut.IsUnlocked(line, ownership, slot)
                   || LucisToolShortcut.SkippedSlots(line, ownership, config.LucisFirstJob).Contains(slot)
-                : catalog.QuestsFor(line.CollectType, stepName) is null)
+                : catalog.QuestsFor(line.CollectType, stepName) is null && catalog.TradeFor(line.CollectType, stepName) is null)
         {
             return;
         }
@@ -228,13 +228,16 @@ public sealed partial class PluginUI
         var materialsMissing = manual.Count > 0;
         List<StepAction> unlock = [];
         List<StepAction> turnIn = [];
-        if (catalog.TradeFor(line.CollectType, stepName) is { } trade && slot < trade.Slots.Count)
-        {
-            PlanTrade(line, stepName, slot, trade, turnIn, manual);
-        }
-        else if (catalog.QuestsFor(line.CollectType, stepName) is { } quests)
+        var trade = catalog.TradeFor(line.CollectType, stepName);
+        var quests = catalog.QuestsFor(line.CollectType, stepName);
+        // Phantom: a stage's one-time quest gives its first weapon; later jobs trade at the NPC.
+        if (quests is not null && (trade is null || quests.OneTime.Any(id => !IsQuestDone(id + 65536u))))
         {
             PlanUpgradeQuests(line, stepName, slot, quests, unlock, turnIn, manual);
+        }
+        else if (trade is not null && slot < trade.Slots.Count)
+        {
+            PlanTrade(line, stepName, slot, trade, turnIn, manual);
         }
 
         if (materialsMissing && turnIn.Count > 0)
