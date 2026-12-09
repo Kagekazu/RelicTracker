@@ -71,6 +71,7 @@ public sealed partial class PluginUI
 
     private void DrawPhantomWeaponPlan(RelicLine weapon, string stepName, int slot, int tier, RelicOwnership ownership)
     {
+        DrawStepRunner(weapon, stepName, slot);
         var checklist = ChecklistLines(catalog.StepChecklist(weapon.CollectType, stepName));
         if (stepName == "Occultum")
         {

@@ -1,0 +1,211 @@
+using RelicTracker.Runner;
+using Xunit;
+
+namespace RelicTracker.Tests;
+
+public class TradeExchangeTests
+{
+    private const uint Tool = 8443;
+    private long now;
+
+    private sealed class FakeWorld : ITradeWorld
+    {
+        public bool NearNpc { get; set; }
+        public bool Travelling { get; set; }
+        public string? TravelError { get; set; }
+        public bool MenuOpen { get; set; }
+        public bool ShopOpen { get; set; }
+        public uint? DialogItem { get; set; }
+        public string? QuestionText { get; set; }
+        public bool HasMenuEntry = true;
+        public bool HasRow = true;
+        public uint RowGives = Tool;
+        public bool HandInAvailable = true;
+        public int Interacts, MenuPicks, RowPicks, Confirms, Cancels, Takes, Releases, Closes, Stops;
+
+        public string? StartTravel()
+        {
+            Travelling = true;
+            return null;
+        }
+
+        public bool Interact()
+        {
+            Interacts++;
+            MenuOpen = true;
+            return true;
+        }
+
+        public bool SelectMenu(string shopName)
+        {
+            MenuPicks++;
+            if (!HasMenuEntry)
+            {
+                return false;
+            }
+
+            MenuOpen = false;
+            ShopOpen = true;
+            return true;
+        }
+
+        public bool SelectRow(uint item)
+        {
+            RowPicks++;
+            if (!HasRow)
+            {
+                return false;
+            }
+
+            DialogItem = RowGives;
+            return true;
+        }
+
+        public void ConfirmDialog()
+        {
+            Confirms++;
+            DialogItem = null;
+        }
+
+        public void CancelDialog()
+        {
+            Cancels++;
+            DialogItem = null;
+        }
+
+        public bool TakeHandIn()
+        {
+            Takes++;
+            return HandInAvailable;
+        }
+
+        public void ReleaseHandIn() => Releases++;
+        public void CloseShop() => Closes++;
+        public void StopTravel() => Stops++;
+    }
+
+    private TradeExchange Trade(FakeWorld world, Func<bool> received) =>
+        new(world, () => now, "Supra Tools (DoH)", Tool, received);
+
+    private void Run(TradeExchange trade, long ms)
+    {
+        for (long end = now + ms; now < end && !trade.Finished; now += 100)
+        {
+            trade.Update();
+        }
+    }
+
+    [Fact]
+    public void WalksTalksPicksAndHandsIn()
+    {
+        var world = new FakeWorld();
+        var received = false;
+        var trade = Trade(world, () => received);
+        trade.Start();
+
+        Run(trade, 1_000);
+        Assert.True(world.Travelling);
+        world.Travelling = false;
+        world.NearNpc = true;
+        Run(trade, 2_000);
+        Assert.Equal(1, world.Confirms);
+        Assert.Equal(1, world.Takes);
+
+        received = true;
+        Run(trade, 1_000);
+        Assert.True(trade.Finished);
+        Assert.Equal(TradeFailure.None, trade.Failure);
+        Assert.Equal(1, world.Releases);
+        Assert.Equal(1, world.Closes);
+        Assert.Equal(1, world.MenuPicks);
+        Assert.Equal(1, world.RowPicks);
+    }
+
+    [Fact]
+    public void WrongItemInTheDialogIsCancelledNeverConfirmed()
+    {
+        var world = new FakeWorld { NearNpc = true, RowGives = 9999 };
+        var trade = Trade(world, () => false);
+        trade.Start();
+
+        Run(trade, 5_000);
+
+        Assert.Equal(TradeFailure.WrongItem, trade.Failure);
+        Assert.Equal(0, world.Confirms);
+        Assert.Equal(1, world.Cancels);
+        Assert.Equal(0, world.Takes);
+    }
+
+    [Fact]
+    public void AGameQuestionDuringTheHandInStopsAndHandsTextAdvanceBack()
+    {
+        var world = new FakeWorld { NearNpc = true };
+        var trade = Trade(world, () => false);
+        trade.Start();
+        Run(trade, 1_000);
+        Assert.Equal(1, world.Confirms);
+
+        world.QuestionText = "Exchange anyway?";
+        Run(trade, 500);
+
+        Assert.Equal(TradeFailure.Question, trade.Failure);
+        Assert.Equal("Exchange anyway?", trade.Detail);
+        Assert.Equal(1, world.Releases);
+    }
+
+    [Fact]
+    public void MissingMenuEntryStopsBeforeTheShop()
+    {
+        var world = new FakeWorld { NearNpc = true, HasMenuEntry = false };
+        var trade = Trade(world, () => false);
+        trade.Start();
+
+        Run(trade, 5_000);
+
+        Assert.Equal(TradeFailure.NoMenuEntry, trade.Failure);
+        Assert.Equal(0, world.RowPicks);
+    }
+
+    [Fact]
+    public void ShopOpeningWithoutAMenuIsFine()
+    {
+        var world = new FakeWorld { NearNpc = true, ShopOpen = true };
+        var received = false;
+        var trade = Trade(world, () => received);
+        trade.Start();
+
+        Run(trade, 1_000);
+        received = true;
+        Run(trade, 500);
+
+        Assert.Equal(TradeFailure.None, trade.Failure);
+        Assert.Equal(0, world.MenuPicks);
+    }
+
+    [Fact]
+    public void NoHandInHelperCancelsTheDialog()
+    {
+        var world = new FakeWorld { NearNpc = true, HandInAvailable = false };
+        var trade = Trade(world, () => false);
+        trade.Start();
+
+        Run(trade, 2_000);
+
+        Assert.Equal(TradeFailure.NoHandIn, trade.Failure);
+        Assert.Equal(0, world.Confirms);
+        Assert.Equal(1, world.Cancels);
+    }
+
+    [Fact]
+    public void HandInThatNeverCompletesTimesOut()
+    {
+        var world = new FakeWorld { NearNpc = true };
+        var trade = Trade(world, () => false);
+        trade.Start();
+
+        Run(trade, 40_000);
+
+        Assert.Equal(TradeFailure.HandInTimedOut, trade.Failure);
+        Assert.Equal(1, world.Releases);
+    }
+}

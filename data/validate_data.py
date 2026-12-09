@@ -174,6 +174,22 @@ def main() -> int:
                 if any(not isinstance(quest, int) or quest <= 0 for quest in listed) or len(set(listed)) != len(listed):
                     fail(errors, f"relic_actions: {collect_type} / {step} {key} needs unique positive quest IDs")
 
+    lines_by_type = {line.get("collectType"): line for line in relic_lines}
+    for collect_type, steps in load_json(DATA / "relic_trades.json").items():
+        line = lines_by_type.get(collect_type)
+        for step, trade in steps.items():
+            if not line or step not in (line.get("steps") or []):
+                fail(errors, f"relic_trades: {collect_type} / {step} is not a step in relic_lines")
+                continue
+            tier = line["steps"].index(step)
+            jobs = int(line.get("jobs") or 0)
+            slots = trade.get("slots") or []
+            if not trade.get("npc") or not trade.get("territory") or len(slots) != jobs:
+                fail(errors, f"relic_trades: {collect_type} / {step} needs npc, territory and one slot per job")
+            for slot, entry in enumerate(slots):
+                if entry.get("item") != line["relicIds"][tier * jobs + slot] or not entry.get("shop"):
+                    fail(errors, f"relic_trades: {collect_type} / {step} slot {slot} doesn't give that job's relic")
+
     line_files = (("relic_lines", relic_lines), ("ultimate_weapons", ultimates))
     for label, index, line in [(name, i, item) for name, lines in line_files for i, item in enumerate(lines)]:
         expansion = line.get("expansion")

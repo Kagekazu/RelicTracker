@@ -148,6 +148,20 @@ public sealed class StepQuests
     public List<uint> MainScenario { get; set; } = [];
 }
 
+public sealed record ShopExchange(
+    [property: JsonPropertyName("shop")] uint Shop,
+    [property: JsonPropertyName("item")] uint Item);
+
+public sealed record SlotTrade(
+    [property: JsonPropertyName("shop")] uint Shop,
+    [property: JsonPropertyName("item")] uint Item,
+    [property: JsonPropertyName("before")] List<ShopExchange> Before);
+
+public sealed record StepTrade(
+    [property: JsonPropertyName("npc")] uint Npc,
+    [property: JsonPropertyName("territory")] uint Territory,
+    [property: JsonPropertyName("slots")] List<SlotTrade> Slots);
+
 public sealed class RelicCatalog
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -158,6 +172,7 @@ public sealed class RelicCatalog
     private Dictionary<string, Dictionary<string, string>> stepNotes = new(StringComparer.Ordinal);
     private Dictionary<string, Dictionary<string, string>> stepChecklists = new(StringComparer.Ordinal);
     private Dictionary<string, Dictionary<string, StepQuests>> stepQuests = new(StringComparer.Ordinal);
+    private Dictionary<string, Dictionary<string, StepTrade>> stepTrades = new(StringComparer.Ordinal);
 
     public IReadOnlyList<RelicLine> Lines { get; private set; } = [];
 
@@ -193,6 +208,8 @@ public sealed class RelicCatalog
                          ?? new(StringComparer.Ordinal);
         stepQuests = BundledData.ReadJson<Dictionary<string, Dictionary<string, StepQuests>>>("relic_actions.json", JsonOptions)
                      ?? new(StringComparer.Ordinal);
+        stepTrades = BundledData.ReadJson<Dictionary<string, Dictionary<string, StepTrade>>>("relic_trades.json", JsonOptions)
+                     ?? new(StringComparer.Ordinal);
         UltimateLines = BundledData.ReadJson<List<RelicLine>>("ultimate_weapons.json", JsonOptions) ?? [];
         ArmorLines = BundledData.ReadJson<List<ArmorLine>>("relic_armor.json", JsonOptions) ?? [];
         if (ArmorLines.Count > 0)
@@ -211,6 +228,9 @@ public sealed class RelicCatalog
 
     public StepQuests? QuestsFor(string collectType, string stepName) =>
         stepQuests.TryGetValue(collectType, out var steps) && steps.TryGetValue(stepName, out var quests) ? quests : null;
+
+    public StepTrade? TradeFor(string collectType, string stepName) =>
+        stepTrades.TryGetValue(collectType, out var steps) && steps.TryGetValue(stepName, out var trade) ? trade : null;
 
     public string? StepNote(string collectType, string stepName)
     {

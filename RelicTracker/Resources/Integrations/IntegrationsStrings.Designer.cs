@@ -183,6 +183,12 @@ namespace RelicTracker.Resources.Integrations {
             }
         }
 
+        internal static string GrandCompanySeals {
+            get {
+                return ResourceManager.GetString("GrandCompanySeals", resourceCulture);
+            }
+        }
+
         internal static string HuntSeals {
             get {
                 return ResourceManager.GetString("HuntSeals", resourceCulture);
@@ -240,6 +246,18 @@ namespace RelicTracker.Resources.Integrations {
         internal static string KnightshopperIsntReadyYetTryAgainInAMoment {
             get {
                 return ResourceManager.GetString("KnightshopperIsntReadyYetTryAgainInAMoment", resourceCulture);
+            }
+        }
+
+        internal static string MappingTheRealmDidntStartTheRoute {
+            get {
+                return ResourceManager.GetString("MappingTheRealmDidntStartTheRoute", resourceCulture);
+            }
+        }
+
+        internal static string MappingTheRealmIsntLoaded {
+            get {
+                return ResourceManager.GetString("MappingTheRealmIsntLoaded", resourceCulture);
             }
         }
 

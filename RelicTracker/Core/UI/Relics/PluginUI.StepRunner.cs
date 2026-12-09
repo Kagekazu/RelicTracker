@@ -1,6 +1,7 @@
 using Dalamud.Plugin.Services;
 using ECommons;
 using ECommons.UIHelpers.AddonMasterImplementations;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using Lumina.Excel.Sheets;
 using RelicTracker.IPC;
@@ -127,7 +128,7 @@ public sealed partial class PluginUI
         List<StepAction> crafts = [];
         List<string> manual = [];
         Dictionary<KnightshopperCurrency, List<StepItem>> purchases = [];
-        StepItem? product = null;
+        List<StepItem> products = [];
 
         foreach (var item in GetStepItems(line, stepName, slot))
         {
@@ -142,7 +143,7 @@ public sealed partial class PluginUI
             switch (item.Obtain)
             {
                 case "craft" when item.Depth == 0:
-                    product = item;
+                    products.Add(item);
                     break;
                 case "gather" when item.Resolved && GatherChillIpc.IsReady && GatherChillIpc.CanGather(itemId):
                     gathers.Add(new(
@@ -198,58 +199,75 @@ public sealed partial class PluginUI
                 () => KnightshopperIpc.CancelActive()));
         }
 
-        if (product is { } craft)
+        if (products.Count > 0)
         {
-            var artisanStep = ArtisanIpc.ArtisanStepFor(stepName, slot, GetOnCharacterItemCount);
-            var productId = craft.ItemId;
-            if (slot <= 7 && ArtisanIpc.TryGetRelicToolListId(artisanStep, slot, out _))
+            var isTools = ExpansionNames.IsTools(line.Expansion);
+            var artisanStep = isTools ? ArtisanIpc.ArtisanStepFor(stepName, slot, GetOnCharacterItemCount) : stepName;
+            var craftSlot = isTools ? slot : ArtisanIpc.AllClassesSlot;
+            uint[] productIds = [.. products.Select(item => item.ItemId)];
+            if ((!isTools || slot <= 7) && ArtisanIpc.TryGetRelicToolListId(artisanStep, craftSlot, out _))
             {
                 crafts.Add(new(
-                    Loc.Format(RelicsStrings.RunnerCraft, craft.Name),
-                    () => ArtisanIpc.TryStartRelicToolList(artisanStep, slot, out var error) ? null : error,
+                    Loc.Format(RelicsStrings.RunnerCraft, string.Join(", ", products.Select(item => item.Name))),
+                    () => ArtisanIpc.TryStartRelicToolList(artisanStep, craftSlot, out var error) ? null : error,
                     ArtisanIpc.IsBusy,
-                    () => StepItemRemaining(line, stepName, slot, productId) == 0,
+                    () => productIds.All(id => StepItemRemaining(line, stepName, slot, id) == 0),
                     () => { }));
             }
             else
             {
-                var task = Loc.Format(RelicsStrings.RunnerManualGet, $"{craft.Need - craft.Owned:N0} × {craft.Name}");
-                manual.Add(slot <= 7 && !ArtisanIpc.SupportsRelicToolLists ? Loc.Format(RelicsStrings.RunnerNeedsPlugin, task, "Artisan") : task);
+                foreach (var craft in products)
+                {
+                    var task = Loc.Format(RelicsStrings.RunnerManualGet, $"{craft.Need - craft.Owned:N0} × {craft.Name}");
+                    manual.Add((!isTools || slot <= 7) && !ArtisanIpc.SupportsRelicToolLists ? Loc.Format(RelicsStrings.RunnerNeedsPlugin, task, "Artisan") : task);
+                }
             }
         }
 
+        // Materials no plugin can get (Bozja drops) would make the turn-in stop halfway.
+        var materialsMissing = manual.Count > 0;
         List<StepAction> unlock = [];
         List<StepAction> turnIn = [];
-        if (LucisToolShortcut.Applies(line))
+        if (catalog.TradeFor(line.CollectType, stepName) is { } trade && slot < trade.Slots.Count)
         {
-            manual.Add(RelicsStrings.RunnerTradeAtTalan);
+            PlanTrade(line, stepName, slot, trade, turnIn, manual);
         }
         else if (catalog.QuestsFor(line.CollectType, stepName) is { } quests)
         {
             PlanUpgradeQuests(line, stepName, slot, quests, unlock, turnIn, manual);
         }
 
+        if (materialsMissing && turnIn.Count > 0)
+        {
+            turnIn.Clear();
+            manual.Add(RelicsStrings.RunnerTurnInAfterMaterials);
+        }
+
         return ([.. unlock, .. buys, .. gathers, .. fish, .. crafts, .. turnIn], manual);
     }
 
-    // Earlier quests come first; the one-time quest makes the first weapon of a step, later jobs use the repeatable one.
+    // Earlier quests come first; the one-time quest makes the first weapon of a step, later jobs use the repeatable ones, in order.
     private void PlanUpgradeQuests(
         RelicLine line, string stepName, int slot, StepQuests quests, List<StepAction> unlock, List<StepAction> turnIn, List<string> manual)
     {
-        var upgrade = quests.OneTime.FirstOrDefault(id => !IsQuestDone(id + 65536u));
-        if (upgrade == 0)
+        var oneTime = quests.OneTime.FirstOrDefault(id => !IsQuestDone(id + 65536u));
+        List<uint> chain = oneTime != 0 ? [oneTime] : [.. quests.Repeatable];
+        // A later quest of the chain that can already be accepted means the earlier ones are done for this weapon.
+        var ready = chain.FindLastIndex(QuestionableIpc.CanStart);
+        if (ready > 0)
         {
-            upgrade = quests.Repeatable.FirstOrDefault();
+            chain.RemoveRange(0, ready);
         }
 
-        if (upgrade == 0)
+        if (chain.Count == 0)
         {
+            manual.Add(RelicsStrings.RunnerTradeForWeapon);
             return;
         }
 
         if (!QuestionableIpc.IsReady)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerDoQuest, QuestName(upgrade)), "Questionable"));
+            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerDoQuest, QuestName(chain[0])), "Questionable"));
             return;
         }
 
@@ -259,7 +277,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        foreach (var questId in quests.Prerequisites.Where(id => id != upgrade && !IsQuestDone(id + 65536u)))
+        foreach (var questId in quests.Prerequisites.Where(id => !chain.Contains(id) && !IsQuestDone(id + 65536u)))
         {
             if (!QuestionableIpc.HasPath(questId))
             {
@@ -270,19 +288,101 @@ public sealed partial class PluginUI
             unlock.Add(QuestAction(questId, RelicsStrings.RunnerDoQuest, () => IsQuestDone(questId + 65536u)));
         }
 
-        if (!QuestionableIpc.HasPath(upgrade))
+        if (chain.FirstOrDefault(id => !QuestionableIpc.HasPath(id)) is var missing and not 0)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerQuestHasNoPath, QuestName(upgrade)));
+            manual.Add(Loc.Format(RelicsStrings.RunnerQuestHasNoPath, QuestName(missing)));
             return;
         }
 
         var tier = line.Steps.IndexOf(stepName);
-        turnIn.Add(QuestAction(upgrade, RelicsStrings.RunnerTurnInQuest, () =>
+        if (tier > 0 && slot < line.JobList.Count)
+        {
+            turnIn.Add(SwapOutWeaponAction(line.RelicId(slot, tier - 1), line.JobList[slot]));
+        }
+
+        for (var index = 0; index < chain.Count - 1; index++)
+        {
+            var next = chain[index + 1];
+            turnIn.Add(QuestAction(chain[index], RelicsStrings.RunnerTurnInQuest, () => QuestionableIpc.CanStart(next)));
+        }
+
+        turnIn.Add(QuestAction(chain[^1], RelicsStrings.RunnerTurnInQuest, () =>
         {
             InvalidateOwnershipCache();
             return GetOwnership().IsStepDoneOrManual(line, slot, tier);
         }));
     }
+
+    private void PlanTrade(RelicLine line, string stepName, int slot, StepTrade trade, List<StepAction> turnIn, List<string> manual)
+    {
+        var missing = !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : !TextAdvanceIpc.IsEnabled ? "TextAdvance" : null;
+        if (missing is not null)
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(trade.Slots[slot].Item, string.Empty)), missing));
+            return;
+        }
+
+        var tier = line.Steps.IndexOf(stepName);
+        if (tier > 0 && slot < line.JobList.Count)
+        {
+            turnIn.Add(SwapOutWeaponAction(line.RelicId(slot, tier - 1), line.JobList[slot]));
+        }
+
+        var entry = trade.Slots[slot];
+        foreach (var before in entry.Before)
+        {
+            var item = before.Item;
+            turnIn.Add(TradeAction(trade, before, () => GetOnCharacterItemCount(item) > 0));
+        }
+
+        turnIn.Add(TradeAction(trade, new(entry.Shop, entry.Item), () =>
+        {
+            InvalidateOwnershipCache();
+            return GetOwnership().IsStepDoneOrManual(line, slot, tier);
+        }));
+    }
+
+    // The runner polls IsBusy every frame, so it also drives the trade.
+    private StepAction TradeAction(StepTrade trade, ShopExchange exchange, Func<bool> isDone)
+    {
+        TradeExchange? run = null;
+        var shopName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.SpecialShop>().GetRowOrDefault(exchange.Shop)?.Name.ToString() ?? string.Empty;
+        bool received()
+        {
+            InvalidateOwnedCountCache();
+            return isDone();
+        }
+        return new(
+            Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(exchange.Item, string.Empty)),
+            () =>
+            {
+                run = new(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64, shopName, exchange.Item, received);
+                run.Start();
+                return null;
+            },
+            () =>
+            {
+                run?.Update();
+                return run is { Finished: false };
+            },
+            received,
+            () => run?.Abort(),
+            null,
+            () => run is { Failure: not TradeFailure.None } failed ? TradeFailureText(failed) : null);
+    }
+
+    private static string TradeFailureText(TradeExchange trade) => trade.Failure switch
+    {
+        TradeFailure.Travel => trade.Detail ?? RelicsStrings.TradeCouldntReachNpc,
+        TradeFailure.NoNpc => RelicsStrings.TradeNpcDidntAnswer,
+        TradeFailure.NoMenuEntry => Loc.Format(RelicsStrings.TradeNoMenuEntry, trade.Detail ?? string.Empty),
+        TradeFailure.NoShopRow => RelicsStrings.TradeItemNotInShop,
+        TradeFailure.WrongItem => RelicsStrings.TradeWrongItemCancelled,
+        TradeFailure.Question => Loc.Format(RelicsStrings.TradeGameAsked, trade.Detail ?? string.Empty),
+        TradeFailure.NoHandIn => RelicsStrings.TradeTextAdvanceBusy,
+        TradeFailure.HandInTimedOut => RelicsStrings.TradeHandInDidntFinish,
+        _ => string.Empty,
+    };
 
     // Whether a quest can be accepted is checked when it starts: the quests before it unlock it.
     private static StepAction QuestAction(uint questId, string label, Func<bool> isDone)
@@ -352,6 +452,43 @@ public sealed partial class PluginUI
 
         dialog.Yes();
         return true;
+    }
+
+    // The game can't hand over an equipped item, and the main hand can't be left empty.
+    private static StepAction SwapOutWeaponAction(uint oldWeapon, string job) => new(
+        Loc.Format(RelicsStrings.RunnerSwapOutWeapon, ItemDisplayNames.Label([oldWeapon], string.Empty)),
+        () => EquipSpareMainHand(oldWeapon, job) ? null : Loc.Format(RelicsStrings.RunnerNoSpareWeapon, GameText.Job(job)),
+        () => false,
+        () => EquippedMainHand() != oldWeapon,
+        () => { });
+
+    private static unsafe uint EquippedMainHand()
+    {
+        var manager = InventoryManager.Instance();
+        var item = manager == null ? null : manager->GetInventorySlot(InventoryType.EquippedItems, 0);
+        return item == null ? 0 : item->ItemId;
+    }
+
+    private static unsafe bool EquipSpareMainHand(uint oldWeapon, string job)
+    {
+        var manager = InventoryManager.Instance();
+        var armoury = manager == null ? null : manager->GetInventoryContainer(InventoryType.ArmoryMainHand);
+        if (armoury == null)
+        {
+            return false;
+        }
+
+        for (ushort index = 0; index < armoury->Size; index++)
+        {
+            var item = armoury->GetInventorySlot(index);
+            if (item != null && item->ItemId != 0 && item->ItemId != oldWeapon
+                && EnglishJobs.ForItem(item->ItemId).Contains(job, StringComparer.OrdinalIgnoreCase))
+            {
+                return manager->MoveItemSlot(InventoryType.ArmoryMainHand, index, InventoryType.EquippedItems, 0, true) >= 0;
+            }
+        }
+
+        return false;
     }
 
     private static string QuestName(uint questId)

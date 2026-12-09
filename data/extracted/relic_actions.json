@@ -1,4 +1,315 @@
 {
+  "Anima Weapons": {
+    "Animated": {
+      "oneTime": [],
+      "repeatable": [
+        2212
+      ],
+      "prerequisites": [
+        2211
+      ],
+      "mainScenario": [
+        1669
+      ]
+    },
+    "Awoken": {
+      "oneTime": [],
+      "repeatable": [
+        2213
+      ],
+      "prerequisites": [
+        2211
+      ],
+      "mainScenario": [
+        1669
+      ]
+    },
+    "Anima": {
+      "oneTime": [],
+      "repeatable": [
+        2214
+      ],
+      "prerequisites": [
+        2211
+      ],
+      "mainScenario": [
+        1669
+      ]
+    },
+    "Hyperconductive": {
+      "oneTime": [],
+      "repeatable": [
+        2284
+      ],
+      "prerequisites": [
+        2211
+      ],
+      "mainScenario": [
+        1669
+      ]
+    },
+    "Reconditioned": {
+      "oneTime": [],
+      "repeatable": [
+        2328
+      ],
+      "prerequisites": [
+        2211
+      ],
+      "mainScenario": [
+        1669
+      ]
+    },
+    "Sharpened": {
+      "oneTime": [],
+      "repeatable": [
+        2379
+      ],
+      "prerequisites": [
+        2211
+      ],
+      "mainScenario": [
+        1669
+      ]
+    },
+    "Complete": {
+      "oneTime": [],
+      "repeatable": [
+        2396,
+        2397
+      ],
+      "prerequisites": [
+        2211
+      ],
+      "mainScenario": [
+        1669
+      ]
+    },
+    "Lux": {
+      "oneTime": [],
+      "repeatable": [
+        2404
+      ],
+      "prerequisites": [
+        2211,
+        2398,
+        2403
+      ],
+      "mainScenario": [
+        1669
+      ]
+    }
+  },
+  "Resistance Weapons": {
+    "Resistance": {
+      "oneTime": [
+        3844
+      ],
+      "repeatable": [
+        3845
+      ],
+      "prerequisites": [
+        3003,
+        3004,
+        3089,
+        3091,
+        3092,
+        3187,
+        3188,
+        3189,
+        3834,
+        3835,
+        3836
+      ],
+      "mainScenario": [
+        2553,
+        3654
+      ]
+    },
+    "Augmented": {
+      "oneTime": [],
+      "repeatable": [
+        3970
+      ],
+      "prerequisites": [
+        3003,
+        3004,
+        3089,
+        3091,
+        3092,
+        3187,
+        3188,
+        3189,
+        3834,
+        3835,
+        3836,
+        3844,
+        3941,
+        3969
+      ],
+      "mainScenario": [
+        2553,
+        3654,
+        3682
+      ]
+    },
+    "Recollection": {
+      "oneTime": [],
+      "repeatable": [
+        3971
+      ],
+      "prerequisites": [
+        3003,
+        3004,
+        3089,
+        3091,
+        3092,
+        3187,
+        3188,
+        3189,
+        3834,
+        3835,
+        3836,
+        3844,
+        3941,
+        3969
+      ],
+      "mainScenario": [
+        2553,
+        3654,
+        3682
+      ]
+    },
+    "Law's Order": {
+      "oneTime": [],
+      "repeatable": [
+        4038
+      ],
+      "prerequisites": [
+        3003,
+        3004,
+        3089,
+        3091,
+        3092,
+        3187,
+        3188,
+        3189,
+        3834,
+        3835,
+        3836,
+        3844,
+        3941,
+        3969,
+        3942,
+        3943,
+        3944,
+        3945,
+        3946,
+        3947,
+        3948,
+        3949,
+        3950,
+        3951,
+        4025,
+        4026,
+        4037
+      ],
+      "mainScenario": [
+        2553,
+        3654,
+        3682
+      ]
+    },
+    "Augmented Law's Order": {
+      "oneTime": [],
+      "repeatable": [
+        4040
+      ],
+      "prerequisites": [
+        3003,
+        3004,
+        3089,
+        3091,
+        3092,
+        3187,
+        3188,
+        3189,
+        3834,
+        3835,
+        3836,
+        3844,
+        3941,
+        3969,
+        3942,
+        3943,
+        3944,
+        3945,
+        3946,
+        3947,
+        3948,
+        3949,
+        3950,
+        3951,
+        4025,
+        4026,
+        4037,
+        4039
+      ],
+      "mainScenario": [
+        2553,
+        3654,
+        3682
+      ]
+    },
+    "Blade's": {
+      "oneTime": [],
+      "repeatable": [
+        4101
+      ],
+      "prerequisites": [
+        3003,
+        3004,
+        3089,
+        3091,
+        3092,
+        3187,
+        3188,
+        3189,
+        3834,
+        3835,
+        3836,
+        3844,
+        3941,
+        3942,
+        3943,
+        3944,
+        3945,
+        3946,
+        3947,
+        3948,
+        3949,
+        3950,
+        3951,
+        4025,
+        4026,
+        4084,
+        3969,
+        4037,
+        4039,
+        4096,
+        4097,
+        4098,
+        4099,
+        4100
+      ],
+      "mainScenario": [
+        2553,
+        3654,
+        3682,
+        4016
+      ]
+    }
+  },
   "Manderville Weapons": {
     "Manderville": {
       "oneTime": [
@@ -248,6 +559,111 @@
         2553,
         4464,
         4522
+      ]
+    }
+  },
+  "Phantom Weapons": {
+    "Penumbrae": {
+      "oneTime": [
+        5320
+      ],
+      "repeatable": [],
+      "prerequisites": [
+        5309,
+        5310,
+        5311,
+        5319
+      ],
+      "mainScenario": [
+        4959
+      ]
+    },
+    "Umbrae": {
+      "oneTime": [
+        5382
+      ],
+      "repeatable": [],
+      "prerequisites": [
+        5309,
+        5310,
+        5311,
+        5319,
+        5320,
+        5380,
+        5381
+      ],
+      "mainScenario": [
+        4959
+      ]
+    },
+    "Obscurum": {
+      "oneTime": [
+        5456
+      ],
+      "repeatable": [],
+      "prerequisites": [
+        5309,
+        5310,
+        5311,
+        5319,
+        5320,
+        5380,
+        5381,
+        5382,
+        5454,
+        5455
+      ],
+      "mainScenario": [
+        4959
+      ]
+    },
+    "Eclipticum": {
+      "oneTime": [
+        5504
+      ],
+      "repeatable": [],
+      "prerequisites": [
+        5309,
+        5310,
+        5311,
+        5319,
+        5320,
+        5380,
+        5381,
+        5382,
+        5454,
+        5455,
+        5456,
+        5502,
+        5503
+      ],
+      "mainScenario": [
+        4959
+      ]
+    },
+    "Occultum": {
+      "oneTime": [
+        5505
+      ],
+      "repeatable": [],
+      "prerequisites": [
+        5309,
+        5310,
+        5311,
+        5319,
+        5320,
+        5380,
+        5381,
+        5382,
+        5454,
+        5455,
+        5456,
+        5502,
+        5503,
+        5504
+      ],
+      "mainScenario": [
+        4959
       ]
     }
   }

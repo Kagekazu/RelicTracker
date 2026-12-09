@@ -483,6 +483,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerNoSpareWeapon {
+            get {
+                return ResourceManager.GetString("RunnerNoSpareWeapon", resourceCulture);
+            }
+        }
+
         internal static string RunnerQuestHasNoPath {
             get {
                 return ResourceManager.GetString("RunnerQuestHasNoPath", resourceCulture);
@@ -525,15 +531,33 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerSwapOutWeapon {
+            get {
+                return ResourceManager.GetString("RunnerSwapOutWeapon", resourceCulture);
+            }
+        }
+
         internal static string RunnerSwitchJob {
             get {
                 return ResourceManager.GetString("RunnerSwitchJob", resourceCulture);
             }
         }
 
-        internal static string RunnerTradeAtTalan {
+        internal static string RunnerTradeFor {
             get {
-                return ResourceManager.GetString("RunnerTradeAtTalan", resourceCulture);
+                return ResourceManager.GetString("RunnerTradeFor", resourceCulture);
+            }
+        }
+
+        internal static string RunnerTradeForWeapon {
+            get {
+                return ResourceManager.GetString("RunnerTradeForWeapon", resourceCulture);
+            }
+        }
+
+        internal static string RunnerTurnInAfterMaterials {
+            get {
+                return ResourceManager.GetString("RunnerTurnInAfterMaterials", resourceCulture);
             }
         }
 
@@ -636,6 +660,54 @@ namespace RelicTracker.Resources.Relics {
         internal static string TipOnceLucisToolIsDoneSalvagerSellsOtherCategoryLucisToolsForGilEach {
             get {
                 return ResourceManager.GetString("TipOnceLucisToolIsDoneSalvagerSellsOtherCategoryLucisToolsForGilEach", resourceCulture);
+            }
+        }
+
+        internal static string TradeCouldntReachNpc {
+            get {
+                return ResourceManager.GetString("TradeCouldntReachNpc", resourceCulture);
+            }
+        }
+
+        internal static string TradeGameAsked {
+            get {
+                return ResourceManager.GetString("TradeGameAsked", resourceCulture);
+            }
+        }
+
+        internal static string TradeHandInDidntFinish {
+            get {
+                return ResourceManager.GetString("TradeHandInDidntFinish", resourceCulture);
+            }
+        }
+
+        internal static string TradeItemNotInShop {
+            get {
+                return ResourceManager.GetString("TradeItemNotInShop", resourceCulture);
+            }
+        }
+
+        internal static string TradeNoMenuEntry {
+            get {
+                return ResourceManager.GetString("TradeNoMenuEntry", resourceCulture);
+            }
+        }
+
+        internal static string TradeNpcDidntAnswer {
+            get {
+                return ResourceManager.GetString("TradeNpcDidntAnswer", resourceCulture);
+            }
+        }
+
+        internal static string TradeTextAdvanceBusy {
+            get {
+                return ResourceManager.GetString("TradeTextAdvanceBusy", resourceCulture);
+            }
+        }
+
+        internal static string TradeWrongItemCancelled {
+            get {
+                return ResourceManager.GetString("TradeWrongItemCancelled", resourceCulture);
             }
         }
 

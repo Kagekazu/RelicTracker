@@ -26,10 +26,21 @@ LINES = ROOT / "extracted" / "relic_lines.json"
 SHEETS = ROOT / "extracted" / "_sheets"
 QUESTS = SHEETS / "Quest.csv"
 OUT = ROOT / "extracted" / "relic_actions.json"
+TRADES_OUT = ROOT / "extracted" / "relic_trades.json"
 QUEST_ROW_BASE = 65536
 MAIN_SCENARIO_SECTIONS = {0, 1}
 # Lines whose quest matches were checked by hand; Zodiac also matches unrelated quests that show a relic.
-CHECKED_LINES = {"Manderville Weapons"}
+CHECKED_LINES = {"Manderville Weapons", "Resistance Weapons", "Anima Weapons", "Phantom Weapons"}
+# Steps finished at an NPC's exchange shop rather than through a quest.
+TRADE_NPCS = {
+    ("Lucis Tools", "Supra"): 1006972,  # Talan
+    ("Lucis Tools", "Lucis"): 1006972,  # Talan
+}
+# These quests give the weapon from their script, so it isn't in their Reward or ScriptArg columns.
+STEP_QUEST_OVERRIDES = {
+    ("Anima Weapons", "Complete"): {2396, 2397},  # Born Again Anima, then Some Assembly Required
+    ("Anima Weapons", "Lux"): {2404},  # Best Friends Forever
+}
 
 
 def load_quests():
@@ -122,12 +133,19 @@ def build():
             if tier == 0:
                 making = per_step[0] - (per_step[1] if len(per_step) > 1 else set())
             else:
-                making = per_step[tier] & per_step[tier - 1]
+                # Most upgrade quests name the weapon taken and the one given; Anima's name only the one given.
+                making = (per_step[tier] & per_step[tier - 1]) or (per_step[tier] - per_step[tier - 1])
+            making = STEP_QUEST_OVERRIDES.get((line["collectType"], name), making)
             if not making:
                 raise SystemExit(f"{line['collectType']} / {name} matched no upgrade quest")
+            chain = sorted(quest for quest in making if repeatable[quest])
+            for earlier, later in zip(chain, chain[1:]):
+                if earlier not in links[later][0]:
+                    raise SystemExit(f"{line['collectType']} / {name}: quest {later} doesn't follow {earlier}")
             order, gates = prerequisites(making, links, msq_genres)
             steps[name] = {
                 "oneTime": sorted(quest for quest in making if not repeatable[quest]),
+                # Sorted by ID is the order they're done in (a later quest needs the earlier one).
                 "repeatable": sorted(quest for quest in making if repeatable[quest]),
                 "prerequisites": order,
                 "mainScenario": gates,
@@ -137,7 +155,67 @@ def build():
     return result
 
 
+def shop_offers():
+    header, rows = load_sheet(SHEETS, "SpecialShop")
+    columns = {name: index for index, name in enumerate(header)}
+    offers = {}
+    for row in rows:
+        if not row[0].isdigit():
+            continue
+        for slot in range(60):
+            if f"Item[{slot}].Item[0]" not in columns:
+                break
+            receive = int(row[columns[f"Item[{slot}].Item[0]"]] or 0)
+            if receive:
+                costs = {int(row[columns[f"Item[{slot}].ItemCost[{index}]"]] or 0) for index in range(3)} - {0}
+                offers.setdefault(receive, []).append((int(row[0]), sorted(costs)))
+    return offers
+
+
+def npc_territory(npc):
+    header, rows = load_sheet(SHEETS, "Level")
+    columns = {name: index for index, name in enumerate(header)}
+    territories = {int(row[columns["Territory"]]) for row in rows if row[columns["Object"]] == str(npc)}
+    if len(territories) != 1:
+        raise SystemExit(f"NPC {npc} has {len(territories)} territories in Level")
+    return territories.pop()
+
+
+def npc_events(npc):
+    header, rows = load_sheet(SHEETS, "ENpcBase")
+    columns = [index for index, name in enumerate(header) if re.fullmatch(r"ENpcData\[\d+\]", name)]
+    row = next(row for row in rows if row[0] == str(npc))
+    return {int(row[index]) for index in columns if row[index] not in ("", "0")}
+
+
+def build_trades():
+    lines = {line["collectType"]: line for line in json.loads(LINES.read_text(encoding="utf-8"))}
+    offers = shop_offers()
+    result = {}
+    for (collect_type, step), npc in TRADE_NPCS.items():
+        line = lines[collect_type]
+        tier = line["steps"].index(step)
+        territory = npc_territory(npc)
+        events = npc_events(npc)
+        slots = []
+        for slot in range(line["jobs"]):
+            item = line["relicIds"][tier * line["jobs"] + slot]
+            if len(offers.get(item, [])) != 1:
+                raise SystemExit(f"{collect_type} / {step}: item {item} has {len(offers.get(item, []))} shop offers")
+            shop, costs = offers[item][0]
+            if shop not in events:
+                raise SystemExit(f"{collect_type} / {step}: NPC {npc} doesn't offer shop {shop}")
+            # A cost the same shop also sells (Talan's seals) is exchanged first.
+            before = [{"shop": shop, "item": cost} for cost in costs
+                      if any(other == shop for other, _ in offers.get(cost, []))]
+            slots.append({"shop": shop, "item": item, "before": before})
+        result.setdefault(collect_type, {})[step] = {"npc": npc, "territory": territory, "slots": slots}
+    return result
+
+
 def main():
+    trades = build_trades()
+    TRADES_OUT.write_text(json.dumps(trades, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     result = build()
     OUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUT.name}: {sum(len(steps) for steps in result.values())} steps in {len(result)} lines")

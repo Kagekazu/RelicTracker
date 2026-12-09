@@ -197,4 +197,13 @@
   <data name="QuestionableDidntStartThisQuest" xml:space="preserve">
     <value>Questionable didn't start this quest.</value>
   </data>
+  <data name="GrandCompanySeals" xml:space="preserve">
+    <value>Grand Company seals</value>
+  </data>
+  <data name="MappingTheRealmIsntLoaded" xml:space="preserve">
+    <value>MappingTheRealm isn't loaded. Enable it in /xlplugins.</value>
+  </data>
+  <data name="MappingTheRealmDidntStartTheRoute" xml:space="preserve">
+    <value>MappingTheRealm didn't start the route. Try again.</value>
+  </data>
 </root>

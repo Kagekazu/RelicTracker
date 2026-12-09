@@ -282,7 +282,7 @@
   </data>
   <data name="DoThisStepTooltip" xml:space="preserve">
     <value>Buys, gathers, fishes and crafts what this step still needs, one after another, through your helper plugins.
-It stops before the trade at Talan and lists what is left for you.</value>
+Then it trades at Talan for the tool, and lists anything it can't do for you.</value>
   </data>
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>Another step is already running. Stop it first.</value>
@@ -323,9 +323,6 @@ It stops before the trade at Talan and lists what is left for you.</value>
   <data name="RunnerManualGet" xml:space="preserve">
     <value>Get {0}</value>
   </data>
-  <data name="RunnerTradeAtTalan" xml:space="preserve">
-    <value>Trade at Talan in Mor Dhona for the tool. Knightshopper can't do this trade yet.</value>
-  </data>
   <data name="RunnerStopTooltip" xml:space="preserve">
     <value>Stops buying, gathering and fishing that Reliquary started. A running Artisan list keeps going: stop it in Artisan.</value>
   </data>
@@ -359,5 +356,44 @@ Lists anything it can't do for you.</value>
   </data>
   <data name="RunnerCouldntSwitchJob" xml:space="preserve">
     <value>The game refused the job change (in combat, a duty, or busy?).</value>
+  </data>
+  <data name="RunnerTurnInAfterMaterials" xml:space="preserve">
+    <value>Once you have these, press "Do this step" again to turn them in.</value>
+  </data>
+  <data name="RunnerTradeForWeapon" xml:space="preserve">
+    <value>Trade the materials for the weapon at the upgrade NPC. Reliquary can't do item trades yet.</value>
+  </data>
+  <data name="RunnerSwapOutWeapon" xml:space="preserve">
+    <value>Take off {0} so it can be handed in</value>
+  </data>
+  <data name="RunnerNoSpareWeapon" xml:space="preserve">
+    <value>Put another {0} weapon in your Armoury Chest: the old one can't be handed in while equipped.</value>
+  </data>
+  <data name="RunnerTradeFor" xml:space="preserve">
+    <value>Trade for {0}</value>
+  </data>
+  <data name="TradeCouldntReachNpc" xml:space="preserve">
+    <value>Couldn't reach the NPC.</value>
+  </data>
+  <data name="TradeNpcDidntAnswer" xml:space="preserve">
+    <value>The NPC didn't respond. Are you close enough and not busy?</value>
+  </data>
+  <data name="TradeNoMenuEntry" xml:space="preserve">
+    <value>The NPC's menu has no "{0}" entry.</value>
+  </data>
+  <data name="TradeItemNotInShop" xml:space="preserve">
+    <value>The shop doesn't offer this item right now (not unlocked, or the costs aren't met).</value>
+  </data>
+  <data name="TradeWrongItemCancelled" xml:space="preserve">
+    <value>The shop offered a different item, so the trade was cancelled. Nothing was handed over.</value>
+  </data>
+  <data name="TradeGameAsked" xml:space="preserve">
+    <value>The game asked: "{0}". Answer it yourself, then press "Do this step" again.</value>
+  </data>
+  <data name="TradeTextAdvanceBusy" xml:space="preserve">
+    <value>TextAdvance is controlled by another plugin, so it can't fill the hand-in window. Nothing was handed over.</value>
+  </data>
+  <data name="TradeHandInDidntFinish" xml:space="preserve">
+    <value>The hand-in didn't finish. Check the hand-in window: the items may be missing, high quality may be needed, or the old item may still be equipped.</value>
   </data>
 </root>
