@@ -1,0 +1,194 @@
+using RelicTracker.Runner;
+using Xunit;
+
+namespace RelicTracker.Tests;
+
+public class TalkTradeTests
+{
+    private const string Main = "Relic Weapon Zenith Enhancement";
+    private const string Weapon = "Curtana Zenith";
+    private long now;
+
+    private sealed class FakeNpc : ITradeWorld
+    {
+        public bool NearNpc { get; set; } = true;
+        public bool Travelling { get; set; }
+        public string? TravelError => null;
+        public bool MenuOpen => false;
+        public bool ShopOpen => false;
+        public uint? DialogItem => null;
+        public string? QuestionText { get; set; }
+        public IReadOnlyList<string>? ListEntries { get; set; }
+        public string[] MainMenu = ["Talk", Main, "Leave"];
+        public string[] Relics = [$"{Weapon} and Holy Shield Zenith.", "Nothing."];
+        public string Question = $"Have {Weapon} and Holy Shield Zenith enhanced?";
+        public bool SkipMainMenu;
+        public List<string> Picked = [];
+        public List<bool> Answers = [];
+
+        public string? StartTravel() => null;
+        public bool Interact()
+        {
+            ListEntries = SkipMainMenu ? Relics : MainMenu;
+            return true;
+        }
+
+        public bool SelectListEntry(int index)
+        {
+            var picked = ListEntries![index];
+            Picked.Add(picked);
+            if (picked == Main)
+            {
+                ListEntries = Relics;
+            }
+            else
+            {
+                ListEntries = null;
+                QuestionText = Question;
+            }
+
+            return true;
+        }
+
+        public void AnswerYesNo(bool yes)
+        {
+            Answers.Add(yes);
+            if (!LingeringQuestion)
+            {
+                QuestionText = null;
+            }
+        }
+
+        public bool SelectMenu(string shopName) => false;
+        public bool SelectRow(uint item) => false;
+        public void ConfirmDialog() { }
+        public void CancelDialog() { }
+        public bool TakeHandIn() { Holds++; return true; }
+        public void ReleaseHandIn() => Releases++;
+        public int Holds, Releases;
+        public bool LingeringQuestion;
+        public void CloseShop() { }
+        public void StopTravel() { }
+    }
+
+    private static bool Expected(string text) => text.StartsWith("Have ", StringComparison.Ordinal) && text.Contains(Weapon, StringComparison.Ordinal);
+
+    private TalkTrade Talk(FakeNpc npc, Func<bool> received, bool confirms = true) =>
+        new(npc, () => now, Main, Weapon, confirms ? Expected : null, received);
+
+    private void Run(TalkTrade trade, long ms)
+    {
+        for (long end = now + ms; now < end && !trade.Finished; now += 100)
+        {
+            trade.Update();
+        }
+    }
+
+    [Fact]
+    public void PicksTheMenuThenTheRelicAndConfirms()
+    {
+        var npc = new FakeNpc();
+        var done = false;
+        var trade = Talk(npc, () => done);
+        trade.Start();
+
+        Run(trade, 1_000);
+        Assert.Equal([Main, $"{Weapon} and Holy Shield Zenith."], npc.Picked);
+        Assert.Equal([true], npc.Answers);
+
+        done = true;
+        Run(trade, 500);
+        Assert.True(trade.Finished);
+        Assert.Equal(TradeFailure.None, trade.Failure);
+    }
+
+    [Fact]
+    public void AnUnexpectedQuestionIsLeftAloneAndStops()
+    {
+        var npc = new FakeNpc { Question = "Abandon your attempt to recreate a Zodiac Weapon?" };
+        var trade = Talk(npc, () => false);
+        trade.Start();
+
+        Run(trade, 2_000);
+
+        Assert.Equal(TradeFailure.Question, trade.Failure);
+        Assert.Empty(npc.Answers);
+        Assert.Equal(npc.Holds, npc.Releases);
+    }
+
+    [Fact]
+    public void AYesNoLingeringAfterYesIsNotAFreshQuestion()
+    {
+        var npc = new FakeNpc { LingeringQuestion = true };
+        var done = false;
+        var trade = Talk(npc, () => done);
+        trade.Start();
+
+        Run(trade, 1_000);
+        Assert.False(trade.Finished);
+        npc.QuestionText = null;
+        Run(trade, 300);
+        done = true;
+        Run(trade, 300);
+
+        Assert.Equal(TradeFailure.None, trade.Failure);
+        Assert.Equal([true], npc.Answers);
+        Assert.Equal(1, npc.Releases);
+    }
+
+    [Fact]
+    public void MissingMenuEntryStopsWithoutPickingAnything()
+    {
+        var npc = new FakeNpc { MainMenu = ["Talk", "Leave"] };
+        var trade = Talk(npc, () => false);
+        trade.Start();
+
+        Run(trade, 5_000);
+
+        Assert.Equal(TradeFailure.NoMenuEntry, trade.Failure);
+        Assert.Empty(npc.Picked);
+    }
+
+    [Fact]
+    public void MissingRelicInTheListStopsWithoutPicking()
+    {
+        var npc = new FakeNpc { Relics = ["Nothing."] };
+        var trade = Talk(npc, () => false);
+        trade.Start();
+
+        Run(trade, 5_000);
+
+        Assert.Equal(TradeFailure.NoShopRow, trade.Failure);
+        Assert.Equal([Main], npc.Picked);
+        Assert.Empty(npc.Answers);
+    }
+
+    [Fact]
+    public void SkippedMainMenuGoesStraightToTheRelic()
+    {
+        var npc = new FakeNpc { SkipMainMenu = true };
+        var done = false;
+        var trade = Talk(npc, () => done);
+        trade.Start();
+
+        Run(trade, 1_000);
+        done = true;
+        Run(trade, 500);
+
+        Assert.Equal(TradeFailure.None, trade.Failure);
+        Assert.Equal([$"{Weapon} and Holy Shield Zenith."], npc.Picked);
+    }
+
+    [Fact]
+    public void StepsWithoutAYesNoNeverAnswerOne()
+    {
+        var npc = new FakeNpc();
+        var trade = Talk(npc, () => false, confirms: false);
+        trade.Start();
+
+        Run(trade, 2_000);
+
+        Assert.Equal(TradeFailure.Question, trade.Failure);
+        Assert.Empty(npc.Answers);
+    }
+}
