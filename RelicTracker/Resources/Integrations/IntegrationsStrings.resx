@@ -206,4 +206,10 @@
   <data name="MappingTheRealmDidntStartTheRoute" xml:space="preserve">
     <value>MappingTheRealm didn't start the route. Try again.</value>
   </data>
+  <data name="BossModIsntLoaded" xml:space="preserve">
+    <value>Boss Mod isn't loaded. Enable it in /xlplugins.</value>
+  </data>
+  <data name="BossModRefusedThePreset" xml:space="preserve">
+    <value>Boss Mod didn't accept Reliquary's FATE preset.</value>
+  </data>
 </root>

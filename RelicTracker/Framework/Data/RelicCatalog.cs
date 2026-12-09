@@ -176,6 +176,7 @@ public sealed record StepTalk(
     [property: JsonPropertyName("question")] string? Question = null,
     [property: JsonPropertyName("notOptions")] List<string>? NotOptionKeys = null)
 {
+    [JsonIgnore]
     public List<string> NotOptions => NotOptionKeys ?? [];
 }
 
@@ -192,6 +193,17 @@ public sealed record StepTrade(
     [property: JsonPropertyName("menu")] ScriptMenu? Menu = null,
     [property: JsonPropertyName("jobBound")] bool JobBound = false);
 
+public sealed record FarmStep([property: JsonPropertyName("equipPrevious")] bool EquipPrevious);
+
+public sealed record FarmItem(
+    [property: JsonPropertyName("zones")] List<uint> Zones,
+    [property: JsonPropertyName("verified")] bool Verified);
+
+public sealed record FateFarming(
+    [property: JsonPropertyName("steps")] Dictionary<string, Dictionary<string, FarmStep>> Steps,
+    [property: JsonPropertyName("items")] Dictionary<uint, FarmItem> Items,
+    [property: JsonPropertyName("escortRule")] int EscortRule);
+
 public sealed class RelicCatalog
 {
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -203,6 +215,8 @@ public sealed class RelicCatalog
     private Dictionary<string, Dictionary<string, string>> stepChecklists = new(StringComparer.Ordinal);
     private Dictionary<string, Dictionary<string, StepQuests>> stepQuests = new(StringComparer.Ordinal);
     private Dictionary<string, Dictionary<string, StepTrade>> stepTrades = new(StringComparer.Ordinal);
+
+    public FateFarming? Farming { get; private set; }
 
     public IReadOnlyList<RelicLine> Lines { get; private set; } = [];
 
@@ -240,6 +254,7 @@ public sealed class RelicCatalog
                      ?? new(StringComparer.Ordinal);
         stepTrades = BundledData.ReadJson<Dictionary<string, Dictionary<string, StepTrade>>>("relic_trades.json", JsonOptions)
                      ?? new(StringComparer.Ordinal);
+        Farming = BundledData.ReadJson<FateFarming>("fate_farming.json", JsonOptions);
         UltimateLines = BundledData.ReadJson<List<RelicLine>>("ultimate_weapons.json", JsonOptions) ?? [];
         ArmorLines = BundledData.ReadJson<List<ArmorLine>>("relic_armor.json", JsonOptions) ?? [];
         if (ArmorLines.Count > 0)
@@ -258,6 +273,9 @@ public sealed class RelicCatalog
 
     public StepQuests? QuestsFor(string collectType, string stepName) =>
         stepQuests.TryGetValue(collectType, out var steps) && steps.TryGetValue(stepName, out var quests) ? quests : null;
+
+    public FarmStep? FarmFor(string collectType, string stepName) =>
+        Farming?.Steps.TryGetValue(collectType, out var steps) == true && steps.TryGetValue(stepName, out var farm) ? farm : null;
 
     public StepTrade? TradeFor(string collectType, string stepName) =>
         stepTrades.TryGetValue(collectType, out var steps) && steps.TryGetValue(stepName, out var trade) ? trade : null;

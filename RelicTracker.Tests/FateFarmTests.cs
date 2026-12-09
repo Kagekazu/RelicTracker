@@ -1,0 +1,193 @@
+using System.Numerics;
+using RelicTracker.Runner.Fates;
+using Xunit;
+
+namespace RelicTracker.Tests;
+
+public class FateFarmTests
+{
+    private long now;
+
+    private static FateInfo Fate(ushort id, float x, int level = 40, long left = 600, int progress = 0, bool escort = false) =>
+        new(id, new(x, 0, 0), 20, level, left, progress, escort);
+
+    private sealed class FakeWorld : IFateWorld
+    {
+        public uint Territory { get; set; } = 134;
+        public Vector3 PlayerPosition { get; set; }
+        public int PlayerLevel { get; set; } = 50;
+        public bool Dead { get; set; }
+        public bool BoundByDuty { get; set; }
+        public List<FateInfo> FateList = [];
+        public IReadOnlyList<FateInfo> Fates => FateList;
+        public ushort CurrentFate { get; set; }
+        public bool Travelling { get; set; }
+        public List<uint> ZoneTrips = [];
+        public List<Vector3> FateTrips = [];
+        public int Starts, Stops;
+
+        public string? TravelToZone(uint territory)
+        {
+            ZoneTrips.Add(territory);
+            Territory = territory;
+            return null;
+        }
+
+        public string? TravelToFate(uint territory, Vector3 position)
+        {
+            FateTrips.Add(position);
+            Travelling = true;
+            return null;
+        }
+
+        public void StopTravel() => Travelling = false;
+        public string? TravelError => null;
+        public string? StartFighting() { Starts++; return null; }
+        public void StopFighting() => Stops++;
+    }
+
+    private void Run(FateFarm farm, long ms)
+    {
+        for (long end = now + ms; now < end && !farm.Finished; now += 100)
+        {
+            farm.Update();
+        }
+    }
+
+    [Fact]
+    public void PicksTheNearestJoinableFate()
+    {
+        List<FateInfo> fates =
+        [
+            Fate(1, 10, escort: true),
+            Fate(2, 20, level: 60),
+            Fate(3, 30, left: 60),
+            Fate(4, 40, progress: 80),
+            Fate(5, 90),
+            Fate(6, 50),
+        ];
+
+        Assert.Equal((ushort)6, FateFarm.Pick(fates, Vector3.Zero, 50)?.Id);
+        Assert.Null(FateFarm.Pick([Fate(1, 10, escort: true)], Vector3.Zero, 50));
+    }
+
+    [Fact]
+    public void TravelsFightsAndStopsWhenTheDropIsIn()
+    {
+        var world = new FakeWorld { Territory = 1, FateList = [Fate(7, 100)] };
+        var dropped = false;
+        var farm = new FateFarm(world, () => now, [134], () => dropped);
+        farm.Start();
+
+        Run(farm, 500);
+        Assert.Equal([134u], world.ZoneTrips);
+        Assert.Single(world.FateTrips);
+
+        world.CurrentFate = 7;
+        Run(farm, 500);
+        Assert.Equal(1, world.Starts);
+
+        dropped = true;
+        Run(farm, 200);
+        Assert.True(farm.Finished);
+        Assert.Equal(FarmFailure.None, farm.Failure);
+        Assert.Equal(1, world.Stops);
+    }
+
+    [Fact]
+    public void AFinishedFateStopsTheFightAndPicksAnother()
+    {
+        var world = new FakeWorld { FateList = [Fate(7, 100)], CurrentFate = 7 };
+        var farm = new FateFarm(world, () => now, [134], () => false);
+        farm.Start();
+        Run(farm, 300);
+        Assert.Equal(1, world.Starts);
+
+        world.FateList = [Fate(8, 50)];
+        world.CurrentFate = 0;
+        Run(farm, 300);
+
+        Assert.Equal(1, world.Stops);
+        Assert.Contains(new Vector3(50, 0, 0), world.FateTrips);
+    }
+
+    [Fact]
+    public void FatesThatNeverDropTheItemMoveTheFarmToTheNextZone()
+    {
+        var world = new FakeWorld { Territory = 134 };
+        var farm = new FateFarm(world, () => now, [134, 135], () => false);
+        farm.Start();
+        for (ushort fate = 1; fate <= FateFarm.FatesPerZone; fate++)
+        {
+            world.FateList = [Fate(fate, 10)];
+            world.CurrentFate = fate;
+            Run(farm, 300);
+            world.FateList = [];
+            world.CurrentFate = 0;
+            Run(farm, 300);
+        }
+
+        Assert.Equal(135u, farm.CurrentZone);
+        Assert.Contains(135u, world.ZoneTrips);
+    }
+
+    [Fact]
+    public void AZoneThatCantBeReachedFailsAfterAFewTries()
+    {
+        var world = new StuckWorld { Territory = 1 };
+        var farm = new FateFarm(world, () => now, [134], () => false);
+        farm.Start();
+
+        Run(farm, 60_000);
+
+        Assert.Equal(FarmFailure.Travel, farm.Failure);
+        Assert.Equal(3, world.ZoneTrips.Count);
+    }
+
+    private sealed class StuckWorld : IFateWorld
+    {
+        public uint Territory { get; set; }
+        public Vector3 PlayerPosition => Vector3.Zero;
+        public int PlayerLevel => 50;
+        public bool Dead => false;
+        public bool BoundByDuty => false;
+        public IReadOnlyList<FateInfo> Fates => [];
+        public ushort CurrentFate => 0;
+        public bool Travelling => false;
+        public string? TravelError => "no route";
+        public List<uint> ZoneTrips = [];
+        public string? TravelToZone(uint territory) { ZoneTrips.Add(territory); return null; }
+        public string? TravelToFate(uint territory, Vector3 position) => null;
+        public void StopTravel() { }
+        public string? StartFighting() => null;
+        public void StopFighting() { }
+    }
+
+    [Fact]
+    public void DeathStopsTheRun()
+    {
+        var world = new FakeWorld { FateList = [Fate(7, 100)], CurrentFate = 7 };
+        var farm = new FateFarm(world, () => now, [134], () => false);
+        farm.Start();
+        Run(farm, 300);
+
+        world.Dead = true;
+        Run(farm, 200);
+
+        Assert.Equal(FarmFailure.Died, farm.Failure);
+        Assert.Equal(1, world.Stops);
+    }
+
+    [Fact]
+    public void AQuietZoneMovesOnToTheNextCandidate()
+    {
+        var world = new FakeWorld { Territory = 134 };
+        var farm = new FateFarm(world, () => now, [134, 135], () => false);
+        farm.Start();
+
+        Run(farm, 6 * 60_000);
+
+        Assert.Contains(135u, world.ZoneTrips);
+        Assert.Equal(135u, farm.CurrentZone);
+    }
+}

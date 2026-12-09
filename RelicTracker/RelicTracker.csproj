@@ -59,6 +59,15 @@
         <None Include="..\data\extracted\armor_notes.json" Link="Data\armor_notes.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
+        <None Include="..\data\extracted\relic_trades.json" Link="Data\relic_trades.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Include="..\data\extracted\fate_farming.json" Link="Data\fate_farming.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Include="..\data\bossmod_fate_preset.json" Link="Data\bossmod_fate_preset.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
         <None Include="..\data\extracted\relic_actions.json" Link="Data\relic_actions.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>

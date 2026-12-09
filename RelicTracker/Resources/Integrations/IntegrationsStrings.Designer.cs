@@ -69,6 +69,18 @@ namespace RelicTracker.Resources.Integrations {
             }
         }
 
+        internal static string BossModIsntLoaded {
+            get {
+                return ResourceManager.GetString("BossModIsntLoaded", resourceCulture);
+            }
+        }
+
+        internal static string BossModRefusedThePreset {
+            get {
+                return ResourceManager.GetString("BossModRefusedThePreset", resourceCulture);
+            }
+        }
+
         internal static string CharacterNotFoundOnFfxivCollect {
             get {
                 return ResourceManager.GetString("CharacterNotFoundOnFfxivCollect", resourceCulture);

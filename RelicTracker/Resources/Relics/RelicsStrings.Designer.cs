@@ -225,6 +225,24 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string FarmBossModRefused {
+            get {
+                return ResourceManager.GetString("FarmBossModRefused", resourceCulture);
+            }
+        }
+
+        internal static string FarmStoppedForDuty {
+            get {
+                return ResourceManager.GetString("FarmStoppedForDuty", resourceCulture);
+            }
+        }
+
+        internal static string FarmStoppedYouDied {
+            get {
+                return ResourceManager.GetString("FarmStoppedYouDied", resourceCulture);
+            }
+        }
+
         internal static string Fending {
             get {
                 return ResourceManager.GetString("Fending", resourceCulture);
@@ -447,6 +465,18 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerEquip {
+            get {
+                return ResourceManager.GetString("RunnerEquip", resourceCulture);
+            }
+        }
+
+        internal static string RunnerFarmFates {
+            get {
+                return ResourceManager.GetString("RunnerFarmFates", resourceCulture);
+            }
+        }
+
         internal static string RunnerFinishMainScenario {
             get {
                 return ResourceManager.GetString("RunnerFinishMainScenario", resourceCulture);
@@ -504,6 +534,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerQuestNotUnlocked {
             get {
                 return ResourceManager.GetString("RunnerQuestNotUnlocked", resourceCulture);
+            }
+        }
+
+        internal static string RunnerRelicMissing {
+            get {
+                return ResourceManager.GetString("RunnerRelicMissing", resourceCulture);
             }
         }
 

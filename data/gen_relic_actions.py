@@ -27,6 +27,7 @@ SHEETS = ROOT / "extracted" / "_sheets"
 QUESTS = SHEETS / "Quest.csv"
 OUT = ROOT / "extracted" / "relic_actions.json"
 TRADES_OUT = ROOT / "extracted" / "relic_trades.json"
+FATES_OUT = ROOT / "extracted" / "fate_farming.json"
 QUEST_ROW_BASE = 65536
 MAIN_SCENARIO_SECTIONS = {0, 1}
 # Lines whose quest matches were checked by hand; Zodiac also matches unrelated quests that show a relic.
@@ -298,6 +299,56 @@ def npc_events(npc):
     return {int(row[index]) for index in columns if row[index] not in ("", "0")}
 
 
+# FATE drop zones aren't in the game data; these come from the step notes and are unverified until seen in game.
+# Atma: the notes only name the region, so every overworld zone of that region is a candidate.
+ATMA_REGIONS = {
+    "La Noscea": ["Lion", "Water-bearer", "Ram", "Crab", "Fish"],
+    "Thanalan": ["Bull", "Scales", "Twins", "Scorpion"],
+    "The Black Shroud": ["Archer", "Goat", "Maiden"],
+}
+LUMINOUS_ZONES = {
+    "Wind": "The Sea of Clouds", "Fire": "Azys Lla", "Lightning": "The Churning Mists",
+    "Ice": "Coerthas Western Highlands", "Earth": "The Dravanian Forelands", "Water": "The Dravanian Hinterlands",
+}
+OVERWORLD = "1"
+ESCORT_RULE = "3"
+
+
+def overworld_zones():
+    header, rows = load_sheet(SHEETS, "TerritoryType")
+    columns = {name: index for index, name in enumerate(header)}
+    _, places = load_sheet(SHEETS, "PlaceName")
+    names = {row[0]: row[1] for row in places}
+    zones = {}
+    for row in rows:
+        if row[columns["TerritoryIntendedUse"]] == OVERWORLD:
+            zones[int(row[0])] = (names.get(row[columns["PlaceNameRegion"]], ""), names.get(row[columns["PlaceName"]], ""))
+    return zones
+
+
+def build_fates(lines):
+    zones = overworld_zones()
+    extra = json.loads((ROOT / "extracted" / "tool_extra_materials.json").read_text(encoding="utf-8"))
+    ids = {row["material"]: row["materialIds"][0] for rows in extra.values() for row in rows if row.get("materialIds")}
+    by_name = {name: zone for zone, (_, name) in zones.items()}
+    items = {}
+    for region, signs in ATMA_REGIONS.items():
+        candidates = sorted(zone for zone, (zone_region, name) in zones.items() if zone_region == region and "Pier" not in name)
+        for sign in signs:
+            items[ids[f"Atma of the {sign}"]] = {"zones": candidates, "verified": False}
+    for element, zone_name in LUMINOUS_ZONES.items():
+        items[ids[f"Luminous {element} Crystal"]] = {"zones": [by_name[zone_name]], "verified": False}
+    return {
+        "steps": {
+            "A Relic Reborn": {"Atma": {"equipPrevious": True}},
+            "Anima Weapons": {"Animated": {"equipPrevious": False}},
+        },
+        "items": {str(item): entry for item, entry in items.items()},
+        # The Fate sheet's Rule 3 rows are escorts ("Run Like a Flame", "Absolutely, Positively"); skipped when farming.
+        "escortRule": int(ESCORT_RULE),
+    }
+
+
 def custom_talks():
     header, rows = load_sheet(SHEETS, "CustomTalk")
     name = header.index("Name")
@@ -364,6 +415,8 @@ def build_trades():
 
 
 def main():
+    lines = {line["collectType"]: line for line in json.loads(LINES.read_text(encoding="utf-8"))}
+    FATES_OUT.write_text(json.dumps(build_fates(lines), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     trades = build_trades()
     TRADES_OUT.write_text(json.dumps(trades, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     result = build()

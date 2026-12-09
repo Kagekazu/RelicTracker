@@ -321,6 +321,9 @@ public sealed partial class PluginUI
         DrawIntegration(new("TextAdvance", SetupStrings.TextAdvanceFillsHandIns,
             null, true,
             IsPluginInstalled("TextAdvance"), TextAdvanceIpc.IsEnabled, TextAdvanceIpc.IsEnabled, null));
+        DrawIntegration(new("Boss Mod", SetupStrings.BossModFightsFates,
+            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "Boss Mod"), true,
+            IsPluginInstalled("BossMod"), BossModIpc.IsEnabled, BossModIpc.IsReady, null));
         DrawIntegration(new("WahTools", SetupStrings.WahToolsCatchesFish,
             Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "WahTools"), true,
             IsPluginInstalled("WahTools"), WahToolsIpc.IsEnabled, WahToolsIpc.IsReady, null));

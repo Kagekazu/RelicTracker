@@ -438,4 +438,22 @@ Lists anything it can't do for you.</value>
   <data name="RunnerDismiss" xml:space="preserve">
     <value>Dismiss</value>
   </data>
+  <data name="RunnerFarmFates" xml:space="preserve">
+    <value>Farm FATEs for {0}</value>
+  </data>
+  <data name="RunnerEquip" xml:space="preserve">
+    <value>Equip {0}</value>
+  </data>
+  <data name="RunnerRelicMissing" xml:space="preserve">
+    <value>{0} isn't in your Armoury Chest, so it can't be equipped for farming.</value>
+  </data>
+  <data name="FarmStoppedYouDied" xml:space="preserve">
+    <value>You died, so farming stopped.</value>
+  </data>
+  <data name="FarmStoppedForDuty" xml:space="preserve">
+    <value>A duty started or popped, so farming stopped.</value>
+  </data>
+  <data name="FarmBossModRefused" xml:space="preserve">
+    <value>Boss Mod didn't take Reliquary's FATE preset.</value>
+  </data>
 </root>

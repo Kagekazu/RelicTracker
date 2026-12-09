@@ -51,6 +51,12 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string BossModFightsFates {
+            get {
+                return ResourceManager.GetString("BossModFightsFates", resourceCulture);
+            }
+        }
+
         internal static string CharacterId {
             get {
                 return ResourceManager.GetString("CharacterId", resourceCulture);

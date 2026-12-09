@@ -1,0 +1,175 @@
+{
+  "steps": {
+    "A Relic Reborn": {
+      "Atma": {
+        "equipPrevious": true
+      }
+    },
+    "Anima Weapons": {
+      "Animated": {
+        "equipPrevious": false
+      }
+    }
+  },
+  "items": {
+    "7858": {
+      "zones": [
+        134,
+        135,
+        137,
+        138,
+        139,
+        180
+      ],
+      "verified": false
+    },
+    "7853": {
+      "zones": [
+        134,
+        135,
+        137,
+        138,
+        139,
+        180
+      ],
+      "verified": false
+    },
+    "7856": {
+      "zones": [
+        134,
+        135,
+        137,
+        138,
+        139,
+        180
+      ],
+      "verified": false
+    },
+    "7862": {
+      "zones": [
+        134,
+        135,
+        137,
+        138,
+        139,
+        180
+      ],
+      "verified": false
+    },
+    "7859": {
+      "zones": [
+        134,
+        135,
+        137,
+        138,
+        139,
+        180
+      ],
+      "verified": false
+    },
+    "7855": {
+      "zones": [
+        140,
+        141,
+        145,
+        146,
+        147
+      ],
+      "verified": false
+    },
+    "7861": {
+      "zones": [
+        140,
+        141,
+        145,
+        146,
+        147
+      ],
+      "verified": false
+    },
+    "7857": {
+      "zones": [
+        140,
+        141,
+        145,
+        146,
+        147
+      ],
+      "verified": false
+    },
+    "7852": {
+      "zones": [
+        140,
+        141,
+        145,
+        146,
+        147
+      ],
+      "verified": false
+    },
+    "7860": {
+      "zones": [
+        148,
+        152,
+        153,
+        154
+      ],
+      "verified": false
+    },
+    "7854": {
+      "zones": [
+        148,
+        152,
+        153,
+        154
+      ],
+      "verified": false
+    },
+    "7851": {
+      "zones": [
+        148,
+        152,
+        153,
+        154
+      ],
+      "verified": false
+    },
+    "13570": {
+      "zones": [
+        401
+      ],
+      "verified": false
+    },
+    "13571": {
+      "zones": [
+        402
+      ],
+      "verified": false
+    },
+    "13573": {
+      "zones": [
+        400
+      ],
+      "verified": false
+    },
+    "13569": {
+      "zones": [
+        397
+      ],
+      "verified": false
+    },
+    "13572": {
+      "zones": [
+        398
+      ],
+      "verified": false
+    },
+    "13574": {
+      "zones": [
+        399
+      ],
+      "verified": false
+    }
+  },
+  "escortRule": 3
+}

@@ -68,6 +68,8 @@ public sealed class Configuration : IPluginConfiguration
 
     public Dictionary<string, bool> ExpandedMaterialSections { get; set; } = new(StringComparer.Ordinal);
 
+    public Dictionary<uint, uint> FateDropZones { get; set; } = new();
+
     public int Version { get; set; } = 6;
 
     public HashSet<string> RelicStepDone { get; set; } = new(StringComparer.Ordinal);

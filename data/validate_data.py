@@ -140,6 +140,12 @@ def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
 
+    shipped = {path.name for path in bundled_data_files()}
+    for source in (ROOT / "RelicTracker").rglob("*.cs"):
+        for name in re.findall(r'ReadJson<.*?>\(\s*"([^"]+\.json)"', source.read_text(encoding="utf-8"), re.S):
+            if name not in shipped:
+                fail(errors, f"{source.name} reads {name}, which RelicTracker.csproj doesn't copy to the plugin")
+
     for path in bundled_data_files():
         if not path.exists():
             fail(errors, f"Bundled data file is missing: {path.relative_to(ROOT)}")
@@ -196,6 +202,15 @@ def main() -> int:
             for slot, entry in enumerate(slots):
                 if entry.get("item") != line["relicIds"][tier * jobs + slot] or not (entry.get("shop") or trade.get("talks")):
                     fail(errors, f"relic_trades: {collect_type} / {step} slot {slot} doesn't give that job's relic")
+
+    farming = load_json(DATA / "fate_farming.json")
+    for collect_type, steps in farming.get("steps", {}).items():
+        for step in steps:
+            if step not in steps_by_line.get(collect_type, set()):
+                fail(errors, f"fate_farming: {collect_type} / {step} is not a step in relic_lines")
+    for item, entry in farming.get("items", {}).items():
+        if not item.isdigit() or not entry.get("zones") or any(not isinstance(zone, int) or zone <= 0 for zone in entry["zones"]):
+            fail(errors, f"fate_farming: item {item} needs an id and at least one zone")
 
     line_files = (("relic_lines", relic_lines), ("ultimate_weapons", ultimates))
     for label, index, line in [(name, i, item) for name, lines in line_files for i, item in enumerate(lines)]:

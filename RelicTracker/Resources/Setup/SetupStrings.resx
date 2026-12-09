@@ -173,4 +173,7 @@
   <data name="WahToolsCatchesFish" xml:space="preserve">
     <value>"Do this step" catches the fish a step needs.</value>
   </data>
+  <data name="BossModFightsFates" xml:space="preserve">
+    <value>"Do this step" fights FATEs with it while farming Atma and Luminous crystals.</value>
+  </data>
 </root>

@@ -14,6 +14,8 @@ internal static class MappingTheRealmIpc
     private static ICallGateSubscriber<int>? _apiVersion;
     private static ICallGateSubscriber<bool>? _isPathing;
     private static ICallGateSubscriber<uint, uint, float, MovementOptions?, Task>? _pathToInteractableById;
+    private static ICallGateSubscriber<uint, System.Numerics.Vector3, MovementOptions?, Task>? _pathTo;
+    private static ICallGateSubscriber<uint, MovementOptions?, Task>? _pathToTerritory;
     private static ICallGateSubscriber<object>? _stop;
     private static long _lastBindAttemptTick;
     private static Task? _route;
@@ -43,15 +45,26 @@ internal static class MappingTheRealmIpc
         _apiVersion = null;
         _isPathing = null;
         _pathToInteractableById = null;
+        _pathTo = null;
+        _pathToTerritory = null;
         _stop = null;
         _lastBindAttemptTick = 0;
     }
 
     // Range 0 stops at the game's interaction range.
-    public static bool TryTravelTo(uint territoryId, uint dataId, out string? error)
+    public static bool TryTravelTo(uint territoryId, uint dataId, out string? error) =>
+        TryRoute(() => _pathToInteractableById!.InvokeFunc(territoryId, dataId, 0f, null), _pathToInteractableById, out error);
+
+    public static bool TryTravelToPosition(uint territoryId, System.Numerics.Vector3 position, out string? error) =>
+        TryRoute(() => _pathTo!.InvokeFunc(territoryId, position, null), _pathTo, out error);
+
+    public static bool TryTravelToTerritory(uint territoryId, out string? error) =>
+        TryRoute(() => _pathToTerritory!.InvokeFunc(territoryId, null), _pathToTerritory, out error);
+
+    private static bool TryRoute(Func<Task> start, object? gate, out string? error)
     {
         error = null;
-        if (!IsReady || _pathToInteractableById == null)
+        if (!IsReady || gate == null)
         {
             error = Resources.Integrations.IntegrationsStrings.MappingTheRealmIsntLoaded;
             return false;
@@ -59,14 +72,14 @@ internal static class MappingTheRealmIpc
 
         try
         {
-            var route = _pathToInteractableById.InvokeFunc(territoryId, dataId, 0f, null);
+            var route = start();
             route.ContinueWith(static task => _ = task.Exception, CancellationToken.None, TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
             _route = route;
             return true;
         }
         catch (Exception ex)
         {
-            Svc.Log.Warning(ex, "[Reliquary] MappingTheRealm.PathToInteractableById failed.");
+            Svc.Log.Warning(ex, "[Reliquary] MappingTheRealm route failed to start.");
             error = Resources.Integrations.IntegrationsStrings.MappingTheRealmDidntStartTheRoute;
             return false;
         }
@@ -139,6 +152,8 @@ internal static class MappingTheRealmIpc
         {
             _isPathing = Svc.PluginInterface.GetIpcSubscriber<bool>("MappingTheRealm.IsPathing");
             _pathToInteractableById = Svc.PluginInterface.GetIpcSubscriber<uint, uint, float, MovementOptions?, Task>("MappingTheRealm.PathToInteractableById");
+            _pathTo = Svc.PluginInterface.GetIpcSubscriber<uint, System.Numerics.Vector3, MovementOptions?, Task>("MappingTheRealm.PathTo");
+            _pathToTerritory = Svc.PluginInterface.GetIpcSubscriber<uint, MovementOptions?, Task>("MappingTheRealm.PathToTerritory");
             _stop = Svc.PluginInterface.GetIpcSubscriber<object>("MappingTheRealm.Stop");
             _apiVersion = Svc.PluginInterface.GetIpcSubscriber<int>("MappingTheRealm.ApiVersion");
         }

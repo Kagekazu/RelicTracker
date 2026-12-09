@@ -8,6 +8,7 @@ using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
 using RelicTracker.Runner;
+using RelicTracker.Runner.Fates;
 
 namespace RelicTracker;
 
@@ -138,6 +139,8 @@ public sealed partial class PluginUI
         List<StepAction> buys = [];
         List<StepAction> gathers = [];
         List<StepAction> fish = [];
+        List<StepAction> farms = [];
+        var farmStep = catalog.FarmFor(line.CollectType, stepName);
         List<StepAction> crafts = [];
         List<string> manual = [];
         Dictionary<KnightshopperCurrency, List<StepItem>> purchases = [];
@@ -175,6 +178,10 @@ public sealed partial class PluginUI
                         WahToolsIpc.StopOurs,
                         WahToolsIpc.ReleaseIfOurs));
                     break;
+                case "content" when farmStep is not null && catalog.Farming!.Items.TryGetValue(itemId, out var farmItem)
+                                   && BossModIpc.IsReady && MappingTheRealmIpc.IsReady:
+                    farms.Add(FarmAction(itemId, item.Name, farmItem, () => StepItemRemaining(line, stepName, slot, itemId) == 0));
+                    break;
                 case "buy" when item.Resolved && KnightshopperIpc.IsReady && KnightshopperIpc.TryParseCurrency(item.ObtainVia, out var currency):
                     if (!purchases.TryGetValue(currency, out var list))
                     {
@@ -188,6 +195,7 @@ public sealed partial class PluginUI
                     {
                         "gather" when !GatherChillIpc.IsReady => "Gather & Chill",
                         "fish" when !WahToolsIpc.IsReady => "WahTools",
+                        "content" when farmStep is not null && catalog.Farming!.Items.ContainsKey(itemId) => !BossModIpc.IsReady ? "Boss Mod" : "MappingTheRealm",
                         "buy" when !KnightshopperIpc.IsReady && KnightshopperIpc.TryParseCurrency(item.ObtainVia, out _) => "Knightshopper",
                         _ => null,
                     };
@@ -259,7 +267,12 @@ public sealed partial class PluginUI
             manual.Add(RelicsStrings.RunnerTurnInAfterMaterials);
         }
 
-        return ([.. unlock, .. buys, .. gathers, .. fish, .. crafts, .. turnIn], manual);
+        if (farms.Count > 0 && farmStep!.EquipPrevious && line.Steps.IndexOf(stepName) is var tier and > 0)
+        {
+            farms.Insert(0, EquipRelicAction(line.RelicId(slot, tier - 1)));
+        }
+
+        return ([.. unlock, .. buys, .. gathers, .. fish, .. farms, .. crafts, .. turnIn], manual);
     }
 
     // Earlier quests come first; the one-time quest makes the first weapon of a step, later jobs use the repeatable ones, in order.
@@ -653,6 +666,88 @@ public sealed partial class PluginUI
         }
 
         return pieces.Count > 0 && ScriptMatch.Matches(pieces, shown);
+    }
+
+    // Farms FATEs for one drop; the zone it finally drops in is remembered and tried first next time.
+    private StepAction FarmAction(uint itemId, string itemName, FarmItem farmItem, Func<bool> isDone)
+    {
+        FateFarm? run = null;
+        List<uint> zones = [.. farmItem.Zones];
+        if (config.FateDropZones.TryGetValue(itemId, out var learned) && zones.Remove(learned))
+        {
+            zones.Insert(0, learned);
+        }
+        else
+        {
+            // A zone known to drop a different item of the same kind can't be this one's.
+            var taken = config.FateDropZones.Where(entry => entry.Key != itemId).Select(entry => entry.Value).ToHashSet();
+            if (zones.Any(zone => !taken.Contains(zone)))
+            {
+                zones.RemoveAll(taken.Contains);
+            }
+        }
+
+        return new(
+            Loc.Format(RelicsStrings.RunnerFarmFates, itemName),
+            () =>
+            {
+                run = new(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, zones, isDone);
+                run.Start();
+                return null;
+            },
+            () =>
+            {
+                run?.Update();
+                return run is { Finished: false };
+            },
+            isDone,
+            () => run?.Abort(),
+            () =>
+            {
+                if (run is { Failure: FarmFailure.None } && isDone() && config.FateDropZones.GetValueOrDefault(itemId) != run.CurrentZone)
+                {
+                    config.FateDropZones[itemId] = run.CurrentZone;
+                    config.OnSettingChanged();
+                }
+            },
+            () => run is { Failure: not FarmFailure.None } failed ? FarmFailureText(failed) : null);
+    }
+
+    private static string FarmFailureText(FateFarm farm) => farm.Failure switch
+    {
+        FarmFailure.Died => RelicsStrings.FarmStoppedYouDied,
+        FarmFailure.Duty => RelicsStrings.FarmStoppedForDuty,
+        FarmFailure.Travel => farm.Detail ?? RelicsStrings.TradeCouldntReachNpc,
+        FarmFailure.Fighting => farm.Detail ?? RelicsStrings.FarmBossModRefused,
+        _ => string.Empty,
+    };
+
+    private static StepAction EquipRelicAction(uint weapon) => new(
+        Loc.Format(RelicsStrings.RunnerEquip, ItemDisplayNames.Resolve(weapon, string.Empty)),
+        () => EquipFromArmoury(weapon) ? null : Loc.Format(RelicsStrings.RunnerRelicMissing, ItemDisplayNames.Resolve(weapon, string.Empty)),
+        () => false,
+        () => EquippedMainHand() == weapon,
+        () => { });
+
+    private static unsafe bool EquipFromArmoury(uint weapon)
+    {
+        var manager = InventoryManager.Instance();
+        var armoury = manager == null ? null : manager->GetInventoryContainer(InventoryType.ArmoryMainHand);
+        if (armoury == null)
+        {
+            return false;
+        }
+
+        for (ushort index = 0; index < armoury->Size; index++)
+        {
+            var item = armoury->GetInventorySlot(index);
+            if (item != null && item->ItemId == weapon)
+            {
+                return manager->MoveItemSlot(InventoryType.ArmoryMainHand, index, InventoryType.EquippedItems, 0, true) == 0;
+            }
+        }
+
+        return false;
     }
 
     // The game can't hand over an equipped item, and the main hand can't be left empty.
