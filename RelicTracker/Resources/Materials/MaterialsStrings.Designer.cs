@@ -75,6 +75,12 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
+        internal static string AllOfExpansion {
+            get {
+                return ResourceManager.GetString("AllOfExpansion", resourceCulture);
+            }
+        }
+
         internal static string AllRelicsInExpansion {
             get {
                 return ResourceManager.GetString("AllRelicsInExpansion", resourceCulture);

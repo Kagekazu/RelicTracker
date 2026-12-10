@@ -132,4 +132,25 @@
   <data name="Syncing" xml:space="preserve">
     <value>同步中…</value>
   </data>
+  <data name="QuestionableRunsRelicQuests" xml:space="preserve">
+    <value>「執行此步驟」會執行遺物任務及其前置任務。</value>
+  </data>
+  <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
+    <value>「執行此步驟」會前往要兌換的 NPC 處。</value>
+  </data>
+  <data name="TextAdvanceFillsHandIns" xml:space="preserve">
+    <value>「執行此步驟」在兌換時用它填寫繳交視窗並點過 NPC 對話。</value>
+  </data>
+  <data name="WahToolsCatchesFish" xml:space="preserve">
+    <value>「執行此步驟」會釣取步驟所需的魚。</value>
+  </data>
+  <data name="BossModFightsFates" xml:space="preserve">
+    <value>「執行此步驟」在刷 Atma 與 Luminous Crystal 時用它進行危命任務戰鬥。</value>
+  </data>
+  <data name="HelpersTab" xml:space="preserve">
+    <value>輔助插件</value>
+  </data>
+  <data name="GeneralTab" xml:space="preserve">
+    <value>一般</value>
+  </data>
 </root>

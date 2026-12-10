@@ -373,4 +373,7 @@
   <data name="ItemNumber" xml:space="preserve">
     <value>아이템 {0}</value>
   </data>
+  <data name="AllOfExpansion" xml:space="preserve">
+    <value>{0}의 전체 항목</value>
+  </data>
 </root>

@@ -27,9 +27,12 @@ public sealed partial class PluginUI : Window
     private readonly FfxivCollectService ffxivCollect;
 
     private bool trackerTabVisible;
-    private enum Page { Collection, Upgrade, Ultimates, Materials, Setup }
+    private enum Page { NextUp, Collection, Upgrade, Armor, Ultimates, Materials, Setup }
     private Page page;
     private Page pageBeforeSetup;
+    private Page? drawnTab;
+
+    public RunnerWindow RunnerWindow { get; }
 
     public PluginUI(Configuration config, RelicDataService data, RelicCatalog catalog, FfxivCollectService ffxivCollect)
         : base($"Reliquary###{WindowId}")
@@ -38,6 +41,7 @@ public sealed partial class PluginUI : Window
         this.data = data;
         this.catalog = catalog;
         this.ffxivCollect = ffxivCollect;
+        RunnerWindow = new(this);
 
         SizeCondition = ImGuiCond.FirstUseEver;
         Size = new Vector2(880, 640);
@@ -67,11 +71,10 @@ public sealed partial class PluginUI : Window
 
     public override void OnClose()
     {
-        page = Page.Collection;
+        page = Page.NextUp;
         inspectedTier = null;
         armorSelection = null;
         collectionSearch = string.Empty;
-        collectionScroll = 0;
         restoreCollectionScroll = true;
         config.PersistIfDirty();
         base.OnClose();
@@ -81,21 +84,22 @@ public sealed partial class PluginUI : Window
     {
         FlushInventoryCountInvalidation();
         trackerTabVisible = false;
-        DrawPageButton(SharedStrings.AllRelics + "##all_relics", Page.Collection);
-        ImGui.SameLine();
-        DrawPageButton(SharedStrings.Ultimates + "##ultimates", Page.Ultimates);
-        ImGui.SameLine();
-        DrawPageButton(SharedStrings.Materials + "##materials", Page.Materials);
-        ImGui.Separator();
-        DrawStepRunnerBar();
+        if (page != Page.Setup)
+        {
+            DrawTabs();
+        }
 
         switch (page)
         {
-            case Page.Collection:
-                DrawCollection();
+            case Page.NextUp:
+                DrawNextUpTab();
                 break;
+            case Page.Collection:
             case Page.Upgrade:
-                DrawRelicTab();
+                DrawRelicsTab(armorTab: false);
+                break;
+            case Page.Armor:
+                DrawRelicsTab(armorTab: true);
                 break;
             case Page.Ultimates:
                 DrawUltimatesTab();
@@ -116,18 +120,45 @@ public sealed partial class PluginUI : Window
             AllowPinning || AllowClickthrough);
     }
 
-    private void DrawPageButton(string label, Page destination)
+    // `page` is the source of truth; a page change from code (context menu, links) selects its tab.
+    private void DrawTabs()
     {
-        bool active = page == destination || (page == Page.Upgrade && destination == Page.Collection);
-        using var color = ImRaii.PushColor(ImGuiCol.Button, ImGui.GetStyle().Colors[(int)ImGuiCol.HeaderActive], active);
-        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 0f);
-        bool clicked = ImGui.Button(label);
-        ImGui.PopStyleVar();
-        if (clicked)
+        var group = page == Page.Upgrade ? Page.Collection : page;
+        var forced = drawnTab != group;
+        if (!ImGui.BeginTabBar("##reliquary_tabs"))
         {
-            restoreCollectionScroll = destination == Page.Collection && page != Page.Collection;
+            return;
+        }
+
+        DrawTab(SharedStrings.NextUp + "###tab_next_up", Page.NextUp, group, forced);
+        DrawTab(SharedStrings.Relics + "###tab_relics", Page.Collection, group, forced);
+        DrawTab(SharedStrings.Armor + "###tab_armor", Page.Armor, group, forced);
+        DrawTab(SharedStrings.Materials + "###tab_materials", Page.Materials, group, forced);
+        DrawTab(SharedStrings.Ultimates + "###tab_ultimates", Page.Ultimates, group, forced);
+        if (stepRunner.Key is not null && !RunnerWindow.IsOpen
+            && ImGui.TabItemButton((stepRunner.IsRunning ? SharedStrings.RunnerRunning : SharedStrings.RunnerResult) + "###tab_runner", ImGuiTabItemFlags.Trailing))
+        {
+            RunnerWindow.IsOpen = true;
+        }
+
+        ImGui.EndTabBar();
+        drawnTab = page == Page.Upgrade ? Page.Collection : page;
+    }
+
+    private void DrawTab(string label, Page destination, Page group, bool forced)
+    {
+        var flags = forced && group == destination ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None;
+        if (!ImGui.BeginTabItem(label, flags))
+        {
+            return;
+        }
+
+        if (!forced && group != destination)
+        {
             page = destination;
         }
+
+        ImGui.EndTabItem();
     }
 
     public void OpenSetup()
@@ -145,7 +176,6 @@ public sealed partial class PluginUI : Window
         if (page == Page.Setup)
         {
             page = pageBeforeSetup;
-            restoreCollectionScroll = page == Page.Collection;
             return;
         }
 

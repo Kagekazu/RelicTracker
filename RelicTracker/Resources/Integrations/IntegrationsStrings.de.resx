@@ -147,4 +147,40 @@
   <data name="CouldNotReachFfxivCollectMogVaultProgressStillWorks" xml:space="preserve">
     <value>FFXIV Collect konnte nicht erreicht werden. Der Inventarfortschritt aus MogVault funktioniert weiterhin.</value>
   </data>
+  <data name="WahToolsIsntLoaded" xml:space="preserve">
+    <value>WahTools ist nicht geladen. Aktiviere es in /xlplugins.</value>
+  </data>
+  <data name="WahToolsIsAlreadyBusy" xml:space="preserve">
+    <value>WahTools ist bereits beschäftigt.</value>
+  </data>
+  <data name="WahToolsDidntAcceptThisFish" xml:space="preserve">
+    <value>WahTools hat diesen Fisch nicht angenommen.</value>
+  </data>
+  <data name="WahToolsDidntStartFishingTryAgain" xml:space="preserve">
+    <value>WahTools hat nicht mit dem Angeln begonnen. Versuch es erneut.</value>
+  </data>
+  <data name="QuestionableIsntLoaded" xml:space="preserve">
+    <value>Questionable ist nicht geladen. Aktiviere es in /xlplugins.</value>
+  </data>
+  <data name="QuestionableIsAlreadyRunning" xml:space="preserve">
+    <value>Questionable führt bereits etwas anderes aus.</value>
+  </data>
+  <data name="QuestionableDidntStartThisQuest" xml:space="preserve">
+    <value>Questionable hat diesen Auftrag nicht gestartet.</value>
+  </data>
+  <data name="GrandCompanySeals" xml:space="preserve">
+    <value>Staatstaler</value>
+  </data>
+  <data name="MappingTheRealmIsntLoaded" xml:space="preserve">
+    <value>MappingTheRealm ist nicht geladen. Aktiviere es in /xlplugins.</value>
+  </data>
+  <data name="MappingTheRealmDidntStartTheRoute" xml:space="preserve">
+    <value>MappingTheRealm hat die Route nicht gestartet. Versuch es erneut.</value>
+  </data>
+  <data name="BossModIsntLoaded" xml:space="preserve">
+    <value>Boss Mod ist nicht geladen. Aktiviere es in /xlplugins.</value>
+  </data>
+  <data name="BossModRefusedThePreset" xml:space="preserve">
+    <value>Boss Mod hat Reliquarys FATE-Voreinstellung nicht angenommen.</value>
+  </data>
 </root>

@@ -373,4 +373,7 @@ Still short {0:N0} → {1:N0} {2}</value>
   <data name="ItemNumber" xml:space="preserve">
     <value>Item {0}</value>
   </data>
+  <data name="AllOfExpansion" xml:space="preserve">
+    <value>Everything in {0}</value>
+  </data>
 </root>

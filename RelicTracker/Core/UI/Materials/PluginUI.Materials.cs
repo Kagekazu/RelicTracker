@@ -19,56 +19,33 @@ public sealed partial class PluginUI
     {
         trackerTabVisible = true;
         RefreshCollectIfStale();
-
-        ImGui.TextColored(HeaderColor, MaterialsStrings.Materials);
-        float controlWidth = Math.Min(208, (ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2);
-        ImGui.SetNextItemWidth(controlWidth);
-        using (var expansionPicker = ImRaii.Combo("##MaterialExpansion", GameText.Expansion(config.SelectedExpansionId)))
-        {
-            if (expansionPicker)
-            {
-                foreach (var expansion in data.Manifest.Expansions)
-                {
-                    if (ImGui.Selectable(GameText.Expansion(expansion) + "##" + expansion, expansion == config.SelectedExpansionId))
-                    {
-                        config.SelectedExpansionId = expansion;
-                        config.TrackerLineFilter = string.Empty;
-                        config.OnSettingChanged();
-                    }
-                }
-            }
-        }
-
-        string[] scopes = [.. catalog.LinesFor(config.SelectedExpansionId).Select(line => line.CollectType),
-            .. catalog.ArmorLinesFor(config.SelectedExpansionId).Select(armor => armor.LineName)];
-        if (config.TrackerLineFilter.Length > 0 && !scopes.Contains(config.TrackerLineFilter, StringComparer.Ordinal))
+        if (config.TrackerLineFilter.Length > 0
+            && !catalog.LinesFor(config.SelectedExpansionId).Any(line => line.CollectType == config.TrackerLineFilter)
+            && !catalog.ArmorLinesFor(config.SelectedExpansionId).Any(armor => armor.LineName == config.TrackerLineFilter))
         {
             config.TrackerLineFilter = string.Empty;
         }
 
-        ImGui.SameLine();
-        ImGui.SetNextItemWidth(controlWidth);
-        using (var scopePicker = ImRaii.Combo("##MaterialScope",
-            config.TrackerLineFilter.Length == 0 ? MaterialsStrings.AllRelicsInExpansion : GameText.Name(config.TrackerLineFilter)))
+        var listWidth = Math.Min(ImGui.GetFontSize() * 17f, ImGui.GetContentRegionAvail().X * 0.38f);
+        using (var list = ImRaii.Child("##material_scopes", new(listWidth, -1), true))
         {
-            if (scopePicker)
+            if (list)
             {
-                if (ImGui.Selectable(MaterialsStrings.AllRelicsInExpansion, config.TrackerLineFilter.Length == 0))
-                {
-                    config.TrackerLineFilter = string.Empty;
-                    config.OnSettingChanged();
-                }
-                foreach (var scope in scopes)
-                {
-                    if (ImGui.Selectable(GameText.Name(scope) + "##" + scope, scope == config.TrackerLineFilter))
-                    {
-                        config.TrackerLineFilter = scope;
-                        config.OnSettingChanged();
-                    }
-                }
+                DrawMaterialScopes();
             }
         }
 
+        ImGui.SameLine();
+        using var detail = ImRaii.Child("##material_detail", new(0, -1), false);
+        if (!detail)
+        {
+            return;
+        }
+
+        ImGui.TextColored(HeaderColor, config.TrackerLineFilter.Length == 0
+            ? Loc.Format(MaterialsStrings.AllOfExpansion, GameText.Expansion(config.SelectedExpansionId))
+            : GameText.Name(config.TrackerLineFilter));
+        float controlWidth = Math.Min(208, (ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2);
         ImGui.SetNextItemWidth(controlWidth);
         ImGui.InputTextWithHint("##MaterialSearch", MaterialsStrings.FindAMaterial, ref materialFilter, 128);
         ImGui.SameLine();
@@ -87,6 +64,41 @@ public sealed partial class PluginUI
         EndStickyHeader();
 
         DrawMaterialsPlan(config.SelectedExpansionId);
+    }
+
+    // Same list as the Relics and Armor tabs: an expansion as a whole, or one line in it.
+    private void DrawMaterialScopes()
+    {
+        foreach (var expansion in data.Manifest.Expansions)
+        {
+            string[] scopes = [.. catalog.LinesFor(expansion).Select(line => line.CollectType),
+                .. catalog.ArmorLinesFor(expansion).Select(armor => armor.LineName)];
+            if (scopes.Length == 0)
+            {
+                continue;
+            }
+
+            using var id = ImRaii.PushId(expansion);
+            ImGui.Spacing();
+            ImGui.TextColored(HeaderColor, GameText.Expansion(expansion));
+            var isExpansion = config.SelectedExpansionId == expansion;
+            if (ImGui.Selectable(MaterialsStrings.AllRelicsInExpansion + "##all", isExpansion && config.TrackerLineFilter.Length == 0))
+            {
+                config.SelectedExpansionId = expansion;
+                config.TrackerLineFilter = string.Empty;
+                config.OnSettingChanged();
+            }
+
+            foreach (var scope in scopes)
+            {
+                if (ImGui.Selectable(GameText.Name(scope) + "##" + scope, isExpansion && config.TrackerLineFilter == scope))
+                {
+                    config.SelectedExpansionId = expansion;
+                    config.TrackerLineFilter = scope;
+                    config.OnSettingChanged();
+                }
+            }
+        }
     }
 
     private IReadOnlyList<RelicLineStatus> TrackerStatuses(string expansionId, string? lineFilter) =>

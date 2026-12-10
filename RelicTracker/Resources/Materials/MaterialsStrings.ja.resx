@@ -373,4 +373,7 @@
   <data name="ItemNumber" xml:space="preserve">
     <value>アイテム{0}</value>
   </data>
+  <data name="AllOfExpansion" xml:space="preserve">
+    <value>{0}のすべて</value>
+  </data>
 </root>

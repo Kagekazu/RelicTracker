@@ -375,9 +375,69 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string NextUpEmpty {
+            get {
+                return ResourceManager.GetString("NextUpEmpty", resourceCulture);
+            }
+        }
+
         internal static string NextUpgrade {
             get {
                 return ResourceManager.GetString("NextUpgrade", resourceCulture);
+            }
+        }
+
+        internal static string NextUpHide {
+            get {
+                return ResourceManager.GetString("NextUpHide", resourceCulture);
+            }
+        }
+
+        internal static string NextUpNeedsYou {
+            get {
+                return ResourceManager.GetString("NextUpNeedsYou", resourceCulture);
+            }
+        }
+
+        internal static string NextUpNext {
+            get {
+                return ResourceManager.GetString("NextUpNext", resourceCulture);
+            }
+        }
+
+        internal static string NextUpNothingToRun {
+            get {
+                return ResourceManager.GetString("NextUpNothingToRun", resourceCulture);
+            }
+        }
+
+        internal static string NextUpOpen {
+            get {
+                return ResourceManager.GetString("NextUpOpen", resourceCulture);
+            }
+        }
+
+        internal static string NextUpPin {
+            get {
+                return ResourceManager.GetString("NextUpPin", resourceCulture);
+            }
+        }
+
+        internal static string NextUpPinTooltip {
+            get {
+                return ResourceManager.GetString("NextUpPinTooltip", resourceCulture);
+            }
+        }
+
+        internal static string NextUpStage {
+            get {
+                return ResourceManager.GetString("NextUpStage", resourceCulture);
+            }
+        }
+
+        internal static string NextUpUnpin {
+            get {
+                return ResourceManager.GetString("NextUpUnpin", resourceCulture);
             }
         }
 
@@ -426,6 +486,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string OwningTheseCreditsTheirTurnInMaterialsBelowForOneUpgrade {
             get {
                 return ResourceManager.GetString("OwningTheseCreditsTheirTurnInMaterialsBelowForOneUpgrade", resourceCulture);
+            }
+        }
+
+        internal static string PickARelicOnTheLeft {
+            get {
+                return ResourceManager.GetString("PickARelicOnTheLeft", resourceCulture);
             }
         }
 
@@ -528,6 +594,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerGather {
             get {
                 return ResourceManager.GetString("RunnerGather", resourceCulture);
+            }
+        }
+
+        internal static string RunnerIdle {
+            get {
+                return ResourceManager.GetString("RunnerIdle", resourceCulture);
             }
         }
 

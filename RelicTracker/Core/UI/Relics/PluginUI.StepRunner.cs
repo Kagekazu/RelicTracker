@@ -77,34 +77,39 @@ public sealed partial class PluginUI
                 }
 
                 stepRunnerTitle = Loc.Format(RelicsStrings.ChainPreparing, title);
-                stepRunner.Start($"{line.CollectType}|prepare|{slot}", actions, manual);
+                StartRun($"{line.CollectType}|prepare|{slot}", actions, manual);
                 break;
             default:
                 chainLine = null;
                 if (move != ChainMove.Failed)
                 {
                     stepRunnerTitle = move == ChainMove.Finished ? Loc.Format(RelicsStrings.ChainFinished, title) : Loc.Format(RelicsStrings.ChainBlocked, title);
-                    stepRunner.Start($"{line.CollectType}|chain|{slot}", [], [.. chainManual]);
+                    StartRun($"{line.CollectType}|chain|{slot}", [], [.. chainManual]);
                 }
 
                 break;
         }
     }
 
-    private void DrawStepRunnerBar()
+    private void StartRun(string key, IEnumerable<StepAction> actions, IReadOnlyList<string> manual)
+    {
+        stepRunner.Start(key, actions, manual);
+        RunnerWindow.IsOpen = true;
+    }
+
+    public void DrawRunnerWindow()
     {
         if (stepRunner.Key is null)
         {
+            ImGui.TextColored(MutedColor, RelicsStrings.RunnerIdle);
             return;
         }
 
         ImGui.TextColored(HeaderColor, stepRunnerTitle);
-        ImGui.SameLine();
         if (stepRunner.IsRunning)
         {
             ImGui.TextUnformatted(Loc.Format(RelicsStrings.RunnerWorking, stepRunner.CurrentLabel ?? string.Empty));
-            ImGui.SameLine();
-            if (ImGui.SmallButton(RelicsStrings.RunnerStop + "##runner_stop"))
+            if (ImGui.Button(RelicsStrings.RunnerStop + "##runner_stop"))
             {
                 chainLine = null;
                 stepRunner.Stop();
@@ -114,19 +119,26 @@ public sealed partial class PluginUI
             {
                 ImGui.SetTooltip(RelicsStrings.RunnerStopTooltip);
             }
+
+            return;
         }
-        else
+
+        DrawStepRunnerResult();
+        ImGui.Spacing();
+        if (ImGui.Button(RelicsStrings.RunnerDismiss + "##runner_dismiss"))
         {
-            if (ImGui.SmallButton(RelicsStrings.RunnerDismiss + "##runner_dismiss"))
-            {
-                StopStepRunner();
-                return;
-            }
-
-            DrawStepRunnerResult();
+            StopStepRunner();
+            RunnerWindow.IsOpen = false;
         }
+    }
 
-        ImGui.Separator();
+    // Closing the window while a run is going only hides it; the tab bar's marker brings it back.
+    public void OnRunnerWindowClosed()
+    {
+        if (!stepRunner.IsRunning && chainLine is null)
+        {
+            StopStepRunner();
+        }
     }
 
     private void DrawStepRunner(RelicLine line, string stepName, int slot)
@@ -206,7 +218,7 @@ public sealed partial class PluginUI
         }
 
         stepRunnerTitle = title;
-        stepRunner.Start($"{line.CollectType}|{stepName}|{slot}", actions, manual);
+        StartRun($"{line.CollectType}|{stepName}|{slot}", actions, manual);
     }
 
     private void DrawStepRunnerResult()

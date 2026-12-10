@@ -135,6 +135,18 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string GeneralTab {
+            get {
+                return ResourceManager.GetString("GeneralTab", resourceCulture);
+            }
+        }
+
+        internal static string HelpersTab {
+            get {
+                return ResourceManager.GetString("HelpersTab", resourceCulture);
+            }
+        }
+
         internal static string HidePhyseosEurekaWeapons {
             get {
                 return ResourceManager.GetString("HidePhyseosEurekaWeapons", resourceCulture);

@@ -176,4 +176,10 @@
   <data name="BossModFightsFates" xml:space="preserve">
     <value>"Do this step" fights FATEs with it while farming Atma and Luminous crystals.</value>
   </data>
+  <data name="HelpersTab" xml:space="preserve">
+    <value>Helpers</value>
+  </data>
+  <data name="GeneralTab" xml:space="preserve">
+    <value>General</value>
+  </data>
 </root>

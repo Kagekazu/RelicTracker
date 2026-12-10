@@ -10,29 +10,44 @@ namespace RelicTracker;
 public sealed partial class PluginUI
 {
     private string collectionSearch = string.Empty;
-    private float collectionScroll;
     private bool restoreCollectionScroll;
 
-    private void DrawCollection()
+    private void DrawRelicsTab(bool armorTab)
     {
         if (DrawCatalogLoadError())
         {
             return;
         }
 
+        var listWidth = Math.Min(ImGui.GetFontSize() * 17f, ImGui.GetContentRegionAvail().X * 0.38f);
+        using (var list = ImRaii.Child("##relic_list", new(listWidth, -1), true))
+        {
+            if (list)
+            {
+                DrawCollection(armorTab);
+            }
+        }
+
+        ImGui.SameLine();
+        using var detail = ImRaii.Child("##relic_detail", new(0, -1), false);
+        if (detail)
+        {
+            DrawRelicTab(armorTab);
+        }
+    }
+
+    private void DrawCollection(bool armorTab)
+    {
+
         RefreshCollectIfStale();
         var ownership = GetOwnership();
         var statuses = GetStatuses();
         string query = collectionSearch.Trim();
 
-        ImGui.TextColored(HeaderColor, OverviewStrings.AllRelics);
-        ImGui.SameLine();
-        ImGui.TextColored(MutedColor, Loc.Format(OverviewStrings.SeriesCount, statuses.Count + catalog.Expansions.Sum(id => catalog.ArmorLinesFor(id).Count())));
-        ImGui.SetNextItemWidth(Math.Min(340, ImGui.GetContentRegionAvail().X));
+        ImGui.SetNextItemWidth(-1);
         if (ImGui.InputTextWithHint("##CollectionSearch", OverviewStrings.SearchRelicsExpansionsOrJobs, ref collectionSearch, 128))
         {
             query = collectionSearch.Trim();
-            collectionScroll = 0;
             restoreCollectionScroll = true;
         }
 
@@ -41,7 +56,7 @@ public sealed partial class PluginUI
             ImGui.TextWrapped(OverviewStrings.MogVaultIsOffShowingSavedProgress);
         }
 
-        using var scroll = ImRaii.Child("##CollectionScroll", new(0, -1), false);
+        using var scroll = ImRaii.Child(armorTab ? "##ArmorScroll" : "##CollectionScroll", new(0, -1), false);
         if (!scroll)
         {
             return;
@@ -49,12 +64,8 @@ public sealed partial class PluginUI
 
         if (restoreCollectionScroll)
         {
-            ImGui.SetScrollY(collectionScroll);
+            ImGui.SetScrollY(0);
             restoreCollectionScroll = false;
-        }
-        else
-        {
-            collectionScroll = ImGui.GetScrollY();
         }
 
         bool anyMatch = false;
@@ -62,11 +73,11 @@ public sealed partial class PluginUI
         {
             var title = GameText.Expansion(expansion);
             bool wholeExpansion = Matches(title, query) || Matches(ExpansionNames.LongName(expansion), query) || Matches(expansion, query);
-            var lines = statuses.Where(status => status.Line.Expansion == expansion
+            var lines = statuses.Where(status => !armorTab && status.Line.Expansion == expansion
                 && (wholeExpansion || Matches(status.Line.CollectType, query)
                     || status.Line.JobList.Any(job => Matches(job, query)))).ToArray();
-            var armors = catalog.ArmorLinesFor(expansion).Where(armor => wholeExpansion
-                || Matches(armor.LineName, query) || armor.Sets.Any(set => Matches(set.Name, query))).ToArray();
+            var armors = catalog.ArmorLinesFor(expansion).Where(armor => armorTab && (wholeExpansion
+                || Matches(armor.LineName, query) || armor.Sets.Any(set => Matches(set.Name, query)))).ToArray();
 
             if (lines.Length == 0 && armors.Length == 0)
             {
@@ -108,31 +119,26 @@ public sealed partial class PluginUI
     private void DrawCollectionEntry(string expansion, string name, string kind, uint itemId, int done, int total, float progress)
     {
         using var id = ImRaii.PushId($"{expansion}/{name}/{kind}");
-        float rowWidth = Math.Min(ImGui.GetContentRegionAvail().X, ImGui.GetFontSize() * 34f);
-        using var row = ImRaii.Table("##Series", 3, ImGuiTableFlags.SizingStretchProp, new Vector2(rowWidth, 0));
-        if (!row)
-        {
-            return;
-        }
-
-        float height = ImGui.GetTextLineHeightWithSpacing() * 1.6f;
-        ImGui.TableSetupColumn(OverviewStrings.Icon, ImGuiTableColumnFlags.WidthFixed, height);
-        ImGui.TableSetupColumn(OverviewStrings.Series, ImGuiTableColumnFlags.WidthStretch, 2);
-        ImGui.TableSetupColumn(OverviewStrings.Progress, ImGuiTableColumnFlags.WidthStretch, 1);
-        ImGui.TableNextRow();
-        ImGui.TableNextColumn();
-        DrawSeriesIcon(itemId, height);
-
-        ImGui.TableNextColumn();
-        if (ImGui.Selectable($"{GameText.Name(name)}##Open", false, ImGuiSelectableFlags.None, new Vector2(0, height)))
+        var size = ImGui.GetFrameHeight();
+        DrawSeriesIcon(itemId, size);
+        ImGui.SameLine();
+        var selected = config.DetailExpansionId == expansion && config.DetailCollectType == name;
+        var count = $"{done}/{total}";
+        var right = ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize(count).X;
+        if (ImGui.Selectable($"{GameText.Name(name)}##Open", selected, ImGuiSelectableFlags.None, new Vector2(0, size)))
         {
             OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, expansion, name));
         }
 
-        ImGui.TableNextColumn();
-        ImGui.TextColored(done == total && total > 0 ? GoodColor : MutedColor, Loc.Format(OverviewStrings.ProgressCountAndKind, done, total, kind));
+        if (ImGui.IsItemHovered())
+        {
+            ImGui.SetTooltip(Loc.Format(OverviewStrings.ProgressCountAndKind, done, total, kind));
+        }
+
+        ImGui.SameLine(right);
+        ImGui.TextColored(done == total && total > 0 ? GoodColor : MutedColor, count);
         using var fill = ImRaii.PushColor(ImGuiCol.PlotHistogram, progress >= 1f ? GoodColor : ProgressColor);
-        ImGui.ProgressBar(Math.Clamp(progress, 0f, 1f), new Vector2(-1, ImGui.GetTextLineHeight() * 0.35f), string.Empty);
+        ImGui.ProgressBar(Math.Clamp(progress, 0f, 1f), new Vector2(-1, ImGui.GetTextLineHeight() * 0.2f), string.Empty);
     }
 
     private static void DrawSeriesIcon(uint itemId, float size)

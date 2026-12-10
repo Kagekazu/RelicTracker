@@ -162,4 +162,25 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   <data name="Syncing" xml:space="preserve">
     <value>Synchronisation…</value>
   </data>
+  <data name="QuestionableRunsRelicQuests" xml:space="preserve">
+    <value>« Faire cette étape » effectue les quêtes de relique et les quêtes qui les précèdent.</value>
+  </data>
+  <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
+    <value>« Faire cette étape » se rend auprès des PNJ avec lesquels il échange.</value>
+  </data>
+  <data name="TextAdvanceFillsHandIns" xml:space="preserve">
+    <value>« Faire cette étape » s'en sert pour remplir les fenêtres de remise et passer les dialogues des PNJ pendant les échanges.</value>
+  </data>
+  <data name="WahToolsCatchesFish" xml:space="preserve">
+    <value>« Faire cette étape » attrape les poissons dont une étape a besoin.</value>
+  </data>
+  <data name="BossModFightsFates" xml:space="preserve">
+    <value>« Faire cette étape » s'en sert pour combattre dans les ALEA pendant le farm d'âtma et de cristaux lumineux.</value>
+  </data>
+  <data name="HelpersTab" xml:space="preserve">
+    <value>Assistants</value>
+  </data>
+  <data name="GeneralTab" xml:space="preserve">
+    <value>Général</value>
+  </data>
 </root>

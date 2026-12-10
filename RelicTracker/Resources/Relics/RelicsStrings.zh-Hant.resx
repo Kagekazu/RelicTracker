@@ -277,4 +277,238 @@
   <data name="GathererLower" xml:space="preserve">
     <value>大地使者</value>
   </data>
+  <data name="DoThisStep" xml:space="preserve">
+    <value>執行此步驟</value>
+  </data>
+  <data name="DoThisStepTooltip" xml:space="preserve">
+    <value>透過你的輔助插件，依序購買、採集、釣魚並製作此步驟仍需要的物品。
+接著前往 NPC 處兌換強化，並列出無法代你完成的事項。</value>
+  </data>
+  <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
+    <value>已有另一個步驟正在執行。請先停止。</value>
+  </data>
+  <data name="RunnerWorking" xml:space="preserve">
+    <value>進行中：{0}</value>
+  </data>
+  <data name="RunnerStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="RunnerStoppedAt" xml:space="preserve">
+    <value>停止於：{0}。未完成。</value>
+  </data>
+  <data name="RunnerStoppedAtBecause" xml:space="preserve">
+    <value>停止於：{0}。{1}</value>
+  </data>
+  <data name="RunnerDone" xml:space="preserve">
+    <value>此步驟中我能做的都已完成。</value>
+  </data>
+  <data name="RunnerStillYours" xml:space="preserve">
+    <value>仍需你自行完成：</value>
+  </data>
+  <data name="RunnerGather" xml:space="preserve">
+    <value>採集{0}</value>
+  </data>
+  <data name="RunnerFish" xml:space="preserve">
+    <value>釣取{0}</value>
+  </data>
+  <data name="RunnerBuy" xml:space="preserve">
+    <value>使用{1}購買{0}</value>
+  </data>
+  <data name="RunnerCraft" xml:space="preserve">
+    <value>使用 Artisan 製作{0}</value>
+  </data>
+  <data name="RunnerManualBuy" xml:space="preserve">
+    <value>購買{0}（{1}）</value>
+  </data>
+  <data name="RunnerManualGet" xml:space="preserve">
+    <value>取得{0}</value>
+  </data>
+  <data name="RunnerStopTooltip" xml:space="preserve">
+    <value>停止 Reliquary 啟動的購買、採集與釣魚。正在執行的 Artisan 清單會繼續：請在 Artisan 中停止。</value>
+  </data>
+  <data name="RunnerNeedsPlugin" xml:space="preserve">
+    <value>{0}（需要 {1}）</value>
+  </data>
+  <data name="RunnerTurnInQuest" xml:space="preserve">
+    <value>透過 Questionable 繳交：{0}</value>
+  </data>
+  <data name="RunnerDoQuest" xml:space="preserve">
+    <value>完成任務「{0}」</value>
+  </data>
+  <data name="RunnerQuestHasNoPath" xml:space="preserve">
+    <value>完成任務「{0}」（Questionable 目前還沒有此任務的路線）</value>
+  </data>
+  <data name="RunnerQuestNotUnlocked" xml:space="preserve">
+    <value>任務「{0}」目前還無法接受</value>
+  </data>
+  <data name="DoThisStepQuestTooltip" xml:space="preserve">
+    <value>透過 Questionable 完成此強化所需的前置任務，透過輔助插件購買仍缺少的物品，然後繳交。
+並列出無法代你完成的事項。</value>
+  </data>
+  <data name="RunnerFinishMainScenario" xml:space="preserve">
+    <value>請先完成主線任務至「{0}」</value>
+  </data>
+  <data name="RunnerSwitchJob" xml:space="preserve">
+    <value>切換為{0}</value>
+  </data>
+  <data name="RunnerNoGearsetFor" xml:space="preserve">
+    <value>請先為{0}建立套裝：強化任務以你目前的職業進行，Reliquary 會透過套裝切換職業。</value>
+  </data>
+  <data name="RunnerCouldntSwitchJob" xml:space="preserve">
+    <value>遊戲拒絕了職業切換（是否在戰鬥中、副本中或正忙碌？）。</value>
+  </data>
+  <data name="RunnerTurnInAfterMaterials" xml:space="preserve">
+    <value>備齊這些後，再按一次「執行此步驟」即可繳交。</value>
+  </data>
+  <data name="RunnerTradeForWeapon" xml:space="preserve">
+    <value>請在強化 NPC 處用素材兌換武器。Reliquary 目前還無法進行物品兌換。</value>
+  </data>
+  <data name="RunnerSwapOutWeapon" xml:space="preserve">
+    <value>卸下{0}，以便繳交</value>
+  </data>
+  <data name="RunnerNoSpareWeapon" xml:space="preserve">
+    <value>請在兵裝庫中放入另一把{0}武器：舊武器裝備中時無法繳交。</value>
+  </data>
+  <data name="RunnerTradeFor" xml:space="preserve">
+    <value>兌換{0}</value>
+  </data>
+  <data name="TradeCouldntReachNpc" xml:space="preserve">
+    <value>無法抵達 NPC 處。</value>
+  </data>
+  <data name="TradeNpcDidntAnswer" xml:space="preserve">
+    <value>NPC 沒有回應。你是否夠近且沒有在忙？</value>
+  </data>
+  <data name="TradeNoMenuEntry" xml:space="preserve">
+    <value>NPC 的選單中沒有「{0}」選項。</value>
+  </data>
+  <data name="TradeItemNotInShop" xml:space="preserve">
+    <value>商店目前不提供此物品（尚未解鎖，或不符合兌換條件）。</value>
+  </data>
+  <data name="TradeWrongItemCancelled" xml:space="preserve">
+    <value>商店提供的是其他物品，因此已取消兌換。沒有交出任何物品。</value>
+  </data>
+  <data name="TradeGameAsked" xml:space="preserve">
+    <value>遊戲詢問：「{0}」。請自行回答，然後再按一次「執行此步驟」。</value>
+  </data>
+  <data name="TradeTextAdvanceBusy" xml:space="preserve">
+    <value>TextAdvance 正由其他插件控制，無法填寫繳交視窗。沒有交出任何物品。</value>
+  </data>
+  <data name="TradeHandInDidntFinish" xml:space="preserve">
+    <value>繳交未完成。請檢查繳交視窗：可能缺少物品、需要高品質物品，或舊物品仍在裝備中。</value>
+  </data>
+  <data name="ZodiacProgressHeader" xml:space="preserve">
+    <value>進度</value>
+  </data>
+  <data name="ZodiacBookProgress" xml:space="preserve">
+    <value>已完成 {0} 本書。目前的書：擊殺 {1}/{2}，迷宮 {3}/4，危命任務 {4}/3，理符任務 {5}/3。</value>
+  </data>
+  <data name="ZodiacBooksDone" xml:space="preserve">
+    <value>已完成 {0} 本書。目前沒有進行中的書。</value>
+  </data>
+  <data name="ZodiacLight" xml:space="preserve">
+    <value>光芒：{0:N0}/{1:N0}</value>
+  </data>
+  <data name="ZodiacNovusNotSoulglazed" xml:space="preserve">
+    <value>Novus 武器尚未上光（Jalzahn），因此無法累積光芒。</value>
+  </data>
+  <data name="ZodiacMahatma" xml:space="preserve">
+    <value>Mahatma {0}/{1}：共鳴 {2}/{3}</value>
+  </data>
+  <data name="ZodiacMahatmaComplete" xml:space="preserve">
+    <value>全部 12 個 Mahatma 已完成。</value>
+  </data>
+  <data name="RunnerTalkTo" xml:space="preserve">
+    <value>在 NPC 處：{0}</value>
+  </data>
+  <data name="ZodiacFinishMahatma" xml:space="preserve">
+    <value>進行 Zeta 強化前，請先完成全部 12 個 Mahatma。</value>
+  </data>
+  <data name="ZodiacRecreationManual" xml:space="preserve">
+    <value>在 Jalzahn 處重新製作另一把十二宮武器需由你自行完成：它會以 1.4% 的機率將你的遺物轉化為魔晶石，失敗則會失去該遺物。</value>
+  </data>
+  <data name="ZodiacFinishBooks" xml:space="preserve">
+    <value>請先完成你的「Trials of the Braves」書（目前已完成 {0} 本）。</value>
+  </data>
+  <data name="TalkRelicNotListed" xml:space="preserve">
+    <value>NPC 沒有列出你的{0}。它可能尚未就緒、仍在裝備中，或不在背包或兵裝庫中。沒有交出任何物品。</value>
+  </data>
+  <data name="TalkDidntFinish" xml:space="preserve">
+    <value>強化未完成。請查看 NPC 說了什麼；沒有再回答其他內容。</value>
+  </data>
+  <data name="RunnerDismiss" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="RunnerFarmFates" xml:space="preserve">
+    <value>刷危命任務以取得{0}</value>
+  </data>
+  <data name="RunnerEquip" xml:space="preserve">
+    <value>裝備{0}</value>
+  </data>
+  <data name="RunnerRelicMissing" xml:space="preserve">
+    <value>{0}不在你的兵裝庫中，因此無法裝備來刷取。</value>
+  </data>
+  <data name="FarmStoppedYouDied" xml:space="preserve">
+    <value>你已陣亡，刷取已停止。</value>
+  </data>
+  <data name="FarmStoppedForDuty" xml:space="preserve">
+    <value>副本已開始或已配對成功，刷取已停止。</value>
+  </data>
+  <data name="FarmBossModRefused" xml:space="preserve">
+    <value>Boss Mod 未接受 Reliquary 的危命任務預設。</value>
+  </data>
+  <data name="FinishThisRelic" xml:space="preserve">
+    <value>完成此遺物</value>
+  </data>
+  <data name="FinishThisRelicTooltip" xml:space="preserve">
+    <value>為此職業依序執行此遺物所有剩餘的階段。
+如果某個階段需要只有你能完成的事項，會先準備之後的階段（任務與素材），然後停止並列出剩餘事項。</value>
+  </data>
+  <data name="ChainStage" xml:space="preserve">
+    <value>{0}：第 {1}/{2} 階段（{3}）</value>
+  </data>
+  <data name="ChainPreparing" xml:space="preserve">
+    <value>{0}：正在準備之後的階段</value>
+  </data>
+  <data name="ChainFinished" xml:space="preserve">
+    <value>{0}：已完成</value>
+  </data>
+  <data name="ChainBlocked" xml:space="preserve">
+    <value>{0}：等待你處理</value>
+  </data>
+  <data name="RunnerIdle" xml:space="preserve">
+    <value>目前沒有執行中的項目。</value>
+  </data>
+  <data name="PickARelicOnTheLeft" xml:space="preserve">
+    <value>請在左側選擇一件遺物。</value>
+  </data>
+  <data name="NextUpNext" xml:space="preserve">
+    <value>下一項：{0}（還有 {1} 項）</value>
+  </data>
+  <data name="NextUpNeedsYou" xml:space="preserve">
+    <value>需要你處理：{0}</value>
+  </data>
+  <data name="NextUpNothingToRun" xml:space="preserve">
+    <value>這裡目前沒有可執行的內容 - 請查看遺物頁面。</value>
+  </data>
+  <data name="NextUpEmpty" xml:space="preserve">
+    <value>沒有進行中的項目。開始一件遺物，或在「遺物」分頁中釘選一件，它就會顯示在這裡。</value>
+  </data>
+  <data name="NextUpStage" xml:space="preserve">
+    <value>第 {0}/{1} 階段：{2}</value>
+  </data>
+  <data name="NextUpOpen" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="NextUpHide" xml:space="preserve">
+    <value>隱藏</value>
+  </data>
+  <data name="NextUpPin" xml:space="preserve">
+    <value>釘選到「接下來」</value>
+  </data>
+  <data name="NextUpUnpin" xml:space="preserve">
+    <value>取消釘選</value>
+  </data>
+  <data name="NextUpPinTooltip" xml:space="preserve">
+    <value>即使尚未開始，也在「接下來」頁面顯示此遺物與職業。</value>
+  </data>
 </root>

@@ -51,6 +51,12 @@ namespace RelicTracker.Resources.Shared {
             }
         }
 
+        internal static string Armor {
+            get {
+                return ResourceManager.GetString("Armor", resourceCulture);
+            }
+        }
+
         internal static string CloseSetup {
             get {
                 return ResourceManager.GetString("CloseSetup", resourceCulture);
@@ -141,6 +147,12 @@ namespace RelicTracker.Resources.Shared {
             }
         }
 
+        internal static string NextUp {
+            get {
+                return ResourceManager.GetString("NextUp", resourceCulture);
+            }
+        }
+
         internal static string OpenMaterialsX {
             get {
                 return ResourceManager.GetString("OpenMaterialsX", resourceCulture);
@@ -195,6 +207,12 @@ namespace RelicTracker.Resources.Shared {
             }
         }
 
+        internal static string Relics {
+            get {
+                return ResourceManager.GetString("Relics", resourceCulture);
+            }
+        }
+
         internal static string RereadOwnedRelicItems {
             get {
                 return ResourceManager.GetString("RereadOwnedRelicItems", resourceCulture);
@@ -204,6 +222,18 @@ namespace RelicTracker.Resources.Shared {
         internal static string Reward {
             get {
                 return ResourceManager.GetString("Reward", resourceCulture);
+            }
+        }
+
+        internal static string RunnerResult {
+            get {
+                return ResourceManager.GetString("RunnerResult", resourceCulture);
+            }
+        }
+
+        internal static string RunnerRunning {
+            get {
+                return ResourceManager.GetString("RunnerRunning", resourceCulture);
             }
         }
 

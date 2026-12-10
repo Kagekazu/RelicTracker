@@ -162,4 +162,25 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   <data name="Syncing" xml:space="preserve">
     <value>동기화 중…</value>
   </data>
+  <data name="QuestionableRunsRelicQuests" xml:space="preserve">
+    <value>'이 단계 실행'이 유물 퀘스트와 그 이전 퀘스트를 진행합니다.</value>
+  </data>
+  <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
+    <value>'이 단계 실행'이 교환할 NPC에게 이동합니다.</value>
+  </data>
+  <data name="TextAdvanceFillsHandIns" xml:space="preserve">
+    <value>'이 단계 실행'이 교환 중 납품 창을 채우고 NPC 대화를 넘기는 데 사용합니다.</value>
+  </data>
+  <data name="WahToolsCatchesFish" xml:space="preserve">
+    <value>'이 단계 실행'이 단계에 필요한 물고기를 낚습니다.</value>
+  </data>
+  <data name="BossModFightsFates" xml:space="preserve">
+    <value>'이 단계 실행'이 아트마와 Luminous Crystal을 파밍할 때 이것으로 돌발 임무에서 싸웁니다.</value>
+  </data>
+  <data name="HelpersTab" xml:space="preserve">
+    <value>보조 플러그인</value>
+  </data>
+  <data name="GeneralTab" xml:space="preserve">
+    <value>일반</value>
+  </data>
 </root>

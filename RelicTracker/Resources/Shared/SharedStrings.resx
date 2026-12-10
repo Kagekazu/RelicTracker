@@ -134,4 +134,19 @@
   <data name="Tip" xml:space="preserve">
     <value>Tip:</value>
   </data>
+  <data name="Relics" xml:space="preserve">
+    <value>Relics</value>
+  </data>
+  <data name="RunnerRunning" xml:space="preserve">
+    <value>● Running</value>
+  </data>
+  <data name="RunnerResult" xml:space="preserve">
+    <value>Last run</value>
+  </data>
+  <data name="NextUp" xml:space="preserve">
+    <value>Next up</value>
+  </data>
+  <data name="Armor" xml:space="preserve">
+    <value>Armor</value>
+  </data>
 </root>

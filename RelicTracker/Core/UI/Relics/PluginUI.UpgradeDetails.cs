@@ -10,8 +10,6 @@ public sealed partial class PluginUI
     private bool showOwnedArmorPieces;
     private readonly Dictionary<ArmorSet, string[]> jobArmorGroups = [];
 
-    private readonly record struct UpgradeTier(string Name, uint ItemId, string Status, bool Complete);
-
     private void DrawWeaponUpgradeDetail(
         RelicLine weapon, IReadOnlyList<string> jobs, string job, int slot, RelicOwnership ownership)
     {
@@ -31,17 +29,11 @@ public sealed partial class PluginUI
 
         int next = CurrentStepTier(weapon, slot, ownership);
         int selected = Math.Clamp(inspectedTier ?? next, 0, tierCount - 1);
-        var tiers = Enumerable.Range(0, tierCount).Select(index =>
-        {
-            bool complete = ownership.IsStepDoneOrManual(weapon, slot, index);
-            return new UpgradeTier(weapon.StepName(index), weapon.RelicId(slot, index),
-                complete ? RelicsStrings.Complete : index == next ? RelicsStrings.NextUpgrade : RelicsStrings.LaterUpgrade, complete);
-        }).ToArray();
-
         using var series = ImRaii.PushId(weapon.CollectType);
-        selected = DrawUpgradeTierRow(tiers, selected);
+        selected = DrawJobStageTable(weapon, jobs, slot, selected, ownership);
         inspectedTier = selected == Math.Min(next, tierCount - 1) ? null : selected;
-        string stepName = tiers[selected].Name;
+        string stepName = weapon.StepName(selected);
+        bool stageComplete = ownership.IsStepDoneOrManual(weapon, slot, selected);
         using var pane = ImRaii.Child($"##WeaponUpgrade_{job}_{selected}", new(0, -1), false);
         if (!pane)
         {
@@ -49,12 +41,22 @@ public sealed partial class PluginUI
         }
 
         ImGui.TextColored(HeaderColor, Loc.Format(RelicsStrings.StepAndJob, GameText.Name(stepName), GameText.Job(job)));
-        if (tiers[selected].Complete)
+        ImGui.SameLine();
+        DrawPinButton(weapon, job);
+        if (stageComplete)
         {
             ImGui.TextColored(GoodColor, RelicsStrings.UpgradeComplete);
         }
         else
         {
+            if (selected == next)
+            {
+                var (actions, manual) = PlanSummary(weapon, slot, selected);
+                ImGui.TextColored(MutedColor, SummaryLine(actions, manual));
+            }
+
+            DrawStepRunner(weapon, stepName, slot);
+            DrawZodiacProgress(weapon, stepName, slot);
             if (weapon.CollectType == "Phantom Weapons")
             {
                 DrawPhantomWeaponPlan(weapon, stepName, slot, selected, ownership);
@@ -66,12 +68,10 @@ public sealed partial class PluginUI
         }
 
         DrawUpgradeQuestDetails(NoteForDiscipline(catalog.StepNote(weapon.CollectType, QuestDetailsStep(weapon, stepName)), slot));
-        DrawAllJobsGrid(weapon, jobs, job, ownership);
     }
 
     private void DrawPhantomWeaponPlan(RelicLine weapon, string stepName, int slot, int tier, RelicOwnership ownership)
     {
-        DrawStepRunner(weapon, stepName, slot);
         var checklist = ChecklistLines(catalog.StepChecklist(weapon.CollectType, stepName));
         if (stepName == "Occultum")
         {
@@ -187,8 +187,6 @@ public sealed partial class PluginUI
                 || lastObjective.StartsWith("Trade ", StringComparison.Ordinal));
         DrawRelicChecklist(endsWithTurnIn ? objectives[..^1] : objectives);
         DrawLucisSalvagerHint(weapon, slot);
-        DrawZodiacProgress(weapon, stepName, slot);
-        DrawStepRunner(weapon, stepName, slot);
 
         if (data.Expansions.TryGetValue(weapon.Expansion, out var sheet))
         {
@@ -348,47 +346,13 @@ public sealed partial class PluginUI
 
         var set = sets[armorSetIndex];
         var groups = ArmorGroups(set);
-        string allGroups = IsJobArmorSet(set) ? RelicsStrings.AllJobs : RelicsStrings.AllRoles;
-        ImGui.SameLine();
-        ImGui.SetNextItemWidth(Math.Min(150, ImGui.GetContentRegionAvail().X));
-        using (var picker = ImRaii.Combo("##ArmorGroup",
-                   armorGroup is int group ? GameText.Job(groups[group]) : allGroups))
-        {
-            if (picker)
-            {
-                if (ImGui.Selectable(allGroups, armorGroup is null))
-                {
-                    armorGroup = null;
-                    inspectedArmorTier = null;
-                }
-                for (int index = 0; index < groups.Length; index++)
-                {
-                    if (ImGui.Selectable($"{GameText.Job(groups[index])}##{index}", armorGroup == index))
-                    {
-                        armorGroup = index;
-                        inspectedArmorTier = null;
-                    }
-                }
-            }
-        }
         ImGui.SameLine();
         ImGui.Checkbox(RelicsStrings.ShowOwned + "##show_owned", ref showOwnedArmorPieces);
 
-        int next = FirstIncompleteArmorTier(set, ownership, armorGroup);
-        int automatic = Math.Min(next, set.Tiers.Count - 1);
-        var tiers = set.Tiers.Select((tier, index) =>
-        {
-            var (owned, total) = ArmorGroupProgress(tier, ownership, armorGroup);
-            var (start, count) = ArmorGroupRange(tier, armorGroup);
-            uint icon = tier.PieceIds.Skip(start).Take(count).FirstOrDefault(id => id != 0);
-            bool complete = total > 0 && owned >= total;
-            return new UpgradeTier(tier.Label, icon,
-                index == next ? Loc.Format(RelicsStrings.OwnedTotalNext, owned, total) : Loc.Format(RelicsStrings.OwnedTotalPieces, owned, total), complete);
-        }).ToArray();
-
         using var setScope = ImRaii.PushId(set.Name);
-        int selected = DrawUpgradeTierRow(tiers, inspectedArmorTier ?? automatic);
-        inspectedArmorTier = selected == automatic ? null : selected;
+        int selected = DrawArmorGroupTierTable(set, groups,
+            inspectedArmorTier ?? Math.Min(FirstIncompleteArmorTier(set, ownership, armorGroup), set.Tiers.Count - 1), ownership);
+        inspectedArmorTier = selected == Math.Min(FirstIncompleteArmorTier(set, ownership, armorGroup), set.Tiers.Count - 1) ? null : selected;
         var tier = set.Tiers[selected];
         using var pane = ImRaii.Child($"##ArmorUpgrade_{tier.CollectType}_{armorGroup}", new(0, -1), false);
         if (!pane)
@@ -522,33 +486,114 @@ public sealed partial class PluginUI
         return groups;
     }
 
-    private static int DrawUpgradeTierRow(IReadOnlyList<UpgradeTier> tiers, int selected)
+    // One row per job, one column per stage; clicking a cell opens that job's stage.
+    private int DrawJobStageTable(RelicLine line, IReadOnlyList<string> jobs, int slot, int selected, RelicOwnership ownership)
     {
-        ImGui.Spacing();
-        float cellWidth = tiers.Max(tier => ImGui.CalcTextSize(GameText.Name(tier.Name)).X)
-            + ImGui.GetFrameHeight() + ImGui.GetStyle().ItemSpacing.X + 2 * ImGui.GetStyle().CellPadding.X;
-        cellWidth = Math.Max(cellWidth, ImGui.GetFontSize() * 8);
-        int columns = Math.Clamp((int)(ImGui.GetContentRegionAvail().X / cellWidth), 1, tiers.Count);
-        using var table = ImRaii.Table("##UpgradeTierRow", columns, ImGuiTableFlags.SizingStretchSame);
+        var tiers = VisibleTierCount(line);
+        var rowHeight = ImGui.GetFrameHeight();
+        var height = Math.Min((jobs.Count + 1) * (rowHeight + ImGui.GetStyle().CellPadding.Y * 2) + 8f, ImGui.GetContentRegionAvail().Y * 0.4f);
+        using var table = ImRaii.Table("##JobStageTable", tiers + 1,
+            ImGuiTableFlags.BordersInnerV | ImGuiTableFlags.RowBg | ImGuiTableFlags.ScrollX | ImGuiTableFlags.ScrollY | ImGuiTableFlags.SizingFixedFit,
+            new(0, height));
         if (!table)
         {
             return selected;
         }
 
-        ImGui.TableNextRow();
-        for (int index = 0; index < tiers.Count; index++)
+        ImGui.TableSetupScrollFreeze(1, 1);
+        ImGui.TableSetupColumn(RelicsStrings.Job, ImGuiTableColumnFlags.WidthFixed, ImGui.GetFontSize() * 3.5f);
+        for (var tier = 0; tier < tiers; tier++)
         {
-            ImGui.TableNextColumn();
-            using var id = ImRaii.PushId(index);
-            var tier = tiers[index];
-            DrawSeriesIcon(tier.ItemId, ImGui.GetFrameHeight());
-            ImGui.SameLine();
-            if (ImGui.Selectable(GameText.Name(tier.Name), index == selected))
-            {
-                selected = index;
-            }
-            ImGui.TextColored(tier.Complete ? GoodColor : MutedColor, tier.Status);
+            var name = GameText.Name(line.StepName(tier));
+            ImGui.TableSetupColumn(name, ImGuiTableColumnFlags.WidthFixed, Math.Min(ImGui.CalcTextSize(name).X, ImGui.GetFontSize() * 7f) + 4f);
         }
+
+        ImGui.TableHeadersRow();
+        for (var row = 0; row < jobs.Count; row++)
+        {
+            ImGui.TableNextRow();
+            ImGui.TableNextColumn();
+            ImGui.TextColored(row == slot ? HeaderColor : MutedColor, GameText.Job(jobs[row]));
+            var next = CurrentStepTier(line, row, ownership);
+            for (var tier = 0; tier < tiers; tier++)
+            {
+                ImGui.TableNextColumn();
+                using var id = ImRaii.PushId(row * 100 + tier);
+                var done = ownership.IsStepDoneOrManual(line, row, tier);
+                var mark = done ? "✓" : tier == next ? "●" : "·";
+                using (ImRaii.PushColor(ImGuiCol.Text, done ? GoodColor : tier == next ? WarningColor : MutedColor))
+                {
+                    if (ImGui.Selectable(mark, row == slot && tier == selected, ImGuiSelectableFlags.None, new(0, rowHeight)))
+                    {
+                        config.DetailJob = jobs[row];
+                        config.OnSettingChanged();
+                        inspectedRelic = (line.CollectType, jobs[row], CharacterScope.CurrentContentId);
+                        inspectedTier = tier == next ? null : tier;
+                        selected = tier;
+                    }
+                }
+
+                if (ImGui.IsItemHovered())
+                {
+                    ImGui.SetTooltip($"{GameText.Job(jobs[row])} - {GameText.Name(line.StepName(tier))}\n{ItemDisplayNames.Resolve(line.RelicId(row, tier), string.Empty)}");
+                }
+            }
+        }
+
+        return selected;
+    }
+
+    // One row per job or role (plus "all"), one column per tier; clicking a cell opens that group's tier.
+    private int DrawArmorGroupTierTable(ArmorSet set, string[] groups, int selected, RelicOwnership ownership)
+    {
+        var rowHeight = ImGui.GetFrameHeight();
+        var height = Math.Min((groups.Length + 2) * (rowHeight + ImGui.GetStyle().CellPadding.Y * 2) + 8f, ImGui.GetContentRegionAvail().Y * 0.4f);
+        using var table = ImRaii.Table("##ArmorGroupTierTable", set.Tiers.Count + 1,
+            ImGuiTableFlags.BordersInnerV | ImGuiTableFlags.RowBg | ImGuiTableFlags.ScrollX | ImGuiTableFlags.ScrollY | ImGuiTableFlags.SizingFixedFit,
+            new(0, height));
+        if (!table)
+        {
+            return selected;
+        }
+
+        ImGui.TableSetupScrollFreeze(1, 1);
+        ImGui.TableSetupColumn(RelicsStrings.Job, ImGuiTableColumnFlags.WidthFixed, ImGui.GetFontSize() * 6f);
+        foreach (var tier in set.Tiers)
+        {
+            ImGui.TableSetupColumn(tier.Label, ImGuiTableColumnFlags.WidthFixed, ImGui.GetFontSize() * 3.5f);
+        }
+
+        ImGui.TableHeadersRow();
+        for (var row = -1; row < groups.Length; row++)
+        {
+            int? group = row < 0 ? null : row;
+            ImGui.TableNextRow();
+            ImGui.TableNextColumn();
+            var label = group is int index ? GameText.Job(groups[index]) : IsJobArmorSet(set) ? RelicsStrings.AllJobs : RelicsStrings.AllRoles;
+            ImGui.TextColored(group == armorGroup ? HeaderColor : MutedColor, label);
+            var next = FirstIncompleteArmorTier(set, ownership, group);
+            for (var tierIndex = 0; tierIndex < set.Tiers.Count; tierIndex++)
+            {
+                ImGui.TableNextColumn();
+                using var id = ImRaii.PushId((row + 1) * 100 + tierIndex);
+                var (owned, total) = ArmorGroupProgress(set.Tiers[tierIndex], ownership, group);
+                var done = total > 0 && owned >= total;
+                using (ImRaii.PushColor(ImGuiCol.Text, done ? GoodColor : tierIndex == next ? WarningColor : MutedColor))
+                {
+                    if (ImGui.Selectable($"{owned}/{total}", group == armorGroup && tierIndex == selected, ImGuiSelectableFlags.None, new(0, rowHeight)))
+                    {
+                        armorGroup = group;
+                        selected = tierIndex;
+                    }
+                }
+
+                if (ImGui.IsItemHovered())
+                {
+                    ImGui.SetTooltip($"{label} - {set.Tiers[tierIndex].Label}");
+                }
+            }
+        }
+
         return selected;
     }
 

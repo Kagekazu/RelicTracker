@@ -177,4 +177,40 @@
   <data name="CouldNotReachFfxivCollectMogVaultProgressStillWorks" xml:space="preserve">
     <value>FFXIV Collectに接続できませんでした。MogVaultの所持品による進行状況は引き続き使えます。</value>
   </data>
+  <data name="WahToolsIsntLoaded" xml:space="preserve">
+    <value>WahToolsが読み込まれていません。/xlpluginsで有効にしてください。</value>
+  </data>
+  <data name="WahToolsIsAlreadyBusy" xml:space="preserve">
+    <value>WahToolsはすでに動作中です。</value>
+  </data>
+  <data name="WahToolsDidntAcceptThisFish" xml:space="preserve">
+    <value>WahToolsがこの魚を受け付けませんでした。</value>
+  </data>
+  <data name="WahToolsDidntStartFishingTryAgain" xml:space="preserve">
+    <value>WahToolsで釣りを開始できませんでした。もう一度お試しください。</value>
+  </data>
+  <data name="QuestionableIsntLoaded" xml:space="preserve">
+    <value>Questionableが読み込まれていません。/xlpluginsで有効にしてください。</value>
+  </data>
+  <data name="QuestionableIsAlreadyRunning" xml:space="preserve">
+    <value>Questionableはすでに別の処理を実行中です。</value>
+  </data>
+  <data name="QuestionableDidntStartThisQuest" xml:space="preserve">
+    <value>Questionableでこのクエストを開始できませんでした。</value>
+  </data>
+  <data name="GrandCompanySeals" xml:space="preserve">
+    <value>軍票</value>
+  </data>
+  <data name="MappingTheRealmIsntLoaded" xml:space="preserve">
+    <value>MappingTheRealmが読み込まれていません。/xlpluginsで有効にしてください。</value>
+  </data>
+  <data name="MappingTheRealmDidntStartTheRoute" xml:space="preserve">
+    <value>MappingTheRealmでルートを開始できませんでした。もう一度お試しください。</value>
+  </data>
+  <data name="BossModIsntLoaded" xml:space="preserve">
+    <value>Boss Modが読み込まれていません。/xlpluginsで有効にしてください。</value>
+  </data>
+  <data name="BossModRefusedThePreset" xml:space="preserve">
+    <value>Boss ModがReliquaryのFATEプリセットを受け付けませんでした。</value>
+  </data>
 </root>

@@ -177,4 +177,40 @@
   <data name="CouldNotReachFfxivCollectMogVaultProgressStillWorks" xml:space="preserve">
     <value>Impossible de joindre FFXIV Collect. La progression d'inventaire de MogVault reste disponible.</value>
   </data>
+  <data name="WahToolsIsntLoaded" xml:space="preserve">
+    <value>WahTools n'est pas chargé. Activez-le dans /xlplugins.</value>
+  </data>
+  <data name="WahToolsIsAlreadyBusy" xml:space="preserve">
+    <value>WahTools est déjà occupé.</value>
+  </data>
+  <data name="WahToolsDidntAcceptThisFish" xml:space="preserve">
+    <value>WahTools n'a pas accepté ce poisson.</value>
+  </data>
+  <data name="WahToolsDidntStartFishingTryAgain" xml:space="preserve">
+    <value>WahTools n'a pas lancé la pêche. Réessayez.</value>
+  </data>
+  <data name="QuestionableIsntLoaded" xml:space="preserve">
+    <value>Questionable n'est pas chargé. Activez-le dans /xlplugins.</value>
+  </data>
+  <data name="QuestionableIsAlreadyRunning" xml:space="preserve">
+    <value>Questionable exécute déjà autre chose.</value>
+  </data>
+  <data name="QuestionableDidntStartThisQuest" xml:space="preserve">
+    <value>Questionable n'a pas lancé cette quête.</value>
+  </data>
+  <data name="GrandCompanySeals" xml:space="preserve">
+    <value>Sceaux de compagnie</value>
+  </data>
+  <data name="MappingTheRealmIsntLoaded" xml:space="preserve">
+    <value>MappingTheRealm n'est pas chargé. Activez-le dans /xlplugins.</value>
+  </data>
+  <data name="MappingTheRealmDidntStartTheRoute" xml:space="preserve">
+    <value>MappingTheRealm n'a pas lancé l'itinéraire. Réessayez.</value>
+  </data>
+  <data name="BossModIsntLoaded" xml:space="preserve">
+    <value>Boss Mod n'est pas chargé. Activez-le dans /xlplugins.</value>
+  </data>
+  <data name="BossModRefusedThePreset" xml:space="preserve">
+    <value>Boss Mod n'a pas accepté le préréglage ALEA de Reliquary.</value>
+  </data>
 </root>

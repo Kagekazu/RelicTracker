@@ -12,22 +12,35 @@ public sealed partial class PluginUI
 
     private void DrawSettingsTab()
     {
-        ImGui.TextColored(HeaderColor, SetupStrings.Inventory);
-        DrawIntegration(new("MogVault",
-            SetupStrings.MogVaultCountsRelicsAndMaterials,
-            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "MogVault"),
-            false, MogVaultIpc.IsInstalled, MogVaultIpc.IsEnabled, MogVaultIpc.IsReady, null));
+        if (!ImGui.BeginTabBar("##setup_tabs"))
+        {
+            return;
+        }
 
-        ImGui.Spacing();
-        ImGui.TextColored(HeaderColor, SetupStrings.OptionalProgressSource);
-        DrawCollectSettings();
+        if (ImGui.BeginTabItem(SetupStrings.HelpersTab + "###setup_helpers"))
+        {
+            ImGui.TextColored(HeaderColor, SetupStrings.Inventory);
+            DrawIntegration(new("MogVault",
+                SetupStrings.MogVaultCountsRelicsAndMaterials,
+                Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "MogVault"),
+                false, MogVaultIpc.IsInstalled, MogVaultIpc.IsEnabled, MogVaultIpc.IsReady, null));
 
-        ImGui.Spacing();
-        ImGui.TextColored(HeaderColor, SetupStrings.OptionalHelpers);
-        DrawOptionalHelpers();
+            ImGui.Spacing();
+            ImGui.TextColored(HeaderColor, SetupStrings.OptionalHelpers);
+            DrawOptionalHelpers();
+            ImGui.EndTabItem();
+        }
 
-        ImGui.Spacing();
-        DrawDisplaySettings();
+        if (ImGui.BeginTabItem(SetupStrings.GeneralTab + "###setup_general"))
+        {
+            DrawDisplaySettings();
+            ImGui.Spacing();
+            ImGui.TextColored(HeaderColor, SetupStrings.OptionalProgressSource);
+            DrawCollectSettings();
+            ImGui.EndTabItem();
+        }
+
+        ImGui.EndTabBar();
     }
 
     private void DrawDisplaySettings()

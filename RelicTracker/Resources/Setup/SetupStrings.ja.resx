@@ -162,4 +162,25 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   <data name="Syncing" xml:space="preserve">
     <value>同期中…</value>
   </data>
+  <data name="QuestionableRunsRelicQuests" xml:space="preserve">
+    <value>「この段階を実行」でレリッククエストとその前提クエストを進めます。</value>
+  </data>
+  <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
+    <value>「この段階を実行」で交換相手のNPCのところまで移動します。</value>
+  </data>
+  <data name="TextAdvanceFillsHandIns" xml:space="preserve">
+    <value>「この段階を実行」で、交換中の納品ウィンドウへの入力とNPCとの会話送りに使います。</value>
+  </data>
+  <data name="WahToolsCatchesFish" xml:space="preserve">
+    <value>「この段階を実行」で段階に必要な魚を釣ります。</value>
+  </data>
+  <data name="BossModFightsFates" xml:space="preserve">
+    <value>「この段階を実行」でアートマと発光性クリスタルを集める際、これを使ってFATEで戦います。</value>
+  </data>
+  <data name="HelpersTab" xml:space="preserve">
+    <value>補助プラグイン</value>
+  </data>
+  <data name="GeneralTab" xml:space="preserve">
+    <value>一般</value>
+  </data>
 </root>

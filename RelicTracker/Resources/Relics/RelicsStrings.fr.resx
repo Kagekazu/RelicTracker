@@ -282,4 +282,238 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
   <data name="GathererLower" xml:space="preserve">
     <value>récolteur</value>
   </data>
+  <data name="DoThisStep" xml:space="preserve">
+    <value>Faire cette étape</value>
+  </data>
+  <data name="DoThisStepTooltip" xml:space="preserve">
+    <value>Achète, récolte, pêche et fabrique ce dont cette étape a encore besoin, l'un après l'autre, via vos plugins d'assistance.
+Ensuite, il se rend auprès du PNJ, échange contre l'amélioration et liste ce qu'il ne peut pas faire pour vous.</value>
+  </data>
+  <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
+    <value>Une autre étape est déjà en cours. Arrêtez-la d'abord.</value>
+  </data>
+  <data name="RunnerWorking" xml:space="preserve">
+    <value>En cours : {0}</value>
+  </data>
+  <data name="RunnerStop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="RunnerStoppedAt" xml:space="preserve">
+    <value>Arrêté à : {0}. Ce n'est pas terminé.</value>
+  </data>
+  <data name="RunnerStoppedAtBecause" xml:space="preserve">
+    <value>Arrêté à : {0}. {1}</value>
+  </data>
+  <data name="RunnerDone" xml:space="preserve">
+    <value>Tout ce que je peux faire pour cette étape est terminé.</value>
+  </data>
+  <data name="RunnerStillYours" xml:space="preserve">
+    <value>Reste à faire par vous :</value>
+  </data>
+  <data name="RunnerGather" xml:space="preserve">
+    <value>Récolter {0}</value>
+  </data>
+  <data name="RunnerFish" xml:space="preserve">
+    <value>Pêcher {0}</value>
+  </data>
+  <data name="RunnerBuy" xml:space="preserve">
+    <value>Acheter {0} avec {1}</value>
+  </data>
+  <data name="RunnerCraft" xml:space="preserve">
+    <value>Fabriquer {0} avec Artisan</value>
+  </data>
+  <data name="RunnerManualBuy" xml:space="preserve">
+    <value>Acheter {0} ({1})</value>
+  </data>
+  <data name="RunnerManualGet" xml:space="preserve">
+    <value>Obtenir {0}</value>
+  </data>
+  <data name="RunnerStopTooltip" xml:space="preserve">
+    <value>Arrête les achats, la récolte et la pêche lancés par Reliquary. Une liste Artisan en cours continue : arrêtez-la dans Artisan.</value>
+  </data>
+  <data name="RunnerNeedsPlugin" xml:space="preserve">
+    <value>{0} (nécessite {1})</value>
+  </data>
+  <data name="RunnerTurnInQuest" xml:space="preserve">
+    <value>Remettre avec Questionable : {0}</value>
+  </data>
+  <data name="RunnerDoQuest" xml:space="preserve">
+    <value>Faire la quête « {0} »</value>
+  </data>
+  <data name="RunnerQuestHasNoPath" xml:space="preserve">
+    <value>Faire la quête « {0} » (Questionable n'a pas encore de chemin pour elle)</value>
+  </data>
+  <data name="RunnerQuestNotUnlocked" xml:space="preserve">
+    <value>La quête « {0} » ne peut pas encore être acceptée</value>
+  </data>
+  <data name="DoThisStepQuestTooltip" xml:space="preserve">
+    <value>Effectue via Questionable les quêtes précédentes dont cette amélioration a besoin, achète ce qui manque encore via vos plugins d'assistance, puis le remet.
+Liste ce qu'il ne peut pas faire pour vous.</value>
+  </data>
+  <data name="RunnerFinishMainScenario" xml:space="preserve">
+    <value>Terminez d'abord le scénario principal jusqu'à « {0} »</value>
+  </data>
+  <data name="RunnerSwitchJob" xml:space="preserve">
+    <value>Passer à {0}</value>
+  </data>
+  <data name="RunnerNoGearsetFor" xml:space="preserve">
+    <value>Créez d'abord une tenue pour {0} : la quête d'amélioration se fait avec votre job actuel, et Reliquary change de job via vos tenues.</value>
+  </data>
+  <data name="RunnerCouldntSwitchJob" xml:space="preserve">
+    <value>Le jeu a refusé le changement de job (en combat, en mission ou occupé ?).</value>
+  </data>
+  <data name="RunnerTurnInAfterMaterials" xml:space="preserve">
+    <value>Une fois que vous les avez, cliquez à nouveau sur « Faire cette étape » pour les remettre.</value>
+  </data>
+  <data name="RunnerTradeForWeapon" xml:space="preserve">
+    <value>Échangez les matériaux contre l'arme auprès du PNJ d'amélioration. Reliquary ne peut pas encore faire d'échanges d'objets.</value>
+  </data>
+  <data name="RunnerSwapOutWeapon" xml:space="preserve">
+    <value>Retirer {0} pour pouvoir remettre l'arme</value>
+  </data>
+  <data name="RunnerNoSpareWeapon" xml:space="preserve">
+    <value>Placez une autre arme de {0} dans votre arsenal : l'ancienne ne peut pas être remise tant qu'elle est équipée.</value>
+  </data>
+  <data name="RunnerTradeFor" xml:space="preserve">
+    <value>Échanger contre {0}</value>
+  </data>
+  <data name="TradeCouldntReachNpc" xml:space="preserve">
+    <value>Impossible d'atteindre le PNJ.</value>
+  </data>
+  <data name="TradeNpcDidntAnswer" xml:space="preserve">
+    <value>Le PNJ n'a pas répondu. Êtes-vous assez près et libre ?</value>
+  </data>
+  <data name="TradeNoMenuEntry" xml:space="preserve">
+    <value>Le menu du PNJ n'a pas d'entrée « {0} ».</value>
+  </data>
+  <data name="TradeItemNotInShop" xml:space="preserve">
+    <value>La boutique ne propose pas cet objet pour le moment (pas débloqué, ou coûts non remplis).</value>
+  </data>
+  <data name="TradeWrongItemCancelled" xml:space="preserve">
+    <value>La boutique a proposé un autre objet, l'échange a donc été annulé. Rien n'a été remis.</value>
+  </data>
+  <data name="TradeGameAsked" xml:space="preserve">
+    <value>Le jeu a demandé : « {0} ». Répondez vous-même, puis cliquez à nouveau sur « Faire cette étape ».</value>
+  </data>
+  <data name="TradeTextAdvanceBusy" xml:space="preserve">
+    <value>TextAdvance est contrôlé par un autre plugin et ne peut donc pas remplir la fenêtre de remise. Rien n'a été remis.</value>
+  </data>
+  <data name="TradeHandInDidntFinish" xml:space="preserve">
+    <value>La remise n'a pas abouti. Vérifiez la fenêtre de remise : des objets manquent peut-être, une haute qualité est peut-être requise, ou l'ancien objet est encore équipé.</value>
+  </data>
+  <data name="ZodiacProgressHeader" xml:space="preserve">
+    <value>Progression</value>
+  </data>
+  <data name="ZodiacBookProgress" xml:space="preserve">
+    <value>Livres terminés : {0}. Livre en cours : {1}/{2} ennemis vaincus, {3}/4 donjons, {4}/3 ALEA, {5}/3 mandats.</value>
+  </data>
+  <data name="ZodiacBooksDone" xml:space="preserve">
+    <value>Livres terminés : {0}. Aucun livre en cours.</value>
+  </data>
+  <data name="ZodiacLight" xml:space="preserve">
+    <value>Lumière : {0:N0}/{1:N0}</value>
+  </data>
+  <data name="ZodiacNovusNotSoulglazed" xml:space="preserve">
+    <value>L'arme novus n'a pas encore été traitée par Jalzahn, elle ne peut donc pas accumuler de lumière.</value>
+  </data>
+  <data name="ZodiacMahatma" xml:space="preserve">
+    <value>Mahatma {0}/{1} : {2}/{3} résonance</value>
+  </data>
+  <data name="ZodiacMahatmaComplete" xml:space="preserve">
+    <value>Les 12 Mahatma sont terminés.</value>
+  </data>
+  <data name="RunnerTalkTo" xml:space="preserve">
+    <value>{0} auprès du PNJ</value>
+  </data>
+  <data name="ZodiacFinishMahatma" xml:space="preserve">
+    <value>Terminez les douze Mahatma avant l'amélioration zêta.</value>
+  </data>
+  <data name="ZodiacRecreationManual" xml:space="preserve">
+    <value>Recréer une autre arme du zodiaque auprès de Jalzahn est à faire vous-même : votre relique devient une matéria avec 1,4 % de chances, et la relique est perdue en cas d'échec.</value>
+  </data>
+  <data name="ZodiacFinishBooks" xml:space="preserve">
+    <value>Terminez d'abord vos livres des Chroniques du zodiaque ({0} terminés jusqu'ici).</value>
+  </data>
+  <data name="TalkRelicNotListed" xml:space="preserve">
+    <value>Le PNJ n'a pas proposé {0}. L'arme n'est peut-être pas encore prête, encore équipée, ou ni dans vos sacs ni dans votre arsenal. Rien n'a été remis.</value>
+  </data>
+  <data name="TalkDidntFinish" xml:space="preserve">
+    <value>L'amélioration n'a pas abouti. Vérifiez ce que le PNJ a dit ; rien d'autre n'a été répondu.</value>
+  </data>
+  <data name="RunnerDismiss" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="RunnerFarmFates" xml:space="preserve">
+    <value>Farmer des ALEA pour {0}</value>
+  </data>
+  <data name="RunnerEquip" xml:space="preserve">
+    <value>Équiper {0}</value>
+  </data>
+  <data name="RunnerRelicMissing" xml:space="preserve">
+    <value>{0} n'est pas dans votre arsenal : impossible de l'équiper pour le farm.</value>
+  </data>
+  <data name="FarmStoppedYouDied" xml:space="preserve">
+    <value>Vous êtes mort, le farm a donc été arrêté.</value>
+  </data>
+  <data name="FarmStoppedForDuty" xml:space="preserve">
+    <value>Une mission a commencé ou a été trouvée, le farm a donc été arrêté.</value>
+  </data>
+  <data name="FarmBossModRefused" xml:space="preserve">
+    <value>Boss Mod n'a pas pris le préréglage ALEA de Reliquary.</value>
+  </data>
+  <data name="FinishThisRelic" xml:space="preserve">
+    <value>Terminer cette relique</value>
+  </data>
+  <data name="FinishThisRelicTooltip" xml:space="preserve">
+    <value>Effectue tous les stades restants de cette relique pour ce job, l'un après l'autre.
+Si un stade demande quelque chose que vous seul pouvez faire, il prépare les stades suivants (leurs quêtes et matériaux), puis s'arrête en listant ce qui reste.</value>
+  </data>
+  <data name="ChainStage" xml:space="preserve">
+    <value>{0} : stade {1} sur {2} ({3})</value>
+  </data>
+  <data name="ChainPreparing" xml:space="preserve">
+    <value>{0} : préparation des stades suivants</value>
+  </data>
+  <data name="ChainFinished" xml:space="preserve">
+    <value>{0} : terminé</value>
+  </data>
+  <data name="ChainBlocked" xml:space="preserve">
+    <value>{0} : vous attend</value>
+  </data>
+  <data name="RunnerIdle" xml:space="preserve">
+    <value>Rien n'est en cours.</value>
+  </data>
+  <data name="PickARelicOnTheLeft" xml:space="preserve">
+    <value>Choisissez une relique à gauche.</value>
+  </data>
+  <data name="NextUpNext" xml:space="preserve">
+    <value>Ensuite : {0} (+{1} autres)</value>
+  </data>
+  <data name="NextUpNeedsYou" xml:space="preserve">
+    <value>Requiert votre action : {0}</value>
+  </data>
+  <data name="NextUpNothingToRun" xml:space="preserve">
+    <value>Rien à lancer ici pour l'instant - voir la page de la relique.</value>
+  </data>
+  <data name="NextUpEmpty" xml:space="preserve">
+    <value>Rien en cours. Commencez une relique ou épinglez-en une depuis l'onglet « Reliques », et elle apparaîtra ici.</value>
+  </data>
+  <data name="NextUpStage" xml:space="preserve">
+    <value>stade {0} sur {1} : {2}</value>
+  </data>
+  <data name="NextUpOpen" xml:space="preserve">
+    <value>Ouvrir</value>
+  </data>
+  <data name="NextUpHide" xml:space="preserve">
+    <value>Masquer</value>
+  </data>
+  <data name="NextUpPin" xml:space="preserve">
+    <value>Épingler dans « À suivre »</value>
+  </data>
+  <data name="NextUpUnpin" xml:space="preserve">
+    <value>Détacher</value>
+  </data>
+  <data name="NextUpPinTooltip" xml:space="preserve">
+    <value>Affiche cette relique et ce job sur la page « À suivre », même avant de la commencer.</value>
+  </data>
 </root>

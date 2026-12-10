@@ -282,4 +282,238 @@
   <data name="GathererLower" xml:space="preserve">
     <value>ギャザラー</value>
   </data>
+  <data name="DoThisStep" xml:space="preserve">
+    <value>この段階を実行</value>
+  </data>
+  <data name="DoThisStepTooltip" xml:space="preserve">
+    <value>この段階でまだ必要なものを、補助プラグインで順番に購入・採集・釣り・製作します。
+その後NPCのところまで移動して強化品と交換し、自動でできないことを一覧にします。</value>
+  </data>
+  <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
+    <value>別の段階がすでに実行中です。先に停止してください。</value>
+  </data>
+  <data name="RunnerWorking" xml:space="preserve">
+    <value>実行中: {0}</value>
+  </data>
+  <data name="RunnerStop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="RunnerStoppedAt" xml:space="preserve">
+    <value>停止箇所: {0}。完了していません。</value>
+  </data>
+  <data name="RunnerStoppedAtBecause" xml:space="preserve">
+    <value>停止箇所: {0}。{1}</value>
+  </data>
+  <data name="RunnerDone" xml:space="preserve">
+    <value>この段階で自動でできることはすべて完了しました。</value>
+  </data>
+  <data name="RunnerStillYours" xml:space="preserve">
+    <value>自分で行うこと:</value>
+  </data>
+  <data name="RunnerGather" xml:space="preserve">
+    <value>{0}を採集</value>
+  </data>
+  <data name="RunnerFish" xml:space="preserve">
+    <value>{0}を釣る</value>
+  </data>
+  <data name="RunnerBuy" xml:space="preserve">
+    <value>{1}で{0}を購入</value>
+  </data>
+  <data name="RunnerCraft" xml:space="preserve">
+    <value>Artisanで{0}を製作</value>
+  </data>
+  <data name="RunnerManualBuy" xml:space="preserve">
+    <value>{0}を購入（{1}）</value>
+  </data>
+  <data name="RunnerManualGet" xml:space="preserve">
+    <value>{0}を入手</value>
+  </data>
+  <data name="RunnerStopTooltip" xml:space="preserve">
+    <value>Reliquaryが開始した購入・採集・釣りを停止します。実行中のArtisanリストは止まらないため、Artisanで停止してください。</value>
+  </data>
+  <data name="RunnerNeedsPlugin" xml:space="preserve">
+    <value>{0}（{1}が必要）</value>
+  </data>
+  <data name="RunnerTurnInQuest" xml:space="preserve">
+    <value>Questionableで納品: {0}</value>
+  </data>
+  <data name="RunnerDoQuest" xml:space="preserve">
+    <value>クエスト「{0}」を進める</value>
+  </data>
+  <data name="RunnerQuestHasNoPath" xml:space="preserve">
+    <value>クエスト「{0}」を進める（Questionableにはまだこのクエストのパスがありません）</value>
+  </data>
+  <data name="RunnerQuestNotUnlocked" xml:space="preserve">
+    <value>クエスト「{0}」はまだ受注できません</value>
+  </data>
+  <data name="DoThisStepQuestTooltip" xml:space="preserve">
+    <value>この強化に必要な前提クエストをQuestionableで進め、まだ必要なものを補助プラグインで購入してから納品します。
+自動でできないことは一覧にします。</value>
+  </data>
+  <data name="RunnerFinishMainScenario" xml:space="preserve">
+    <value>先にメインクエスト「{0}」までクリアしてください</value>
+  </data>
+  <data name="RunnerSwitchJob" xml:space="preserve">
+    <value>{0}に切り替え</value>
+  </data>
+  <data name="RunnerNoGearsetFor" xml:space="preserve">
+    <value>先に{0}のギアセットを作成してください。強化クエストは現在のジョブで進行し、Reliquaryはギアセットでジョブを切り替えます。</value>
+  </data>
+  <data name="RunnerCouldntSwitchJob" xml:space="preserve">
+    <value>ゲームがジョブ変更を受け付けませんでした（戦闘中、コンテンツ中、または他の操作中ですか？）。</value>
+  </data>
+  <data name="RunnerTurnInAfterMaterials" xml:space="preserve">
+    <value>これらがそろったら、もう一度「この段階を実行」を押して納品してください。</value>
+  </data>
+  <data name="RunnerTradeForWeapon" xml:space="preserve">
+    <value>強化NPCで素材を武器と交換してください。Reliquaryはまだアイテムの交換に対応していません。</value>
+  </data>
+  <data name="RunnerSwapOutWeapon" xml:space="preserve">
+    <value>納品できるように{0}を外す</value>
+  </data>
+  <data name="RunnerNoSpareWeapon" xml:space="preserve">
+    <value>アーマリーチェストに別の{0}の武器を入れてください。装備中の古い武器は納品できません。</value>
+  </data>
+  <data name="RunnerTradeFor" xml:space="preserve">
+    <value>{0}と交換</value>
+  </data>
+  <data name="TradeCouldntReachNpc" xml:space="preserve">
+    <value>NPCのところまで移動できませんでした。</value>
+  </data>
+  <data name="TradeNpcDidntAnswer" xml:space="preserve">
+    <value>NPCが反応しませんでした。十分に近くにいて、他の操作をしていないか確認してください。</value>
+  </data>
+  <data name="TradeNoMenuEntry" xml:space="preserve">
+    <value>NPCのメニューに「{0}」の項目がありません。</value>
+  </data>
+  <data name="TradeItemNotInShop" xml:space="preserve">
+    <value>ショップでは現在このアイテムを扱っていません（未解放、または交換条件を満たしていません）。</value>
+  </data>
+  <data name="TradeWrongItemCancelled" xml:space="preserve">
+    <value>ショップに別のアイテムが表示されたため、交換を中止しました。何も渡していません。</value>
+  </data>
+  <data name="TradeGameAsked" xml:space="preserve">
+    <value>ゲームから確認がありました:「{0}」。自分で答えてから、もう一度「この段階を実行」を押してください。</value>
+  </data>
+  <data name="TradeTextAdvanceBusy" xml:space="preserve">
+    <value>TextAdvanceが別のプラグインに制御されているため、納品ウィンドウに入力できません。何も渡していません。</value>
+  </data>
+  <data name="TradeHandInDidntFinish" xml:space="preserve">
+    <value>納品が完了しませんでした。納品ウィンドウを確認してください。アイテムが足りない、HQが必要、または古いアイテムを装備したままの可能性があります。</value>
+  </data>
+  <data name="ZodiacProgressHeader" xml:space="preserve">
+    <value>進行状況</value>
+  </data>
+  <data name="ZodiacBookProgress" xml:space="preserve">
+    <value>達成した文書: {0}。現在の文書: 討伐 {1}/{2}、ダンジョン {3}/4、FATE {4}/3、リーヴ {5}/3。</value>
+  </data>
+  <data name="ZodiacBooksDone" xml:space="preserve">
+    <value>達成した文書: {0}。進行中の文書はありません。</value>
+  </data>
+  <data name="ZodiacLight" xml:space="preserve">
+    <value>光: {0:N0}/{1:N0}</value>
+  </data>
+  <data name="ZodiacNovusNotSoulglazed" xml:space="preserve">
+    <value>ノウス武器がまだソウルグレイズされていない（ジャルザーン）ため、光を集められません。</value>
+  </data>
+  <data name="ZodiacMahatma" xml:space="preserve">
+    <value>マハトマ {0}/{1}: 共鳴 {2}/{3}</value>
+  </data>
+  <data name="ZodiacMahatmaComplete" xml:space="preserve">
+    <value>マハトマ12個がすべて完了しました。</value>
+  </data>
+  <data name="RunnerTalkTo" xml:space="preserve">
+    <value>NPCのところで{0}</value>
+  </data>
+  <data name="ZodiacFinishMahatma" xml:space="preserve">
+    <value>ゼータへの強化の前に、マハトマ12個をすべて完了してください。</value>
+  </data>
+  <data name="ZodiacRecreationManual" xml:space="preserve">
+    <value>別のゾディアックウェポンの再生成は、ジャルザーンで自分で行ってください。1.4%の確率でレリックがマテリアに変わり、失敗するとレリックは失われます。</value>
+  </data>
+  <data name="ZodiacFinishBooks" xml:space="preserve">
+    <value>先に黄道十二文書を達成してください（現在{0}冊達成）。</value>
+  </data>
+  <data name="TalkRelicNotListed" xml:space="preserve">
+    <value>NPCのリストに{0}が表示されませんでした。まだ準備ができていない、装備したまま、または所持品やアーマリーチェストにない可能性があります。何も渡していません。</value>
+  </data>
+  <data name="TalkDidntFinish" xml:space="preserve">
+    <value>強化が完了しませんでした。NPCの発言を確認してください。これ以上は応答していません。</value>
+  </data>
+  <data name="RunnerDismiss" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="RunnerFarmFates" xml:space="preserve">
+    <value>{0}のためにFATEを周回</value>
+  </data>
+  <data name="RunnerEquip" xml:space="preserve">
+    <value>{0}を装備</value>
+  </data>
+  <data name="RunnerRelicMissing" xml:space="preserve">
+    <value>{0}がアーマリーチェストにないため、周回用に装備できません。</value>
+  </data>
+  <data name="FarmStoppedYouDied" xml:space="preserve">
+    <value>戦闘不能になったため、周回を停止しました。</value>
+  </data>
+  <data name="FarmStoppedForDuty" xml:space="preserve">
+    <value>コンテンツが開始されたか突入確認が出たため、周回を停止しました。</value>
+  </data>
+  <data name="FarmBossModRefused" xml:space="preserve">
+    <value>Boss ModがReliquaryのFATEプリセットを受け付けませんでした。</value>
+  </data>
+  <data name="FinishThisRelic" xml:space="preserve">
+    <value>このレリックを完成</value>
+  </data>
+  <data name="FinishThisRelicTooltip" xml:space="preserve">
+    <value>このジョブのこのレリックの残りの段階をすべて、順番に実行します。
+自分でしかできないことが必要な段階では、後の段階（クエストと素材）を準備してから停止し、残りの作業を一覧にします。</value>
+  </data>
+  <data name="ChainStage" xml:space="preserve">
+    <value>{0}: 段階 {1}/{2}（{3}）</value>
+  </data>
+  <data name="ChainPreparing" xml:space="preserve">
+    <value>{0}: 後の段階を準備中</value>
+  </data>
+  <data name="ChainFinished" xml:space="preserve">
+    <value>{0}: 完了</value>
+  </data>
+  <data name="ChainBlocked" xml:space="preserve">
+    <value>{0}: あなたの対応待ち</value>
+  </data>
+  <data name="RunnerIdle" xml:space="preserve">
+    <value>実行中のものはありません。</value>
+  </data>
+  <data name="PickARelicOnTheLeft" xml:space="preserve">
+    <value>左からレリックを選んでください。</value>
+  </data>
+  <data name="NextUpNext" xml:space="preserve">
+    <value>次: {0}（ほか{1}件）</value>
+  </data>
+  <data name="NextUpNeedsYou" xml:space="preserve">
+    <value>要対応: {0}</value>
+  </data>
+  <data name="NextUpNothingToRun" xml:space="preserve">
+    <value>ここではまだ実行できるものがありません。レリックのページを確認してください。</value>
+  </data>
+  <data name="NextUpEmpty" xml:space="preserve">
+    <value>進行中のものはありません。レリックを開始するか、「レリック」タブからピン留めすると、ここに表示されます。</value>
+  </data>
+  <data name="NextUpStage" xml:space="preserve">
+    <value>段階 {0}/{1}: {2}</value>
+  </data>
+  <data name="NextUpOpen" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="NextUpHide" xml:space="preserve">
+    <value>非表示</value>
+  </data>
+  <data name="NextUpPin" xml:space="preserve">
+    <value>「次にやること」にピン留め</value>
+  </data>
+  <data name="NextUpUnpin" xml:space="preserve">
+    <value>ピン留めを解除</value>
+  </data>
+  <data name="NextUpPinTooltip" xml:space="preserve">
+    <value>開始前でも、このレリックとジョブを「次にやること」ページに表示します。</value>
+  </data>
 </root>

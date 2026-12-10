@@ -282,4 +282,238 @@
   <data name="GathererLower" xml:space="preserve">
     <value>채집가</value>
   </data>
+  <data name="DoThisStep" xml:space="preserve">
+    <value>이 단계 실행</value>
+  </data>
+  <data name="DoThisStepTooltip" xml:space="preserve">
+    <value>이 단계에 아직 필요한 것을 보조 플러그인으로 차례대로 구매, 채집, 낚시, 제작합니다.
+그런 다음 NPC에게 이동해 강화품으로 교환하고, 대신 할 수 없는 일을 목록으로 보여줍니다.</value>
+  </data>
+  <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
+    <value>다른 단계가 이미 실행 중입니다. 먼저 중지하세요.</value>
+  </data>
+  <data name="RunnerWorking" xml:space="preserve">
+    <value>진행 중: {0}</value>
+  </data>
+  <data name="RunnerStop" xml:space="preserve">
+    <value>중지</value>
+  </data>
+  <data name="RunnerStoppedAt" xml:space="preserve">
+    <value>중지된 지점: {0}. 완료되지 않았습니다.</value>
+  </data>
+  <data name="RunnerStoppedAtBecause" xml:space="preserve">
+    <value>중지된 지점: {0}. {1}</value>
+  </data>
+  <data name="RunnerDone" xml:space="preserve">
+    <value>이 단계에서 대신 할 수 있는 일을 모두 마쳤습니다.</value>
+  </data>
+  <data name="RunnerStillYours" xml:space="preserve">
+    <value>직접 해야 할 일:</value>
+  </data>
+  <data name="RunnerGather" xml:space="preserve">
+    <value>{0} 채집</value>
+  </data>
+  <data name="RunnerFish" xml:space="preserve">
+    <value>{0} 낚기</value>
+  </data>
+  <data name="RunnerBuy" xml:space="preserve">
+    <value>{1}(으)로 {0} 구매</value>
+  </data>
+  <data name="RunnerCraft" xml:space="preserve">
+    <value>Artisan으로 {0} 제작</value>
+  </data>
+  <data name="RunnerManualBuy" xml:space="preserve">
+    <value>{0} 구매({1})</value>
+  </data>
+  <data name="RunnerManualGet" xml:space="preserve">
+    <value>{0} 획득</value>
+  </data>
+  <data name="RunnerStopTooltip" xml:space="preserve">
+    <value>Reliquary가 시작한 구매, 채집, 낚시를 중지합니다. 실행 중인 Artisan 목록은 계속되므로 Artisan에서 중지하세요.</value>
+  </data>
+  <data name="RunnerNeedsPlugin" xml:space="preserve">
+    <value>{0}({1} 필요)</value>
+  </data>
+  <data name="RunnerTurnInQuest" xml:space="preserve">
+    <value>Questionable로 납품: {0}</value>
+  </data>
+  <data name="RunnerDoQuest" xml:space="preserve">
+    <value>퀘스트 '{0}' 진행</value>
+  </data>
+  <data name="RunnerQuestHasNoPath" xml:space="preserve">
+    <value>퀘스트 '{0}' 진행(Questionable에 아직 이 퀘스트의 경로가 없습니다)</value>
+  </data>
+  <data name="RunnerQuestNotUnlocked" xml:space="preserve">
+    <value>퀘스트 '{0}'은(는) 아직 받을 수 없습니다</value>
+  </data>
+  <data name="DoThisStepQuestTooltip" xml:space="preserve">
+    <value>이 강화에 필요한 이전 퀘스트를 Questionable로 진행하고, 아직 필요한 것을 보조 플러그인으로 구매한 뒤 납품합니다.
+대신 할 수 없는 일은 목록으로 보여줍니다.</value>
+  </data>
+  <data name="RunnerFinishMainScenario" xml:space="preserve">
+    <value>먼저 메인 퀘스트를 '{0}'까지 완료하세요</value>
+  </data>
+  <data name="RunnerSwitchJob" xml:space="preserve">
+    <value>{0}(으)로 변경</value>
+  </data>
+  <data name="RunnerNoGearsetFor" xml:space="preserve">
+    <value>먼저 {0}의 장비 세트를 만드세요. 강화 퀘스트는 현재 직업으로 진행되며, Reliquary는 장비 세트로 직업을 변경합니다.</value>
+  </data>
+  <data name="RunnerCouldntSwitchJob" xml:space="preserve">
+    <value>게임이 직업 변경을 거부했습니다(전투 중, 임무 중 또는 다른 행동 중인가요?).</value>
+  </data>
+  <data name="RunnerTurnInAfterMaterials" xml:space="preserve">
+    <value>이것들을 모두 모으면 다시 '이 단계 실행'을 눌러 납품하세요.</value>
+  </data>
+  <data name="RunnerTradeForWeapon" xml:space="preserve">
+    <value>강화 NPC에게서 재료를 무기로 교환하세요. Reliquary는 아직 아이템 교환을 할 수 없습니다.</value>
+  </data>
+  <data name="RunnerSwapOutWeapon" xml:space="preserve">
+    <value>납품할 수 있도록 {0} 해제</value>
+  </data>
+  <data name="RunnerNoSpareWeapon" xml:space="preserve">
+    <value>병기고에 다른 {0} 무기를 넣어 두세요. 장비 중인 이전 무기는 납품할 수 없습니다.</value>
+  </data>
+  <data name="RunnerTradeFor" xml:space="preserve">
+    <value>{0}(으)로 교환</value>
+  </data>
+  <data name="TradeCouldntReachNpc" xml:space="preserve">
+    <value>NPC에게 도달하지 못했습니다.</value>
+  </data>
+  <data name="TradeNpcDidntAnswer" xml:space="preserve">
+    <value>NPC가 반응하지 않았습니다. 충분히 가까이 있고 다른 행동 중이 아닌지 확인하세요.</value>
+  </data>
+  <data name="TradeNoMenuEntry" xml:space="preserve">
+    <value>NPC 메뉴에 '{0}' 항목이 없습니다.</value>
+  </data>
+  <data name="TradeItemNotInShop" xml:space="preserve">
+    <value>상점에서 지금 이 아이템을 제공하지 않습니다(해금되지 않았거나 비용 조건을 충족하지 않음).</value>
+  </data>
+  <data name="TradeWrongItemCancelled" xml:space="preserve">
+    <value>상점에 다른 아이템이 표시되어 교환을 취소했습니다. 아무것도 건네지 않았습니다.</value>
+  </data>
+  <data name="TradeGameAsked" xml:space="preserve">
+    <value>게임에서 질문했습니다: '{0}'. 직접 답한 뒤 다시 '이 단계 실행'을 누르세요.</value>
+  </data>
+  <data name="TradeTextAdvanceBusy" xml:space="preserve">
+    <value>TextAdvance가 다른 플러그인에 의해 제어되고 있어 납품 창을 채울 수 없습니다. 아무것도 건네지 않았습니다.</value>
+  </data>
+  <data name="TradeHandInDidntFinish" xml:space="preserve">
+    <value>납품이 완료되지 않았습니다. 납품 창을 확인하세요. 아이템이 없거나, HQ가 필요하거나, 이전 아이템을 아직 장비하고 있을 수 있습니다.</value>
+  </data>
+  <data name="ZodiacProgressHeader" xml:space="preserve">
+    <value>진행도</value>
+  </data>
+  <data name="ZodiacBookProgress" xml:space="preserve">
+    <value>완료한 책: {0}. 현재 책: 처치 {1}/{2}, 던전 {3}/4, 돌발 임무 {4}/3, 길드 의뢰 {5}/3.</value>
+  </data>
+  <data name="ZodiacBooksDone" xml:space="preserve">
+    <value>완료한 책: {0}. 진행 중인 책이 없습니다.</value>
+  </data>
+  <data name="ZodiacLight" xml:space="preserve">
+    <value>빛: {0:N0}/{1:N0}</value>
+  </data>
+  <data name="ZodiacNovusNotSoulglazed" xml:space="preserve">
+    <value>노부스 무기가 아직 Soulglaze되지 않아(Jalzahn) 빛을 모을 수 없습니다.</value>
+  </data>
+  <data name="ZodiacMahatma" xml:space="preserve">
+    <value>Mahatma {0}/{1}: 공명 {2}/{3}</value>
+  </data>
+  <data name="ZodiacMahatmaComplete" xml:space="preserve">
+    <value>Mahatma 12개를 모두 완료했습니다.</value>
+  </data>
+  <data name="RunnerTalkTo" xml:space="preserve">
+    <value>NPC에게서 {0}</value>
+  </data>
+  <data name="ZodiacFinishMahatma" xml:space="preserve">
+    <value>제타 강화 전에 Mahatma 12개를 모두 완료하세요.</value>
+  </data>
+  <data name="ZodiacRecreationManual" xml:space="preserve">
+    <value>다른 조디악 무기 재생성은 Jalzahn에게서 직접 하세요. 1.4% 확률로 유물이 마테리아로 바뀌며, 실패하면 유물을 잃습니다.</value>
+  </data>
+  <data name="ZodiacFinishBooks" xml:space="preserve">
+    <value>먼저 'Trials of the Braves' 책을 완료하세요(지금까지 {0}권 완료).</value>
+  </data>
+  <data name="TalkRelicNotListed" xml:space="preserve">
+    <value>NPC 목록에 {0}이(가) 없습니다. 아직 준비되지 않았거나, 장비 중이거나, 소지품이나 병기고에 없을 수 있습니다. 아무것도 건네지 않았습니다.</value>
+  </data>
+  <data name="TalkDidntFinish" xml:space="preserve">
+    <value>강화가 완료되지 않았습니다. NPC의 대사를 확인하세요. 더 이상 응답하지 않았습니다.</value>
+  </data>
+  <data name="RunnerDismiss" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="RunnerFarmFates" xml:space="preserve">
+    <value>{0}을(를) 위해 돌발 임무 파밍</value>
+  </data>
+  <data name="RunnerEquip" xml:space="preserve">
+    <value>{0} 장비</value>
+  </data>
+  <data name="RunnerRelicMissing" xml:space="preserve">
+    <value>{0}이(가) 병기고에 없어 파밍용으로 장비할 수 없습니다.</value>
+  </data>
+  <data name="FarmStoppedYouDied" xml:space="preserve">
+    <value>전투 불능이 되어 파밍을 중지했습니다.</value>
+  </data>
+  <data name="FarmStoppedForDuty" xml:space="preserve">
+    <value>임무가 시작되었거나 입장 알림이 떠서 파밍을 중지했습니다.</value>
+  </data>
+  <data name="FarmBossModRefused" xml:space="preserve">
+    <value>Boss Mod가 Reliquary의 돌발 임무 프리셋을 받지 않았습니다.</value>
+  </data>
+  <data name="FinishThisRelic" xml:space="preserve">
+    <value>이 유물 완성</value>
+  </data>
+  <data name="FinishThisRelicTooltip" xml:space="preserve">
+    <value>이 직업의 이 유물에 남은 모든 단계를 차례대로 실행합니다.
+직접 해야 하는 일이 필요한 단계가 있으면 이후 단계(퀘스트와 재료)를 준비한 뒤 멈추고 남은 일을 목록으로 보여줍니다.</value>
+  </data>
+  <data name="ChainStage" xml:space="preserve">
+    <value>{0}: {1}/{2}단계({3})</value>
+  </data>
+  <data name="ChainPreparing" xml:space="preserve">
+    <value>{0}: 이후 단계 준비 중</value>
+  </data>
+  <data name="ChainFinished" xml:space="preserve">
+    <value>{0}: 완료</value>
+  </data>
+  <data name="ChainBlocked" xml:space="preserve">
+    <value>{0}: 직접 처리 대기 중</value>
+  </data>
+  <data name="RunnerIdle" xml:space="preserve">
+    <value>실행 중인 작업이 없습니다.</value>
+  </data>
+  <data name="PickARelicOnTheLeft" xml:space="preserve">
+    <value>왼쪽에서 유물을 선택하세요.</value>
+  </data>
+  <data name="NextUpNext" xml:space="preserve">
+    <value>다음: {0}(외 {1}개)</value>
+  </data>
+  <data name="NextUpNeedsYou" xml:space="preserve">
+    <value>직접 해야 함: {0}</value>
+  </data>
+  <data name="NextUpNothingToRun" xml:space="preserve">
+    <value>아직 여기서 실행할 것이 없습니다. 유물 페이지를 확인하세요.</value>
+  </data>
+  <data name="NextUpEmpty" xml:space="preserve">
+    <value>진행 중인 항목이 없습니다. 유물을 시작하거나 '유물' 탭에서 고정하면 여기에 표시됩니다.</value>
+  </data>
+  <data name="NextUpStage" xml:space="preserve">
+    <value>{0}/{1}단계: {2}</value>
+  </data>
+  <data name="NextUpOpen" xml:space="preserve">
+    <value>열기</value>
+  </data>
+  <data name="NextUpHide" xml:space="preserve">
+    <value>숨기기</value>
+  </data>
+  <data name="NextUpPin" xml:space="preserve">
+    <value>'다음 할 일'에 고정</value>
+  </data>
+  <data name="NextUpUnpin" xml:space="preserve">
+    <value>고정 해제</value>
+  </data>
+  <data name="NextUpPinTooltip" xml:space="preserve">
+    <value>시작하기 전에도 이 유물과 직업을 '다음 할 일' 페이지에 표시합니다.</value>
+  </data>
 </root>

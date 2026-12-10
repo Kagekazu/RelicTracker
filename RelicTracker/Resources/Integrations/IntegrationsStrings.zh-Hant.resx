@@ -147,4 +147,40 @@
   <data name="CouldNotReachFfxivCollectMogVaultProgressStillWorks" xml:space="preserve">
     <value>無法連線至 FFXIV Collect。MogVault 的物品進度仍可正常使用。</value>
   </data>
+  <data name="WahToolsIsntLoaded" xml:space="preserve">
+    <value>WahTools 尚未載入。請在 /xlplugins 啟用。</value>
+  </data>
+  <data name="WahToolsIsAlreadyBusy" xml:space="preserve">
+    <value>WahTools 目前正在處理其他工作。</value>
+  </data>
+  <data name="WahToolsDidntAcceptThisFish" xml:space="preserve">
+    <value>WahTools 未接受這條魚。</value>
+  </data>
+  <data name="WahToolsDidntStartFishingTryAgain" xml:space="preserve">
+    <value>WahTools 未能開始釣魚。請再試一次。</value>
+  </data>
+  <data name="QuestionableIsntLoaded" xml:space="preserve">
+    <value>Questionable 尚未載入。請在 /xlplugins 啟用。</value>
+  </data>
+  <data name="QuestionableIsAlreadyRunning" xml:space="preserve">
+    <value>Questionable 正在執行其他內容。</value>
+  </data>
+  <data name="QuestionableDidntStartThisQuest" xml:space="preserve">
+    <value>Questionable 未能開始此任務。</value>
+  </data>
+  <data name="GrandCompanySeals" xml:space="preserve">
+    <value>軍票</value>
+  </data>
+  <data name="MappingTheRealmIsntLoaded" xml:space="preserve">
+    <value>MappingTheRealm 尚未載入。請在 /xlplugins 啟用。</value>
+  </data>
+  <data name="MappingTheRealmDidntStartTheRoute" xml:space="preserve">
+    <value>MappingTheRealm 未能開始路線。請再試一次。</value>
+  </data>
+  <data name="BossModIsntLoaded" xml:space="preserve">
+    <value>Boss Mod 尚未載入。請在 /xlplugins 啟用。</value>
+  </data>
+  <data name="BossModRefusedThePreset" xml:space="preserve">
+    <value>Boss Mod 未接受 Reliquary 的危命任務預設。</value>
+  </data>
 </root>

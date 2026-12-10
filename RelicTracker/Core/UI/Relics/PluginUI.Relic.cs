@@ -9,7 +9,7 @@ public sealed partial class PluginUI
     private int? inspectedTier;
     private (string Series, string Job, ulong Character) inspectedRelic;
 
-    private void DrawRelicTab()
+    private void DrawRelicTab(bool armorTab)
     {
         if (DrawCatalogLoadError())
         {
@@ -19,15 +19,14 @@ public sealed partial class PluginUI
         RefreshCollectIfStale();
 
         var expansion = config.DetailExpansionId;
-        var armor = catalog.ArmorLinesFor(expansion).FirstOrDefault(line => line.LineName == config.DetailCollectType);
-        var weapon = catalog.LinesFor(expansion).FirstOrDefault(line => line.CollectType == config.DetailCollectType);
-        if (ImGui.SmallButton(RelicsStrings.AllRelics + "##all_relics"))
+        var armor = armorTab ? catalog.ArmorLinesFor(expansion).FirstOrDefault(line => line.LineName == config.DetailCollectType) : null;
+        var weapon = armorTab ? null : catalog.LinesFor(expansion).FirstOrDefault(line => line.CollectType == config.DetailCollectType);
+        if (armor is null && weapon is null)
         {
-            restoreCollectionScroll = true;
-            page = Page.Collection;
+            ImGui.TextColored(MutedColor, RelicsStrings.PickARelicOnTheLeft);
             return;
         }
-        ImGui.SameLine();
+
         ImGui.TextColored(HeaderColor, armor is not null || weapon is not null ? GameText.Name(armor?.LineName ?? weapon?.CollectType) : RelicsStrings.UpgradePath);
         ImGui.TextColored(MutedColor, GameText.Expansion(expansion));
 
@@ -52,25 +51,6 @@ public sealed partial class PluginUI
         var job = jobList.Contains(config.DetailJob, StringComparer.Ordinal)
             ? config.DetailJob
             : jobList.FirstOrDefault() ?? string.Empty;
-
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted(RelicsStrings.Job);
-        ImGui.SameLine();
-        ImGui.SetNextItemWidth(90);
-        if (ImGui.BeginCombo("##job-detail", string.IsNullOrEmpty(job) ? "-" : GameText.Job(job)))
-        {
-            foreach (var candidate in jobList)
-            {
-                if (ImGui.Selectable(GameText.Job(candidate) + "##" + candidate, candidate == job))
-                {
-                    config.DetailJob = candidate;
-                    config.OnSettingChanged();
-                    job = candidate;
-                }
-            }
-
-            ImGui.EndCombo();
-        }
 
         DrawRelicWeaponStatusChips(weapon, ownership, jobList);
         EndStickyHeader();
@@ -139,62 +119,6 @@ public sealed partial class PluginUI
         }
 
         return -1;
-    }
-
-    private void DrawAllJobsGrid(RelicLine line, IReadOnlyList<string> jobList, string selectedJob, RelicOwnership ownership)
-    {
-        if (!ImGui.CollapsingHeader(Loc.Format(RelicsStrings.AllJobsSeries, GameText.Name(line.CollectType)) + "###alljobs"))
-        {
-            return;
-        }
-
-        var tiers = VisibleTierCount(line);
-        var columns = 1 + jobList.Count;
-        using var table = ImRaii.Table(
-            "AllJobsGrid",
-            columns,
-            ImGuiTableFlags.BordersInnerV | ImGuiTableFlags.BordersOuterH | ImGuiTableFlags.RowBg
-            | ImGuiTableFlags.ScrollX | ImGuiTableFlags.ScrollY,
-            new(0, Math.Min(320f, (tiers + 2) * ImGui.GetTextLineHeightWithSpacing() + 12f)));
-        if (!table)
-        {
-            return;
-        }
-
-        ImGui.TableSetupColumn(RelicsStrings.Step, ImGuiTableColumnFlags.WidthFixed, 200);
-        foreach (var jobName in jobList)
-        {
-            ImGui.TableSetupColumn(GameText.Job(jobName), ImGuiTableColumnFlags.WidthFixed, 34);
-        }
-
-        ImGui.TableSetupScrollFreeze(1, 1);
-        ImGui.TableHeadersRow();
-
-        for (var tier = 0; tier < tiers; tier++)
-        {
-            ImGui.TableNextRow();
-
-            var doneCount = 0;
-            for (var slot = 0; slot < jobList.Count; slot++)
-            {
-                if (ownership.IsStepDoneOrManual(line, slot, tier))
-                {
-                    doneCount++;
-                }
-            }
-
-            ImGui.TableNextColumn();
-            ImGui.TextUnformatted(Loc.Format(RelicsStrings.StepCompletionRow, tier + 1, GameText.Name(line.StepName(tier)), doneCount, jobList.Count));
-
-            for (var slot = 0; slot < jobList.Count; slot++)
-            {
-                ImGui.TableNextColumn();
-                var done = ownership.IsStepDoneOrManual(line, slot, tier);
-                var isSelected = string.Equals(jobList[slot], selectedJob, StringComparison.Ordinal);
-                var color = done ? GoodColor : isSelected ? WarningColor : MutedColor;
-                ImGui.TextColored(color, done ? "✓" : "·");
-            }
-        }
     }
 
     private static string LucisCategoryLabel(string category) =>
