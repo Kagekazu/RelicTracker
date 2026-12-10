@@ -481,34 +481,4 @@
   <data name="PickARelicOnTheLeft" xml:space="preserve">
     <value>請在左側選擇一件遺物。</value>
   </data>
-  <data name="NextUpNext" xml:space="preserve">
-    <value>下一項：{0}（還有 {1} 項）</value>
-  </data>
-  <data name="NextUpNeedsYou" xml:space="preserve">
-    <value>需要你處理：{0}</value>
-  </data>
-  <data name="NextUpNothingToRun" xml:space="preserve">
-    <value>這裡目前沒有可執行的內容 - 請查看遺物頁面。</value>
-  </data>
-  <data name="NextUpEmpty" xml:space="preserve">
-    <value>沒有進行中的項目。開始一件遺物，或在「遺物」分頁中釘選一件，它就會顯示在這裡。</value>
-  </data>
-  <data name="NextUpStage" xml:space="preserve">
-    <value>第 {0}/{1} 階段：{2}</value>
-  </data>
-  <data name="NextUpOpen" xml:space="preserve">
-    <value>開啟</value>
-  </data>
-  <data name="NextUpHide" xml:space="preserve">
-    <value>隱藏</value>
-  </data>
-  <data name="NextUpPin" xml:space="preserve">
-    <value>釘選到「接下來」</value>
-  </data>
-  <data name="NextUpUnpin" xml:space="preserve">
-    <value>取消釘選</value>
-  </data>
-  <data name="NextUpPinTooltip" xml:space="preserve">
-    <value>即使尚未開始，也在「接下來」頁面顯示此遺物與職業。</value>
-  </data>
 </root>

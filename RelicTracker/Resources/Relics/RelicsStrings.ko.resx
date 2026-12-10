@@ -486,34 +486,4 @@
   <data name="PickARelicOnTheLeft" xml:space="preserve">
     <value>왼쪽에서 유물을 선택하세요.</value>
   </data>
-  <data name="NextUpNext" xml:space="preserve">
-    <value>다음: {0}(외 {1}개)</value>
-  </data>
-  <data name="NextUpNeedsYou" xml:space="preserve">
-    <value>직접 해야 함: {0}</value>
-  </data>
-  <data name="NextUpNothingToRun" xml:space="preserve">
-    <value>아직 여기서 실행할 것이 없습니다. 유물 페이지를 확인하세요.</value>
-  </data>
-  <data name="NextUpEmpty" xml:space="preserve">
-    <value>진행 중인 항목이 없습니다. 유물을 시작하거나 '유물' 탭에서 고정하면 여기에 표시됩니다.</value>
-  </data>
-  <data name="NextUpStage" xml:space="preserve">
-    <value>{0}/{1}단계: {2}</value>
-  </data>
-  <data name="NextUpOpen" xml:space="preserve">
-    <value>열기</value>
-  </data>
-  <data name="NextUpHide" xml:space="preserve">
-    <value>숨기기</value>
-  </data>
-  <data name="NextUpPin" xml:space="preserve">
-    <value>'다음 할 일'에 고정</value>
-  </data>
-  <data name="NextUpUnpin" xml:space="preserve">
-    <value>고정 해제</value>
-  </data>
-  <data name="NextUpPinTooltip" xml:space="preserve">
-    <value>시작하기 전에도 이 유물과 직업을 '다음 할 일' 페이지에 표시합니다.</value>
-  </data>
 </root>

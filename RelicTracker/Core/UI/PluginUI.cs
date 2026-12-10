@@ -27,7 +27,7 @@ public sealed partial class PluginUI : Window
     private readonly FfxivCollectService ffxivCollect;
 
     private bool trackerTabVisible;
-    private enum Page { NextUp, Collection, Upgrade, Armor, Ultimates, Materials, Setup }
+    private enum Page { Collection, Upgrade, Armor, Ultimates, Materials, Setup }
     private Page page;
     private Page pageBeforeSetup;
     private Page? drawnTab;
@@ -71,7 +71,7 @@ public sealed partial class PluginUI : Window
 
     public override void OnClose()
     {
-        page = Page.NextUp;
+        page = Page.Collection;
         inspectedTier = null;
         armorSelection = null;
         collectionSearch = string.Empty;
@@ -91,9 +91,6 @@ public sealed partial class PluginUI : Window
 
         switch (page)
         {
-            case Page.NextUp:
-                DrawNextUpTab();
-                break;
             case Page.Collection:
             case Page.Upgrade:
                 DrawRelicsTab(armorTab: false);
@@ -130,7 +127,6 @@ public sealed partial class PluginUI : Window
             return;
         }
 
-        DrawTab(SharedStrings.NextUp + "###tab_next_up", Page.NextUp, group, forced);
         DrawTab(SharedStrings.Relics + "###tab_relics", Page.Collection, group, forced);
         DrawTab(SharedStrings.Armor + "###tab_armor", Page.Armor, group, forced);
         DrawTab(SharedStrings.Materials + "###tab_materials", Page.Materials, group, forced);

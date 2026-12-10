@@ -482,34 +482,4 @@
   <data name="PickARelicOnTheLeft" xml:space="preserve">
     <value>请在左侧选择一件遗器。</value>
   </data>
-  <data name="NextUpNext" xml:space="preserve">
-    <value>下一项：{0}（还有 {1} 项）</value>
-  </data>
-  <data name="NextUpNeedsYou" xml:space="preserve">
-    <value>需要你处理：{0}</value>
-  </data>
-  <data name="NextUpNothingToRun" xml:space="preserve">
-    <value>这里暂时没有可运行的内容 - 请查看遗器页面。</value>
-  </data>
-  <data name="NextUpEmpty" xml:space="preserve">
-    <value>没有进行中的项目。开始一件遗器，或在“遗器”标签页中固定一件，它就会显示在这里。</value>
-  </data>
-  <data name="NextUpStage" xml:space="preserve">
-    <value>第 {0}/{1} 阶段：{2}</value>
-  </data>
-  <data name="NextUpOpen" xml:space="preserve">
-    <value>打开</value>
-  </data>
-  <data name="NextUpHide" xml:space="preserve">
-    <value>隐藏</value>
-  </data>
-  <data name="NextUpPin" xml:space="preserve">
-    <value>固定到“接下来”</value>
-  </data>
-  <data name="NextUpUnpin" xml:space="preserve">
-    <value>取消固定</value>
-  </data>
-  <data name="NextUpPinTooltip" xml:space="preserve">
-    <value>即使尚未开始，也在“接下来”页面显示此遗器和职业。</value>
-  </data>
 </root>

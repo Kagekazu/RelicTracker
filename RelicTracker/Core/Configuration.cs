@@ -16,10 +16,6 @@ public sealed class CharacterProgress
 
     public HashSet<string> AchievementStepDone { get; set; } = new(StringComparer.Ordinal);
 
-    public HashSet<string> PinnedRelics { get; set; } = new(StringComparer.Ordinal);
-
-    public HashSet<string> HiddenRelics { get; set; } = new(StringComparer.Ordinal);
-
     public ulong FfxivCollectCharacterId { get; set; }
 }
 

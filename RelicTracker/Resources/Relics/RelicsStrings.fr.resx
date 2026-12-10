@@ -486,34 +486,4 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="PickARelicOnTheLeft" xml:space="preserve">
     <value>Choisissez une relique à gauche.</value>
   </data>
-  <data name="NextUpNext" xml:space="preserve">
-    <value>Ensuite : {0} (+{1} autres)</value>
-  </data>
-  <data name="NextUpNeedsYou" xml:space="preserve">
-    <value>Requiert votre action : {0}</value>
-  </data>
-  <data name="NextUpNothingToRun" xml:space="preserve">
-    <value>Rien à lancer ici pour l'instant - voir la page de la relique.</value>
-  </data>
-  <data name="NextUpEmpty" xml:space="preserve">
-    <value>Rien en cours. Commencez une relique ou épinglez-en une depuis l'onglet « Reliques », et elle apparaîtra ici.</value>
-  </data>
-  <data name="NextUpStage" xml:space="preserve">
-    <value>stade {0} sur {1} : {2}</value>
-  </data>
-  <data name="NextUpOpen" xml:space="preserve">
-    <value>Ouvrir</value>
-  </data>
-  <data name="NextUpHide" xml:space="preserve">
-    <value>Masquer</value>
-  </data>
-  <data name="NextUpPin" xml:space="preserve">
-    <value>Épingler dans « À suivre »</value>
-  </data>
-  <data name="NextUpUnpin" xml:space="preserve">
-    <value>Détacher</value>
-  </data>
-  <data name="NextUpPinTooltip" xml:space="preserve">
-    <value>Affiche cette relique et ce job sur la page « À suivre », même avant de la commencer.</value>
-  </data>
 </root>

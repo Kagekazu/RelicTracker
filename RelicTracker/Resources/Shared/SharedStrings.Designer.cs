@@ -147,12 +147,6 @@ namespace RelicTracker.Resources.Shared {
             }
         }
 
-        internal static string NextUp {
-            get {
-                return ResourceManager.GetString("NextUp", resourceCulture);
-            }
-        }
-
         internal static string OpenMaterialsX {
             get {
                 return ResourceManager.GetString("OpenMaterialsX", resourceCulture);

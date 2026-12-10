@@ -41,20 +41,12 @@ public sealed partial class PluginUI
         }
 
         ImGui.TextColored(HeaderColor, Loc.Format(RelicsStrings.StepAndJob, GameText.Name(stepName), GameText.Job(job)));
-        ImGui.SameLine();
-        DrawPinButton(weapon, job);
         if (stageComplete)
         {
             ImGui.TextColored(GoodColor, RelicsStrings.UpgradeComplete);
         }
         else
         {
-            if (selected == next)
-            {
-                var (actions, manual) = PlanSummary(weapon, slot, selected);
-                ImGui.TextColored(MutedColor, SummaryLine(actions, manual));
-            }
-
             DrawStepRunner(weapon, stepName, slot);
             DrawZodiacProgress(weapon, stepName, slot);
             if (weapon.CollectType == "Phantom Weapons")

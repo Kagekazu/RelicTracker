@@ -481,34 +481,4 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="PickARelicOnTheLeft" xml:space="preserve">
     <value>Pick a relic on the left.</value>
   </data>
-  <data name="NextUpNext" xml:space="preserve">
-    <value>Next: {0} (+{1} more)</value>
-  </data>
-  <data name="NextUpNeedsYou" xml:space="preserve">
-    <value>Needs you: {0}</value>
-  </data>
-  <data name="NextUpNothingToRun" xml:space="preserve">
-    <value>Nothing to run here yet - see the relic page.</value>
-  </data>
-  <data name="NextUpEmpty" xml:space="preserve">
-    <value>Nothing in progress. Start a relic, or pin one from the Relics tab, and it shows up here.</value>
-  </data>
-  <data name="NextUpStage" xml:space="preserve">
-    <value>stage {0} of {1}: {2}</value>
-  </data>
-  <data name="NextUpOpen" xml:space="preserve">
-    <value>Open</value>
-  </data>
-  <data name="NextUpHide" xml:space="preserve">
-    <value>Hide</value>
-  </data>
-  <data name="NextUpPin" xml:space="preserve">
-    <value>Pin to Next up</value>
-  </data>
-  <data name="NextUpUnpin" xml:space="preserve">
-    <value>Unpin</value>
-  </data>
-  <data name="NextUpPinTooltip" xml:space="preserve">
-    <value>Show this relic and job on the Next up page, even before you start it.</value>
-  </data>
 </root>

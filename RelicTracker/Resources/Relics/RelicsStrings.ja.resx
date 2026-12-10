@@ -486,34 +486,4 @@
   <data name="PickARelicOnTheLeft" xml:space="preserve">
     <value>左からレリックを選んでください。</value>
   </data>
-  <data name="NextUpNext" xml:space="preserve">
-    <value>次: {0}（ほか{1}件）</value>
-  </data>
-  <data name="NextUpNeedsYou" xml:space="preserve">
-    <value>要対応: {0}</value>
-  </data>
-  <data name="NextUpNothingToRun" xml:space="preserve">
-    <value>ここではまだ実行できるものがありません。レリックのページを確認してください。</value>
-  </data>
-  <data name="NextUpEmpty" xml:space="preserve">
-    <value>進行中のものはありません。レリックを開始するか、「レリック」タブからピン留めすると、ここに表示されます。</value>
-  </data>
-  <data name="NextUpStage" xml:space="preserve">
-    <value>段階 {0}/{1}: {2}</value>
-  </data>
-  <data name="NextUpOpen" xml:space="preserve">
-    <value>開く</value>
-  </data>
-  <data name="NextUpHide" xml:space="preserve">
-    <value>非表示</value>
-  </data>
-  <data name="NextUpPin" xml:space="preserve">
-    <value>「次にやること」にピン留め</value>
-  </data>
-  <data name="NextUpUnpin" xml:space="preserve">
-    <value>ピン留めを解除</value>
-  </data>
-  <data name="NextUpPinTooltip" xml:space="preserve">
-    <value>開始前でも、このレリックとジョブを「次にやること」ページに表示します。</value>
-  </data>
 </root>

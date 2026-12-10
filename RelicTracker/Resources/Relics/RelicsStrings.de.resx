@@ -482,34 +482,4 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="PickARelicOnTheLeft" xml:space="preserve">
     <value>Wähle links ein Relikt aus.</value>
   </data>
-  <data name="NextUpNext" xml:space="preserve">
-    <value>Als Nächstes: {0} (+{1} weitere)</value>
-  </data>
-  <data name="NextUpNeedsYou" xml:space="preserve">
-    <value>Braucht dich: {0}</value>
-  </data>
-  <data name="NextUpNothingToRun" xml:space="preserve">
-    <value>Hier gibt es noch nichts auszuführen - siehe die Relikt-Seite.</value>
-  </data>
-  <data name="NextUpEmpty" xml:space="preserve">
-    <value>Nichts in Arbeit. Beginne ein Relikt oder hefte eins im Reiter „Relikte“ an, dann erscheint es hier.</value>
-  </data>
-  <data name="NextUpStage" xml:space="preserve">
-    <value>Stufe {0} von {1}: {2}</value>
-  </data>
-  <data name="NextUpOpen" xml:space="preserve">
-    <value>Öffnen</value>
-  </data>
-  <data name="NextUpHide" xml:space="preserve">
-    <value>Ausblenden</value>
-  </data>
-  <data name="NextUpPin" xml:space="preserve">
-    <value>An „Als Nächstes“ anheften</value>
-  </data>
-  <data name="NextUpUnpin" xml:space="preserve">
-    <value>Lösen</value>
-  </data>
-  <data name="NextUpPinTooltip" xml:space="preserve">
-    <value>Zeigt dieses Relikt und diesen Job auf der Seite „Als Nächstes“ an, auch bevor du damit beginnst.</value>
-  </data>
 </root>

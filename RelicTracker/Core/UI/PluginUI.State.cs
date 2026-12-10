@@ -45,12 +45,10 @@ public sealed partial class PluginUI
         lastInventoryCountsInvalidateTick = now;
         InvalidateOwnedCountCache();
         InvalidateShoppingCache();
-        planCache.Clear();
     }
 
     public void OnCharacterChanged()
     {
-        planCache.Clear();
         config.MigrateLegacyProgressIfNeeded();
         collectInputInitialized = false;
         InvalidateOwnershipCache();

@@ -143,9 +143,6 @@
   <data name="RunnerResult" xml:space="preserve">
     <value>前回の実行</value>
   </data>
-  <data name="NextUp" xml:space="preserve">
-    <value>次にやること</value>
-  </data>
   <data name="Armor" xml:space="preserve">
     <value>防具</value>
   </data>
