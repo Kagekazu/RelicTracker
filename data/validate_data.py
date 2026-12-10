@@ -211,6 +211,10 @@ def main() -> int:
     for item, entry in farming.get("items", {}).items():
         if not item.isdigit() or not entry.get("zones") or any(not isinstance(zone, int) or zone <= 0 for zone in entry["zones"]):
             fail(errors, f"fate_farming: item {item} needs an id and at least one zone")
+    for item, entry in farming.get("occult", {}).items():
+        if (not item.isdigit() or entry.get("territory") not in (1252, 1346) or not entry.get("content") or not entry.get("quest")
+                or not (entry.get("fates") or entry.get("criticalEncounters"))):
+            fail(errors, f"fate_farming: occult item {item} needs a Horn, its content, the quest and at least one FATE or CE")
 
     line_files = (("relic_lines", relic_lines), ("ultimate_weapons", ultimates))
     for label, index, line in [(name, i, item) for name, lines in line_files for i, item in enumerate(lines)]:

@@ -1,3 +1,4 @@
+using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin.Services;
 using ECommons;
 using ECommons.UIHelpers.AddonMasterImplementations;
@@ -9,6 +10,7 @@ using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
 using RelicTracker.Runner;
 using RelicTracker.Runner.Fates;
+using RelicTracker.Runner.Occult;
 
 namespace RelicTracker;
 
@@ -253,6 +255,9 @@ public sealed partial class PluginUI
         List<StepAction> gathers = [];
         List<StepAction> fish = [];
         List<StepAction> farms = [];
+        Dictionary<(uint Horn, uint Quest), List<(uint Id, string Name)>> occultDrops = [];
+        HashSet<uint> materialQuests = [];
+        var quests = catalog.QuestsFor(line.CollectType, stepName)?.ForSlot(slot);
         // Farming that needs this stage's starting weapon equipped can't run ahead of the stage.
         var farmStep = catalog.FarmFor(line.CollectType, stepName) is { } farm && (withTurnIn || !farm.EquipPrevious) ? farm : null;
         List<StepAction> crafts = [];
@@ -266,6 +271,11 @@ public sealed partial class PluginUI
             if (remaining == 0 || item.IsPrecraft)
             {
                 continue;
+            }
+
+            if (item.UnlockQuest > 65536u)
+            {
+                materialQuests.Add(item.UnlockQuest - 65536u);
             }
 
             var what = $"{remaining:N0} × {item.Name}";
@@ -292,6 +302,15 @@ public sealed partial class PluginUI
                         WahToolsIpc.StopOurs,
                         WahToolsIpc.ReleaseIfOurs));
                     break;
+                case "content" when catalog.Farming!.Occult.TryGetValue(itemId, out var occult) && OccultPluginMissing(occult) is null
+                                   && OccultQuestReachable(occult.Quest, quests):
+                    if (!occultDrops.TryGetValue((occult.Territory, occult.Quest), out var drops))
+                    {
+                        occultDrops[(occult.Territory, occult.Quest)] = drops = [];
+                    }
+
+                    drops.Add((itemId, item.Name));
+                    break;
                 case "content" when farmStep is not null && catalog.Farming!.Items.TryGetValue(itemId, out var farmItem)
                                    && BossModIpc.IsReady && MappingTheRealmIpc.IsReady:
                     farms.Add(FarmAction(itemId, item.Name, farmItem, () => StepItemRemaining(line, stepName, slot, itemId) == 0));
@@ -309,6 +328,8 @@ public sealed partial class PluginUI
                     {
                         "gather" when !GatherChillIpc.IsReady => "Gather & Chill",
                         "fish" when !WahToolsIpc.IsReady => "WahTools",
+                        "content" when catalog.Farming!.Occult.TryGetValue(itemId, out var occult) => OccultPluginMissing(occult)
+                            ?? Loc.Format(RelicsStrings.RunnerQuestNotUnlocked, QuestName(occult.Quest - 65536u)),
                         "content" when farmStep is not null && catalog.Farming!.Items.ContainsKey(itemId) => !BossModIpc.IsReady ? "Boss Mod" : "MappingTheRealm",
                         "buy" when !KnightshopperIpc.IsReady && KnightshopperIpc.TryParseCurrency(item.ObtainVia, out _) => "Knightshopper",
                         _ => null,
@@ -319,6 +340,13 @@ public sealed partial class PluginUI
                     manual.Add(plugin is null ? task : Loc.Format(RelicsStrings.RunnerNeedsPlugin, task, plugin));
                     break;
             }
+        }
+
+        foreach (var ((horn, quest), drops) in occultDrops)
+        {
+            uint[] ids = [.. drops.Select(drop => drop.Id)];
+            farms.Add(OccultAction(horn, quest, ids, string.Join(", ", drops.Select(drop => drop.Name)),
+                () => ids.All(id => StepItemRemaining(line, stepName, slot, id) == 0)));
         }
 
         foreach (var (currency, items) in purchases)
@@ -362,25 +390,27 @@ public sealed partial class PluginUI
         // Materials no plugin can get (Bozja drops) would make the turn-in stop halfway.
         var materialsMissing = manual.Count > 0;
         List<StepAction> unlock = [];
+        List<StepAction> handIns = [];
         List<StepAction> turnIn = [];
         var trade = catalog.TradeFor(line.CollectType, stepName);
-        var quests = catalog.QuestsFor(line.CollectType, stepName)?.ForSlot(slot);
         // Phantom: a stage's one-time quest gives its first weapon; later jobs trade at the NPC.
         if (quests is not null && (trade is null || quests.OneTime.Any(id => !IsQuestDone(id + 65536u))))
         {
-            PlanUpgradeQuests(line, stepName, slot, quests, unlock, turnIn, manual);
+            PlanUpgradeQuests(line, stepName, slot, quests, materialQuests, unlock, handIns, turnIn, manual);
         }
-        else if (trade is not null && slot < trade.Slots.Count && (quests is null || PlanPrerequisites(quests, [], unlock, manual)))
+        else if (trade is not null && slot < trade.Slots.Count && (quests is null || PlanPrerequisites(quests, [], materialQuests, unlock, handIns, manual)))
         {
             PlanTrade(line, stepName, slot, trade, turnIn, manual);
         }
 
         if (!withTurnIn)
         {
+            handIns.Clear();
             turnIn.Clear();
         }
-        else if (materialsMissing && turnIn.Count > 0)
+        else if (materialsMissing && handIns.Count + turnIn.Count > 0)
         {
+            handIns.Clear();
             turnIn.Clear();
             manual.Add(RelicsStrings.RunnerTurnInAfterMaterials);
         }
@@ -390,12 +420,13 @@ public sealed partial class PluginUI
             farms.Insert(0, EquipRelicAction(line.RelicId(slot, tier - 1)));
         }
 
-        return ([.. unlock, .. buys, .. gathers, .. fish, .. farms, .. crafts, .. turnIn], manual);
+        return ([.. unlock, .. buys, .. gathers, .. fish, .. farms, .. crafts, .. handIns, .. turnIn], manual);
     }
 
     // Earlier quests come first; the one-time quest makes the first weapon of a step, later jobs use the repeatable ones, in order.
     private void PlanUpgradeQuests(
-        RelicLine line, string stepName, int slot, StepQuests quests, List<StepAction> unlock, List<StepAction> turnIn, List<string> manual)
+        RelicLine line, string stepName, int slot, StepQuests quests, IReadOnlySet<uint> materialQuests,
+        List<StepAction> unlock, List<StepAction> handIns, List<StepAction> turnIn, List<string> manual)
     {
         var oneTime = quests.OneTime.FirstOrDefault(id => !IsQuestDone(id + 65536u));
         List<uint> chain = oneTime != 0 ? [oneTime] : [.. quests.Repeatable];
@@ -418,7 +449,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        if (!PlanPrerequisites(quests, chain, unlock, manual))
+        if (!PlanPrerequisites(quests, chain, materialQuests, unlock, handIns, manual))
         {
             return;
         }
@@ -667,8 +698,11 @@ public sealed partial class PluginUI
         _ => string.Empty,
     };
 
-    private bool PlanPrerequisites(StepQuests quests, IReadOnlyCollection<uint> skip, List<StepAction> unlock, List<string> manual)
+    // From the first quest that takes this step's materials on, prerequisites wait until the materials are in.
+    private bool PlanPrerequisites(
+        StepQuests quests, IReadOnlyCollection<uint> skip, IReadOnlySet<uint> materialQuests, List<StepAction> unlock, List<StepAction> handIns, List<string> manual)
     {
+        var target = unlock;
         if (quests.MainScenario.FirstOrDefault(id => !IsQuestDone(id + 65536u)) is var gate and not 0)
         {
             manual.Add(Loc.Format(RelicsStrings.RunnerFinishMainScenario, QuestName(gate)));
@@ -689,7 +723,12 @@ public sealed partial class PluginUI
                 return false;
             }
 
-            unlock.Add(QuestAction(questId, RelicsStrings.RunnerDoQuest, () => IsQuestDone(questId + 65536u)));
+            if (materialQuests.Contains(questId))
+            {
+                target = handIns;
+            }
+
+            target.Add(QuestAction(questId, RelicsStrings.RunnerDoQuest, () => IsQuestDone(questId + 65536u)));
         }
 
         return true;
@@ -830,6 +869,76 @@ public sealed partial class PluginUI
             },
             () => run is { Failure: not FarmFailure.None } failed ? FarmFailureText(failed) : null);
     }
+
+    private const uint PhantomVillage = 1278;
+    private const uint Jeffroy = 1053611;
+    private const string JeffroyScript = "custom/009/CtsMkdEntrance_00929";
+
+    // Questionable is only needed to accept the quest the drops depend on.
+    private static string? OccultPluginMissing(OccultFarmItem occult) =>
+        !BocchiIpc.IsReady ? "BOCCHI"
+        : !MappingTheRealmIpc.IsReady ? "MappingTheRealm"
+        : !TextAdvanceIpc.IsEnabled ? "TextAdvance"
+        : !QuestionableIpc.IsReady && !QuestManager.IsQuestComplete(occult.Quest) && !IsQuestAccepted(occult.Quest) ? "Questionable"
+        : null;
+
+    // Earlier quests still to do are planned first and unlock it; otherwise it must be accepted or ready to accept.
+    private bool OccultQuestReachable(uint quest, StepQuests? quests)
+    {
+        var questId = quest - 65536u;
+        return IsQuestAccepted(quest) || QuestionableIpc.CanStart(questId)
+               || quests?.Prerequisites.TakeWhile(id => id != questId).Any(id => !IsQuestDone(id + 65536u)) == true;
+    }
+
+    private static unsafe bool IsQuestAccepted(uint quest) =>
+        QuestManager.Instance() is var manager && manager != null && manager->IsQuestAccepted(quest);
+
+    // The Horns are queued for at Jeffroy in the Phantom Village: his menu names the content, then a Yes./No. menu confirms.
+    private StepAction OccultAction(uint horn, uint quest, uint[] items, string itemNames, Func<bool> isDone)
+    {
+        OccultFarm? run = null;
+        var occult = catalog.Farming!.Occult.Values.First(entry => entry.Territory == horn && entry.Quest == quest);
+        uint[] fates = [.. catalog.Farming.Occult.Where(entry => items.Contains(entry.Key)).SelectMany(entry => entry.Value.Fates).Distinct()];
+        uint[] encounters = [.. catalog.Farming.Occult.Where(entry => items.Contains(entry.Key)).SelectMany(entry => entry.Value.CriticalEncounters).Distinct()];
+        var content = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.ContentFinderCondition>().GetRowOrDefault(occult.Content)?.Name.ExtractText() ?? string.Empty;
+        var yes = ScriptLine(JeffroyScript, "A1_000_005")?.ExtractText().Trim() ?? string.Empty;
+        return new(
+            Loc.Format(RelicsStrings.RunnerFarmOccult, itemNames),
+            () =>
+            {
+                if (content.Length == 0 || yes.Length == 0)
+                {
+                    return RelicsStrings.OccultCouldntQueue;
+                }
+
+                run = new(new GameOccultWorld(quest, content, fates, encounters), () => Environment.TickCount64, horn,
+                    () => new TalkTrade(new GameTradeWorld(Jeffroy, PhantomVillage, skipTalk: true), () => Environment.TickCount64,
+                        entry => entry.Contains(content, StringComparison.OrdinalIgnoreCase), yes, null,
+                        () => Svc.Condition[ConditionFlag.InDutyQueue] || Svc.Condition[ConditionFlag.WaitingForDutyFinder] || Svc.ClientState.TerritoryType == horn),
+                    isDone);
+                run.Start();
+                return null;
+            },
+            () =>
+            {
+                run?.Update();
+                return run is { Finished: false };
+            },
+            isDone,
+            () => run?.Abort(),
+            null,
+            () => run is { Failure: not OccultFailure.None } failed ? OccultFailureText(failed) : null);
+    }
+
+    private static string OccultFailureText(OccultFarm farm) => farm.Failure switch
+    {
+        OccultFailure.Quest => farm.Detail ?? RelicsStrings.OccultQuestNotAccepted,
+        OccultFailure.Entry => farm.Detail ?? RelicsStrings.OccultCouldntQueue,
+        OccultFailure.Queue => RelicsStrings.OccultQueueDidntPop,
+        OccultFailure.Farm => farm.Detail ?? RelicsStrings.OccultBocchiStopped,
+        OccultFailure.OtherQueue => RelicsStrings.OccultAlreadyQueued,
+        _ => string.Empty,
+    };
 
     private static string FarmFailureText(FateFarm farm) => farm.Failure switch
     {

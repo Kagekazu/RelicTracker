@@ -182,4 +182,7 @@
   <data name="GeneralTab" xml:space="preserve">
     <value>General</value>
   </data>
+  <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
+    <value>"Do this step" enters Occult Crescent and farms Demiatma, Crystal Paste and Phantom Dispellers with it.</value>
+  </data>
 </root>

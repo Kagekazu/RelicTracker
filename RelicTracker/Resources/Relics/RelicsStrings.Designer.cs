@@ -399,6 +399,36 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string OccultAlreadyQueued {
+            get {
+                return ResourceManager.GetString("OccultAlreadyQueued", resourceCulture);
+            }
+        }
+
+        internal static string OccultBocchiStopped {
+            get {
+                return ResourceManager.GetString("OccultBocchiStopped", resourceCulture);
+            }
+        }
+
+        internal static string OccultCouldntQueue {
+            get {
+                return ResourceManager.GetString("OccultCouldntQueue", resourceCulture);
+            }
+        }
+
+        internal static string OccultQuestNotAccepted {
+            get {
+                return ResourceManager.GetString("OccultQuestNotAccepted", resourceCulture);
+            }
+        }
+
+        internal static string OccultQueueDidntPop {
+            get {
+                return ResourceManager.GetString("OccultQueueDidntPop", resourceCulture);
+            }
+        }
+
         internal static string OrExchangeItemAtTheNorthHornArmorer {
             get {
                 return ResourceManager.GetString("OrExchangeItemAtTheNorthHornArmorer", resourceCulture);
@@ -516,6 +546,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerFarmFates {
             get {
                 return ResourceManager.GetString("RunnerFarmFates", resourceCulture);
+            }
+        }
+
+        internal static string RunnerFarmOccult {
+            get {
+                return ResourceManager.GetString("RunnerFarmOccult", resourceCulture);
             }
         }
 

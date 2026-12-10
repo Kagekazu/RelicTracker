@@ -481,4 +481,22 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="PickARelicOnTheLeft" xml:space="preserve">
     <value>Pick a relic on the left.</value>
   </data>
+  <data name="RunnerFarmOccult" xml:space="preserve">
+    <value>Farm {0} in Occult Crescent with BOCCHI</value>
+  </data>
+  <data name="OccultQuestNotAccepted" xml:space="preserve">
+    <value>The quest these drops need couldn't be accepted.</value>
+  </data>
+  <data name="OccultCouldntQueue" xml:space="preserve">
+    <value>Couldn't queue for Occult Crescent at Jeffroy in the Phantom Village.</value>
+  </data>
+  <data name="OccultQueueDidntPop" xml:space="preserve">
+    <value>The Occult Crescent queue didn't pop. Try again later.</value>
+  </data>
+  <data name="OccultBocchiStopped" xml:space="preserve">
+    <value>BOCCHI stopped farming before everything dropped (you left the Horn, or BOCCHI was switched to another mode).</value>
+  </data>
+  <data name="OccultAlreadyQueued" xml:space="preserve">
+    <value>You are already in a queue. Leave it first, then press "Do this step" again.</value>
+  </data>
 </root>

@@ -212,4 +212,10 @@
   <data name="BossModRefusedThePreset" xml:space="preserve">
     <value>Boss Mod didn't accept Reliquary's FATE preset.</value>
   </data>
+  <data name="BocchiIsntLoaded" xml:space="preserve">
+    <value>BOCCHI isn't loaded, or is too old. Enable or update it in /xlplugins.</value>
+  </data>
+  <data name="BocchiDidntStartTheFarm" xml:space="preserve">
+    <value>BOCCHI didn't start farming (another BOCCHI mode on, or not in Occult Crescent?).</value>
+  </data>
 </root>

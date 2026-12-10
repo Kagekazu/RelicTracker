@@ -199,10 +199,18 @@ public sealed record FarmItem(
     [property: JsonPropertyName("zones")] List<uint> Zones,
     [property: JsonPropertyName("verified")] bool Verified);
 
+public sealed record OccultFarmItem(
+    [property: JsonPropertyName("territory")] uint Territory,
+    [property: JsonPropertyName("content")] uint Content,
+    [property: JsonPropertyName("quest")] uint Quest,
+    [property: JsonPropertyName("fates")] uint[] Fates,
+    [property: JsonPropertyName("criticalEncounters")] uint[] CriticalEncounters);
+
 public sealed record FateFarming(
     [property: JsonPropertyName("steps")] Dictionary<string, Dictionary<string, FarmStep>> Steps,
     [property: JsonPropertyName("items")] Dictionary<uint, FarmItem> Items,
-    [property: JsonPropertyName("escortRule")] int EscortRule);
+    [property: JsonPropertyName("escortRule")] int EscortRule,
+    [property: JsonPropertyName("occult")] Dictionary<uint, OccultFarmItem> Occult);
 
 public sealed class RelicCatalog
 {

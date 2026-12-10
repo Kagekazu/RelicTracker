@@ -313,6 +313,23 @@ LUMINOUS_ZONES = {
 OVERWORLD = "1"
 ESCORT_RULE = "3"
 
+# Occult Crescent drops are server-side. Demiatma: BOCCHI's table, matched against the wiki (2026-12-10);
+# Dispellers and Crystal Paste: wiki tables. Fate ids are Fate rows, CE ids DynamicEvent rows.
+SOUTH_HORN = {"territory": 1252, "content": 1018}
+NORTH_HORN = {"territory": 1346, "content": 1093}
+OCCULT_DROPS = {
+    "Azurite Demiatma": (SOUTH_HORN, [1962, 1963, 1970], [33, 35, 36]),
+    "Verdigris Demiatma": (SOUTH_HORN, [1968, 1969, 1977], [37]),
+    "Malachite Demiatma": (SOUTH_HORN, [1966], [38, 39, 47]),
+    "Realgar Demiatma": (SOUTH_HORN, [1965, 1967], [41, 43, 45]),
+    "Caput Mortuum Demiatma": (SOUTH_HORN, [1972], [40, 42, 46]),
+    "Orpiment Demiatma": (SOUTH_HORN, [1964, 1971, 1976], [34, 44]),
+    "Crystal Paste": (SOUTH_HORN, [], list(range(33, 48))),
+    "Phantom Dispeller α": (NORTH_HORN, [2074, 2077, 2081, 2082], [49, 52, 55, 59, 62]),
+    "Phantom Dispeller β": (NORTH_HORN, [2073, 2075, 2078, 2080, 2084], [51, 53, 54, 57, 60]),
+    "Phantom Dispeller γ": (NORTH_HORN, [2072, 2076, 2079, 2083], [50, 56, 58, 61, 63]),
+}
+
 
 def overworld_zones():
     header, rows = load_sheet(SHEETS, "TerritoryType")
@@ -338,7 +355,18 @@ def build_fates(lines):
             items[ids[f"Atma of the {sign}"]] = {"zones": candidates, "verified": False}
     for element, zone_name in LUMINOUS_ZONES.items():
         items[ids[f"Luminous {element} Crystal"]] = {"zones": [by_name[zone_name]], "verified": False}
+    quests = {row["material"]: row.get("unlockQuest") for rows in extra.values() for row in rows}
+    _, fates = load_sheet(SHEETS, "Fate")
+    fate_ids = {int(row[0]) for row in fates if row[0].isdigit()}
+    occult = {}
+    for material, (horn, fate_list, ce_list) in OCCULT_DROPS.items():
+        if material not in ids or not quests.get(material):
+            raise SystemExit(f"Occult drop {material}: not a one-time material with an unlock quest")
+        if missing := [fate for fate in fate_list if fate not in fate_ids]:
+            raise SystemExit(f"Occult drop {material}: no Fate rows {missing}")
+        occult[str(ids[material])] = {**horn, "quest": quests[material], "fates": fate_list, "criticalEncounters": ce_list}
     return {
+        "occult": occult,
         "steps": {
             "A Relic Reborn": {"Atma": {"equipPrevious": True}},
             "Anima Weapons": {"Animated": {"equipPrevious": False}},

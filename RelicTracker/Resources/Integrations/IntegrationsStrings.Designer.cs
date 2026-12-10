@@ -69,6 +69,18 @@ namespace RelicTracker.Resources.Integrations {
             }
         }
 
+        internal static string BocchiDidntStartTheFarm {
+            get {
+                return ResourceManager.GetString("BocchiDidntStartTheFarm", resourceCulture);
+            }
+        }
+
+        internal static string BocchiIsntLoaded {
+            get {
+                return ResourceManager.GetString("BocchiIsntLoaded", resourceCulture);
+            }
+        }
+
         internal static string BossModIsntLoaded {
             get {
                 return ResourceManager.GetString("BossModIsntLoaded", resourceCulture);

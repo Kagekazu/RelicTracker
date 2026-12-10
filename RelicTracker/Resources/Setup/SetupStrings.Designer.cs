@@ -51,6 +51,12 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string BocchiFarmsOccultCrescent {
+            get {
+                return ResourceManager.GetString("BocchiFarmsOccultCrescent", resourceCulture);
+            }
+        }
+
         internal static string BossModFightsFates {
             get {
                 return ResourceManager.GetString("BossModFightsFates", resourceCulture);

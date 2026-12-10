@@ -406,7 +406,8 @@ public sealed partial class PluginUI
                 row.Obtain,
                 row.ObtainVia,
                 itemIds.FirstOrDefault(id => id != 0),
-                row.OneTime);
+                row.OneTime,
+                row.UnlockQuest);
         }
     }
 
@@ -557,7 +558,8 @@ public sealed partial class PluginUI
         string? Obtain = null,
         string? ObtainVia = null,
         uint ItemId = 0,
-        bool OneTime = false)
+        bool OneTime = false,
+        uint UnlockQuest = 0)
     {
         public uint Owned => OwnedInventory + OwnedQuestCredit;
     }

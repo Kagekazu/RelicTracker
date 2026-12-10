@@ -337,6 +337,9 @@ public sealed partial class PluginUI
         DrawIntegration(new("Boss Mod", SetupStrings.BossModFightsFates,
             Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "Boss Mod"), true,
             IsPluginInstalled("BossMod"), BossModIpc.IsEnabled, BossModIpc.IsReady, null));
+        DrawIntegration(new("BOCCHI", SetupStrings.BocchiFarmsOccultCrescent,
+            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "BOCCHI"), true,
+            IsPluginInstalled("BOCCHI"), BocchiIpc.IsEnabled, BocchiIpc.IsReady, null));
         DrawIntegration(new("WahTools", SetupStrings.WahToolsCatchesFish,
             Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "WahTools"), true,
             IsPluginInstalled("WahTools"), WahToolsIpc.IsEnabled, WahToolsIpc.IsReady, null));
