@@ -141,6 +141,30 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string ChainBlocked {
+            get {
+                return ResourceManager.GetString("ChainBlocked", resourceCulture);
+            }
+        }
+
+        internal static string ChainFinished {
+            get {
+                return ResourceManager.GetString("ChainFinished", resourceCulture);
+            }
+        }
+
+        internal static string ChainPreparing {
+            get {
+                return ResourceManager.GetString("ChainPreparing", resourceCulture);
+            }
+        }
+
+        internal static string ChainStage {
+            get {
+                return ResourceManager.GetString("ChainStage", resourceCulture);
+            }
+        }
+
         internal static string Complete {
             get {
                 return ResourceManager.GetString("Complete", resourceCulture);
@@ -246,6 +270,18 @@ namespace RelicTracker.Resources.Relics {
         internal static string Fending {
             get {
                 return ResourceManager.GetString("Fending", resourceCulture);
+            }
+        }
+
+        internal static string FinishThisRelic {
+            get {
+                return ResourceManager.GetString("FinishThisRelic", resourceCulture);
+            }
+        }
+
+        internal static string FinishThisRelicTooltip {
+            get {
+                return ResourceManager.GetString("FinishThisRelicTooltip", resourceCulture);
             }
         }
 

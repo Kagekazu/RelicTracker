@@ -456,4 +456,23 @@ Lists anything it can't do for you.</value>
   <data name="FarmBossModRefused" xml:space="preserve">
     <value>Boss Mod didn't take Reliquary's FATE preset.</value>
   </data>
+  <data name="FinishThisRelic" xml:space="preserve">
+    <value>Finish this relic</value>
+  </data>
+  <data name="FinishThisRelicTooltip" xml:space="preserve">
+    <value>Runs every remaining stage of this relic for this job, one after another.
+If a stage needs something only you can do, it prepares the later stages (their quests and materials) and then stops, listing what is left.</value>
+  </data>
+  <data name="ChainStage" xml:space="preserve">
+    <value>{0}: stage {1} of {2} ({3})</value>
+  </data>
+  <data name="ChainPreparing" xml:space="preserve">
+    <value>{0}: preparing the later stages</value>
+  </data>
+  <data name="ChainFinished" xml:space="preserve">
+    <value>{0}: finished</value>
+  </data>
+  <data name="ChainBlocked" xml:space="preserve">
+    <value>{0}: waiting on you</value>
+  </data>
 </root>

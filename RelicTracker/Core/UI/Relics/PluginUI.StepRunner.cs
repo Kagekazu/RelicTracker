@@ -16,10 +16,80 @@ public sealed partial class PluginUI
 {
     private readonly StepRunner stepRunner = new(() => Environment.TickCount64);
     private string stepRunnerTitle = string.Empty;
+    private RelicLine? chainLine;
+    private int chainSlot;
+    private int? chainLastTier;
+    private bool chainPrepared;
+    private readonly List<string> chainManual = [];
 
-    public void OnFrameworkUpdate(IFramework framework) => stepRunner.Update();
+    public void OnFrameworkUpdate(IFramework framework)
+    {
+        stepRunner.Update();
+        if (chainLine is not null && !stepRunner.IsRunning)
+        {
+            ChainTick();
+        }
+    }
 
-    public void StopStepRunner() => stepRunner.Clear();
+    public void StopStepRunner()
+    {
+        chainLine = null;
+        stepRunner.Clear();
+    }
+
+    // Runs after each stage run ends: the next stage, the preparation of later stages, or the end.
+    private void ChainTick()
+    {
+        if (chainLine is not { } line)
+        {
+            return;
+        }
+
+        var slot = chainSlot;
+        var job = slot < line.JobList.Count ? line.JobList[slot] : null;
+        foreach (var entry in stepRunner.Manual.Where(entry => !chainManual.Contains(entry)))
+        {
+            chainManual.Add(entry);
+        }
+
+        InvalidateOwnershipCache();
+        var tiers = VisibleTierCount(line);
+        var next = CurrentStepTier(line, slot, GetOwnership());
+        var move = RelicChain.Next(next, tiers, chainLastTier, chainLastTier is not null && stepRunner.FailedAction is not null, chainPrepared);
+        var title = $"{GameText.Name(line.CollectType)} ({GameText.Job(job)})";
+        switch (move)
+        {
+            case ChainMove.Stage:
+                chainLastTier = next;
+                chainPrepared = false;
+                StartStage(line, line.StepName(next), slot, withTurnIn: true,
+                    Loc.Format(RelicsStrings.ChainStage, title, next + 1, tiers, GameText.Name(line.StepName(next))));
+                break;
+            case ChainMove.Prepare:
+                chainPrepared = true;
+                List<StepAction> actions = [];
+                List<string> manual = [.. chainManual];
+                for (var tier = next + 1; tier < tiers; tier++)
+                {
+                    var (stageActions, stageManual) = PlanStep(line, line.StepName(tier), slot, withTurnIn: false);
+                    actions.AddRange(stageActions);
+                    manual.AddRange(stageManual.Where(entry => !manual.Contains(entry)));
+                }
+
+                stepRunnerTitle = Loc.Format(RelicsStrings.ChainPreparing, title);
+                stepRunner.Start($"{line.CollectType}|prepare|{slot}", actions, manual);
+                break;
+            default:
+                chainLine = null;
+                if (move != ChainMove.Failed)
+                {
+                    stepRunnerTitle = move == ChainMove.Finished ? Loc.Format(RelicsStrings.ChainFinished, title) : Loc.Format(RelicsStrings.ChainBlocked, title);
+                    stepRunner.Start($"{line.CollectType}|chain|{slot}", [], [.. chainManual]);
+                }
+
+                break;
+        }
+    }
 
     private void DrawStepRunnerBar()
     {
@@ -36,6 +106,7 @@ public sealed partial class PluginUI
             ImGui.SameLine();
             if (ImGui.SmallButton(RelicsStrings.RunnerStop + "##runner_stop"))
             {
+                chainLine = null;
                 stepRunner.Stop();
             }
 
@@ -48,7 +119,7 @@ public sealed partial class PluginUI
         {
             if (ImGui.SmallButton(RelicsStrings.RunnerDismiss + "##runner_dismiss"))
             {
-                stepRunner.Clear();
+                StopStepRunner();
                 return;
             }
 
@@ -76,24 +147,33 @@ public sealed partial class PluginUI
             return;
         }
 
-        // Upgrade quests work on the job the player is on.
         var job = slot < line.JobList.Count ? line.JobList[slot] : null;
-        var jobBound = catalog.QuestsFor(line.CollectType, stepName) is not null || catalog.TradeFor(line.CollectType, stepName)?.JobBound == true;
-        var wrongJob = jobBound && !string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
-        var gearset = wrongJob ? GearsetFor(job) : -1;
-        var key = $"{line.CollectType}|{stepName}|{slot}";
+        var (wrongJob, gearset) = JobFor(line, stepName, job);
         using (ImRaii.Disabled(stepRunner.IsRunning || (wrongJob && gearset < 0)))
         {
             if (ImGui.Button(RelicsStrings.DoThisStep + "##runner_start"))
             {
-                var (actions, manual) = PlanStep(line, stepName, slot);
-                if (wrongJob)
-                {
-                    actions.Insert(0, SwitchJobAction(job!, gearset));
-                }
+                chainLine = null;
+                StartStage(line, stepName, slot, withTurnIn: true, $"{GameText.Name(stepName)} ({GameText.Job(job)})");
+            }
 
-                stepRunnerTitle = $"{GameText.Name(stepName)} ({GameText.Job(job)})";
-                stepRunner.Start(key, actions, manual);
+            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            {
+                ImGui.SetTooltip(stepRunner.IsRunning ? RelicsStrings.RunnerAnotherStepIsRunning
+                    : wrongJob && gearset < 0 ? Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job))
+                    : catalog.QuestsFor(line.CollectType, stepName) is null ? RelicsStrings.DoThisStepTooltip
+                    : RelicsStrings.DoThisStepQuestTooltip);
+            }
+
+            ImGui.SameLine();
+            if (ImGui.Button(RelicsStrings.FinishThisRelic + "##runner_chain"))
+            {
+                chainLine = line;
+                chainSlot = slot;
+                chainLastTier = null;
+                chainPrepared = false;
+                chainManual.Clear();
+                ChainTick();
             }
         }
 
@@ -101,11 +181,32 @@ public sealed partial class PluginUI
         {
             ImGui.SetTooltip(stepRunner.IsRunning ? RelicsStrings.RunnerAnotherStepIsRunning
                 : wrongJob && gearset < 0 ? Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job))
-                : catalog.QuestsFor(line.CollectType, stepName) is null ? RelicsStrings.DoThisStepTooltip
-                : RelicsStrings.DoThisStepQuestTooltip);
+                : RelicsStrings.FinishThisRelicTooltip);
         }
 
         ImGui.Spacing();
+    }
+
+    // Upgrade quests and job-bound trades work on the job the player is on.
+    private (bool WrongJob, int Gearset) JobFor(RelicLine line, string stepName, string? job)
+    {
+        var jobBound = catalog.QuestsFor(line.CollectType, stepName) is not null || catalog.TradeFor(line.CollectType, stepName)?.JobBound == true;
+        var wrongJob = jobBound && !string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
+        return (wrongJob, wrongJob ? GearsetFor(job) : -1);
+    }
+
+    private void StartStage(RelicLine line, string stepName, int slot, bool withTurnIn, string title)
+    {
+        var job = slot < line.JobList.Count ? line.JobList[slot] : null;
+        var (actions, manual) = PlanStep(line, stepName, slot, withTurnIn);
+        var (wrongJob, gearset) = JobFor(line, stepName, job);
+        if (wrongJob && gearset >= 0)
+        {
+            actions.Insert(0, SwitchJobAction(job!, gearset));
+        }
+
+        stepRunnerTitle = title;
+        stepRunner.Start($"{line.CollectType}|{stepName}|{slot}", actions, manual);
     }
 
     private void DrawStepRunnerResult()
@@ -134,13 +235,14 @@ public sealed partial class PluginUI
         ImGui.PopTextWrapPos();
     }
 
-    private (List<StepAction> Actions, List<string> Manual) PlanStep(RelicLine line, string stepName, int slot)
+    private (List<StepAction> Actions, List<string> Manual) PlanStep(RelicLine line, string stepName, int slot, bool withTurnIn = true)
     {
         List<StepAction> buys = [];
         List<StepAction> gathers = [];
         List<StepAction> fish = [];
         List<StepAction> farms = [];
-        var farmStep = catalog.FarmFor(line.CollectType, stepName);
+        // Farming that needs this stage's starting weapon equipped can't run ahead of the stage.
+        var farmStep = catalog.FarmFor(line.CollectType, stepName) is { } farm && (withTurnIn || !farm.EquipPrevious) ? farm : null;
         List<StepAction> crafts = [];
         List<string> manual = [];
         Dictionary<KnightshopperCurrency, List<StepItem>> purchases = [];
@@ -261,7 +363,11 @@ public sealed partial class PluginUI
             PlanTrade(line, stepName, slot, trade, turnIn, manual);
         }
 
-        if (materialsMissing && turnIn.Count > 0)
+        if (!withTurnIn)
+        {
+            turnIn.Clear();
+        }
+        else if (materialsMissing && turnIn.Count > 0)
         {
             turnIn.Clear();
             manual.Add(RelicsStrings.RunnerTurnInAfterMaterials);
