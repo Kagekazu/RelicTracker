@@ -51,11 +51,8 @@
   <data name="Armor" xml:space="preserve">
     <value>Rüstung</value>
   </data>
-  <data name="JobAtStage" xml:space="preserve">
-    <value>{0} bei {1}</value>
-  </data>
-  <data name="Collections" xml:space="preserve">
-    <value>Sammlungen</value>
+  <data name="OtherGroup" xml:space="preserve">
+    <value>Sonstiges</value>
   </data>
   <data name="WelcomeTitle" xml:space="preserve">
     <value>Willkommen bei Reliquary</value>
@@ -89,5 +86,11 @@
   </data>
   <data name="WelcomeCollect" xml:space="preserve">
     <value>Optional: Verknüpfe FFXIV Collect im Helfer-Tab, damit verkaufte oder weggeworfene Relikte weiter als erledigt zählen.</value>
+  </data>
+  <data name="ListYouAt" xml:space="preserve">
+    <value>Du ({0}): {1}</value>
+  </data>
+  <data name="ListFurthestAt" xml:space="preserve">
+    <value>Am weitesten: {0} bei {1}</value>
   </data>
 </root>

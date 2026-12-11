@@ -204,7 +204,7 @@
     <value>段階</value>
   </data>
   <data name="WhatToDo" xml:space="preserve">
-    <value>手順</value>
+    <value>この段階の流れ</value>
   </data>
   <data name="CraftWithArtisan" xml:space="preserve">
     <value>Artisanで製作</value>
@@ -617,5 +617,8 @@
   </data>
   <data name="AllJobsTable" xml:space="preserve">
     <value>全ジョブの表</value>
+  </data>
+  <data name="OpenToolCoffer" xml:space="preserve">
+    <value>所持品の「{0}」を開けてください。現在のクラスの道具が手に入ります。</value>
   </data>
 </root>

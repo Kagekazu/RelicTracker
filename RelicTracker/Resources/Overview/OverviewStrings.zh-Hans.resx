@@ -80,11 +80,8 @@
   <data name="Armor" xml:space="preserve">
     <value>防具</value>
   </data>
-  <data name="JobAtStage" xml:space="preserve">
-    <value>{0}：{1}</value>
-  </data>
-  <data name="Collections" xml:space="preserve">
-    <value>收藏</value>
+  <data name="OtherGroup" xml:space="preserve">
+    <value>其他</value>
   </data>
   <data name="WelcomeTitle" xml:space="preserve">
     <value>欢迎使用 Reliquary</value>
@@ -118,5 +115,11 @@
   </data>
   <data name="WelcomeCollect" xml:space="preserve">
     <value>可选：在辅助插件页签连接 FFXIV Collect，已出售或丢弃的遗器也会算作完成。</value>
+  </data>
+  <data name="ListYouAt" xml:space="preserve">
+    <value>当前职业（{0}）：{1}</value>
+  </data>
+  <data name="ListFurthestAt" xml:space="preserve">
+    <value>进度最快：{0}（{1}）</value>
   </data>
 </root>

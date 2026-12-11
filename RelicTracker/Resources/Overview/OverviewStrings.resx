@@ -78,11 +78,9 @@
   </data>
   <data name="Armor" xml:space="preserve">
     <value>Armor</value>
-  </data>  <data name="JobAtStage" xml:space="preserve">
-    <value>{0} at {1}</value>
   </data>
-  <data name="Collections" xml:space="preserve">
-    <value>Collections</value>
+  <data name="OtherGroup" xml:space="preserve">
+    <value>Other</value>
   </data>
   <data name="WelcomeTitle" xml:space="preserve">
     <value>Welcome to Reliquary</value>
@@ -116,5 +114,11 @@
   </data>
   <data name="WelcomeCollect" xml:space="preserve">
     <value>Optional: link FFXIV Collect on the Helpers tab so relics you sold or discarded still count as done.</value>
+  </data>
+  <data name="ListYouAt" xml:space="preserve">
+    <value>You ({0}): {1}</value>
+  </data>
+  <data name="ListFurthestAt" xml:space="preserve">
+    <value>Furthest: {0} at {1}</value>
   </data>
 </root>

@@ -127,9 +127,9 @@ public class TradeExchangeTests
     public void RepeatsTheExchangeWhileEachOneMakesProgress()
     {
         var world = new FakeWorld { NearNpc = true };
-        var wanted = 150;
+        var wanted = 250;
         var held = 0;
-        var trade = Trade(world, () => held >= 150, () => wanted - held);
+        var trade = Trade(world, () => held >= 250, () => wanted - held);
         trade.Start();
 
         Run(trade, 2_000);
@@ -137,13 +137,17 @@ public class TradeExchangeTests
         held = 99;
         Run(trade, 5_000);
         Assert.Equal(2, world.RowPicks);
-        Assert.Equal(51, world.LastAmount);
-        held = 150;
+        Assert.Equal(99, world.LastAmount);
+        held = 198;
+        Run(trade, 5_000);
+        Assert.Equal(3, world.RowPicks);
+        Assert.Equal(52, world.LastAmount);
+        held = 250;
         Run(trade, 1_000);
         Assert.True(trade.Finished);
         Assert.Equal(TradeFailure.None, trade.Failure);
-        Assert.Equal(2, world.Takes);
-        Assert.Equal(2, world.Releases);
+        Assert.Equal(3, world.Takes);
+        Assert.Equal(3, world.Releases);
     }
 
     [Fact]

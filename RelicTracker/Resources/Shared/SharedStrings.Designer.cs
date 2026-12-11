@@ -57,6 +57,12 @@ namespace RelicTracker.Resources.Shared {
             }
         }
 
+        internal static string CollectionTab {
+            get {
+                return ResourceManager.GetString("CollectionTab", resourceCulture);
+            }
+        }
+
         internal static string CountsTowardComponentMaterials {
             get {
                 return ResourceManager.GetString("CountsTowardComponentMaterials", resourceCulture);
@@ -198,12 +204,6 @@ namespace RelicTracker.Resources.Shared {
         internal static string RelicDataFailedToLoad {
             get {
                 return ResourceManager.GetString("RelicDataFailedToLoad", resourceCulture);
-            }
-        }
-
-        internal static string Relics {
-            get {
-                return ResourceManager.GetString("Relics", resourceCulture);
             }
         }
 

@@ -127,7 +127,7 @@ public sealed partial class PluginUI : Window
             return;
         }
 
-        DrawTab(SharedStrings.Relics + "###tab_relics", Page.Collection, group, forced);
+        DrawTab(SharedStrings.CollectionTab + "###tab_relics", Page.Collection, group, forced);
         DrawTab(SharedStrings.Materials + "###tab_materials", Page.Materials, group, forced);
         DrawTab((setUp > 0 ? Loc.Format(SharedStrings.HelpersToSetUp, setUp) : SetupStrings.HelpersTab) + "###tab_helpers", Page.Helpers, group, forced);
         if (stepRunner.Key is not null && !RunnerWindow.IsOpen

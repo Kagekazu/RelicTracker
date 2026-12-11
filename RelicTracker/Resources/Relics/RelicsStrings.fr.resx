@@ -204,7 +204,7 @@
     <value>Étape</value>
   </data>
   <data name="WhatToDo" xml:space="preserve">
-    <value>Que faire</value>
+    <value>Déroulement de ce stade</value>
   </data>
   <data name="CraftWithArtisan" xml:space="preserve">
     <value>Fabriquer avec Artisan</value>
@@ -617,5 +617,8 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   </data>
   <data name="AllJobsTable" xml:space="preserve">
     <value>Tableau de tous les jobs</value>
+  </data>
+  <data name="OpenToolCoffer" xml:space="preserve">
+    <value>Ouvrez « {0} » depuis votre inventaire : vous obtiendrez l'outil de votre classe actuelle.</value>
   </data>
 </root>

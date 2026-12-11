@@ -80,11 +80,8 @@
   <data name="Armor" xml:space="preserve">
     <value>방어구</value>
   </data>
-  <data name="JobAtStage" xml:space="preserve">
-    <value>{0}: {1}</value>
-  </data>
-  <data name="Collections" xml:space="preserve">
-    <value>수집</value>
+  <data name="OtherGroup" xml:space="preserve">
+    <value>기타</value>
   </data>
   <data name="WelcomeTitle" xml:space="preserve">
     <value>Reliquary에 오신 것을 환영합니다</value>
@@ -118,5 +115,11 @@
   </data>
   <data name="WelcomeCollect" xml:space="preserve">
     <value>선택: 보조 플러그인 탭에서 FFXIV Collect를 연결하면 판매하거나 버린 유물도 완료로 계산됩니다.</value>
+  </data>
+  <data name="ListYouAt" xml:space="preserve">
+    <value>현재 직업({0}): {1}</value>
+  </data>
+  <data name="ListFurthestAt" xml:space="preserve">
+    <value>가장 진행됨: {0}({1})</value>
   </data>
 </root>

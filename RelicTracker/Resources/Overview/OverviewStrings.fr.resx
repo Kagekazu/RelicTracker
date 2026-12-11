@@ -80,11 +80,8 @@
   <data name="Armor" xml:space="preserve">
     <value>Armures</value>
   </data>
-  <data name="JobAtStage" xml:space="preserve">
-    <value>{0} : {1}</value>
-  </data>
-  <data name="Collections" xml:space="preserve">
-    <value>Collections</value>
+  <data name="OtherGroup" xml:space="preserve">
+    <value>Autres</value>
   </data>
   <data name="WelcomeTitle" xml:space="preserve">
     <value>Bienvenue dans Reliquary</value>
@@ -118,5 +115,11 @@
   </data>
   <data name="WelcomeCollect" xml:space="preserve">
     <value>Facultatif : liez FFXIV Collect dans l'onglet Assistants pour que les reliques vendues ou jetées comptent toujours comme terminées.</value>
+  </data>
+  <data name="ListYouAt" xml:space="preserve">
+    <value>Vous ({0}) : {1}</value>
+  </data>
+  <data name="ListFurthestAt" xml:space="preserve">
+    <value>Le plus avancé : {0} ({1})</value>
   </data>
 </root>

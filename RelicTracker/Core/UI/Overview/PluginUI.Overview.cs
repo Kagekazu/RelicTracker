@@ -98,7 +98,7 @@ public sealed partial class PluginUI
         var showUltimates = ultimates.Count > 0 && (query.Length == 0 || UltimatesStrings.UltimateWeapons.Contains(query, StringComparison.OrdinalIgnoreCase));
         if (showUltimates)
         {
-            DrawGroupHeader(OverviewStrings.Collections);
+            DrawGroupHeader(OverviewStrings.OtherGroup);
             if (!ReferenceEquals(ultimatesOwned.Ownership, ownership))
             {
                 ultimatesOwned = (ownership, ultimates.Sum(line => Enumerable.Range(0, line.Jobs).Count(slot => ownership.IsStepDone(line, slot, 0))));
@@ -106,7 +106,7 @@ public sealed partial class PluginUI
 
             var owned = ultimatesOwned.Owned;
             var total = ultimates.Sum(line => line.Jobs);
-            DrawCollectionEntry(string.Empty, UltimatesEntry, OverviewStrings.Collections, ultimates[0].RelicIds.FirstOrDefault(id => id != 0),
+            DrawCollectionEntry(string.Empty, UltimatesEntry, OverviewStrings.OtherGroup, ultimates[0].RelicIds.FirstOrDefault(id => id != 0),
                 owned, total, total > 0 ? (float)owned / total : 0, null, UltimatesStrings.UltimateWeapons, () =>
                 {
                     config.DetailCollectType = UltimatesEntry;
@@ -173,7 +173,8 @@ public sealed partial class PluginUI
         var tier = slot < line.JobList.Count ? CurrentStepTier(line, slot, ownership) : int.MaxValue;
         return tier >= VisibleTierCount(line)
             ? null
-            : Loc.Format(OverviewStrings.JobAtStage, GameText.Job(line.JobList[slot]), GameText.Name(line.StepName(tier)));
+            : Loc.Format(string.Equals(EnglishJobs.Current, line.JobList[slot], StringComparison.Ordinal) ? OverviewStrings.ListYouAt : OverviewStrings.ListFurthestAt,
+                GameText.Job(line.JobList[slot]), GameText.Name(line.StepName(tier)));
     }
 
     private static bool LineMatches(RelicLine line, string query) =>

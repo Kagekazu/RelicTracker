@@ -1518,12 +1518,7 @@
                 "territory": 418
               }
             ],
-            "gathered": [
-              {
-                "item": 31128,
-                "need": 180
-              }
-            ]
+            "gathered": []
           },
           {
             "components": [],
@@ -1539,12 +1534,7 @@
                 "territory": 418
               }
             ],
-            "gathered": [
-              {
-                "item": 31126,
-                "need": 180
-              }
-            ]
+            "gathered": []
           },
           {
             "components": [],
@@ -1727,12 +1717,7 @@
                 "territory": 418
               }
             ],
-            "gathered": [
-              {
-                "item": 31133,
-                "need": 200
-              }
-            ]
+            "gathered": []
           },
           {
             "components": [],
@@ -1748,12 +1733,7 @@
                 "territory": 418
               }
             ],
-            "gathered": [
-              {
-                "item": 31131,
-                "need": 200
-              }
-            ]
+            "gathered": []
           },
           {
             "components": [],

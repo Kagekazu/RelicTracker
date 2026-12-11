@@ -47,26 +47,9 @@ public sealed partial class PluginUI
             }
         }
 
-        var showTable = config.ShowJobStageTable;
-        WrapSameLine(true, ImGui.CalcTextSize(RelicsStrings.AllJobsTable).X + ImGui.GetFrameHeight() * 1.5f, right);
-        if (ImGui.Checkbox(RelicsStrings.AllJobsTable + "##all_jobs_table", ref showTable))
-        {
-            config.ShowJobStageTable = showTable;
-            config.OnSettingChanged();
-        }
-
         if (config.DetailJob != picked)
         {
             return selected;
-        }
-
-        if (showTable)
-        {
-            selected = DrawJobStageTable(line, jobs, slot, selected, ownership);
-            if (config.DetailJob != picked)
-            {
-                return selected;
-            }
         }
 
         ImGui.Spacing();
@@ -91,6 +74,23 @@ public sealed partial class PluginUI
                     selected = tier;
                 }
             }
+        }
+
+        var showTable = config.ShowJobStageTable;
+        if (ImGui.GetItemRectMax().X + ImGui.GetFrameHeight() * 2.5f + ImGui.CalcTextSize(RelicsStrings.AllJobsTable).X <= right)
+        {
+            ImGui.SameLine(0, ImGui.GetFrameHeight());
+        }
+
+        if (ImGui.Checkbox(RelicsStrings.AllJobsTable + "##all_jobs_table", ref showTable))
+        {
+            config.ShowJobStageTable = showTable;
+            config.OnSettingChanged();
+        }
+
+        if (showTable)
+        {
+            selected = DrawJobStageTable(line, jobs, slot, selected, ownership);
         }
 
         ImGui.Spacing();

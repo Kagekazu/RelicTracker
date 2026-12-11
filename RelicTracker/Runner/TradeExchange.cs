@@ -38,7 +38,6 @@ public enum TradeFailure
 }
 
 // One exchange at an NPC's shop: walk there, talk, pick the shop, pick the row, check the dialog, hand in.
-// With amount, the row is picked again for as long as each exchange makes progress and more are wanted.
 public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received, Func<int>? amount = null)
 {
     private const int MaxPerExchange = 99;
@@ -157,8 +156,8 @@ public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, Func<st
                 }
                 else if (world.ShopOpen && Due())
                 {
-                    roundAmount = Math.Clamp(amount?.Invoke() ?? 1, 1, MaxPerExchange);
-                    if (!world.SelectRow(item, roundAmount))
+                    roundAmount = Math.Max(1, amount?.Invoke() ?? 1);
+                    if (!world.SelectRow(item, Math.Min(roundAmount, MaxPerExchange)))
                     {
                         Fail(TradeFailure.NoShopRow, null);
                     }

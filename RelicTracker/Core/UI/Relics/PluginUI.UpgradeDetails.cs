@@ -98,11 +98,6 @@ public sealed partial class PluginUI
 
         ImGui.Spacing();
         ImGui.TextColored(HeaderColor, RelicsStrings.GetMaterials);
-        if (inventoryReady && upgradeItems.Length > 0 && upgradeItems.All(item => item.Resolved && item.Owned >= item.Need))
-        {
-            ImGui.SameLine();
-            ImGui.TextColored(GoodColor, RelicsStrings.MaterialsReady);
-        }
         DrawUpgradeItemTasks(upgradeItems, inventoryReady);
 
         ImGui.Spacing();
@@ -194,12 +189,6 @@ public sealed partial class PluginUI
         if (upgradeItems.Length > 0)
         {
             ImGui.TextColored(HeaderColor, RelicsStrings.GetMaterials);
-            if (inventoryReady && upgradeItems.Any(item => item.Depth == 0)
-                && upgradeItems.All(item => item.Depth > 0 || (item.Resolved && item.Owned >= item.Need)))
-            {
-                ImGui.SameLine();
-                ImGui.TextColored(GoodColor, RelicsStrings.MaterialsReady);
-            }
             DrawUpgradeItemTasks(upgradeItems, inventoryReady,
                 craftBesideItem ? () => DrawArtisanCraftButton(weapon, stepName, slot) : null);
         }

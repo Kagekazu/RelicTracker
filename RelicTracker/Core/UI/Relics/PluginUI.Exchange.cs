@@ -6,11 +6,8 @@ using RelicTracker.Runner.Collectables;
 
 namespace RelicTracker;
 
-// Upgrade components bought with collectables at a CollectablesShop (Splendorous: Quinnana; Skysteel: Denys, Spanner), then handed to the quest.
 public sealed partial class PluginUI
 {
-    // The first quest gives a coffer with the first class's tool; the other classes' base tools are bought.
-    // EquipToGatherFrom: from this step on, the current tool must be equipped while gathering or fishing the upgrade items.
     private sealed record ToolLine(uint Coffer, string BaseToolCurrency, string? EquipToGatherFrom);
 
     private static readonly Dictionary<string, ToolLine> ToolLines = new()
@@ -102,7 +99,7 @@ public sealed partial class PluginUI
             return true;
         }
 
-        foreach (var trade in entry.ItemExchanges)
+        foreach (var trade in entry.ItemExchanges.Where(trade => GetOnCharacterItemCount(trade.Item) < trade.Need))
         {
             turnIn.Insert(0, ItemExchangeAction(trade));
         }
@@ -141,7 +138,6 @@ public sealed partial class PluginUI
         return blocked;
     }
 
-    // Plain gathered items traded many at a time for a component (e.g. 10 for 1), repeated until enough are in.
     private StepAction ItemExchangeAction(ItemExchange trade)
     {
         TradeExchange? run = null;
@@ -181,7 +177,9 @@ public sealed partial class PluginUI
             received,
             () => run?.Abort(),
             null,
-            () => run is { Failure: not TradeFailure.None } failed ? TradeFailureText(failed.Failure, failed.Detail) : null);
+            () => run is { Failure: not TradeFailure.None } failed
+                ? TradeFailureText(failed.Failure, failed.Detail)
+                : Loc.Format(RelicsStrings.RunnerManualGet, ItemDisplayNames.Resolve(trade.CostItem, string.Empty)));
     }
 
     private static string HandInFailureText(CollectableHandIn run) => run.Failure switch

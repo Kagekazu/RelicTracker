@@ -498,6 +498,8 @@ def item_exchange_offers():
     for row in rows:
         if not row[0].isdigit() or int(row[0]) not in ITEM_EXCHANGE_NPCS:
             continue
+        if not opens_item_exchange(row, columns):
+            raise SystemExit(f"SpecialShop {row[0]} doesn't open the item exchange window the runner drives")
         for slot in range(60):
             if f"Item[{slot}].Item[0]" not in columns:
                 break
@@ -527,6 +529,9 @@ def build_exchanges(actions):
     reward_header, rewards = load_sheet(SHEETS, "CollectablesShopRewardItem")
     rewards = {row[0]: dict(zip(reward_header, row)) for row in rewards}
     item_offers = item_exchange_offers()
+    # Items the step's material rows already gather must not be planned twice.
+    material_rows = json.loads((ROOT / "extracted" / "tool_extra_materials.json").read_text(encoding="utf-8"))
+    listed = {(row["step"], item) for rows in material_rows.values() for row in rows for item in row.get("materialIds", [])}
     result = {}
     for collect_type, shops_by_step in COLLECTABLE_EXCHANGES.items():
         line = lines[collect_type]
@@ -571,7 +576,7 @@ def build_exchanges(actions):
                         offer = item_offers[item][0]
                         npc_for_shop = ITEM_EXCHANGE_NPCS[offer["shop"]]
                         exchanges.append({"item": item, "need": need, **offer, "npc": npc_for_shop, "territory": npc_territory(npc_for_shop)})
-                    else:
+                    elif (step, item) not in listed:
                         gathered.append({"item": item, "need": need})
                 slots.append({"components": components, "itemExchanges": exchanges, "gathered": gathered})
             steps[step] = {"npc": npc, "territory": npc_territory(npc), "shop": shop, "slots": slots}

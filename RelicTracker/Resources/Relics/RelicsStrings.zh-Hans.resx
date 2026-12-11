@@ -204,7 +204,7 @@
     <value>阶段</value>
   </data>
   <data name="WhatToDo" xml:space="preserve">
-    <value>需要完成的事项</value>
+    <value>此阶段的流程</value>
   </data>
   <data name="CraftWithArtisan" xml:space="preserve">
     <value>使用 Artisan 制作</value>
@@ -613,5 +613,8 @@
   </data>
   <data name="AllJobsTable" xml:space="preserve">
     <value>所有职业表格</value>
+  </data>
+  <data name="OpenToolCoffer" xml:space="preserve">
+    <value>从背包中打开“{0}”：它会给出你当前职业的工具。</value>
   </data>
 </root>

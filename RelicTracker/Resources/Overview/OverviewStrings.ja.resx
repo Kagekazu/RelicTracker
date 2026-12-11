@@ -80,11 +80,8 @@
   <data name="Armor" xml:space="preserve">
     <value>防具</value>
   </data>
-  <data name="JobAtStage" xml:space="preserve">
-    <value>{0}: {1}</value>
-  </data>
-  <data name="Collections" xml:space="preserve">
-    <value>コレクション</value>
+  <data name="OtherGroup" xml:space="preserve">
+    <value>その他</value>
   </data>
   <data name="WelcomeTitle" xml:space="preserve">
     <value>Reliquaryへようこそ</value>
@@ -118,5 +115,11 @@
   </data>
   <data name="WelcomeCollect" xml:space="preserve">
     <value>任意: 補助プラグインタブでFFXIV Collectを連携すると、売却・破棄したレリックも完了として数えられます。</value>
+  </data>
+  <data name="ListYouAt" xml:space="preserve">
+    <value>現在のジョブ（{0}）: {1}</value>
+  </data>
+  <data name="ListFurthestAt" xml:space="preserve">
+    <value>最も進んでいる: {0}（{1}）</value>
   </data>
 </root>

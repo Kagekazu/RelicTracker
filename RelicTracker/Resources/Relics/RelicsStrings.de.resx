@@ -204,7 +204,7 @@
     <value>Schritt</value>
   </data>
   <data name="WhatToDo" xml:space="preserve">
-    <value>Was zu tun ist</value>
+    <value>So läuft diese Stufe ab</value>
   </data>
   <data name="CraftWithArtisan" xml:space="preserve">
     <value>Mit Artisan herstellen</value>
@@ -613,5 +613,8 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   </data>
   <data name="AllJobsTable" xml:space="preserve">
     <value>Tabelle aller Jobs</value>
+  </data>
+  <data name="OpenToolCoffer" xml:space="preserve">
+    <value>Öffne „{0}“ aus deinem Inventar: Darin ist das Werkzeug für deine aktuelle Klasse.</value>
   </data>
 </root>

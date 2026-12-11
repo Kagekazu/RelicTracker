@@ -63,21 +63,21 @@ namespace RelicTracker.Resources.Overview {
             }
         }
 
-        internal static string Collections {
-            get {
-                return ResourceManager.GetString("Collections", resourceCulture);
-            }
-        }
-
         internal static string Icon {
             get {
                 return ResourceManager.GetString("Icon", resourceCulture);
             }
         }
 
-        internal static string JobAtStage {
+        internal static string ListFurthestAt {
             get {
-                return ResourceManager.GetString("JobAtStage", resourceCulture);
+                return ResourceManager.GetString("ListFurthestAt", resourceCulture);
+            }
+        }
+
+        internal static string ListYouAt {
+            get {
+                return ResourceManager.GetString("ListYouAt", resourceCulture);
             }
         }
 
@@ -96,6 +96,12 @@ namespace RelicTracker.Resources.Overview {
         internal static string OpenHelpers {
             get {
                 return ResourceManager.GetString("OpenHelpers", resourceCulture);
+            }
+        }
+
+        internal static string OtherGroup {
+            get {
+                return ResourceManager.GetString("OtherGroup", resourceCulture);
             }
         }
 
