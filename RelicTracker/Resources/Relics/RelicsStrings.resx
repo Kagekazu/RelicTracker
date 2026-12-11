@@ -53,12 +53,6 @@
   <data name="LaterUpgrade" xml:space="preserve">
     <value>Later upgrade</value>
   </data>
-  <data name="StepAndJob" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="UpgradeComplete" xml:space="preserve">
-    <value>Upgrade complete</value>
-  </data>
   <data name="MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter" xml:space="preserve">
     <value>MogVault is off. Counts only include items on this character.</value>
   </data>
@@ -286,9 +280,6 @@ Then it walks to the NPC and trades for the upgrade, and lists anything it can't
   </data>
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>Another step is already running. Stop it first.</value>
-  </data>
-  <data name="RunnerWorking" xml:space="preserve">
-    <value>Working: {0}</value>
   </data>
   <data name="RunnerStop" xml:space="preserve">
     <value>Stop</value>
@@ -561,5 +552,74 @@ If a stage needs something only you can do, it prepares the later stages (their 
   </data>
   <data name="CosmicNeedsBattleGearset" xml:space="preserve">
     <value>Make a gearset for a combat job: the tool can't be handed in while equipped, so Ice's Cosmic Exploration swaps to it for the upgrade.</value>
+  </data>
+  <data name="RunnerHandInCollectables" xml:space="preserve">
+    <value>Trade collectables for upgrade components</value>
+  </data>
+  <data name="RunnerCatchCollectable" xml:space="preserve">
+    <value>Catch {0} as collectables</value>
+  </data>
+  <data name="HandInNotEnough" xml:space="preserve">
+    <value>Not enough good collectables to trade for all the components. Make more, then press "Do this step" again.</value>
+  </data>
+  <data name="HandInCouldntOpen" xml:space="preserve">
+    <value>Couldn't open the collectables exchange.</value>
+  </data>
+  <data name="HandInNoRow" xml:space="preserve">
+    <value>The exchange doesn't list this collectable yet (an earlier quest may be missing).</value>
+  </data>
+  <data name="HandInWouldLose" xml:space="preserve">
+    <value>The game warned that some components would be lost (inventory full or at the cap). Nothing was traded; make room, then try again.</value>
+  </data>
+  <data name="HandInStuck" xml:space="preserve">
+    <value>A collectables trade didn't go through. Check the exchange window, then try again.</value>
+  </data>
+  <data name="StageOfJob" xml:space="preserve">
+    <value>Stage {0} of {1}: {2} ({3})</value>
+  </data>
+  <data name="StageFinished" xml:space="preserve">
+    <value>Finished</value>
+  </data>
+  <data name="StageComesAfter" xml:space="preserve">
+    <value>Comes after {0}. Finish that stage first.</value>
+  </data>
+  <data name="StageNotAutomated" xml:space="preserve">
+    <value>Reliquary can't do this stage for you. Follow the steps below.</value>
+  </data>
+  <data name="StageMaterialsMissing" xml:space="preserve">
+    <value>Missing materials: {0}</value>
+  </data>
+  <data name="StageReliquaryDoes" xml:space="preserve">
+    <value>Reliquary does this</value>
+  </data>
+  <data name="StageLeftForYou" xml:space="preserve">
+    <value>Left for you</value>
+  </data>
+  <data name="StageNothingAutomated" xml:space="preserve">
+    <value>Nothing it can do here with your helpers.</value>
+  </data>
+  <data name="StageNothingLeft" xml:space="preserve">
+    <value>Nothing. Reliquary can do all of it.</value>
+  </data>
+  <data name="SetUpHelper" xml:space="preserve">
+    <value>Set up {0}</value>
+  </data>
+  <data name="RunnerRunningThisStage" xml:space="preserve">
+    <value>Running now. The runner window shows each action.</value>
+  </data>
+  <data name="RunnerFixThenRetry" xml:space="preserve">
+    <value>Fix this, then press "Do this step" again.</value>
+  </data>
+  <data name="RunnerOpenRelic" xml:space="preserve">
+    <value>Open relic</value>
+  </data>
+  <data name="StageNothingPlanned" xml:space="preserve">
+    <value>Nothing to plan for this stage right now. Follow the steps below.</value>
+  </data>
+  <data name="SplendorousOpenCoffer" xml:space="preserve">
+    <value>Open the Splendorous Coffer from your inventory: it gives the tool for the class you are on.</value>
+  </data>
+  <data name="JobOpensCurrentStage" xml:space="preserve">
+    <value>Open {0} at the stage it is on</value>
   </data>
 </root>

@@ -53,12 +53,6 @@
   <data name="LaterUpgrade" xml:space="preserve">
     <value>Amélioration ultérieure</value>
   </data>
-  <data name="StepAndJob" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="UpgradeComplete" xml:space="preserve">
-    <value>Amélioration terminée</value>
-  </data>
   <data name="MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter" xml:space="preserve">
     <value>MogVault est désactivé. Seuls les objets de ce personnage sont comptés.</value>
   </data>
@@ -291,9 +285,6 @@ Ensuite, il se rend auprès du PNJ, échange contre l'amélioration et liste ce 
   </data>
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>Une autre étape est déjà en cours. Arrêtez-la d'abord.</value>
-  </data>
-  <data name="RunnerWorking" xml:space="preserve">
-    <value>En cours : {0}</value>
   </data>
   <data name="RunnerStop" xml:space="preserve">
     <value>Arrêter</value>
@@ -566,5 +557,74 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   </data>
   <data name="CosmicNeedsBattleGearset" xml:space="preserve">
     <value>Créez une tenue pour un job de combat : l'outil ne peut pas être remis s'il est équipé, donc Ice's Cosmic Exploration passe sur cette tenue pour l'amélioration.</value>
+  </data>
+  <data name="StageOfJob" xml:space="preserve">
+    <value>Stade {0} sur {1} : {2} ({3})</value>
+  </data>
+  <data name="StageFinished" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="StageComesAfter" xml:space="preserve">
+    <value>Vient après {0}. Terminez d'abord ce stade.</value>
+  </data>
+  <data name="StageNotAutomated" xml:space="preserve">
+    <value>Reliquary ne peut pas faire ce stade pour vous. Suivez les étapes ci-dessous.</value>
+  </data>
+  <data name="StageMaterialsMissing" xml:space="preserve">
+    <value>Matériaux manquants : {0}</value>
+  </data>
+  <data name="StageReliquaryDoes" xml:space="preserve">
+    <value>Reliquary s'en charge</value>
+  </data>
+  <data name="StageLeftForYou" xml:space="preserve">
+    <value>Reste pour vous</value>
+  </data>
+  <data name="StageNothingAutomated" xml:space="preserve">
+    <value>Rien à faire ici avec vos assistants.</value>
+  </data>
+  <data name="StageNothingLeft" xml:space="preserve">
+    <value>Rien. Reliquary peut tout faire.</value>
+  </data>
+  <data name="SetUpHelper" xml:space="preserve">
+    <value>Configurer {0}</value>
+  </data>
+  <data name="RunnerRunningThisStage" xml:space="preserve">
+    <value>En cours. La fenêtre d'exécution montre chaque action.</value>
+  </data>
+  <data name="RunnerFixThenRetry" xml:space="preserve">
+    <value>Corrigez cela, puis appuyez de nouveau sur « Faire cette étape ».</value>
+  </data>
+  <data name="RunnerOpenRelic" xml:space="preserve">
+    <value>Ouvrir la relique</value>
+  </data>
+  <data name="StageNothingPlanned" xml:space="preserve">
+    <value>Rien à prévoir pour ce stade pour l'instant. Suivez les étapes ci-dessous.</value>
+  </data>
+  <data name="RunnerHandInCollectables" xml:space="preserve">
+    <value>Échanger des objets collectionnables contre des composants d'amélioration</value>
+  </data>
+  <data name="RunnerCatchCollectable" xml:space="preserve">
+    <value>Pêcher {0} en tant qu'objets collectionnables</value>
+  </data>
+  <data name="HandInNotEnough" xml:space="preserve">
+    <value>Pas assez d'objets collectionnables de bonne qualité pour obtenir tous les composants. Fabriquez-en d'autres, puis cliquez à nouveau sur « Faire cette étape ».</value>
+  </data>
+  <data name="HandInCouldntOpen" xml:space="preserve">
+    <value>Impossible d'ouvrir l'échange d'objets collectionnables.</value>
+  </data>
+  <data name="HandInNoRow" xml:space="preserve">
+    <value>L'échange ne propose pas encore cet objet collectionnable (une quête précédente manque peut-être).</value>
+  </data>
+  <data name="HandInWouldLose" xml:space="preserve">
+    <value>Le jeu a averti que des composants seraient perdus (inventaire plein ou limite atteinte). Rien n'a été échangé. Libérez de la place, puis réessayez.</value>
+  </data>
+  <data name="HandInStuck" xml:space="preserve">
+    <value>Un échange d'objets collectionnables n'a pas abouti. Vérifiez la fenêtre d'échange, puis réessayez.</value>
+  </data>
+  <data name="SplendorousOpenCoffer" xml:space="preserve">
+    <value>Ouvrez la Boîte à outils des merveilles depuis votre inventaire : elle donne l'outil de votre classe actuelle.</value>
+  </data>
+  <data name="JobOpensCurrentStage" xml:space="preserve">
+    <value>Ouvrir {0} au stade en cours</value>
   </data>
 </root>

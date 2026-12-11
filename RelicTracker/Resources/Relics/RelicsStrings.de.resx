@@ -53,12 +53,6 @@
   <data name="LaterUpgrade" xml:space="preserve">
     <value>Spätere Verbesserung</value>
   </data>
-  <data name="StepAndJob" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="UpgradeComplete" xml:space="preserve">
-    <value>Verbesserung abgeschlossen</value>
-  </data>
   <data name="MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter" xml:space="preserve">
     <value>MogVault ist deaktiviert. Die Mengen berücksichtigen nur Gegenstände dieses Charakters.</value>
   </data>
@@ -287,9 +281,6 @@ Danach läuft es zum NPC, tauscht gegen die Verbesserung ein und listet auf, was
   </data>
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>Ein anderer Schritt läuft bereits. Beende ihn zuerst.</value>
-  </data>
-  <data name="RunnerWorking" xml:space="preserve">
-    <value>In Arbeit: {0}</value>
   </data>
   <data name="RunnerStop" xml:space="preserve">
     <value>Stopp</value>
@@ -562,5 +553,74 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   </data>
   <data name="CosmicNeedsBattleGearset" xml:space="preserve">
     <value>Lege ein Ausrüstungsset für einen Kampfjob an: Das Werkzeug kann nicht abgegeben werden, solange es ausgerüstet ist, daher wechselt Ice's Cosmic Exploration dafür auf dieses Set.</value>
+  </data>
+  <data name="StageOfJob" xml:space="preserve">
+    <value>Stufe {0} von {1}: {2} ({3})</value>
+  </data>
+  <data name="StageFinished" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="StageComesAfter" xml:space="preserve">
+    <value>Kommt nach {0}. Schließe zuerst diese Stufe ab.</value>
+  </data>
+  <data name="StageNotAutomated" xml:space="preserve">
+    <value>Reliquary kann diese Stufe nicht für dich erledigen. Folge den Schritten unten.</value>
+  </data>
+  <data name="StageMaterialsMissing" xml:space="preserve">
+    <value>Fehlende Materialien: {0}</value>
+  </data>
+  <data name="StageReliquaryDoes" xml:space="preserve">
+    <value>Das erledigt Reliquary</value>
+  </data>
+  <data name="StageLeftForYou" xml:space="preserve">
+    <value>Bleibt für dich</value>
+  </data>
+  <data name="StageNothingAutomated" xml:space="preserve">
+    <value>Mit deinen Helfern kann es hier nichts erledigen.</value>
+  </data>
+  <data name="StageNothingLeft" xml:space="preserve">
+    <value>Nichts. Reliquary kann alles erledigen.</value>
+  </data>
+  <data name="SetUpHelper" xml:space="preserve">
+    <value>{0} einrichten</value>
+  </data>
+  <data name="RunnerRunningThisStage" xml:space="preserve">
+    <value>Läuft gerade. Das Ablauffenster zeigt jede Aktion.</value>
+  </data>
+  <data name="RunnerFixThenRetry" xml:space="preserve">
+    <value>Behebe das und drücke dann erneut „Diesen Schritt erledigen“.</value>
+  </data>
+  <data name="RunnerOpenRelic" xml:space="preserve">
+    <value>Relikt öffnen</value>
+  </data>
+  <data name="StageNothingPlanned" xml:space="preserve">
+    <value>Für diese Stufe gibt es gerade nichts zu planen. Folge den Schritten unten.</value>
+  </data>
+  <data name="RunnerHandInCollectables" xml:space="preserve">
+    <value>Sammlerstücke gegen Verbesserungskomponenten eintauschen</value>
+  </data>
+  <data name="RunnerCatchCollectable" xml:space="preserve">
+    <value>{0} als Sammlerstücke fangen</value>
+  </data>
+  <data name="HandInNotEnough" xml:space="preserve">
+    <value>Nicht genug gute Sammlerstücke, um alle Komponenten einzutauschen. Stell mehr her und drück dann erneut auf „Diesen Schritt erledigen“.</value>
+  </data>
+  <data name="HandInCouldntOpen" xml:space="preserve">
+    <value>Das Fenster „Sammlerstücke eintauschen“ konnte nicht geöffnet werden.</value>
+  </data>
+  <data name="HandInNoRow" xml:space="preserve">
+    <value>Dieses Sammlerstück wird beim Tausch noch nicht angeboten (vielleicht fehlt ein früherer Auftrag).</value>
+  </data>
+  <data name="HandInWouldLose" xml:space="preserve">
+    <value>Das Spiel hat gewarnt, dass Komponenten verloren gehen würden (Inventar voll oder Höchstmenge erreicht). Es wurde nichts getauscht. Schaff Platz und versuch es erneut.</value>
+  </data>
+  <data name="HandInStuck" xml:space="preserve">
+    <value>Ein Tausch von Sammlerstücken ist nicht durchgegangen. Prüf das Tauschfenster und versuch es erneut.</value>
+  </data>
+  <data name="SplendorousOpenCoffer" xml:space="preserve">
+    <value>Öffne die Mowen-Werkzeugkiste aus deinem Inventar: Sie enthält das Werkzeug für deine aktuelle Klasse.</value>
+  </data>
+  <data name="JobOpensCurrentStage" xml:space="preserve">
+    <value>{0} bei der aktuellen Stufe öffnen</value>
   </data>
 </root>

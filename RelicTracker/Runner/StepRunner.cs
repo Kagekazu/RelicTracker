@@ -37,6 +37,12 @@ public sealed class StepRunner(Func<long> clockMs)
 
     public IReadOnlyList<string> Manual { get; private set; } = [];
 
+    public IReadOnlyList<string> Labels { get; private set; } = [];
+
+    public int Done { get; private set; }
+
+    public long CurrentElapsedMs => current is null ? 0 : clockMs() - startedAt;
+
     public void Start(string key, IEnumerable<StepAction> actions, IReadOnlyList<string> manual)
     {
         Stop();
@@ -45,10 +51,15 @@ public sealed class StepRunner(Func<long> clockMs)
         FailedAction = null;
         Error = null;
         Finished = false;
+        Done = 0;
+        List<string> labels = [];
         foreach (var action in actions)
         {
             queue.Enqueue(action);
+            labels.Add(action.Label);
         }
+
+        Labels = labels;
 
         Finished = queue.Count == 0;
     }
@@ -68,6 +79,8 @@ public sealed class StepRunner(Func<long> clockMs)
         Error = null;
         Finished = false;
         Manual = [];
+        Labels = [];
+        Done = 0;
     }
 
     public void Update()
@@ -156,6 +169,7 @@ public sealed class StepRunner(Func<long> clockMs)
     {
         current?.Finished?.Invoke();
         current = null;
+        Done++;
         Finished = queue.Count == 0;
     }
 

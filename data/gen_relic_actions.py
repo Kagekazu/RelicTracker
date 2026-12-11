@@ -30,10 +30,11 @@ TRADES_OUT = ROOT / "extracted" / "relic_trades.json"
 FATES_OUT = ROOT / "extracted" / "fate_farming.json"
 BOOKS_OUT = ROOT / "extracted" / "zodiac_books.json"
 GRIND_OUT = ROOT / "extracted" / "zodiac_grind.json"
+EXCHANGES_OUT = ROOT / "extracted" / "collectable_exchanges.json"
 QUEST_ROW_BASE = 65536
 MAIN_SCENARIO_SECTIONS = {0, 1}
 # Lines whose quest matches were checked by hand; Zodiac also matches unrelated quests that show a relic.
-CHECKED_LINES = {"Manderville Weapons", "Resistance Weapons", "Anima Weapons", "Phantom Weapons", "A Relic Reborn"}
+CHECKED_LINES = {"Manderville Weapons", "Resistance Weapons", "Anima Weapons", "Phantom Weapons", "A Relic Reborn", "Splendorous Tools"}
 # Each job has its own quest for these steps; the quest whose reward is that job's relic.
 PER_JOB_STEPS = {("A Relic Reborn", "Relic")}
 # NPC upgrades with no quest (Zodiac Zenith to Zeta); unrelated quests that show these weapons are ignored.
@@ -107,6 +108,14 @@ STEP_QUEST_OVERRIDES = {
     ("Anima Weapons", "Complete"): {2396, 2397},  # Born Again Anima, then Some Assembly Required
     ("Anima Weapons", "Lux"): {2404},  # Best Friends Forever
     ("A Relic Reborn", "Zodiac"): {361},  # His Dark Materia: the first Zodiac weapon; later ones are recreated at Jalzahn
+    # Splendorous upgrades take and give tools through QuestClassJobReward, not the Quest sheet's item columns.
+    ("Splendorous Tools", "Splendorous"): {4730},  # An Original Improvement
+    ("Splendorous Tools", "Augmented"): {4731},  # A Dedicated Tool
+    ("Splendorous Tools", "Crystalline"): {4732},  # An Adaptive Tool
+    ("Splendorous Tools", "Chora-Zoi's"): {4768},  # A Tool of Her Own
+    ("Splendorous Tools", "Brilliant"): {4769},  # A Tool without Compare
+    ("Splendorous Tools", "Vrandtic"): {4803},  # A Tool for the Ages
+    ("Splendorous Tools", "Lodestar"): {4804},  # Stand Tool, My Friend
 }
 
 
@@ -466,6 +475,73 @@ def build_grind():
             "mahatma": {"npc": REMON, "territory": npc_territory(REMON), "customTalk": MAHATMA_TALK, "script": script_path(talks[MAHATMA_TALK])}}
 
 
+# Collectables traded for upgrade components at a CollectablesShop (Splendorous: Quinnana's Trade Goods Exchange).
+COLLECTABLE_EXCHANGES = {"Splendorous Tools": (1045069, 3866631)}
+CRAFTER_GATHERER_CATEGORY = 9  # QuestClassJobReward subrow i is ClassJobCategory 9 + i = CRP ... FSH
+
+
+def build_exchanges(actions):
+    lines = {line["collectType"]: line for line in json.loads(LINES.read_text(encoding="utf-8"))}
+    quest_header, quests = load_sheet(SHEETS, "Quest")
+    reward_column = quest_header.index("Reward[0]")
+    quest_reward = {int(row[0]) - QUEST_ROW_BASE: row[reward_column] for row in quests if row[0].isdigit()}
+    qcjr_header, qcjr = load_sheet(SHEETS, "QuestClassJobReward")
+    qcjr = {row[0]: dict(zip(qcjr_header, row)) for row in qcjr}
+    shop_header, shops = load_sheet(SHEETS, "CollectablesShop")
+    shops = {row[0]: dict(zip(shop_header, row)) for row in shops}
+    item_header, shop_items = load_sheet(SHEETS, "CollectablesShopItem")
+    shop_items = [dict(zip(item_header, row)) for row in shop_items]
+    refine_header, refines = load_sheet(SHEETS, "CollectablesShopRefine")
+    refines = {row[0]: dict(zip(refine_header, row)) for row in refines}
+    reward_header, rewards = load_sheet(SHEETS, "CollectablesShopRewardItem")
+    rewards = {row[0]: dict(zip(reward_header, row)) for row in rewards}
+    result = {}
+    for collect_type, (npc, shop) in COLLECTABLE_EXCHANGES.items():
+        if shop not in npc_events(npc):
+            raise SystemExit(f"{collect_type}: NPC {npc} has no CollectablesShop {shop}")
+        line = lines[collect_type]
+        steps = {}
+        for tier, step in enumerate(line["steps"]):
+            repeatable = actions[collect_type].get(step, {}).get("repeatable", [])
+            if not repeatable:
+                continue
+            row = quest_reward[repeatable[0]]
+            slots = []
+            for slot in range(line["jobs"]):
+                reward = qcjr[f"{row}.{slot}"]
+                if int(reward["ClassJobCategory"]) != CRAFTER_GATHERER_CATEGORY + slot:
+                    raise SystemExit(f"{collect_type} / {step}: QuestClassJobReward {row}.{slot} isn't slot {slot}'s class")
+                if int(reward["RewardItem[0]"]) != line["relicIds"][tier * line["jobs"] + slot]:
+                    raise SystemExit(f"{collect_type} / {step} slot {slot}: the quest doesn't give that class's tool")
+                # Which collectable (at which collectability) trades for which component, in this class's shop rows.
+                sources = {}
+                shop_row = shops[str(shop)][f"ShopItems[{slot}]"]
+                for entry in shop_items:
+                    if entry["#"].split(".")[0] != shop_row or entry["Item"] in ("", "0"):
+                        continue
+                    gives = rewards[entry["CollectablesShopRewardScrip"]]
+                    refine = refines[entry["CollectablesShopRefine"]]
+                    tiers = [(int(refine[f"{level}Collectability"]), int(gives[f"Reward{level}"])) for level in ("Low", "Mid", "High")]
+                    tiers = [(minimum, count) for minimum, count in tiers if minimum > 0 and count > 0]
+                    best_min, best_count = max(tiers, key=lambda tier_reward: tier_reward[1])
+                    sources.setdefault(int(gives["Item"]), []).append({
+                        "collectable": int(entry["Item"]), "minCollectability": best_min, "perCollectable": best_count,
+                        "requiredQuest": int(entry["RequiredQuest"] or 0)})
+                components, gathered = [], []
+                for index in range(1, 4):
+                    item, need = int(reward[f"RequiredItem[{index}]"]), int(reward[f"RequiredAmount[{index}]"])
+                    if item == 0:
+                        continue
+                    if item in sources:
+                        components.append({"item": item, "need": need, "sources": sources[item]})
+                    else:
+                        gathered.append({"item": item, "need": need})
+                slots.append({"components": components, "gathered": gathered})
+            steps[step] = slots
+        result[collect_type] = {"npc": npc, "territory": npc_territory(npc), "shop": shop, "steps": steps}
+    return result
+
+
 def custom_talks():
     header, rows = load_sheet(SHEETS, "CustomTalk")
     name = header.index("Name")
@@ -540,6 +616,7 @@ def main():
     TRADES_OUT.write_text(json.dumps(trades, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     result = build()
     OUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    EXCHANGES_OUT.write_text(json.dumps(build_exchanges(result), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {OUT.name}: {sum(len(steps) for steps in result.values())} steps in {len(result)} lines")
 
 

@@ -108,9 +108,9 @@ public sealed partial class PluginUI
         }
 
         ImGui.TextColored(HeaderColor, stepRunnerTitle);
+        DrawRunnerActions();
         if (stepRunner.IsRunning)
         {
-            ImGui.TextUnformatted(Loc.Format(RelicsStrings.RunnerWorking, stepRunner.CurrentLabel ?? string.Empty));
             if (ImGui.Button(RelicsStrings.RunnerStop + "##runner_stop"))
             {
                 chainLine = null;
@@ -122,11 +122,14 @@ public sealed partial class PluginUI
                 ImGui.SetTooltip(RelicsStrings.RunnerStopTooltip);
             }
 
+            ImGui.SameLine();
+            DrawRunnerOpenRelic();
             return;
         }
 
         DrawStepRunnerResult();
         ImGui.Spacing();
+        DrawRunnerOpenRelic();
         if (ImGui.Button(RelicsStrings.RunnerDismiss + "##runner_dismiss"))
         {
             StopStepRunner();
@@ -145,18 +148,7 @@ public sealed partial class PluginUI
 
     private void DrawStepRunner(RelicLine line, string stepName, int slot)
     {
-        var ownership = GetOwnership();
-        var lucis = LucisToolShortcut.Applies(line);
-        if (lucis
-                ? stepName == line.StepName(0)
-                  || LucisToolShortcut.IsUnlocked(line, ownership, slot)
-                  || LucisToolShortcut.SkippedSlots(line, ownership, config.LucisFirstJob).Contains(slot)
-                : line.CollectType != CosmicLine && catalog.QuestsFor(line.CollectType, stepName) is null && catalog.TradeFor(line.CollectType, stepName) is null)
-        {
-            return;
-        }
-
-        if (CurrentStepTier(line, slot, ownership) != line.Steps.IndexOf(stepName))
+        if (!StageRunnable(line, stepName, slot) || CurrentStepTier(line, slot, GetOwnership()) != line.Steps.IndexOf(stepName))
         {
             return;
         }
@@ -198,7 +190,15 @@ public sealed partial class PluginUI
                 : RelicsStrings.FinishThisRelicTooltip);
         }
 
-        ImGui.Spacing();
+        if (stepRunner.IsRunning)
+        {
+            var thisStage = stepRunner.Key == $"{line.CollectType}|{stepName}|{slot}" || (chainLine == line && chainSlot == slot);
+            DrawWrapped(MutedColor, thisStage ? RelicsStrings.RunnerRunningThisStage : RelicsStrings.RunnerAnotherStepIsRunning);
+        }
+        else if (wrongJob && gearset < 0)
+        {
+            DrawWrapped(WarningColor, Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job)));
+        }
     }
 
     // Upgrade quests and job-bound trades work on the job the player is on.
@@ -231,6 +231,7 @@ public sealed partial class PluginUI
             ImGui.TextColored(BadColor, stepRunner.Error is { } error
                 ? Loc.Format(RelicsStrings.RunnerStoppedAtBecause, failed, error)
                 : Loc.Format(RelicsStrings.RunnerStoppedAt, failed));
+            ImGui.TextColored(MutedColor, RelicsStrings.RunnerFixThenRetry);
         }
         else if (stepRunner.Finished)
         {
@@ -297,6 +298,9 @@ public sealed partial class PluginUI
                         GatherChillIpc.IsOwnJobActive,
                         () => StepItemRemaining(line, stepName, slot, itemId) == 0,
                         () => GatherChillIpc.TryCancelJob(out _)));
+                    break;
+                case "fish" when ExchangeSourceFor(line, stepName, slot, [itemId]) is not null:
+                    manual.Add(Loc.Format(RelicsStrings.RunnerCatchCollectable, what));
                     break;
                 case "fish" when item.Resolved && WahToolsIpc.IsReady:
                     fish.Add(new(
@@ -402,6 +406,7 @@ public sealed partial class PluginUI
         if (quests is not null && (trade is null || quests.OneTime.Any(id => !IsQuestDone(id + 65536u))))
         {
             PlanUpgradeQuests(line, stepName, slot, quests, materialQuests, unlock, handIns, turnIn, manual);
+            materialsMissing |= PlanExchange(line, stepName, slot, gathers, turnIn, manual);
         }
         else if (trade is not null && slot < trade.Slots.Count && (quests is null || PlanPrerequisites(quests, [], materialQuests, unlock, handIns, manual)))
         {
@@ -444,9 +449,36 @@ public sealed partial class PluginUI
 
         if (chain.Count == 0)
         {
+            if (catalog.Exchanges.ContainsKey(line.CollectType) && GetOnCharacterItemCount(SplendorousCoffer) > 0)
+            {
+                manual.Add(RelicsStrings.SplendorousOpenCoffer);
+                return;
+            }
+
+            // Splendorous: after the first class's coffer, the other classes' base tools are sold for scrips.
+            if (catalog.Exchanges.ContainsKey(line.CollectType) && line.Steps.IndexOf(stepName) == 0
+                && KnightshopperIpc.IsReady && KnightshopperIpc.TryParseCurrency("Scrips", out var scrips))
+            {
+                var tool = line.RelicId(slot, 0);
+                turnIn.Add(new(
+                    Loc.Format(RelicsStrings.RunnerBuy, ItemDisplayNames.Resolve(tool, string.Empty), KnightshopperIpc.CurrencyLabel(scrips)),
+                    () => KnightshopperIpc.TryStartItems(scrips, [(tool, GetOnCharacterItemCount(tool) + 1)], out var message) ? null : message,
+                    () => KnightshopperIpc.IsBusy() || KnightshopperIpc.GetActiveStatus() is { IsFinished: false },
+                    () =>
+                    {
+                        InvalidateOwnershipCache();
+                        return GetOwnership().IsStepDoneOrManual(line, slot, 0);
+                    },
+                    () => KnightshopperIpc.CancelActive()));
+                return;
+            }
+
             manual.Add(stepName == "Zodiac" ? RelicsStrings.ZodiacRecreationManual : RelicsStrings.RunnerTradeForWeapon);
             return;
         }
+
+        // The first Splendorous quest gives a coffer, not the tool: it counts as done once completed.
+        var givesCoffer = catalog.Exchanges.ContainsKey(line.CollectType) && line.Steps.IndexOf(stepName) == 0;
 
         if (!QuestionableIpc.IsReady)
         {
@@ -492,8 +524,12 @@ public sealed partial class PluginUI
         turnIn.Add(QuestAction(chain[^1], RelicsStrings.RunnerTurnInQuest, () =>
         {
             InvalidateOwnershipCache();
-            return GetOwnership().IsStepDoneOrManual(line, slot, tier);
-        }));
+            return GetOwnership().IsStepDoneOrManual(line, slot, tier) || (givesCoffer && IsQuestDone(chain[^1] + 65536u));
+        }, holdHandIn: catalog.Exchanges.ContainsKey(line.CollectType)));
+        if (givesCoffer)
+        {
+            manual.Add(RelicsStrings.SplendorousOpenCoffer);
+        }
     }
 
     private void PlanTrade(RelicLine line, string stepName, int slot, StepTrade trade, List<StepAction> turnIn, List<string> manual)
@@ -759,19 +795,49 @@ public sealed partial class PluginUI
     }
 
     // Whether a quest can be accepted is checked when it starts: the quests before it unlock it.
-    private static StepAction QuestAction(uint questId, string label, Func<bool> isDone)
+    // holdHandIn: Questionable doesn't fill a quest's hand-in window, so TextAdvance is held for the run.
+    private static StepAction QuestAction(uint questId, string label, Func<bool> isDone, bool holdHandIn = false)
     {
         var name = QuestName(questId);
+        var holding = false;
         return new(
             Loc.Format(label, name),
-            () => !QuestionableIpc.CanStart(questId) ? Loc.Format(RelicsStrings.RunnerQuestNotUnlocked, name)
-                : QuestionableIpc.TryStart(questId, out var error) ? null
-                : error,
+            () =>
+            {
+                if (!QuestionableIpc.CanStart(questId))
+                {
+                    return Loc.Format(RelicsStrings.RunnerQuestNotUnlocked, name);
+                }
+
+                if (holdHandIn && !(holding = TextAdvanceIpc.TryTakeHandIn()))
+                {
+                    return RelicsStrings.TradeTextAdvanceBusy;
+                }
+
+                return QuestionableIpc.TryStart(questId, out var error) ? null : error;
+            },
             QuestionableIpc.IsRunning,
             isDone,
-            QuestionableIpc.StopOurs,
-            QuestionableIpc.Finished,
+            () =>
+            {
+                QuestionableIpc.StopOurs();
+                Release();
+            },
+            () =>
+            {
+                QuestionableIpc.Finished();
+                Release();
+            },
             QuestionableIpc.StopReason);
+
+        void Release()
+        {
+            if (holding)
+            {
+                holding = false;
+                TextAdvanceIpc.ReleaseHandIn();
+            }
+        }
     }
 
     private static unsafe int GearsetFor(string? job)

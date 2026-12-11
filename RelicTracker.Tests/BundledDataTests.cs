@@ -56,4 +56,13 @@ public class BundledDataTests
         Assert.Equal(5u, grind.Duties[0].Content);
         Assert.Equal(1011791u, grind.Mahatma.Npc);
     }
+
+    [Fact]
+    public void ExchangesLoadIntoTheirRecords()
+    {
+        var exchange = Load<Dictionary<string, CollectableExchange>>("collectable_exchanges.json")["Splendorous Tools"];
+        Assert.Equal(1045069u, exchange.Npc);
+        var carpenter = exchange.Steps["Augmented"][0].Components.Single();
+        Assert.Equal((38772u, 60, 38756u, 900, 3), (carpenter.Item, carpenter.Need, carpenter.Sources[0].Collectable, carpenter.Sources[0].MinCollectability, carpenter.Sources[0].PerCollectable));
+    }
 }

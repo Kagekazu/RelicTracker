@@ -309,6 +309,36 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string HandInCouldntOpen {
+            get {
+                return ResourceManager.GetString("HandInCouldntOpen", resourceCulture);
+            }
+        }
+
+        internal static string HandInNoRow {
+            get {
+                return ResourceManager.GetString("HandInNoRow", resourceCulture);
+            }
+        }
+
+        internal static string HandInNotEnough {
+            get {
+                return ResourceManager.GetString("HandInNotEnough", resourceCulture);
+            }
+        }
+
+        internal static string HandInStuck {
+            get {
+                return ResourceManager.GetString("HandInStuck", resourceCulture);
+            }
+        }
+
+        internal static string HandInWouldLose {
+            get {
+                return ResourceManager.GetString("HandInWouldLose", resourceCulture);
+            }
+        }
+
         internal static string Healing {
             get {
                 return ResourceManager.GetString("Healing", resourceCulture);
@@ -324,6 +354,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string Job {
             get {
                 return ResourceManager.GetString("Job", resourceCulture);
+            }
+        }
+
+        internal static string JobOpensCurrentStage {
+            get {
+                return ResourceManager.GetString("JobOpensCurrentStage", resourceCulture);
             }
         }
 
@@ -531,6 +567,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerCatchCollectable {
+            get {
+                return ResourceManager.GetString("RunnerCatchCollectable", resourceCulture);
+            }
+        }
+
         internal static string RunnerCosmicRun {
             get {
                 return ResourceManager.GetString("RunnerCosmicRun", resourceCulture);
@@ -597,6 +639,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerFixThenRetry {
+            get {
+                return ResourceManager.GetString("RunnerFixThenRetry", resourceCulture);
+            }
+        }
+
         internal static string RunnerGather {
             get {
                 return ResourceManager.GetString("RunnerGather", resourceCulture);
@@ -618,6 +666,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerGrindMahatma {
             get {
                 return ResourceManager.GetString("RunnerGrindMahatma", resourceCulture);
+            }
+        }
+
+        internal static string RunnerHandInCollectables {
+            get {
+                return ResourceManager.GetString("RunnerHandInCollectables", resourceCulture);
             }
         }
 
@@ -669,6 +723,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerOpenRelic {
+            get {
+                return ResourceManager.GetString("RunnerOpenRelic", resourceCulture);
+            }
+        }
+
         internal static string RunnerQuestHasNoPath {
             get {
                 return ResourceManager.GetString("RunnerQuestHasNoPath", resourceCulture);
@@ -684,6 +744,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerRelicMissing {
             get {
                 return ResourceManager.GetString("RunnerRelicMissing", resourceCulture);
+            }
+        }
+
+        internal static string RunnerRunningThisStage {
+            get {
+                return ResourceManager.GetString("RunnerRunningThisStage", resourceCulture);
             }
         }
 
@@ -771,12 +837,6 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string RunnerWorking {
-            get {
-                return ResourceManager.GetString("RunnerWorking", resourceCulture);
-            }
-        }
-
         internal static string RunnerZodiacBooks {
             get {
                 return ResourceManager.GetString("RunnerZodiacBooks", resourceCulture);
@@ -807,6 +867,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string SetUpHelper {
+            get {
+                return ResourceManager.GetString("SetUpHelper", resourceCulture);
+            }
+        }
+
         internal static string ShowOwned {
             get {
                 return ResourceManager.GetString("ShowOwned", resourceCulture);
@@ -819,15 +885,75 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string Step {
+        internal static string SplendorousOpenCoffer {
             get {
-                return ResourceManager.GetString("Step", resourceCulture);
+                return ResourceManager.GetString("SplendorousOpenCoffer", resourceCulture);
             }
         }
 
-        internal static string StepAndJob {
+        internal static string StageComesAfter {
             get {
-                return ResourceManager.GetString("StepAndJob", resourceCulture);
+                return ResourceManager.GetString("StageComesAfter", resourceCulture);
+            }
+        }
+
+        internal static string StageFinished {
+            get {
+                return ResourceManager.GetString("StageFinished", resourceCulture);
+            }
+        }
+
+        internal static string StageLeftForYou {
+            get {
+                return ResourceManager.GetString("StageLeftForYou", resourceCulture);
+            }
+        }
+
+        internal static string StageMaterialsMissing {
+            get {
+                return ResourceManager.GetString("StageMaterialsMissing", resourceCulture);
+            }
+        }
+
+        internal static string StageNotAutomated {
+            get {
+                return ResourceManager.GetString("StageNotAutomated", resourceCulture);
+            }
+        }
+
+        internal static string StageNothingAutomated {
+            get {
+                return ResourceManager.GetString("StageNothingAutomated", resourceCulture);
+            }
+        }
+
+        internal static string StageNothingLeft {
+            get {
+                return ResourceManager.GetString("StageNothingLeft", resourceCulture);
+            }
+        }
+
+        internal static string StageNothingPlanned {
+            get {
+                return ResourceManager.GetString("StageNothingPlanned", resourceCulture);
+            }
+        }
+
+        internal static string StageOfJob {
+            get {
+                return ResourceManager.GetString("StageOfJob", resourceCulture);
+            }
+        }
+
+        internal static string StageReliquaryDoes {
+            get {
+                return ResourceManager.GetString("StageReliquaryDoes", resourceCulture);
+            }
+        }
+
+        internal static string Step {
+            get {
+                return ResourceManager.GetString("Step", resourceCulture);
             }
         }
 
@@ -954,12 +1080,6 @@ namespace RelicTracker.Resources.Relics {
         internal static string UnlockOnce {
             get {
                 return ResourceManager.GetString("UnlockOnce", resourceCulture);
-            }
-        }
-
-        internal static string UpgradeComplete {
-            get {
-                return ResourceManager.GetString("UpgradeComplete", resourceCulture);
             }
         }
 

@@ -252,6 +252,32 @@ public sealed record ZodiacGrind(
     [property: JsonPropertyName("duties")] List<GrindDuty> Duties,
     [property: JsonPropertyName("mahatma")] MahatmaShop Mahatma);
 
+public sealed record ComponentSource(
+    [property: JsonPropertyName("collectable")] uint Collectable,
+    [property: JsonPropertyName("minCollectability")] int MinCollectability,
+    [property: JsonPropertyName("perCollectable")] int PerCollectable,
+    [property: JsonPropertyName("requiredQuest")] uint RequiredQuest);
+
+public sealed record ExchangeComponent(
+    [property: JsonPropertyName("item")] uint Item,
+    [property: JsonPropertyName("need")] int Need,
+    [property: JsonPropertyName("sources")] List<ComponentSource> Sources);
+
+public sealed record GatheredItem(
+    [property: JsonPropertyName("item")] uint Item,
+    [property: JsonPropertyName("need")] int Need);
+
+public sealed record ExchangeSlot(
+    [property: JsonPropertyName("components")] List<ExchangeComponent> Components,
+    [property: JsonPropertyName("gathered")] List<GatheredItem> Gathered);
+
+// Upgrade components traded for collectables at a CollectablesShop; steps list one slot per job.
+public sealed record CollectableExchange(
+    [property: JsonPropertyName("npc")] uint Npc,
+    [property: JsonPropertyName("territory")] uint Territory,
+    [property: JsonPropertyName("shop")] uint Shop,
+    [property: JsonPropertyName("steps")] Dictionary<string, List<ExchangeSlot>> Steps);
+
 public sealed record FateFarming(
     [property: JsonPropertyName("steps")] Dictionary<string, Dictionary<string, FarmStep>> Steps,
     [property: JsonPropertyName("items")] Dictionary<uint, FarmItem> Items,
@@ -275,6 +301,8 @@ public sealed class RelicCatalog
     public Dictionary<uint, ZodiacBook> Books { get; private set; } = [];
 
     public ZodiacGrind? Grind { get; private set; }
+
+    public Dictionary<string, CollectableExchange> Exchanges { get; private set; } = [];
 
     public IReadOnlyList<RelicLine> Lines { get; private set; } = [];
 
@@ -315,6 +343,7 @@ public sealed class RelicCatalog
         Farming = BundledData.ReadJson<FateFarming>("fate_farming.json", JsonOptions);
         Books = BundledData.ReadJson<Dictionary<uint, ZodiacBook>>("zodiac_books.json", JsonOptions) ?? [];
         Grind = BundledData.ReadJson<ZodiacGrind>("zodiac_grind.json", JsonOptions);
+        Exchanges = BundledData.ReadJson<Dictionary<string, CollectableExchange>>("collectable_exchanges.json", JsonOptions) ?? [];
         UltimateLines = BundledData.ReadJson<List<RelicLine>>("ultimate_weapons.json", JsonOptions) ?? [];
         ArmorLines = BundledData.ReadJson<List<ArmorLine>>("relic_armor.json", JsonOptions) ?? [];
         if (ArmorLines.Count > 0)

@@ -390,6 +390,13 @@ public sealed partial class PluginUI
                 weaponsCap: 1,
                 questIndex,
                 ownedLookup);
+            // Collectables traded for components: only ones good enough count, and components already held cover some.
+            if (ExchangeSourceFor(line, stepName, slotIndex, itemIds) is var (component, source))
+            {
+                need = (uint)((component.Need + source.PerCollectable - 1) / source.PerCollectable);
+                ownedInventory = Math.Min(need, CollectableCount(source.Collectable, source.MinCollectability));
+                ownedQuestCredit = GetOnCharacterItemCount(component.Item) / (uint)source.PerCollectable;
+            }
             var displayName = ItemDisplayNames.Label(itemIds, name);
             var where = data.MaterialSources.TryGetValue(name, out var src) ? DataText.Get("material_sources", src, name) : row.ObtainLabel;
             return new(

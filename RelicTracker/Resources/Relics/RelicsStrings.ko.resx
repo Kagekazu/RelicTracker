@@ -53,12 +53,6 @@
   <data name="LaterUpgrade" xml:space="preserve">
     <value>이후 강화</value>
   </data>
-  <data name="StepAndJob" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="UpgradeComplete" xml:space="preserve">
-    <value>강화 완료</value>
-  </data>
   <data name="MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter" xml:space="preserve">
     <value>MogVault가 꺼져 있습니다. 이 캐릭터가 가진 아이템만 셉니다.</value>
   </data>
@@ -291,9 +285,6 @@
   </data>
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>다른 단계가 이미 실행 중입니다. 먼저 중지하세요.</value>
-  </data>
-  <data name="RunnerWorking" xml:space="preserve">
-    <value>진행 중: {0}</value>
   </data>
   <data name="RunnerStop" xml:space="preserve">
     <value>중지</value>
@@ -566,5 +557,74 @@
   </data>
   <data name="CosmicNeedsBattleGearset" xml:space="preserve">
     <value>전투 직업의 장비 세트를 만드세요. 도구는 장착 중에는 제출할 수 없어 Ice's Cosmic Exploration이 강화할 때 그 세트로 바꿉니다.</value>
+  </data>
+  <data name="StageOfJob" xml:space="preserve">
+    <value>{0}/{1}단계: {2}({3})</value>
+  </data>
+  <data name="StageFinished" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="StageComesAfter" xml:space="preserve">
+    <value>{0} 다음 단계입니다. 먼저 그 단계를 끝내세요.</value>
+  </data>
+  <data name="StageNotAutomated" xml:space="preserve">
+    <value>이 단계는 Reliquary가 대신할 수 없습니다. 아래 순서를 따르세요.</value>
+  </data>
+  <data name="StageMaterialsMissing" xml:space="preserve">
+    <value>부족한 재료: {0}</value>
+  </data>
+  <data name="StageReliquaryDoes" xml:space="preserve">
+    <value>Reliquary가 하는 일</value>
+  </data>
+  <data name="StageLeftForYou" xml:space="preserve">
+    <value>직접 해야 할 일</value>
+  </data>
+  <data name="StageNothingAutomated" xml:space="preserve">
+    <value>현재 보조 플러그인으로는 여기서 할 수 있는 일이 없습니다.</value>
+  </data>
+  <data name="StageNothingLeft" xml:space="preserve">
+    <value>없습니다. 모두 Reliquary가 할 수 있습니다.</value>
+  </data>
+  <data name="SetUpHelper" xml:space="preserve">
+    <value>{0} 설정</value>
+  </data>
+  <data name="RunnerRunningThisStage" xml:space="preserve">
+    <value>실행 중입니다. 실행 창에서 각 작업을 볼 수 있습니다.</value>
+  </data>
+  <data name="RunnerFixThenRetry" xml:space="preserve">
+    <value>이 문제를 해결한 뒤 '이 단계 실행'을 다시 누르세요.</value>
+  </data>
+  <data name="RunnerOpenRelic" xml:space="preserve">
+    <value>유물 열기</value>
+  </data>
+  <data name="StageNothingPlanned" xml:space="preserve">
+    <value>지금은 이 단계에서 계획할 일이 없습니다. 아래 순서를 따르세요.</value>
+  </data>
+  <data name="RunnerHandInCollectables" xml:space="preserve">
+    <value>소장품을 강화 부품으로 교환</value>
+  </data>
+  <data name="RunnerCatchCollectable" xml:space="preserve">
+    <value>{0}을(를) 소장품으로 낚기</value>
+  </data>
+  <data name="HandInNotEnough" xml:space="preserve">
+    <value>모든 부품과 교환할 만큼 좋은 소장품이 부족합니다. 더 만든 뒤 다시 '이 단계 실행'을 누르세요.</value>
+  </data>
+  <data name="HandInCouldntOpen" xml:space="preserve">
+    <value>소장품 교환 창을 열 수 없습니다.</value>
+  </data>
+  <data name="HandInNoRow" xml:space="preserve">
+    <value>교환 목록에 아직 이 소장품이 없습니다(이전 퀘스트를 완료하지 않았을 수 있습니다).</value>
+  </data>
+  <data name="HandInWouldLose" xml:space="preserve">
+    <value>일부 부품을 잃게 된다고 게임에서 경고했습니다(소지품이 가득 찼거나 최대 소지 수). 아무것도 교환하지 않았습니다. 공간을 비운 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="HandInStuck" xml:space="preserve">
+    <value>소장품 교환이 완료되지 않았습니다. 교환 창을 확인한 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="SplendorousOpenCoffer" xml:space="preserve">
+    <value>소지품에서 스플렌더러스 도구 상자를 여세요. 현재 클래스의 도구를 얻을 수 있습니다.</value>
+  </data>
+  <data name="JobOpensCurrentStage" xml:space="preserve">
+    <value>{0}의 현재 단계 열기</value>
   </data>
 </root>

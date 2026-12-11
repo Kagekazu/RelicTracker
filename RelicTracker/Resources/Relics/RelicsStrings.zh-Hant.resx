@@ -53,12 +53,6 @@
   <data name="LaterUpgrade" xml:space="preserve">
     <value>之後的強化</value>
   </data>
-  <data name="StepAndJob" xml:space="preserve">
-    <value>{0} · {1}</value>
-  </data>
-  <data name="UpgradeComplete" xml:space="preserve">
-    <value>強化完成</value>
-  </data>
   <data name="MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter" xml:space="preserve">
     <value>MogVault 已關閉。數量僅包含此角色身上的物品。</value>
   </data>
@@ -286,9 +280,6 @@
   </data>
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>已有另一個步驟正在執行。請先停止。</value>
-  </data>
-  <data name="RunnerWorking" xml:space="preserve">
-    <value>進行中：{0}</value>
   </data>
   <data name="RunnerStop" xml:space="preserve">
     <value>停止</value>
@@ -561,5 +552,74 @@
   </data>
   <data name="CosmicNeedsBattleGearset" xml:space="preserve">
     <value>請為一個戰鬥職業建立套裝：工具裝備中無法繳交，因此 Ice's Cosmic Exploration 會在強化時切換到該套裝。</value>
+  </data>
+  <data name="StageOfJob" xml:space="preserve">
+    <value>第 {0}/{1} 階段：{2}（{3}）</value>
+  </data>
+  <data name="StageFinished" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="StageComesAfter" xml:space="preserve">
+    <value>在 {0} 之後。請先完成那個階段。</value>
+  </data>
+  <data name="StageNotAutomated" xml:space="preserve">
+    <value>Reliquary 無法替你完成此階段。請依照下方步驟操作。</value>
+  </data>
+  <data name="StageMaterialsMissing" xml:space="preserve">
+    <value>缺少的素材：{0}</value>
+  </data>
+  <data name="StageReliquaryDoes" xml:space="preserve">
+    <value>Reliquary 會完成</value>
+  </data>
+  <data name="StageLeftForYou" xml:space="preserve">
+    <value>需要你自行完成</value>
+  </data>
+  <data name="StageNothingAutomated" xml:space="preserve">
+    <value>以你現有的輔助插件，這裡無法自動完成任何事。</value>
+  </data>
+  <data name="StageNothingLeft" xml:space="preserve">
+    <value>無。Reliquary 可以全部完成。</value>
+  </data>
+  <data name="SetUpHelper" xml:space="preserve">
+    <value>設定 {0}</value>
+  </data>
+  <data name="RunnerRunningThisStage" xml:space="preserve">
+    <value>正在執行。執行視窗會顯示每個操作。</value>
+  </data>
+  <data name="RunnerFixThenRetry" xml:space="preserve">
+    <value>解決這個問題後，再次點擊「執行此步驟」。</value>
+  </data>
+  <data name="RunnerOpenRelic" xml:space="preserve">
+    <value>開啟遺物</value>
+  </data>
+  <data name="StageNothingPlanned" xml:space="preserve">
+    <value>此階段目前沒有可安排的內容。請依照下方步驟操作。</value>
+  </data>
+  <data name="RunnerHandInCollectables" xml:space="preserve">
+    <value>用收藏品兌換強化部件</value>
+  </data>
+  <data name="RunnerCatchCollectable" xml:space="preserve">
+    <value>以收藏品形式釣取 {0}</value>
+  </data>
+  <data name="HandInNotEnough" xml:space="preserve">
+    <value>品質合格的收藏品不足以兌換全部部件。請再製作一些，然後再次按「執行此步驟」。</value>
+  </data>
+  <data name="HandInCouldntOpen" xml:space="preserve">
+    <value>無法開啟收藏品交易視窗。</value>
+  </data>
+  <data name="HandInNoRow" xml:space="preserve">
+    <value>交易清單中還沒有這個收藏品（可能缺少之前的任務）。</value>
+  </data>
+  <data name="HandInWouldLose" xml:space="preserve">
+    <value>遊戲警告部分部件會遺失（背包已滿或已達上限）。未進行任何交易。請騰出空間後再試。</value>
+  </data>
+  <data name="HandInStuck" xml:space="preserve">
+    <value>一次收藏品交易未能完成。請檢查交易視窗，然後再試。</value>
+  </data>
+  <data name="SplendorousOpenCoffer" xml:space="preserve">
+    <value>從背包中開啟 Splendorous 工具箱：它會給出你目前職業的工具。</value>
+  </data>
+  <data name="JobOpensCurrentStage" xml:space="preserve">
+    <value>開啟 {0} 的目前階段</value>
   </data>
 </root>

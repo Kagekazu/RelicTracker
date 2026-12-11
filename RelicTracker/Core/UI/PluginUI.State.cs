@@ -256,9 +256,12 @@ public sealed partial class PluginUI
 
     private void InvalidateOwnedCountCache()
     {
+        InvalidateStagePlan();
         ownedCountCache = null;
         ownedCountCacheStamp = 0;
     }
+
+    private const uint CollectableItemOffset = 500_000;
 
     private static unsafe uint GetOnCharacterItemCount(uint itemId)
     {
@@ -275,6 +278,16 @@ public sealed partial class PluginUI
 
         int nq = inventory->GetInventoryItemCount(itemId);
         int hq = inventory->GetInventoryItemCount(itemId, isHq: true);
-        return (uint)Math.Max(0, nq) + (uint)Math.Max(0, hq);
+        return (uint)Math.Max(0, nq) + (uint)Math.Max(0, hq) + CollectableCount(itemId, 1);
+    }
+
+    // Without a minimum collectability the game's count skips collectables; they are counted under item + 500000
+    // (GetItemCountInContainer 0x140877040, CollectablesShop held count 0x140F435E0).
+    private static unsafe uint CollectableCount(uint itemId, int minCollectability)
+    {
+        var inventory = InventoryManager.Instance();
+        return inventory == null || itemId == 0
+            ? 0
+            : (uint)Math.Max(0, inventory->GetInventoryItemCount(itemId + CollectableItemOffset, false, false, true, (short)minCollectability));
     }
 }

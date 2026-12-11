@@ -142,4 +142,27 @@ public class StepRunnerTests
         Assert.Equal("gather", runner.FailedAction);
         Assert.Equal(1, gather.Cancels);
     }
+
+    [Fact]
+    public void KeepsTheLabelsAndCountsFinishedActions()
+    {
+        var runner = new StepRunner(() => now);
+        FakeJob buy = new() { Done = true }, gather = new(), craft = new();
+        runner.Start("k", [Action("buy", buy), Action("gather", gather), Action("craft", craft)], []);
+
+        Run(runner, 300);
+        Assert.Equal(["buy", "gather", "craft"], runner.Labels);
+        Assert.Equal(1, runner.Done);
+        Assert.Equal("gather", runner.CurrentLabel);
+        Assert.True(runner.CurrentElapsedMs > 0);
+
+        Run(runner, 35_000);
+        Assert.Equal("gather", runner.FailedAction);
+        Assert.Equal(1, runner.Done);
+        Assert.Equal(3, runner.Labels.Count);
+
+        runner.Clear();
+        Assert.Empty(runner.Labels);
+        Assert.Equal(0, runner.Done);
+    }
 }

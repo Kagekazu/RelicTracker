@@ -31,6 +31,11 @@ public sealed partial class PluginUI
         int selected = Math.Clamp(inspectedTier ?? next, 0, tierCount - 1);
         using var series = ImRaii.PushId(weapon.CollectType);
         selected = DrawJobStageTable(weapon, jobs, slot, selected, ownership);
+        if (config.DetailJob != job)
+        {
+            return;
+        }
+
         inspectedTier = selected == Math.Min(next, tierCount - 1) ? null : selected;
         string stepName = weapon.StepName(selected);
         bool stageComplete = ownership.IsStepDoneOrManual(weapon, slot, selected);
@@ -40,14 +45,9 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.TextColored(HeaderColor, Loc.Format(RelicsStrings.StepAndJob, GameText.Name(stepName), GameText.Job(job)));
-        if (stageComplete)
+        DrawStageCard(weapon, job, slot, selected, next, tierCount, ownership);
+        if (!stageComplete)
         {
-            ImGui.TextColored(GoodColor, RelicsStrings.UpgradeComplete);
-        }
-        else
-        {
-            DrawStepRunner(weapon, stepName, slot);
             DrawZodiacProgress(weapon, stepName, slot);
             if (weapon.CollectType == "Phantom Weapons")
             {
@@ -551,8 +551,24 @@ public sealed partial class PluginUI
         {
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
-            ImGui.TextColored(row == slot ? HeaderColor : MutedColor, GameText.Job(jobs[row]));
             var next = CurrentStepTier(line, row, ownership);
+            using (ImRaii.PushColor(ImGuiCol.Text, row == slot ? HeaderColor : MutedColor))
+            {
+                if (ImGui.Selectable(GameText.Job(jobs[row]) + "##job", row == slot, ImGuiSelectableFlags.None, new(0, rowHeight)))
+                {
+                    config.DetailJob = jobs[row];
+                    config.OnSettingChanged();
+                    inspectedRelic = (line.CollectType, jobs[row], CharacterScope.CurrentContentId);
+                    inspectedTier = null;
+                    selected = Math.Min(next, tiers - 1);
+                }
+            }
+
+            if (ImGui.IsItemHovered())
+            {
+                ImGui.SetTooltip(Loc.Format(RelicsStrings.JobOpensCurrentStage, GameText.Job(jobs[row])));
+            }
+
             for (var tier = 0; tier < tiers; tier++)
             {
                 ImGui.TableNextColumn();

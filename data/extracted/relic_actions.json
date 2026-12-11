@@ -1092,5 +1092,147 @@
         4959
       ]
     }
+  },
+  "Splendorous Tools": {
+    "Splendorous": {
+      "itemQuests": [],
+      "oneTime": [
+        4730
+      ],
+      "repeatable": [],
+      "prerequisites": [
+        2095,
+        3603,
+        3655
+      ],
+      "mainScenario": [
+        1582,
+        3286,
+        3303,
+        4464
+      ]
+    },
+    "Augmented": {
+      "itemQuests": [],
+      "oneTime": [],
+      "repeatable": [
+        4731
+      ],
+      "prerequisites": [
+        2095,
+        3603,
+        3655,
+        4730
+      ],
+      "mainScenario": [
+        1582,
+        3286,
+        3303,
+        4464
+      ]
+    },
+    "Crystalline": {
+      "itemQuests": [],
+      "oneTime": [],
+      "repeatable": [
+        4732
+      ],
+      "prerequisites": [
+        2095,
+        3603,
+        3655,
+        4730
+      ],
+      "mainScenario": [
+        1582,
+        3286,
+        3303,
+        4464
+      ]
+    },
+    "Chora-Zoi's": {
+      "itemQuests": [],
+      "oneTime": [],
+      "repeatable": [
+        4768
+      ],
+      "prerequisites": [
+        2095,
+        3603,
+        3655,
+        4730,
+        4767
+      ],
+      "mainScenario": [
+        1582,
+        3286,
+        3303,
+        4464
+      ]
+    },
+    "Brilliant": {
+      "itemQuests": [],
+      "oneTime": [],
+      "repeatable": [
+        4769
+      ],
+      "prerequisites": [
+        2095,
+        3603,
+        3655,
+        4730,
+        4767
+      ],
+      "mainScenario": [
+        1582,
+        3286,
+        3303,
+        4464
+      ]
+    },
+    "Vrandtic": {
+      "itemQuests": [],
+      "oneTime": [],
+      "repeatable": [
+        4803
+      ],
+      "prerequisites": [
+        2095,
+        3603,
+        3655,
+        4730,
+        4767,
+        4770,
+        4802
+      ],
+      "mainScenario": [
+        1582,
+        3286,
+        3303,
+        4464
+      ]
+    },
+    "Lodestar": {
+      "itemQuests": [],
+      "oneTime": [],
+      "repeatable": [
+        4804
+      ],
+      "prerequisites": [
+        2095,
+        3603,
+        3655,
+        4730,
+        4767,
+        4770,
+        4802
+      ],
+      "mainScenario": [
+        1582,
+        3286,
+        3303,
+        4464
+      ]
+    }
   }
 }

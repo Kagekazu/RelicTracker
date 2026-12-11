@@ -226,6 +226,19 @@ def main() -> int:
         if any(not kill.get("territories") for kill in book.get("kills", [])):
             fail(errors, f"zodiac_books: book {note} has a kill target without a zone")
 
+    for collect_type, exchange in load_json(DATA / "collectable_exchanges.json").items():
+        jobs = next((int(line.get("jobs") or 0) for line in relic_lines if line.get("collectType") == collect_type), 0)
+        if not exchange.get("npc") or not exchange.get("territory") or not exchange.get("shop"):
+            fail(errors, f"collectable_exchanges: {collect_type} needs npc, territory and shop")
+        for step, slots in exchange.get("steps", {}).items():
+            if step not in steps_by_line.get(collect_type, set()) or len(slots) != jobs:
+                fail(errors, f"collectable_exchanges: {collect_type} / {step} needs one slot per job of a real step")
+            for slot in slots:
+                for component in slot.get("components", []):
+                    if component.get("need", 0) <= 0 or not component.get("sources") or any(
+                            source.get("perCollectable", 0) <= 0 or source.get("minCollectability", 0) <= 0 for source in component["sources"]):
+                        fail(errors, f"collectable_exchanges: {collect_type} / {step} has a component without a usable collectable")
+
     grind = load_json(DATA / "zodiac_grind.json")
     if not grind.get("duties") or any(not duty.get("content") or not duty.get("territory") for duty in grind["duties"]):
         fail(errors, "zodiac_grind: needs duties with content and territory")
