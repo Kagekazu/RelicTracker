@@ -557,4 +557,10 @@
   <data name="RunnerNoRoomForShield" xml:space="preserve">
     <value>兵装库没有放盾牌的空位。请腾出空间后再试。</value>
   </data>
+  <data name="RunnerCosmicRun" xml:space="preserve">
+    <value>为 {0} 完成 Cosmic 探索任务并强化工具</value>
+  </data>
+  <data name="CosmicNeedsBattleGearset" xml:space="preserve">
+    <value>请为一个战斗职业创建套装：工具装备中无法交付，因此 Ice's Cosmic Exploration 会在强化时切换到该套装。</value>
+  </data>
 </root>

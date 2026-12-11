@@ -195,4 +195,7 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   <data name="ZodiacGrindDutyTooltip" xml:space="preserve">
     <value>「この段階を実行」はこのコンテンツを繰り返し、ネクサスの光を貯め、マハトマを覚醒させます。20レベル以上高ければ制限解除、それ以外はコンテンツサポーターで攻略します。</value>
   </data>
+  <data name="IceRunsCosmicTools" xml:space="preserve">
+    <value>「この段階を実行」はこれでコスミックツールのミッションと強化を行います（レリック周回対応版が必要です）。</value>
+  </data>
 </root>

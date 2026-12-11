@@ -10,17 +10,19 @@ namespace RelicTracker;
 public sealed partial class PluginUI
 {
     private const uint PoeticsPerMahatma = 50;
+    private const uint HolyShieldNovus = 7872;
     private const uint AvailableMahatmaRow = 27;
     private const uint BuyMahatmaRow = 6;
 
-    private StepAction GrindAction(string label, uint weapon, string job, Func<int> progress, Func<bool> complete, Func<List<StepAction>, List<string>, bool> ready)
+    private StepAction GrindAction(
+        string label, uint weapon, string job, Func<int> progress, Func<bool> complete, Func<List<StepAction>, List<string>, bool> ready, uint offHand = 0)
     {
         ProgressLoop? loop = null;
         return new(
             label,
             () =>
             {
-                loop = new(() => Environment.TickCount64, complete, progress, () => PlanGrindRound(weapon, job, ready));
+                loop = new(() => Environment.TickCount64, complete, progress, () => PlanGrindRound(weapon, job, ready, offHand));
                 return null;
             },
             () =>
@@ -35,13 +37,18 @@ public sealed partial class PluginUI
     }
 
     // `ready` plans or lists anything that has to happen before a run counts (buying the next Mahatma) and says whether to run.
-    private (List<StepAction> Actions, List<string> Manual) PlanGrindRound(uint weapon, string job, Func<List<StepAction>, List<string>, bool> ready)
+    private (List<StepAction> Actions, List<string> Manual) PlanGrindRound(uint weapon, string job, Func<List<StepAction>, List<string>, bool> ready, uint offHand)
     {
         List<StepAction> actions = [];
         List<string> manual = [];
         if (!ready(actions, manual) || !PlanJobAndWeapon(job, weapon, actions, manual) || catalog.Grind is not { Duties.Count: > 0 } grind)
         {
             return (actions, manual);
+        }
+
+        if (offHand != 0 && EquippedOffHand() != offHand)
+        {
+            actions.Add(EquipOffHandAction(offHand));
         }
 
         var duty = grind.Duties.FirstOrDefault(entry => entry.Content == config.ZodiacGrindContent) ?? grind.Duties[0];

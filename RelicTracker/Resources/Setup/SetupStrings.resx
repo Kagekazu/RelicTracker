@@ -194,4 +194,7 @@
   <data name="ZodiacGrindDutyTooltip" xml:space="preserve">
     <value>The duty "Do this step" runs over and over to fill Nexus light and awaken Mahatma. Unsynced when you are 20+ levels above it, otherwise with Duty Support.</value>
   </data>
+  <data name="IceRunsCosmicTools" xml:space="preserve">
+    <value>"Do this step" runs the Cosmic tool missions and upgrades with it (needs a version with relic runs).</value>
+  </data>
 </root>

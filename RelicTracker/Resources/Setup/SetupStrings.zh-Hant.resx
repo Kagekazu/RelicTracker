@@ -165,4 +165,7 @@
   <data name="ZodiacGrindDutyTooltip" xml:space="preserve">
     <value>「執行此步驟」會反覆完成此任務，以填滿 Nexus 之光並喚醒 Mahatma。高出 20 級以上時解除限制，否則使用劇情輔助器。</value>
   </data>
+  <data name="IceRunsCosmicTools" xml:space="preserve">
+    <value>「執行此步驟」會用它完成 Cosmic 工具的任務與強化（需要支援遺物流程的版本）。</value>
+  </data>
 </root>

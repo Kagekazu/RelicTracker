@@ -165,4 +165,7 @@
   <data name="ZodiacGrindDutyTooltip" xml:space="preserve">
     <value>„Diesen Schritt erledigen“ absolviert diesen Inhalt immer wieder, um Nexus-Licht zu füllen und Mahatma zu erwecken. Ohne Stufensynchronisation, wenn du 20+ Stufen darüber bist, sonst mit Inhaltshelfern.</value>
   </data>
+  <data name="IceRunsCosmicTools" xml:space="preserve">
+    <value>„Diesen Schritt erledigen“ erledigt damit die Missionen und Verbesserungen der kosmischen Werkzeuge (braucht eine Version mit Relikt-Läufen).</value>
+  </data>
 </root>

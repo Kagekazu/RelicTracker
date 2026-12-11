@@ -177,6 +177,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string CosmicNeedsBattleGearset {
+            get {
+                return ResourceManager.GetString("CosmicNeedsBattleGearset", resourceCulture);
+            }
+        }
+
         internal static string CountLeft {
             get {
                 return ResourceManager.GetString("CountLeft", resourceCulture);
@@ -522,6 +528,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerBuy {
             get {
                 return ResourceManager.GetString("RunnerBuy", resourceCulture);
+            }
+        }
+
+        internal static string RunnerCosmicRun {
+            get {
+                return ResourceManager.GetString("RunnerCosmicRun", resourceCulture);
             }
         }
 

@@ -227,4 +227,10 @@
   <data name="AutoDutyDidntStart" xml:space="preserve">
     <value>AutoDuty didn't start the dungeon. Check that it has a path for it and you can queue.</value>
   </data>
+  <data name="IceIsntLoaded" xml:space="preserve">
+    <value>Ice's Cosmic Exploration isn't loaded, or is too old for relic runs. Enable or update it in /xlplugins.</value>
+  </data>
+  <data name="IceRefusedTheRun" xml:space="preserve">
+    <value>Ice's Cosmic Exploration didn't start the relic run. {0}</value>
+  </data>
 </root>

@@ -228,4 +228,10 @@
   <data name="AutoDutyDidntStart" xml:space="preserve">
     <value>AutoDuty n'a pas lancé le donjon. Vérifiez qu'il a un chemin pour celui-ci et que vous pouvez vous inscrire.</value>
   </data>
+  <data name="IceIsntLoaded" xml:space="preserve">
+    <value>Ice's Cosmic Exploration n'est pas chargé, ou trop ancien pour les parcours de reliques. Activez-le ou mettez-le à jour dans /xlplugins.</value>
+  </data>
+  <data name="IceRefusedTheRun" xml:space="preserve">
+    <value>Ice's Cosmic Exploration n'a pas lancé le parcours de reliques. {0}</value>
+  </data>
 </root>

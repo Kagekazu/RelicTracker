@@ -228,4 +228,10 @@
   <data name="AutoDutyDidntStart" xml:space="preserve">
     <value>AutoDuty가 던전을 시작하지 못했습니다. 경로가 있는지, 신청할 수 있는지 확인하세요.</value>
   </data>
+  <data name="IceIsntLoaded" xml:space="preserve">
+    <value>Ice's Cosmic Exploration이 로드되지 않았거나 유물 진행을 지원하지 않는 구버전입니다. /xlplugins에서 활성화하거나 업데이트하세요.</value>
+  </data>
+  <data name="IceRefusedTheRun" xml:space="preserve">
+    <value>Ice's Cosmic Exploration이 유물 진행을 시작하지 않았습니다. {0}</value>
+  </data>
 </root>

@@ -195,4 +195,7 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   <data name="ZodiacGrindDutyTooltip" xml:space="preserve">
     <value>« Faire cette étape » refait cette mission pour remplir la lumière de Nexus et éveiller les Mahatma. Sans synchronisation de niveau si vous avez 20 niveaux de plus, sinon avec les renforts.</value>
   </data>
+  <data name="IceRunsCosmicTools" xml:space="preserve">
+    <value>« Faire cette étape » s'en sert pour les missions et améliorations des outils cosmiques (nécessite une version avec les parcours de reliques).</value>
+  </data>
 </root>

@@ -165,6 +165,12 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string IceRunsCosmicTools {
+            get {
+                return ResourceManager.GetString("IceRunsCosmicTools", resourceCulture);
+            }
+        }
+
         internal static string InstallPluginInXlplugins {
             get {
                 return ResourceManager.GetString("InstallPluginInXlplugins", resourceCulture);

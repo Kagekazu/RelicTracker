@@ -557,4 +557,10 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="RunnerNoRoomForShield" xml:space="preserve">
     <value>Kein freier Platz im Arsenal für den Schild. Schaffe Platz und versuche es erneut.</value>
   </data>
+  <data name="RunnerCosmicRun" xml:space="preserve">
+    <value>Kosmo-Missionen für {0} erledigen und das Werkzeug verbessern</value>
+  </data>
+  <data name="CosmicNeedsBattleGearset" xml:space="preserve">
+    <value>Lege ein Ausrüstungsset für einen Kampfjob an: Das Werkzeug kann nicht abgegeben werden, solange es ausgerüstet ist, daher wechselt Ice's Cosmic Exploration dafür auf dieses Set.</value>
+  </data>
 </root>

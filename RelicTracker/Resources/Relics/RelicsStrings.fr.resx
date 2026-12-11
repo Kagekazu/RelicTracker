@@ -561,4 +561,10 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="RunnerNoRoomForShield" xml:space="preserve">
     <value>Pas d'emplacement libre dans l'arsenal pour le bouclier. Libérez de la place, puis réessayez.</value>
   </data>
+  <data name="RunnerCosmicRun" xml:space="preserve">
+    <value>Faire les missions cosmiques pour {0} et améliorer l'outil</value>
+  </data>
+  <data name="CosmicNeedsBattleGearset" xml:space="preserve">
+    <value>Créez une tenue pour un job de combat : l'outil ne peut pas être remis s'il est équipé, donc Ice's Cosmic Exploration passe sur cette tenue pour l'amélioration.</value>
+  </data>
 </root>

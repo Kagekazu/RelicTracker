@@ -151,7 +151,7 @@ public sealed partial class PluginUI
                 ? stepName == line.StepName(0)
                   || LucisToolShortcut.IsUnlocked(line, ownership, slot)
                   || LucisToolShortcut.SkippedSlots(line, ownership, config.LucisFirstJob).Contains(slot)
-                : catalog.QuestsFor(line.CollectType, stepName) is null && catalog.TradeFor(line.CollectType, stepName) is null)
+                : line.CollectType != CosmicLine && catalog.QuestsFor(line.CollectType, stepName) is null && catalog.TradeFor(line.CollectType, stepName) is null)
         {
             return;
         }
@@ -251,6 +251,11 @@ public sealed partial class PluginUI
 
     private (List<StepAction> Actions, List<string> Manual) PlanStep(RelicLine line, string stepName, int slot, bool withTurnIn = true)
     {
+        if (line.CollectType == CosmicLine)
+        {
+            return withTurnIn ? PlanCosmic(line, stepName, slot) : ([], []);
+        }
+
         List<StepAction> buys = [];
         List<StepAction> gathers = [];
         List<StepAction> fish = [];
@@ -559,17 +564,24 @@ public sealed partial class PluginUI
 
         var talk = talks[^1];
         // Nexus: soulglaze the Novus, then fill its light; the runner stops before the trade if light is short.
+        // A Paladin's Holy Shield Novus carries its own light, so it is soulglazed and worn too.
         if (talks.Count > 1)
         {
-            if (ZodiacProgress.Light(from) is null)
+            var shield = string.Equals(job, "PLD", StringComparison.OrdinalIgnoreCase) ? HolyShieldNovus : 0u;
+            foreach (var novus in shield == 0 ? [from] : new[] { from, shield })
             {
-                turnIn.Add(TalkAction(trade, talks[0], from, () => ZodiacProgress.Light(from) is not null));
+                if (ZodiacProgress.Light(novus) is null)
+                {
+                    turnIn.Add(TalkAction(trade, talks[0], novus, () => ZodiacProgress.Light(novus) is not null));
+                }
             }
 
-            if (ZodiacProgress.Light(from) is not >= ZodiacProgress.FullLight)
+            bool LightFull() => ZodiacProgress.Light(from) >= ZodiacProgress.FullLight
+                                && (shield == 0 || ZodiacProgress.Light(shield) >= ZodiacProgress.FullLight);
+            if (!LightFull())
             {
-                turnIn.Add(GrindAction(RelicsStrings.RunnerGrindLight, from, job, () => LightProgress(from),
-                    () => ZodiacProgress.Light(from) >= ZodiacProgress.FullLight, (_, _) => true));
+                turnIn.Add(GrindAction(RelicsStrings.RunnerGrindLight, from, job, () => LightProgress(from) + (shield == 0 ? 0 : LightProgress(shield)),
+                    LightFull, (_, _) => true, shield));
             }
         }
 
@@ -996,6 +1008,34 @@ public sealed partial class PluginUI
         () => false,
         () => EquippedMainHand() != oldWeapon,
         () => { });
+
+    private static StepAction EquipOffHandAction(uint shield) => new(
+        Loc.Format(RelicsStrings.RunnerEquip, ItemDisplayNames.Resolve(shield, string.Empty)),
+        () => EquipOffHand(shield) ? null : Loc.Format(RelicsStrings.RunnerRelicMissing, ItemDisplayNames.Resolve(shield, string.Empty)),
+        () => false,
+        () => EquippedOffHand() == shield,
+        () => { });
+
+    private static unsafe bool EquipOffHand(uint shield)
+    {
+        var manager = InventoryManager.Instance();
+        var armoury = manager == null ? null : manager->GetInventoryContainer(InventoryType.ArmoryOffHand);
+        if (armoury == null)
+        {
+            return false;
+        }
+
+        for (ushort index = 0; index < armoury->Size; index++)
+        {
+            var item = armoury->GetInventorySlot(index);
+            if (item != null && item->ItemId == shield)
+            {
+                return manager->MoveItemSlot(InventoryType.ArmoryOffHand, index, InventoryType.EquippedItems, 1, true) == 0;
+            }
+        }
+
+        return false;
+    }
 
     private static StepAction UnequipOffHandAction() => new(
         RelicsStrings.RunnerUnequipShield,

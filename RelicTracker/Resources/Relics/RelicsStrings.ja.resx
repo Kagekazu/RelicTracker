@@ -561,4 +561,10 @@
   <data name="RunnerNoRoomForShield" xml:space="preserve">
     <value>アーマリーチェストに盾を入れる空きがありません。空きを作ってからもう一度お試しください。</value>
   </data>
+  <data name="RunnerCosmicRun" xml:space="preserve">
+    <value>{0}のコスミック探索ミッションを行い、ツールを強化する</value>
+  </data>
+  <data name="CosmicNeedsBattleGearset" xml:space="preserve">
+    <value>戦闘ジョブのギアセットを作成してください。ツールは装備中だと納品できないため、Ice's Cosmic Exploration が強化のときにそのギアセットへ切り替えます。</value>
+  </data>
 </root>

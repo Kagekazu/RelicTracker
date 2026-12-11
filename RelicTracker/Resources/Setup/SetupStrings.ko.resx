@@ -195,4 +195,7 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   <data name="ZodiacGrindDutyTooltip" xml:space="preserve">
     <value>'이 단계 실행'이 이 임무를 반복해 Nexus 빛을 채우고 Mahatma를 각성합니다. 20레벨 이상 높으면 레벨 동기화 해제, 아니면 Duty Support로 진행합니다.</value>
   </data>
+  <data name="IceRunsCosmicTools" xml:space="preserve">
+    <value>'이 단계 실행'이 이것으로 Cosmic 도구 임무와 강화를 진행합니다(유물 진행을 지원하는 버전 필요).</value>
+  </data>
 </root>

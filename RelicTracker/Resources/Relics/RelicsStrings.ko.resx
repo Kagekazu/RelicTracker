@@ -561,4 +561,10 @@
   <data name="RunnerNoRoomForShield" xml:space="preserve">
     <value>병기고에 방패를 넣을 빈 칸이 없습니다. 공간을 만든 뒤 다시 시도하세요.</value>
   </data>
+  <data name="RunnerCosmicRun" xml:space="preserve">
+    <value>{0}의 Cosmic 탐사 임무를 진행하고 도구 강화</value>
+  </data>
+  <data name="CosmicNeedsBattleGearset" xml:space="preserve">
+    <value>전투 직업의 장비 세트를 만드세요. 도구는 장착 중에는 제출할 수 없어 Ice's Cosmic Exploration이 강화할 때 그 세트로 바꿉니다.</value>
+  </data>
 </root>

@@ -198,4 +198,10 @@
   <data name="AutoDutyDidntStart" xml:space="preserve">
     <value>AutoDuty hat den Dungeon nicht gestartet. Prüfe, ob es einen Pfad dafür hat und du dich anmelden kannst.</value>
   </data>
+  <data name="IceIsntLoaded" xml:space="preserve">
+    <value>Ice's Cosmic Exploration ist nicht geladen oder zu alt für Relikt-Läufe. Aktiviere oder aktualisiere es unter /xlplugins.</value>
+  </data>
+  <data name="IceRefusedTheRun" xml:space="preserve">
+    <value>Ice's Cosmic Exploration hat den Relikt-Lauf nicht gestartet. {0}</value>
+  </data>
 </root>

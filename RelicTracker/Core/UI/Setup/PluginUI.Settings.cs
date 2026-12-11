@@ -379,6 +379,9 @@ public sealed partial class PluginUI
         DrawIntegration(new("AutoDuty", SetupStrings.AutoDutyRunsBookDungeons,
             Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "AutoDuty"), true,
             IsPluginInstalled("AutoDuty"), AutoDutyIpc.IsEnabled, AutoDutyIpc.IsReady, null));
+        DrawIntegration(new("Ice's Cosmic Exploration", SetupStrings.IceRunsCosmicTools,
+            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "Ice's Cosmic Exploration"), true,
+            IsPluginInstalled("ICE"), IceIpc.IsEnabled, IceIpc.IsReady, null));
     }
 
     private static bool IsPluginInstalled(string internalName) =>

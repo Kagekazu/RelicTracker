@@ -198,4 +198,10 @@
   <data name="AutoDutyDidntStart" xml:space="preserve">
     <value>AutoDuty 未能開始迷宮。請確認它有該迷宮的路線，以及你能否申請。</value>
   </data>
+  <data name="IceIsntLoaded" xml:space="preserve">
+    <value>Ice's Cosmic Exploration 未載入，或版本太舊不支援遺物流程。請在 /xlplugins 中啟用或更新。</value>
+  </data>
+  <data name="IceRefusedTheRun" xml:space="preserve">
+    <value>Ice's Cosmic Exploration 沒有開始遺物流程。{0}</value>
+  </data>
 </root>

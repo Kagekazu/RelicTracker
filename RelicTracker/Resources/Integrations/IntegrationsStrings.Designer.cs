@@ -231,6 +231,18 @@ namespace RelicTracker.Resources.Integrations {
             }
         }
 
+        internal static string IceIsntLoaded {
+            get {
+                return ResourceManager.GetString("IceIsntLoaded", resourceCulture);
+            }
+        }
+
+        internal static string IceRefusedTheRun {
+            get {
+                return ResourceManager.GetString("IceRefusedTheRun", resourceCulture);
+            }
+        }
+
         internal static string InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker {
             get {
                 return ResourceManager.GetString("InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker", resourceCulture);

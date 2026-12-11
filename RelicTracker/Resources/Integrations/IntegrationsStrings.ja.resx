@@ -228,4 +228,10 @@
   <data name="AutoDutyDidntStart" xml:space="preserve">
     <value>AutoDutyでダンジョンを開始できませんでした。パスがあり、申し込みできる状態か確認してください。</value>
   </data>
+  <data name="IceIsntLoaded" xml:space="preserve">
+    <value>Ice's Cosmic Exploration が読み込まれていないか、レリック周回に対応していない古い版です。/xlplugins で有効化または更新してください。</value>
+  </data>
+  <data name="IceRefusedTheRun" xml:space="preserve">
+    <value>Ice's Cosmic Exploration がレリック周回を開始しませんでした。{0}</value>
+  </data>
 </root>
