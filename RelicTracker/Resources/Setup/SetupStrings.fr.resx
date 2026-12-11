@@ -50,20 +50,11 @@
   <data name="SetDalamudLanguageToX" xml:space="preserve">
     <value>Réglez la langue de Dalamud sur {0} (ou sur Automatique) pour afficher ces caractères.</value>
   </data>
-  <data name="Inventory" xml:space="preserve">
-    <value>Inventaire</value>
-  </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
     <value>Compte les reliques et les matériaux dans vos sacs, chez vos servants, dans votre commode et votre bahut personnel.</value>
   </data>
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>Attendez que {0} ait fini de charger, ou mettez-le à jour dans /xlplugins.</value>
-  </data>
-  <data name="OptionalProgressSource" xml:space="preserve">
-    <value>Source de progression facultative</value>
-  </data>
-  <data name="OptionalHelpers" xml:space="preserve">
-    <value>Assistants facultatifs</value>
   </data>
   <data name="Display" xml:space="preserve">
     <value>Affichage</value>
@@ -180,9 +171,6 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   <data name="HelpersTab" xml:space="preserve">
     <value>Assistants</value>
   </data>
-  <data name="GeneralTab" xml:space="preserve">
-    <value>Général</value>
-  </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
     <value>« Faire cette étape » s'en sert pour entrer sur l'île de Lunule et farmer des demi-âtma, de la pâte de cristal et des dissipateurs spirituels.</value>
   </data>
@@ -197,5 +185,47 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
     <value>« Faire cette étape » s'en sert pour les missions et améliorations des outils cosmiques (nécessite une version avec les parcours de reliques).</value>
+  </data>
+  <data name="HelpersIntro" xml:space="preserve">
+    <value>Reliquary pilote ces plugins pour faire les étapes des reliques à votre place. Aucun n'est nécessaire pour suivre votre progression ; installez ceux qu'utilisent vos reliques.</value>
+  </data>
+  <data name="HelpersReady" xml:space="preserve">
+    <value>{0} sur {1} prêts</value>
+  </data>
+  <data name="HelpersNeeded" xml:space="preserve">
+    <value>{0} nécessaires pour vos reliques</value>
+  </data>
+  <data name="HelperColumnPlugin" xml:space="preserve">
+    <value>Plugin</value>
+  </data>
+  <data name="HelperColumnDoes" xml:space="preserve">
+    <value>Ce qu'il fait pour vous</value>
+  </data>
+  <data name="HelperColumnUsedBy" xml:space="preserve">
+    <value>Utilisé par</value>
+  </data>
+  <data name="HelperColumnStatus" xml:space="preserve">
+    <value>État</value>
+  </data>
+  <data name="EveryRelic" xml:space="preserve">
+    <value>Toutes les reliques</value>
+  </data>
+  <data name="HelperNeededByStartedRelic" xml:space="preserve">
+    <value>Une relique que vous avez commencée l'utilise.</value>
+  </data>
+  <data name="HelperGroupCounting" xml:space="preserve">
+    <value>Compter vos objets</value>
+  </data>
+  <data name="HelperGroupBuyingCrafting" xml:space="preserve">
+    <value>Achat et artisanat</value>
+  </data>
+  <data name="HelperGroupGatheringFishing" xml:space="preserve">
+    <value>Récolte et pêche</value>
+  </data>
+  <data name="HelperGroupQuestsTravel" xml:space="preserve">
+    <value>Quêtes et déplacements</value>
+  </data>
+  <data name="HelperGroupCombatDuties" xml:space="preserve">
+    <value>Combat et missions</value>
   </data>
 </root>

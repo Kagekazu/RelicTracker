@@ -80,4 +80,43 @@
   <data name="Armor" xml:space="preserve">
     <value>방어구</value>
   </data>
+  <data name="JobAtStage" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Collections" xml:space="preserve">
+    <value>수집</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Reliquary에 오신 것을 환영합니다</value>
+  </data>
+  <data name="WelcomeIntro" xml:space="preserve">
+    <value>Reliquary는 각 유물 무기, 도구, 방어구에 직업별로 무엇이 더 필요한지 보여 줍니다. 보조 플러그인이 있으면 구매, 채집, 제작, 파밍, 납품도 대신하며, 직접 해야 할 일은 항상 알려 줍니다.</value>
+  </data>
+  <data name="WelcomeStepPick" xml:space="preserve">
+    <value>1. 왼쪽에서 유물을 고르세요.</value>
+  </data>
+  <data name="WelcomeStepRead" xml:space="preserve">
+    <value>2. 각 단계에 부족한 것과 직접 해야 할 일이 표시됩니다.</value>
+  </data>
+  <data name="WelcomeStepRun" xml:space="preserve">
+    <value>3. '이 단계 실행'을 누르세요. 작은 창에 각 작업이 표시되며 언제든 중지할 수 있습니다.</value>
+  </data>
+  <data name="WelcomeBeforeYouStart" xml:space="preserve">
+    <value>시작하기 전에</value>
+  </data>
+  <data name="WelcomeMogVaultReady" xml:space="preserve">
+    <value>MogVault가 고용인과 보관함의 아이템을 집계하고 있습니다.</value>
+  </data>
+  <data name="WelcomeMogVaultMissing" xml:space="preserve">
+    <value>고용인과 보관함의 아이템을 집계하려면 MogVault를 설치하세요.</value>
+  </data>
+  <data name="WelcomeHelpers" xml:space="preserve">
+    <value>보조 플러그인 {1}개 중 {0}개가 준비되었습니다. 없어도 모든 진행 상황은 추적되며, 직접 할 일이 늘어날 뿐입니다.</value>
+  </data>
+  <data name="OpenHelpers" xml:space="preserve">
+    <value>보조 플러그인 열기</value>
+  </data>
+  <data name="WelcomeCollect" xml:space="preserve">
+    <value>선택: 보조 플러그인 탭에서 FFXIV Collect를 연결하면 판매하거나 버린 유물도 완료로 계산됩니다.</value>
+  </data>
 </root>

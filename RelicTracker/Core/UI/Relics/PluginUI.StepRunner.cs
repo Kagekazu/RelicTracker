@@ -412,6 +412,13 @@ public sealed partial class PluginUI
             farms.Insert(0, EquipRelicAction(line.RelicId(slot, tier - 1)));
         }
 
+        if (gathers.Count + fish.Count > 0 && slot < line.JobList.Count && line.JobList[slot] is "MIN" or "BTN" or "FSH"
+            && ToolLines.TryGetValue(line.CollectType, out var toolLine) && toolLine.EquipToGatherFrom is { } from
+            && line.Steps.IndexOf(stepName) is var toolTier and > 0 && toolTier >= line.Steps.IndexOf(from))
+        {
+            (gathers.Count > 0 ? gathers : fish).Insert(0, EquipRelicAction(line.RelicId(slot, toolTier - 1)));
+        }
+
         return ([.. unlock, .. buys, .. gathers, .. fish, .. farms, .. crafts, .. handIns, .. turnIn], manual);
     }
 
@@ -431,20 +438,21 @@ public sealed partial class PluginUI
 
         if (chain.Count == 0)
         {
-            if (catalog.Exchanges.ContainsKey(line.CollectType) && GetOnCharacterItemCount(SplendorousCoffer) > 0)
+            ToolLines.TryGetValue(line.CollectType, out var toolLine);
+            if (toolLine is not null && GetOnCharacterItemCount(toolLine.Coffer) > 0)
             {
-                manual.Add(RelicsStrings.SplendorousOpenCoffer);
+                manual.Add(Loc.Format(RelicsStrings.OpenToolCoffer, ItemDisplayNames.Resolve(toolLine.Coffer, string.Empty)));
                 return;
             }
 
-            // Splendorous: after the first class's coffer, the other classes' base tools are sold for scrips.
-            if (catalog.Exchanges.ContainsKey(line.CollectType) && line.Steps.IndexOf(stepName) == 0
-                && KnightshopperIpc.IsReady && KnightshopperIpc.TryParseCurrency("Scrips", out var scrips))
+            // After the first class's coffer, the other classes' base tools are bought.
+            if (toolLine is not null && line.Steps.IndexOf(stepName) == 0
+                && KnightshopperIpc.IsReady && KnightshopperIpc.TryParseCurrency(toolLine.BaseToolCurrency, out var currency))
             {
                 var tool = line.RelicId(slot, 0);
                 turnIn.Add(new(
-                    Loc.Format(RelicsStrings.RunnerBuy, ItemDisplayNames.Resolve(tool, string.Empty), KnightshopperIpc.CurrencyLabel(scrips)),
-                    () => KnightshopperIpc.TryStartItems(scrips, [(tool, GetOnCharacterItemCount(tool) + 1)], out var message) ? null : message,
+                    Loc.Format(RelicsStrings.RunnerBuy, ItemDisplayNames.Resolve(tool, string.Empty), KnightshopperIpc.CurrencyLabel(currency)),
+                    () => KnightshopperIpc.TryStartItems(currency, [(tool, GetOnCharacterItemCount(tool) + 1)], out var message) ? null : message,
                     () => KnightshopperIpc.IsBusy() || KnightshopperIpc.GetActiveStatus() is { IsFinished: false },
                     () =>
                     {
@@ -459,8 +467,9 @@ public sealed partial class PluginUI
             return;
         }
 
-        // The first Splendorous quest gives a coffer, not the tool: it counts as done once completed.
-        var givesCoffer = catalog.Exchanges.ContainsKey(line.CollectType) && line.Steps.IndexOf(stepName) == 0;
+        // The first quest of these tool lines gives a coffer, not the tool: it counts as done once completed.
+        var coffer = line.Steps.IndexOf(stepName) == 0 && ToolLines.TryGetValue(line.CollectType, out var coffered) ? coffered.Coffer : 0u;
+        var givesCoffer = coffer != 0;
 
         if (!QuestionableIpc.IsReady)
         {
@@ -510,7 +519,7 @@ public sealed partial class PluginUI
         }, holdHandIn: catalog.Exchanges.ContainsKey(line.CollectType)));
         if (givesCoffer)
         {
-            manual.Add(RelicsStrings.SplendorousOpenCoffer);
+            manual.Add(Loc.Format(RelicsStrings.OpenToolCoffer, ItemDisplayNames.Resolve(coffer, string.Empty)));
         }
     }
 

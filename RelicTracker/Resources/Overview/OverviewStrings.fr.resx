@@ -80,4 +80,43 @@
   <data name="Armor" xml:space="preserve">
     <value>Armures</value>
   </data>
+  <data name="JobAtStage" xml:space="preserve">
+    <value>{0} : {1}</value>
+  </data>
+  <data name="Collections" xml:space="preserve">
+    <value>Collections</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Bienvenue dans Reliquary</value>
+  </data>
+  <data name="WelcomeIntro" xml:space="preserve">
+    <value>Reliquary indique ce qu'il manque encore à chaque arme, outil et armure de relique, pour chacun de vos jobs. Avec des plugins assistants, il peut aussi acheter, récolter, fabriquer, farmer et remettre les objets à votre place, et il vous dit toujours ce qu'il vous reste à faire.</value>
+  </data>
+  <data name="WelcomeStepPick" xml:space="preserve">
+    <value>1. Choisissez une relique à gauche.</value>
+  </data>
+  <data name="WelcomeStepRead" xml:space="preserve">
+    <value>2. Chaque stade indique ce qu'il manque et ce qu'il vous reste à faire.</value>
+  </data>
+  <data name="WelcomeStepRun" xml:space="preserve">
+    <value>3. Appuyez sur « Faire cette étape ». Une petite fenêtre montre chaque action, et Arrêter fonctionne à tout moment.</value>
+  </data>
+  <data name="WelcomeBeforeYouStart" xml:space="preserve">
+    <value>Avant de commencer</value>
+  </data>
+  <data name="WelcomeMogVaultReady" xml:space="preserve">
+    <value>MogVault compte vos objets chez vos servants et dans vos coffres.</value>
+  </data>
+  <data name="WelcomeMogVaultMissing" xml:space="preserve">
+    <value>Installez MogVault pour que Reliquary compte les objets chez vos servants et dans vos coffres.</value>
+  </data>
+  <data name="WelcomeHelpers" xml:space="preserve">
+    <value>{0} plugins assistants sur {1} sont prêts. Sans eux, Reliquary suit tout de même tout ; vous faites simplement plus de choses à la main.</value>
+  </data>
+  <data name="OpenHelpers" xml:space="preserve">
+    <value>Ouvrir les assistants</value>
+  </data>
+  <data name="WelcomeCollect" xml:space="preserve">
+    <value>Facultatif : liez FFXIV Collect dans l'onglet Assistants pour que les reliques vendues ou jetées comptent toujours comme terminées.</value>
+  </data>
 </root>

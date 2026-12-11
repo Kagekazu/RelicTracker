@@ -80,4 +80,43 @@
   <data name="Armor" xml:space="preserve">
     <value>防具</value>
   </data>
+  <data name="JobAtStage" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Collections" xml:space="preserve">
+    <value>コレクション</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Reliquaryへようこそ</value>
+  </data>
+  <data name="WelcomeIntro" xml:space="preserve">
+    <value>Reliquaryは、レリック武器・道具・防具ごとに、ジョブ別にあと何が必要かを表示します。補助プラグインがあれば購入・採集・製作・収集・納品も代わりに行い、自分で行うことは常に表示します。</value>
+  </data>
+  <data name="WelcomeStepPick" xml:space="preserve">
+    <value>1. 左からレリックを選びます。</value>
+  </data>
+  <data name="WelcomeStepRead" xml:space="preserve">
+    <value>2. 各段階に、足りないものと自分で行うことが表示されます。</value>
+  </data>
+  <data name="WelcomeStepRun" xml:space="preserve">
+    <value>3. 「この段階を実行」を押します。小さなウィンドウに各操作が表示され、いつでも停止できます。</value>
+  </data>
+  <data name="WelcomeBeforeYouStart" xml:space="preserve">
+    <value>始める前に</value>
+  </data>
+  <data name="WelcomeMogVaultReady" xml:space="preserve">
+    <value>MogVaultがリテイナーや収納のアイテムを集計しています。</value>
+  </data>
+  <data name="WelcomeMogVaultMissing" xml:space="preserve">
+    <value>リテイナーや収納のアイテムを集計するには、MogVaultを入れてください。</value>
+  </data>
+  <data name="WelcomeHelpers" xml:space="preserve">
+    <value>補助プラグイン{1}件中{0}件が準備完了です。なくても進捗はすべて確認でき、手作業が増えるだけです。</value>
+  </data>
+  <data name="OpenHelpers" xml:space="preserve">
+    <value>補助プラグインを開く</value>
+  </data>
+  <data name="WelcomeCollect" xml:space="preserve">
+    <value>任意: 補助プラグインタブでFFXIV Collectを連携すると、売却・破棄したレリックも完了として数えられます。</value>
+  </data>
 </root>

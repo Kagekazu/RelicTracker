@@ -3,13 +3,19 @@ using Lumina.Excel.Sheets;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Overview;
+using RelicTracker.Resources.Ultimates;
 using System.Numerics;
 
 namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
+    private const string UltimatesEntry = "Ultimate weapons";
+
     private string collectionSearch = string.Empty;
+    private readonly Dictionary<string, string?> listStates = [];
+    private (RelicOwnership? Ownership, string? Job) listStatesFor;
+    private (RelicOwnership? Ownership, int Owned) ultimatesOwned;
     private bool restoreCollectionScroll;
 
     private void DrawRelicsTab()
@@ -68,45 +74,47 @@ public sealed partial class PluginUI
             restoreCollectionScroll = false;
         }
 
-        bool anyMatch = false;
-        foreach (var expansion in catalog.Expansions)
+        var weapons = statuses.Where(status => !ExpansionNames.IsTools(status.Line.Expansion) && LineMatches(status.Line, query)).ToArray();
+        var tools = statuses.Where(status => ExpansionNames.IsTools(status.Line.Expansion) && LineMatches(status.Line, query)).ToArray();
+        var armors = catalog.Expansions.SelectMany(catalog.ArmorLinesFor).Where(armor => ExpansionMatches(armor.Expansion, query)
+            || Matches(armor.LineName, query) || armor.Sets.Any(set => Matches(set.Name, query))).ToArray();
+
+        DrawLineGroup(OverviewStrings.Weapons, weapons, ownership, withExpansion: true);
+        DrawLineGroup(OverviewStrings.Tools, tools, ownership, withExpansion: false);
+        if (armors.Length > 0)
         {
-            var title = GameText.Expansion(expansion);
-            bool wholeExpansion = Matches(title, query) || Matches(ExpansionNames.LongName(expansion), query) || Matches(expansion, query);
-            var lines = statuses.Where(status => status.Line.Expansion == expansion
-                && (wholeExpansion || Matches(status.Line.CollectType, query)
-                    || status.Line.JobList.Any(job => Matches(job, query)))).ToArray();
-            var armors = catalog.ArmorLinesFor(expansion).Where(armor => wholeExpansion
-                || Matches(armor.LineName, query) || armor.Sets.Any(set => Matches(set.Name, query))).ToArray();
-
-            if (lines.Length == 0 && armors.Length == 0)
-            {
-                continue;
-            }
-
-            anyMatch = true;
-            ImGui.Spacing();
-            ImGui.Separator();
-            ImGui.TextColored(HeaderColor, title);
-            foreach (var status in lines)
-            {
-                var line = status.Line;
-                var kind = ExpansionNames.IsTools(expansion) ? OverviewStrings.Tools : OverviewStrings.Weapons;
-                DrawCollectionEntry(expansion, line.CollectType, kind,
-                    line.RelicIds.FirstOrDefault(id => id != 0), status.JobsComplete, line.Jobs, status.Percent);
-            }
-
+            DrawGroupHeader(OverviewStrings.Armor);
             foreach (var armor in armors)
             {
                 int owned = OwnedPieces(armor, ownership);
                 int total = armor.TotalPieces;
                 uint iconItem = armor.AllTiers.SelectMany(tier => tier.PieceIds).FirstOrDefault(id => id != 0);
-                DrawCollectionEntry(expansion, armor.LineName, OverviewStrings.Armor, iconItem, owned, total,
-                    total > 0 ? (float)owned / total : 0);
+                DrawCollectionEntry(armor.Expansion, armor.LineName, $"{OverviewStrings.Armor} · {GameText.Expansion(armor.Expansion)}", iconItem, owned, total,
+                    total > 0 ? (float)owned / total : 0, GameText.Expansion(armor.Expansion));
             }
         }
 
-        if (!anyMatch)
+        var ultimates = catalog.UltimateLines;
+        var showUltimates = ultimates.Count > 0 && (query.Length == 0 || UltimatesStrings.UltimateWeapons.Contains(query, StringComparison.OrdinalIgnoreCase));
+        if (showUltimates)
+        {
+            DrawGroupHeader(OverviewStrings.Collections);
+            if (!ReferenceEquals(ultimatesOwned.Ownership, ownership))
+            {
+                ultimatesOwned = (ownership, ultimates.Sum(line => Enumerable.Range(0, line.Jobs).Count(slot => ownership.IsStepDone(line, slot, 0))));
+            }
+
+            var owned = ultimatesOwned.Owned;
+            var total = ultimates.Sum(line => line.Jobs);
+            DrawCollectionEntry(string.Empty, UltimatesEntry, OverviewStrings.Collections, ultimates[0].RelicIds.FirstOrDefault(id => id != 0),
+                owned, total, total > 0 ? (float)owned / total : 0, null, UltimatesStrings.UltimateWeapons, () =>
+                {
+                    config.DetailCollectType = UltimatesEntry;
+                    config.OnSettingChanged();
+                });
+        }
+
+        if (weapons.Length + tools.Length + armors.Length == 0 && !showUltimates)
         {
             ImGui.TextUnformatted(OverviewStrings.NoRelicsMatchYourSearch);
             if (ImGui.Button(OverviewStrings.ClearSearch + "##clear_search"))
@@ -116,18 +124,86 @@ public sealed partial class PluginUI
         }
     }
 
-    private void DrawCollectionEntry(string expansion, string name, string kind, uint itemId, int done, int total, float progress)
+    private static void DrawGroupHeader(string title)
+    {
+        ImGui.Spacing();
+        ImGui.Separator();
+        ImGui.TextColored(HeaderColor, title);
+    }
+
+    private void DrawLineGroup(string title, IReadOnlyList<RelicLineStatus> lines, RelicOwnership ownership, bool withExpansion)
+    {
+        if (lines.Count == 0)
+        {
+            return;
+        }
+
+        var key = (ownership, EnglishJobs.Current);
+        if (listStatesFor != key)
+        {
+            listStates.Clear();
+            listStatesFor = key;
+        }
+
+        DrawGroupHeader(title);
+        foreach (var status in lines)
+        {
+            var line = status.Line;
+            if (!listStates.TryGetValue(line.CollectType, out var state))
+            {
+                listStates[line.CollectType] = state = ListState(status, ownership);
+            }
+
+            var expansion = GameText.Expansion(line.Expansion);
+            DrawCollectionEntry(line.Expansion, line.CollectType, withExpansion ? $"{title} · {expansion}" : title,
+                line.RelicIds.FirstOrDefault(id => id != 0), status.JobsComplete, line.Jobs, status.Percent,
+                state ?? (withExpansion ? expansion : null));
+        }
+    }
+
+    private string? ListState(RelicLineStatus status, RelicOwnership ownership)
+    {
+        var line = status.Line;
+        if (status.StepsDone == 0 || status.JobsComplete >= line.Jobs)
+        {
+            return null;
+        }
+
+        var slot = DefaultJobSlot(line, ownership);
+        var tier = slot < line.JobList.Count ? CurrentStepTier(line, slot, ownership) : int.MaxValue;
+        return tier >= VisibleTierCount(line)
+            ? null
+            : Loc.Format(OverviewStrings.JobAtStage, GameText.Job(line.JobList[slot]), GameText.Name(line.StepName(tier)));
+    }
+
+    private static bool LineMatches(RelicLine line, string query) =>
+        ExpansionMatches(line.Expansion, query) || Matches(line.CollectType, query) || line.JobList.Any(job => Matches(job, query));
+
+    private static bool ExpansionMatches(string expansion, string query) =>
+        Matches(GameText.Expansion(expansion), query) || Matches(ExpansionNames.LongName(expansion), query) || Matches(expansion, query);
+
+    private void DrawCollectionEntry(
+        string expansion, string name, string kind, uint itemId, int done, int total, float progress, string? sub, string? label = null, System.Action? open = null)
     {
         using var id = ImRaii.PushId($"{expansion}/{name}/{kind}");
-        var size = ImGui.GetFrameHeight();
-        DrawSeriesIcon(itemId, size);
-        ImGui.SameLine();
-        var selected = config.DetailExpansionId == expansion && config.DetailCollectType == name;
-        var count = $"{done}/{total}";
-        var right = ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize(count).X;
-        if (ImGui.Selectable($"{GameText.Name(name)}##Open", selected, ImGuiSelectableFlags.None, new Vector2(0, size)))
+        var lineHeight = ImGui.GetTextLineHeight();
+        var height = sub is null ? ImGui.GetFrameHeight() : lineHeight * 2 + ImGui.GetStyle().ItemSpacing.Y;
+        var selected = config.DetailCollectType == name && (open is not null || config.DetailExpansionId == expansion);
+        var finished = done == total && total > 0;
+        var count = finished ? $"{done}/{total} ✓" : $"{done}/{total}";
+        var icon = ImGui.GetFrameHeight();
+        var start = ImGui.GetCursorPos();
+        var right = start.X + ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize(count).X;
+        if (ImGui.Selectable("##Open", selected, ImGuiSelectableFlags.None, new Vector2(0, height)))
         {
-            OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, expansion, name));
+            if (open is not null)
+            {
+                open();
+            }
+            else
+            {
+                OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, expansion, name));
+            }
         }
 
         if (ImGui.IsItemHovered())
@@ -135,10 +211,23 @@ public sealed partial class PluginUI
             ImGui.SetTooltip(Loc.Format(OverviewStrings.ProgressCountAndKind, done, total, kind));
         }
 
-        ImGui.SameLine(right);
-        ImGui.TextColored(done == total && total > 0 ? GoodColor : MutedColor, count);
+        var after = ImGui.GetCursorPos();
+        var textTop = start.Y + (sub is null ? (height - lineHeight) / 2 : 0);
+        ImGui.SetCursorPos(start);
+        DrawSeriesIcon(itemId, icon);
+        ImGui.SetCursorPos(new Vector2(start.X + icon + ImGui.GetStyle().ItemSpacing.X, textTop));
+        ImGui.TextUnformatted(label ?? GameText.Name(name));
+        if (sub is not null)
+        {
+            ImGui.SetCursorPosX(start.X + icon + ImGui.GetStyle().ItemSpacing.X);
+            ImGui.TextColored(MutedColor, sub);
+        }
+
+        ImGui.SetCursorPos(new Vector2(right, textTop));
+        ImGui.TextColored(finished ? GoodColor : MutedColor, count);
+        ImGui.SetCursorPos(after);
         using var fill = ImRaii.PushColor(ImGuiCol.PlotHistogram, progress >= 1f ? GoodColor : ProgressColor);
-        ImGui.ProgressBar(Math.Clamp(progress, 0f, 1f), new Vector2(-1, ImGui.GetTextLineHeight() * 0.2f), string.Empty);
+        ImGui.ProgressBar(Math.Clamp(progress, 0f, 1f), new Vector2(-1, lineHeight * 0.2f), string.Empty);
     }
 
     private static void DrawSeriesIcon(uint itemId, float size)

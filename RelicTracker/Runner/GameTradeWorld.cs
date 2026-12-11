@@ -62,7 +62,7 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
     public bool ShopOpen => Ready("ShopExchangeItem", out _);
 
     // The row comes from the open window by item, never from the sheet's order.
-    public bool SelectRow(uint item)
+    public bool SelectRow(uint item, int amount)
     {
         if (!Ready("ShopExchangeItem", out var addon))
         {
@@ -74,7 +74,7 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
         {
             if (BaseItem(addon->AtkValues[ReceivedItems + row].UInt) == item)
             {
-                Callback.Fire(addon, true, 0, (int)addon->AtkValues[RowIndexes + row].UInt, 1);
+                Callback.Fire(addon, true, 0, (int)addon->AtkValues[RowIndexes + row].UInt, amount);
                 return true;
             }
         }

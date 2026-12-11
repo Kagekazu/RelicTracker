@@ -123,6 +123,26 @@ public sealed class RelicOwnership
 
 public static class RelicStatusService
 {
+    // The current job while it still has stages to do, else the unfinished job furthest along, else the current or first job.
+    public static int DefaultJobSlot(int currentSlot, IReadOnlyList<int> nextTierPerSlot, int tierCount)
+    {
+        if (currentSlot >= 0 && currentSlot < nextTierPerSlot.Count && nextTierPerSlot[currentSlot] < tierCount)
+        {
+            return currentSlot;
+        }
+
+        var best = -1;
+        for (var slot = 0; slot < nextTierPerSlot.Count; slot++)
+        {
+            if (nextTierPerSlot[slot] < tierCount && (best < 0 || nextTierPerSlot[slot] > nextTierPerSlot[best]))
+            {
+                best = slot;
+            }
+        }
+
+        return best >= 0 ? best : Math.Max(currentSlot, 0);
+    }
+
     public static IReadOnlyList<RelicLineStatus> Build(
         RelicOwnership ownership,
         RelicCatalog catalog,

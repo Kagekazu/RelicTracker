@@ -63,9 +63,21 @@ namespace RelicTracker.Resources.Overview {
             }
         }
 
+        internal static string Collections {
+            get {
+                return ResourceManager.GetString("Collections", resourceCulture);
+            }
+        }
+
         internal static string Icon {
             get {
                 return ResourceManager.GetString("Icon", resourceCulture);
+            }
+        }
+
+        internal static string JobAtStage {
+            get {
+                return ResourceManager.GetString("JobAtStage", resourceCulture);
             }
         }
 
@@ -78,6 +90,12 @@ namespace RelicTracker.Resources.Overview {
         internal static string NoRelicsMatchYourSearch {
             get {
                 return ResourceManager.GetString("NoRelicsMatchYourSearch", resourceCulture);
+            }
+        }
+
+        internal static string OpenHelpers {
+            get {
+                return ResourceManager.GetString("OpenHelpers", resourceCulture);
             }
         }
 
@@ -120,6 +138,66 @@ namespace RelicTracker.Resources.Overview {
         internal static string Weapons {
             get {
                 return ResourceManager.GetString("Weapons", resourceCulture);
+            }
+        }
+
+        internal static string WelcomeBeforeYouStart {
+            get {
+                return ResourceManager.GetString("WelcomeBeforeYouStart", resourceCulture);
+            }
+        }
+
+        internal static string WelcomeCollect {
+            get {
+                return ResourceManager.GetString("WelcomeCollect", resourceCulture);
+            }
+        }
+
+        internal static string WelcomeHelpers {
+            get {
+                return ResourceManager.GetString("WelcomeHelpers", resourceCulture);
+            }
+        }
+
+        internal static string WelcomeIntro {
+            get {
+                return ResourceManager.GetString("WelcomeIntro", resourceCulture);
+            }
+        }
+
+        internal static string WelcomeMogVaultMissing {
+            get {
+                return ResourceManager.GetString("WelcomeMogVaultMissing", resourceCulture);
+            }
+        }
+
+        internal static string WelcomeMogVaultReady {
+            get {
+                return ResourceManager.GetString("WelcomeMogVaultReady", resourceCulture);
+            }
+        }
+
+        internal static string WelcomeStepPick {
+            get {
+                return ResourceManager.GetString("WelcomeStepPick", resourceCulture);
+            }
+        }
+
+        internal static string WelcomeStepRead {
+            get {
+                return ResourceManager.GetString("WelcomeStepRead", resourceCulture);
+            }
+        }
+
+        internal static string WelcomeStepRun {
+            get {
+                return ResourceManager.GetString("WelcomeStepRun", resourceCulture);
+            }
+        }
+
+        internal static string WelcomeTitle {
+            get {
+                return ResourceManager.GetString("WelcomeTitle", resourceCulture);
             }
         }
     }

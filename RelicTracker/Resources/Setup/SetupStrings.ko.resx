@@ -50,20 +50,11 @@
   <data name="SetDalamudLanguageToX" xml:space="preserve">
     <value>이 문자를 표시하려면 Dalamud 언어를 {0}(으)로 설정하거나 자동을 선택하세요.</value>
   </data>
-  <data name="Inventory" xml:space="preserve">
-    <value>소지품</value>
-  </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
     <value>소지품, 집사, 환상의 옷장 및 애장품 보관함의 유물과 재료를 셉니다.</value>
   </data>
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>{0} 로드가 끝날 때까지 기다리거나 /xlplugins에서 업데이트하세요.</value>
-  </data>
-  <data name="OptionalProgressSource" xml:space="preserve">
-    <value>선택적 진행도 출처</value>
-  </data>
-  <data name="OptionalHelpers" xml:space="preserve">
-    <value>선택적 보조 플러그인</value>
   </data>
   <data name="Display" xml:space="preserve">
     <value>표시</value>
@@ -180,9 +171,6 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   <data name="HelpersTab" xml:space="preserve">
     <value>보조 플러그인</value>
   </data>
-  <data name="GeneralTab" xml:space="preserve">
-    <value>일반</value>
-  </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
     <value>'이 단계 실행'이 이것으로 Occult Crescent에 들어가 Demiatma, Crystal Paste, Phantom Dispeller를 파밍합니다.</value>
   </data>
@@ -197,5 +185,47 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
     <value>'이 단계 실행'이 이것으로 Cosmic 도구 임무와 강화를 진행합니다(유물 진행을 지원하는 버전 필요).</value>
+  </data>
+  <data name="HelpersIntro" xml:space="preserve">
+    <value>Reliquary는 이 플러그인들을 사용해 유물 단계를 대신 진행합니다. 진행 상황 추적에는 필요하지 않으니, 사용하는 유물에 필요한 것만 설치하세요.</value>
+  </data>
+  <data name="HelpersReady" xml:space="preserve">
+    <value>{1}개 중 {0}개 준비됨</value>
+  </data>
+  <data name="HelpersNeeded" xml:space="preserve">
+    <value>유물에 필요: {0}개</value>
+  </data>
+  <data name="HelperColumnPlugin" xml:space="preserve">
+    <value>플러그인</value>
+  </data>
+  <data name="HelperColumnDoes" xml:space="preserve">
+    <value>대신 해 주는 일</value>
+  </data>
+  <data name="HelperColumnUsedBy" xml:space="preserve">
+    <value>사용하는 유물</value>
+  </data>
+  <data name="HelperColumnStatus" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="EveryRelic" xml:space="preserve">
+    <value>모든 유물</value>
+  </data>
+  <data name="HelperNeededByStartedRelic" xml:space="preserve">
+    <value>진행 중인 유물에서 사용합니다.</value>
+  </data>
+  <data name="HelperGroupCounting" xml:space="preserve">
+    <value>아이템 집계</value>
+  </data>
+  <data name="HelperGroupBuyingCrafting" xml:space="preserve">
+    <value>구매와 제작</value>
+  </data>
+  <data name="HelperGroupGatheringFishing" xml:space="preserve">
+    <value>채집과 낚시</value>
+  </data>
+  <data name="HelperGroupQuestsTravel" xml:space="preserve">
+    <value>퀘스트와 이동</value>
+  </data>
+  <data name="HelperGroupCombatDuties" xml:space="preserve">
+    <value>전투와 임무</value>
   </data>
 </root>

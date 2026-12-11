@@ -16,6 +16,12 @@ public sealed partial class PluginUI
             return;
         }
 
+        if (config.DetailCollectType == UltimatesEntry)
+        {
+            DrawUltimatesTab();
+            return;
+        }
+
         RefreshCollectIfStale();
 
         var expansion = config.DetailExpansionId;
@@ -23,7 +29,7 @@ public sealed partial class PluginUI
         var weapon = catalog.LinesFor(expansion).FirstOrDefault(line => line.CollectType == config.DetailCollectType);
         if (armor is null && weapon is null)
         {
-            ImGui.TextColored(MutedColor, RelicsStrings.PickARelicOnTheLeft);
+            DrawWelcome();
             return;
         }
 
@@ -50,7 +56,7 @@ public sealed partial class PluginUI
         var jobList = weapon.JobList;
         var job = jobList.Contains(config.DetailJob, StringComparer.Ordinal)
             ? config.DetailJob
-            : jobList.FirstOrDefault() ?? string.Empty;
+            : jobList.ElementAtOrDefault(DefaultJobSlot(weapon, ownership)) ?? string.Empty;
 
         DrawRelicWeaponStatusChips(weapon, ownership, jobList);
         DrawFinishRelicButton(weapon, job, IndexOfJob(jobList, job), ownership);
@@ -397,6 +403,11 @@ public sealed partial class PluginUI
                 need = (uint)((component.Need + source.PerCollectable - 1) / source.PerCollectable);
                 ownedInventory = Math.Min(need, CollectableCount(source.Collectable, source.MinCollectability));
                 ownedQuestCredit = GetOnCharacterItemCount(component.Item) / (uint)source.PerCollectable;
+            }
+            else if (ItemExchangeFor(line, stepName, slotIndex, itemIds) is { } trade)
+            {
+                need = (uint)((trade.Need + trade.ReceiveCount - 1) / trade.ReceiveCount * trade.CostCount);
+                ownedQuestCredit = Math.Min(need, GetOnCharacterItemCount(trade.Item) / (uint)trade.ReceiveCount * (uint)trade.CostCount);
             }
             var displayName = ItemDisplayNames.Label(itemIds, name);
             var where = data.MaterialSources.TryGetValue(name, out var src) ? DataText.Get("material_sources", src, name) : row.ObtainLabel;

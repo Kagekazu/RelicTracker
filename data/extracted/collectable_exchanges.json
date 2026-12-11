@@ -1,1263 +1,2017 @@
 {
   "Splendorous Tools": {
-    "npc": 1045069,
-    "territory": 819,
-    "shop": 3866631,
     "steps": {
-      "Augmented": [
-        {
-          "components": [
-            {
-              "item": 38772,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 38756,
-                  "minCollectability": 900,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38773,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 38757,
-                  "minCollectability": 900,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38774,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 38758,
-                  "minCollectability": 900,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38775,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 38759,
-                  "minCollectability": 900,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38776,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 38760,
-                  "minCollectability": 900,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38777,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 38761,
-                  "minCollectability": 900,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38778,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 38762,
-                  "minCollectability": 900,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38779,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 38763,
-                  "minCollectability": 900,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38801,
-              "need": 180,
-              "sources": [
-                {
-                  "collectable": 38790,
-                  "minCollectability": 1000,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": [
-            {
-              "item": 38791,
-              "need": 180
-            }
-          ]
-        },
-        {
-          "components": [
-            {
-              "item": 38800,
-              "need": 180,
-              "sources": [
-                {
-                  "collectable": 38788,
-                  "minCollectability": 1000,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": [
-            {
-              "item": 38789,
-              "need": 180
-            }
-          ]
-        },
-        {
-          "components": [
-            {
-              "item": 38802,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 38792,
-                  "minCollectability": 110,
-                  "perCollectable": 2,
-                  "requiredQuest": 0
-                }
-              ]
-            },
-            {
-              "item": 38803,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 38793,
-                  "minCollectability": 665,
-                  "perCollectable": 2,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        }
-      ],
-      "Crystalline": [
-        {
-          "components": [
-            {
-              "item": 38780,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 38764,
-                  "minCollectability": 1100,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38781,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 38765,
-                  "minCollectability": 1100,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38782,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 38766,
-                  "minCollectability": 1100,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38783,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 38767,
-                  "minCollectability": 1100,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38784,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 38768,
-                  "minCollectability": 1100,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38785,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 38769,
-                  "minCollectability": 1100,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38786,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 38770,
-                  "minCollectability": 1100,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38787,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 38771,
-                  "minCollectability": 1100,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 38805,
-              "need": 210,
-              "sources": [
-                {
-                  "collectable": 38796,
-                  "minCollectability": 1000,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": [
-            {
-              "item": 38797,
-              "need": 210
-            }
-          ]
-        },
-        {
-          "components": [
-            {
-              "item": 38804,
-              "need": 210,
-              "sources": [
-                {
-                  "collectable": 38794,
-                  "minCollectability": 1000,
-                  "perCollectable": 3,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": [
-            {
-              "item": 38795,
-              "need": 210
-            }
-          ]
-        },
-        {
-          "components": [
-            {
-              "item": 38806,
-              "need": 80,
-              "sources": [
-                {
-                  "collectable": 38798,
-                  "minCollectability": 21,
-                  "perCollectable": 2,
-                  "requiredQuest": 0
-                }
-              ]
-            },
-            {
-              "item": 38807,
-              "need": 80,
-              "sources": [
-                {
-                  "collectable": 38799,
-                  "minCollectability": 998,
-                  "perCollectable": 2,
-                  "requiredQuest": 0
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        }
-      ],
-      "Chora-Zoi's": [
-        {
-          "components": [
-            {
-              "item": 39789,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39773,
-                  "minCollectability": 1200,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39790,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39774,
-                  "minCollectability": 1200,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39791,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39775,
-                  "minCollectability": 1200,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39792,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39776,
-                  "minCollectability": 1200,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39793,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39777,
-                  "minCollectability": 1200,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39794,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39778,
-                  "minCollectability": 1200,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39795,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39779,
-                  "minCollectability": 1200,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39796,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39780,
-                  "minCollectability": 1200,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39817,
-              "need": 210,
-              "sources": [
-                {
-                  "collectable": 39805,
-                  "minCollectability": 1000,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": [
-            {
-              "item": 39806,
-              "need": 210
-            }
-          ]
-        },
-        {
-          "components": [
-            {
-              "item": 39818,
-              "need": 210,
-              "sources": [
-                {
-                  "collectable": 39807,
-                  "minCollectability": 1000,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": [
-            {
-              "item": 39808,
-              "need": 210
-            }
-          ]
-        },
-        {
-          "components": [
-            {
-              "item": 39819,
-              "need": 80,
-              "sources": [
-                {
-                  "collectable": 39809,
-                  "minCollectability": 193,
-                  "perCollectable": 2,
-                  "requiredQuest": 70303
-                }
-              ]
-            },
-            {
-              "item": 39820,
-              "need": 80,
-              "sources": [
-                {
-                  "collectable": 39810,
-                  "minCollectability": 758,
-                  "perCollectable": 2,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        }
-      ],
-      "Brilliant": [
-        {
-          "components": [
-            {
-              "item": 39797,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39781,
-                  "minCollectability": 1300,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39798,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39782,
-                  "minCollectability": 1300,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39799,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39783,
-                  "minCollectability": 1300,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39800,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39784,
-                  "minCollectability": 1300,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39801,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39785,
-                  "minCollectability": 1300,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39802,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39786,
-                  "minCollectability": 1300,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39803,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39787,
-                  "minCollectability": 1300,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39804,
-              "need": 90,
-              "sources": [
-                {
-                  "collectable": 39788,
-                  "minCollectability": 1300,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 39821,
-              "need": 210,
-              "sources": [
-                {
-                  "collectable": 39811,
-                  "minCollectability": 1000,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": [
-            {
-              "item": 39812,
-              "need": 210
-            }
-          ]
-        },
-        {
-          "components": [
-            {
-              "item": 39822,
-              "need": 210,
-              "sources": [
-                {
-                  "collectable": 39813,
-                  "minCollectability": 1000,
-                  "perCollectable": 3,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": [
-            {
-              "item": 39814,
-              "need": 210
-            }
-          ]
-        },
-        {
-          "components": [
-            {
-              "item": 39823,
-              "need": 80,
-              "sources": [
-                {
-                  "collectable": 39815,
-                  "minCollectability": 220,
-                  "perCollectable": 2,
-                  "requiredQuest": 70303
-                }
-              ]
-            },
-            {
-              "item": 39824,
-              "need": 80,
-              "sources": [
-                {
-                  "collectable": 39816,
-                  "minCollectability": 110,
-                  "perCollectable": 2,
-                  "requiredQuest": 70303
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        }
-      ],
-      "Vrandtic": [
-        {
-          "components": [
-            {
-              "item": 41270,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41254,
-                  "minCollectability": 1500,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41271,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41255,
-                  "minCollectability": 1500,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41272,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41256,
-                  "minCollectability": 1500,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41273,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41257,
-                  "minCollectability": 1500,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41274,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41258,
-                  "minCollectability": 1500,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41275,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41259,
-                  "minCollectability": 1500,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41276,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41260,
-                  "minCollectability": 1500,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41277,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41261,
-                  "minCollectability": 1500,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41294,
-              "need": 220,
-              "sources": [
-                {
-                  "collectable": 41286,
-                  "minCollectability": 1000,
-                  "perCollectable": 2,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": [
-            {
-              "item": 41287,
-              "need": 220
-            }
-          ]
-        },
-        {
-          "components": [
-            {
-              "item": 41295,
-              "need": 220,
-              "sources": [
-                {
-                  "collectable": 41288,
-                  "minCollectability": 1000,
-                  "perCollectable": 2,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": [
-            {
-              "item": 41289,
-              "need": 220
-            }
-          ]
-        },
-        {
-          "components": [
-            {
-              "item": 41303,
-              "need": 170,
-              "sources": [
-                {
-                  "collectable": 41298,
-                  "minCollectability": 1177,
-                  "perCollectable": 2,
-                  "requiredQuest": 70338
-                },
-                {
-                  "collectable": 41299,
-                  "minCollectability": 1177,
-                  "perCollectable": 4,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        }
-      ],
-      "Lodestar": [
-        {
-          "components": [
-            {
-              "item": 41278,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41262,
-                  "minCollectability": 1600,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41279,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41263,
-                  "minCollectability": 1600,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41280,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41264,
-                  "minCollectability": 1600,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41281,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41265,
-                  "minCollectability": 1600,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41282,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41266,
-                  "minCollectability": 1600,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41283,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41267,
-                  "minCollectability": 1600,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41284,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41268,
-                  "minCollectability": 1600,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41285,
-              "need": 60,
-              "sources": [
-                {
-                  "collectable": 41269,
-                  "minCollectability": 1600,
-                  "perCollectable": 3,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        },
-        {
-          "components": [
-            {
-              "item": 41296,
-              "need": 220,
-              "sources": [
-                {
-                  "collectable": 41290,
-                  "minCollectability": 1000,
-                  "perCollectable": 2,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": [
-            {
-              "item": 41291,
-              "need": 220
-            }
-          ]
-        },
-        {
-          "components": [
-            {
-              "item": 41297,
-              "need": 220,
-              "sources": [
-                {
-                  "collectable": 41292,
-                  "minCollectability": 1000,
-                  "perCollectable": 2,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": [
-            {
-              "item": 41293,
-              "need": 220
-            }
-          ]
-        },
-        {
-          "components": [
-            {
-              "item": 41304,
-              "need": 170,
-              "sources": [
-                {
-                  "collectable": 41300,
-                  "minCollectability": 21,
-                  "perCollectable": 2,
-                  "requiredQuest": 70338
-                },
-                {
-                  "collectable": 41301,
-                  "minCollectability": 902,
-                  "perCollectable": 4,
-                  "requiredQuest": 70338
-                }
-              ]
-            }
-          ],
-          "gathered": []
-        }
-      ]
+      "Augmented": {
+        "npc": 1045069,
+        "territory": 819,
+        "shop": 3866631,
+        "slots": [
+          {
+            "components": [
+              {
+                "item": 38772,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 38756,
+                    "minCollectability": 900,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38773,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 38757,
+                    "minCollectability": 900,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38774,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 38758,
+                    "minCollectability": 900,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38775,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 38759,
+                    "minCollectability": 900,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38776,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 38760,
+                    "minCollectability": 900,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38777,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 38761,
+                    "minCollectability": 900,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38778,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 38762,
+                    "minCollectability": 900,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38779,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 38763,
+                    "minCollectability": 900,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38801,
+                "need": 180,
+                "sources": [
+                  {
+                    "collectable": 38790,
+                    "minCollectability": 1000,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": [
+              {
+                "item": 38791,
+                "need": 180
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "item": 38800,
+                "need": 180,
+                "sources": [
+                  {
+                    "collectable": 38788,
+                    "minCollectability": 1000,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": [
+              {
+                "item": 38789,
+                "need": 180
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "item": 38802,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 38792,
+                    "minCollectability": 110,
+                    "perCollectable": 2,
+                    "requiredQuest": 0
+                  }
+                ]
+              },
+              {
+                "item": 38803,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 38793,
+                    "minCollectability": 665,
+                    "perCollectable": 2,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          }
+        ]
+      },
+      "Crystalline": {
+        "npc": 1045069,
+        "territory": 819,
+        "shop": 3866631,
+        "slots": [
+          {
+            "components": [
+              {
+                "item": 38780,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 38764,
+                    "minCollectability": 1100,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38781,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 38765,
+                    "minCollectability": 1100,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38782,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 38766,
+                    "minCollectability": 1100,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38783,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 38767,
+                    "minCollectability": 1100,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38784,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 38768,
+                    "minCollectability": 1100,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38785,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 38769,
+                    "minCollectability": 1100,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38786,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 38770,
+                    "minCollectability": 1100,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38787,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 38771,
+                    "minCollectability": 1100,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 38805,
+                "need": 210,
+                "sources": [
+                  {
+                    "collectable": 38796,
+                    "minCollectability": 1000,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": [
+              {
+                "item": 38797,
+                "need": 210
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "item": 38804,
+                "need": 210,
+                "sources": [
+                  {
+                    "collectable": 38794,
+                    "minCollectability": 1000,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": [
+              {
+                "item": 38795,
+                "need": 210
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "item": 38806,
+                "need": 80,
+                "sources": [
+                  {
+                    "collectable": 38798,
+                    "minCollectability": 21,
+                    "perCollectable": 2,
+                    "requiredQuest": 0
+                  }
+                ]
+              },
+              {
+                "item": 38807,
+                "need": 80,
+                "sources": [
+                  {
+                    "collectable": 38799,
+                    "minCollectability": 998,
+                    "perCollectable": 2,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          }
+        ]
+      },
+      "Chora-Zoi's": {
+        "npc": 1045069,
+        "territory": 819,
+        "shop": 3866631,
+        "slots": [
+          {
+            "components": [
+              {
+                "item": 39789,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39773,
+                    "minCollectability": 1200,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39790,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39774,
+                    "minCollectability": 1200,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39791,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39775,
+                    "minCollectability": 1200,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39792,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39776,
+                    "minCollectability": 1200,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39793,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39777,
+                    "minCollectability": 1200,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39794,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39778,
+                    "minCollectability": 1200,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39795,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39779,
+                    "minCollectability": 1200,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39796,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39780,
+                    "minCollectability": 1200,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39817,
+                "need": 210,
+                "sources": [
+                  {
+                    "collectable": 39805,
+                    "minCollectability": 1000,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": [
+              {
+                "item": 39806,
+                "need": 210
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "item": 39818,
+                "need": 210,
+                "sources": [
+                  {
+                    "collectable": 39807,
+                    "minCollectability": 1000,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": [
+              {
+                "item": 39808,
+                "need": 210
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "item": 39819,
+                "need": 80,
+                "sources": [
+                  {
+                    "collectable": 39809,
+                    "minCollectability": 193,
+                    "perCollectable": 2,
+                    "requiredQuest": 70303
+                  }
+                ]
+              },
+              {
+                "item": 39820,
+                "need": 80,
+                "sources": [
+                  {
+                    "collectable": 39810,
+                    "minCollectability": 758,
+                    "perCollectable": 2,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          }
+        ]
+      },
+      "Brilliant": {
+        "npc": 1045069,
+        "territory": 819,
+        "shop": 3866631,
+        "slots": [
+          {
+            "components": [
+              {
+                "item": 39797,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39781,
+                    "minCollectability": 1300,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39798,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39782,
+                    "minCollectability": 1300,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39799,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39783,
+                    "minCollectability": 1300,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39800,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39784,
+                    "minCollectability": 1300,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39801,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39785,
+                    "minCollectability": 1300,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39802,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39786,
+                    "minCollectability": 1300,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39803,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39787,
+                    "minCollectability": 1300,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39804,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 39788,
+                    "minCollectability": 1300,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 39821,
+                "need": 210,
+                "sources": [
+                  {
+                    "collectable": 39811,
+                    "minCollectability": 1000,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": [
+              {
+                "item": 39812,
+                "need": 210
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "item": 39822,
+                "need": 210,
+                "sources": [
+                  {
+                    "collectable": 39813,
+                    "minCollectability": 1000,
+                    "perCollectable": 3,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": [
+              {
+                "item": 39814,
+                "need": 210
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "item": 39823,
+                "need": 80,
+                "sources": [
+                  {
+                    "collectable": 39815,
+                    "minCollectability": 220,
+                    "perCollectable": 2,
+                    "requiredQuest": 70303
+                  }
+                ]
+              },
+              {
+                "item": 39824,
+                "need": 80,
+                "sources": [
+                  {
+                    "collectable": 39816,
+                    "minCollectability": 110,
+                    "perCollectable": 2,
+                    "requiredQuest": 70303
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          }
+        ]
+      },
+      "Vrandtic": {
+        "npc": 1045069,
+        "territory": 819,
+        "shop": 3866631,
+        "slots": [
+          {
+            "components": [
+              {
+                "item": 41270,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41254,
+                    "minCollectability": 1500,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41271,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41255,
+                    "minCollectability": 1500,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41272,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41256,
+                    "minCollectability": 1500,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41273,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41257,
+                    "minCollectability": 1500,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41274,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41258,
+                    "minCollectability": 1500,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41275,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41259,
+                    "minCollectability": 1500,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41276,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41260,
+                    "minCollectability": 1500,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41277,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41261,
+                    "minCollectability": 1500,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41294,
+                "need": 220,
+                "sources": [
+                  {
+                    "collectable": 41286,
+                    "minCollectability": 1000,
+                    "perCollectable": 2,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": [
+              {
+                "item": 41287,
+                "need": 220
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "item": 41295,
+                "need": 220,
+                "sources": [
+                  {
+                    "collectable": 41288,
+                    "minCollectability": 1000,
+                    "perCollectable": 2,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": [
+              {
+                "item": 41289,
+                "need": 220
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "item": 41303,
+                "need": 170,
+                "sources": [
+                  {
+                    "collectable": 41298,
+                    "minCollectability": 1177,
+                    "perCollectable": 2,
+                    "requiredQuest": 70338
+                  },
+                  {
+                    "collectable": 41299,
+                    "minCollectability": 1177,
+                    "perCollectable": 4,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          }
+        ]
+      },
+      "Lodestar": {
+        "npc": 1045069,
+        "territory": 819,
+        "shop": 3866631,
+        "slots": [
+          {
+            "components": [
+              {
+                "item": 41278,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41262,
+                    "minCollectability": 1600,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41279,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41263,
+                    "minCollectability": 1600,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41280,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41264,
+                    "minCollectability": 1600,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41281,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41265,
+                    "minCollectability": 1600,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41282,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41266,
+                    "minCollectability": 1600,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41283,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41267,
+                    "minCollectability": 1600,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41284,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41268,
+                    "minCollectability": 1600,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41285,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 41269,
+                    "minCollectability": 1600,
+                    "perCollectable": 3,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 41296,
+                "need": 220,
+                "sources": [
+                  {
+                    "collectable": 41290,
+                    "minCollectability": 1000,
+                    "perCollectable": 2,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": [
+              {
+                "item": 41291,
+                "need": 220
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "item": 41297,
+                "need": 220,
+                "sources": [
+                  {
+                    "collectable": 41292,
+                    "minCollectability": 1000,
+                    "perCollectable": 2,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": [
+              {
+                "item": 41293,
+                "need": 220
+              }
+            ]
+          },
+          {
+            "components": [
+              {
+                "item": 41304,
+                "need": 170,
+                "sources": [
+                  {
+                    "collectable": 41300,
+                    "minCollectability": 21,
+                    "perCollectable": 2,
+                    "requiredQuest": 70338
+                  },
+                  {
+                    "collectable": 41301,
+                    "minCollectability": 902,
+                    "perCollectable": 4,
+                    "requiredQuest": 70338
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          }
+        ]
+      }
+    }
+  },
+  "Skysteel Tools": {
+    "steps": {
+      "Augmented Dragonsung": {
+        "npc": 1032900,
+        "territory": 418,
+        "shop": 3866625,
+        "slots": [
+          {
+            "components": [
+              {
+                "item": 30315,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 31101,
+                    "minCollectability": 720,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30317,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 31102,
+                    "minCollectability": 720,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30319,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 31103,
+                    "minCollectability": 720,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30321,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 31104,
+                    "minCollectability": 720,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30323,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 31105,
+                    "minCollectability": 720,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30325,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 31106,
+                    "minCollectability": 720,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30327,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 31107,
+                    "minCollectability": 720,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30329,
+                "need": 90,
+                "sources": [
+                  {
+                    "collectable": 31108,
+                    "minCollectability": 720,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [],
+            "itemExchanges": [
+              {
+                "item": 30335,
+                "need": 50,
+                "shop": 1770303,
+                "costItem": 31127,
+                "costCount": 10,
+                "receiveCount": 1,
+                "npc": 1032900,
+                "territory": 418
+              }
+            ],
+            "gathered": [
+              {
+                "item": 31128,
+                "need": 180
+              }
+            ]
+          },
+          {
+            "components": [],
+            "itemExchanges": [
+              {
+                "item": 30331,
+                "need": 50,
+                "shop": 1770303,
+                "costItem": 31125,
+                "costCount": 10,
+                "receiveCount": 1,
+                "npc": 1032900,
+                "territory": 418
+              }
+            ],
+            "gathered": [
+              {
+                "item": 31126,
+                "need": 180
+              }
+            ]
+          },
+          {
+            "components": [],
+            "itemExchanges": [
+              {
+                "item": 30339,
+                "need": 6,
+                "shop": 1770303,
+                "costItem": 31129,
+                "costCount": 10,
+                "receiveCount": 1,
+                "npc": 1032900,
+                "territory": 418
+              }
+            ],
+            "gathered": []
+          }
+        ]
+      },
+      "Skysung": {
+        "npc": 1032900,
+        "territory": 418,
+        "shop": 3866625,
+        "slots": [
+          {
+            "components": [
+              {
+                "item": 30316,
+                "need": 105,
+                "sources": [
+                  {
+                    "collectable": 31109,
+                    "minCollectability": 800,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30318,
+                "need": 105,
+                "sources": [
+                  {
+                    "collectable": 31110,
+                    "minCollectability": 800,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30320,
+                "need": 105,
+                "sources": [
+                  {
+                    "collectable": 31111,
+                    "minCollectability": 800,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30322,
+                "need": 105,
+                "sources": [
+                  {
+                    "collectable": 31112,
+                    "minCollectability": 800,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30324,
+                "need": 105,
+                "sources": [
+                  {
+                    "collectable": 31113,
+                    "minCollectability": 800,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30326,
+                "need": 105,
+                "sources": [
+                  {
+                    "collectable": 31114,
+                    "minCollectability": 800,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30328,
+                "need": 105,
+                "sources": [
+                  {
+                    "collectable": 31115,
+                    "minCollectability": 800,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 30330,
+                "need": 105,
+                "sources": [
+                  {
+                    "collectable": 31116,
+                    "minCollectability": 800,
+                    "perCollectable": 5,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [],
+            "itemExchanges": [
+              {
+                "item": 30337,
+                "need": 60,
+                "shop": 1770303,
+                "costItem": 31132,
+                "costCount": 10,
+                "receiveCount": 1,
+                "npc": 1032900,
+                "territory": 418
+              }
+            ],
+            "gathered": [
+              {
+                "item": 31133,
+                "need": 200
+              }
+            ]
+          },
+          {
+            "components": [],
+            "itemExchanges": [
+              {
+                "item": 30333,
+                "need": 60,
+                "shop": 1770303,
+                "costItem": 31130,
+                "costCount": 10,
+                "receiveCount": 1,
+                "npc": 1032900,
+                "territory": 418
+              }
+            ],
+            "gathered": [
+              {
+                "item": 31131,
+                "need": 200
+              }
+            ]
+          },
+          {
+            "components": [],
+            "itemExchanges": [
+              {
+                "item": 30340,
+                "need": 7,
+                "shop": 1770303,
+                "costItem": 31134,
+                "costCount": 10,
+                "receiveCount": 1,
+                "npc": 1032900,
+                "territory": 418
+              }
+            ],
+            "gathered": []
+          }
+        ]
+      },
+      "Skybuilders'": {
+        "npc": 1035014,
+        "territory": 886,
+        "shop": 3866628,
+        "slots": [
+          {
+            "components": [
+              {
+                "item": 31736,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 31750,
+                    "minCollectability": 1230,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 31737,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 31751,
+                    "minCollectability": 1230,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 31738,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 31752,
+                    "minCollectability": 1230,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 31739,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 31753,
+                    "minCollectability": 1230,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 31740,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 31754,
+                    "minCollectability": 1230,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 31741,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 31755,
+                    "minCollectability": 1230,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 31742,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 31756,
+                    "minCollectability": 1230,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 31743,
+                "need": 60,
+                "sources": [
+                  {
+                    "collectable": 31757,
+                    "minCollectability": 1230,
+                    "perCollectable": 3,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 31746,
+                "need": 250,
+                "sources": [
+                  {
+                    "collectable": 31768,
+                    "minCollectability": 1000,
+                    "perCollectable": 7,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [
+              {
+                "item": 31747,
+                "need": 25,
+                "shop": 1770332,
+                "costItem": 31769,
+                "costCount": 30,
+                "receiveCount": 1,
+                "npc": 1035014,
+                "territory": 886
+              }
+            ],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 31744,
+                "need": 250,
+                "sources": [
+                  {
+                    "collectable": 31766,
+                    "minCollectability": 1000,
+                    "perCollectable": 7,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [
+              {
+                "item": 31745,
+                "need": 25,
+                "shop": 1770332,
+                "costItem": 31767,
+                "costCount": 30,
+                "receiveCount": 1,
+                "npc": 1035014,
+                "territory": 886
+              }
+            ],
+            "gathered": []
+          },
+          {
+            "components": [
+              {
+                "item": 31748,
+                "need": 200,
+                "sources": [
+                  {
+                    "collectable": 31770,
+                    "minCollectability": 305,
+                    "perCollectable": 4,
+                    "requiredQuest": 0
+                  }
+                ]
+              },
+              {
+                "item": 31749,
+                "need": 200,
+                "sources": [
+                  {
+                    "collectable": 31771,
+                    "minCollectability": 152,
+                    "perCollectable": 4,
+                    "requiredQuest": 0
+                  }
+                ]
+              }
+            ],
+            "itemExchanges": [],
+            "gathered": []
+          }
+        ]
+      }
     }
   }
 }

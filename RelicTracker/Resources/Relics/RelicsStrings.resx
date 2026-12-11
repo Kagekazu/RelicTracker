@@ -463,9 +463,6 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="RunnerIdle" xml:space="preserve">
     <value>Nothing is running.</value>
   </data>
-  <data name="PickARelicOnTheLeft" xml:space="preserve">
-    <value>Pick a relic on the left.</value>
-  </data>
   <data name="RunnerFarmOccult" xml:space="preserve">
     <value>Farm {0} in Occult Crescent with BOCCHI</value>
   </data>
@@ -586,14 +583,8 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="StageMaterialsMissing" xml:space="preserve">
     <value>Missing materials: {0}</value>
   </data>
-  <data name="StageReliquaryDoes" xml:space="preserve">
-    <value>Reliquary does this</value>
-  </data>
   <data name="StageLeftForYou" xml:space="preserve">
     <value>Left for you</value>
-  </data>
-  <data name="StageNothingAutomated" xml:space="preserve">
-    <value>Nothing it can do here with your helpers.</value>
   </data>
   <data name="StageNothingLeft" xml:space="preserve">
     <value>Nothing. Reliquary can do all of it.</value>
@@ -613,13 +604,16 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="StageNothingPlanned" xml:space="preserve">
     <value>Nothing to plan for this stage right now. Follow the steps below.</value>
   </data>
-  <data name="SplendorousOpenCoffer" xml:space="preserve">
-    <value>Open the Splendorous Coffer from your inventory: it gives the tool for the class you are on.</value>
+  <data name="OpenToolCoffer" xml:space="preserve">
+    <value>Open the {0} from your inventory: it gives the tool for the class you are on.</value>
   </data>
   <data name="JobOpensCurrentStage" xml:space="preserve">
     <value>Open {0} at the stage it is on</value>
   </data>
   <data name="FinishThisRelicFor" xml:space="preserve">
     <value>Finish this relic for {0}</value>
+  </data>
+  <data name="AllJobsTable" xml:space="preserve">
+    <value>All jobs table</value>
   </data>
 </root>

@@ -228,9 +228,10 @@ def main() -> int:
 
     for collect_type, exchange in load_json(DATA / "collectable_exchanges.json").items():
         jobs = next((int(line.get("jobs") or 0) for line in relic_lines if line.get("collectType") == collect_type), 0)
-        if not exchange.get("npc") or not exchange.get("territory") or not exchange.get("shop"):
-            fail(errors, f"collectable_exchanges: {collect_type} needs npc, territory and shop")
-        for step, slots in exchange.get("steps", {}).items():
+        for step, entry in exchange.get("steps", {}).items():
+            if not entry.get("npc") or not entry.get("territory") or not entry.get("shop"):
+                fail(errors, f"collectable_exchanges: {collect_type} / {step} needs npc, territory and shop")
+            slots = entry.get("slots", [])
             if step not in steps_by_line.get(collect_type, set()) or len(slots) != jobs:
                 fail(errors, f"collectable_exchanges: {collect_type} / {step} needs one slot per job of a real step")
             for slot in slots:
@@ -238,6 +239,9 @@ def main() -> int:
                     if component.get("need", 0) <= 0 or not component.get("sources") or any(
                             source.get("perCollectable", 0) <= 0 or source.get("minCollectability", 0) <= 0 for source in component["sources"]):
                         fail(errors, f"collectable_exchanges: {collect_type} / {step} has a component without a usable collectable")
+                for trade in slot.get("itemExchanges", []):
+                    if trade.get("need", 0) <= 0 or trade.get("costCount", 0) <= 0 or not trade.get("costItem") or not trade.get("npc"):
+                        fail(errors, f"collectable_exchanges: {collect_type} / {step} has an item exchange without cost or NPC")
 
     grind = load_json(DATA / "zodiac_grind.json")
     if not grind.get("duties") or any(not duty.get("content") or not duty.get("territory") for duty in grind["duties"]):

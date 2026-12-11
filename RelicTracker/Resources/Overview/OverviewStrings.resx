@@ -78,4 +78,43 @@
   </data>
   <data name="Armor" xml:space="preserve">
     <value>Armor</value>
-  </data></root>
+  </data>  <data name="JobAtStage" xml:space="preserve">
+    <value>{0} at {1}</value>
+  </data>
+  <data name="Collections" xml:space="preserve">
+    <value>Collections</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Welcome to Reliquary</value>
+  </data>
+  <data name="WelcomeIntro" xml:space="preserve">
+    <value>Reliquary shows what every relic weapon, tool and armor still needs, for each of your jobs. With helper plugins it can also buy, gather, craft, farm and turn in for you, and it always tells you what is left for you to do.</value>
+  </data>
+  <data name="WelcomeStepPick" xml:space="preserve">
+    <value>1. Pick a relic on the left.</value>
+  </data>
+  <data name="WelcomeStepRead" xml:space="preserve">
+    <value>2. Each stage shows what it still needs and what is left for you.</value>
+  </data>
+  <data name="WelcomeStepRun" xml:space="preserve">
+    <value>3. Press "Do this step". A small window shows each action, and Stop works at any time.</value>
+  </data>
+  <data name="WelcomeBeforeYouStart" xml:space="preserve">
+    <value>Before you start</value>
+  </data>
+  <data name="WelcomeMogVaultReady" xml:space="preserve">
+    <value>MogVault is counting your items in retainers and chests.</value>
+  </data>
+  <data name="WelcomeMogVaultMissing" xml:space="preserve">
+    <value>Install MogVault so Reliquary can count items in your retainers and chests.</value>
+  </data>
+  <data name="WelcomeHelpers" xml:space="preserve">
+    <value>{0} of {1} helper plugins are ready. Without them Reliquary still tracks everything; you just do more by hand.</value>
+  </data>
+  <data name="OpenHelpers" xml:space="preserve">
+    <value>Open Helpers</value>
+  </data>
+  <data name="WelcomeCollect" xml:space="preserve">
+    <value>Optional: link FFXIV Collect on the Helpers tab so relics you sold or discarded still count as done.</value>
+  </data>
+</root>

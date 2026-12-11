@@ -468,9 +468,6 @@
   <data name="RunnerIdle" xml:space="preserve">
     <value>実行中のものはありません。</value>
   </data>
-  <data name="PickARelicOnTheLeft" xml:space="preserve">
-    <value>左からレリックを選んでください。</value>
-  </data>
   <data name="RunnerFarmOccult" xml:space="preserve">
     <value>BOCCHIでクレセントアイルの{0}を集める</value>
   </data>
@@ -570,14 +567,8 @@
   <data name="StageMaterialsMissing" xml:space="preserve">
     <value>不足している素材: {0}</value>
   </data>
-  <data name="StageReliquaryDoes" xml:space="preserve">
-    <value>Reliquaryが行うこと</value>
-  </data>
   <data name="StageLeftForYou" xml:space="preserve">
     <value>自分で行うこと</value>
-  </data>
-  <data name="StageNothingAutomated" xml:space="preserve">
-    <value>今の補助プラグインでは、ここで行えることはありません。</value>
   </data>
   <data name="StageNothingLeft" xml:space="preserve">
     <value>ありません。すべてReliquaryが行えます。</value>
@@ -618,13 +609,13 @@
   <data name="HandInStuck" xml:space="preserve">
     <value>収集品の交換が完了しませんでした。交換ウィンドウを確認してから、もう一度お試しください。</value>
   </data>
-  <data name="SplendorousOpenCoffer" xml:space="preserve">
-    <value>所持品のモーエン・ツールチェストを開けてください。現在のクラスの道具が手に入ります。</value>
-  </data>
   <data name="JobOpensCurrentStage" xml:space="preserve">
     <value>{0}を現在の段階で開く</value>
   </data>
   <data name="FinishThisRelicFor" xml:space="preserve">
     <value>{0}のレリックを完成</value>
+  </data>
+  <data name="AllJobsTable" xml:space="preserve">
+    <value>全ジョブの表</value>
   </data>
 </root>

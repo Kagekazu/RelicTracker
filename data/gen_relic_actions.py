@@ -34,11 +34,12 @@ EXCHANGES_OUT = ROOT / "extracted" / "collectable_exchanges.json"
 QUEST_ROW_BASE = 65536
 MAIN_SCENARIO_SECTIONS = {0, 1}
 # Lines whose quest matches were checked by hand; Zodiac also matches unrelated quests that show a relic.
-CHECKED_LINES = {"Manderville Weapons", "Resistance Weapons", "Anima Weapons", "Phantom Weapons", "A Relic Reborn", "Splendorous Tools"}
+CHECKED_LINES = {"Manderville Weapons", "Resistance Weapons", "Anima Weapons", "Phantom Weapons", "A Relic Reborn", "Splendorous Tools", "Skysteel Tools"}
 # Each job has its own quest for these steps; the quest whose reward is that job's relic.
 PER_JOB_STEPS = {("A Relic Reborn", "Relic")}
 # NPC upgrades with no quest (Zodiac Zenith to Zeta); unrelated quests that show these weapons are ignored.
-QUESTLESS_STEPS = {("A Relic Reborn", step) for step in ("Zenith", "Atma", "Animus", "Novus", "Nexus", "Zeta")}
+QUESTLESS_STEPS = {("A Relic Reborn", step) for step in ("Zenith", "Atma", "Animus", "Novus", "Nexus", "Zeta")} | {
+    ("Skysteel Tools", "Skysteel +1"), ("Skysteel Tools", "Dragonsung")}  # traded at Denys
 # One-time quests that open an NPC upgrade step (from the step notes); they run before the trade.
 STEP_UNLOCKS = {
     ("A Relic Reborn", "Atma"): [1435],  # Up in Arms
@@ -116,6 +117,10 @@ STEP_QUEST_OVERRIDES = {
     ("Splendorous Tools", "Brilliant"): {4769},  # A Tool without Compare
     ("Splendorous Tools", "Vrandtic"): {4803},  # A Tool for the Ages
     ("Splendorous Tools", "Lodestar"): {4804},  # Stand Tool, My Friend
+    ("Skysteel Tools", "Skysteel"): {3848},  # Mislaid Plans: a coffer with the first class's tool
+    ("Skysteel Tools", "Augmented Dragonsung"): {3893},  # Ever Skyward
+    ("Skysteel Tools", "Skysung"): {3894},  # The Tools of Tomorrow
+    ("Skysteel Tools", "Skybuilders'"): {3983},  # The Pinnacle of Possibility
 }
 
 
@@ -476,7 +481,33 @@ def build_grind():
 
 
 # Collectables traded for upgrade components at a CollectablesShop (Splendorous: Quinnana's Trade Goods Exchange).
-COLLECTABLE_EXCHANGES = {"Splendorous Tools": (1045069, 3866631)}
+# Per step (None = every step): the NPC and the CollectablesShop.
+COLLECTABLE_EXCHANGES = {
+    "Splendorous Tools": {None: (1045069, 3866631)},  # Quinnana
+    "Skysteel Tools": {"Augmented Dragonsung": (1032900, 3866625), "Skysung": (1032900, 3866625),  # Denys
+                       "Skybuilders'": (1035014, 3866628)},  # Spanner
+}
+# Item exchanges (SpecialShop) that turn plain gathered items into components, and the NPC who opens them.
+ITEM_EXCHANGE_NPCS = {1770303: 1032900, 1770332: 1035014}  # Denys gobbiegoo; Spanner (PreHandler 3539057) parts
+
+
+def item_exchange_offers():
+    header, rows = load_sheet(SHEETS, "SpecialShop")
+    columns = {name: index for index, name in enumerate(header)}
+    offers = {}
+    for row in rows:
+        if not row[0].isdigit() or int(row[0]) not in ITEM_EXCHANGE_NPCS:
+            continue
+        for slot in range(60):
+            if f"Item[{slot}].Item[0]" not in columns:
+                break
+            receive = int(row[columns[f"Item[{slot}].Item[0]"]] or 0)
+            cost = int(row[columns[f"Item[{slot}].ItemCost[0]"]] or 0)
+            if receive and cost:
+                offers.setdefault(receive, []).append({
+                    "shop": int(row[0]), "costItem": cost, "costCount": int(row[columns[f"Item[{slot}].CurrencyCost[0]"]] or 0),
+                    "receiveCount": int(row[columns[f"Item[{slot}].ReceiveCount[0]"]] or 1)})
+    return offers
 CRAFTER_GATHERER_CATEGORY = 9  # QuestClassJobReward subrow i is ClassJobCategory 9 + i = CRP ... FSH
 
 
@@ -495,16 +526,18 @@ def build_exchanges(actions):
     refines = {row[0]: dict(zip(refine_header, row)) for row in refines}
     reward_header, rewards = load_sheet(SHEETS, "CollectablesShopRewardItem")
     rewards = {row[0]: dict(zip(reward_header, row)) for row in rewards}
+    item_offers = item_exchange_offers()
     result = {}
-    for collect_type, (npc, shop) in COLLECTABLE_EXCHANGES.items():
-        if shop not in npc_events(npc):
-            raise SystemExit(f"{collect_type}: NPC {npc} has no CollectablesShop {shop}")
+    for collect_type, shops_by_step in COLLECTABLE_EXCHANGES.items():
         line = lines[collect_type]
         steps = {}
         for tier, step in enumerate(line["steps"]):
             repeatable = actions[collect_type].get(step, {}).get("repeatable", [])
-            if not repeatable:
+            npc, shop = shops_by_step.get(step) or shops_by_step.get(None) or (0, 0)
+            if not repeatable or not shop:
                 continue
+            if shop not in npc_events(npc):
+                raise SystemExit(f"{collect_type} / {step}: NPC {npc} has no CollectablesShop {shop}")
             row = quest_reward[repeatable[0]]
             slots = []
             for slot in range(line["jobs"]):
@@ -527,18 +560,22 @@ def build_exchanges(actions):
                     sources.setdefault(int(gives["Item"]), []).append({
                         "collectable": int(entry["Item"]), "minCollectability": best_min, "perCollectable": best_count,
                         "requiredQuest": int(entry["RequiredQuest"] or 0)})
-                components, gathered = [], []
+                components, exchanges, gathered = [], [], []
                 for index in range(1, 4):
                     item, need = int(reward[f"RequiredItem[{index}]"]), int(reward[f"RequiredAmount[{index}]"])
                     if item == 0:
                         continue
                     if item in sources:
                         components.append({"item": item, "need": need, "sources": sources[item]})
+                    elif item in item_offers:
+                        offer = item_offers[item][0]
+                        npc_for_shop = ITEM_EXCHANGE_NPCS[offer["shop"]]
+                        exchanges.append({"item": item, "need": need, **offer, "npc": npc_for_shop, "territory": npc_territory(npc_for_shop)})
                     else:
                         gathered.append({"item": item, "need": need})
-                slots.append({"components": components, "gathered": gathered})
-            steps[step] = slots
-        result[collect_type] = {"npc": npc, "territory": npc_territory(npc), "shop": shop, "steps": steps}
+                slots.append({"components": components, "itemExchanges": exchanges, "gathered": gathered})
+            steps[step] = {"npc": npc, "territory": npc_territory(npc), "shop": shop, "slots": slots}
+        result[collect_type] = {"steps": steps}
     return result
 
 

@@ -50,20 +50,11 @@
   <data name="SetDalamudLanguageToX" xml:space="preserve">
     <value>これらの文字を表示するには、Dalamud自体の言語を{0}に設定してください（または「自動」を使用）。</value>
   </data>
-  <data name="Inventory" xml:space="preserve">
-    <value>所持品</value>
-  </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
     <value>所持品、リテイナー、ミラージュドレッサー、愛蔵品キャビネットのレリックと素材を数えます。</value>
   </data>
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>{0}の読み込みが終わるまで待つか、/xlpluginsで更新してください。</value>
-  </data>
-  <data name="OptionalProgressSource" xml:space="preserve">
-    <value>任意の進行状況ソース</value>
-  </data>
-  <data name="OptionalHelpers" xml:space="preserve">
-    <value>任意の補助プラグイン</value>
   </data>
   <data name="Display" xml:space="preserve">
     <value>表示</value>
@@ -180,9 +171,6 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   <data name="HelpersTab" xml:space="preserve">
     <value>補助プラグイン</value>
   </data>
-  <data name="GeneralTab" xml:space="preserve">
-    <value>一般</value>
-  </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
     <value>「この段階を実行」でこれを使ってクレセントアイルに入り、デミアートマ、クリスタルペースト、ファントムディスペラーを集めます。</value>
   </data>
@@ -197,5 +185,47 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
     <value>「この段階を実行」はこれでコスミックツールのミッションと強化を行います（レリック周回対応版が必要です）。</value>
+  </data>
+  <data name="HelpersIntro" xml:space="preserve">
+    <value>Reliquaryはこれらのプラグインを使ってレリックの段階を代わりに進めます。進捗の確認には不要です。使うレリックに必要なものを入れてください。</value>
+  </data>
+  <data name="HelpersReady" xml:space="preserve">
+    <value>{1}件中{0}件が準備完了</value>
+  </data>
+  <data name="HelpersNeeded" xml:space="preserve">
+    <value>レリックに必要: {0}件</value>
+  </data>
+  <data name="HelperColumnPlugin" xml:space="preserve">
+    <value>プラグイン</value>
+  </data>
+  <data name="HelperColumnDoes" xml:space="preserve">
+    <value>代わりに行うこと</value>
+  </data>
+  <data name="HelperColumnUsedBy" xml:space="preserve">
+    <value>使用するレリック</value>
+  </data>
+  <data name="HelperColumnStatus" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="EveryRelic" xml:space="preserve">
+    <value>すべてのレリック</value>
+  </data>
+  <data name="HelperNeededByStartedRelic" xml:space="preserve">
+    <value>進行中のレリックで使います。</value>
+  </data>
+  <data name="HelperGroupCounting" xml:space="preserve">
+    <value>アイテムの集計</value>
+  </data>
+  <data name="HelperGroupBuyingCrafting" xml:space="preserve">
+    <value>購入と製作</value>
+  </data>
+  <data name="HelperGroupGatheringFishing" xml:space="preserve">
+    <value>採集と釣り</value>
+  </data>
+  <data name="HelperGroupQuestsTravel" xml:space="preserve">
+    <value>クエストと移動</value>
+  </data>
+  <data name="HelperGroupCombatDuties" xml:space="preserve">
+    <value>戦闘とコンテンツ</value>
   </data>
 </root>

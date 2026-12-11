@@ -53,9 +53,6 @@
   <data name="AllRelics" xml:space="preserve">
     <value>모든 유물</value>
   </data>
-  <data name="Ultimates" xml:space="preserve">
-    <value>절 토벌전</value>
-  </data>
   <data name="Materials" xml:space="preserve">
     <value>재료</value>
   </data>
@@ -142,5 +139,8 @@
   </data>
   <data name="RunnerResult" xml:space="preserve">
     <value>마지막 실행</value>
+  </data>
+  <data name="HelpersToSetUp" xml:space="preserve">
+    <value>보조 플러그인({0}개 설정 필요)</value>
   </data>
 </root>

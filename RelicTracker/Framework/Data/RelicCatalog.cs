@@ -267,16 +267,32 @@ public sealed record GatheredItem(
     [property: JsonPropertyName("item")] uint Item,
     [property: JsonPropertyName("need")] int Need);
 
+// A component bought with plain items at an item-exchange shop (SpecialShop), e.g. 10 gathered items for 1.
+public sealed record ItemExchange(
+    [property: JsonPropertyName("item")] uint Item,
+    [property: JsonPropertyName("need")] int Need,
+    [property: JsonPropertyName("shop")] uint Shop,
+    [property: JsonPropertyName("costItem")] uint CostItem,
+    [property: JsonPropertyName("costCount")] int CostCount,
+    [property: JsonPropertyName("receiveCount")] int ReceiveCount,
+    [property: JsonPropertyName("npc")] uint Npc,
+    [property: JsonPropertyName("territory")] uint Territory);
+
 public sealed record ExchangeSlot(
     [property: JsonPropertyName("components")] List<ExchangeComponent> Components,
+    [property: JsonPropertyName("itemExchanges")] List<ItemExchange> ItemExchanges,
     [property: JsonPropertyName("gathered")] List<GatheredItem> Gathered);
 
-// Upgrade components traded for collectables at a CollectablesShop; steps list one slot per job.
-public sealed record CollectableExchange(
+// One step's CollectablesShop (NPC and shop) and one slot per job.
+public sealed record ExchangeStep(
     [property: JsonPropertyName("npc")] uint Npc,
     [property: JsonPropertyName("territory")] uint Territory,
     [property: JsonPropertyName("shop")] uint Shop,
-    [property: JsonPropertyName("steps")] Dictionary<string, List<ExchangeSlot>> Steps);
+    [property: JsonPropertyName("slots")] List<ExchangeSlot> Slots);
+
+// Upgrade components traded for collectables at a CollectablesShop, per step.
+public sealed record CollectableExchange(
+    [property: JsonPropertyName("steps")] Dictionary<string, ExchangeStep> Steps);
 
 public sealed record FateFarming(
     [property: JsonPropertyName("steps")] Dictionary<string, Dictionary<string, FarmStep>> Steps,

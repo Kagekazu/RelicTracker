@@ -50,20 +50,11 @@
   <data name="SetDalamudLanguageToX" xml:space="preserve">
     <value>将 Dalamud 的语言设为 {0}（或选择“自动”）以显示这些字符。</value>
   </data>
-  <data name="Inventory" xml:space="preserve">
-    <value>背包</value>
-  </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
     <value>统计背包、雇员、投影台和军械库中的遗器与材料。</value>
   </data>
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>请等待 {0} 加载完成，或在 /xlplugins 中更新。</value>
-  </data>
-  <data name="OptionalProgressSource" xml:space="preserve">
-    <value>可选进度来源</value>
-  </data>
-  <data name="OptionalHelpers" xml:space="preserve">
-    <value>可选辅助插件</value>
   </data>
   <data name="Display" xml:space="preserve">
     <value>显示</value>
@@ -179,9 +170,6 @@
   <data name="HelpersTab" xml:space="preserve">
     <value>辅助插件</value>
   </data>
-  <data name="GeneralTab" xml:space="preserve">
-    <value>常规</value>
-  </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
     <value>“执行此步骤”会用它进入蜃景幻界新月岛并刷 Demiatma、Crystal Paste 和 Phantom Dispeller。</value>
   </data>
@@ -196,5 +184,47 @@
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
     <value>“执行此步骤”会用它完成 Cosmic 工具的任务与强化（需要支持遗器流程的版本）。</value>
+  </data>
+  <data name="HelpersIntro" xml:space="preserve">
+    <value>Reliquary 通过这些插件替你完成遗器步骤。追踪进度不需要它们；请安装你的遗器用得到的插件。</value>
+  </data>
+  <data name="HelpersReady" xml:space="preserve">
+    <value>{0}/{1} 已就绪</value>
+  </data>
+  <data name="HelpersNeeded" xml:space="preserve">
+    <value>你的遗器需要 {0} 个</value>
+  </data>
+  <data name="HelperColumnPlugin" xml:space="preserve">
+    <value>插件</value>
+  </data>
+  <data name="HelperColumnDoes" xml:space="preserve">
+    <value>它为你做什么</value>
+  </data>
+  <data name="HelperColumnUsedBy" xml:space="preserve">
+    <value>使用它的遗器</value>
+  </data>
+  <data name="HelperColumnStatus" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="EveryRelic" xml:space="preserve">
+    <value>所有遗器</value>
+  </data>
+  <data name="HelperNeededByStartedRelic" xml:space="preserve">
+    <value>你已开始的遗器会用到它。</value>
+  </data>
+  <data name="HelperGroupCounting" xml:space="preserve">
+    <value>统计你的物品</value>
+  </data>
+  <data name="HelperGroupBuyingCrafting" xml:space="preserve">
+    <value>购买与制作</value>
+  </data>
+  <data name="HelperGroupGatheringFishing" xml:space="preserve">
+    <value>采集与钓鱼</value>
+  </data>
+  <data name="HelperGroupQuestsTravel" xml:space="preserve">
+    <value>任务与移动</value>
+  </data>
+  <data name="HelperGroupCombatDuties" xml:space="preserve">
+    <value>战斗与任务</value>
   </data>
 </root>

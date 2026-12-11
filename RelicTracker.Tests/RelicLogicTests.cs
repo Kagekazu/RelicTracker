@@ -160,4 +160,13 @@ public class RelicLogicTests
     [InlineData(5580, false)]
     public void NextMahatmaFollowsRemonsRule(int? value, bool needed) =>
         Assert.Equal(needed, ZodiacProgress.NeedsMahatma(value));
+
+    [Theory]
+    [InlineData(1, new[] { 2, 3, 0 }, 4, 1)]
+    [InlineData(1, new[] { 2, 4, 0 }, 4, 0)]
+    [InlineData(-1, new[] { 0, 3, 1 }, 4, 1)]
+    [InlineData(2, new[] { 4, 4, 4 }, 4, 2)]
+    [InlineData(-1, new[] { 4, 4 }, 4, 0)]
+    public void DefaultJobSlotPrefersTheCurrentUnfinishedJob(int current, int[] nextTiers, int tiers, int expected) =>
+        Assert.Equal(expected, RelicStatusService.DefaultJobSlot(current, nextTiers, tiers));
 }

@@ -117,6 +117,12 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string EveryRelic {
+            get {
+                return ResourceManager.GetString("EveryRelic", resourceCulture);
+            }
+        }
+
         internal static string FfxivCollect {
             get {
                 return ResourceManager.GetString("FfxivCollect", resourceCulture);
@@ -147,9 +153,81 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
-        internal static string GeneralTab {
+        internal static string HelperColumnDoes {
             get {
-                return ResourceManager.GetString("GeneralTab", resourceCulture);
+                return ResourceManager.GetString("HelperColumnDoes", resourceCulture);
+            }
+        }
+
+        internal static string HelperColumnPlugin {
+            get {
+                return ResourceManager.GetString("HelperColumnPlugin", resourceCulture);
+            }
+        }
+
+        internal static string HelperColumnStatus {
+            get {
+                return ResourceManager.GetString("HelperColumnStatus", resourceCulture);
+            }
+        }
+
+        internal static string HelperColumnUsedBy {
+            get {
+                return ResourceManager.GetString("HelperColumnUsedBy", resourceCulture);
+            }
+        }
+
+        internal static string HelperGroupBuyingCrafting {
+            get {
+                return ResourceManager.GetString("HelperGroupBuyingCrafting", resourceCulture);
+            }
+        }
+
+        internal static string HelperGroupCombatDuties {
+            get {
+                return ResourceManager.GetString("HelperGroupCombatDuties", resourceCulture);
+            }
+        }
+
+        internal static string HelperGroupCounting {
+            get {
+                return ResourceManager.GetString("HelperGroupCounting", resourceCulture);
+            }
+        }
+
+        internal static string HelperGroupGatheringFishing {
+            get {
+                return ResourceManager.GetString("HelperGroupGatheringFishing", resourceCulture);
+            }
+        }
+
+        internal static string HelperGroupQuestsTravel {
+            get {
+                return ResourceManager.GetString("HelperGroupQuestsTravel", resourceCulture);
+            }
+        }
+
+        internal static string HelperNeededByStartedRelic {
+            get {
+                return ResourceManager.GetString("HelperNeededByStartedRelic", resourceCulture);
+            }
+        }
+
+        internal static string HelpersIntro {
+            get {
+                return ResourceManager.GetString("HelpersIntro", resourceCulture);
+            }
+        }
+
+        internal static string HelpersNeeded {
+            get {
+                return ResourceManager.GetString("HelpersNeeded", resourceCulture);
+            }
+        }
+
+        internal static string HelpersReady {
+            get {
+                return ResourceManager.GetString("HelpersReady", resourceCulture);
             }
         }
 
@@ -174,12 +252,6 @@ namespace RelicTracker.Resources.Setup {
         internal static string InstallPluginInXlplugins {
             get {
                 return ResourceManager.GetString("InstallPluginInXlplugins", resourceCulture);
-            }
-        }
-
-        internal static string Inventory {
-            get {
-                return ResourceManager.GetString("Inventory", resourceCulture);
             }
         }
 
@@ -246,18 +318,6 @@ namespace RelicTracker.Resources.Setup {
         internal static string OpenProfile {
             get {
                 return ResourceManager.GetString("OpenProfile", resourceCulture);
-            }
-        }
-
-        internal static string OptionalHelpers {
-            get {
-                return ResourceManager.GetString("OptionalHelpers", resourceCulture);
-            }
-        }
-
-        internal static string OptionalProgressSource {
-            get {
-                return ResourceManager.GetString("OptionalProgressSource", resourceCulture);
             }
         }
 

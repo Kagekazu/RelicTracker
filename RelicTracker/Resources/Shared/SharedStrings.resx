@@ -53,9 +53,6 @@
   <data name="AllRelics" xml:space="preserve">
     <value>All Relics</value>
   </data>
-  <data name="Ultimates" xml:space="preserve">
-    <value>Ultimates</value>
-  </data>
   <data name="Materials" xml:space="preserve">
     <value>Materials</value>
   </data>
@@ -142,5 +139,8 @@
   </data>
   <data name="RunnerResult" xml:space="preserve">
     <value>Last run</value>
+  </data>
+  <data name="HelpersToSetUp" xml:space="preserve">
+    <value>Helpers ({0} to set up)</value>
   </data>
 </root>

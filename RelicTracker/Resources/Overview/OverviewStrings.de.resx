@@ -51,4 +51,43 @@
   <data name="Armor" xml:space="preserve">
     <value>Rüstung</value>
   </data>
+  <data name="JobAtStage" xml:space="preserve">
+    <value>{0} bei {1}</value>
+  </data>
+  <data name="Collections" xml:space="preserve">
+    <value>Sammlungen</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>Willkommen bei Reliquary</value>
+  </data>
+  <data name="WelcomeIntro" xml:space="preserve">
+    <value>Reliquary zeigt, was jede Reliktwaffe, jedes Werkzeug und jede Rüstung für jeden deiner Jobs noch braucht. Mit Helfer-Plugins kann es auch für dich kaufen, sammeln, herstellen, farmen und abgeben, und es sagt dir immer, was noch für dich bleibt.</value>
+  </data>
+  <data name="WelcomeStepPick" xml:space="preserve">
+    <value>1. Wähle links ein Relikt.</value>
+  </data>
+  <data name="WelcomeStepRead" xml:space="preserve">
+    <value>2. Jede Stufe zeigt, was noch fehlt und was für dich bleibt.</value>
+  </data>
+  <data name="WelcomeStepRun" xml:space="preserve">
+    <value>3. Drücke „Diesen Schritt erledigen“. Ein kleines Fenster zeigt jede Aktion, und Stopp geht jederzeit.</value>
+  </data>
+  <data name="WelcomeBeforeYouStart" xml:space="preserve">
+    <value>Bevor du anfängst</value>
+  </data>
+  <data name="WelcomeMogVaultReady" xml:space="preserve">
+    <value>MogVault zählt deine Gegenstände bei Gehilfen und in Truhen.</value>
+  </data>
+  <data name="WelcomeMogVaultMissing" xml:space="preserve">
+    <value>Installiere MogVault, damit Reliquary Gegenstände bei Gehilfen und in Truhen zählen kann.</value>
+  </data>
+  <data name="WelcomeHelpers" xml:space="preserve">
+    <value>{0} von {1} Helfer-Plugins sind bereit. Ohne sie verfolgt Reliquary trotzdem alles; du erledigst nur mehr selbst.</value>
+  </data>
+  <data name="OpenHelpers" xml:space="preserve">
+    <value>Helfer öffnen</value>
+  </data>
+  <data name="WelcomeCollect" xml:space="preserve">
+    <value>Optional: Verknüpfe FFXIV Collect im Helfer-Tab, damit verkaufte oder weggeworfene Relikte weiter als erledigt zählen.</value>
+  </data>
 </root>

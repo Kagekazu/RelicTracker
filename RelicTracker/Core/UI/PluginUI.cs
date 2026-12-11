@@ -1,6 +1,8 @@
 using Dalamud.Interface;
 using Dalamud.Interface.Windowing;
 using RelicTracker.IPC;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Setup;
 using RelicTracker.Resources.Shared;
 using System.Numerics;
 using static ECommons.GenericHelpers;
@@ -27,7 +29,7 @@ public sealed partial class PluginUI : Window
     private readonly FfxivCollectService ffxivCollect;
 
     private bool trackerTabVisible;
-    private enum Page { Collection, Upgrade, Ultimates, Materials, Setup }
+    private enum Page { Collection, Upgrade, Materials, Helpers, Setup }
     private Page page;
     private Page pageBeforeSetup;
     private Page? drawnTab;
@@ -95,8 +97,8 @@ public sealed partial class PluginUI : Window
             case Page.Upgrade:
                 DrawRelicsTab();
                 break;
-            case Page.Ultimates:
-                DrawUltimatesTab();
+            case Page.Helpers:
+                DrawHelpersTab();
                 break;
             case Page.Materials:
                 if (MogVaultIpc.IsReady)
@@ -119,6 +121,7 @@ public sealed partial class PluginUI : Window
     {
         var group = page == Page.Upgrade ? Page.Collection : page;
         var forced = drawnTab != group;
+        var setUp = HelpersToSetUp();
         if (!ImGui.BeginTabBar("##reliquary_tabs"))
         {
             return;
@@ -126,7 +129,7 @@ public sealed partial class PluginUI : Window
 
         DrawTab(SharedStrings.Relics + "###tab_relics", Page.Collection, group, forced);
         DrawTab(SharedStrings.Materials + "###tab_materials", Page.Materials, group, forced);
-        DrawTab(SharedStrings.Ultimates + "###tab_ultimates", Page.Ultimates, group, forced);
+        DrawTab((setUp > 0 ? Loc.Format(SharedStrings.HelpersToSetUp, setUp) : SetupStrings.HelpersTab) + "###tab_helpers", Page.Helpers, group, forced);
         if (stepRunner.Key is not null && !RunnerWindow.IsOpen
             && ImGui.TabItemButton((stepRunner.IsRunning ? SharedStrings.RunnerRunning : SharedStrings.RunnerResult) + "###tab_runner", ImGuiTabItemFlags.Trailing))
         {

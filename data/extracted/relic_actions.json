@@ -1093,6 +1093,70 @@
       ]
     }
   },
+  "Skysteel Tools": {
+    "Skysteel": {
+      "itemQuests": [],
+      "oneTime": [
+        3848
+      ],
+      "repeatable": [],
+      "prerequisites": [
+        3672
+      ],
+      "mainScenario": [
+        2247
+      ]
+    },
+    "Augmented Dragonsung": {
+      "itemQuests": [],
+      "oneTime": [],
+      "repeatable": [
+        3893
+      ],
+      "prerequisites": [
+        3672,
+        3848,
+        3849,
+        3892
+      ],
+      "mainScenario": [
+        2247
+      ]
+    },
+    "Skysung": {
+      "itemQuests": [],
+      "oneTime": [],
+      "repeatable": [
+        3894
+      ],
+      "prerequisites": [
+        3672,
+        3848,
+        3849,
+        3892
+      ],
+      "mainScenario": [
+        2247
+      ]
+    },
+    "Skybuilders'": {
+      "itemQuests": [],
+      "oneTime": [],
+      "repeatable": [
+        3983
+      ],
+      "prerequisites": [
+        3672,
+        3848,
+        3849,
+        3892,
+        3982
+      ],
+      "mainScenario": [
+        2247
+      ]
+    }
+  },
   "Splendorous Tools": {
     "Splendorous": {
       "itemQuests": [],

@@ -59,7 +59,7 @@ public class TalkTradeTests
             }
         }
 
-        public bool SelectRow(uint item) => false;
+        public bool SelectRow(uint item, int amount) => false;
         public void ConfirmDialog() { }
         public void CancelDialog() { }
         public bool TakeHandIn() { Holds++; return true; }

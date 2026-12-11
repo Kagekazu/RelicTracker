@@ -6,19 +6,39 @@ using RelicTracker.Runner.Collectables;
 
 namespace RelicTracker;
 
-// Upgrade components bought with collectables at a CollectablesShop (Splendorous: Quinnana), then handed to the quest.
+// Upgrade components bought with collectables at a CollectablesShop (Splendorous: Quinnana; Skysteel: Denys, Spanner), then handed to the quest.
 public sealed partial class PluginUI
 {
-    private const uint SplendorousCoffer = 38809;
+    // The first quest gives a coffer with the first class's tool; the other classes' base tools are bought.
+    // EquipToGatherFrom: from this step on, the current tool must be equipped while gathering or fishing the upgrade items.
+    private sealed record ToolLine(uint Coffer, string BaseToolCurrency, string? EquipToGatherFrom);
 
-    private (ExchangeComponent Component, ComponentSource Source)? ExchangeSourceFor(RelicLine line, string stepName, int slot, IReadOnlyList<uint> items)
+    private static readonly Dictionary<string, ToolLine> ToolLines = new()
     {
-        if (!catalog.Exchanges.TryGetValue(line.CollectType, out var exchange) || !exchange.Steps.TryGetValue(stepName, out var slots) || slot >= slots.Count)
+        ["Splendorous Tools"] = new(38809, "Scrips", null),
+        ["Skysteel Tools"] = new(29679, "Gil", "Augmented Dragonsung"),
+    };
+
+    private ExchangeSlot? ExchangeSlotFor(RelicLine line, string stepName, int slot, out ExchangeStep step)
+    {
+        step = null!;
+        if (!catalog.Exchanges.TryGetValue(line.CollectType, out var exchange) || !exchange.Steps.TryGetValue(stepName, out var found) || slot >= found.Slots.Count)
         {
             return null;
         }
 
-        foreach (var component in slots[slot].Components)
+        step = found;
+        return found.Slots[slot];
+    }
+
+    private (ExchangeComponent Component, ComponentSource Source)? ExchangeSourceFor(RelicLine line, string stepName, int slot, IReadOnlyList<uint> items)
+    {
+        if (ExchangeSlotFor(line, stepName, slot, out _) is not { } entry)
+        {
+            return null;
+        }
+
+        foreach (var component in entry.Components)
         {
             if (component.Sources.FirstOrDefault(source => items.Contains(source.Collectable)) is { } source)
             {
@@ -29,18 +49,19 @@ public sealed partial class PluginUI
         return null;
     }
 
+    private ItemExchange? ItemExchangeFor(RelicLine line, string stepName, int slot, IReadOnlyList<uint> items) =>
+        ExchangeSlotFor(line, stepName, slot, out _)?.ItemExchanges.FirstOrDefault(trade => items.Contains(trade.CostItem));
+
     // Gathered extras (hidden shards) go to Gather & Chill; the hand-in at the exchange runs before the upgrade quest.
     // Returns whether anything here is left for the player, so the quest isn't started without its items.
     private bool PlanExchange(RelicLine line, string stepName, int slot, List<StepAction> gathers, List<StepAction> turnIn, List<string> manual)
     {
-        if (!catalog.Exchanges.TryGetValue(line.CollectType, out var exchange) || !exchange.Steps.TryGetValue(stepName, out var slots) || slot >= slots.Count)
+        if (ExchangeSlotFor(line, stepName, slot, out var exchange) is not { } entry)
         {
             return false;
         }
 
         var blocked = false;
-
-        var entry = slots[slot];
         foreach (var gathered in entry.Gathered)
         {
             var item = gathered.Item;
@@ -67,8 +88,10 @@ public sealed partial class PluginUI
             }
         }
 
+        var tradesIn = entry.ItemExchanges.Count == 0 || entry.ItemExchanges.All(trade => GetOnCharacterItemCount(trade.Item) >= trade.Need);
         bool ComponentsIn() => entry.Components.All(component => GetOnCharacterItemCount(component.Item) >= component.Need);
-        if (entry.Components.Count == 0 || ComponentsIn())
+        var componentsIn = entry.Components.Count == 0 || ComponentsIn();
+        if (componentsIn && tradesIn)
         {
             return blocked;
         }
@@ -77,6 +100,16 @@ public sealed partial class PluginUI
         {
             manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, RelicsStrings.RunnerHandInCollectables, !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : "TextAdvance"));
             return true;
+        }
+
+        foreach (var trade in entry.ItemExchanges)
+        {
+            turnIn.Insert(0, ItemExchangeAction(trade));
+        }
+
+        if (componentsIn)
+        {
+            return blocked;
         }
 
         var shopName = SheetText<Lumina.Excel.Sheets.CollectablesShop>(exchange.Shop, row => row.Name);
@@ -106,6 +139,49 @@ public sealed partial class PluginUI
             null,
             () => run is { Failure: not HandInFailure.None } failed ? HandInFailureText(failed) : RelicsStrings.HandInNotEnough));
         return blocked;
+    }
+
+    // Plain gathered items traded many at a time for a component (e.g. 10 for 1), repeated until enough are in.
+    private StepAction ItemExchangeAction(ItemExchange trade)
+    {
+        TradeExchange? run = null;
+        var shopName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.SpecialShop>().GetRowOrDefault(trade.Shop)?.Name.ToString() ?? string.Empty;
+        bool received()
+        {
+            InvalidateOwnedCountCache();
+            return GetOnCharacterItemCount(trade.Item) >= trade.Need;
+        }
+
+        int wanted()
+        {
+            InvalidateOwnedCountCache();
+            var left = (trade.Need - (int)GetOnCharacterItemCount(trade.Item) + trade.ReceiveCount - 1) / trade.ReceiveCount;
+            return Math.Min(left, (int)GetOnCharacterItemCount(trade.CostItem) / trade.CostCount);
+        }
+
+        return new(
+            Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(trade.Item, string.Empty)),
+            () =>
+            {
+                if (wanted() <= 0)
+                {
+                    return Loc.Format(RelicsStrings.RunnerManualGet, ItemDisplayNames.Resolve(trade.CostItem, string.Empty));
+                }
+
+                run = new(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64,
+                    entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase), trade.Item, received, wanted);
+                run.Start();
+                return null;
+            },
+            () =>
+            {
+                run?.Update();
+                return run is { Finished: false };
+            },
+            received,
+            () => run?.Abort(),
+            null,
+            () => run is { Failure: not TradeFailure.None } failed ? TradeFailureText(failed.Failure, failed.Detail) : null);
     }
 
     private static string HandInFailureText(CollectableHandIn run) => run.Failure switch

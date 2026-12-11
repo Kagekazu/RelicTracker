@@ -77,14 +77,11 @@ public sealed partial class PluginUI
         {
             config.DetailJob = target.Job;
         }
-        else if (target.Tab == RelicTrackerDestinationTab.Relic && !string.IsNullOrEmpty(target.CollectType))
+        else if (target.Tab == RelicTrackerDestinationTab.Relic && !string.IsNullOrEmpty(target.CollectType)
+                 && catalog.LinesFor(target.ExpansionId).FirstOrDefault(line => line.CollectType == target.CollectType) is { } relic
+                 && DefaultJobSlot(relic, GetOwnership()) is var slot and >= 0 && slot < relic.JobList.Count)
         {
-            var currentJob = EnglishJobs.Current;
-            var relic = catalog.LinesFor(target.ExpansionId).FirstOrDefault(line => line.CollectType == target.CollectType);
-            if (currentJob is not null && relic?.JobList.Contains(currentJob, StringComparer.Ordinal) == true)
-            {
-                config.DetailJob = currentJob;
-            }
+            config.DetailJob = relic.JobList[slot];
         }
 
         pendingArmorFocus = target.ArmorSet is not null && target.ArmorPiece >= 0

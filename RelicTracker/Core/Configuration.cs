@@ -58,6 +58,8 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool HidePhyseosRelics { get; set; }
 
+    public bool ShowJobStageTable { get; set; }
+
     // ContentFinderCondition the Zodiac light / Mahatma grind runs; 0 = the first bundled duty (Aurum Vale).
     public uint ZodiacGrindContent { get; set; }
 

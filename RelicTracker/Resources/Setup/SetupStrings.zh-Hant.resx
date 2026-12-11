@@ -21,20 +21,11 @@
   <data name="SetDalamudLanguageToX" xml:space="preserve">
     <value>將 Dalamud 的語言設為 {0}（或選擇「自動」）即可顯示這些字元。</value>
   </data>
-  <data name="Inventory" xml:space="preserve">
-    <value>物品欄</value>
-  </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
     <value>統計你在背包、雇員、投影台和收藏櫃中的遺物與素材。</value>
   </data>
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>請等候 {0} 載入完成，或在 /xlplugins 更新。</value>
-  </data>
-  <data name="OptionalProgressSource" xml:space="preserve">
-    <value>其他進度來源</value>
-  </data>
-  <data name="OptionalHelpers" xml:space="preserve">
-    <value>輔助插件</value>
   </data>
   <data name="Display" xml:space="preserve">
     <value>顯示</value>
@@ -150,9 +141,6 @@
   <data name="HelpersTab" xml:space="preserve">
     <value>輔助插件</value>
   </data>
-  <data name="GeneralTab" xml:space="preserve">
-    <value>一般</value>
-  </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
     <value>「執行此步驟」會用它進入 Occult Crescent 並刷 Demiatma、Crystal Paste 與 Phantom Dispeller。</value>
   </data>
@@ -167,5 +155,47 @@
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
     <value>「執行此步驟」會用它完成 Cosmic 工具的任務與強化（需要支援遺物流程的版本）。</value>
+  </data>
+  <data name="HelpersIntro" xml:space="preserve">
+    <value>Reliquary 透過這些插件替你完成遺物步驟。追蹤進度不需要它們；請安裝你的遺物用得到的插件。</value>
+  </data>
+  <data name="HelpersReady" xml:space="preserve">
+    <value>{0}/{1} 已就緒</value>
+  </data>
+  <data name="HelpersNeeded" xml:space="preserve">
+    <value>你的遺物需要 {0} 個</value>
+  </data>
+  <data name="HelperColumnPlugin" xml:space="preserve">
+    <value>插件</value>
+  </data>
+  <data name="HelperColumnDoes" xml:space="preserve">
+    <value>它為你做什麼</value>
+  </data>
+  <data name="HelperColumnUsedBy" xml:space="preserve">
+    <value>使用它的遺物</value>
+  </data>
+  <data name="HelperColumnStatus" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="EveryRelic" xml:space="preserve">
+    <value>所有遺物</value>
+  </data>
+  <data name="HelperNeededByStartedRelic" xml:space="preserve">
+    <value>你已開始的遺物會用到它。</value>
+  </data>
+  <data name="HelperGroupCounting" xml:space="preserve">
+    <value>統計你的物品</value>
+  </data>
+  <data name="HelperGroupBuyingCrafting" xml:space="preserve">
+    <value>購買與製作</value>
+  </data>
+  <data name="HelperGroupGatheringFishing" xml:space="preserve">
+    <value>採集與釣魚</value>
+  </data>
+  <data name="HelperGroupQuestsTravel" xml:space="preserve">
+    <value>任務與移動</value>
+  </data>
+  <data name="HelperGroupCombatDuties" xml:space="preserve">
+    <value>戰鬥與任務</value>
   </data>
 </root>

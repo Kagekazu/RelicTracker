@@ -53,9 +53,6 @@
   <data name="AllRelics" xml:space="preserve">
     <value>Toutes les reliques</value>
   </data>
-  <data name="Ultimates" xml:space="preserve">
-    <value>Armes ultimes</value>
-  </data>
   <data name="Materials" xml:space="preserve">
     <value>Matériaux</value>
   </data>
@@ -142,5 +139,8 @@
   </data>
   <data name="RunnerResult" xml:space="preserve">
     <value>Dernière exécution</value>
+  </data>
+  <data name="HelpersToSetUp" xml:space="preserve">
+    <value>Assistants ({0} à configurer)</value>
   </data>
 </root>

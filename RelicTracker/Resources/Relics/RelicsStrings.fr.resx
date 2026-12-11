@@ -468,9 +468,6 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="RunnerIdle" xml:space="preserve">
     <value>Rien n'est en cours.</value>
   </data>
-  <data name="PickARelicOnTheLeft" xml:space="preserve">
-    <value>Choisissez une relique à gauche.</value>
-  </data>
   <data name="RunnerFarmOccult" xml:space="preserve">
     <value>Farmer {0} sur l'île de Lunule avec BOCCHI</value>
   </data>
@@ -570,14 +567,8 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="StageMaterialsMissing" xml:space="preserve">
     <value>Matériaux manquants : {0}</value>
   </data>
-  <data name="StageReliquaryDoes" xml:space="preserve">
-    <value>Reliquary s'en charge</value>
-  </data>
   <data name="StageLeftForYou" xml:space="preserve">
     <value>Reste pour vous</value>
-  </data>
-  <data name="StageNothingAutomated" xml:space="preserve">
-    <value>Rien à faire ici avec vos assistants.</value>
   </data>
   <data name="StageNothingLeft" xml:space="preserve">
     <value>Rien. Reliquary peut tout faire.</value>
@@ -618,13 +609,13 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="HandInStuck" xml:space="preserve">
     <value>Un échange d'objets collectionnables n'a pas abouti. Vérifiez la fenêtre d'échange, puis réessayez.</value>
   </data>
-  <data name="SplendorousOpenCoffer" xml:space="preserve">
-    <value>Ouvrez la Boîte à outils des merveilles depuis votre inventaire : elle donne l'outil de votre classe actuelle.</value>
-  </data>
   <data name="JobOpensCurrentStage" xml:space="preserve">
     <value>Ouvrir {0} au stade en cours</value>
   </data>
   <data name="FinishThisRelicFor" xml:space="preserve">
     <value>Terminer cette relique pour {0}</value>
+  </data>
+  <data name="AllJobsTable" xml:space="preserve">
+    <value>Tableau de tous les jobs</value>
   </data>
 </root>

@@ -30,8 +30,9 @@ public sealed partial class PluginUI
         int next = CurrentStepTier(weapon, slot, ownership);
         int selected = Math.Clamp(inspectedTier ?? next, 0, tierCount - 1);
         using var series = ImRaii.PushId(weapon.CollectType);
-        selected = DrawJobStageTable(weapon, jobs, slot, selected, ownership);
-        if (config.DetailJob != job)
+        var picked = config.DetailJob;
+        selected = DrawJobPicker(weapon, jobs, slot, selected, ownership);
+        if (config.DetailJob != picked)
         {
             return;
         }

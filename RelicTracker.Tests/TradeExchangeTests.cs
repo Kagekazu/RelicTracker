@@ -45,9 +45,12 @@ public class TradeExchangeTests
             return true;
         }
 
-        public bool SelectRow(uint item)
+        public int LastAmount;
+
+        public bool SelectRow(uint item, int amount)
         {
             RowPicks++;
+            LastAmount = amount;
             if (!HasRow)
             {
                 return false;
@@ -83,8 +86,8 @@ public class TradeExchangeTests
         public void AnswerYesNo(bool yes) { }
     }
 
-    private TradeExchange Trade(FakeWorld world, Func<bool> received) =>
-        new(world, () => now, entry => entry == "Supra Tools (DoH)", Tool, received);
+    private TradeExchange Trade(FakeWorld world, Func<bool> received, Func<int>? amount = null) =>
+        new(world, () => now, entry => entry == "Supra Tools (DoH)", Tool, received, amount);
 
     private void Run(TradeExchange trade, long ms)
     {
@@ -118,6 +121,46 @@ public class TradeExchangeTests
         Assert.Equal(1, world.Closes);
         Assert.Equal(1, world.MenuPicks);
         Assert.Equal(1, world.RowPicks);
+    }
+
+    [Fact]
+    public void RepeatsTheExchangeWhileEachOneMakesProgress()
+    {
+        var world = new FakeWorld { NearNpc = true };
+        var wanted = 150;
+        var held = 0;
+        var trade = Trade(world, () => held >= 150, () => wanted - held);
+        trade.Start();
+
+        Run(trade, 2_000);
+        Assert.Equal(99, world.LastAmount);
+        held = 99;
+        Run(trade, 5_000);
+        Assert.Equal(2, world.RowPicks);
+        Assert.Equal(51, world.LastAmount);
+        held = 150;
+        Run(trade, 1_000);
+        Assert.True(trade.Finished);
+        Assert.Equal(TradeFailure.None, trade.Failure);
+        Assert.Equal(2, world.Takes);
+        Assert.Equal(2, world.Releases);
+    }
+
+    [Fact]
+    public void StopsQuietlyWhenNoMoreCanBeAfforded()
+    {
+        var world = new FakeWorld { NearNpc = true };
+        var affordable = 3;
+        var trade = Trade(world, () => false, () => affordable);
+        trade.Start();
+
+        Run(trade, 2_000);
+        Assert.Equal(3, world.LastAmount);
+        affordable = 0;
+        Run(trade, 1_000);
+        Assert.True(trade.Finished);
+        Assert.Equal(TradeFailure.None, trade.Failure);
+        Assert.Equal(1, world.Closes);
     }
 
     [Fact]

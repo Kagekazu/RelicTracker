@@ -8,7 +8,7 @@ public interface ITradeWorld
     string? TravelError { get; }
     bool Interact();
     bool ShopOpen { get; }
-    bool SelectRow(uint item);
+    bool SelectRow(uint item, int amount);
     uint? DialogItem { get; }
     void ConfirmDialog();
     void CancelDialog();
@@ -38,8 +38,11 @@ public enum TradeFailure
 }
 
 // One exchange at an NPC's shop: walk there, talk, pick the shop, pick the row, check the dialog, hand in.
-public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received)
+// With amount, the row is picked again for as long as each exchange makes progress and more are wanted.
+public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received, Func<int>? amount = null)
 {
+    private const int MaxPerExchange = 99;
+
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long StepTimeoutMs = 15_000;
     private const long HandInTimeoutMs = 30_000;
@@ -52,6 +55,7 @@ public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, Func<st
     private bool travelStarted;
     private bool holdsHandIn;
     private long lastAction = long.MinValue;
+    private int roundAmount;
 
     public bool Finished => phase == Phase.Done;
 
@@ -151,9 +155,13 @@ public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, Func<st
                 {
                     Fail(TradeFailure.NoShopRow, null);
                 }
-                else if (world.ShopOpen && Due() && !world.SelectRow(item))
+                else if (world.ShopOpen && Due())
                 {
-                    Fail(TradeFailure.NoShopRow, null);
+                    roundAmount = Math.Clamp(amount?.Invoke() ?? 1, 1, MaxPerExchange);
+                    if (!world.SelectRow(item, roundAmount))
+                    {
+                        Fail(TradeFailure.NoShopRow, null);
+                    }
                 }
 
                 break;
@@ -187,11 +195,16 @@ public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, Func<st
                 Next(Phase.HandIn);
                 break;
             case Phase.HandIn:
-                if (received())
+                if (received() || amount is not null && world.DialogItem is null && amount() <= 0)
                 {
                     Release();
                     world.CloseShop();
                     Next(Phase.Done);
+                }
+                else if (amount is not null && world.DialogItem is null && amount() < roundAmount)
+                {
+                    Release();
+                    Next(Phase.Shop);
                 }
                 else if (world.QuestionText is { } question)
                 {

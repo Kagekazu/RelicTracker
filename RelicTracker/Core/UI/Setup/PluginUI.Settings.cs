@@ -10,38 +10,7 @@ public sealed partial class PluginUI
     private bool collectInputInitialized;
     private bool collectIdInvalid;
 
-    private void DrawSettingsTab()
-    {
-        if (!ImGui.BeginTabBar("##setup_tabs"))
-        {
-            return;
-        }
-
-        if (ImGui.BeginTabItem(SetupStrings.HelpersTab + "###setup_helpers"))
-        {
-            ImGui.TextColored(HeaderColor, SetupStrings.Inventory);
-            DrawIntegration(new("MogVault",
-                SetupStrings.MogVaultCountsRelicsAndMaterials,
-                Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "MogVault"),
-                false, MogVaultIpc.IsInstalled, MogVaultIpc.IsEnabled, MogVaultIpc.IsReady, null));
-
-            ImGui.Spacing();
-            ImGui.TextColored(HeaderColor, SetupStrings.OptionalHelpers);
-            DrawOptionalHelpers();
-            ImGui.EndTabItem();
-        }
-
-        if (ImGui.BeginTabItem(SetupStrings.GeneralTab + "###setup_general"))
-        {
-            DrawDisplaySettings();
-            ImGui.Spacing();
-            ImGui.TextColored(HeaderColor, SetupStrings.OptionalProgressSource);
-            DrawCollectSettings();
-            ImGui.EndTabItem();
-        }
-
-        ImGui.EndTabBar();
-    }
+    private void DrawSettingsTab() => DrawDisplaySettings();
 
     private void DrawDisplaySettings()
     {
@@ -323,101 +292,6 @@ public sealed partial class PluginUI
         }
     }
 
-    private readonly record struct Integration(
-        string Name,
-        string UsedFor,
-        string? Setup,
-        bool Optional,
-        bool Installed,
-        bool Enabled,
-        bool Ready,
-        string? BusyLabel);
-
-    private void DrawOptionalHelpers()
-    {
-        bool artisanReady = ArtisanIpc.SupportsRelicToolLists;
-        DrawIntegration(new("Artisan", SetupStrings.CraftsRelicWeaponTurnIns,
-            SetupStrings.UpdateArtisanForRelicLists, true,
-            ArtisanIpc.IsInstalled, ArtisanIpc.IsEnabled, artisanReady,
-            artisanReady && ArtisanIpc.IsBusy() ? SetupStrings.Crafting : null));
-
-        bool knightshopperReady = KnightshopperIpc.IsReady;
-        DrawIntegration(new("Knightshopper",
-            SetupStrings.SaveKnightshopperListOrBuyMaterials,
-            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "Knightshopper"), true,
-            KnightshopperIpc.IsInstalled, KnightshopperIpc.IsEnabled, knightshopperReady,
-            knightshopperReady && KnightshopperIpc.IsBusy() ? SetupStrings.Shopping : null));
-
-        // Gather & Chill isn't released yet: only list it for people who have a build installed.
-        if (GatherChillIpc.IsInstalled)
-        {
-            bool gatherChillReady = GatherChillIpc.IsReady;
-            DrawIntegration(new("Gather & Chill", SetupStrings.GatherMaterialsOrSaveGatherList,
-                Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "Gather & Chill"), true,
-                true, GatherChillIpc.IsEnabled, gatherChillReady,
-                gatherChillReady && GatherChillIpc.IsBusy() ? SetupStrings.Gathering : null));
-        }
-
-        DrawIntegration(new("Questionable", SetupStrings.QuestionableRunsRelicQuests,
-            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "Questionable"), true,
-            IsPluginInstalled("Questionable"), QuestionableIpc.IsEnabled, QuestionableIpc.IsReady, null));
-        DrawIntegration(new("MappingTheRealm", SetupStrings.MappingTheRealmWalksToNpcs,
-            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "MappingTheRealm"), true,
-            IsPluginInstalled("MappingTheRealm"), MappingTheRealmIpc.IsEnabled, MappingTheRealmIpc.IsReady, null));
-        DrawIntegration(new("TextAdvance", SetupStrings.TextAdvanceFillsHandIns,
-            null, true,
-            IsPluginInstalled("TextAdvance"), TextAdvanceIpc.IsEnabled, TextAdvanceIpc.IsEnabled, null));
-        DrawIntegration(new("Boss Mod", SetupStrings.BossModFightsFates,
-            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "Boss Mod"), true,
-            IsPluginInstalled("BossMod"), BossModIpc.IsEnabled, BossModIpc.IsReady, null));
-        DrawIntegration(new("BOCCHI", SetupStrings.BocchiFarmsOccultCrescent,
-            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "BOCCHI"), true,
-            IsPluginInstalled("BOCCHI"), BocchiIpc.IsEnabled, BocchiIpc.IsReady, null));
-        DrawIntegration(new("WahTools", SetupStrings.WahToolsCatchesFish,
-            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "WahTools"), true,
-            IsPluginInstalled("WahTools"), WahToolsIpc.IsEnabled, WahToolsIpc.IsReady, null));
-        DrawIntegration(new("AutoDuty", SetupStrings.AutoDutyRunsBookDungeons,
-            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "AutoDuty"), true,
-            IsPluginInstalled("AutoDuty"), AutoDutyIpc.IsEnabled, AutoDutyIpc.IsReady, null));
-        DrawIntegration(new("Ice's Cosmic Exploration", SetupStrings.IceRunsCosmicTools,
-            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "Ice's Cosmic Exploration"), true,
-            IsPluginInstalled("ICE"), IceIpc.IsEnabled, IceIpc.IsReady, null));
-    }
-
     private static bool IsPluginInstalled(string internalName) =>
         Svc.PluginInterface.InstalledPlugins.Any(plugin => plugin.InternalName == internalName);
-
-    private void DrawIntegration(Integration integration)
-    {
-        if (!BeginPanel($"settings_{integration.Name}"))
-        {
-            return;
-        }
-
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextColored(HeaderColor, integration.Name);
-        ImGui.SameLine();
-
-        (string label, StatusChipKind kind, string? recovery) = (integration.Installed, integration.Enabled, integration.Ready) switch
-        {
-            (false, _, _) => (SetupStrings.NotInstalled, integration.Optional ? StatusChipKind.Muted : StatusChipKind.Warn,
-                Loc.Format(SetupStrings.InstallPluginInXlplugins, integration.Name)),
-            (_, false, _) => (SetupStrings.Disabled, StatusChipKind.Warn, Loc.Format(SetupStrings.EnablePluginInXlplugins, integration.Name)),
-            (_, _, false) => (SetupStrings.NotReady, StatusChipKind.Warn, integration.Setup),
-            _ => (integration.BusyLabel ?? SetupStrings.Ready, StatusChipKind.Ok, null),
-        };
-        DrawStatusChip(label, kind);
-
-        using (ImRaii.PushColor(ImGuiCol.Text, MutedColor))
-        {
-            ImGui.TextWrapped(integration.UsedFor);
-        }
-
-        if (recovery is not null)
-        {
-            ImGui.TextWrapped(recovery);
-        }
-
-        EndPanel();
-    }
 }

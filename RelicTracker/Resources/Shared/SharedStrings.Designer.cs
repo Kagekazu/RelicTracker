@@ -81,6 +81,12 @@ namespace RelicTracker.Resources.Shared {
             }
         }
 
+        internal static string HelpersToSetUp {
+            get {
+                return ResourceManager.GetString("HelpersToSetUp", resourceCulture);
+            }
+        }
+
         internal static string InstallMogVaultFromXlplugins {
             get {
                 return ResourceManager.GetString("InstallMogVaultFromXlplugins", resourceCulture);
@@ -234,12 +240,6 @@ namespace RelicTracker.Resources.Shared {
         internal static string Tip {
             get {
                 return ResourceManager.GetString("Tip", resourceCulture);
-            }
-        }
-
-        internal static string Ultimates {
-            get {
-                return ResourceManager.GetString("Ultimates", resourceCulture);
             }
         }
 

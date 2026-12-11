@@ -464,9 +464,6 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="RunnerIdle" xml:space="preserve">
     <value>Nichts läuft.</value>
   </data>
-  <data name="PickARelicOnTheLeft" xml:space="preserve">
-    <value>Wähle links ein Relikt aus.</value>
-  </data>
   <data name="RunnerFarmOccult" xml:space="preserve">
     <value>{0} in Kreszentia mit BOCCHI farmen</value>
   </data>
@@ -566,14 +563,8 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="StageMaterialsMissing" xml:space="preserve">
     <value>Fehlende Materialien: {0}</value>
   </data>
-  <data name="StageReliquaryDoes" xml:space="preserve">
-    <value>Das erledigt Reliquary</value>
-  </data>
   <data name="StageLeftForYou" xml:space="preserve">
     <value>Bleibt für dich</value>
-  </data>
-  <data name="StageNothingAutomated" xml:space="preserve">
-    <value>Mit deinen Helfern kann es hier nichts erledigen.</value>
   </data>
   <data name="StageNothingLeft" xml:space="preserve">
     <value>Nichts. Reliquary kann alles erledigen.</value>
@@ -614,13 +605,13 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="HandInStuck" xml:space="preserve">
     <value>Ein Tausch von Sammlerstücken ist nicht durchgegangen. Prüf das Tauschfenster und versuch es erneut.</value>
   </data>
-  <data name="SplendorousOpenCoffer" xml:space="preserve">
-    <value>Öffne die Mowen-Werkzeugkiste aus deinem Inventar: Sie enthält das Werkzeug für deine aktuelle Klasse.</value>
-  </data>
   <data name="JobOpensCurrentStage" xml:space="preserve">
     <value>{0} bei der aktuellen Stufe öffnen</value>
   </data>
   <data name="FinishThisRelicFor" xml:space="preserve">
     <value>Dieses Relikt für {0} abschließen</value>
+  </data>
+  <data name="AllJobsTable" xml:space="preserve">
+    <value>Tabelle aller Jobs</value>
   </data>
 </root>

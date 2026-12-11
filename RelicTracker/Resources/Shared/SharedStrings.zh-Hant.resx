@@ -24,9 +24,6 @@
   <data name="AllRelics" xml:space="preserve">
     <value>所有遺物</value>
   </data>
-  <data name="Ultimates" xml:space="preserve">
-    <value>絕境戰</value>
-  </data>
   <data name="Materials" xml:space="preserve">
     <value>素材</value>
   </data>
@@ -113,5 +110,8 @@
   </data>
   <data name="RunnerResult" xml:space="preserve">
     <value>上次執行</value>
+  </data>
+  <data name="HelpersToSetUp" xml:space="preserve">
+    <value>輔助插件（{0} 個待設定）</value>
   </data>
 </root>

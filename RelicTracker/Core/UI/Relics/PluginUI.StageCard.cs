@@ -8,13 +8,7 @@ public sealed partial class PluginUI
 {
     private const long StagePlanRefreshMs = 5_000;
 
-    private static readonly string[] HelperNames =
-    [
-        "MogVault", "Artisan", "Knightshopper", "Gather & Chill", "Questionable", "MappingTheRealm", "TextAdvance",
-        "Boss Mod", "BOCCHI", "WahTools", "AutoDuty", "Ice's Cosmic Exploration",
-    ];
-
-    private sealed record StagePlan(string Key, long Stamp, IReadOnlyList<string> Actions, IReadOnlyList<string> Manual);
+    private sealed record StagePlan(string Key, long Stamp, bool HasActions, IReadOnlyList<string> Manual);
 
     private StagePlan? stagePlan;
     private bool stagePlanSawRun;
@@ -54,7 +48,7 @@ public sealed partial class PluginUI
             DrawMissingChip(line, stepName, slot);
             if (StageRunnable(line, stepName, slot))
             {
-                DrawStagePlan(GetStagePlan(line, stepName, slot, job));
+                DrawStagePlan(GetStagePlan(line, stepName, slot));
                 ImGui.Spacing();
                 DrawStepRunner(line, stepName, slot);
             }
@@ -117,7 +111,7 @@ public sealed partial class PluginUI
             missing == 0 ? StatusChipKind.Ok : StatusChipKind.Warn);
     }
 
-    private StagePlan GetStagePlan(RelicLine line, string stepName, int slot, string job)
+    private StagePlan GetStagePlan(RelicLine line, string stepName, int slot)
     {
         if (stepRunner.IsRunning)
         {
@@ -139,19 +133,12 @@ public sealed partial class PluginUI
         try
         {
             var (actions, manual) = PlanStep(line, stepName, slot);
-            List<string> labels = [.. actions.Select(action => action.Label)];
-            var (wrongJob, gearset) = JobFor(line, stepName, job);
-            if (wrongJob && gearset >= 0)
-            {
-                labels.Insert(0, Loc.Format(RelicsStrings.RunnerSwitchJob, GameText.Job(job)));
-            }
-
-            stagePlan = new(key, now, labels, manual);
+            stagePlan = new(key, now, actions.Count > 0, manual);
         }
         catch (Exception ex)
         {
             Svc.Log.Warning(ex, "[RelicTracker] Planning {Stage} failed", key);
-            stagePlan = new(key, now, [], []);
+            stagePlan = new(key, now, false, []);
         }
 
         return stagePlan;
@@ -159,50 +146,14 @@ public sealed partial class PluginUI
 
     private void DrawStagePlan(StagePlan plan)
     {
-        if (plan.Actions.Count == 0 && plan.Manual.Count == 0)
+        if (plan.Manual.Count == 0)
         {
-            DrawWrapped(MutedColor, RelicsStrings.StageNothingPlanned);
+            DrawWrapped(plan.HasActions ? GoodColor : MutedColor, plan.HasActions ? RelicsStrings.StageNothingLeft : RelicsStrings.StageNothingPlanned);
             return;
         }
 
-        var spacing = ImGui.GetStyle().ItemSpacing.X * 2;
-        var avail = ImGui.GetContentRegionAvail().X - PanelPadX;
-        var sideBySide = avail >= ImGui.GetFontSize() * 30;
-        var width = sideBySide ? (avail - spacing) / 2 : avail;
-        var left = ImGui.GetCursorPosX();
-
-        ImGui.BeginGroup();
-        ImGui.PushTextWrapPos(left + width);
-        ImGui.TextColored(HeaderColor, RelicsStrings.StageReliquaryDoes);
-        if (plan.Actions.Count == 0)
-        {
-            DrawWrapped(MutedColor, RelicsStrings.StageNothingAutomated);
-        }
-
-        for (var index = 0; index < plan.Actions.Count; index++)
-        {
-            ImGui.TextWrapped($"{index + 1}. {plan.Actions[index]}");
-        }
-
-        ImGui.PopTextWrapPos();
-        ImGui.EndGroup();
-
-        if (sideBySide)
-        {
-            ImGui.SameLine(left + width + spacing);
-        }
-        else
-        {
-            ImGui.Spacing();
-        }
-
-        ImGui.BeginGroup();
-        ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + width);
+        ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - PanelPadX);
         ImGui.TextColored(WarningColor, RelicsStrings.StageLeftForYou);
-        if (plan.Manual.Count == 0)
-        {
-            DrawWrapped(GoodColor, RelicsStrings.StageNothingLeft);
-        }
 
         for (var index = 0; index < plan.Manual.Count; index++)
         {
@@ -212,17 +163,17 @@ public sealed partial class PluginUI
             if (HelperNeededBy(plan.Manual[index]) is { } helper
                 && ImGui.SmallButton(Loc.Format(RelicsStrings.SetUpHelper, helper) + "##setup_helper" + index))
             {
-                OpenSetup();
+                OpenHelpers();
             }
         }
 
         ImGui.PopTextWrapPos();
-        ImGui.EndGroup();
     }
 
     // Plugin names are never translated, so the "(needs X)" ending is built in the current language and compared.
-    private static string? HelperNeededBy(string entry) =>
-        HelperNames.FirstOrDefault(name => entry.EndsWith(Loc.Format(RelicsStrings.RunnerNeedsPlugin, string.Empty, name), StringComparison.Ordinal));
+    private string? HelperNeededBy(string entry) =>
+        GetHelpers().Select(helper => helper.Name)
+            .FirstOrDefault(name => entry.EndsWith(Loc.Format(RelicsStrings.RunnerNeedsPlugin, string.Empty, name), StringComparison.Ordinal));
 
     private static void DrawWrapped(System.Numerics.Vector4 color, string text)
     {

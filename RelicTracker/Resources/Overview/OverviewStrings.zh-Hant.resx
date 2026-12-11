@@ -51,4 +51,43 @@
   <data name="Armor" xml:space="preserve">
     <value>防具</value>
   </data>
+  <data name="JobAtStage" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="Collections" xml:space="preserve">
+    <value>收藏</value>
+  </data>
+  <data name="WelcomeTitle" xml:space="preserve">
+    <value>歡迎使用 Reliquary</value>
+  </data>
+  <data name="WelcomeIntro" xml:space="preserve">
+    <value>Reliquary 會顯示每件遺物武器、工具和防具在你每個職業上還需要什麼。有了輔助插件，它還能替你購買、採集、製作、刷取和繳交，並始終告訴你還需要自己做什麼。</value>
+  </data>
+  <data name="WelcomeStepPick" xml:space="preserve">
+    <value>1. 在左側選擇一件遺物。</value>
+  </data>
+  <data name="WelcomeStepRead" xml:space="preserve">
+    <value>2. 每個階段都會顯示還缺什麼，以及需要你自行完成的事。</value>
+  </data>
+  <data name="WelcomeStepRun" xml:space="preserve">
+    <value>3. 點擊「執行此步驟」。小視窗會顯示每個操作，隨時可以停止。</value>
+  </data>
+  <data name="WelcomeBeforeYouStart" xml:space="preserve">
+    <value>開始之前</value>
+  </data>
+  <data name="WelcomeMogVaultReady" xml:space="preserve">
+    <value>MogVault 正在統計你雇員和收納箱中的物品。</value>
+  </data>
+  <data name="WelcomeMogVaultMissing" xml:space="preserve">
+    <value>安裝 MogVault，Reliquary 才能統計你雇員和收納箱中的物品。</value>
+  </data>
+  <data name="WelcomeHelpers" xml:space="preserve">
+    <value>{1} 個輔助插件中有 {0} 個已就緒。沒有它們，Reliquary 依然會追蹤一切，只是你要多親手做一些。</value>
+  </data>
+  <data name="OpenHelpers" xml:space="preserve">
+    <value>開啟輔助插件</value>
+  </data>
+  <data name="WelcomeCollect" xml:space="preserve">
+    <value>可選：在輔助插件頁籤連結 FFXIV Collect，已出售或丟棄的遺物也會算作完成。</value>
+  </data>
 </root>

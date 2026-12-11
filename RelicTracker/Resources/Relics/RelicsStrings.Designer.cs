@@ -63,6 +63,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string AllJobsTable {
+            get {
+                return ResourceManager.GetString("AllJobsTable", resourceCulture);
+            }
+        }
+
         internal static string AllRelics {
             get {
                 return ResourceManager.GetString("AllRelics", resourceCulture);
@@ -471,6 +477,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string OpenToolCoffer {
+            get {
+                return ResourceManager.GetString("OpenToolCoffer", resourceCulture);
+            }
+        }
+
         internal static string OrExchangeItemAtTheNorthHornArmorer {
             get {
                 return ResourceManager.GetString("OrExchangeItemAtTheNorthHornArmorer", resourceCulture);
@@ -498,12 +510,6 @@ namespace RelicTracker.Resources.Relics {
         internal static string OwningTheseCreditsTheirTurnInMaterialsBelowForOneUpgrade {
             get {
                 return ResourceManager.GetString("OwningTheseCreditsTheirTurnInMaterialsBelowForOneUpgrade", resourceCulture);
-            }
-        }
-
-        internal static string PickARelicOnTheLeft {
-            get {
-                return ResourceManager.GetString("PickARelicOnTheLeft", resourceCulture);
             }
         }
 
@@ -885,12 +891,6 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string SplendorousOpenCoffer {
-            get {
-                return ResourceManager.GetString("SplendorousOpenCoffer", resourceCulture);
-            }
-        }
-
         internal static string StageComesAfter {
             get {
                 return ResourceManager.GetString("StageComesAfter", resourceCulture);
@@ -921,12 +921,6 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string StageNothingAutomated {
-            get {
-                return ResourceManager.GetString("StageNothingAutomated", resourceCulture);
-            }
-        }
-
         internal static string StageNothingLeft {
             get {
                 return ResourceManager.GetString("StageNothingLeft", resourceCulture);
@@ -942,12 +936,6 @@ namespace RelicTracker.Resources.Relics {
         internal static string StageOfJob {
             get {
                 return ResourceManager.GetString("StageOfJob", resourceCulture);
-            }
-        }
-
-        internal static string StageReliquaryDoes {
-            get {
-                return ResourceManager.GetString("StageReliquaryDoes", resourceCulture);
             }
         }
 

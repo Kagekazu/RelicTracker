@@ -21,20 +21,11 @@
   <data name="SetDalamudLanguageToX" xml:space="preserve">
     <value>Stelle die Sprache von Dalamud auf {0} (oder auf „Automatisch“), damit diese Zeichen angezeigt werden.</value>
   </data>
-  <data name="Inventory" xml:space="preserve">
-    <value>Inventar</value>
-  </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
     <value>Zählt Relikte und Materialien in deinen Taschen, bei deinen Gehilfen, in der Kommode und im Arsenal.</value>
   </data>
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>Warte, bis {0} vollständig geladen ist, oder aktualisiere es in /xlplugins.</value>
-  </data>
-  <data name="OptionalProgressSource" xml:space="preserve">
-    <value>Optionale Fortschrittsquelle</value>
-  </data>
-  <data name="OptionalHelpers" xml:space="preserve">
-    <value>Optionale Helfer</value>
   </data>
   <data name="Display" xml:space="preserve">
     <value>Anzeige</value>
@@ -150,9 +141,6 @@
   <data name="HelpersTab" xml:space="preserve">
     <value>Helfer</value>
   </data>
-  <data name="GeneralTab" xml:space="preserve">
-    <value>Allgemein</value>
-  </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
     <value>„Diesen Schritt erledigen“ betritt damit Kreszentia und farmt Demi-Atma, Kristallpaste und Entphantomisierer.</value>
   </data>
@@ -167,5 +155,47 @@
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
     <value>„Diesen Schritt erledigen“ erledigt damit die Missionen und Verbesserungen der kosmischen Werkzeuge (braucht eine Version mit Relikt-Läufen).</value>
+  </data>
+  <data name="HelpersIntro" xml:space="preserve">
+    <value>Reliquary steuert diese Plugins, um Reliktschritte für dich zu erledigen. Zum Verfolgen des Fortschritts brauchst du keines davon; installiere die, die deine Relikte nutzen.</value>
+  </data>
+  <data name="HelpersReady" xml:space="preserve">
+    <value>{0} von {1} bereit</value>
+  </data>
+  <data name="HelpersNeeded" xml:space="preserve">
+    <value>{0} von deinen Relikten benötigt</value>
+  </data>
+  <data name="HelperColumnPlugin" xml:space="preserve">
+    <value>Plugin</value>
+  </data>
+  <data name="HelperColumnDoes" xml:space="preserve">
+    <value>Was es für dich erledigt</value>
+  </data>
+  <data name="HelperColumnUsedBy" xml:space="preserve">
+    <value>Genutzt von</value>
+  </data>
+  <data name="HelperColumnStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="EveryRelic" xml:space="preserve">
+    <value>Jedes Relikt</value>
+  </data>
+  <data name="HelperNeededByStartedRelic" xml:space="preserve">
+    <value>Ein begonnenes Relikt nutzt es.</value>
+  </data>
+  <data name="HelperGroupCounting" xml:space="preserve">
+    <value>Deine Gegenstände zählen</value>
+  </data>
+  <data name="HelperGroupBuyingCrafting" xml:space="preserve">
+    <value>Kaufen und Herstellen</value>
+  </data>
+  <data name="HelperGroupGatheringFishing" xml:space="preserve">
+    <value>Sammeln und Fischen</value>
+  </data>
+  <data name="HelperGroupQuestsTravel" xml:space="preserve">
+    <value>Aufträge und Reisen</value>
+  </data>
+  <data name="HelperGroupCombatDuties" xml:space="preserve">
+    <value>Kampf und Inhalte</value>
   </data>
 </root>

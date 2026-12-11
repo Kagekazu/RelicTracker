@@ -102,7 +102,7 @@ public class OccultFarmTests
         }
 
         public void ReleaseHandIn() => Holds--;
-        public bool SelectRow(uint item) => false;
+        public bool SelectRow(uint item, int amount) => false;
         public void ConfirmDialog() { }
         public void CancelDialog() { }
         public void CloseShop() { }
