@@ -1,0 +1,1163 @@
+{
+  "1": {
+    "eventItem": 2001298,
+    "kills": [
+      {
+        "bnpcName": 650,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 785,
+        "count": 3,
+        "territories": [
+          155
+        ]
+      },
+      {
+        "bnpcName": 2523,
+        "count": 3,
+        "territories": [
+          138
+        ]
+      },
+      {
+        "bnpcName": 1814,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 1836,
+        "count": 3,
+        "territories": [
+          180
+        ]
+      },
+      {
+        "bnpcName": 1815,
+        "count": 3,
+        "territories": [
+          140
+        ]
+      },
+      {
+        "bnpcName": 1880,
+        "count": 3,
+        "territories": [
+          146
+        ]
+      },
+      {
+        "bnpcName": 165,
+        "count": 3,
+        "territories": [
+          152
+        ]
+      },
+      {
+        "bnpcName": 304,
+        "count": 3,
+        "territories": [
+          147
+        ]
+      },
+      {
+        "bnpcName": 1821,
+        "count": 3,
+        "territories": [
+          137
+        ]
+      }
+    ],
+    "dungeons": [
+      {
+        "bnpcName": 73,
+        "content": 2,
+        "territory": 1037,
+        "level": 16
+      },
+      {
+        "bnpcName": 1680,
+        "content": 11,
+        "territory": 1042,
+        "level": 41
+      },
+      {
+        "bnpcName": 2564,
+        "content": 22,
+        "territory": 363,
+        "level": 50
+      }
+    ],
+    "fates": [
+      {
+        "fate": 480,
+        "territory": 155
+      },
+      {
+        "fate": 589,
+        "territory": 180
+      },
+      {
+        "fate": 611,
+        "territory": 152
+      }
+    ],
+    "leves": [
+      {
+        "leve": 644,
+        "type": 1,
+        "levemete": 1002398,
+        "territory": 147
+      },
+      {
+        "leve": 849,
+        "type": 13,
+        "levemete": 1007069,
+        "territory": 155
+      },
+      {
+        "leve": 868,
+        "type": 14,
+        "levemete": 1007070,
+        "territory": 156
+      }
+    ]
+  },
+  "2": {
+    "eventItem": 2001299,
+    "kills": [
+      {
+        "bnpcName": 651,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 68,
+        "count": 3,
+        "territories": [
+          152
+        ]
+      },
+      {
+        "bnpcName": 788,
+        "count": 3,
+        "territories": [
+          155
+        ]
+      },
+      {
+        "bnpcName": 2526,
+        "count": 3,
+        "territories": [
+          138
+        ]
+      },
+      {
+        "bnpcName": 337,
+        "count": 3,
+        "territories": [
+          146
+        ]
+      },
+      {
+        "bnpcName": 29,
+        "count": 3,
+        "territories": [
+          154
+        ]
+      },
+      {
+        "bnpcName": 347,
+        "count": 3,
+        "territories": [
+          138
+        ]
+      },
+      {
+        "bnpcName": 1838,
+        "count": 3,
+        "territories": [
+          146
+        ]
+      },
+      {
+        "bnpcName": 2522,
+        "count": 3,
+        "territories": [
+          180
+        ]
+      },
+      {
+        "bnpcName": 1843,
+        "count": 3,
+        "territories": [
+          155
+        ]
+      }
+    ],
+    "dungeons": [
+      {
+        "bnpcName": 1279,
+        "content": 8,
+        "territory": 1041,
+        "level": 32
+      },
+      {
+        "bnpcName": 1547,
+        "content": 10,
+        "territory": 159,
+        "level": 50
+      },
+      {
+        "bnpcName": 2289,
+        "content": 18,
+        "territory": 349,
+        "level": 50
+      }
+    ],
+    "fates": [
+      {
+        "fate": 571,
+        "territory": 138
+      },
+      {
+        "fate": 424,
+        "territory": 146
+      },
+      {
+        "fate": 633,
+        "territory": 154
+      }
+    ],
+    "leves": [
+      {
+        "leve": 645,
+        "type": 1,
+        "levemete": 1002398,
+        "territory": 147
+      },
+      {
+        "leve": 853,
+        "type": 14,
+        "levemete": 1007069,
+        "territory": 155
+      },
+      {
+        "leve": 875,
+        "type": 15,
+        "levemete": 1007070,
+        "territory": 156
+      }
+    ]
+  },
+  "3": {
+    "eventItem": 2001300,
+    "kills": [
+      {
+        "bnpcName": 15,
+        "count": 3,
+        "territories": [
+          153
+        ]
+      },
+      {
+        "bnpcName": 652,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 67,
+        "count": 3,
+        "territories": [
+          152
+        ]
+      },
+      {
+        "bnpcName": 786,
+        "count": 3,
+        "territories": [
+          155
+        ]
+      },
+      {
+        "bnpcName": 339,
+        "count": 3,
+        "territories": [
+          146
+        ]
+      },
+      {
+        "bnpcName": 646,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 1832,
+        "count": 3,
+        "territories": [
+          180
+        ]
+      },
+      {
+        "bnpcName": 345,
+        "count": 3,
+        "territories": [
+          138
+        ]
+      },
+      {
+        "bnpcName": 2303,
+        "count": 3,
+        "territories": [
+          146
+        ]
+      },
+      {
+        "bnpcName": 1822,
+        "count": 3,
+        "territories": [
+          137
+        ]
+      }
+    ],
+    "dungeons": [
+      {
+        "bnpcName": 1570,
+        "content": 9,
+        "territory": 1267,
+        "level": 35
+      },
+      {
+        "bnpcName": 2346,
+        "content": 19,
+        "territory": 350,
+        "level": 50
+      },
+      {
+        "bnpcName": 2602,
+        "content": 21,
+        "territory": 360,
+        "level": 50
+      }
+    ],
+    "fates": [
+      {
+        "fate": 521,
+        "territory": 156
+      },
+      {
+        "fate": 620,
+        "territory": 152
+      },
+      {
+        "fate": 430,
+        "territory": 146
+      }
+    ],
+    "leves": [
+      {
+        "leve": 646,
+        "type": 1,
+        "levemete": 1002398,
+        "territory": 147
+      },
+      {
+        "leve": 860,
+        "type": 15,
+        "levemete": 1007069,
+        "territory": 155
+      },
+      {
+        "leve": 863,
+        "type": 13,
+        "levemete": 1007070,
+        "territory": 156
+      }
+    ]
+  },
+  "4": {
+    "eventItem": 2001301,
+    "kills": [
+      {
+        "bnpcName": 386,
+        "count": 3,
+        "territories": [
+          138
+        ]
+      },
+      {
+        "bnpcName": 645,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 245,
+        "count": 3,
+        "territories": [
+          146
+        ]
+      },
+      {
+        "bnpcName": 1851,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 787,
+        "count": 3,
+        "territories": [
+          155
+        ]
+      },
+      {
+        "bnpcName": 1833,
+        "count": 3,
+        "territories": [
+          180
+        ]
+      },
+      {
+        "bnpcName": 163,
+        "count": 3,
+        "territories": [
+          152
+        ]
+      },
+      {
+        "bnpcName": 360,
+        "count": 3,
+        "territories": [
+          138
+        ]
+      },
+      {
+        "bnpcName": 269,
+        "count": 3,
+        "territories": [
+          147
+        ]
+      },
+      {
+        "bnpcName": 1823,
+        "count": 3,
+        "territories": [
+          137
+        ]
+      }
+    ],
+    "dungeons": [
+      {
+        "bnpcName": 101,
+        "content": 3,
+        "territory": 1038,
+        "level": 17
+      },
+      {
+        "bnpcName": 1396,
+        "content": 13,
+        "territory": 1330,
+        "level": 44
+      },
+      {
+        "bnpcName": 2547,
+        "content": 20,
+        "territory": 362,
+        "level": 50
+      }
+    ],
+    "fates": [
+      {
+        "fate": 475,
+        "territory": 155
+      },
+      {
+        "fate": 577,
+        "territory": 138
+      },
+      {
+        "fate": 540,
+        "territory": 145
+      }
+    ],
+    "leves": [
+      {
+        "leve": 646,
+        "type": 1,
+        "levemete": 1002398,
+        "territory": 147
+      },
+      {
+        "leve": 649,
+        "type": 1,
+        "levemete": 1002401,
+        "territory": 155
+      },
+      {
+        "leve": 865,
+        "type": 13,
+        "levemete": 1007070,
+        "territory": 156
+      }
+    ]
+  },
+  "5": {
+    "eventItem": 2001302,
+    "kills": [
+      {
+        "bnpcName": 243,
+        "count": 3,
+        "territories": [
+          146
+        ]
+      },
+      {
+        "bnpcName": 1809,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 8,
+        "count": 3,
+        "territories": [
+          153
+        ]
+      },
+      {
+        "bnpcName": 1834,
+        "count": 3,
+        "territories": [
+          180
+        ]
+      },
+      {
+        "bnpcName": 559,
+        "count": 3,
+        "territories": [
+          138
+        ]
+      },
+      {
+        "bnpcName": 1816,
+        "count": 3,
+        "territories": [
+          140
+        ]
+      },
+      {
+        "bnpcName": 166,
+        "count": 3,
+        "territories": [
+          152
+        ]
+      },
+      {
+        "bnpcName": 1846,
+        "count": 3,
+        "territories": [
+          155
+        ]
+      },
+      {
+        "bnpcName": 649,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 1827,
+        "count": 3,
+        "territories": [
+          138
+        ]
+      }
+    ],
+    "dungeons": [
+      {
+        "bnpcName": 444,
+        "content": 1,
+        "territory": 1039,
+        "level": 24
+      },
+      {
+        "bnpcName": 1696,
+        "content": 14,
+        "territory": 167,
+        "level": 50
+      },
+      {
+        "bnpcName": 2346,
+        "content": 19,
+        "territory": 350,
+        "level": 50
+      }
+    ],
+    "fates": [
+      {
+        "fate": 569,
+        "territory": 138
+      },
+      {
+        "fate": 516,
+        "territory": 156
+      },
+      {
+        "fate": 616,
+        "territory": 152
+      }
+    ],
+    "leves": [
+      {
+        "leve": 647,
+        "type": 1,
+        "levemete": 1002398,
+        "territory": 147
+      },
+      {
+        "leve": 652,
+        "type": 1,
+        "levemete": 1002401,
+        "territory": 155
+      },
+      {
+        "leve": 870,
+        "type": 14,
+        "levemete": 1007070,
+        "territory": 156
+      }
+    ]
+  },
+  "6": {
+    "eventItem": 2001303,
+    "kills": [
+      {
+        "bnpcName": 1388,
+        "count": 3,
+        "territories": [
+          146
+        ]
+      },
+      {
+        "bnpcName": 112,
+        "count": 3,
+        "territories": [
+          153
+        ]
+      },
+      {
+        "bnpcName": 1810,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 648,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 653,
+        "count": 3,
+        "territories": [
+          155
+        ]
+      },
+      {
+        "bnpcName": 436,
+        "count": 3,
+        "territories": [
+          154
+        ]
+      },
+      {
+        "bnpcName": 1835,
+        "count": 3,
+        "territories": [
+          180
+        ]
+      },
+      {
+        "bnpcName": 1818,
+        "count": 3,
+        "territories": [
+          140
+        ]
+      },
+      {
+        "bnpcName": 2319,
+        "count": 3,
+        "territories": [
+          152
+        ]
+      },
+      {
+        "bnpcName": 1828,
+        "count": 3,
+        "territories": [
+          138
+        ]
+      }
+    ],
+    "dungeons": [
+      {
+        "bnpcName": 1590,
+        "content": 12,
+        "territory": 1303,
+        "level": 38
+      },
+      {
+        "bnpcName": 2265,
+        "content": 17,
+        "territory": 160,
+        "level": 50
+      },
+      {
+        "bnpcName": 2564,
+        "content": 22,
+        "territory": 363,
+        "level": 50
+      }
+    ],
+    "fates": [
+      {
+        "fate": 632,
+        "territory": 154
+      },
+      {
+        "fate": 642,
+        "territory": 147
+      },
+      {
+        "fate": 499,
+        "territory": 155
+      }
+    ],
+    "leves": [
+      {
+        "leve": 650,
+        "type": 1,
+        "levemete": 1002401,
+        "territory": 155
+      },
+      {
+        "leve": 643,
+        "type": 1,
+        "levemete": 1002398,
+        "territory": 147
+      },
+      {
+        "leve": 873,
+        "type": 15,
+        "levemete": 1007070,
+        "territory": 156
+      }
+    ]
+  },
+  "7": {
+    "eventItem": 2001304,
+    "kills": [
+      {
+        "bnpcName": 69,
+        "count": 3,
+        "territories": [
+          152
+        ]
+      },
+      {
+        "bnpcName": 258,
+        "count": 3,
+        "territories": [
+          146
+        ]
+      },
+      {
+        "bnpcName": 1811,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 2527,
+        "count": 3,
+        "territories": [
+          138
+        ]
+      },
+      {
+        "bnpcName": 789,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 565,
+        "count": 3,
+        "territories": [
+          138
+        ]
+      },
+      {
+        "bnpcName": 1842,
+        "count": 3,
+        "territories": [
+          155
+        ]
+      },
+      {
+        "bnpcName": 2518,
+        "count": 3,
+        "territories": [
+          180
+        ]
+      },
+      {
+        "bnpcName": 242,
+        "count": 3,
+        "territories": [
+          147
+        ]
+      },
+      {
+        "bnpcName": 1824,
+        "count": 3,
+        "territories": [
+          137
+        ]
+      }
+    ],
+    "dungeons": [
+      {
+        "bnpcName": 1206,
+        "content": 4,
+        "territory": 1036,
+        "level": 15
+      },
+      {
+        "bnpcName": 1532,
+        "content": 5,
+        "territory": 1331,
+        "level": 47
+      },
+      {
+        "bnpcName": 2602,
+        "content": 21,
+        "territory": 360,
+        "level": 50
+      }
+    ],
+    "fates": [
+      {
+        "fate": 317,
+        "territory": 139
+      },
+      {
+        "fate": 604,
+        "territory": 148
+      },
+      {
+        "fate": 517,
+        "territory": 156
+      }
+    ],
+    "leves": [
+      {
+        "leve": 643,
+        "type": 1,
+        "levemete": 1002398,
+        "territory": 147
+      },
+      {
+        "leve": 658,
+        "type": 1,
+        "levemete": 1004348,
+        "territory": 156
+      },
+      {
+        "leve": 848,
+        "type": 13,
+        "levemete": 1007069,
+        "territory": 155
+      }
+    ]
+  },
+  "8": {
+    "eventItem": 2001305,
+    "kills": [
+      {
+        "bnpcName": 647,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 1813,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 164,
+        "count": 3,
+        "territories": [
+          152
+        ]
+      },
+      {
+        "bnpcName": 174,
+        "count": 3,
+        "territories": [
+          154
+        ]
+      },
+      {
+        "bnpcName": 249,
+        "count": 3,
+        "territories": [
+          146
+        ]
+      },
+      {
+        "bnpcName": 1819,
+        "count": 3,
+        "territories": [
+          140
+        ]
+      },
+      {
+        "bnpcName": 1841,
+        "count": 3,
+        "territories": [
+          146
+        ]
+      },
+      {
+        "bnpcName": 1830,
+        "count": 3,
+        "territories": [
+          138
+        ]
+      },
+      {
+        "bnpcName": 1845,
+        "count": 3,
+        "territories": [
+          155
+        ]
+      },
+      {
+        "bnpcName": 2520,
+        "count": 3,
+        "territories": [
+          180
+        ]
+      }
+    ],
+    "dungeons": [
+      {
+        "bnpcName": 422,
+        "content": 6,
+        "territory": 1040,
+        "level": 28
+      },
+      {
+        "bnpcName": 2289,
+        "content": 18,
+        "territory": 349,
+        "level": 50
+      },
+      {
+        "bnpcName": 2547,
+        "content": 20,
+        "territory": 362,
+        "level": 50
+      }
+    ],
+    "fates": [
+      {
+        "fate": 552,
+        "territory": 146
+      },
+      {
+        "fate": 486,
+        "territory": 155
+      },
+      {
+        "fate": 628,
+        "territory": 153
+      }
+    ],
+    "leves": [
+      {
+        "leve": 644,
+        "type": 1,
+        "levemete": 1002398,
+        "territory": 147
+      },
+      {
+        "leve": 659,
+        "type": 1,
+        "levemete": 1004348,
+        "territory": 156
+      },
+      {
+        "leve": 855,
+        "type": 14,
+        "levemete": 1007069,
+        "territory": 155
+      }
+    ]
+  },
+  "9": {
+    "eventItem": 2001306,
+    "kills": [
+      {
+        "bnpcName": 1389,
+        "count": 3,
+        "territories": [
+          146
+        ]
+      },
+      {
+        "bnpcName": 1812,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 103,
+        "count": 3,
+        "territories": [
+          154
+        ]
+      },
+      {
+        "bnpcName": 1839,
+        "count": 3,
+        "territories": [
+          146
+        ]
+      },
+      {
+        "bnpcName": 1831,
+        "count": 3,
+        "territories": [
+          138
+        ]
+      },
+      {
+        "bnpcName": 793,
+        "count": 3,
+        "territories": [
+          156
+        ]
+      },
+      {
+        "bnpcName": 2519,
+        "count": 3,
+        "territories": [
+          180
+        ]
+      },
+      {
+        "bnpcName": 1844,
+        "count": 3,
+        "territories": [
+          155
+        ]
+      },
+      {
+        "bnpcName": 2317,
+        "count": 3,
+        "territories": [
+          152
+        ]
+      },
+      {
+        "bnpcName": 1825,
+        "count": 3,
+        "territories": [
+          137
+        ]
+      }
+    ],
+    "dungeons": [
+      {
+        "bnpcName": 1197,
+        "content": 7,
+        "territory": 1245,
+        "level": 20
+      },
+      {
+        "bnpcName": 1696,
+        "content": 14,
+        "territory": 167,
+        "level": 50
+      },
+      {
+        "bnpcName": 2265,
+        "content": 17,
+        "territory": 160,
+        "level": 50
+      }
+    ],
+    "fates": [
+      {
+        "fate": 493,
+        "territory": 155
+      },
+      {
+        "fate": 587,
+        "territory": 180
+      },
+      {
+        "fate": 543,
+        "territory": 145
+      }
+    ],
+    "leves": [
+      {
+        "leve": 645,
+        "type": 1,
+        "levemete": 1002398,
+        "territory": 147
+      },
+      {
+        "leve": 657,
+        "type": 1,
+        "levemete": 1004348,
+        "territory": 156
+      },
+      {
+        "leve": 859,
+        "type": 15,
+        "levemete": 1007069,
+        "territory": 155
+      }
+    ]
+  }
+}

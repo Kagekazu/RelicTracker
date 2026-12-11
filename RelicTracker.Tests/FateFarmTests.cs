@@ -69,6 +69,7 @@ public class FateFarmTests
 
         Assert.Equal((ushort)6, FateFarm.Pick(fates, Vector3.Zero, 50)?.Id);
         Assert.Null(FateFarm.Pick([Fate(1, 10, escort: true)], Vector3.Zero, 50));
+        Assert.Equal((ushort)5, FateFarm.Pick(fates, Vector3.Zero, 50, [5])?.Id);
     }
 
     [Fact]

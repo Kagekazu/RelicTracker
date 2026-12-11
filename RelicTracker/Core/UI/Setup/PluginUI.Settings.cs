@@ -343,6 +343,9 @@ public sealed partial class PluginUI
         DrawIntegration(new("WahTools", SetupStrings.WahToolsCatchesFish,
             Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "WahTools"), true,
             IsPluginInstalled("WahTools"), WahToolsIpc.IsEnabled, WahToolsIpc.IsReady, null));
+        DrawIntegration(new("AutoDuty", SetupStrings.AutoDutyRunsBookDungeons,
+            Loc.Format(SetupStrings.WaitForPluginToFinishLoadingOrUpdate, "AutoDuty"), true,
+            IsPluginInstalled("AutoDuty"), AutoDutyIpc.IsEnabled, AutoDutyIpc.IsReady, null));
     }
 
     private static bool IsPluginInstalled(string internalName) =>

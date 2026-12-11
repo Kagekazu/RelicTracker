@@ -9,7 +9,7 @@ public sealed partial class PluginUI
     private int? inspectedTier;
     private (string Series, string Job, ulong Character) inspectedRelic;
 
-    private void DrawRelicTab(bool armorTab)
+    private void DrawRelicTab()
     {
         if (DrawCatalogLoadError())
         {
@@ -19,8 +19,8 @@ public sealed partial class PluginUI
         RefreshCollectIfStale();
 
         var expansion = config.DetailExpansionId;
-        var armor = armorTab ? catalog.ArmorLinesFor(expansion).FirstOrDefault(line => line.LineName == config.DetailCollectType) : null;
-        var weapon = armorTab ? null : catalog.LinesFor(expansion).FirstOrDefault(line => line.CollectType == config.DetailCollectType);
+        var armor = catalog.ArmorLinesFor(expansion).FirstOrDefault(line => line.LineName == config.DetailCollectType);
+        var weapon = catalog.LinesFor(expansion).FirstOrDefault(line => line.CollectType == config.DetailCollectType);
         if (armor is null && weapon is null)
         {
             ImGui.TextColored(MutedColor, RelicsStrings.PickARelicOnTheLeft);

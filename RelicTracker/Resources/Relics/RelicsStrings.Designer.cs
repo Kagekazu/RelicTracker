@@ -501,6 +501,24 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerBookDungeon {
+            get {
+                return ResourceManager.GetString("RunnerBookDungeon", resourceCulture);
+            }
+        }
+
+        internal static string RunnerBookFates {
+            get {
+                return ResourceManager.GetString("RunnerBookFates", resourceCulture);
+            }
+        }
+
+        internal static string RunnerBookKill {
+            get {
+                return ResourceManager.GetString("RunnerBookKill", resourceCulture);
+            }
+        }
+
         internal static string RunnerBuy {
             get {
                 return ResourceManager.GetString("RunnerBuy", resourceCulture);
@@ -570,6 +588,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerGather {
             get {
                 return ResourceManager.GetString("RunnerGather", resourceCulture);
+            }
+        }
+
+        internal static string RunnerGetBook {
+            get {
+                return ResourceManager.GetString("RunnerGetBook", resourceCulture);
             }
         }
 
@@ -687,6 +711,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerTravelTo {
+            get {
+                return ResourceManager.GetString("RunnerTravelTo", resourceCulture);
+            }
+        }
+
         internal static string RunnerTurnInAfterMaterials {
             get {
                 return ResourceManager.GetString("RunnerTurnInAfterMaterials", resourceCulture);
@@ -702,6 +732,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerWorking {
             get {
                 return ResourceManager.GetString("RunnerWorking", resourceCulture);
+            }
+        }
+
+        internal static string RunnerZodiacBooks {
+            get {
+                return ResourceManager.GetString("RunnerZodiacBooks", resourceCulture);
             }
         }
 
@@ -897,6 +933,30 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string ZodiacBookDungeonManual {
+            get {
+                return ResourceManager.GetString("ZodiacBookDungeonManual", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacBookLeve {
+            get {
+                return ResourceManager.GetString("ZodiacBookLeve", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacBookObjectives {
+            get {
+                return ResourceManager.GetString("ZodiacBookObjectives", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacBookOtherWeapon {
+            get {
+                return ResourceManager.GetString("ZodiacBookOtherWeapon", resourceCulture);
+            }
+        }
+
         internal static string ZodiacBookProgress {
             get {
                 return ResourceManager.GetString("ZodiacBookProgress", resourceCulture);
@@ -939,9 +999,21 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string ZodiacNeedPoetics {
+            get {
+                return ResourceManager.GetString("ZodiacNeedPoetics", resourceCulture);
+            }
+        }
+
         internal static string ZodiacNovusNotSoulglazed {
             get {
                 return ResourceManager.GetString("ZodiacNovusNotSoulglazed", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacOpenFinishedBook {
+            get {
+                return ResourceManager.GetString("ZodiacOpenFinishedBook", resourceCulture);
             }
         }
 
@@ -954,6 +1026,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string ZodiacRecreationManual {
             get {
                 return ResourceManager.GetString("ZodiacRecreationManual", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacShieldBooks {
+            get {
+                return ResourceManager.GetString("ZodiacShieldBooks", resourceCulture);
             }
         }
     }

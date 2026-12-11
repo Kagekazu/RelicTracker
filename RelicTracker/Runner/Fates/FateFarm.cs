@@ -25,7 +25,8 @@ public interface IFateWorld
 public enum FarmFailure { None, Died, Duty, Travel, Fighting }
 
 // Farms FATEs in the given zones until `done` reports the drop is in; the player's own Boss Mod preset fights.
-public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList<uint> zones, Func<bool> done)
+// `only`, when given, limits the farm to those FATEs (Trials of the Braves books name exact FATEs).
+public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList<uint> zones, Func<bool> done, IReadOnlyCollection<ushort>? only = null)
 {
     public const int MinSecondsLeft = 120;
     public const int MaxProgress = 70;
@@ -61,8 +62,8 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
 
     public void Start() => phaseStarted = clockMs();
 
-    public static FateInfo? Pick(IReadOnlyList<FateInfo> fates, Vector3 from, int playerLevel) =>
-        fates.Where(fate => !fate.Escort && fate.Level <= playerLevel && fate.SecondsLeft >= MinSecondsLeft && fate.Progress < MaxProgress)
+    public static FateInfo? Pick(IReadOnlyList<FateInfo> fates, Vector3 from, int playerLevel, IReadOnlyCollection<ushort>? only = null) =>
+        fates.Where(fate => !fate.Escort && (only is null || only.Contains(fate.Id)) && fate.Level <= playerLevel && fate.SecondsLeft >= MinSecondsLeft && fate.Progress < MaxProgress)
             .OrderBy(fate => Vector3.Distance(from, fate.Position))
             .Cast<FateInfo?>()
             .FirstOrDefault();
@@ -131,14 +132,14 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
 
                 break;
             case Phase.Pick:
-                if (world.CurrentFate != 0 && world.Fates.Any(fate => fate.Id == world.CurrentFate && !fate.Escort))
+                if (world.CurrentFate != 0 && (only is null || only.Contains(world.CurrentFate)) && world.Fates.Any(fate => fate.Id == world.CurrentFate && !fate.Escort))
                 {
                     target = world.CurrentFate;
                     Fight(now);
                     break;
                 }
 
-                if (Pick(world.Fates, world.PlayerPosition, world.PlayerLevel) is { } fate)
+                if (Pick(world.Fates, world.PlayerPosition, world.PlayerLevel, only) is { } fate)
                 {
                     quietSince = -1;
                     target = fate.Id;

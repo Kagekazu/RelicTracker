@@ -212,4 +212,19 @@
   <data name="BossModRefusedThePreset" xml:space="preserve">
     <value>Boss Mod 未接受 Reliquary 的危命任务预设。</value>
   </data>
+  <data name="BocchiIsntLoaded" xml:space="preserve">
+    <value>BOCCHI 未加载或版本过旧。请在 /xlplugins 中启用或更新它。</value>
+  </data>
+  <data name="BocchiDidntStartTheFarm" xml:space="preserve">
+    <value>BOCCHI 没有开始刷取（是否开启了其他 BOCCHI 模式，或不在蜃景幻界新月岛？）。</value>
+  </data>
+  <data name="WahToolsDidntStartTheHunt" xml:space="preserve">
+    <value>WahTools 未能开始狩猎（未知怪物，或另一个 WahTools 任务正在运行）。</value>
+  </data>
+  <data name="AutoDutyIsntLoaded" xml:space="preserve">
+    <value>AutoDuty 未加载。请在 /xlplugins 中启用。</value>
+  </data>
+  <data name="AutoDutyDidntStart" xml:space="preserve">
+    <value>AutoDuty 未能开始迷宫。请检查它是否有该迷宫的路线，以及你能否申请。</value>
+  </data>
 </root>

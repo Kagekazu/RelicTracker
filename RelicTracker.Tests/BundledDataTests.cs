@@ -39,4 +39,13 @@ public class BundledDataTests
         Assert.True(farming.Steps["A Relic Reborn"]["Atma"].EquipPrevious);
         Assert.Contains(134u, farming.Items[7858].Zones);
     }
+
+    [Fact]
+    public void BooksLoadIntoTheirRecords()
+    {
+        var books = Load<Dictionary<uint, ZodiacBook>>("zodiac_books.json");
+        Assert.Equal(9, books.Count);
+        Assert.All(books.Values, book => Assert.Equal((10, 3, 3, 3), (book.Kills.Count, book.Dungeons.Count, book.Fates.Count, book.Leves.Count)));
+        Assert.Equal(2001298u, books[1].EventItem);
+    }
 }

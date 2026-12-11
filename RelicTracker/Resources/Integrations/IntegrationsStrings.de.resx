@@ -183,4 +183,19 @@
   <data name="BossModRefusedThePreset" xml:space="preserve">
     <value>Boss Mod hat Reliquarys FATE-Voreinstellung nicht angenommen.</value>
   </data>
+  <data name="BocchiIsntLoaded" xml:space="preserve">
+    <value>BOCCHI ist nicht geladen oder zu alt. Aktiviere oder aktualisiere es in /xlplugins.</value>
+  </data>
+  <data name="BocchiDidntStartTheFarm" xml:space="preserve">
+    <value>BOCCHI hat das Farmen nicht gestartet (anderer BOCCHI-Modus aktiv oder nicht in Kreszentia?).</value>
+  </data>
+  <data name="WahToolsDidntStartTheHunt" xml:space="preserve">
+    <value>WahTools hat die Jagd nicht gestartet (unbekannter Gegner, oder eine andere WahTools-Aufgabe läuft).</value>
+  </data>
+  <data name="AutoDutyIsntLoaded" xml:space="preserve">
+    <value>AutoDuty ist nicht geladen. Aktiviere es in /xlplugins.</value>
+  </data>
+  <data name="AutoDutyDidntStart" xml:space="preserve">
+    <value>AutoDuty hat den Dungeon nicht gestartet. Prüfe, ob es einen Pfad dafür hat und du dich anmelden kannst.</value>
+  </data>
 </root>

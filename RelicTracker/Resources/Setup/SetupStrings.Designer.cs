@@ -45,6 +45,12 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string AutoDutyRunsBookDungeons {
+            get {
+                return ResourceManager.GetString("AutoDutyRunsBookDungeons", resourceCulture);
+            }
+        }
+
         internal static string Automatic {
             get {
                 return ResourceManager.GetString("Automatic", resourceCulture);

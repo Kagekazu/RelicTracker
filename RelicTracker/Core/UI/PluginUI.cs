@@ -27,7 +27,7 @@ public sealed partial class PluginUI : Window
     private readonly FfxivCollectService ffxivCollect;
 
     private bool trackerTabVisible;
-    private enum Page { Collection, Upgrade, Armor, Ultimates, Materials, Setup }
+    private enum Page { Collection, Upgrade, Ultimates, Materials, Setup }
     private Page page;
     private Page pageBeforeSetup;
     private Page? drawnTab;
@@ -93,10 +93,7 @@ public sealed partial class PluginUI : Window
         {
             case Page.Collection:
             case Page.Upgrade:
-                DrawRelicsTab(armorTab: false);
-                break;
-            case Page.Armor:
-                DrawRelicsTab(armorTab: true);
+                DrawRelicsTab();
                 break;
             case Page.Ultimates:
                 DrawUltimatesTab();
@@ -128,7 +125,6 @@ public sealed partial class PluginUI : Window
         }
 
         DrawTab(SharedStrings.Relics + "###tab_relics", Page.Collection, group, forced);
-        DrawTab(SharedStrings.Armor + "###tab_armor", Page.Armor, group, forced);
         DrawTab(SharedStrings.Materials + "###tab_materials", Page.Materials, group, forced);
         DrawTab(SharedStrings.Ultimates + "###tab_ultimates", Page.Ultimates, group, forced);
         if (stepRunner.Key is not null && !RunnerWindow.IsOpen

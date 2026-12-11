@@ -216,6 +216,16 @@ def main() -> int:
                 or not (entry.get("fates") or entry.get("criticalEncounters"))):
             fail(errors, f"fate_farming: occult item {item} needs a Horn, its content, the quest and at least one FATE or CE")
 
+    books = load_json(DATA / "zodiac_books.json")
+    if len(books) != 9:
+        fail(errors, f"zodiac_books: expected 9 books, found {len(books)}")
+    for note, book in books.items():
+        counts = tuple(len(book.get(part, [])) for part in ("kills", "dungeons", "fates", "leves"))
+        if counts != (10, 3, 3, 3) or not book.get("eventItem"):
+            fail(errors, f"zodiac_books: book {note} needs its key item, 10 kills and 3 each of dungeons, FATEs and leves")
+        if any(not kill.get("territories") for kill in book.get("kills", [])):
+            fail(errors, f"zodiac_books: book {note} has a kill target without a zone")
+
     line_files = (("relic_lines", relic_lines), ("ultimate_weapons", ultimates))
     for label, index, line in [(name, i, item) for name, lines in line_files for i, item in enumerate(lines)]:
         expansion = line.get("expansion")

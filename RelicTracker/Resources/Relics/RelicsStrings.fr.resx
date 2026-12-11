@@ -486,4 +486,61 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="PickARelicOnTheLeft" xml:space="preserve">
     <value>Choisissez une relique à gauche.</value>
   </data>
+  <data name="RunnerFarmOccult" xml:space="preserve">
+    <value>Farmer {0} sur l'île de Lunule avec BOCCHI</value>
+  </data>
+  <data name="OccultQuestNotAccepted" xml:space="preserve">
+    <value>La quête nécessaire à ces butins n'a pas pu être acceptée.</value>
+  </data>
+  <data name="OccultCouldntQueue" xml:space="preserve">
+    <value>Impossible de s'inscrire pour l'île de Lunule auprès de Jeffroy, à la Ville fantôme.</value>
+  </data>
+  <data name="OccultQueueDidntPop" xml:space="preserve">
+    <value>L'inscription pour l'île de Lunule n'a pas abouti. Réessayez plus tard.</value>
+  </data>
+  <data name="OccultBocchiStopped" xml:space="preserve">
+    <value>BOCCHI a arrêté le farm avant que tout soit obtenu (vous avez quitté l'île de Lunule, ou BOCCHI est passé à un autre mode).</value>
+  </data>
+  <data name="OccultAlreadyQueued" xml:space="preserve">
+    <value>Vous êtes déjà inscrit à une file d'attente. Quittez-la d'abord, puis cliquez à nouveau sur « Faire cette étape ».</value>
+  </data>
+  <data name="ZodiacBookObjectives" xml:space="preserve">
+    <value>Livre en cours</value>
+  </data>
+  <data name="RunnerZodiacBooks" xml:space="preserve">
+    <value>Terminer les livres des Chroniques du zodiaque</value>
+  </data>
+  <data name="RunnerGetBook" xml:space="preserve">
+    <value>Obtenir le livre suivant auprès de G'jusana à Mor Dhona</value>
+  </data>
+  <data name="RunnerBookDungeon" xml:space="preserve">
+    <value>Faire {0} pour le livre</value>
+  </data>
+  <data name="RunnerBookKill" xml:space="preserve">
+    <value>Chasser {0} (encore {1})</value>
+  </data>
+  <data name="RunnerBookFates" xml:space="preserve">
+    <value>Farmer les ALEA du livre</value>
+  </data>
+  <data name="RunnerTravelTo" xml:space="preserve">
+    <value>Se rendre à {0}</value>
+  </data>
+  <data name="ZodiacBookLeve" xml:space="preserve">
+    <value>Faites le mandat « {0} » (mandant à {1})</value>
+  </data>
+  <data name="ZodiacNeedPoetics" xml:space="preserve">
+    <value>Il vous faut 100 mémoquartz allagois poétiques pour le livre suivant.</value>
+  </data>
+  <data name="ZodiacOpenFinishedBook" xml:space="preserve">
+    <value>Ouvrez {0} depuis vos objets-clefs pour le terminer.</value>
+  </data>
+  <data name="ZodiacShieldBooks" xml:space="preserve">
+    <value>Paladin : les livres du Bouclier saint âtma restent à faire vous-même avant l'échange de l'Animus.</value>
+  </data>
+  <data name="ZodiacBookDungeonManual" xml:space="preserve">
+    <value>{0} : AutoDuty n'a pas de chemin pour ce donjon, ou vous n'avez pas 20 niveaux de plus et il n'a pas de renforts.</value>
+  </data>
+  <data name="ZodiacBookOtherWeapon" xml:space="preserve">
+    <value>Vous avez {0} pour une autre arme âtma. Terminez-le avec cette arme, ou jetez-le vous-même auprès de G'jusana.</value>
+  </data>
 </root>

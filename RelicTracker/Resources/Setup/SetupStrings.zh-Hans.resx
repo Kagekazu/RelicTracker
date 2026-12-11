@@ -182,4 +182,10 @@
   <data name="GeneralTab" xml:space="preserve">
     <value>常规</value>
   </data>
+  <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
+    <value>“执行此步骤”会用它进入蜃景幻界新月岛并刷 Demiatma、Crystal Paste 和 Phantom Dispeller。</value>
+  </data>
+  <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
+    <value>“执行此步骤”会用它完成黄道之书的迷宫（解除限制或剧情辅助器）。</value>
+  </data>
 </root>

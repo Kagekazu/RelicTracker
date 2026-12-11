@@ -481,4 +481,61 @@
   <data name="PickARelicOnTheLeft" xml:space="preserve">
     <value>請在左側選擇一件遺物。</value>
   </data>
+  <data name="RunnerFarmOccult" xml:space="preserve">
+    <value>用 BOCCHI 在 Occult Crescent 刷 {0}</value>
+  </data>
+  <data name="OccultQuestNotAccepted" xml:space="preserve">
+    <value>無法接受這些掉落所需的任務。</value>
+  </data>
+  <data name="OccultCouldntQueue" xml:space="preserve">
+    <value>無法在 Phantom Village 的 Jeffroy 處申請進入 Occult Crescent。</value>
+  </data>
+  <data name="OccultQueueDidntPop" xml:space="preserve">
+    <value>Occult Crescent 的排隊沒有就緒。請稍後再試。</value>
+  </data>
+  <data name="OccultBocchiStopped" xml:space="preserve">
+    <value>BOCCHI 在全部掉落前停止了刷取（你離開了 Occult Crescent，或 BOCCHI 被切換到其他模式）。</value>
+  </data>
+  <data name="OccultAlreadyQueued" xml:space="preserve">
+    <value>你已在排隊中。請先退出排隊，然後再按一次「執行此步驟」。</value>
+  </data>
+  <data name="ZodiacBookObjectives" xml:space="preserve">
+    <value>目前書冊</value>
+  </data>
+  <data name="RunnerZodiacBooks" xml:space="preserve">
+    <value>完成「Trials of the Braves」書</value>
+  </data>
+  <data name="RunnerGetBook" xml:space="preserve">
+    <value>在摩杜納向 G'jusana 領取下一本書</value>
+  </data>
+  <data name="RunnerBookDungeon" xml:space="preserve">
+    <value>為書完成{0}</value>
+  </data>
+  <data name="RunnerBookKill" xml:space="preserve">
+    <value>狩獵{0}（剩餘 {1}）</value>
+  </data>
+  <data name="RunnerBookFates" xml:space="preserve">
+    <value>刷書中的危命任務</value>
+  </data>
+  <data name="RunnerTravelTo" xml:space="preserve">
+    <value>前往{0}</value>
+  </data>
+  <data name="ZodiacBookLeve" xml:space="preserve">
+    <value>完成理符任務「{0}」（在{1}接取）</value>
+  </data>
+  <data name="ZodiacNeedPoetics" xml:space="preserve">
+    <value>下一本書需要 100 詩學神典石。</value>
+  </data>
+  <data name="ZodiacOpenFinishedBook" xml:space="preserve">
+    <value>從重要物品中開啟{0}來完成它。</value>
+  </data>
+  <data name="ZodiacShieldBooks" xml:space="preserve">
+    <value>騎士：在 Animus 交換前，Holy Shield Atma 的書仍需你自己完成。</value>
+  </data>
+  <data name="ZodiacBookDungeonManual" xml:space="preserve">
+    <value>{0}：AutoDuty 沒有該迷宮的路線，或你沒有高出 20 級且該迷宮不支援劇情輔助器。</value>
+  </data>
+  <data name="ZodiacBookOtherWeapon" xml:space="preserve">
+    <value>你持有用於另一把 Atma 武器的{0}。請用那把武器完成，或自己在 G'jusana 處丟棄。</value>
+  </data>
 </root>

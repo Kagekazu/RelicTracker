@@ -183,4 +183,10 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   <data name="GeneralTab" xml:space="preserve">
     <value>일반</value>
   </data>
+  <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
+    <value>'이 단계 실행'이 이것으로 Occult Crescent에 들어가 Demiatma, Crystal Paste, Phantom Dispeller를 파밍합니다.</value>
+  </data>
+  <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
+    <value>'이 단계 실행'이 이것으로 조디악 책 던전을 공략합니다(레벨 동기화 해제 또는 Duty Support).</value>
+  </data>
 </root>

@@ -65,6 +65,9 @@
         <None Include="..\data\extracted\fate_farming.json" Link="Data\fate_farming.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
+        <None Include="..\data\extracted\zodiac_books.json" Link="Data\zodiac_books.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
         <None Include="..\data\bossmod_fate_preset.json" Link="Data\bossmod_fate_preset.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>

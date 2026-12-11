@@ -213,4 +213,19 @@
   <data name="BossModRefusedThePreset" xml:space="preserve">
     <value>Boss Mod n'a pas accepté le préréglage ALEA de Reliquary.</value>
   </data>
+  <data name="BocchiIsntLoaded" xml:space="preserve">
+    <value>BOCCHI n'est pas chargé ou est trop ancien. Activez-le ou mettez-le à jour dans /xlplugins.</value>
+  </data>
+  <data name="BocchiDidntStartTheFarm" xml:space="preserve">
+    <value>BOCCHI n'a pas lancé le farm (un autre mode BOCCHI est actif, ou vous n'êtes pas sur l'île de Lunule ?).</value>
+  </data>
+  <data name="WahToolsDidntStartTheHunt" xml:space="preserve">
+    <value>WahTools n'a pas lancé la chasse (monstre inconnu, ou une autre tâche WahTools est en cours).</value>
+  </data>
+  <data name="AutoDutyIsntLoaded" xml:space="preserve">
+    <value>AutoDuty n'est pas chargé. Activez-le dans /xlplugins.</value>
+  </data>
+  <data name="AutoDutyDidntStart" xml:space="preserve">
+    <value>AutoDuty n'a pas lancé le donjon. Vérifiez qu'il a un chemin pour celui-ci et que vous pouvez vous inscrire.</value>
+  </data>
 </root>

@@ -13,7 +13,15 @@ public static unsafe class ZodiacProgress
     private const int MahatmaStride = 500;
     private const int MahatmaComplete = 5580;
 
-    public readonly record struct Book(uint NoteId, int Kills, int KillsNeeded, int Dungeons, int Fates, int Leves);
+    // Objectives: bits 0-2 dungeons, 4-6 FATEs, 7-9 leves (UIState.RelicNote.ObjectiveProgress).
+    public readonly record struct Book(uint NoteId, uint RelicId, int Kills, int KillsNeeded, int Dungeons, int Fates, int Leves, int[] KillsBySlot, uint Objectives)
+    {
+        public bool DungeonDone(int index) => (Objectives & (1u << index)) != 0;
+
+        public bool FateDone(int index) => (Objectives & (1u << (4 + index))) != 0;
+
+        public bool LeveDone(int index) => (Objectives & (1u << (7 + index))) != 0;
+    }
 
     private static readonly InventoryType[] Containers =
     [
@@ -32,6 +40,7 @@ public static unsafe class ZodiacProgress
         var note = state->RelicNote;
         var kills = 0;
         var needed = 0;
+        var bySlot = new int[10];
         if (GameSheets.English<Lumina.Excel.Sheets.RelicNote>().GetRowOrDefault(note.RelicNoteId) is { } row)
         {
             for (var index = 0; index < row.MonsterNoteTargetCommon.Count; index++)
@@ -43,12 +52,36 @@ public static unsafe class ZodiacProgress
 
                 var count = (int)row.MonsterCount[index];
                 needed += count;
-                kills += Math.Min(count, note.MonsterProgress[index]);
+                bySlot[index] = Math.Min(count, note.MonsterProgress[index]);
+                kills += bySlot[index];
             }
         }
 
         var objectives = (uint)note.ObjectiveProgress;
-        return new(note.RelicNoteId, kills, needed, Bits(objectives, 0, 4), Bits(objectives, 4, 3), Bits(objectives, 7, 3));
+        return new(note.RelicNoteId, note.RelicId, kills, needed, Bits(objectives, 0, 4), Bits(objectives, 4, 3), Bits(objectives, 7, 3), bySlot, objectives);
+    }
+
+    // Relic sheet row of an Atma weapon; UIState.RelicNote.RelicId names the weapon a held book belongs to.
+    public static uint RelicRow(uint atmaWeapon) =>
+        GameSheets.English<Lumina.Excel.Sheets.Relic>().FirstOrDefault(relic => relic.ItemAtma.RowId == atmaWeapon).RowId;
+
+    // Books in each category (Fire, Fall, Wind, Earth) for this Atma, from its Relic row.
+    public static int[]? Groups(uint atmaWeapon)
+    {
+        var row = GameSheets.English<Lumina.Excel.Sheets.Relic>().FirstOrDefault(relic => relic.ItemAtma.RowId == atmaWeapon);
+        if (row.RowId == 0)
+        {
+            return null;
+        }
+
+        uint[][] groups =
+        [
+            [row.NoteMain0.RowId, row.NoteSub0.RowId, row.NoteSelection10.RowId],
+            [row.NoteMain1.RowId, row.NoteSub1.RowId, row.NoteSelection1.RowId],
+            [row.NoteMain2.RowId, row.NoteSub2.RowId],
+            [row.NoteSelection3.RowId],
+        ];
+        return [.. groups.Select(group => group.Count(note => note != 0))];
     }
 
     public static int BooksDone(uint atmaWeapon)
@@ -71,27 +104,26 @@ public static unsafe class ZodiacProgress
         return done;
     }
 
+    // Books finished in one category (Fire, Fall, Wind, Earth): that materia slot's grade + 1 (0x140C346D0).
+    public static int BooksInCategory(uint atmaWeapon, int category)
+    {
+        var item = Find(atmaWeapon);
+        return item == null || item->Materia[category] == 0 ? 0 : item->MateriaGrades[category] + 1;
+    }
+
     // The game's rule (0x140C337F0): each of the four book groups is full when its slot's count matches the Relic sheet.
     public static bool BooksComplete(uint atmaWeapon)
     {
         var item = Find(atmaWeapon);
-        var row = GameSheets.English<Lumina.Excel.Sheets.Relic>().FirstOrDefault(relic => relic.ItemAtma.RowId == atmaWeapon);
-        if (item == null || row.RowId == 0)
+        if (item == null || Groups(atmaWeapon) is not { } groups)
         {
             return false;
         }
 
-        uint[][] groups =
-        [
-            [row.NoteMain0.RowId, row.NoteSub0.RowId, row.NoteSelection10.RowId],
-            [row.NoteMain1.RowId, row.NoteSub1.RowId, row.NoteSelection1.RowId],
-            [row.NoteMain2.RowId, row.NoteSub2.RowId],
-            [row.NoteSelection3.RowId],
-        ];
         for (byte slot = 0; slot < groups.Length; slot++)
         {
             var done = item->Materia[slot] != 0 ? item->MateriaGrades[slot] + 1 : 0;
-            if (done != groups[slot].Count(note => note != 0))
+            if (done != groups[slot])
             {
                 return false;
             }

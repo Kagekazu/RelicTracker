@@ -28,6 +28,7 @@ QUESTS = SHEETS / "Quest.csv"
 OUT = ROOT / "extracted" / "relic_actions.json"
 TRADES_OUT = ROOT / "extracted" / "relic_trades.json"
 FATES_OUT = ROOT / "extracted" / "fate_farming.json"
+BOOKS_OUT = ROOT / "extracted" / "zodiac_books.json"
 QUEST_ROW_BASE = 65536
 MAIN_SCENARIO_SECTIONS = {0, 1}
 # Lines whose quest matches were checked by hand; Zodiac also matches unrelated quests that show a relic.
@@ -377,6 +378,72 @@ def build_fates(lines):
     }
 
 
+DUNGEON_CONTENT = "2"
+
+
+def column(header, rows, name):
+    index = header.index(name)
+    return {row[0]: row[index] for row in rows}
+
+
+# Trials of the Braves books (RelicNote rows): slots match UIState.RelicNote's MonsterProgress / ObjectiveProgress bits.
+def build_books():
+    note_header, notes = load_sheet(SHEETS, "RelicNote")
+    target_header, targets = load_sheet(SHEETS, "MonsterNoteTarget")
+    targets = {row[0]: dict(zip(target_header, row)) for row in targets}
+    territory_header, territories = load_sheet(SHEETS, "TerritoryType")
+    territories = [dict(zip(territory_header, row)) for row in territories]
+    cfc_header, cfcs = load_sheet(SHEETS, "ContentFinderCondition")
+    cfcs = {row[0]: dict(zip(cfc_header, row)) for row in cfcs}
+    leve_header, leves = load_sheet(SHEETS, "Leve")
+    leves = {row[0]: dict(zip(leve_header, row)) for row in leves}
+    level_header, levels = load_sheet(SHEETS, "Level")
+    levels = {row[0]: dict(zip(level_header, row)) for row in levels}
+    _, places = load_sheet(SHEETS, "PlaceName")
+    # The book names its dungeon by a place name; reworked and Hard dungeons only match it by the duty's own name.
+    def key(name):
+        name = name.replace("\u2013", "-").casefold()
+        return name[4:] if name.startswith("the ") else name
+
+    place_names = {row[0]: key(row[1]) for row in places}
+    overworld = {}
+    for territory in territories:
+        if territory["TerritoryIntendedUse"] == OVERWORLD:
+            overworld.setdefault(territory["PlaceName"], []).append(int(territory["#"]))
+    dungeons = {key(cfc["Name"]): (int(cfc["#"]), int(cfc["TerritoryType"]), int(cfc["ClassJobLevelRequired"]))
+                for cfc in cfcs.values() if cfc["ContentType"] == DUNGEON_CONTENT and cfc["Name"]}
+    books = {}
+    for row in notes:
+        note = dict(zip(note_header, row))
+        if note["EventItem"] in ("", "0"):
+            continue
+        book = {"eventItem": int(note["EventItem"]), "kills": [], "dungeons": [], "fates": [], "leves": []}
+        for slot in range(10):
+            target = targets[note[f"MonsterNoteTargetCommon[{slot}]"]]
+            zones = sorted({zone for i in range(3) for zone in overworld.get(target[f"PlaceNameZone[{i}]"], [])})
+            if not zones:
+                raise SystemExit(f"RelicNote {row[0]}: kill target {target['#']} has no overworld zone")
+            book["kills"].append({"bnpcName": int(target["BNpcName"]), "count": int(note[f"MonsterCount[{slot}]"]), "territories": zones})
+        for slot in range(3):
+            target = targets[note[f"MonsterNoteTargetNM[{slot}]"]]
+            place = place_names.get(target["PlaceNameLocation[0]"], "")
+            if place not in dungeons:
+                raise SystemExit(f"RelicNote {row[0]}: dungeon target {target['#']} has no dungeon")
+            content, territory, level = dungeons[place]
+            book["dungeons"].append({"bnpcName": int(target["BNpcName"]), "content": content, "territory": territory, "level": level})
+        for slot in range(3):
+            book["fates"].append({"fate": int(note[f"Fate[{slot}]"]), "territory": int(note[f"PlaceNameFate[{slot}]"])})
+        for slot in range(3):
+            leve = leves[note[f"Leve[{slot}]"]]
+            levemete = levels[leve["LevelLevemete"]]
+            book["leves"].append({"leve": int(leve["#"]), "type": int(leve["LeveAssignmentType"]),
+                                  "levemete": int(levemete["Object"]), "territory": int(levemete["Territory"])})
+        books[row[0]] = book
+    if len(books) != 9:
+        raise SystemExit(f"Expected 9 Trials of the Braves books, found {len(books)}")
+    return books
+
+
 def custom_talks():
     header, rows = load_sheet(SHEETS, "CustomTalk")
     name = header.index("Name")
@@ -445,6 +512,7 @@ def build_trades():
 def main():
     lines = {line["collectType"]: line for line in json.loads(LINES.read_text(encoding="utf-8"))}
     FATES_OUT.write_text(json.dumps(build_fates(lines), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    BOOKS_OUT.write_text(json.dumps(build_books(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     trades = build_trades()
     TRADES_OUT.write_text(json.dumps(trades, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     result = build()

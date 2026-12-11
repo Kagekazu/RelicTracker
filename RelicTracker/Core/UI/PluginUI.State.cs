@@ -101,7 +101,6 @@ public sealed partial class PluginUI
 
         page = target.Tab switch
         {
-            RelicTrackerDestinationTab.Relic when catalog.ArmorLinesFor(target.ExpansionId).Any(armor => armor.LineName == target.CollectType) => Page.Armor,
             RelicTrackerDestinationTab.Relic => Page.Upgrade,
             RelicTrackerDestinationTab.Tracker => Page.Materials,
             _ => Page.Collection,

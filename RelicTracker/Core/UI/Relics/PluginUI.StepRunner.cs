@@ -539,9 +539,15 @@ public sealed partial class PluginUI
             return;
         }
 
+        // The books run first, then the Jalzahn trade below; the runner stops before the trade if books are left.
         if (stepName == "Animus" && !ZodiacProgress.BooksComplete(from))
         {
-            manual.Add(Loc.Format(RelicsStrings.ZodiacFinishBooks, ZodiacProgress.BooksDone(from)));
+            turnIn.Add(BooksAction(from, job));
+        }
+
+        if (stepName == "Animus" && from == CurtanaAtma && !ZodiacProgress.BooksComplete(HolyShieldAtma))
+        {
+            manual.Add(RelicsStrings.ZodiacShieldBooks);
             return;
         }
 

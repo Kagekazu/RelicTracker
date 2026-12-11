@@ -499,4 +499,43 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="OccultAlreadyQueued" xml:space="preserve">
     <value>You are already in a queue. Leave it first, then press "Do this step" again.</value>
   </data>
+  <data name="ZodiacBookObjectives" xml:space="preserve">
+    <value>Current book</value>
+  </data>
+  <data name="RunnerZodiacBooks" xml:space="preserve">
+    <value>Work through the Trials of the Braves books</value>
+  </data>
+  <data name="RunnerGetBook" xml:space="preserve">
+    <value>Get the next book from G'jusana in Mor Dhona</value>
+  </data>
+  <data name="RunnerBookDungeon" xml:space="preserve">
+    <value>Run {0} for the book</value>
+  </data>
+  <data name="RunnerBookKill" xml:space="preserve">
+    <value>Hunt {0} ({1} left)</value>
+  </data>
+  <data name="RunnerBookFates" xml:space="preserve">
+    <value>Farm the book's FATEs</value>
+  </data>
+  <data name="RunnerTravelTo" xml:space="preserve">
+    <value>Travel to {0}</value>
+  </data>
+  <data name="ZodiacBookLeve" xml:space="preserve">
+    <value>Do the leve "{0}" (levemete in {1})</value>
+  </data>
+  <data name="ZodiacNeedPoetics" xml:space="preserve">
+    <value>You need 100 Allagan tomestones of poetics for the next book.</value>
+  </data>
+  <data name="ZodiacOpenFinishedBook" xml:space="preserve">
+    <value>Open {0} from your Key Items to finish it.</value>
+  </data>
+  <data name="ZodiacShieldBooks" xml:space="preserve">
+    <value>Paladin: the Holy Shield Atma books are still yours to do before the Animus trade.</value>
+  </data>
+  <data name="ZodiacBookDungeonManual" xml:space="preserve">
+    <value>{0}: AutoDuty has no path for it, or you are not 20 levels above it and it has no Duty Support.</value>
+  </data>
+  <data name="ZodiacBookOtherWeapon" xml:space="preserve">
+    <value>You hold {0} for a different Atma weapon. Finish it with that weapon, or dispose of it at G'jusana yourself.</value>
+  </data>
 </root>

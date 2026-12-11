@@ -116,6 +116,7 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         TextAdvanceIpc.Dispose();
         BossModIpc.Dispose();
         BocchiIpc.Dispose();
+        AutoDutyIpc.Dispose();
         Resources.Localization.Dispose();
         ECommonsMain.Dispose();
         return ValueTask.CompletedTask;

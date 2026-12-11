@@ -208,4 +208,29 @@ public class TalkTradeTests
         Assert.Equal(TradeFailure.Question, trade.Failure);
         Assert.Empty(npc.Answers);
     }
+
+    [Fact]
+    public void PicksMenusOneAfterAnother()
+    {
+        var npc = new FakeNpc();
+        var relic = npc.Relics[0];
+        var trade = new TalkTrade(npc, () => now, entry => entry == Main || entry == relic, string.Empty, Expected, () => false);
+        trade.Start();
+
+        Run(trade, 8_000);
+        Assert.Equal([Main, relic], npc.Picked);
+        Assert.Equal([true], npc.Answers);
+    }
+
+    [Fact]
+    public void AnEmptyWeaponNameNeverPicksAnEntry()
+    {
+        var npc = new FakeNpc();
+        var trade = new TalkTrade(npc, () => now, entry => entry == Main, string.Empty, Expected, () => false);
+        trade.Start();
+
+        Run(trade, 8_000);
+        Assert.Equal([Main], npc.Picked);
+        Assert.Equal(TradeFailure.NoShopRow, trade.Failure);
+    }
 }

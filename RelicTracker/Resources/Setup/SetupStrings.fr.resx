@@ -183,4 +183,10 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   <data name="GeneralTab" xml:space="preserve">
     <value>Général</value>
   </data>
+  <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
+    <value>« Faire cette étape » s'en sert pour entrer sur l'île de Lunule et farmer des demi-âtma, de la pâte de cristal et des dissipateurs spirituels.</value>
+  </data>
+  <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
+    <value>« Faire cette étape » s'en sert pour les donjons des livres du zodiaque (sans synchronisation de niveau ou avec les renforts).</value>
+  </data>
 </root>

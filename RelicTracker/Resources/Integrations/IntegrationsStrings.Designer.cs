@@ -63,6 +63,18 @@ namespace RelicTracker.Resources.Integrations {
             }
         }
 
+        internal static string AutoDutyDidntStart {
+            get {
+                return ResourceManager.GetString("AutoDutyDidntStart", resourceCulture);
+            }
+        }
+
+        internal static string AutoDutyIsntLoaded {
+            get {
+                return ResourceManager.GetString("AutoDutyIsntLoaded", resourceCulture);
+            }
+        }
+
         internal static string BicolorGemstones {
             get {
                 return ResourceManager.GetString("BicolorGemstones", resourceCulture);
@@ -384,6 +396,12 @@ namespace RelicTracker.Resources.Integrations {
         internal static string WahToolsDidntStartFishingTryAgain {
             get {
                 return ResourceManager.GetString("WahToolsDidntStartFishingTryAgain", resourceCulture);
+            }
+        }
+
+        internal static string WahToolsDidntStartTheHunt {
+            get {
+                return ResourceManager.GetString("WahToolsDidntStartTheHunt", resourceCulture);
             }
         }
 

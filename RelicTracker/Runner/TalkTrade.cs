@@ -26,7 +26,7 @@ public sealed class TalkTrade(
     private bool travelStarted;
     private bool holdsTalk;
     private bool answered;
-    private bool pickedMenu;
+    private readonly HashSet<string> pickedMenus = [];
     private bool pickedWeapon;
 
     public bool Finished => phase == Phase.Done;
@@ -131,8 +131,9 @@ public sealed class TalkTrade(
 
         if (world.ListEntries is { } entries && Due())
         {
-            var weapon = pickedWeapon ? -1 : IndexOf(entries, entry => entry.Contains(weaponName, StringComparison.OrdinalIgnoreCase));
-            var menu = pickedMenu ? -1 : IndexOf(entries, isMenuEntry);
+            // Menus can follow each other (G'jusana: exchange, then a category), so each matching entry is picked once.
+            var weapon = pickedWeapon || weaponName.Length == 0 ? -1 : IndexOf(entries, entry => entry.Contains(weaponName, StringComparison.OrdinalIgnoreCase));
+            var menu = IndexOf(entries, entry => !pickedMenus.Contains(entry) && isMenuEntry(entry));
             if (weapon >= 0 && world.SelectListEntry(weapon))
             {
                 pickedWeapon = true;
@@ -140,11 +141,12 @@ public sealed class TalkTrade(
             }
             else if (menu >= 0 && world.SelectListEntry(menu))
             {
-                pickedMenu = true;
+                pickedMenus.Add(entries[menu].Trim());
                 lastPick = now;
             }
             else if (now - lastPick > UnknownListMs)
             {
+                var pickedMenu = pickedMenus.Count > 0;
                 Fail(pickedMenu ? TradeFailure.NoShopRow : TradeFailure.NoMenuEntry, pickedMenu ? weaponName : null);
                 return;
             }

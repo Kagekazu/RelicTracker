@@ -206,6 +206,35 @@ public sealed record OccultFarmItem(
     [property: JsonPropertyName("fates")] uint[] Fates,
     [property: JsonPropertyName("criticalEncounters")] uint[] CriticalEncounters);
 
+public sealed record BookKill(
+    [property: JsonPropertyName("bnpcName")] uint BNpcName,
+    [property: JsonPropertyName("count")] int Count,
+    [property: JsonPropertyName("territories")] uint[] Territories);
+
+public sealed record BookDungeon(
+    [property: JsonPropertyName("bnpcName")] uint BNpcName,
+    [property: JsonPropertyName("content")] uint Content,
+    [property: JsonPropertyName("territory")] uint Territory,
+    [property: JsonPropertyName("level")] int Level);
+
+public sealed record BookFate(
+    [property: JsonPropertyName("fate")] uint Fate,
+    [property: JsonPropertyName("territory")] uint Territory);
+
+public sealed record BookLeve(
+    [property: JsonPropertyName("leve")] uint Leve,
+    [property: JsonPropertyName("type")] int Type,
+    [property: JsonPropertyName("levemete")] uint Levemete,
+    [property: JsonPropertyName("territory")] uint Territory);
+
+// One Trials of the Braves book (RelicNote row); list order matches UIState.RelicNote's progress slots.
+public sealed record ZodiacBook(
+    [property: JsonPropertyName("eventItem")] uint EventItem,
+    [property: JsonPropertyName("kills")] List<BookKill> Kills,
+    [property: JsonPropertyName("dungeons")] List<BookDungeon> Dungeons,
+    [property: JsonPropertyName("fates")] List<BookFate> Fates,
+    [property: JsonPropertyName("leves")] List<BookLeve> Leves);
+
 public sealed record FateFarming(
     [property: JsonPropertyName("steps")] Dictionary<string, Dictionary<string, FarmStep>> Steps,
     [property: JsonPropertyName("items")] Dictionary<uint, FarmItem> Items,
@@ -225,6 +254,8 @@ public sealed class RelicCatalog
     private Dictionary<string, Dictionary<string, StepTrade>> stepTrades = new(StringComparer.Ordinal);
 
     public FateFarming? Farming { get; private set; }
+
+    public Dictionary<uint, ZodiacBook> Books { get; private set; } = [];
 
     public IReadOnlyList<RelicLine> Lines { get; private set; } = [];
 
@@ -263,6 +294,7 @@ public sealed class RelicCatalog
         stepTrades = BundledData.ReadJson<Dictionary<string, Dictionary<string, StepTrade>>>("relic_trades.json", JsonOptions)
                      ?? new(StringComparer.Ordinal);
         Farming = BundledData.ReadJson<FateFarming>("fate_farming.json", JsonOptions);
+        Books = BundledData.ReadJson<Dictionary<uint, ZodiacBook>>("zodiac_books.json", JsonOptions) ?? [];
         UltimateLines = BundledData.ReadJson<List<RelicLine>>("ultimate_weapons.json", JsonOptions) ?? [];
         ArmorLines = BundledData.ReadJson<List<ArmorLine>>("relic_armor.json", JsonOptions) ?? [];
         if (ArmorLines.Count > 0)

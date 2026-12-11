@@ -14,8 +14,11 @@ internal static class WahToolsIpc
     private static ICallGateSubscriber<string>? _catchStatus;
     private static ICallGateSubscriber<bool>? _stop;
     private static ICallGateSubscriber<bool>? _releaseHeldFish;
+    private static ICallGateSubscriber<uint, int, bool>? _hunt;
+    private static ICallGateSubscriber<bool>? _huntStop;
     private static long _lastBindAttemptTick;
     private static bool _catching;
+    private static bool _hunting;
 
     public static bool IsEnabled =>
         DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
@@ -30,6 +33,9 @@ internal static class WahToolsIpc
         _catchStatus = null;
         _stop = null;
         _releaseHeldFish = null;
+        StopOurHunt();
+        _hunt = null;
+        _huntStop = null;
         _lastBindAttemptTick = 0;
     }
 
@@ -84,6 +90,72 @@ internal static class WahToolsIpc
 
         return status.StartsWith("fishing", StringComparison.OrdinalIgnoreCase)
             || status.StartsWith("finishing", StringComparison.OrdinalIgnoreCase);
+    }
+
+    // Hunts in the current zone when the mob lives there, so travel to the right zone first.
+    public static bool TryHunt(uint bnpcName, int amount, out string? error)
+    {
+        error = null;
+        if (!IsReady || _hunt == null)
+        {
+            error = IntegrationsStrings.WahToolsIsntLoaded;
+            return false;
+        }
+
+        try
+        {
+            _hunting = _hunt.InvokeFunc(bnpcName, amount);
+            if (!_hunting)
+            {
+                error = IsBusy() ? IntegrationsStrings.WahToolsIsAlreadyBusy : IntegrationsStrings.WahToolsDidntStartTheHunt;
+            }
+
+            return _hunting;
+        }
+        catch (Exception ex)
+        {
+            Svc.Log.Warning(ex, "[Reliquary] WahTools.Hunter.Hunt failed for {BNpcName}.", bnpcName);
+            error = IntegrationsStrings.WahToolsDidntStartTheHunt;
+            return false;
+        }
+    }
+
+    public static bool IsHunting()
+    {
+        try
+        {
+            // The after-hunt status text can linger, so WahTools' own busy flag decides.
+            if (_hunting && _isBusy?.InvokeFunc() != true)
+            {
+                _hunting = false;
+            }
+
+            return _hunting;
+        }
+        catch (Exception ex)
+        {
+            Svc.Log.Debug(ex, "[Reliquary] WahTools.IsBusy failed.");
+            return false;
+        }
+    }
+
+    // Hunter.Stop ends any hunt, so only for ours.
+    public static void StopOurHunt()
+    {
+        if (!_hunting)
+        {
+            return;
+        }
+
+        _hunting = false;
+        try
+        {
+            _huntStop?.InvokeFunc();
+        }
+        catch (Exception ex)
+        {
+            Svc.Log.Debug(ex, "[Reliquary] WahTools.Hunter.Stop failed.");
+        }
     }
 
     // Stop ends every catch WahTools is running, so only send it for ours.
@@ -168,6 +240,8 @@ internal static class WahToolsIpc
             _stop = Svc.PluginInterface.GetIpcSubscriber<bool>("WahTools.Feesh.Stop");
             _releaseHeldFish = Svc.PluginInterface.GetIpcSubscriber<bool>("WahTools.Feesh.ReleaseHeldFish");
             _catchStatus = Svc.PluginInterface.GetIpcSubscriber<string>("WahTools.Feesh.CatchStatus");
+            _hunt = Svc.PluginInterface.GetIpcSubscriber<uint, int, bool>("WahTools.Hunter.Hunt");
+            _huntStop = Svc.PluginInterface.GetIpcSubscriber<bool>("WahTools.Hunter.Stop");
         }
         catch (Exception ex)
         {

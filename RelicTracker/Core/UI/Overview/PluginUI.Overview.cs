@@ -12,7 +12,7 @@ public sealed partial class PluginUI
     private string collectionSearch = string.Empty;
     private bool restoreCollectionScroll;
 
-    private void DrawRelicsTab(bool armorTab)
+    private void DrawRelicsTab()
     {
         if (DrawCatalogLoadError())
         {
@@ -24,7 +24,7 @@ public sealed partial class PluginUI
         {
             if (list)
             {
-                DrawCollection(armorTab);
+                DrawCollection();
             }
         }
 
@@ -32,11 +32,11 @@ public sealed partial class PluginUI
         using var detail = ImRaii.Child("##relic_detail", new(0, -1), false);
         if (detail)
         {
-            DrawRelicTab(armorTab);
+            DrawRelicTab();
         }
     }
 
-    private void DrawCollection(bool armorTab)
+    private void DrawCollection()
     {
 
         RefreshCollectIfStale();
@@ -56,7 +56,7 @@ public sealed partial class PluginUI
             ImGui.TextWrapped(OverviewStrings.MogVaultIsOffShowingSavedProgress);
         }
 
-        using var scroll = ImRaii.Child(armorTab ? "##ArmorScroll" : "##CollectionScroll", new(0, -1), false);
+        using var scroll = ImRaii.Child("##CollectionScroll", new(0, -1), false);
         if (!scroll)
         {
             return;
@@ -73,11 +73,11 @@ public sealed partial class PluginUI
         {
             var title = GameText.Expansion(expansion);
             bool wholeExpansion = Matches(title, query) || Matches(ExpansionNames.LongName(expansion), query) || Matches(expansion, query);
-            var lines = statuses.Where(status => !armorTab && status.Line.Expansion == expansion
+            var lines = statuses.Where(status => status.Line.Expansion == expansion
                 && (wholeExpansion || Matches(status.Line.CollectType, query)
                     || status.Line.JobList.Any(job => Matches(job, query)))).ToArray();
-            var armors = catalog.ArmorLinesFor(expansion).Where(armor => armorTab && (wholeExpansion
-                || Matches(armor.LineName, query) || armor.Sets.Any(set => Matches(set.Name, query)))).ToArray();
+            var armors = catalog.ArmorLinesFor(expansion).Where(armor => wholeExpansion
+                || Matches(armor.LineName, query) || armor.Sets.Any(set => Matches(set.Name, query))).ToArray();
 
             if (lines.Length == 0 && armors.Length == 0)
             {

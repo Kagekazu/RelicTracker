@@ -486,4 +486,61 @@
   <data name="PickARelicOnTheLeft" xml:space="preserve">
     <value>左からレリックを選んでください。</value>
   </data>
+  <data name="RunnerFarmOccult" xml:space="preserve">
+    <value>BOCCHIでクレセントアイルの{0}を集める</value>
+  </data>
+  <data name="OccultQuestNotAccepted" xml:space="preserve">
+    <value>このドロップに必要なクエストを受注できませんでした。</value>
+  </data>
+  <data name="OccultCouldntQueue" xml:space="preserve">
+    <value>蜃気楼の町のジェッフロイでクレセントアイルに申請できませんでした。</value>
+  </data>
+  <data name="OccultQueueDidntPop" xml:space="preserve">
+    <value>クレセントアイルの突入準備が完了しませんでした。後でもう一度お試しください。</value>
+  </data>
+  <data name="OccultBocchiStopped" xml:space="preserve">
+    <value>すべてドロップする前にBOCCHIが周回を止めました(クレセントアイルを出たか、BOCCHIが別のモードに切り替えられました)。</value>
+  </data>
+  <data name="OccultAlreadyQueued" xml:space="preserve">
+    <value>すでに申請中です。申請を取り消してから、もう一度「この段階を実行」を押してください。</value>
+  </data>
+  <data name="ZodiacBookObjectives" xml:space="preserve">
+    <value>現在の文書</value>
+  </data>
+  <data name="RunnerZodiacBooks" xml:space="preserve">
+    <value>黄道十二文書を進める</value>
+  </data>
+  <data name="RunnerGetBook" xml:space="preserve">
+    <value>モードゥナのグ・ジュサナから次の文書を受け取る</value>
+  </data>
+  <data name="RunnerBookDungeon" xml:space="preserve">
+    <value>文書のために{0}を攻略</value>
+  </data>
+  <data name="RunnerBookKill" xml:space="preserve">
+    <value>{0}を討伐（残り{1}）</value>
+  </data>
+  <data name="RunnerBookFates" xml:space="preserve">
+    <value>文書のFATEを周回</value>
+  </data>
+  <data name="RunnerTravelTo" xml:space="preserve">
+    <value>{0}へ移動</value>
+  </data>
+  <data name="ZodiacBookLeve" xml:space="preserve">
+    <value>リーヴ「{0}」を受注（受注場所: {1}）</value>
+  </data>
+  <data name="ZodiacNeedPoetics" xml:space="preserve">
+    <value>次の文書にはアラガントームストーン:詩学が100必要です。</value>
+  </data>
+  <data name="ZodiacOpenFinishedBook" xml:space="preserve">
+    <value>イベントアイテムから{0}を開いて達成してください。</value>
+  </data>
+  <data name="ZodiacShieldBooks" xml:space="preserve">
+    <value>ナイト: アニムスの交換前に、ホーリーシールド・アートマの文書は自分で達成する必要があります。</value>
+  </data>
+  <data name="ZodiacBookDungeonManual" xml:space="preserve">
+    <value>{0}: AutoDutyにパスがないか、20レベル以上高くなく、コンテンツサポーターにも対応していません。</value>
+  </data>
+  <data name="ZodiacBookOtherWeapon" xml:space="preserve">
+    <value>別のアートマ武器用の{0}を所持しています。その武器で達成するか、グ・ジュサナで自分で破棄してください。</value>
+  </data>
 </root>

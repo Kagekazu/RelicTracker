@@ -213,4 +213,19 @@
   <data name="BossModRefusedThePreset" xml:space="preserve">
     <value>Boss ModがReliquaryのFATEプリセットを受け付けませんでした。</value>
   </data>
+  <data name="BocchiIsntLoaded" xml:space="preserve">
+    <value>BOCCHIが読み込まれていないか、古すぎます。/xlpluginsで有効化または更新してください。</value>
+  </data>
+  <data name="BocchiDidntStartTheFarm" xml:space="preserve">
+    <value>BOCCHIが周回を開始しませんでした(別のBOCCHIモードが有効か、クレセントアイルにいない可能性があります)。</value>
+  </data>
+  <data name="WahToolsDidntStartTheHunt" xml:space="preserve">
+    <value>WahToolsでモブハントを開始できませんでした（不明なモブか、別のWahToolsの処理が実行中です）。</value>
+  </data>
+  <data name="AutoDutyIsntLoaded" xml:space="preserve">
+    <value>AutoDutyが読み込まれていません。/xlpluginsで有効にしてください。</value>
+  </data>
+  <data name="AutoDutyDidntStart" xml:space="preserve">
+    <value>AutoDutyでダンジョンを開始できませんでした。パスがあり、申し込みできる状態か確認してください。</value>
+  </data>
 </root>

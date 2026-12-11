@@ -482,4 +482,61 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="PickARelicOnTheLeft" xml:space="preserve">
     <value>Wähle links ein Relikt aus.</value>
   </data>
+  <data name="RunnerFarmOccult" xml:space="preserve">
+    <value>{0} in Kreszentia mit BOCCHI farmen</value>
+  </data>
+  <data name="OccultQuestNotAccepted" xml:space="preserve">
+    <value>Der Auftrag für diese Beute konnte nicht angenommen werden.</value>
+  </data>
+  <data name="OccultCouldntQueue" xml:space="preserve">
+    <value>Anmeldung für Kreszentia bei Jeffroy in Trugstadt fehlgeschlagen.</value>
+  </data>
+  <data name="OccultQueueDidntPop" xml:space="preserve">
+    <value>Die Anmeldung für Kreszentia wurde nicht bereit. Versuch es später erneut.</value>
+  </data>
+  <data name="OccultBocchiStopped" xml:space="preserve">
+    <value>BOCCHI hat aufgehört zu farmen, bevor alles gedroppt ist (du hast Kreszentia verlassen oder BOCCHI wurde in einen anderen Modus gestellt).</value>
+  </data>
+  <data name="OccultAlreadyQueued" xml:space="preserve">
+    <value>Du bist bereits angemeldet. Verlass die Anmeldung zuerst und drück dann erneut auf „Diesen Schritt erledigen“.</value>
+  </data>
+  <data name="ZodiacBookObjectives" xml:space="preserve">
+    <value>Aktuelle Tafel</value>
+  </data>
+  <data name="RunnerZodiacBooks" xml:space="preserve">
+    <value>Arbeite die Tafeln aus „Die Ephemeriden“ ab</value>
+  </data>
+  <data name="RunnerGetBook" xml:space="preserve">
+    <value>Hol die nächste Tafel bei G'jusana in Mor Dhona</value>
+  </data>
+  <data name="RunnerBookDungeon" xml:space="preserve">
+    <value>Absolviere {0} für die Tafel</value>
+  </data>
+  <data name="RunnerBookKill" xml:space="preserve">
+    <value>Jage {0} (noch {1})</value>
+  </data>
+  <data name="RunnerBookFates" xml:space="preserve">
+    <value>Farme die FATEs der Tafel</value>
+  </data>
+  <data name="RunnerTravelTo" xml:space="preserve">
+    <value>Reise nach {0}</value>
+  </data>
+  <data name="ZodiacBookLeve" xml:space="preserve">
+    <value>Erledige den Freibrief „{0}“ (Mandant in {1})</value>
+  </data>
+  <data name="ZodiacNeedPoetics" xml:space="preserve">
+    <value>Für die nächste Tafel brauchst du 100 Allagische Steine der Poesie.</value>
+  </data>
+  <data name="ZodiacOpenFinishedBook" xml:space="preserve">
+    <value>Öffne {0} in deinen Schlüsselgegenständen, um sie abzuschließen.</value>
+  </data>
+  <data name="ZodiacShieldBooks" xml:space="preserve">
+    <value>Paladin: Die Tafeln für den Heiligen Atma-Schild musst du vor dem Animus-Tausch noch selbst erledigen.</value>
+  </data>
+  <data name="ZodiacBookDungeonManual" xml:space="preserve">
+    <value>{0}: AutoDuty hat keinen Pfad dafür, oder du bist nicht 20 Stufen darüber und es gibt keine Inhaltshelfer.</value>
+  </data>
+  <data name="ZodiacBookOtherWeapon" xml:space="preserve">
+    <value>Du hast {0} für eine andere Atma-Waffe. Schließe sie mit dieser Waffe ab oder gib sie selbst bei G'jusana ab.</value>
+  </data>
 </root>

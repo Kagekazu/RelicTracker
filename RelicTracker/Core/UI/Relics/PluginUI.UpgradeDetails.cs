@@ -214,7 +214,7 @@ public sealed partial class PluginUI
         }
     }
 
-    private static void DrawZodiacProgress(RelicLine weapon, string stepName, int slot)
+    private void DrawZodiacProgress(RelicLine weapon, string stepName, int slot)
     {
         if (weapon.CollectType != "A Relic Reborn")
         {
@@ -243,8 +243,54 @@ public sealed partial class PluginUI
 
         ImGui.TextColored(HeaderColor, RelicsStrings.ZodiacProgressHeader);
         ImGui.TextWrapped(text);
+        if (stepName == "Animus" && ZodiacProgress.CurrentBook() is { } current && catalog.Books.TryGetValue(current.NoteId, out var objectives))
+        {
+            DrawBookObjectives(objectives, current);
+        }
+
         ImGui.Spacing();
     }
+
+    private static void DrawBookObjectives(ZodiacBook book, ZodiacProgress.Book progress)
+    {
+        using var node = ImRaii.TreeNode(RelicsStrings.ZodiacBookObjectives + "##book_objectives");
+        if (!node)
+        {
+            return;
+        }
+
+        for (var index = 0; index < book.Kills.Count; index++)
+        {
+            var kill = book.Kills[index];
+            DrawObjective(progress.KillsBySlot[index] >= kill.Count,
+                $"{SheetText<Lumina.Excel.Sheets.BNpcName>(kill.BNpcName, row => row.Singular)} {progress.KillsBySlot[index]}/{kill.Count} ({ZoneName(kill.Territories[0])})");
+        }
+
+        for (var index = 0; index < book.Dungeons.Count; index++)
+        {
+            DrawObjective(progress.DungeonDone(index), SheetText<Lumina.Excel.Sheets.ContentFinderCondition>(book.Dungeons[index].Content, row => row.Name));
+        }
+
+        for (var index = 0; index < book.Fates.Count; index++)
+        {
+            DrawObjective(progress.FateDone(index),
+                $"{SheetText<Lumina.Excel.Sheets.Fate>(book.Fates[index].Fate, row => row.Name)} ({ZoneName(book.Fates[index].Territory)})");
+        }
+
+        for (var index = 0; index < book.Leves.Count; index++)
+        {
+            DrawObjective(progress.LeveDone(index), SheetText<Lumina.Excel.Sheets.Leve>(book.Leves[index].Leve, row => row.Name));
+        }
+    }
+
+    private static string SheetText<T>(uint row, Func<T, Lumina.Text.ReadOnly.ReadOnlySeString> text) where T : struct, Lumina.Excel.IExcelRow<T> =>
+        Svc.Data.GetExcelSheet<T>().GetRowOrDefault(row) is { } value ? text(value).ExtractText() : row.ToString();
+
+    private static void DrawObjective(bool done, string text) =>
+        ImGui.TextColored(done ? GoodColor : MutedColor, $"{(done ? "✓" : "·")} {text}");
+
+    private static string ZoneName(uint territory) =>
+        SheetText<Lumina.Excel.Sheets.TerritoryType>(territory, row => row.PlaceName.Value.Name);
 
     private static void DrawUpgradeItemTasks(IReadOnlyList<StepItem> items, bool inventoryReady, Action? drawCraft = null)
     {
