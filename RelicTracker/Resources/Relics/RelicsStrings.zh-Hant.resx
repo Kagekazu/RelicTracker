@@ -444,9 +444,6 @@
   <data name="FarmBossModRefused" xml:space="preserve">
     <value>Boss Mod 未接受 Reliquary 的危命任務預設。</value>
   </data>
-  <data name="FinishThisRelic" xml:space="preserve">
-    <value>完成此遺物</value>
-  </data>
   <data name="FinishThisRelicTooltip" xml:space="preserve">
     <value>為此職業依序執行此遺物所有剩餘的階段。
 如果某個階段需要只有你能完成的事項，會先準備之後的階段（任務與素材），然後停止並列出剩餘事項。</value>
@@ -621,5 +618,8 @@
   </data>
   <data name="JobOpensCurrentStage" xml:space="preserve">
     <value>開啟 {0} 的目前階段</value>
+  </data>
+  <data name="FinishThisRelicFor" xml:space="preserve">
+    <value>為 {0} 完成此遺物</value>
   </data>
 </root>

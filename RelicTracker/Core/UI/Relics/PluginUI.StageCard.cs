@@ -67,6 +67,37 @@ public sealed partial class PluginUI
         EndPanel();
     }
 
+    private void DrawFinishRelicButton(RelicLine line, string job, int slot, RelicOwnership ownership)
+    {
+        var current = slot < 0 ? int.MaxValue : CurrentStepTier(line, slot, ownership);
+        if (current >= VisibleTierCount(line) || !StageRunnable(line, line.StepName(current), slot))
+        {
+            return;
+        }
+
+        var (wrongJob, gearset) = JobFor(line, line.StepName(current), job);
+        ImGui.SameLine();
+        using (ImRaii.Disabled(stepRunner.IsRunning || (wrongJob && gearset < 0)))
+        {
+            if (ImGui.Button(Loc.Format(RelicsStrings.FinishThisRelicFor, GameText.Job(job)) + "##runner_chain"))
+            {
+                chainLine = line;
+                chainSlot = slot;
+                chainLastTier = null;
+                chainPrepared = false;
+                chainManual.Clear();
+                ChainTick();
+            }
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+        {
+            ImGui.SetTooltip(stepRunner.IsRunning ? RelicsStrings.RunnerAnotherStepIsRunning
+                : wrongJob && gearset < 0 ? Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job))
+                : RelicsStrings.FinishThisRelicTooltip);
+        }
+    }
+
     private void DrawMissingChip(RelicLine line, string stepName, int slot)
     {
         if (!MogVaultIpc.IsReady)

@@ -279,9 +279,9 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string FinishThisRelic {
+        internal static string FinishThisRelicFor {
             get {
-                return ResourceManager.GetString("FinishThisRelic", resourceCulture);
+                return ResourceManager.GetString("FinishThisRelicFor", resourceCulture);
             }
         }
 

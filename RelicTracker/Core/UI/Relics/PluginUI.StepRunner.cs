@@ -170,24 +170,6 @@ public sealed partial class PluginUI
                     : catalog.QuestsFor(line.CollectType, stepName) is null ? RelicsStrings.DoThisStepTooltip
                     : RelicsStrings.DoThisStepQuestTooltip);
             }
-
-            ImGui.SameLine();
-            if (ImGui.Button(RelicsStrings.FinishThisRelic + "##runner_chain"))
-            {
-                chainLine = line;
-                chainSlot = slot;
-                chainLastTier = null;
-                chainPrepared = false;
-                chainManual.Clear();
-                ChainTick();
-            }
-        }
-
-        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-        {
-            ImGui.SetTooltip(stepRunner.IsRunning ? RelicsStrings.RunnerAnotherStepIsRunning
-                : wrongJob && gearset < 0 ? Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job))
-                : RelicsStrings.FinishThisRelicTooltip);
         }
 
         if (stepRunner.IsRunning)

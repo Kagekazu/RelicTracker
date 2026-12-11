@@ -53,6 +53,7 @@ public sealed partial class PluginUI
             : jobList.FirstOrDefault() ?? string.Empty;
 
         DrawRelicWeaponStatusChips(weapon, ownership, jobList);
+        DrawFinishRelicButton(weapon, job, IndexOfJob(jobList, job), ownership);
         EndStickyHeader();
 
         var slotIndex = IndexOfJob(jobList, job);

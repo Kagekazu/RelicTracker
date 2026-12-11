@@ -449,9 +449,6 @@
   <data name="FarmBossModRefused" xml:space="preserve">
     <value>Boss Mod가 Reliquary의 돌발 임무 프리셋을 받지 않았습니다.</value>
   </data>
-  <data name="FinishThisRelic" xml:space="preserve">
-    <value>이 유물 완성</value>
-  </data>
   <data name="FinishThisRelicTooltip" xml:space="preserve">
     <value>이 직업의 이 유물에 남은 모든 단계를 차례대로 실행합니다.
 직접 해야 하는 일이 필요한 단계가 있으면 이후 단계(퀘스트와 재료)를 준비한 뒤 멈추고 남은 일을 목록으로 보여줍니다.</value>
@@ -626,5 +623,8 @@
   </data>
   <data name="JobOpensCurrentStage" xml:space="preserve">
     <value>{0}의 현재 단계 열기</value>
+  </data>
+  <data name="FinishThisRelicFor" xml:space="preserve">
+    <value>{0}의 유물 완성</value>
   </data>
 </root>

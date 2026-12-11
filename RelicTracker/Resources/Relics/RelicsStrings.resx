@@ -444,9 +444,6 @@ Lists anything it can't do for you.</value>
   <data name="FarmBossModRefused" xml:space="preserve">
     <value>Boss Mod didn't take Reliquary's FATE preset.</value>
   </data>
-  <data name="FinishThisRelic" xml:space="preserve">
-    <value>Finish this relic</value>
-  </data>
   <data name="FinishThisRelicTooltip" xml:space="preserve">
     <value>Runs every remaining stage of this relic for this job, one after another.
 If a stage needs something only you can do, it prepares the later stages (their quests and materials) and then stops, listing what is left.</value>
@@ -621,5 +618,8 @@ If a stage needs something only you can do, it prepares the later stages (their 
   </data>
   <data name="JobOpensCurrentStage" xml:space="preserve">
     <value>Open {0} at the stage it is on</value>
+  </data>
+  <data name="FinishThisRelicFor" xml:space="preserve">
+    <value>Finish this relic for {0}</value>
   </data>
 </root>
