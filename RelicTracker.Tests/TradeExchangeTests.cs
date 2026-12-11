@@ -77,6 +77,8 @@ public class TradeExchangeTests
 
         public void ReleaseHandIn() => Releases++;
         public void CloseShop() => Closes++;
+        public string? UpgradeFrom => null;
+        public void ConfirmUpgrade() { }
         public void StopTravel() => Stops++;
         public void AnswerYesNo(bool yes) { }
     }

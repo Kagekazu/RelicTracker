@@ -139,6 +139,13 @@ public static unsafe class ZodiacProgress
         return Soulglazed(zodiacWeapon) is { } value ? DecodeMahatma(value) : null;
     }
 
+    // Raw Mahatma value on the Zodiac weapon; null until the first Mahatma sets the relic flag.
+    public static int? MahatmaValue(uint zodiacWeapon) => Soulglazed(zodiacWeapon);
+
+    // Remon's rule (MagiciteShop pc 106-191): the next Mahatma is sold when none is attached or the attached one is full.
+    public static bool NeedsMahatma(int? value) =>
+        value is not { } work || (work < MahatmaComplete && work % MahatmaStride == ResonancePerMahatma);
+
     public static (int Mahatma, int Resonance, bool Complete) DecodeMahatma(int value)
     {
         value = Math.Min(value, MahatmaComplete);

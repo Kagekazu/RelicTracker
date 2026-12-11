@@ -43,7 +43,8 @@ public class TalkTradeTests
             else
             {
                 ListEntries = null;
-                QuestionText = Question;
+                UpgradeFrom = UpgradeAfterRelic ? Weapon : null;
+                QuestionText = UpgradeAfterRelic ? null : Question;
             }
 
             return true;
@@ -66,6 +67,14 @@ public class TalkTradeTests
         public int Holds, Releases;
         public bool LingeringQuestion;
         public void CloseShop() { }
+        public string? UpgradeFrom { get; set; }
+        public bool UpgradeAfterRelic;
+        public int Upgrades;
+        public void ConfirmUpgrade()
+        {
+            Upgrades++;
+            UpgradeFrom = null;
+        }
         public void StopTravel() { }
     }
 
@@ -232,5 +241,22 @@ public class TalkTradeTests
         Run(trade, 8_000);
         Assert.Equal([Main], npc.Picked);
         Assert.Equal(TradeFailure.NoShopRow, trade.Failure);
+    }
+
+    [Fact]
+    public void ConfirmsTheUpgradeWindowOnlyAfterPickingTheWeapon()
+    {
+        var npc = new FakeNpc { UpgradeAfterRelic = true };
+        var done = false;
+        var trade = new TalkTrade(npc, () => now, entry => entry == Main, Weapon, null, () => done, confirmUpgrade: true);
+        trade.Start();
+
+        Run(trade, 8_000);
+        Assert.Equal(1, npc.Upgrades);
+        Assert.Empty(npc.Answers);
+
+        done = true;
+        Run(trade, 500);
+        Assert.Equal(TradeFailure.None, trade.Failure);
     }
 }

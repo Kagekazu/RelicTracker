@@ -1,0 +1,40 @@
+{
+  "duties": [
+    {
+      "content": 5,
+      "territory": 1331,
+      "level": 47,
+      "contentType": 2
+    },
+    {
+      "content": 1,
+      "territory": 1039,
+      "level": 24,
+      "contentType": 2
+    },
+    {
+      "content": 110,
+      "territory": 196,
+      "level": 50,
+      "contentType": 5
+    },
+    {
+      "content": 63,
+      "territory": 295,
+      "level": 50,
+      "contentType": 4
+    },
+    {
+      "content": 67,
+      "territory": 364,
+      "level": 50,
+      "contentType": 4
+    }
+  ],
+  "mahatma": {
+    "npc": 1011791,
+    "territory": 138,
+    "customTalk": 721147,
+    "script": "custom/002/CmnDefRelicWeapon060MagiciteShop_00251"
+  }
+}

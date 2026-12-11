@@ -597,6 +597,18 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerGrindLight {
+            get {
+                return ResourceManager.GetString("RunnerGrindLight", resourceCulture);
+            }
+        }
+
+        internal static string RunnerGrindMahatma {
+            get {
+                return ResourceManager.GetString("RunnerGrindMahatma", resourceCulture);
+            }
+        }
+
         internal static string RunnerIdle {
             get {
                 return ResourceManager.GetString("RunnerIdle", resourceCulture);
@@ -624,6 +636,18 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerNoGearsetFor {
             get {
                 return ResourceManager.GetString("RunnerNoGearsetFor", resourceCulture);
+            }
+        }
+
+        internal static string RunnerNoProgress {
+            get {
+                return ResourceManager.GetString("RunnerNoProgress", resourceCulture);
+            }
+        }
+
+        internal static string RunnerNoRoomForShield {
+            get {
+                return ResourceManager.GetString("RunnerNoRoomForShield", resourceCulture);
             }
         }
 
@@ -726,6 +750,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerTurnInQuest {
             get {
                 return ResourceManager.GetString("RunnerTurnInQuest", resourceCulture);
+            }
+        }
+
+        internal static string RunnerUnequipShield {
+            get {
+                return ResourceManager.GetString("RunnerUnequipShield", resourceCulture);
             }
         }
 
@@ -969,15 +999,15 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string ZodiacFinishBooks {
+        internal static string ZodiacBuyMahatma {
             get {
-                return ResourceManager.GetString("ZodiacFinishBooks", resourceCulture);
+                return ResourceManager.GetString("ZodiacBuyMahatma", resourceCulture);
             }
         }
 
-        internal static string ZodiacFinishMahatma {
+        internal static string ZodiacFinishBooks {
             get {
-                return ResourceManager.GetString("ZodiacFinishMahatma", resourceCulture);
+                return ResourceManager.GetString("ZodiacFinishBooks", resourceCulture);
             }
         }
 
@@ -1002,6 +1032,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string ZodiacNeedPoetics {
             get {
                 return ResourceManager.GetString("ZodiacNeedPoetics", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacNeedPoeticsMahatma {
+            get {
+                return ResourceManager.GetString("ZodiacNeedPoeticsMahatma", resourceCulture);
             }
         }
 

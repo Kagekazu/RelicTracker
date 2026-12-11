@@ -338,5 +338,17 @@ namespace RelicTracker.Resources.Setup {
                 return ResourceManager.GetString("WaitForPluginToFinishLoadingOrUpdate", resourceCulture);
             }
         }
+
+        internal static string ZodiacGrindDuty {
+            get {
+                return ResourceManager.GetString("ZodiacGrindDuty", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacGrindDutyTooltip {
+            get {
+                return ResourceManager.GetString("ZodiacGrindDutyTooltip", resourceCulture);
+            }
+        }
     }
 }

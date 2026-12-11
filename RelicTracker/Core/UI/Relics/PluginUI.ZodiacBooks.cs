@@ -4,7 +4,6 @@ using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
 using RelicTracker.Runner;
-using RelicTracker.Runner.Books;
 using RelicTracker.Runner.Fates;
 
 namespace RelicTracker;
@@ -25,10 +24,13 @@ public sealed partial class PluginUI
     private const uint BuyQuestionRow = 24;
     private const uint HolyShieldAtma = 7833;
     private const int UnsyncedLevelMargin = 20;
+    private const int DungeonContentType = 2;
+    private const int TrialContentType = 4;
+    private const int RaidContentType = 5;
 
     private StepAction BooksAction(uint atma, string job)
     {
-        BookLoop? loop = null;
+        ProgressLoop? loop = null;
         return new(
             RelicsStrings.RunnerZodiacBooks,
             () =>
@@ -44,8 +46,11 @@ public sealed partial class PluginUI
             () => ZodiacProgress.BooksComplete(atma),
             () => loop?.Abort(),
             null,
-            () => loop is null ? null : loop.Error ?? (loop.Manual.Count > 0 ? string.Join("\n", loop.Manual) : null));
+            () => LoopOutcome(loop));
     }
+
+    private static string? LoopOutcome(ProgressLoop? loop) =>
+        loop is null ? null : loop.Error ?? (loop.Manual.Count > 0 ? string.Join("\n", loop.Manual) : RelicsStrings.RunnerNoProgress);
 
     private static int BookProgress(uint atma)
     {
@@ -63,23 +68,9 @@ public sealed partial class PluginUI
     {
         List<StepAction> actions = [];
         List<string> manual = [];
-        // Equipping another class's weapon would drop the job, so the gearset comes first.
-        if (!string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase))
+        if (!PlanJobAndWeapon(job, atma, actions, manual))
         {
-            if (GearsetFor(job) is var gearset and >= 0)
-            {
-                actions.Add(SwitchJobAction(job, gearset));
-            }
-            else
-            {
-                manual.Add(Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job)));
-                return (actions, manual);
-            }
-        }
-
-        if (EquippedMainHand() != atma)
-        {
-            actions.Add(EquipRelicAction(atma));
+            return (actions, manual);
         }
 
         if (ZodiacProgress.CurrentBook() is not { } current)
@@ -114,7 +105,8 @@ public sealed partial class PluginUI
 
             objectivesLeft = true;
             var bit = index;
-            PlanBookDungeon(book.Dungeons[index], () => ZodiacProgress.CurrentBook()?.DungeonDone(bit) != false, actions, manual);
+            var dungeon = book.Dungeons[index];
+            PlanDuty(dungeon.Content, dungeon.Territory, dungeon.Level, DungeonContentType, () => ZodiacProgress.CurrentBook()?.DungeonDone(bit) != false, actions, manual);
         }
 
         for (var index = 0; index < book.Leves.Count; index++)
@@ -189,6 +181,28 @@ public sealed partial class PluginUI
         return (actions, manual);
     }
 
+    // Equipping another class's weapon would drop the job, so the gearset comes first.
+    private static bool PlanJobAndWeapon(string job, uint weapon, List<StepAction> actions, List<string> manual)
+    {
+        if (!string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase))
+        {
+            if (GearsetFor(job) is not (var gearset and >= 0))
+            {
+                manual.Add(Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job)));
+                return false;
+            }
+
+            actions.Add(SwitchJobAction(job, gearset));
+        }
+
+        if (EquippedMainHand() != weapon)
+        {
+            actions.Add(EquipRelicAction(weapon));
+        }
+
+        return true;
+    }
+
     private StepAction? BuyBookAction(uint atma, List<string> manual)
     {
         var paladin = atma == CurtanaAtma;
@@ -251,23 +265,27 @@ public sealed partial class PluginUI
     }
 
     // Unsynced (Regular, unrestricted party) when well over the dungeon's level; otherwise Duty Support where it exists.
-    private void PlanBookDungeon(BookDungeon dungeon, Func<bool> done, List<StepAction> actions, List<string> manual)
+    // ContentFinderCondition.ContentType: trials and raids have no Duty Support, so they only run unsynced.
+    private static bool PlanDuty(uint content, uint territory, int level, int contentType, Func<bool> done, List<StepAction> actions, List<string> manual)
     {
-        var name = SheetText<Lumina.Excel.Sheets.ContentFinderCondition>(dungeon.Content, row => row.Name);
-        var unsynced = (Svc.Objects.LocalPlayer?.Level ?? 0) >= dungeon.Level + UnsyncedLevelMargin;
-        var support = !unsynced && Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DawnContent>().Any(row => row.Content.RowId == dungeon.Content);
-        if (!AutoDutyIpc.IsReady || !AutoDutyIpc.HasPath(dungeon.Territory) || (!unsynced && !support))
+        var name = SheetText<Lumina.Excel.Sheets.ContentFinderCondition>(content, row => row.Name);
+        var unsynced = (Svc.Objects.LocalPlayer?.Level ?? 0) >= level + UnsyncedLevelMargin;
+        var support = !unsynced && contentType == DungeonContentType
+                      && Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DawnContent>().Any(row => row.Content.RowId == content);
+        var mode = !unsynced ? "Support" : contentType switch { TrialContentType => "Trial", RaidContentType => "Raid", _ => "Regular" };
+        if (!AutoDutyIpc.IsReady || !AutoDutyIpc.HasPath(territory) || (!unsynced && !support))
         {
             manual.Add(!AutoDutyIpc.IsReady ? Loc.Format(RelicsStrings.RunnerNeedsPlugin, name, "AutoDuty") : Loc.Format(RelicsStrings.ZodiacBookDungeonManual, name));
-            return;
+            return false;
         }
 
         actions.Add(new(
             Loc.Format(RelicsStrings.RunnerBookDungeon, name),
-            () => AutoDutyIpc.TryRun(dungeon.Territory, !unsynced, out var error) ? null : error,
+            () => AutoDutyIpc.TryRun(territory, mode, unsynced, out var error) ? null : error,
             AutoDutyIpc.IsRunningOurs,
             done,
             AutoDutyIpc.StopOurs));
+        return true;
     }
 
     private StepAction BookFatesAction(List<BookFate> fates, Func<bool> done)

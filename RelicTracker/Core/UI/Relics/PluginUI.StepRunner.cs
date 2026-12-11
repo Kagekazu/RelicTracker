@@ -558,29 +558,34 @@ public sealed partial class PluginUI
         }
 
         var talk = talks[^1];
+        // Nexus: soulglaze the Novus, then fill its light; the runner stops before the trade if light is short.
         if (talks.Count > 1)
         {
-            if (ZodiacProgress.Light(from) is not { } light)
+            if (ZodiacProgress.Light(from) is null)
             {
                 turnIn.Add(TalkAction(trade, talks[0], from, () => ZodiacProgress.Light(from) is not null));
-                manual.Add(Loc.Format(RelicsStrings.ZodiacLight, 0, ZodiacProgress.FullLight));
-                return;
             }
 
-            if (light < ZodiacProgress.FullLight)
+            if (ZodiacProgress.Light(from) is not >= ZodiacProgress.FullLight)
             {
-                manual.Add(Loc.Format(RelicsStrings.ZodiacLight, light, ZodiacProgress.FullLight));
-                return;
+                turnIn.Add(GrindAction(RelicsStrings.RunnerGrindLight, from, job, () => LightProgress(from),
+                    () => ZodiacProgress.Light(from) >= ZodiacProgress.FullLight, (_, _) => true));
             }
         }
 
         if (stepName == "Zeta" && ZodiacProgress.Mahatma(from) is not { Complete: true })
         {
-            manual.Add(RelicsStrings.ZodiacFinishMahatma);
-            return;
+            turnIn.Add(GrindAction(RelicsStrings.RunnerGrindMahatma, from, job, () => MahatmaProgress(from),
+                () => ZodiacProgress.Mahatma(from) is { Complete: true }, MahatmaReady(from)));
         }
 
         turnIn.Add(SwapOutWeaponAction(from, job));
+        // Jalzahn never counts an equipped relic, and a Paladin hands the shield over with the sword.
+        if (string.Equals(job, "PLD", StringComparison.OrdinalIgnoreCase))
+        {
+            turnIn.Add(UnequipOffHandAction());
+        }
+
         turnIn.Add(TalkAction(trade, talk, from, StepDone));
     }
 
@@ -597,7 +602,8 @@ public sealed partial class PluginUI
             Loc.Format(RelicsStrings.RunnerTalkTo, mainOption),
             () =>
             {
-                run = new(new GameTradeWorld(trade.Npc, trade.Territory, skipTalk: true), () => Environment.TickCount64, isMenuEntry, weaponName, expected, isDone);
+                run = new(new GameTradeWorld(trade.Npc, trade.Territory, skipTalk: true), () => Environment.TickCount64, isMenuEntry, weaponName, expected, isDone,
+                    confirmUpgrade: true);
                 run.Start();
                 return null;
             },
@@ -990,6 +996,41 @@ public sealed partial class PluginUI
         () => false,
         () => EquippedMainHand() != oldWeapon,
         () => { });
+
+    private static StepAction UnequipOffHandAction() => new(
+        RelicsStrings.RunnerUnequipShield,
+        () => UnequipOffHand() ? null : RelicsStrings.RunnerNoRoomForShield,
+        () => false,
+        () => EquippedOffHand() == 0,
+        () => { });
+
+    private static unsafe uint EquippedOffHand()
+    {
+        var manager = InventoryManager.Instance();
+        var item = manager == null ? null : manager->GetInventorySlot(InventoryType.EquippedItems, 1);
+        return item == null ? 0 : item->ItemId;
+    }
+
+    private static unsafe bool UnequipOffHand()
+    {
+        var manager = InventoryManager.Instance();
+        var armoury = manager == null ? null : manager->GetInventoryContainer(InventoryType.ArmoryOffHand);
+        if (armoury == null)
+        {
+            return false;
+        }
+
+        for (ushort index = 0; index < armoury->Size; index++)
+        {
+            var item = armoury->GetInventorySlot(index);
+            if (item != null && item->ItemId == 0)
+            {
+                return manager->MoveItemSlot(InventoryType.EquippedItems, 1, InventoryType.ArmoryOffHand, index, true) == 0;
+            }
+        }
+
+        return false;
+    }
 
     private static unsafe uint EquippedMainHand()
     {

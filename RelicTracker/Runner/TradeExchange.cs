@@ -20,6 +20,8 @@ public interface ITradeWorld
     IReadOnlyList<string>? ListEntries { get; }
     bool SelectListEntry(int index);
     void AnswerYesNo(bool yes);
+    string? UpgradeFrom { get; }
+    void ConfirmUpgrade();
 }
 
 public enum TradeFailure

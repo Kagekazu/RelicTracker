@@ -1,10 +1,9 @@
 using RelicTracker.Runner;
-using RelicTracker.Runner.Books;
 using Xunit;
 
 namespace RelicTracker.Tests;
 
-public class BookLoopTests
+public class ProgressLoopTests
 {
     private long now;
     private int progress;
@@ -21,7 +20,7 @@ public class BookLoopTests
         },
         () => { });
 
-    private void Run(BookLoop loop, int frames = 50)
+    private void Run(ProgressLoop loop, int frames = 50)
     {
         for (var i = 0; i < frames && !loop.Finished; i++)
         {
@@ -34,7 +33,7 @@ public class BookLoopTests
     public void KeepsPlanningWhileBooksProgress()
     {
         var rounds = 0;
-        var loop = new BookLoop(() => now, () => books >= 3, () => progress, () =>
+        var loop = new ProgressLoop(() => now, () => books >= 3, () => progress, () =>
         {
             rounds++;
             books++;
@@ -50,7 +49,7 @@ public class BookLoopTests
     public void StopsWithLeftoversWhenARoundMovesNothing()
     {
         var rounds = 0;
-        var loop = new BookLoop(() => now, () => false, () => progress, () =>
+        var loop = new ProgressLoop(() => now, () => false, () => progress, () =>
         {
             rounds++;
             return ([Objective(0)], ["Do the leve yourself"]);
@@ -64,7 +63,7 @@ public class BookLoopTests
     [Fact]
     public void AFailedObjectiveEndsTheLoop()
     {
-        var loop = new BookLoop(() => now, () => false, () => progress, () => ([new StepAction("dungeon", () => "refused", () => false, () => false, () => { })], []));
+        var loop = new ProgressLoop(() => now, () => false, () => progress, () => ([new StepAction("dungeon", () => "refused", () => false, () => false, () => { })], []));
         Run(loop);
         Assert.True(loop.Finished);
         Assert.Equal("refused", loop.Error);
@@ -73,7 +72,7 @@ public class BookLoopTests
     [Fact]
     public void NothingToDoFinishesAtOnce()
     {
-        var loop = new BookLoop(() => now, () => true, () => progress, () => throw new InvalidOperationException("no plan expected"));
+        var loop = new ProgressLoop(() => now, () => true, () => progress, () => throw new InvalidOperationException("no plan expected"));
         Run(loop, 1);
         Assert.True(loop.Finished);
     }

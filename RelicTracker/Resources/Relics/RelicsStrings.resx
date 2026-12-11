@@ -420,9 +420,6 @@ Lists anything it can't do for you.</value>
   <data name="RunnerTalkTo" xml:space="preserve">
     <value>{0} at the NPC</value>
   </data>
-  <data name="ZodiacFinishMahatma" xml:space="preserve">
-    <value>Finish all twelve Mahatma before the Zeta upgrade.</value>
-  </data>
   <data name="ZodiacRecreationManual" xml:space="preserve">
     <value>Recreating another Zodiac weapon is yours to do at Jalzahn: it turns your relic into materia with a 1.4% chance, and the relic is lost if it fails.</value>
   </data>
@@ -537,5 +534,26 @@ If a stage needs something only you can do, it prepares the later stages (their 
   </data>
   <data name="ZodiacBookOtherWeapon" xml:space="preserve">
     <value>You hold {0} for a different Atma weapon. Finish it with that weapon, or dispose of it at G'jusana yourself.</value>
+  </data>
+  <data name="RunnerNoProgress" xml:space="preserve">
+    <value>The last round gained nothing. Check that the right weapon is equipped and the duty gives progress, then try again.</value>
+  </data>
+  <data name="RunnerGrindLight" xml:space="preserve">
+    <value>Fill Nexus light by running duties</value>
+  </data>
+  <data name="RunnerGrindMahatma" xml:space="preserve">
+    <value>Awaken Mahatma by running duties</value>
+  </data>
+  <data name="ZodiacBuyMahatma" xml:space="preserve">
+    <value>Buy the next Mahatma from Remon in Swiftperch.</value>
+  </data>
+  <data name="ZodiacNeedPoeticsMahatma" xml:space="preserve">
+    <value>You need 50 Allagan tomestones of poetics for the next Mahatma.</value>
+  </data>
+  <data name="RunnerUnequipShield" xml:space="preserve">
+    <value>Take off the shield so it can be handed in</value>
+  </data>
+  <data name="RunnerNoRoomForShield" xml:space="preserve">
+    <value>No free Armoury Chest slot for the shield. Make room, then try again.</value>
   </data>
 </root>

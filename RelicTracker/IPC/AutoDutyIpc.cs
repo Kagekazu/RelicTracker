@@ -42,8 +42,8 @@ internal static class AutoDutyIpc
         }
     }
 
-    // Duty Support queues with NPCs; unsynced is Regular with an unrestricted party (no strangers).
-    public static bool TryRun(uint territory, bool dutySupport, out string? error)
+    // Modes are AutoDuty's DutyMode names (Support, Regular, Trial, Raid); unsynced turns on an unrestricted party (no strangers).
+    public static bool TryRun(uint territory, string mode, bool unsynced, out string? error)
     {
         error = null;
         if (!IsReady)
@@ -54,9 +54,13 @@ internal static class AutoDutyIpc
 
         try
         {
-            Dictionary<string, string> overrides = dutySupport
-                ? new() { ["Meta.DutyModeEnum"] = "Support", ["Meta.LoopTimes"] = "1", ["DutyConfig.AutoExitDuty"] = "true" }
-                : new() { ["Meta.DutyModeEnum"] = "Regular", ["Meta.Unsynced"] = "true", ["Meta.LoopTimes"] = "1", ["DutyConfig.AutoExitDuty"] = "true" };
+            Dictionary<string, string> overrides = new()
+            {
+                ["Meta.DutyModeEnum"] = mode,
+                ["Meta.Unsynced"] = unsynced ? "true" : "false",
+                ["Meta.LoopTimes"] = "1",
+                ["DutyConfig.AutoExitDuty"] = "true",
+            };
             if (_pushOverrides?.InvokeFunc(overrides) != true)
             {
                 error = IntegrationsStrings.AutoDutyDidntStart;

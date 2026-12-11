@@ -82,7 +82,9 @@ public sealed partial class PluginUI
             ImGui.Spacing();
             ImGui.TextColored(HeaderColor, GameText.Expansion(expansion));
             var isExpansion = config.SelectedExpansionId == expansion;
-            if (ImGui.Selectable(MaterialsStrings.AllRelicsInExpansion + "##all", isExpansion && config.TrackerLineFilter.Length == 0))
+            // With one line, "all relics" is that line.
+            if (scopes.Length > 1
+                && ImGui.Selectable(MaterialsStrings.AllRelicsInExpansion + "##all", isExpansion && config.TrackerLineFilter.Length == 0))
             {
                 config.SelectedExpansionId = expansion;
                 config.TrackerLineFilter = string.Empty;
@@ -91,7 +93,8 @@ public sealed partial class PluginUI
 
             foreach (var scope in scopes)
             {
-                if (ImGui.Selectable(GameText.Name(scope) + "##" + scope, isExpansion && config.TrackerLineFilter == scope))
+                var selected = isExpansion && (config.TrackerLineFilter == scope || (scopes.Length == 1 && config.TrackerLineFilter.Length == 0));
+                if (ImGui.Selectable(GameText.Name(scope) + "##" + scope, selected))
                 {
                     config.SelectedExpansionId = expansion;
                     config.TrackerLineFilter = scope;

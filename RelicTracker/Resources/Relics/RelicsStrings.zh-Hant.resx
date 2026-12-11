@@ -420,9 +420,6 @@
   <data name="RunnerTalkTo" xml:space="preserve">
     <value>在 NPC 處：{0}</value>
   </data>
-  <data name="ZodiacFinishMahatma" xml:space="preserve">
-    <value>進行 Zeta 強化前，請先完成全部 12 個 Mahatma。</value>
-  </data>
   <data name="ZodiacRecreationManual" xml:space="preserve">
     <value>在 Jalzahn 處重新製作另一把十二宮武器需由你自行完成：它會以 1.4% 的機率將你的遺物轉化為魔晶石，失敗則會失去該遺物。</value>
   </data>
@@ -537,5 +534,26 @@
   </data>
   <data name="ZodiacBookOtherWeapon" xml:space="preserve">
     <value>你持有用於另一把 Atma 武器的{0}。請用那把武器完成，或自己在 G'jusana 處丟棄。</value>
+  </data>
+  <data name="RunnerNoProgress" xml:space="preserve">
+    <value>上一輪沒有任何進展。請確認裝備了正確的武器且該任務能獲得進度，然後再試。</value>
+  </data>
+  <data name="RunnerGrindLight" xml:space="preserve">
+    <value>反覆完成任務以填滿 Nexus 之光</value>
+  </data>
+  <data name="RunnerGrindMahatma" xml:space="preserve">
+    <value>反覆完成任務以喚醒 Mahatma</value>
+  </data>
+  <data name="ZodiacBuyMahatma" xml:space="preserve">
+    <value>請向 Swiftperch 的 Remon 購買下一個 Mahatma。</value>
+  </data>
+  <data name="ZodiacNeedPoeticsMahatma" xml:space="preserve">
+    <value>下一個 Mahatma 需要 50 個亞拉戈詩學神典石。</value>
+  </data>
+  <data name="RunnerUnequipShield" xml:space="preserve">
+    <value>卸下盾牌以便繳交</value>
+  </data>
+  <data name="RunnerNoRoomForShield" xml:space="preserve">
+    <value>兵裝庫沒有放盾牌的空位。請騰出空間後再試。</value>
   </data>
 </root>

@@ -421,9 +421,6 @@ Listet auf, was es nicht für dich erledigen kann.</value>
   <data name="RunnerTalkTo" xml:space="preserve">
     <value>{0} beim NPC</value>
   </data>
-  <data name="ZodiacFinishMahatma" xml:space="preserve">
-    <value>Schließe alle zwölf Mahatma vor der Zeta-Verbesserung ab.</value>
-  </data>
   <data name="ZodiacRecreationManual" xml:space="preserve">
     <value>Eine weitere Zodiak-Waffe bei Jalzahn neu zu erschaffen, musst du selbst erledigen: Dabei wird dein Relikt mit 1,4 % Chance zu Materia, und schlägt es fehl, ist das Relikt verloren.</value>
   </data>
@@ -538,5 +535,26 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   </data>
   <data name="ZodiacBookOtherWeapon" xml:space="preserve">
     <value>Du hast {0} für eine andere Atma-Waffe. Schließe sie mit dieser Waffe ab oder gib sie selbst bei G'jusana ab.</value>
+  </data>
+  <data name="RunnerNoProgress" xml:space="preserve">
+    <value>Die letzte Runde hat nichts gebracht. Prüfe, ob die richtige Waffe ausgerüstet ist und der Inhalt Fortschritt gibt, und versuche es erneut.</value>
+  </data>
+  <data name="RunnerGrindLight" xml:space="preserve">
+    <value>Nexus-Licht durch Inhalte füllen</value>
+  </data>
+  <data name="RunnerGrindMahatma" xml:space="preserve">
+    <value>Mahatma durch Inhalte erwecken</value>
+  </data>
+  <data name="ZodiacBuyMahatma" xml:space="preserve">
+    <value>Kaufe das nächste Mahatma bei Remon in der Tölpelturm-Siedlung.</value>
+  </data>
+  <data name="ZodiacNeedPoeticsMahatma" xml:space="preserve">
+    <value>Du brauchst 50 Allagische Steine der Poesie für das nächste Mahatma.</value>
+  </data>
+  <data name="RunnerUnequipShield" xml:space="preserve">
+    <value>Schild ablegen, damit er abgegeben werden kann</value>
+  </data>
+  <data name="RunnerNoRoomForShield" xml:space="preserve">
+    <value>Kein freier Platz im Arsenal für den Schild. Schaffe Platz und versuche es erneut.</value>
   </data>
 </root>

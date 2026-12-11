@@ -421,9 +421,6 @@
   <data name="RunnerTalkTo" xml:space="preserve">
     <value>在 NPC 处：{0}</value>
   </data>
-  <data name="ZodiacFinishMahatma" xml:space="preserve">
-    <value>进行泽塔升级前，请先完成全部 12 个 Mahatma。</value>
-  </data>
   <data name="ZodiacRecreationManual" xml:space="preserve">
     <value>在 Jalzahn 处重新制作另一把黄道武器需要你自己完成：它会以 1.4% 的几率将你的遗器转化为魔晶石，失败则会失去该遗器。</value>
   </data>
@@ -538,5 +535,26 @@
   </data>
   <data name="ZodiacBookOtherWeapon" xml:space="preserve">
     <value>你持有用于另一把阿特玛武器的{0}。请用那把武器完成，或自己在 G'jusana 处丢弃。</value>
+  </data>
+  <data name="RunnerNoProgress" xml:space="preserve">
+    <value>上一轮没有任何进展。请确认装备了正确的武器且该任务能获得进度，然后再试。</value>
+  </data>
+  <data name="RunnerGrindLight" xml:space="preserve">
+    <value>反复完成任务以填满 Nexus 之光</value>
+  </data>
+  <data name="RunnerGrindMahatma" xml:space="preserve">
+    <value>反复完成任务以唤醒 Mahatma</value>
+  </data>
+  <data name="ZodiacBuyMahatma" xml:space="preserve">
+    <value>请向 Swiftperch 的 Remon 购买下一个 Mahatma。</value>
+  </data>
+  <data name="ZodiacNeedPoeticsMahatma" xml:space="preserve">
+    <value>下一个 Mahatma 需要 50 个亚拉戈诗学神典石。</value>
+  </data>
+  <data name="RunnerUnequipShield" xml:space="preserve">
+    <value>卸下盾牌以便交付</value>
+  </data>
+  <data name="RunnerNoRoomForShield" xml:space="preserve">
+    <value>兵装库没有放盾牌的空位。请腾出空间后再试。</value>
   </data>
 </root>

@@ -226,6 +226,13 @@ def main() -> int:
         if any(not kill.get("territories") for kill in book.get("kills", [])):
             fail(errors, f"zodiac_books: book {note} has a kill target without a zone")
 
+    grind = load_json(DATA / "zodiac_grind.json")
+    if not grind.get("duties") or any(not duty.get("content") or not duty.get("territory") for duty in grind["duties"]):
+        fail(errors, "zodiac_grind: needs duties with content and territory")
+    shop = grind.get("mahatma", {})
+    if not shop.get("npc") or not shop.get("territory") or not shop.get("customTalk") or not str(shop.get("script", "")).startswith("custom/"):
+        fail(errors, "zodiac_grind: the Mahatma shop needs npc, territory, customTalk and script")
+
     line_files = (("relic_lines", relic_lines), ("ultimate_weapons", ultimates))
     for label, index, line in [(name, i, item) for name, lines in line_files for i, item in enumerate(lines)]:
         expansion = line.get("expansion")

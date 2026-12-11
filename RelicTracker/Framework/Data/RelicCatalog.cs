@@ -235,6 +235,23 @@ public sealed record ZodiacBook(
     [property: JsonPropertyName("fates")] List<BookFate> Fates,
     [property: JsonPropertyName("leves")] List<BookLeve> Leves);
 
+public sealed record GrindDuty(
+    [property: JsonPropertyName("content")] uint Content,
+    [property: JsonPropertyName("territory")] uint Territory,
+    [property: JsonPropertyName("level")] int Level,
+    [property: JsonPropertyName("contentType")] int ContentType);
+
+public sealed record MahatmaShop(
+    [property: JsonPropertyName("npc")] uint Npc,
+    [property: JsonPropertyName("territory")] uint Territory,
+    [property: JsonPropertyName("customTalk")] uint CustomTalk,
+    [property: JsonPropertyName("script")] string Script);
+
+// Nexus light / Zeta Mahatma: the duties that fill them, and Remon who sells Mahatma.
+public sealed record ZodiacGrind(
+    [property: JsonPropertyName("duties")] List<GrindDuty> Duties,
+    [property: JsonPropertyName("mahatma")] MahatmaShop Mahatma);
+
 public sealed record FateFarming(
     [property: JsonPropertyName("steps")] Dictionary<string, Dictionary<string, FarmStep>> Steps,
     [property: JsonPropertyName("items")] Dictionary<uint, FarmItem> Items,
@@ -256,6 +273,8 @@ public sealed class RelicCatalog
     public FateFarming? Farming { get; private set; }
 
     public Dictionary<uint, ZodiacBook> Books { get; private set; } = [];
+
+    public ZodiacGrind? Grind { get; private set; }
 
     public IReadOnlyList<RelicLine> Lines { get; private set; } = [];
 
@@ -295,6 +314,7 @@ public sealed class RelicCatalog
                      ?? new(StringComparer.Ordinal);
         Farming = BundledData.ReadJson<FateFarming>("fate_farming.json", JsonOptions);
         Books = BundledData.ReadJson<Dictionary<uint, ZodiacBook>>("zodiac_books.json", JsonOptions) ?? [];
+        Grind = BundledData.ReadJson<ZodiacGrind>("zodiac_grind.json", JsonOptions);
         UltimateLines = BundledData.ReadJson<List<RelicLine>>("ultimate_weapons.json", JsonOptions) ?? [];
         ArmorLines = BundledData.ReadJson<List<ArmorLine>>("relic_armor.json", JsonOptions) ?? [];
         if (ArmorLines.Count > 0)

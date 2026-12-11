@@ -62,10 +62,43 @@ public sealed partial class PluginUI
                 ImGui.SetTooltip(SetupStrings.PhyseosTooltip);
             }
 
+            DrawGrindDutySelector();
             DrawClearManualMarks();
             EndPanel();
         }
     }
+
+    private void DrawGrindDutySelector()
+    {
+        if (catalog.Grind is not { Duties.Count: > 0 } grind)
+        {
+            return;
+        }
+
+        var current = grind.Duties.FirstOrDefault(duty => duty.Content == config.ZodiacGrindContent) ?? grind.Duties[0];
+        ImGui.SetNextItemWidth(ImGui.GetFontSize() * 13);
+        using (var combo = ImRaii.Combo(SetupStrings.ZodiacGrindDuty + "##grind_duty", DutyName(current.Content)))
+        {
+            if (combo)
+            {
+                foreach (var duty in grind.Duties)
+                {
+                    if (ImGui.Selectable(DutyName(duty.Content) + "##" + duty.Content, duty == current))
+                    {
+                        config.ZodiacGrindContent = duty.Content;
+                        config.OnSettingChanged();
+                    }
+                }
+            }
+        }
+
+        if (ImGui.IsItemHovered())
+        {
+            ImGui.SetTooltip(SetupStrings.ZodiacGrindDutyTooltip);
+        }
+    }
+
+    private static string DutyName(uint content) => SheetText<Lumina.Excel.Sheets.ContentFinderCondition>(content, row => row.Name);
 
     private void DrawLanguageSelector()
     {

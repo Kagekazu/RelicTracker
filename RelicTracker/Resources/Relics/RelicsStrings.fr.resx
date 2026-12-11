@@ -425,9 +425,6 @@ Liste ce qu'il ne peut pas faire pour vous.</value>
   <data name="RunnerTalkTo" xml:space="preserve">
     <value>{0} auprès du PNJ</value>
   </data>
-  <data name="ZodiacFinishMahatma" xml:space="preserve">
-    <value>Terminez les douze Mahatma avant l'amélioration zêta.</value>
-  </data>
   <data name="ZodiacRecreationManual" xml:space="preserve">
     <value>Recréer une autre arme du zodiaque auprès de Jalzahn est à faire vous-même : votre relique devient une matéria avec 1,4 % de chances, et la relique est perdue en cas d'échec.</value>
   </data>
@@ -542,5 +539,26 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   </data>
   <data name="ZodiacBookOtherWeapon" xml:space="preserve">
     <value>Vous avez {0} pour une autre arme âtma. Terminez-le avec cette arme, ou jetez-le vous-même auprès de G'jusana.</value>
+  </data>
+  <data name="RunnerNoProgress" xml:space="preserve">
+    <value>Le dernier tour n'a rien donné. Vérifiez que la bonne arme est équipée et que la mission fait progresser, puis réessayez.</value>
+  </data>
+  <data name="RunnerGrindLight" xml:space="preserve">
+    <value>Remplir la lumière de Nexus en faisant des missions</value>
+  </data>
+  <data name="RunnerGrindMahatma" xml:space="preserve">
+    <value>Éveiller les Mahatma en faisant des missions</value>
+  </data>
+  <data name="ZodiacBuyMahatma" xml:space="preserve">
+    <value>Achetez le Mahatma suivant auprès de Remon au Martinet.</value>
+  </data>
+  <data name="ZodiacNeedPoeticsMahatma" xml:space="preserve">
+    <value>Il vous faut 50 mémoquartz allagois poétiques pour le Mahatma suivant.</value>
+  </data>
+  <data name="RunnerUnequipShield" xml:space="preserve">
+    <value>Retirer le bouclier pour pouvoir le remettre</value>
+  </data>
+  <data name="RunnerNoRoomForShield" xml:space="preserve">
+    <value>Pas d'emplacement libre dans l'arsenal pour le bouclier. Libérez de la place, puis réessayez.</value>
   </data>
 </root>

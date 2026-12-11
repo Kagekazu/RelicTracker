@@ -48,4 +48,12 @@ public class BundledDataTests
         Assert.All(books.Values, book => Assert.Equal((10, 3, 3, 3), (book.Kills.Count, book.Dungeons.Count, book.Fates.Count, book.Leves.Count)));
         Assert.Equal(2001298u, books[1].EventItem);
     }
+
+    [Fact]
+    public void GrindLoadsIntoItsRecord()
+    {
+        var grind = Load<ZodiacGrind>("zodiac_grind.json");
+        Assert.Equal(5u, grind.Duties[0].Content);
+        Assert.Equal(1011791u, grind.Mahatma.Npc);
+    }
 }

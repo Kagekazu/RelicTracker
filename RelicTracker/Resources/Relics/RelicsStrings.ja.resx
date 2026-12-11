@@ -425,9 +425,6 @@
   <data name="RunnerTalkTo" xml:space="preserve">
     <value>NPCのところで{0}</value>
   </data>
-  <data name="ZodiacFinishMahatma" xml:space="preserve">
-    <value>ゼータへの強化の前に、マハトマ12個をすべて完了してください。</value>
-  </data>
   <data name="ZodiacRecreationManual" xml:space="preserve">
     <value>別のゾディアックウェポンの再生成は、ジャルザーンで自分で行ってください。1.4%の確率でレリックがマテリアに変わり、失敗するとレリックは失われます。</value>
   </data>
@@ -542,5 +539,26 @@
   </data>
   <data name="ZodiacBookOtherWeapon" xml:space="preserve">
     <value>別のアートマ武器用の{0}を所持しています。その武器で達成するか、グ・ジュサナで自分で破棄してください。</value>
+  </data>
+  <data name="RunnerNoProgress" xml:space="preserve">
+    <value>前回の周回で進行がありませんでした。正しい武器を装備しているか、そのコンテンツで進行するかを確認して、もう一度お試しください。</value>
+  </data>
+  <data name="RunnerGrindLight" xml:space="preserve">
+    <value>コンテンツを周回してネクサスの光を貯める</value>
+  </data>
+  <data name="RunnerGrindMahatma" xml:space="preserve">
+    <value>コンテンツを周回してマハトマを覚醒させる</value>
+  </data>
+  <data name="ZodiacBuyMahatma" xml:space="preserve">
+    <value>スウィフトパーチ入植地のレモンから次のマハトマを購入してください。</value>
+  </data>
+  <data name="ZodiacNeedPoeticsMahatma" xml:space="preserve">
+    <value>次のマハトマにはアラガントームストーン:詩学が50必要です。</value>
+  </data>
+  <data name="RunnerUnequipShield" xml:space="preserve">
+    <value>盾を外して納品できるようにする</value>
+  </data>
+  <data name="RunnerNoRoomForShield" xml:space="preserve">
+    <value>アーマリーチェストに盾を入れる空きがありません。空きを作ってからもう一度お試しください。</value>
   </data>
 </root>

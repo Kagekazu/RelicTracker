@@ -106,6 +106,13 @@ public class OccultFarmTests
         public void ConfirmDialog() { }
         public void CancelDialog() { }
         public void CloseShop() { }
+        public string? UpgradeFrom { get; set; }
+        public int Upgrades;
+        public void ConfirmUpgrade()
+        {
+            Upgrades++;
+            UpgradeFrom = null;
+        }
         public void StopTravel() { }
         public void AnswerYesNo(bool yes) { }
     }

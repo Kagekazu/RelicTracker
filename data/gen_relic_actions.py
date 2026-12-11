@@ -29,6 +29,7 @@ OUT = ROOT / "extracted" / "relic_actions.json"
 TRADES_OUT = ROOT / "extracted" / "relic_trades.json"
 FATES_OUT = ROOT / "extracted" / "fate_farming.json"
 BOOKS_OUT = ROOT / "extracted" / "zodiac_books.json"
+GRIND_OUT = ROOT / "extracted" / "zodiac_grind.json"
 QUEST_ROW_BASE = 65536
 MAIN_SCENARIO_SECTIONS = {0, 1}
 # Lines whose quest matches were checked by hand; Zodiac also matches unrelated quests that show a relic.
@@ -444,6 +445,27 @@ def build_books():
     return books
 
 
+# Nexus light / Zeta Mahatma: duties that fill them fast (step notes), Aurum Vale first as the default.
+GRIND_CONTENT = [5, 1, 110, 63, 67]
+REMON = 1011791
+MAHATMA_TALK = 721147
+
+
+def build_grind():
+    cfc_header, cfcs = load_sheet(SHEETS, "ContentFinderCondition")
+    cfcs = {row[0]: dict(zip(cfc_header, row)) for row in cfcs}
+    duties = []
+    for content in GRIND_CONTENT:
+        cfc = cfcs[str(content)]
+        duties.append({"content": content, "territory": int(cfc["TerritoryType"]), "level": int(cfc["ClassJobLevelRequired"]),
+                       "contentType": int(cfc["ContentType"])})
+    talks = custom_talks()
+    if MAHATMA_TALK not in npc_events(REMON):
+        raise SystemExit(f"Remon {REMON} has no CustomTalk {MAHATMA_TALK}")
+    return {"duties": duties,
+            "mahatma": {"npc": REMON, "territory": npc_territory(REMON), "customTalk": MAHATMA_TALK, "script": script_path(talks[MAHATMA_TALK])}}
+
+
 def custom_talks():
     header, rows = load_sheet(SHEETS, "CustomTalk")
     name = header.index("Name")
@@ -513,6 +535,7 @@ def main():
     lines = {line["collectType"]: line for line in json.loads(LINES.read_text(encoding="utf-8"))}
     FATES_OUT.write_text(json.dumps(build_fates(lines), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     BOOKS_OUT.write_text(json.dumps(build_books(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    GRIND_OUT.write_text(json.dumps(build_grind(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     trades = build_trades()
     TRADES_OUT.write_text(json.dumps(trades, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     result = build()

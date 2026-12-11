@@ -148,6 +148,22 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
         return false;
     }
 
+    // RelicSphereUpgrade (Novus and Zeta trades at Jalzahn): AtkValues[2] = the weapon handed in, [50] = ready,
+    // callback 0 = confirm, anything else cancels the trade (IDA 0x141357CC0, 0x140CAB1E0).
+    public string? UpgradeFrom => UpgradeWindow() is var window && window != null ? window->AtkValues[2].GetValueAsString() : null;
+
+    public void ConfirmUpgrade()
+    {
+        if (UpgradeWindow() is var window && window != null)
+        {
+            Callback.Fire(window, true, 0);
+        }
+    }
+
+    private static AtkUnitBase* UpgradeWindow() =>
+        GenericHelpers.TryGetAddonByName<AtkUnitBase>("RelicSphereUpgrade", out var window) && GenericHelpers.IsAddonReady(window)
+        && window->AtkValuesCount > 50 && window->AtkValues[50].Int != 0 ? window : null;
+
     public void AnswerYesNo(bool yes)
     {
         if (GenericHelpers.TryGetAddonByName<AddonSelectYesno>("SelectYesno", out var addon) && GenericHelpers.IsAddonReady(&addon->AtkUnitBase))

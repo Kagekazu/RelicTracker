@@ -58,6 +58,9 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool HidePhyseosRelics { get; set; }
 
+    // ContentFinderCondition the Zodiac light / Mahatma grind runs; 0 = the first bundled duty (Aurum Vale).
+    public uint ZodiacGrindContent { get; set; }
+
     // Empty follows Dalamud's language.
     public string Language { get; set; } = string.Empty;
 

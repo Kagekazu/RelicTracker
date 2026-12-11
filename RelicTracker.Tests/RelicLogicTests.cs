@@ -149,4 +149,15 @@ public class RelicLogicTests
 
     private static RelicOwnership Owning(params string[] stepKeys) =>
         new(FfxivCollectSnapshot.Empty, inventoryDone: new HashSet<string>(stepKeys, StringComparer.Ordinal));
+
+    [Theory]
+    [InlineData(null, true)]
+    [InlineData(0, false)]
+    [InlineData(79, false)]
+    [InlineData(80, true)]
+    [InlineData(500, false)]
+    [InlineData(580, true)]
+    [InlineData(5580, false)]
+    public void NextMahatmaFollowsRemonsRule(int? value, bool needed) =>
+        Assert.Equal(needed, ZodiacProgress.NeedsMahatma(value));
 }

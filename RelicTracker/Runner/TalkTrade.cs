@@ -9,7 +9,8 @@ public sealed class TalkTrade(
     Func<string, bool> isMenuEntry,
     string weaponName,
     Func<string, bool>? isExpectedQuestion,
-    Func<bool> received)
+    Func<bool> received,
+    bool confirmUpgrade = false)
 {
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long StepTimeoutMs = 15_000;
@@ -28,6 +29,7 @@ public sealed class TalkTrade(
     private bool answered;
     private readonly HashSet<string> pickedMenus = [];
     private bool pickedWeapon;
+    private int upgradesConfirmed;
 
     public bool Finished => phase == Phase.Done;
 
@@ -106,6 +108,20 @@ public sealed class TalkTrade(
         {
             Release();
             Next(Phase.Done);
+            return;
+        }
+
+        // Novus and Zeta show the new weapon's stats instead of a yes/no. The first window names our weapon;
+        // a Paladin's second one is the shield's.
+        if (confirmUpgrade && pickedWeapon && world.UpgradeFrom is { } from
+            && (upgradesConfirmed > 0 || from.Contains(weaponName, StringComparison.OrdinalIgnoreCase)))
+        {
+            if (Due())
+            {
+                world.ConfirmUpgrade();
+                upgradesConfirmed++;
+            }
+
             return;
         }
 

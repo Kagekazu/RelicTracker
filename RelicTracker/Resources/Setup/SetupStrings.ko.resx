@@ -189,4 +189,10 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
     <value>'이 단계 실행'이 이것으로 조디악 책 던전을 공략합니다(레벨 동기화 해제 또는 Duty Support).</value>
   </data>
+  <data name="ZodiacGrindDuty" xml:space="preserve">
+    <value>빛 / Mahatma 임무</value>
+  </data>
+  <data name="ZodiacGrindDutyTooltip" xml:space="preserve">
+    <value>'이 단계 실행'이 이 임무를 반복해 Nexus 빛을 채우고 Mahatma를 각성합니다. 20레벨 이상 높으면 레벨 동기화 해제, 아니면 Duty Support로 진행합니다.</value>
+  </data>
 </root>
