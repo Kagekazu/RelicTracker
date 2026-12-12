@@ -145,7 +145,7 @@
     <value>進入 Occult Crescent 並刷 Demiatma、Crystal Paste 與 Phantom Dispeller。</value>
   </data>
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
-    <value>完成黃道書的迷宮（解除限制或劇情輔助器）。</value>
+    <value>完成黃道書的迷宮，並在步驟需要更多神典石時用劇情輔助器刷取。</value>
   </data>
   <data name="ZodiacGrindDuty" xml:space="preserve">
     <value>光/Mahatma 任務</value>
@@ -197,5 +197,17 @@
   </data>
   <data name="HelperGroupCombatDuties" xml:space="preserve">
     <value>戰鬥與任務</value>
+  </data>
+  <data name="FarmTomestones" xml:space="preserve">
+    <value>神典石不足時自動刷取</value>
+  </data>
+  <data name="FarmTomestonesTooltip" xml:space="preserve">
+    <value>當步驟所需的神典石不足時，「執行此步驟」會用你裝備最好的職業，透過 AutoDuty 和劇情輔助器反覆完成任務，直到能買下缺少的物品。可能需要很多次；「停止」隨時可用。</value>
+  </data>
+  <data name="BestDutyYouCanEnter" xml:space="preserve">
+    <value>可進入的最佳任務</value>
+  </data>
+  <data name="DutyTomestonesPerRun" xml:space="preserve">
+    <value>{0}（每次 {1:N0}）</value>
   </data>
 </root>

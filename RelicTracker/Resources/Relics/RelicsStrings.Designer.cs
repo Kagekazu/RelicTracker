@@ -585,6 +585,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerBuyAfterFarming {
+            get {
+                return ResourceManager.GetString("RunnerBuyAfterFarming", resourceCulture);
+            }
+        }
+
         internal static string RunnerCatchCollectable {
             get {
                 return ResourceManager.GetString("RunnerCatchCollectable", resourceCulture);
@@ -642,6 +648,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerFarmOccult {
             get {
                 return ResourceManager.GetString("RunnerFarmOccult", resourceCulture);
+            }
+        }
+
+        internal static string RunnerFarmTomestones {
+            get {
+                return ResourceManager.GetString("RunnerFarmTomestones", resourceCulture);
             }
         }
 
@@ -720,6 +732,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerNeedsPlugin {
             get {
                 return ResourceManager.GetString("RunnerNeedsPlugin", resourceCulture);
+            }
+        }
+
+        internal static string RunnerNeedTomestones {
+            get {
+                return ResourceManager.GetString("RunnerNeedTomestones", resourceCulture);
             }
         }
 
@@ -840,6 +858,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerTalkTo {
             get {
                 return ResourceManager.GetString("RunnerTalkTo", resourceCulture);
+            }
+        }
+
+        internal static string RunnerTomestoneStatus {
+            get {
+                return ResourceManager.GetString("RunnerTomestoneStatus", resourceCulture);
             }
         }
 
@@ -1032,6 +1056,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string TipOnceLucisToolIsDoneSalvagerSellsOtherCategoryLucisToolsForGilEach {
             get {
                 return ResourceManager.GetString("TipOnceLucisToolIsDoneSalvagerSellsOtherCategoryLucisToolsForGilEach", resourceCulture);
+            }
+        }
+
+        internal static string TomestoneRunEndedEarly {
+            get {
+                return ResourceManager.GetString("TomestoneRunEndedEarly", resourceCulture);
             }
         }
 

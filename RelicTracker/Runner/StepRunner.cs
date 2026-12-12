@@ -7,7 +7,8 @@ public sealed record StepAction(
     Func<bool> IsDone,
     Action Cancel,
     Action? Finished = null,
-    Func<string?>? WhyUnfinished = null);
+    Func<string?>? WhyUnfinished = null,
+    Func<string?>? Status = null);
 
 public sealed class StepRunner(Func<long> clockMs)
 {
@@ -28,6 +29,8 @@ public sealed class StepRunner(Func<long> clockMs)
     public bool IsRunning => current is not null || queue.Count > 0;
 
     public string? CurrentLabel => current?.Label;
+
+    public string? CurrentStatus => current?.Status?.Invoke();
 
     public string? FailedAction { get; private set; }
 

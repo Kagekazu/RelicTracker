@@ -252,6 +252,22 @@ public sealed record ZodiacGrind(
     [property: JsonPropertyName("duties")] List<GrindDuty> Duties,
     [property: JsonPropertyName("mahatma")] MahatmaShop Mahatma);
 
+public sealed record TomestonePrice(
+    [property: JsonPropertyName("tomestone")] uint Tomestone,
+    [property: JsonPropertyName("cost")] uint Cost);
+
+public sealed record TomestoneDuty(
+    [property: JsonPropertyName("content")] uint Content,
+    [property: JsonPropertyName("territory")] uint Territory,
+    [property: JsonPropertyName("level")] int Level,
+    [property: JsonPropertyName("itemLevel")] int ItemLevel,
+    [property: JsonPropertyName("reward")] uint Reward);
+
+public sealed record TomestoneFarming(
+    [property: JsonPropertyName("items")] Dictionary<uint, uint> Items,
+    [property: JsonPropertyName("prices")] Dictionary<uint, TomestonePrice> Prices,
+    [property: JsonPropertyName("duties")] Dictionary<uint, List<TomestoneDuty>> Duties);
+
 public sealed record ComponentSource(
     [property: JsonPropertyName("collectable")] uint Collectable,
     [property: JsonPropertyName("minCollectability")] int MinCollectability,
@@ -318,6 +334,8 @@ public sealed class RelicCatalog
 
     public ZodiacGrind? Grind { get; private set; }
 
+    public TomestoneFarming? Tomestones { get; private set; }
+
     public Dictionary<string, CollectableExchange> Exchanges { get; private set; } = [];
 
     public IReadOnlyList<RelicLine> Lines { get; private set; } = [];
@@ -359,6 +377,7 @@ public sealed class RelicCatalog
         Farming = BundledData.ReadJson<FateFarming>("fate_farming.json", JsonOptions);
         Books = BundledData.ReadJson<Dictionary<uint, ZodiacBook>>("zodiac_books.json", JsonOptions) ?? [];
         Grind = BundledData.ReadJson<ZodiacGrind>("zodiac_grind.json", JsonOptions);
+        Tomestones = BundledData.ReadJson<TomestoneFarming>("tomestone_farming.json", JsonOptions);
         Exchanges = BundledData.ReadJson<Dictionary<string, CollectableExchange>>("collectable_exchanges.json", JsonOptions) ?? [];
         UltimateLines = BundledData.ReadJson<List<RelicLine>>("ultimate_weapons.json", JsonOptions) ?? [];
         ArmorLines = BundledData.ReadJson<List<ArmorLine>>("relic_armor.json", JsonOptions) ?? [];

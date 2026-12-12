@@ -174,7 +174,7 @@
     <value>进入蜃景幻界新月岛并刷 Demiatma、Crystal Paste 和 Phantom Dispeller。</value>
   </data>
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
-    <value>完成黄道之书的迷宫（解除限制或剧情辅助器）。</value>
+    <value>完成黄道之书的迷宫，并在步骤需要更多神典石时用剧情辅助器刷取。</value>
   </data>
   <data name="ZodiacGrindDuty" xml:space="preserve">
     <value>光/Mahatma 任务</value>
@@ -226,5 +226,17 @@
   </data>
   <data name="HelperGroupCombatDuties" xml:space="preserve">
     <value>战斗与任务</value>
+  </data>
+  <data name="FarmTomestones" xml:space="preserve">
+    <value>神典石不足时自动刷取</value>
+  </data>
+  <data name="FarmTomestonesTooltip" xml:space="preserve">
+    <value>当步骤所需的神典石不足时，“执行此步骤”会用你装备最好的职业，通过 AutoDuty 和剧情辅助器反复完成任务，直到能买下缺少的物品。可能需要很多次；“停止”随时可用。</value>
+  </data>
+  <data name="BestDutyYouCanEnter" xml:space="preserve">
+    <value>可进入的最佳任务</value>
+  </data>
+  <data name="DutyTomestonesPerRun" xml:space="preserve">
+    <value>{0}（每次 {1:N0}）</value>
   </data>
 </root>

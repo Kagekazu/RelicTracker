@@ -32,6 +32,7 @@ public sealed partial class PluginUI
             }
 
             DrawGrindDutySelector();
+            DrawTomestoneSettings();
             DrawClearManualMarks();
             EndPanel();
         }
@@ -64,6 +65,52 @@ public sealed partial class PluginUI
         if (ImGui.IsItemHovered())
         {
             ImGui.SetTooltip(SetupStrings.ZodiacGrindDutyTooltip);
+        }
+    }
+
+    private void DrawTomestoneSettings()
+    {
+        var farm = config.FarmTomestones;
+        if (ImGui.Checkbox(SetupStrings.FarmTomestones + "##farm_tomestones", ref farm))
+        {
+            config.FarmTomestones = farm;
+            config.OnSettingChanged();
+        }
+
+        if (ImGui.IsItemHovered())
+        {
+            ImGui.SetTooltip(SetupStrings.FarmTomestonesTooltip);
+        }
+
+        if (!farm || catalog.Tomestones is not { } farming)
+        {
+            return;
+        }
+
+        foreach (var (tomestone, duties) in farming.Duties)
+        {
+            var chosen = duties.FirstOrDefault(duty => duty.Content == config.TomestoneDuties.GetValueOrDefault(tomestone));
+            ImGui.SetNextItemWidth(ImGui.GetFontSize() * 13);
+            using var combo = ImRaii.Combo(TomestoneName(tomestone) + "##tomestone_duty" + tomestone, chosen is null ? SetupStrings.BestDutyYouCanEnter : DutyName(chosen.Content));
+            if (!combo)
+            {
+                continue;
+            }
+
+            if (ImGui.Selectable(SetupStrings.BestDutyYouCanEnter, chosen is null))
+            {
+                config.TomestoneDuties.Remove(tomestone);
+                config.OnSettingChanged();
+            }
+
+            foreach (var duty in duties)
+            {
+                if (ImGui.Selectable(Loc.Format(SetupStrings.DutyTomestonesPerRun, DutyName(duty.Content), duty.Reward) + "##" + duty.Content, duty == chosen))
+                {
+                    config.TomestoneDuties[tomestone] = duty.Content;
+                    config.OnSettingChanged();
+                }
+            }
         }
     }
 

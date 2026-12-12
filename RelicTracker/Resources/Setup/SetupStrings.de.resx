@@ -145,7 +145,7 @@
     <value>Betritt Kreszentia und farmt Demi-Atma, Kristallpaste und Entphantomisierer.</value>
   </data>
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
-    <value>Absolviert die Dungeons der Zodiak-Tafeln (ohne Stufensynchronisation oder mit Inhaltshelfern).</value>
+    <value>Absolviert die Dungeons der Zodiak-Tafeln und farmt Allagische Steine mit Inhaltshelfern, wenn ein Schritt mehr braucht.</value>
   </data>
   <data name="ZodiacGrindDuty" xml:space="preserve">
     <value>Zodiak-Licht / Mahatma: Inhalt</value>
@@ -197,5 +197,17 @@
   </data>
   <data name="HelperGroupCombatDuties" xml:space="preserve">
     <value>Kampf und Inhalte</value>
+  </data>
+  <data name="FarmTomestones" xml:space="preserve">
+    <value>Fehlende Allagische Steine farmen</value>
+  </data>
+  <data name="FarmTomestonesTooltip" xml:space="preserve">
+    <value>Wenn ein Relikt-Schritt mehr Allagische Steine braucht, als du hast, absolviert „Diesen Schritt erledigen“ mit AutoDuty und Inhaltshelfern einen Inhalt auf deinem am besten ausgerüsteten Job, bis du das Fehlende kaufen kannst. Das kann viele Durchläufe dauern; „Stopp“ funktioniert jederzeit.</value>
+  </data>
+  <data name="BestDutyYouCanEnter" xml:space="preserve">
+    <value>Bester Inhalt, den du betreten kannst</value>
+  </data>
+  <data name="DutyTomestonesPerRun" xml:space="preserve">
+    <value>{0} ({1:N0} pro Durchlauf)</value>
   </data>
 </root>

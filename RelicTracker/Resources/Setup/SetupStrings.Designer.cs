@@ -57,6 +57,12 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string BestDutyYouCanEnter {
+            get {
+                return ResourceManager.GetString("BestDutyYouCanEnter", resourceCulture);
+            }
+        }
+
         internal static string BocchiFarmsOccultCrescent {
             get {
                 return ResourceManager.GetString("BocchiFarmsOccultCrescent", resourceCulture);
@@ -111,6 +117,12 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string DutyTomestonesPerRun {
+            get {
+                return ResourceManager.GetString("DutyTomestonesPerRun", resourceCulture);
+            }
+        }
+
         internal static string EnablePluginInXlplugins {
             get {
                 return ResourceManager.GetString("EnablePluginInXlplugins", resourceCulture);
@@ -120,6 +132,18 @@ namespace RelicTracker.Resources.Setup {
         internal static string EveryRelic {
             get {
                 return ResourceManager.GetString("EveryRelic", resourceCulture);
+            }
+        }
+
+        internal static string FarmTomestones {
+            get {
+                return ResourceManager.GetString("FarmTomestones", resourceCulture);
+            }
+        }
+
+        internal static string FarmTomestonesTooltip {
+            get {
+                return ResourceManager.GetString("FarmTomestonesTooltip", resourceCulture);
             }
         }
 

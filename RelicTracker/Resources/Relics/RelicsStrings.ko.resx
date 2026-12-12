@@ -640,4 +640,19 @@
   <data name="CraftNeedsFirst" xml:space="preserve">
     <value>이 제작에 먼저 필요한 것: {0}</value>
   </data>
+  <data name="RunnerFarmTomestones" xml:space="preserve">
+    <value>석판을 위해 {0} 공략</value>
+  </data>
+  <data name="RunnerBuyAfterFarming" xml:space="preserve">
+    <value>{0} (먼저 {2} 약 {1:N0}회)</value>
+  </data>
+  <data name="RunnerTomestoneStatus" xml:space="preserve">
+    <value>{0}: {1:N0}/{2:N0}, {4} 약 {3:N0}회 남음</value>
+  </data>
+  <data name="RunnerNeedTomestones" xml:space="preserve">
+    <value>{2} 구매에 {1} {0:N0}개가 더 필요합니다</value>
+  </data>
+  <data name="TomestoneRunEndedEarly" xml:space="preserve">
+    <value>{0}이(가) 중간에 끝났거나 석판을 받지 못했습니다. AutoDuty가 멈춘 이유를 확인한 뒤 다시 시도하세요.</value>
+  </data>
 </root>

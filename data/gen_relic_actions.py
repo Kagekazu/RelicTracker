@@ -30,6 +30,7 @@ TRADES_OUT = ROOT / "extracted" / "relic_trades.json"
 FATES_OUT = ROOT / "extracted" / "fate_farming.json"
 BOOKS_OUT = ROOT / "extracted" / "zodiac_books.json"
 GRIND_OUT = ROOT / "extracted" / "zodiac_grind.json"
+TOMESTONES_OUT = ROOT / "extracted" / "tomestone_farming.json"
 EXCHANGES_OUT = ROOT / "extracted" / "collectable_exchanges.json"
 QUEST_ROW_BASE = 65536
 MAIN_SCENARIO_SECTIONS = {0, 1}
@@ -482,6 +483,66 @@ def build_grind():
             "mahatma": {"npc": REMON, "territory": npc_territory(REMON), "customTalk": MAHATMA_TALK, "script": script_path(talks[MAHATMA_TALK])}}
 
 
+# InstanceContent's reward columns A, B and C are tomestones 1, 2 and 3 (Duty Support window, IDA 0x140D7EC70).
+TOMESTONE_REWARDS = {1: "A", 2: "B", 3: "C"}
+
+
+def build_tomestones():
+    """What each relic material bought with tomestones costs, and the Duty Support duties that pay each tomestone, best first."""
+    material_rows = json.loads((ROOT / "extracted" / "tool_extra_materials.json").read_text(encoding="utf-8"))
+    wanted = {item for rows in material_rows.values() for row in rows if row.get("obtainVia") == "Tomestones" for item in row["materialIds"]}
+    header, rows = load_sheet(SHEETS, "SpecialShop")
+    columns = {name: index for index, name in enumerate(header)}
+    offers = {}
+    for row in rows:
+        for slot in range(60):
+            if f"Item[{slot}].Item[0]" not in columns:
+                break
+            item = int(row[columns[f"Item[{slot}].Item[0]"]] or 0)
+            if item not in wanted or row[columns[f"Item[{slot}].CostType[0]"]] != "2" or int(row[columns[f"Item[{slot}].ItemCost[1]"]] or 0):
+                continue
+            if int(row[columns[f"Item[{slot}].ReceiveCount[0]"]]) != 1:
+                raise SystemExit(f"SpecialShop {row[0]} sells item {item} in bundles")
+            offers.setdefault(item, set()).add(
+                (int(row[columns[f"Item[{slot}].ItemCost[0]"]]), int(row[columns[f"Item[{slot}].CurrencyCost[0]"]])))
+    for item in sorted(wanted):
+        if len(offers.get(item, ())) != 1:
+            raise SystemExit(f"Item {item} has {len(offers.get(item, ()))} tomestone prices")
+    prices = {item: next(iter(offers[item])) for item in sorted(wanted)}
+
+    header, rows = load_sheet(SHEETS, "TomestonesItem")
+    items = {}
+    for row in rows:
+        items.setdefault(int(row[header.index("Tomestones")] or 0), []).append(int(row[header.index("Item")]))
+    used = sorted({tomestone for tomestone, _ in prices.values()})
+    if any(len(items.get(tomestone, [])) != 1 for tomestone in used):
+        raise SystemExit(f"Tomestones {used} don't each have one item")
+
+    header, rows = load_sheet(SHEETS, "DawnContent")
+    support = {row[header.index("Content")] for row in rows} - {"0"}
+    header, rows = load_sheet(SHEETS, "ContentFinderCondition")
+    cfcs = {row[0]: dict(zip(header, row)) for row in rows}
+    header, rows = load_sheet(SHEETS, "InstanceContent")
+    instances = {row[0]: dict(zip(header, row)) for row in rows}
+    duties = {tomestone: [] for tomestone in used}
+    for content in sorted(support, key=int):
+        cfc = cfcs[content]
+        # Old copies of a duty point at the same ContentFinderCondition with other rewards, so follow its own link.
+        instance = instances[cfc["Content"]]
+        if cfc["ContentLinkType"] != "1" or instance["ContentFinderCondition"] != content:
+            raise SystemExit(f"Duty Support content {content} has no InstanceContent of its own")
+        for tomestone, found in duties.items():
+            column = TOMESTONE_REWARDS[tomestone]
+            reward = int(instance[f"FinalBossCurrency{column}"]) + sum(int(instance[f"BossCurrency{column}[{boss}]"]) for boss in range(5))
+            if reward:
+                found.append({"content": int(content), "territory": int(cfc["TerritoryType"]), "level": int(cfc["ClassJobLevelRequired"]),
+                              "itemLevel": int(cfc["ItemLevelRequired"]), "reward": reward})
+    for found in duties.values():
+        found.sort(key=lambda duty: (-duty["reward"], -duty["level"], -duty["itemLevel"]))
+    return {"items": {tomestone: items[tomestone][0] for tomestone in used},
+            "prices": {item: {"tomestone": tomestone, "cost": cost} for item, (tomestone, cost) in prices.items()}, "duties": duties}
+
+
 # Collectables traded for upgrade components at a CollectablesShop (Splendorous: Quinnana's Trade Goods Exchange).
 # Per step (None = every step): the NPC and the CollectablesShop.
 COLLECTABLE_EXCHANGES = {
@@ -656,6 +717,7 @@ def main():
     FATES_OUT.write_text(json.dumps(build_fates(lines), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     BOOKS_OUT.write_text(json.dumps(build_books(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     GRIND_OUT.write_text(json.dumps(build_grind(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    TOMESTONES_OUT.write_text(json.dumps(build_tomestones(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     trades = build_trades()
     TRADES_OUT.write_text(json.dumps(trades, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     result = build()

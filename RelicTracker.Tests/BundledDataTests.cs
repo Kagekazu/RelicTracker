@@ -52,6 +52,16 @@ public class BundledDataTests
     }
 
     [Fact]
+    public void TomestoneFarmingLoadsIntoItsRecord()
+    {
+        var farming = Load<TomestoneFarming>("tomestone_farming.json");
+        Assert.Equal(28u, farming.Items[1]);
+        Assert.Equal(new TomestonePrice(1, 500), farming.Prices[38420]);
+        Assert.Equal(2u, farming.Prices[46850].Tomestone);
+        Assert.Equal((1110u, 150u), (farming.Duties[1][0].Territory, farming.Duties[1][0].Reward));
+    }
+
+    [Fact]
     public void GrindLoadsIntoItsRecord()
     {
         var grind = Load<ZodiacGrind>("zodiac_grind.json");

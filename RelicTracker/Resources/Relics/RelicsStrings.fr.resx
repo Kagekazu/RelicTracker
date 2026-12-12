@@ -640,4 +640,19 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="CraftNeedsFirst" xml:space="preserve">
     <value>Cette fabrication nécessite d'abord : {0}</value>
   </data>
+  <data name="RunnerFarmTomestones" xml:space="preserve">
+    <value>Faire {0} pour des mémoquartz</value>
+  </data>
+  <data name="RunnerBuyAfterFarming" xml:space="preserve">
+    <value>{0} (d'abord environ {1:N0} × {2})</value>
+  </data>
+  <data name="RunnerTomestoneStatus" xml:space="preserve">
+    <value>{0} : {1:N0} sur {2:N0}, encore environ {3:N0} × {4}</value>
+  </data>
+  <data name="RunnerNeedTomestones" xml:space="preserve">
+    <value>Obtenez {0:N0} {1} de plus pour acheter {2}</value>
+  </data>
+  <data name="TomestoneRunEndedEarly" xml:space="preserve">
+    <value>{0} s'est terminé trop tôt ou n'a donné aucun mémoquartz. Vérifiez pourquoi AutoDuty s'est arrêté, puis réessayez.</value>
+  </data>
 </root>

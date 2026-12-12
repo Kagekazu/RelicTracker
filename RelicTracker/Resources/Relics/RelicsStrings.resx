@@ -635,4 +635,19 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="CraftNeedsFirst" xml:space="preserve">
     <value>This craft needs first: {0}</value>
   </data>
+  <data name="RunnerFarmTomestones" xml:space="preserve">
+    <value>Run {0} for tomestones</value>
+  </data>
+  <data name="RunnerBuyAfterFarming" xml:space="preserve">
+    <value>{0} (first about {1:N0} × {2})</value>
+  </data>
+  <data name="RunnerTomestoneStatus" xml:space="preserve">
+    <value>{0}: {1:N0} of {2:N0}, about {3:N0} × {4} to go</value>
+  </data>
+  <data name="RunnerNeedTomestones" xml:space="preserve">
+    <value>Get {0:N0} more {1} to buy {2}</value>
+  </data>
+  <data name="TomestoneRunEndedEarly" xml:space="preserve">
+    <value>{0} ended early or paid no tomestones. Check why AutoDuty stopped, then try again.</value>
+  </data>
 </root>

@@ -13,7 +13,6 @@ public sealed partial class PluginUI
 {
     private const uint GJusana = 1006976;
     private const uint MorDhona = 156;
-    private const uint Poetics = 28;
     private const uint PoeticsPerBook = 100;
     private const uint CurtanaAtma = 7824;
     private const string BookScript = "custom/001/CmnDefRelicWeapon025GetNote_00167";
@@ -52,7 +51,7 @@ public sealed partial class PluginUI
     private static string? LoopOutcome(ProgressLoop? loop) =>
         loop is null ? null : loop.Error ?? (loop.Manual.Count > 0 ? string.Join("\n", loop.Manual) : RelicsStrings.RunnerNoProgress);
 
-    private static int BookProgress(uint atma)
+    private int BookProgress(uint atma)
     {
         var progress = ZodiacProgress.BooksDone(atma) * 100;
         if (ZodiacProgress.CurrentBook() is { } book)
@@ -61,13 +60,19 @@ public sealed partial class PluginUI
             progress += 1 + book.Kills + System.Numerics.BitOperations.PopCount(book.Objectives);
         }
 
-        return progress;
+        // Tomestones farmed for the next book are progress too, but never more than buying it.
+        return (progress * 1_000) + (ZodiacProgress.CurrentBook() is null ? (int)Math.Min(PoeticsHeld(), PoeticsPerBook) : 0);
     }
 
     private (List<StepAction> Actions, List<string> Manual) PlanBookRound(uint atma, string job)
     {
         List<StepAction> actions = [];
         List<string> manual = [];
+        if (ZodiacProgress.CurrentBook() is null && PoeticsHeld() < PoeticsPerBook && PlanTomestoneRun(PoeticsTomestone, actions))
+        {
+            return (actions, manual);
+        }
+
         if (!PlanJobAndWeapon(job, atma, actions, manual))
         {
             return (actions, manual);
@@ -321,8 +326,7 @@ public sealed partial class PluginUI
         null,
         MappingTheRealmIpc.RouteError);
 
-    private static unsafe uint PoeticsHeld() =>
-        InventoryManager.Instance() is var inventory && inventory != null ? inventory->GetTomestoneCount(Poetics) : 0;
+    private uint PoeticsHeld() => TomestonesHeld(PoeticsTomestone);
 
     private static Lumina.Text.ReadOnly.ReadOnlySeString? ScriptRow(string script, uint row)
     {

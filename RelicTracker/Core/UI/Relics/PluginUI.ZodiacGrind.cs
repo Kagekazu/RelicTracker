@@ -69,11 +69,21 @@ public sealed partial class PluginUI
     }
 
     // A run only awakens a Mahatma that isn't full yet; a full one (or none) means buying the next from Remon first.
-    private Func<List<StepAction>, List<string>, bool> MahatmaReady(uint zodiac) => (actions, manual) =>
+    private Func<List<StepAction>, List<string>, bool> MahatmaReady(uint zodiac, string job) => (actions, manual) =>
     {
         if (!ZodiacProgress.NeedsMahatma(ZodiacProgress.MahatmaValue(zodiac)))
         {
             return true;
+        }
+
+        if (PoeticsHeld() < PoeticsPerMahatma && PlanTomestoneRun(PoeticsTomestone, actions))
+        {
+            return false;
+        }
+
+        if (!string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase) && !PlanJobAndWeapon(job, zodiac, actions, manual))
+        {
+            return false;
         }
 
         if (BuyMahatmaAction(zodiac, manual) is { } buy)

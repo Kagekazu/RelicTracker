@@ -635,4 +635,19 @@
   <data name="CraftNeedsFirst" xml:space="preserve">
     <value>此製作需要先準備：{0}</value>
   </data>
+  <data name="RunnerFarmTomestones" xml:space="preserve">
+    <value>為神典石完成{0}</value>
+  </data>
+  <data name="RunnerBuyAfterFarming" xml:space="preserve">
+    <value>{0}（先完成約 {1:N0} 次{2}）</value>
+  </data>
+  <data name="RunnerTomestoneStatus" xml:space="preserve">
+    <value>{0}：{1:N0}/{2:N0}，還需約 {3:N0} 次{4}</value>
+  </data>
+  <data name="RunnerNeedTomestones" xml:space="preserve">
+    <value>還需 {0:N0} 個{1}才能購買{2}</value>
+  </data>
+  <data name="TomestoneRunEndedEarly" xml:space="preserve">
+    <value>{0}提前結束或沒有獲得神典石。請檢查 AutoDuty 停止的原因，然後重試。</value>
+  </data>
 </root>

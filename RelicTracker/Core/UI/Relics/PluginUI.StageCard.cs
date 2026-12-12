@@ -200,6 +200,10 @@ public sealed partial class PluginUI
             }
 
             DrawWrapped(index < stepRunner.Done || running || failed ? RelicTheme.Ivory : MutedColor, labels[index]);
+            if (running && stepRunner.CurrentStatus is { } status)
+            {
+                DrawWrapped(MutedColor, status);
+            }
         }
 
         ImGui.PopTextWrapPos();

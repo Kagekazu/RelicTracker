@@ -75,6 +75,9 @@
         <None Include="..\data\extracted\zodiac_grind.json" Link="Data\zodiac_grind.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
+        <None Include="..\data\extracted\tomestone_farming.json" Link="Data\tomestone_farming.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
         <None Include="..\data\extracted\collectable_exchanges.json" Link="Data\collectable_exchanges.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>

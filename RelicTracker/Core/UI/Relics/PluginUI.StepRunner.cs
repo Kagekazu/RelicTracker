@@ -362,6 +362,12 @@ public sealed partial class PluginUI
 
         foreach (var (currency, items) in purchases)
         {
+            if (currency == KnightshopperCurrency.Tomestone)
+            {
+                PlanTomestonePurchase(items, id => StepItemRemaining(line, stepName, slot, id), buys, manual);
+                continue;
+            }
+
             // Knightshopper takes the bag total to reach, not the amount to buy.
             (uint ItemId, uint Quantity)[] targets = [.. items.Select(item => (item.ItemId, GetOnCharacterItemCount(item.ItemId) + item.Need - item.Owned))];
             uint[] ids = [.. items.Select(item => item.ItemId)];
@@ -692,8 +698,8 @@ public sealed partial class PluginUI
 
         if (stepName == "Zeta" && ZodiacProgress.Mahatma(from) is not { Complete: true })
         {
-            turnIn.Add(GrindAction(RelicsStrings.RunnerGrindMahatma, from, job, () => MahatmaProgress(from),
-                () => ZodiacProgress.Mahatma(from) is { Complete: true }, MahatmaReady(from)));
+            turnIn.Add(GrindAction(RelicsStrings.RunnerGrindMahatma, from, job, () => (MahatmaProgress(from) * 1_000) + (int)Math.Min(PoeticsHeld(), PoeticsPerMahatma),
+                () => ZodiacProgress.Mahatma(from) is { Complete: true }, MahatmaReady(from, job)));
         }
 
         turnIn.Add(SwapOutWeaponAction(from, job));

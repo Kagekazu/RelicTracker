@@ -5,7 +5,7 @@ namespace RelicTracker.Runner;
 public sealed class ProgressLoop(Func<long> clockMs, Func<bool> complete, Func<int> progress, Func<(List<StepAction> Actions, List<string> Manual)> plan)
 {
     private readonly StepRunner runner = new(clockMs);
-    private int roundStart = -1;
+    private int? roundStart;
 
     public bool Finished { get; private set; }
 
@@ -36,7 +36,7 @@ public sealed class ProgressLoop(Func<long> clockMs, Func<bool> complete, Func<i
         }
 
         var now = progress();
-        if (complete() || (roundStart >= 0 && now <= roundStart))
+        if (complete() || now <= roundStart)
         {
             Finished = true;
             return;

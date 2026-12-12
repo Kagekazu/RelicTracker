@@ -175,7 +175,7 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
     <value>Entre sur l'île de Lunule et farme des demi-âtma, de la pâte de cristal et des dissipateurs spirituels.</value>
   </data>
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
-    <value>Fait les donjons des livres du zodiaque (sans synchronisation de niveau ou avec les renforts).</value>
+    <value>Fait les donjons des livres du zodiaque et farme des mémoquartz avec les renforts quand une étape en demande plus.</value>
   </data>
   <data name="ZodiacGrindDuty" xml:space="preserve">
     <value>Mission lumière / Mahatma</value>
@@ -227,5 +227,17 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   </data>
   <data name="HelperGroupCombatDuties" xml:space="preserve">
     <value>Combat et missions</value>
+  </data>
+  <data name="FarmTomestones" xml:space="preserve">
+    <value>Farmer les mémoquartz manquants</value>
+  </data>
+  <data name="FarmTomestonesTooltip" xml:space="preserve">
+    <value>Quand une étape de relique demande plus de mémoquartz que vous n'en avez, « Faire cette étape » fait une mission avec AutoDuty et les renforts, avec votre job le mieux équipé, jusqu'à pouvoir acheter ce qui manque. Cela peut demander beaucoup de passages ; « Arrêter » fonctionne à tout moment.</value>
+  </data>
+  <data name="BestDutyYouCanEnter" xml:space="preserve">
+    <value>Meilleure mission accessible</value>
+  </data>
+  <data name="DutyTomestonesPerRun" xml:space="preserve">
+    <value>{0} ({1:N0} par passage)</value>
   </data>
 </root>

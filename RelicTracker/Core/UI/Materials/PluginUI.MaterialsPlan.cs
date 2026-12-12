@@ -374,8 +374,13 @@ public sealed partial class PluginUI
         }
     }
 
-    private static StepAction BuyAction(KnightshopperCurrency currency, IReadOnlyList<KnightshopperPurchase> items)
+    private StepAction BuyAction(KnightshopperCurrency currency, IReadOnlyList<KnightshopperPurchase> items)
     {
+        if (currency == KnightshopperCurrency.Tomestone && AffordableTomestones(items) is { } affordable)
+        {
+            items = affordable;
+        }
+
         var targets = KnightshopperTargets(items);
         return KnightshopperAction(
             Loc.Format(RelicsStrings.RunnerBuy, string.Join(", ", items.Select(item => item.Name)), KnightshopperIpc.CurrencyLabel(currency)),

@@ -636,4 +636,19 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="CraftNeedsFirst" xml:space="preserve">
     <value>Für diese Herstellung fehlt zuerst: {0}</value>
   </data>
+  <data name="RunnerFarmTomestones" xml:space="preserve">
+    <value>Absolviere {0} für Allagische Steine</value>
+  </data>
+  <data name="RunnerBuyAfterFarming" xml:space="preserve">
+    <value>{0} (zuerst etwa {1:N0} × {2})</value>
+  </data>
+  <data name="RunnerTomestoneStatus" xml:space="preserve">
+    <value>{0}: {1:N0} von {2:N0}, noch etwa {3:N0} × {4}</value>
+  </data>
+  <data name="RunnerNeedTomestones" xml:space="preserve">
+    <value>Hol dir {0:N0} weitere {1}, um {2} zu kaufen</value>
+  </data>
+  <data name="TomestoneRunEndedEarly" xml:space="preserve">
+    <value>{0} endete vorzeitig oder brachte keine Allagischen Steine. Prüfe, warum AutoDuty angehalten hat, und versuch es dann erneut.</value>
+  </data>
 </root>

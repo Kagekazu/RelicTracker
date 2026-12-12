@@ -61,6 +61,21 @@ public class ProgressLoopTests
     }
 
     [Fact]
+    public void ARoundThatMovesNothingStopsTheLoopBelowZeroToo()
+    {
+        progress = -9_000;
+        var rounds = 0;
+        var loop = new ProgressLoop(() => now, () => false, () => progress, () =>
+        {
+            rounds++;
+            return ([Objective(rounds < 3 ? 150 : 0)], []);
+        });
+        Run(loop, 100);
+        Assert.True(loop.Finished);
+        Assert.Equal(3, rounds);
+    }
+
+    [Fact]
     public void AFailedObjectiveEndsTheLoop()
     {
         var loop = new ProgressLoop(() => now, () => false, () => progress, () => ([new StepAction("dungeon", () => "refused", () => false, () => false, () => { })], []));

@@ -640,4 +640,19 @@
   <data name="CraftNeedsFirst" xml:space="preserve">
     <value>この製作には先に必要です：{0}</value>
   </data>
+  <data name="RunnerFarmTomestones" xml:space="preserve">
+    <value>トームストーンのために{0}を攻略</value>
+  </data>
+  <data name="RunnerBuyAfterFarming" xml:space="preserve">
+    <value>{0}（先に{2}を約{1:N0}回）</value>
+  </data>
+  <data name="RunnerTomestoneStatus" xml:space="preserve">
+    <value>{0}：{1:N0}/{2:N0}、残り{4}約{3:N0}回</value>
+  </data>
+  <data name="RunnerNeedTomestones" xml:space="preserve">
+    <value>{2}の購入には{1}があと{0:N0}必要です</value>
+  </data>
+  <data name="TomestoneRunEndedEarly" xml:space="preserve">
+    <value>{0}が途中で終了したか、トームストーンを獲得できませんでした。AutoDutyが停止した理由を確認してから、もう一度お試しください。</value>
+  </data>
 </root>

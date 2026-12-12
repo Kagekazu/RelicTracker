@@ -1,0 +1,333 @@
+{
+  "items": {
+    "1": 28,
+    "2": 48
+  },
+  "prices": {
+    "6267": {
+      "tomestone": 1,
+      "cost": 15
+    },
+    "6268": {
+      "tomestone": 1,
+      "cost": 20
+    },
+    "7885": {
+      "tomestone": 1,
+      "cost": 25
+    },
+    "9540": {
+      "tomestone": 1,
+      "cost": 200
+    },
+    "13582": {
+      "tomestone": 1,
+      "cost": 150
+    },
+    "13584": {
+      "tomestone": 1,
+      "cost": 150
+    },
+    "13586": {
+      "tomestone": 1,
+      "cost": 150
+    },
+    "13588": {
+      "tomestone": 1,
+      "cost": 150
+    },
+    "14899": {
+      "tomestone": 1,
+      "cost": 350
+    },
+    "15840": {
+      "tomestone": 1,
+      "cost": 75
+    },
+    "16064": {
+      "tomestone": 1,
+      "cost": 40
+    },
+    "16933": {
+      "tomestone": 1,
+      "cost": 100
+    },
+    "16934": {
+      "tomestone": 1,
+      "cost": 500
+    },
+    "30273": {
+      "tomestone": 1,
+      "cost": 250
+    },
+    "38420": {
+      "tomestone": 1,
+      "cost": 500
+    },
+    "38940": {
+      "tomestone": 1,
+      "cost": 500
+    },
+    "40322": {
+      "tomestone": 1,
+      "cost": 500
+    },
+    "41032": {
+      "tomestone": 1,
+      "cost": 500
+    },
+    "46850": {
+      "tomestone": 2,
+      "cost": 500
+    },
+    "47750": {
+      "tomestone": 2,
+      "cost": 500
+    },
+    "50058": {
+      "tomestone": 2,
+      "cost": 500
+    },
+    "50977": {
+      "tomestone": 2,
+      "cost": 500
+    }
+  },
+  "duties": {
+    "1": [
+      {
+        "content": 38,
+        "territory": 1110,
+        "level": 60,
+        "itemLevel": 142,
+        "reward": 150
+      },
+      {
+        "content": 16,
+        "territory": 1044,
+        "level": 50,
+        "itemLevel": 42,
+        "reward": 150
+      },
+      {
+        "content": 823,
+        "territory": 1164,
+        "level": 90,
+        "itemLevel": 620,
+        "reward": 100
+      },
+      {
+        "content": 777,
+        "territory": 938,
+        "level": 80,
+        "itemLevel": 490,
+        "reward": 100
+      },
+      {
+        "content": 611,
+        "territory": 1174,
+        "level": 70,
+        "itemLevel": 360,
+        "reward": 100
+      },
+      {
+        "content": 219,
+        "territory": 1114,
+        "level": 60,
+        "itemLevel": 230,
+        "reward": 100
+      },
+      {
+        "content": 32,
+        "territory": 1063,
+        "level": 50,
+        "itemLevel": 90,
+        "reward": 100
+      },
+      {
+        "content": 15,
+        "territory": 1043,
+        "level": 50,
+        "itemLevel": 42,
+        "reward": 100
+      },
+      {
+        "content": 830,
+        "territory": 1048,
+        "level": 50,
+        "itemLevel": 42,
+        "reward": 100
+      },
+      {
+        "content": 822,
+        "territory": 1126,
+        "level": 90,
+        "itemLevel": 605,
+        "reward": 70
+      },
+      {
+        "content": 746,
+        "territory": 933,
+        "level": 80,
+        "itemLevel": 470,
+        "reward": 70
+      },
+      {
+        "content": 585,
+        "territory": 1173,
+        "level": 70,
+        "itemLevel": 340,
+        "reward": 70
+      },
+      {
+        "content": 182,
+        "territory": 1113,
+        "level": 60,
+        "itemLevel": 210,
+        "reward": 70
+      },
+      {
+        "content": 27,
+        "territory": 1062,
+        "level": 50,
+        "itemLevel": 80,
+        "reward": 70
+      },
+      {
+        "content": 896,
+        "territory": 1097,
+        "level": 90,
+        "itemLevel": 590,
+        "reward": 50
+      },
+      {
+        "content": 737,
+        "territory": 916,
+        "level": 80,
+        "itemLevel": 460,
+        "reward": 50
+      },
+      {
+        "content": 171,
+        "territory": 1112,
+        "level": 60,
+        "itemLevel": 200,
+        "reward": 50
+      },
+      {
+        "content": 869,
+        "territory": 1070,
+        "level": 90,
+        "itemLevel": 575,
+        "reward": 40
+      },
+      {
+        "content": 714,
+        "territory": 898,
+        "level": 80,
+        "itemLevel": 440,
+        "reward": 40
+      },
+      {
+        "content": 141,
+        "territory": 1111,
+        "level": 60,
+        "itemLevel": 180,
+        "reward": 40
+      },
+      {
+        "content": 844,
+        "territory": 1050,
+        "level": 90,
+        "itemLevel": 560,
+        "reward": 30
+      },
+      {
+        "content": 692,
+        "territory": 884,
+        "level": 80,
+        "itemLevel": 430,
+        "reward": 30
+      },
+      {
+        "content": 279,
+        "territory": 1172,
+        "level": 70,
+        "itemLevel": 300,
+        "reward": 30
+      },
+      {
+        "content": 792,
+        "territory": 973,
+        "level": 90,
+        "itemLevel": 540,
+        "reward": 20
+      },
+      {
+        "content": 652,
+        "territory": 838,
+        "level": 80,
+        "itemLevel": 410,
+        "reward": 20
+      },
+      {
+        "content": 247,
+        "territory": 1146,
+        "level": 70,
+        "itemLevel": 280,
+        "reward": 20
+      }
+    ],
+    "2": [
+      {
+        "content": 1011,
+        "territory": 1345,
+        "level": 100,
+        "itemLevel": 750,
+        "reward": 80
+      },
+      {
+        "content": 1064,
+        "territory": 1314,
+        "level": 100,
+        "itemLevel": 735,
+        "reward": 80
+      },
+      {
+        "content": 1028,
+        "territory": 1292,
+        "level": 100,
+        "itemLevel": 720,
+        "reward": 60
+      },
+      {
+        "content": 1027,
+        "territory": 1266,
+        "level": 100,
+        "itemLevel": 705,
+        "reward": 60
+      },
+      {
+        "content": 1008,
+        "territory": 1242,
+        "level": 100,
+        "itemLevel": 690,
+        "reward": 50
+      },
+      {
+        "content": 827,
+        "territory": 1199,
+        "level": 100,
+        "itemLevel": 670,
+        "reward": 50
+      },
+      {
+        "content": 1061,
+        "territory": 1295,
+        "level": 100,
+        "itemLevel": 725,
+        "reward": 12
+      }
+    ]
+  }
+}

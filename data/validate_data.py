@@ -243,6 +243,20 @@ def main() -> int:
                     if trade.get("need", 0) <= 0 or trade.get("costCount", 0) <= 0 or not trade.get("costItem") or not trade.get("npc"):
                         fail(errors, f"collectable_exchanges: {collect_type} / {step} has an item exchange without cost or NPC")
 
+    tomestones = load_json(DATA / "tomestone_farming.json")
+    sold = {str(item) for rows in load_json(DATA / "tool_extra_materials.json").values() for row in rows
+            if row.get("obtainVia") == "Tomestones" for item in row.get("materialIds", [])}
+    if sold != set(tomestones.get("prices", {})):
+        fail(errors, f"tomestone_farming: prices don't match the materials bought with tomestones: {sorted(sold ^ set(tomestones.get('prices', {})))}")
+    for item, price in tomestones.get("prices", {}).items():
+        tomestone = str(price.get("tomestone"))
+        if not 0 < price.get("cost", 0) <= 2000 or not tomestones["duties"].get(tomestone) or not tomestones["items"].get(tomestone):
+            fail(errors, f"tomestone_farming: item {item} needs a cost up to the 2,000 cap, its tomestone's item and a duty that pays it")
+    for tomestone, duties in tomestones.get("duties", {}).items():
+        contents = [duty.get("content") for duty in duties]
+        if len(contents) != len(set(contents)) or any(not duty.get("territory") or duty.get("reward", 0) <= 0 for duty in duties):
+            fail(errors, f"tomestone_farming: tomestone {tomestone} has a repeated duty or one without territory or reward")
+
     grind = load_json(DATA / "zodiac_grind.json")
     if not grind.get("duties") or any(not duty.get("content") or not duty.get("territory") for duty in grind["duties"]):
         fail(errors, "zodiac_grind: needs duties with content and territory")

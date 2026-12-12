@@ -63,6 +63,11 @@ public sealed class Configuration : IPluginConfiguration
     // ContentFinderCondition the Zodiac light / Mahatma grind runs; 0 = the first bundled duty (Aurum Vale).
     public uint ZodiacGrindContent { get; set; }
 
+    public bool FarmTomestones { get; set; } = true;
+
+    // Tomestone (Tomestones sheet row) to the ContentFinderCondition that farms it; missing = the best one you can enter.
+    public Dictionary<uint, uint> TomestoneDuties { get; set; } = new();
+
     // Empty follows Dalamud's language.
     public string Language { get; set; } = string.Empty;
 
