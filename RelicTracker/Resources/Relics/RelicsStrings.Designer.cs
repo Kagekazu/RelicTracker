@@ -381,6 +381,48 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string MapCofferStayedShut {
+            get {
+                return ResourceManager.GetString("MapCofferStayedShut", resourceCulture);
+            }
+        }
+
+        internal static string MapCouldntDecipher {
+            get {
+                return ResourceManager.GetString("MapCouldntDecipher", resourceCulture);
+            }
+        }
+
+        internal static string MapCouldntReachSpot {
+            get {
+                return ResourceManager.GetString("MapCouldntReachSpot", resourceCulture);
+            }
+        }
+
+        internal static string MapFightTooLong {
+            get {
+                return ResourceManager.GetString("MapFightTooLong", resourceCulture);
+            }
+        }
+
+        internal static string MapNoCoffer {
+            get {
+                return ResourceManager.GetString("MapNoCoffer", resourceCulture);
+            }
+        }
+
+        internal static string MapNoSpot {
+            get {
+                return ResourceManager.GetString("MapNoSpot", resourceCulture);
+            }
+        }
+
+        internal static string MapOtherActive {
+            get {
+                return ResourceManager.GetString("MapOtherActive", resourceCulture);
+            }
+        }
+
         internal static string MaterialsCountsJobToolAsFirstCategoryLucisThenBuyThisToolForGil {
             get {
                 return ResourceManager.GetString("MaterialsCountsJobToolAsFirstCategoryLucisThenBuyThisToolForGil", resourceCulture);
@@ -621,6 +663,18 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerDigMap {
+            get {
+                return ResourceManager.GetString("RunnerDigMap", resourceCulture);
+            }
+        }
+
+        internal static string RunnerDigMaps {
+            get {
+                return ResourceManager.GetString("RunnerDigMaps", resourceCulture);
+            }
+        }
+
         internal static string RunnerDismiss {
             get {
                 return ResourceManager.GetString("RunnerDismiss", resourceCulture);
@@ -726,6 +780,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerLevelClass {
             get {
                 return ResourceManager.GetString("RunnerLevelClass", resourceCulture);
+            }
+        }
+
+        internal static string RunnerLevelForComponents {
+            get {
+                return ResourceManager.GetString("RunnerLevelForComponents", resourceCulture);
             }
         }
 

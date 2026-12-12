@@ -1,0 +1,168 @@
+using RelicTracker.Runner.Maps;
+using Xunit;
+
+namespace RelicTracker.Tests;
+
+public class MapHuntTests
+{
+    private long now;
+
+    // As in the game: the confirmed first opening uses the map up and starts the hunt's duty, which ends a while after the reward.
+    private sealed class FakeWorld : IMapWorld
+    {
+        public int Deciphers, Digs, Opens, Yeses, Fights, FightStops, FightFrames;
+        public bool GuardiansBeaten, GuardiansNeverDie;
+        public string Question = "Open the coffer?";
+
+        public uint Reward { get; set; }
+        public bool MapHeld { get; set; } = true;
+        public bool MapActive { get; set; }
+        public bool Dead { get; set; }
+        public bool Busy { get; set; }
+        public bool InHunt { get; set; }
+        public int LeaveChecks;
+        public bool Mounted { get; set; }
+        public bool Threatened { get; set; }
+        public bool Travelling { get; set; }
+        public string? TravelError { get; set; }
+        public bool CofferThere { get; set; }
+        public bool CofferInReach { get; set; }
+        public string? QuestionText { get; set; }
+
+        public void Dismount() => Mounted = false;
+
+        public void Decipher()
+        {
+            Deciphers++;
+            (MapHeld, MapActive) = (false, true);
+        }
+
+        public void Dig()
+        {
+            Digs++;
+            CofferThere = true;
+        }
+
+        public string? TravelToSpot()
+        {
+            Mounted = true;
+            return null;
+        }
+
+        public string? TravelToCoffer()
+        {
+            CofferInReach = true;
+            return null;
+        }
+
+        public void StopTravel() => Travelling = false;
+
+        public void OpenCoffer()
+        {
+            Opens++;
+            if (GuardiansBeaten)
+            {
+                (Reward, CofferThere) = (Reward + 5, false);
+            }
+            else
+            {
+                QuestionText = Question;
+            }
+        }
+
+        public bool IsCofferQuestion(string question) => question == "Open the coffer?";
+
+        public void AnswerYes()
+        {
+            Yeses++;
+            (QuestionText, Threatened, MapActive, InHunt) = (null, true, false, true);
+        }
+
+        public string? StartFighting()
+        {
+            Fights++;
+            return null;
+        }
+
+        public void TargetGuardian()
+        {
+            if (++FightFrames > 20 && !GuardiansNeverDie)
+            {
+                (Threatened, GuardiansBeaten) = (false, true);
+            }
+        }
+
+        public void StopFighting() => FightStops++;
+    }
+
+    private MapHunt Run(FakeWorld world, long ms)
+    {
+        var hunt = new MapHunt(world, () => now);
+        hunt.Start();
+        for (var end = now + ms; now < end && !hunt.Finished; now += 250)
+        {
+            hunt.Update();
+            if (world.Reward > 0 && ++world.LeaveChecks == 20)
+            {
+                world.InHunt = false;
+            }
+        }
+
+        return hunt;
+    }
+
+    [Fact]
+    public void DeciphersDigsFightsAndOpensTwice()
+    {
+        var world = new FakeWorld();
+        var hunt = Run(world, 120_000);
+        Assert.True(hunt.Finished);
+        Assert.Equal(MapFailure.None, hunt.Failure);
+        Assert.Equal((5u, 1, 1, 2, 1), (world.Reward, world.Deciphers, world.Digs, world.Opens, world.Yeses));
+        Assert.Equal((1, 1), (world.Fights, world.FightStops));
+        Assert.False(world.InHunt);
+    }
+
+    [Fact]
+    public void FinishesACofferLeftBehindByAStoppedHunt()
+    {
+        var world = new FakeWorld { MapHeld = true, InHunt = true, CofferThere = true, Threatened = true };
+        var hunt = Run(world, 120_000);
+        Assert.Equal(MapFailure.None, hunt.Failure);
+        Assert.Equal((5u, 0, 0, 1), (world.Reward, world.Deciphers, world.Digs, world.Opens));
+    }
+
+    [Fact]
+    public void PicksUpADecipheredMapWithItsCofferAlreadyDug()
+    {
+        var world = new FakeWorld { MapHeld = false, MapActive = true, CofferThere = true, GuardiansBeaten = true };
+        var hunt = Run(world, 60_000);
+        Assert.Equal(MapFailure.None, hunt.Failure);
+        Assert.Equal((5u, 0, 0, 1), (world.Reward, world.Deciphers, world.Digs, world.Opens));
+    }
+
+    [Fact]
+    public void AnUnknownQuestionIsNeverAnswered()
+    {
+        var world = new FakeWorld { Question = "Abandon the hunt?" };
+        var hunt = Run(world, 120_000);
+        Assert.Equal(MapFailure.Question, hunt.Failure);
+        Assert.Equal("Abandon the hunt?", hunt.Detail);
+        Assert.Equal(0, world.Yeses);
+    }
+
+    [Fact]
+    public void AFightThatNeverEndsStopsAndReleasesBossMod()
+    {
+        var world = new FakeWorld { GuardiansNeverDie = true };
+        var hunt = Run(world, MapHunt.FightTimeoutMs * 2);
+        Assert.Equal(MapFailure.FightTooLong, hunt.Failure);
+        Assert.Equal((1, 1), (world.Fights, world.FightStops));
+    }
+
+    [Fact]
+    public void DyingStops()
+    {
+        Assert.Equal(MapFailure.Died, Run(new FakeWorld { Dead = true }, 5_000).Failure);
+    }
+}

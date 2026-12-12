@@ -651,4 +651,43 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="TomestoneRunEndedEarly" xml:space="preserve">
     <value>{0} endete vorzeitig oder brachte keine Allagischen Steine. Prüfe, warum AutoDuty angehalten hat, und versuch es dann erneut.</value>
   </data>
+  <data name="RunnerMakeComponents" xml:space="preserve">
+    <value>{0} herstellen: Komponenten fertigen und eintauschen</value>
+  </data>
+  <data name="RunnerLearnRecipeBook" xml:space="preserve">
+    <value>Lerne zuerst {0}: Die Komponenten brauchen es</value>
+  </data>
+  <data name="RunnerLevelForComponents" xml:space="preserve">
+    <value>Bring {0} auf Stufe {1}: Die Komponenten setzen sie voraus</value>
+  </data>
+  <data name="ComponentsTooPoor" xml:space="preserve">
+    <value>Die letzten Komponenten von Artisan waren nicht gut genug zum Eintauschen. Prüfe deine Ausrüstung und die Einstellungen von Artisan und versuch es dann erneut.</value>
+  </data>
+  <data name="RunnerDigMaps" xml:space="preserve">
+    <value>{0} mit Schatzkarten ausgraben</value>
+  </data>
+  <data name="RunnerDigMap" xml:space="preserve">
+    <value>Der Karte folgen und die Schatztruhe öffnen</value>
+  </data>
+  <data name="MapOtherActive" xml:space="preserve">
+    <value>Schließe zuerst die bereits dechiffrierte Schatzkarte ab und versuch es dann erneut.</value>
+  </data>
+  <data name="MapNoSpot" xml:space="preserve">
+    <value>Der Ort der Karte konnte nicht gelesen werden. Versuch es erneut.</value>
+  </data>
+  <data name="MapCouldntDecipher" xml:space="preserve">
+    <value>Die Karte konnte nicht dechiffriert werden.</value>
+  </data>
+  <data name="MapCouldntReachSpot" xml:space="preserve">
+    <value>Der Ort der Karte konnte nicht erreicht werden.</value>
+  </data>
+  <data name="MapNoCoffer" xml:space="preserve">
+    <value>An der Stelle auf der Karte erschien keine Schatztruhe.</value>
+  </data>
+  <data name="MapFightTooLong" xml:space="preserve">
+    <value>Der Kampf an der Schatztruhe dauerte länger als 10 Minuten.</value>
+  </data>
+  <data name="MapCofferStayedShut" xml:space="preserve">
+    <value>Die Schatztruhe hat keine Belohnung gegeben. Öffne sie selbst und versuch es dann erneut.</value>
+  </data>
 </root>

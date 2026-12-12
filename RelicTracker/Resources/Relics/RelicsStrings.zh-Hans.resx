@@ -651,4 +651,43 @@
   <data name="TomestoneRunEndedEarly" xml:space="preserve">
     <value>{0}提前结束或没有获得神典石。请检查 AutoDuty 停止的原因，然后重试。</value>
   </data>
+  <data name="RunnerMakeComponents" xml:space="preserve">
+    <value>准备{0}：制作并兑换部件</value>
+  </data>
+  <data name="RunnerLearnRecipeBook" xml:space="preserve">
+    <value>请先学习{0}：制作部件需要它</value>
+  </data>
+  <data name="RunnerLevelForComponents" xml:space="preserve">
+    <value>请将{0}升到{1}级：制作部件需要该等级</value>
+  </data>
+  <data name="ComponentsTooPoor" xml:space="preserve">
+    <value>Artisan 最后制作的部件品质不足，无法兑换。请检查你的装备和 Artisan 的设置，然后重试。</value>
+  </data>
+  <data name="RunnerDigMaps" xml:space="preserve">
+    <value>用藏宝图挖出{0}</value>
+  </data>
+  <data name="RunnerDigMap" xml:space="preserve">
+    <value>按地图前往并打开宝箱</value>
+  </data>
+  <data name="MapOtherActive" xml:space="preserve">
+    <value>请先完成已解读的藏宝图，然后重试。</value>
+  </data>
+  <data name="MapNoSpot" xml:space="preserve">
+    <value>无法读取地图的位置。请重试。</value>
+  </data>
+  <data name="MapCouldntDecipher" xml:space="preserve">
+    <value>无法解读地图。</value>
+  </data>
+  <data name="MapCouldntReachSpot" xml:space="preserve">
+    <value>无法到达地图标示的位置。</value>
+  </data>
+  <data name="MapNoCoffer" xml:space="preserve">
+    <value>地图标示的位置没有出现宝箱。</value>
+  </data>
+  <data name="MapFightTooLong" xml:space="preserve">
+    <value>宝箱处的战斗超过了 10 分钟。</value>
+  </data>
+  <data name="MapCofferStayedShut" xml:space="preserve">
+    <value>宝箱没有给出奖励。请自行打开，然后重试。</value>
+  </data>
 </root>

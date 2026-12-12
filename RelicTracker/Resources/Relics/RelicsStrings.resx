@@ -657,6 +657,36 @@ If a stage needs something only you can do, it prepares the later stages (their 
     <value>Learn {0} first: the components need it</value>
   </data>
   <data name="ComponentsTooPoor" xml:space="preserve">
-    <value>The last components weren't good enough to trade. Improve your gear or Artisan's collectability settings, then try again.</value>
+    <value>Artisan's last components weren't good enough to trade. Check your gear and Artisan's settings, then try again.</value>
+  </data>
+  <data name="RunnerLevelForComponents" xml:space="preserve">
+    <value>Level {0} to {1}: the components need it</value>
+  </data>
+  <data name="RunnerDigMaps" xml:space="preserve">
+    <value>Dig up {0} with treasure maps</value>
+  </data>
+  <data name="RunnerDigMap" xml:space="preserve">
+    <value>Follow the map and open its coffer</value>
+  </data>
+  <data name="MapOtherActive" xml:space="preserve">
+    <value>Finish the treasure map you already deciphered first, then try again.</value>
+  </data>
+  <data name="MapNoSpot" xml:space="preserve">
+    <value>The map's location couldn't be read. Try again.</value>
+  </data>
+  <data name="MapCouldntDecipher" xml:space="preserve">
+    <value>The map couldn't be deciphered.</value>
+  </data>
+  <data name="MapCouldntReachSpot" xml:space="preserve">
+    <value>Couldn't reach the map's location.</value>
+  </data>
+  <data name="MapNoCoffer" xml:space="preserve">
+    <value>No treasure coffer appeared where the map points.</value>
+  </data>
+  <data name="MapFightTooLong" xml:space="preserve">
+    <value>The fight at the coffer took more than 10 minutes.</value>
+  </data>
+  <data name="MapCofferStayedShut" xml:space="preserve">
+    <value>The treasure coffer didn't give its reward. Open it yourself, then try again.</value>
   </data>
 </root>

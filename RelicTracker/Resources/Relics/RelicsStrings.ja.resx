@@ -655,4 +655,43 @@
   <data name="TomestoneRunEndedEarly" xml:space="preserve">
     <value>{0}が途中で終了したか、トームストーンを獲得できませんでした。AutoDutyが停止した理由を確認してから、もう一度お試しください。</value>
   </data>
+  <data name="RunnerMakeComponents" xml:space="preserve">
+    <value>{0}を用意：部品を製作して交換</value>
+  </data>
+  <data name="RunnerLearnRecipeBook" xml:space="preserve">
+    <value>先に{0}を習得してください。部品の製作に必要です</value>
+  </data>
+  <data name="RunnerLevelForComponents" xml:space="preserve">
+    <value>{0}をレベル{1}まで上げてください。部品の製作に必要です</value>
+  </data>
+  <data name="ComponentsTooPoor" xml:space="preserve">
+    <value>Artisanで最後に製作した部品は、交換できる品質に達しませんでした。装備とArtisanの設定を確認してから、もう一度お試しください。</value>
+  </data>
+  <data name="RunnerDigMaps" xml:space="preserve">
+    <value>宝の地図で{0}を掘り出す</value>
+  </data>
+  <data name="RunnerDigMap" xml:space="preserve">
+    <value>地図の場所へ行き、宝箱を開ける</value>
+  </data>
+  <data name="MapOtherActive" xml:space="preserve">
+    <value>先に解読済みの宝の地図を終わらせてから、もう一度お試しください。</value>
+  </data>
+  <data name="MapNoSpot" xml:space="preserve">
+    <value>地図の場所を読み取れませんでした。もう一度お試しください。</value>
+  </data>
+  <data name="MapCouldntDecipher" xml:space="preserve">
+    <value>地図を解読できませんでした。</value>
+  </data>
+  <data name="MapCouldntReachSpot" xml:space="preserve">
+    <value>地図の場所にたどり着けませんでした。</value>
+  </data>
+  <data name="MapNoCoffer" xml:space="preserve">
+    <value>地図の場所に宝箱が現れませんでした。</value>
+  </data>
+  <data name="MapFightTooLong" xml:space="preserve">
+    <value>宝箱での戦闘が10分を超えました。</value>
+  </data>
+  <data name="MapCofferStayedShut" xml:space="preserve">
+    <value>宝箱から報酬を受け取れませんでした。自分で開けてから、もう一度お試しください。</value>
+  </data>
 </root>

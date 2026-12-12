@@ -1,55 +1,95 @@
 # Reliquary
 
-Track relic weapons, tools, and armor across every job - what you've finished, what step you're on, and what to farm next.
+See what every relic weapon, tool and armor set still needs on each of your jobs, and let your helper plugins do the work.
 
-Covers Zodiac through Phantom / Cosmic tools, plus Eureka, Bozja, and Occult Crescent armor.
+Reliquary covers every relic weapon from Zodiac to Phantom, every relic tool from Lucis to Cosmic, and the Eureka, Bozja and Occult Crescent armor. It tracks your progress by itself. With the right plugins installed, it can also do the steps: quests, shopping, gathering, crafting, farming and trading.
 
-## What it does
-
-Reliquary tracks relic progress per character and shows which materials you still need. Optional helper plugins handle gathering, crafting, and buying.
+Reliquary used to be called RelicTracker.
 
 ## Install
 
-1. `/xlsettings` → **Experimental** → Custom Plugin Repositories
-2. Paste, tick, **Save**:
+1. Open `/xlsettings` → **Experimental** → Custom Plugin Repositories.
+2. Paste this, tick it, and press **Save**:
 
    ```text
    https://puni.sh/api/repository/kage
    ```
 
-3. `/xlplugins` → **Reliquary** → **Install**
-4. Open with `/reliquary` (`/relictracker` and `/rtracker` still work)
+3. Open `/xlplugins` and install **Reliquary** and **MogVault**. MogVault counts the relics and materials in your bags, retainers, dresser and armoire.
+4. Open Reliquary with `/reliquary`.
 
-5. `/xlplugins` -> **MogVault** -> **Install** and enable it
+**Coming from RelicTracker?** Your saved progress moves over the first time you start Reliquary. `/relictracker` and `/rtracker` still work. If you use Knightshopper, allow Reliquary once in its IPC settings.
 
-MogVault is required for live inventory tracking and the Materials page. It detects relics, replicas, and materials across bags, retainers, dresser, and armoire.
+## How to use it
 
-Coming from RelicTracker? Install Reliquary, and your saved progress moves over on first start. If you use Knightshopper, allow Reliquary in its IPC settings again.
+1. On the **Collection** tab, pick a relic, then a job.
+2. The page shows the stage you're on, what it still needs, and what's left for you to do.
+3. Press **Do this step**. A small window shows each action as it runs, and **Stop** works at any time.
 
-## Using Reliquary
+**Finish this relic** does all the remaining stages in a row. When it reaches something only you can do, it prepares what it can for the later stages, then stops and tells you what's left.
 
-- **All Relics** - pick a series to see its next unfinished upgrade in the same window. Weapons and tools default to your current job when supported. Pick any upgrade from the compact tier row to see its ordered plan, and open **Quest details** for the full walkthrough. Armor groups missing pieces by role or by job for Eureka job armor, with costs and any exchange options.
-- **Materials** - see what to buy, craft, gather, or earn from quests and duties. One-time unlocks have their own tab, and armor costs are grouped by tier. Opening a relic series selects it in Materials. Choose **All relics in expansion** for the wider list.
-- **Setup** - use the gear in the window title bar to check MogVault, optional helpers, and FFXIV Collect.
+The other tabs:
 
-Right-click a relic or material in your inventory to jump straight to it.
+- **Overview** shows every stage of every weapon and tool against every job.
+- **Materials** lists everything a relic still needs, with buttons to buy, craft or gather it all.
+- **Helpers** shows which plugins Reliquary can use, what each one does, and how to fix one that isn't ready.
 
-## Optional helpers
+You can also right-click a relic or material in your inventory to jump straight to it.
 
-- **FFXIV Collect** - recover finished relic progress for items you sold or desynthed. Link a public profile by entering its character ID; Reliquary then fetches that profile's relic lists.
-- **Artisan** (4.0.5.24+) - crafts supported turn-ins from an upgrade page.
-- **Knightshopper** (1.0.2.0+) - use **Save shopping list** in Materials to review eligible purchases in Knightshopper. **Buy now** starts buying immediately where available.
-- **Gather & Chill** (1.0.0.6+) - **Gather now** starts gathering the amount you're short. Your saved gather list stays intact and **Stop gathering** cancels the job you started from Reliquary. **Add to Gather & Chill** saves materials for later.
+## What it does, and what's left for you
+
+| Relic | Reliquary does | You do |
+|---|---|---|
+| Zodiac weapons | Quests and trades, Atma, Animus books, Alexandrite, Nexus light, Mahatma | Book leves, Novus materia, recreating extra Zodiac weapons |
+| Anima weapons | Quests, Luminous crystals, tomestone materials | Grand Company items, Crystal Sand, some dungeons and trials, filling the weapon with aether |
+| Eureka weapons | Trades with Gerolt | Everything you farm inside Eureka |
+| Resistance weapons | Quests, Thavnairian Scalepowder | Everything you farm inside Bozja |
+| Manderville weapons | Quests, materials, turn-ins | Choosing stats on the last two |
+| Phantom weapons | Quests, crafts, trades, Occult Crescent drops | The roulettes one quest asks for |
+| Lucis tools | Class quests, materials, trades | Levelling to 50, melding for some class quests |
+| Skysteel tools | Materials, collectables, trades, quests | Diadem materials, collectable fish |
+| Resplendent tools | Crafter tools, start to finish | Gatherer and fisher achievements |
+| Splendorous tools | Materials, collectables, trades, quests | Collectable fish |
+| Cosmic tools | Travel, missions and upgrades | Keeping a gearset ready for each class |
+| Armor | Shows what each piece costs | Farming and trading |
+
+Each job needs to be high enough for its step. Anything Reliquary can't do is listed on the stage before you start.
+
+**Short on tomestones?** Reliquary farms them in a Duty Support duty with AutoDuty, then buys what the step needs. You can choose the duty or turn this off in the settings (the gear button).
+
+## Helper plugins
+
+You don't need any of these to track your progress. The **Helpers** tab shows which ones your relics use.
+
+| Plugin | What it does for Reliquary |
+|---|---|
+| Knightshopper | Buys materials, or saves them as a shopping list |
+| Artisan | Crafts turn-ins and components |
+| Gather & Chill | Gathers materials |
+| WahTools | Catches fish and hunts the monsters in Animus books |
+| Questionable | Does the relic quests and the quests before them |
+| MappingTheRealm | Travels to NPCs, zones and FATEs |
+| TextAdvance | Clicks through talk and fills in hand-ins |
+| Boss Mod | Fights in FATEs and at treasure coffers |
+| AutoDuty | Runs dungeons for books, light and tomestones |
+| BOCCHI | Farms drops in Occult Crescent |
+| Ice's Cosmic Exploration | Runs Cosmic Exploration missions and tool upgrades |
+
+Keep them up to date: some steps only work with the newest versions.
 
 ## Questions
 
-**Materials page unavailable?** Install and enable MogVault from `/xlplugins`, then wait for it to finish loading.
+**A helper isn't working.** Open the **Helpers** tab. It shows whether the plugin is installed, switched on and ready, and how to fix it.
 
-**Finished relic not marked?** Use **Recheck** to refresh your progress. For relics you no longer own, link [FFXIV Collect](https://ffxivcollect.com) in Setup.
+**Knightshopper won't buy anything.** In Knightshopper's **IPC** settings, turn on both purchase options and add Reliquary to the allowed plugins.
 
-**Craft with Artisan missing?** Update Artisan and check that the selected step has a supported crafting list.
+**Quests don't turn themselves in.** Turn on **Configure TextAdvance** in Questionable's settings.
 
-**Helper action missing?** Open Setup to check that the helper is installed, enabled, and ready. In Knightshopper's **IPC** settings, turn on both purchase permissions and add Reliquary to the allowed plugins.
+**A finished relic isn't marked.** Your achievements cover most relics you no longer own. For the rest, link your [FFXIV Collect](https://ffxivcollect.com) profile on the **Helpers** tab.
+
+**The Materials tab is empty.** Install and enable MogVault, then wait for it to finish loading.
+
+**A step stopped.** The small window says why. Fix that, then press **Do this step** again: it carries on from what you already have.
 
 ## Support
 

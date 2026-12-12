@@ -318,6 +318,9 @@ public sealed partial class PluginUI
                         WahToolsIpc.StopOurs,
                         WahToolsIpc.ReleaseIfOurs));
                     break;
+                case "content" when itemId == Alexandrite && slot < line.JobList.Count:
+                    PlanAlexandrite(item, line.JobList[slot], () => StepItemRemaining(line, stepName, slot, itemId) == 0, farms, manual);
+                    break;
                 case "content" when catalog.Farming!.Occult.TryGetValue(itemId, out var occult) && OccultPluginMissing(occult) is null
                                    && OccultQuestReachable(occult.Quest, quests):
                     if (!occultDrops.TryGetValue((occult.Territory, occult.Quest), out var drops))

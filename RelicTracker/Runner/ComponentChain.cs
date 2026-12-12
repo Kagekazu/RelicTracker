@@ -31,19 +31,25 @@ public static class ComponentChain
         return (ChainStep.Buy, 0, (need - final + bestReward - 1) / bestReward);
     }
 
-    // Each stage weighs more than what went into it, so every buy, craft and trade raises this even at the lowest reward.
-    public static int Progress(IReadOnlyList<Tier> tiers, uint final)
+    // A small top-up batch can come out empty by bad luck; a full one means gear or settings are the problem.
+    public static bool BatchFailed(uint crafts, uint tradable) => tradable == 0 && crafts >= 5;
+
+    // How many of each component are still to be made when every trade gives the best reward.
+    public static uint[] CraftsLeft(IReadOnlyList<Tier> tiers, uint final, uint need, uint bestReward)
     {
-        var total = 0;
-        var weight = 1;
-        foreach (var tier in tiers)
+        var crafts = new uint[tiers.Count];
+        var missing = need > final ? need - final : 0;
+        for (var index = tiers.Count - 1; index >= 0; index--)
         {
-            total += (int)tier.Material * weight;
-            weight = (weight * (int)tier.PerCraft) + 1;
-            total += (int)tier.Components * weight;
-            weight++;
+            var components = (missing + bestReward - 1) / bestReward;
+            crafts[index] = components > tiers[index].Components ? components - tiers[index].Components : 0;
+            var materials = crafts[index] * tiers[index].PerCraft;
+            missing = materials > tiers[index].Material ? materials - tiers[index].Material : 0;
         }
 
-        return total + ((int)final * weight);
+        return crafts;
     }
+
+    // What the first material costs when every trade gives the lowest reward: buying more than this means crafts are failing.
+    public static uint MostNeeded(IReadOnlyList<Tier> tiers, uint need) => tiers.Aggregate(need, (total, tier) => total * tier.PerCraft);
 }

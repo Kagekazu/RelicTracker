@@ -32,9 +32,35 @@ public sealed partial class PluginUI
             return (actions, manual);
         }
 
-        if (MissingRecipeBook(entry.Tiers[0].Component, slot) is { } book)
+        ComponentChain.Tier[] Tiers() => [.. entry.Tiers.Select(tier =>
+            new ComponentChain.Tier(GetOnCharacterItemCount(tier.Material), CollectableCount(tier.Component, tier.MinCollectability), tier.PerCraft))];
+        uint Finals() => GetOnCharacterItemCount(entry.Final);
+
+        // Scrips are only spent once the crafts can run.
+        var job = CraftJob(line, slot);
+        if (CraftRecipes(entry.Tiers[0].Component).FirstOrDefault(recipe => recipe.Job == job) is not { } first)
+        {
+            return (actions, manual);
+        }
+
+        if (JobLevel(job) < first.Level)
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerLevelForComponents, GameText.Job(line.JobList[slot]), first.Level));
+            return (actions, manual);
+        }
+
+        if (MissingRecipeBook(first.RecipeId) is { } book)
         {
             manual.Add(Loc.Format(RelicsStrings.RunnerLearnRecipeBook, book));
+            return (actions, manual);
+        }
+
+        var crafts = ComponentChain.CraftsLeft(Tiers(), Finals(), entry.Need, entry.BestReward);
+        manual.AddRange(MissingForCraft(CraftMaterials(entry.Tiers.Select((tier, index) => (tier.Component, (int)crafts[index])), job,
+                itemId => entry.Tiers.Any(tier => tier.Material == itemId) ? int.MaxValue / 2 : 0))
+            .Select(what => Loc.Format(RelicsStrings.RunnerManualGet, what)));
+        if (manual.Count > 0)
+        {
             return (actions, manual);
         }
 
@@ -44,16 +70,17 @@ public sealed partial class PluginUI
             return (actions, manual);
         }
 
-        ComponentChain.Tier[] Tiers() => [.. entry.Tiers.Select(tier =>
-            new ComponentChain.Tier(GetOnCharacterItemCount(tier.Material), CollectableCount(tier.Component, tier.MinCollectability), tier.PerCraft))];
-        uint Finals() => GetOnCharacterItemCount(entry.Final);
-
         ProgressLoop? loop = null;
+        var rounds = 0;
+        var bought = 0u;
         actions.Add(new(
             make,
             () =>
             {
-                loop = new(() => Environment.TickCount64, () => Finals() >= entry.Need, () => ComponentChain.Progress(Tiers(), Finals()), PlanRound);
+                rounds = 0;
+                bought = 0;
+                // Every action checks its own gain, so a round that finishes is progress.
+                loop = new(() => Environment.TickCount64, () => Finals() >= entry.Need, () => rounds, PlanRound);
                 return null;
             },
             () =>
@@ -64,7 +91,7 @@ public sealed partial class PluginUI
             () => Finals() >= entry.Need,
             () => loop?.Abort(),
             null,
-            () => loop?.Error ?? RelicsStrings.ComponentsTooPoor,
+            () => LoopOutcome(loop),
             () => $"{loop?.CurrentLabel} ({Finals():N0} / {entry.Need:N0} × {final})"));
         actions.Add(TradeAction(new(chain.Npc, chain.Territory, []), new(chain.ToolShop, line.RelicId(slot, 0)), () =>
         {
@@ -75,18 +102,31 @@ public sealed partial class PluginUI
 
         (List<StepAction> Actions, List<string> Manual) PlanRound()
         {
+            rounds++;
             var (step, tier, amount) = ComponentChain.Next(Tiers(), Finals(), entry.Need, entry.BestReward);
+            if (step == ChainStep.Buy && (bought += amount) > ComponentChain.MostNeeded(Tiers(), entry.Need))
+            {
+                return ([], [RelicsStrings.ComponentsTooPoor]);
+            }
+
             return ([step switch
             {
                 ChainStep.HandIn => HandInAction(chain.Npc, chain.Territory, chain.Shop, slot,
                     [.. entry.Tiers.Select(source => new Runner.Collectables.HandInSource(source.Component, () => CollectableCount(source.Component, source.MinCollectability)))],
                     () => Tiers().All(held => held.Components == 0)),
-                ChainStep.Craft => WithCraftPrep(
-                    ArtisanListAction(Loc.Format(RelicsStrings.RunnerCraft, ItemDisplayNames.Resolve(entry.Tiers[tier].Component, string.Empty)), ResplendentLists[tier], slot),
-                    () => [(entry.Tiers[tier].Component, (int)amount)],
-                    CraftJob(line, slot)),
+                ChainStep.Craft => WithCraftPrep(CraftComponents(tier, amount), () => [(entry.Tiers[tier].Component, (int)amount)], job),
                 _ => BuyMaterial(entry.Tiers[0].Material, amount),
             }], []);
+        }
+
+        StepAction CraftComponents(int tier, uint amount)
+        {
+            var list = ArtisanListAction(Loc.Format(RelicsStrings.RunnerCraft, ItemDisplayNames.Resolve(entry.Tiers[tier].Component, string.Empty)), ResplendentLists[tier], slot);
+            return list with
+            {
+                IsDone = () => list.IsDone() && !ComponentChain.BatchFailed(amount, Tiers()[tier].Components),
+                WhyUnfinished = () => list.WhyUnfinished?.Invoke() ?? RelicsStrings.ComponentsTooPoor,
+            };
         }
     }
 
@@ -100,11 +140,8 @@ public sealed partial class PluginUI
             () => GetOnCharacterItemCount(material) >= target);
     }
 
-    private static string? MissingRecipeBook(uint item, int craftSlot)
-    {
-        var recipe = Svc.Data.GetExcelSheet<Recipe>().FirstOrDefault(row => row.ItemResult.RowId == item && row.CraftType.RowId == craftSlot);
-        return recipe.SecretRecipeBook.ValueNullable is { RowId: > 0 } book && !Svc.UnlockState.IsSecretRecipeBookUnlocked(book)
+    private static string? MissingRecipeBook(uint recipe) =>
+        Svc.Data.GetExcelSheet<Recipe>().GetRowOrDefault(recipe)?.SecretRecipeBook.ValueNullable is { RowId: > 0 } book && !Svc.UnlockState.IsSecretRecipeBookUnlocked(book)
             ? ItemDisplayNames.Resolve(book.Item.RowId, book.Name.ToString())
             : null;
-    }
 }

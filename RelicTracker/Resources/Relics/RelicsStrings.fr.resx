@@ -655,4 +655,43 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="TomestoneRunEndedEarly" xml:space="preserve">
     <value>{0} s'est terminé trop tôt ou n'a donné aucun mémoquartz. Vérifiez pourquoi AutoDuty s'est arrêté, puis réessayez.</value>
   </data>
+  <data name="RunnerMakeComponents" xml:space="preserve">
+    <value>Obtenir {0} : fabriquer et échanger des composants</value>
+  </data>
+  <data name="RunnerLearnRecipeBook" xml:space="preserve">
+    <value>Apprenez d'abord {0} : les composants l'exigent</value>
+  </data>
+  <data name="RunnerLevelForComponents" xml:space="preserve">
+    <value>Montez {0} au niveau {1} : les composants l'exigent</value>
+  </data>
+  <data name="ComponentsTooPoor" xml:space="preserve">
+    <value>Les derniers composants d'Artisan n'étaient pas assez bons pour être échangés. Vérifiez votre équipement et les réglages d'Artisan, puis réessayez.</value>
+  </data>
+  <data name="RunnerDigMaps" xml:space="preserve">
+    <value>Déterrer {0} avec des cartes au trésor</value>
+  </data>
+  <data name="RunnerDigMap" xml:space="preserve">
+    <value>Suivre la carte et ouvrir le coffre</value>
+  </data>
+  <data name="MapOtherActive" xml:space="preserve">
+    <value>Terminez d'abord la carte au trésor déjà déchiffrée, puis réessayez.</value>
+  </data>
+  <data name="MapNoSpot" xml:space="preserve">
+    <value>L'emplacement de la carte n'a pas pu être lu. Réessayez.</value>
+  </data>
+  <data name="MapCouldntDecipher" xml:space="preserve">
+    <value>La carte n'a pas pu être déchiffrée.</value>
+  </data>
+  <data name="MapCouldntReachSpot" xml:space="preserve">
+    <value>Impossible d'atteindre l'emplacement de la carte.</value>
+  </data>
+  <data name="MapNoCoffer" xml:space="preserve">
+    <value>Aucun coffre n'est apparu à l'endroit indiqué par la carte.</value>
+  </data>
+  <data name="MapFightTooLong" xml:space="preserve">
+    <value>Le combat près du coffre a duré plus de 10 minutes.</value>
+  </data>
+  <data name="MapCofferStayedShut" xml:space="preserve">
+    <value>Le coffre n'a pas donné sa récompense. Ouvrez-le vous-même, puis réessayez.</value>
+  </data>
 </root>

@@ -2650,6 +2650,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29645
       ],
@@ -2721,6 +2722,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29646
       ],
@@ -2792,6 +2794,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29647
       ],
@@ -2863,6 +2866,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29648
       ],
@@ -2934,6 +2938,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29649
       ],
@@ -3006,6 +3011,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29650
       ],
@@ -3077,6 +3083,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29651
       ],
@@ -3149,6 +3156,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29652
       ],
@@ -3330,6 +3338,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29653
       ],
@@ -3401,6 +3410,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29654
       ],
@@ -3495,6 +3505,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29655
       ],
@@ -3589,6 +3600,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29656
       ],
@@ -3660,6 +3672,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29657
       ],
@@ -3755,6 +3768,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29658
       ],
@@ -3873,6 +3887,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29659
       ],
@@ -3967,6 +3982,7 @@
         false
       ],
       "role": "craft",
+      "hq": true,
       "materialIds": [
         29660
       ],
@@ -15277,8 +15293,7 @@
       "materialIds": [
         7883
       ],
-      "obtain": "buy",
-      "obtainVia": "Hunt seals"
+      "obtain": "content"
     },
     {
       "step": "Zodiac",

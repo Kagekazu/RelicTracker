@@ -5,27 +5,19 @@ namespace RelicTracker.Tests;
 
 public class ComponentChainTests
 {
-    // Bags, crafting and trading reduced to counts; `reward` is what each component trades for.
-    private static (uint Bought, int Rounds, uint Final) Run(uint reward, uint tradable = 100)
+    // Bags, crafting and trading reduced to counts; `reward` is what each component trades for, every `failEvery`th craft is wasted.
+    private static (uint Bought, int Rounds, uint Final) Run(uint reward, uint failEvery = uint.MaxValue)
     {
         uint[] materials = new uint[4];
         uint[] components = new uint[3];
         uint[] perCraft = [1, 2, 2];
-        uint bought = 0;
+        uint bought = 0, crafted = 0;
         var rounds = 0;
         ComponentChain.Tier[] Tiers() => [.. Enumerable.Range(0, 3).Select(i => new ComponentChain.Tier(materials[i], components[i], perCraft[i]))];
-        int? last = null;
         while (rounds < 10_000)
         {
-            var now = ComponentChain.Progress(Tiers(), materials[3]);
-            if (now <= last)
-            {
-                break;
-            }
-
-            last = now;
             var (step, tier, amount) = ComponentChain.Next(Tiers(), materials[3], 60, 2);
-            if (step == ChainStep.Done)
+            if (step == ChainStep.Done || (step == ChainStep.Buy && bought + amount > ComponentChain.MostNeeded(Tiers(), 60)))
             {
                 break;
             }
@@ -39,7 +31,12 @@ public class ComponentChainTests
                     break;
                 case ChainStep.Craft:
                     materials[tier] -= amount * perCraft[tier];
-                    components[tier] += amount * tradable / 100;
+                    components[tier] += (uint)Enumerable.Range(0, (int)amount).Count(_ => ++crafted % failEvery != 0);
+                    if (ComponentChain.BatchFailed(amount, components[tier]))
+                    {
+                        return (bought, rounds, materials[3]);
+                    }
+
                     break;
                 case ChainStep.HandIn:
                     for (var index = 0; index < 3; index++)
@@ -66,12 +63,28 @@ public class ComponentChainTests
     {
         var (bought, _, final) = Run(reward: 1);
         Assert.True(final >= 60);
-        Assert.InRange(bought, 60u, 260u);
+        Assert.InRange(bought, 60u, 240u);
+    }
+
+    [Fact]
+    public void AFewWastedComponentsDontStopTheChain()
+    {
+        var (bought, _, final) = Run(reward: 2, failEvery: 10);
+        Assert.True(final >= 60);
+        Assert.InRange(bought, 31u, 60u);
     }
 
     [Fact]
     public void ComponentsTooPoorToTradeStopTheChain()
     {
-        Assert.Equal((30u, 2, 0u), Run(reward: 2, tradable: 0));
+        Assert.Equal((30u, 2, 0u), Run(reward: 2, failEvery: 1));
+    }
+
+    [Fact]
+    public void CraftsLeftCountsWhatIsAlreadyHeld()
+    {
+        Assert.Equal([30u, 30u, 30u], ComponentChain.CraftsLeft([new(0, 0, 1), new(0, 0, 2), new(0, 0, 2)], 0, 60, 2));
+        Assert.Equal([0u, 5u, 25u], ComponentChain.CraftsLeft([new(0, 0, 1), new(10, 0, 2), new(40, 0, 2)], 10, 60, 2));
+        Assert.Equal(240u, ComponentChain.MostNeeded([new(0, 0, 1), new(0, 0, 2), new(0, 0, 2)], 60));
     }
 }

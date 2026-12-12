@@ -655,4 +655,43 @@
   <data name="TomestoneRunEndedEarly" xml:space="preserve">
     <value>{0}이(가) 중간에 끝났거나 석판을 받지 못했습니다. AutoDuty가 멈춘 이유를 확인한 뒤 다시 시도하세요.</value>
   </data>
+  <data name="RunnerMakeComponents" xml:space="preserve">
+    <value>{0} 준비: 부품 제작 및 교환</value>
+  </data>
+  <data name="RunnerLearnRecipeBook" xml:space="preserve">
+    <value>먼저 {0}을(를) 습득하세요. 부품 제작에 필요합니다</value>
+  </data>
+  <data name="RunnerLevelForComponents" xml:space="preserve">
+    <value>{0} 레벨을 {1}까지 올리세요. 부품 제작에 필요합니다</value>
+  </data>
+  <data name="ComponentsTooPoor" xml:space="preserve">
+    <value>Artisan이 마지막으로 제작한 부품은 교환할 수 있는 품질이 아니었습니다. 장비와 Artisan 설정을 확인한 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="RunnerDigMaps" xml:space="preserve">
+    <value>보물지도로 {0} 파내기</value>
+  </data>
+  <data name="RunnerDigMap" xml:space="preserve">
+    <value>지도를 따라가 보물상자 열기</value>
+  </data>
+  <data name="MapOtherActive" xml:space="preserve">
+    <value>이미 해독한 보물지도를 먼저 끝낸 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="MapNoSpot" xml:space="preserve">
+    <value>지도의 위치를 읽을 수 없습니다. 다시 시도하세요.</value>
+  </data>
+  <data name="MapCouldntDecipher" xml:space="preserve">
+    <value>지도를 해독하지 못했습니다.</value>
+  </data>
+  <data name="MapCouldntReachSpot" xml:space="preserve">
+    <value>지도의 위치에 도달하지 못했습니다.</value>
+  </data>
+  <data name="MapNoCoffer" xml:space="preserve">
+    <value>지도가 가리키는 곳에 보물상자가 나타나지 않았습니다.</value>
+  </data>
+  <data name="MapFightTooLong" xml:space="preserve">
+    <value>보물상자 전투가 10분을 넘었습니다.</value>
+  </data>
+  <data name="MapCofferStayedShut" xml:space="preserve">
+    <value>보물상자에서 보상을 받지 못했습니다. 직접 연 뒤 다시 시도하세요.</value>
+  </data>
 </root>

@@ -129,7 +129,7 @@ craft_step("Lucis", 5, [
 craft_step("Skysteel +1", 20, [
     "Oddly Specific Petrified Orb", "Oddly Specific Rivets", "Oddly Specific Wire", "Oddly Specific Whetstone",
     "Oddly Specific Leather", "Oddly Specific Moonbeam Silk", "Oddly Specific Synthetic Resin", "Oddly Specific Seed Extract",
-])
+], hq=True)
 add("Skysteel +1","Oddly Specific Obsidian",340,SLOT["MIN"]); add("Skysteel +1","Oddly Specific Mineral Sand",120,SLOT["MIN"])
 add("Skysteel +1","Oddly Specific Latex",340,SLOT["BTN"]); add("Skysteel +1","Oddly Specific Fossil Dust",120,SLOT["BTN"])
 add("Skysteel +1","Thinker's Coral",40,SLOT["FSH"])
@@ -138,7 +138,7 @@ add("Skysteel +1","Thinker's Coral",40,SLOT["FSH"])
 craft_step("Dragonsung", 30, [
     "Oddly Specific Shaft", "Oddly Specific Fitting", "Oddly Specific Chainmail Sheet", "Oddly Specific Gemstone",
     "Oddly Specific Vellum", "Oddly Specific Velvet", "Oddly Specific Glass", "Oddly Specific Seed Flour",
-], flatten=True)
+], flatten=True, hq=True)
 add("Dragonsung","Oddly Specific Dark Matter",510,SLOT["MIN"]); add("Dragonsung","Oddly Specific Striking Stone",180,SLOT["MIN"])
 add("Dragonsung","Oddly Specific Amber",510,SLOT["BTN"]); add("Dragonsung","Oddly Specific Bauble",180,SLOT["BTN"])
 add("Dragonsung","Dragonspine",60,SLOT["FSH"])
@@ -457,6 +457,8 @@ OBTAIN_OVERRIDES = {
     **{f"Resplendent {CLASS_NAME[cls]}'s Final Material": ("craft", "") for cls in C},
     # Ulan's exchange is not represented in SpecialShop.
     "Crystal Sand": ("trade", ""),
+    # Dug up with Auriana's Mysterious Maps; hunt seals are never spent on it (Kage).
+    "Alexandrite": ("content", ""),
     # Lead with Eureka farming even where a vendor also accepts zone crystals.
     **{item: ("content", "") for item in
        ["Protean Crystal", "Pazuzu's Feather", "Louhi's Ice", "Penthesilea's Flame"]},
@@ -491,6 +493,8 @@ for expansion_rows in data.values():
             alternative = next((c for c in CURRENCY_PREFERENCE
                                 if c in KNIGHTSHOPPER_CURRENCIES and ("buy", c) in obtain_index.ways(ids)), "")
         else:
+            alternative = ""
+        if row["material"] == "Alexandrite":
             alternative = ""
         if alternative:
             row["buyAlternative"] = alternative
