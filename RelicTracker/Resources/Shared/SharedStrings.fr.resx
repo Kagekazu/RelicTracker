@@ -83,18 +83,6 @@
   <data name="RelicDataFailedToLoad" xml:space="preserve">
     <value>Échec du chargement des données de reliques. Rechargez Reliquary dans /xlplugins ou consultez le journal de Dalamud.</value>
   </data>
-  <data name="Recheck" xml:space="preserve">
-    <value>Actualiser</value>
-  </data>
-  <data name="RefreshCollectAndMogVault" xml:space="preserve">
-    <value>Actualise FFXIV Collect et relit les quantités de l'inventaire MogVault.</value>
-  </data>
-  <data name="FetchLatestRelicProgress" xml:space="preserve">
-    <value>Récupère la dernière progression des reliques sur FFXIV Collect.</value>
-  </data>
-  <data name="RereadOwnedRelicItems" xml:space="preserve">
-    <value>Relit les reliques possédées (et les répliques) dans l'inventaire MogVault.</value>
-  </data>
   <data name="MogVaultPlusCollect" xml:space="preserve">
     <value>MogVault + Collect</value>
   </data>

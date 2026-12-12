@@ -54,18 +54,6 @@
   <data name="RelicDataFailedToLoad" xml:space="preserve">
     <value>遺物資料載入失敗。請在 /xlplugins 重新載入 Reliquary，或查看 Dalamud 記錄。</value>
   </data>
-  <data name="Recheck" xml:space="preserve">
-    <value>重新檢查</value>
-  </data>
-  <data name="RefreshCollectAndMogVault" xml:space="preserve">
-    <value>重新整理 FFXIV Collect，並重新讀取 MogVault 的物品欄統計。</value>
-  </data>
-  <data name="FetchLatestRelicProgress" xml:space="preserve">
-    <value>從 FFXIV Collect 取得最新遺物進度。</value>
-  </data>
-  <data name="RereadOwnedRelicItems" xml:space="preserve">
-    <value>重新讀取 MogVault 物品欄中持有的遺物物品（包含複製品）。</value>
-  </data>
   <data name="MogVaultPlusCollect" xml:space="preserve">
     <value>MogVault + Collect</value>
   </data>

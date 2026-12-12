@@ -47,17 +47,8 @@
   <data name="SeriesCount" xml:space="preserve">
     <value>{0}シリーズ</value>
   </data>
-  <data name="SearchRelicsExpansionsOrJobs" xml:space="preserve">
-    <value>レリック・拡張パッケージ・ジョブを検索</value>
-  </data>
   <data name="MogVaultIsOffShowingSavedProgress" xml:space="preserve">
     <value>MogVaultが無効です。保存済みの進行状況を表示しています。</value>
-  </data>
-  <data name="NoRelicsMatchYourSearch" xml:space="preserve">
-    <value>検索に一致するレリックはありません。</value>
-  </data>
-  <data name="ClearSearch" xml:space="preserve">
-    <value>検索をクリア</value>
   </data>
   <data name="Icon" xml:space="preserve">
     <value>アイコン</value>

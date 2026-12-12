@@ -83,18 +83,6 @@
   <data name="RelicDataFailedToLoad" xml:space="preserve">
     <value>レリックデータを読み込めませんでした。/xlpluginsでReliquaryを再読み込みするか、Dalamudのログを確認してください。</value>
   </data>
-  <data name="Recheck" xml:space="preserve">
-    <value>再確認</value>
-  </data>
-  <data name="RefreshCollectAndMogVault" xml:space="preserve">
-    <value>FFXIV Collectを更新し、MogVaultの所持数を読み直します。</value>
-  </data>
-  <data name="FetchLatestRelicProgress" xml:space="preserve">
-    <value>FFXIV Collectから最新のレリック進行状況を取得します。</value>
-  </data>
-  <data name="RereadOwnedRelicItems" xml:space="preserve">
-    <value>MogVaultの所持品から、所持しているレリック（とレプリカ）を読み直します。</value>
-  </data>
   <data name="MogVaultPlusCollect" xml:space="preserve">
     <value>MogVault + Collect</value>
   </data>

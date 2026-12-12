@@ -28,6 +28,7 @@ public sealed partial class PluginUI
         }
 
         ImGui.TextColored(HeaderColor, armor is not null || weapon is not null ? GameText.Name(armor?.LineName ?? weapon?.CollectType) : RelicsStrings.UpgradePath);
+        ImGui.SameLine();
         ImGui.TextColored(MutedColor, GameText.Expansion(expansion));
 
         var ownership = GetOwnership();
@@ -52,49 +53,29 @@ public sealed partial class PluginUI
             ? config.DetailJob
             : jobList.ElementAtOrDefault(DefaultJobSlot(weapon, ownership)) ?? string.Empty;
 
-        DrawRelicWeaponStatusChips(weapon, ownership, jobList);
-        DrawFinishRelicButton(weapon, job, IndexOfJob(jobList, job), ownership);
+        DrawFinishRelicButton(weapon, job, IndexOfJob(jobList, job), ownership, DrawRelicWeaponStatusChips());
         EndStickyHeader();
 
         var slotIndex = IndexOfJob(jobList, job);
         DrawWeaponUpgradeDetail(weapon, jobList, job, slotIndex, ownership);
     }
 
-    private void DrawRelicWeaponStatusChips(RelicLine line, RelicOwnership ownership, IReadOnlyList<string> jobList)
+    private bool DrawRelicWeaponStatusChips()
     {
         ImGui.Spacing();
-        bool collectLinked = CollectActive;
-        bool inventoryLinked = MogVaultIpc.IsReady;
-
-        int tiers = VisibleTierCount(line);
-        int complete = 0;
-        for (int slot = 0; slot < jobList.Count; slot++)
-        {
-            if (tiers > 0 && ownership.IsStepDoneOrManual(line, slot, tiers - 1))
-            {
-                complete++;
-            }
-        }
-
-        if (inventoryLinked || collectLinked)
-        {
-            DrawProgressSourceChip(inventoryLinked, collectLinked);
-        }
-        else
+        var chip = false;
+        if (!MogVaultIpc.IsReady && !CollectActive)
         {
             DrawStatusChip(RelicsStrings.SavedProgress, StatusChipKind.Muted);
+            chip = true;
         }
-
-        ImGui.SameLine();
-        DrawStatusChip(Loc.Format(RelicsStrings.CompletedTotalJobs, complete, line.Jobs), complete == line.Jobs ? StatusChipKind.Ok : StatusChipKind.Muted);
-
-        if (collectLinked && ffxivCollect.IsLoading)
+        else if (CollectActive && ffxivCollect.IsLoading)
         {
-            ImGui.SameLine();
             DrawStatusChip(RelicsStrings.Syncing, StatusChipKind.Warn);
+            chip = true;
         }
 
-        DrawProgressRecheckButton();
+        return chip;
     }
 
     private static string QuestDetailsStep(RelicLine line, string stepName) =>

@@ -12,19 +12,7 @@ public sealed partial class PluginUI
     private void DrawRelicArmorStatusChips(ArmorLine armor, RelicOwnership ownership)
     {
         ImGui.Spacing();
-        var owned = OwnedPieces(armor, ownership);
-        var total = armor.TotalPieces;
-        var complete = total > 0 && owned >= total;
-
-        if (ArmorAutoTracked)
-        {
-            bool inventory = MogVaultIpc.IsReady;
-            DrawProgressSourceChip(inventory, CollectActive);
-
-            ImGui.SameLine();
-            DrawStatusChip(Loc.Format(RelicsStrings.OwnedTotalPieces, owned, total), complete ? StatusChipKind.Ok : StatusChipKind.Muted);
-        }
-        else
+        if (!ArmorAutoTracked)
         {
             DrawStatusChip(RelicsStrings.SavedProgress, StatusChipKind.Muted);
             ImGui.SameLine();

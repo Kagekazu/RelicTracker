@@ -18,17 +18,8 @@
   <data name="SeriesCount" xml:space="preserve">
     <value>{0} 個系列</value>
   </data>
-  <data name="SearchRelicsExpansionsOrJobs" xml:space="preserve">
-    <value>搜尋遺物、資料片或職業</value>
-  </data>
   <data name="MogVaultIsOffShowingSavedProgress" xml:space="preserve">
     <value>MogVault 已關閉。正在顯示已儲存的進度。</value>
-  </data>
-  <data name="NoRelicsMatchYourSearch" xml:space="preserve">
-    <value>找不到符合搜尋條件的遺物。</value>
-  </data>
-  <data name="ClearSearch" xml:space="preserve">
-    <value>清除搜尋</value>
   </data>
   <data name="Icon" xml:space="preserve">
     <value>圖示</value>

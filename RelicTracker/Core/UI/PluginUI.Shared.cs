@@ -172,30 +172,6 @@ public sealed partial class PluginUI
         }
     }
 
-    private void DrawProgressRecheckButton()
-    {
-        if (config.CollectCharacterId == 0 && !MogVaultIpc.IsReady)
-        {
-            return;
-        }
-
-        ImGui.SameLine();
-        if (ImGui.Button(SharedStrings.Recheck + "##recheck"))
-        {
-            TriggerProgressRecheck();
-        }
-
-        if (ImGui.IsItemHovered())
-        {
-            var tooltip = config.CollectCharacterId != 0 && MogVaultIpc.IsReady
-                ? SharedStrings.RefreshCollectAndMogVault
-                : config.CollectCharacterId != 0
-                    ? SharedStrings.FetchLatestRelicProgress
-                    : SharedStrings.RereadOwnedRelicItems;
-            ImGui.SetTooltip(tooltip);
-        }
-    }
-
     private void DrawProgressSourceChip(bool inventoryLinked, bool collectLinked)
     {
         var label = inventoryLinked && collectLinked

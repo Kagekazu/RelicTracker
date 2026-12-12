@@ -75,12 +75,6 @@ namespace RelicTracker.Resources.Shared {
             }
         }
 
-        internal static string FetchLatestRelicProgress {
-            get {
-                return ResourceManager.GetString("FetchLatestRelicProgress", resourceCulture);
-            }
-        }
-
         internal static string FfxivCollect {
             get {
                 return ResourceManager.GetString("FfxivCollect", resourceCulture);
@@ -189,27 +183,9 @@ namespace RelicTracker.Resources.Shared {
             }
         }
 
-        internal static string Recheck {
-            get {
-                return ResourceManager.GetString("Recheck", resourceCulture);
-            }
-        }
-
-        internal static string RefreshCollectAndMogVault {
-            get {
-                return ResourceManager.GetString("RefreshCollectAndMogVault", resourceCulture);
-            }
-        }
-
         internal static string RelicDataFailedToLoad {
             get {
                 return ResourceManager.GetString("RelicDataFailedToLoad", resourceCulture);
-            }
-        }
-
-        internal static string RereadOwnedRelicItems {
-            get {
-                return ResourceManager.GetString("RereadOwnedRelicItems", resourceCulture);
             }
         }
 

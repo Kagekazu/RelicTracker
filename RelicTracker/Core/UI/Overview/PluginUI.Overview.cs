@@ -9,10 +9,8 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    private string collectionSearch = string.Empty;
     private readonly Dictionary<string, string?> listStates = [];
     private (RelicOwnership? Ownership, string? Job) listStatesFor;
-    private bool restoreCollectionScroll;
 
     private void DrawRelicsTab()
     {
@@ -40,18 +38,9 @@ public sealed partial class PluginUI
 
     private void DrawCollection()
     {
-
         RefreshCollectIfStale();
         var ownership = GetOwnership();
         var statuses = GetStatuses();
-        string query = collectionSearch.Trim();
-
-        ImGui.SetNextItemWidth(-1);
-        if (ImGui.InputTextWithHint("##CollectionSearch", OverviewStrings.SearchRelicsExpansionsOrJobs, ref collectionSearch, 128))
-        {
-            query = collectionSearch.Trim();
-            restoreCollectionScroll = true;
-        }
 
         if (!MogVaultIpc.IsReady)
         {
@@ -64,16 +53,9 @@ public sealed partial class PluginUI
             return;
         }
 
-        if (restoreCollectionScroll)
-        {
-            ImGui.SetScrollY(0);
-            restoreCollectionScroll = false;
-        }
-
-        var weapons = statuses.Where(status => !ExpansionNames.IsTools(status.Line.Expansion) && LineMatches(status.Line, query)).ToArray();
-        var tools = statuses.Where(status => ExpansionNames.IsTools(status.Line.Expansion) && LineMatches(status.Line, query)).ToArray();
-        var armors = catalog.Expansions.SelectMany(catalog.ArmorLinesFor).Where(armor => ExpansionMatches(armor.Expansion, query)
-            || Matches(armor.LineName, query) || armor.Sets.Any(set => Matches(set.Name, query))).ToArray();
+        var weapons = statuses.Where(status => !ExpansionNames.IsTools(status.Line.Expansion)).ToArray();
+        var tools = statuses.Where(status => ExpansionNames.IsTools(status.Line.Expansion)).ToArray();
+        var armors = catalog.Expansions.SelectMany(catalog.ArmorLinesFor).ToArray();
 
         DrawLineGroup(OverviewStrings.Weapons, weapons, ownership, withExpansion: true);
         DrawLineGroup(OverviewStrings.Tools, tools, ownership, withExpansion: false);
@@ -87,15 +69,6 @@ public sealed partial class PluginUI
                 uint iconItem = armor.AllTiers.SelectMany(tier => tier.PieceIds).FirstOrDefault(id => id != 0);
                 DrawCollectionEntry(armor.Expansion, armor.LineName, $"{OverviewStrings.Armor} · {GameText.Expansion(armor.Expansion)}", iconItem, owned, total,
                     total > 0 ? (float)owned / total : 0, GameText.Expansion(armor.Expansion));
-            }
-        }
-
-        if (weapons.Length + tools.Length + armors.Length == 0)
-        {
-            ImGui.TextUnformatted(OverviewStrings.NoRelicsMatchYourSearch);
-            if (ImGui.Button(OverviewStrings.ClearSearch + "##clear_search"))
-            {
-                collectionSearch = string.Empty;
             }
         }
     }
@@ -152,12 +125,6 @@ public sealed partial class PluginUI
             : Loc.Format(string.Equals(EnglishJobs.Current, line.JobList[slot], StringComparison.Ordinal) ? OverviewStrings.ListYouAt : OverviewStrings.ListFurthestAt,
                 GameText.Job(line.JobList[slot]), GameText.Name(line.StepName(tier)));
     }
-
-    private static bool LineMatches(RelicLine line, string query) =>
-        ExpansionMatches(line.Expansion, query) || Matches(line.CollectType, query) || line.JobList.Any(job => Matches(job, query));
-
-    private static bool ExpansionMatches(string expansion, string query) =>
-        Matches(GameText.Expansion(expansion), query) || Matches(ExpansionNames.LongName(expansion), query) || Matches(expansion, query);
 
     private void DrawCollectionEntry(
         string expansion, string name, string kind, uint itemId, int done, int total, float progress, string? sub)

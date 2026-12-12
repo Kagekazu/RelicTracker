@@ -54,7 +54,6 @@ public sealed partial class PluginUI
             DrawStatusChip(UltimatesStrings.SavedProgress, StatusChipKind.Muted);
         }
 
-        DrawProgressRecheckButton();
         if (!inventoryLinked)
         {
             ImGui.TextWrapped(UltimatesStrings.MogVaultIsOffShowingSavedProgress);

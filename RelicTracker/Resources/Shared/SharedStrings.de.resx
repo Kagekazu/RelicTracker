@@ -54,18 +54,6 @@
   <data name="RelicDataFailedToLoad" xml:space="preserve">
     <value>Reliktdaten konnten nicht geladen werden. Lade Reliquary in /xlplugins neu oder prüfe das Dalamud-Protokoll.</value>
   </data>
-  <data name="Recheck" xml:space="preserve">
-    <value>Erneut prüfen</value>
-  </data>
-  <data name="RefreshCollectAndMogVault" xml:space="preserve">
-    <value>Aktualisiert FFXIV Collect und liest die Inventarzahlen aus MogVault erneut ein.</value>
-  </data>
-  <data name="FetchLatestRelicProgress" xml:space="preserve">
-    <value>Ruft den neuesten Reliktfortschritt von FFXIV Collect ab.</value>
-  </data>
-  <data name="RereadOwnedRelicItems" xml:space="preserve">
-    <value>Liest vorhandene Reliktgegenstände (und Repliken) erneut aus dem MogVault-Inventar ein.</value>
-  </data>
   <data name="MogVaultPlusCollect" xml:space="preserve">
     <value>MogVault + Collect</value>
   </data>

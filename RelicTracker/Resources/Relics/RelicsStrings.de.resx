@@ -122,9 +122,6 @@
   <data name="OwnedTotalNext" xml:space="preserve">
     <value>{0}/{1} · Nächste</value>
   </data>
-  <data name="OwnedTotalPieces" xml:space="preserve">
-    <value>{0}/{1} Teile</value>
-  </data>
   <data name="EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn" xml:space="preserve">
     <value>Aktiviere MogVault oder verknüpfe FFXIV Collect unter „Einrichtung“, um deine vorhandenen Teile zu sehen.</value>
   </data>
@@ -190,9 +187,6 @@
   </data>
   <data name="SavedProgress" xml:space="preserve">
     <value>Gespeicherter Fortschritt</value>
-  </data>
-  <data name="CompletedTotalJobs" xml:space="preserve">
-    <value>{0}/{1} Jobs</value>
   </data>
   <data name="Syncing" xml:space="preserve">
     <value>Synchronisierung …</value>

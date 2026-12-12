@@ -47,17 +47,8 @@
   <data name="SeriesCount" xml:space="preserve">
     <value>{0} séries</value>
   </data>
-  <data name="SearchRelicsExpansionsOrJobs" xml:space="preserve">
-    <value>Rechercher une relique, une extension ou un job</value>
-  </data>
   <data name="MogVaultIsOffShowingSavedProgress" xml:space="preserve">
     <value>MogVault est désactivé. Affichage de la progression enregistrée.</value>
-  </data>
-  <data name="NoRelicsMatchYourSearch" xml:space="preserve">
-    <value>Aucune relique ne correspond à votre recherche.</value>
-  </data>
-  <data name="ClearSearch" xml:space="preserve">
-    <value>Effacer la recherche</value>
   </data>
   <data name="Icon" xml:space="preserve">
     <value>Icône</value>

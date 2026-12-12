@@ -177,12 +177,6 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string CompletedTotalJobs {
-            get {
-                return ResourceManager.GetString("CompletedTotalJobs", resourceCulture);
-            }
-        }
-
         internal static string CosmicNeedsBattleGearset {
             get {
                 return ResourceManager.GetString("CosmicNeedsBattleGearset", resourceCulture);
@@ -504,12 +498,6 @@ namespace RelicTracker.Resources.Relics {
         internal static string OwnedTotalNext {
             get {
                 return ResourceManager.GetString("OwnedTotalNext", resourceCulture);
-            }
-        }
-
-        internal static string OwnedTotalPieces {
-            get {
-                return ResourceManager.GetString("OwnedTotalPieces", resourceCulture);
             }
         }
 

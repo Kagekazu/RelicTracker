@@ -47,17 +47,8 @@
   <data name="SeriesCount" xml:space="preserve">
     <value>{0}개 계열</value>
   </data>
-  <data name="SearchRelicsExpansionsOrJobs" xml:space="preserve">
-    <value>유물, 확장팩 또는 직업 검색</value>
-  </data>
   <data name="MogVaultIsOffShowingSavedProgress" xml:space="preserve">
     <value>MogVault가 꺼져 있습니다. 저장된 진행도를 표시합니다.</value>
-  </data>
-  <data name="NoRelicsMatchYourSearch" xml:space="preserve">
-    <value>검색 결과가 없습니다.</value>
-  </data>
-  <data name="ClearSearch" xml:space="preserve">
-    <value>검색 지우기</value>
   </data>
   <data name="Icon" xml:space="preserve">
     <value>아이콘</value>

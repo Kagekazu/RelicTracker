@@ -77,8 +77,6 @@ public sealed partial class PluginUI : Window
         page = Page.Collection;
         inspectedTier = null;
         armorSelection = null;
-        collectionSearch = string.Empty;
-        restoreCollectionScroll = true;
         config.PersistIfDirty();
         base.OnClose();
     }

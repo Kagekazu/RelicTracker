@@ -122,9 +122,6 @@
   <data name="OwnedTotalNext" xml:space="preserve">
     <value>{0}/{1} · 下一件</value>
   </data>
-  <data name="OwnedTotalPieces" xml:space="preserve">
-    <value>{0}/{1} 件</value>
-  </data>
   <data name="EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn" xml:space="preserve">
     <value>請在設定中啟用 MogVault 或連結 FFXIV Collect，以查看你持有哪些部位。</value>
   </data>
@@ -190,9 +187,6 @@
   </data>
   <data name="SavedProgress" xml:space="preserve">
     <value>已儲存的進度</value>
-  </data>
-  <data name="CompletedTotalJobs" xml:space="preserve">
-    <value>{0}/{1} 個職業</value>
   </data>
   <data name="Syncing" xml:space="preserve">
     <value>同步中…</value>

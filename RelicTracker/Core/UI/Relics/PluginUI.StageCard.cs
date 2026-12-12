@@ -66,7 +66,7 @@ public sealed partial class PluginUI
         EndPanel();
     }
 
-    private void DrawFinishRelicButton(RelicLine line, string job, int slot, RelicOwnership ownership)
+    private void DrawFinishRelicButton(RelicLine line, string job, int slot, RelicOwnership ownership, bool sameLine)
     {
         var current = slot < 0 ? int.MaxValue : CurrentStepTier(line, slot, ownership);
         if (current >= VisibleTierCount(line) || !StageRunnable(line, line.StepName(current), slot) || WaitsForFirstLucis(line, slot))
@@ -75,7 +75,11 @@ public sealed partial class PluginUI
         }
 
         var (wrongJob, gearset) = JobFor(line, line.StepName(current), job);
-        ImGui.SameLine();
+        if (sameLine)
+        {
+            ImGui.SameLine();
+        }
+
         using (ImRaii.Disabled(stepRunner.IsRunning || (wrongJob && gearset < 0)))
         {
             if (ImGui.Button(Loc.Format(RelicsStrings.FinishThisRelicFor, GameText.Job(job)) + "##runner_chain"))

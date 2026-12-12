@@ -83,18 +83,6 @@
   <data name="RelicDataFailedToLoad" xml:space="preserve">
     <value>遗器数据加载失败。请在 /xlplugins 中重新加载 Reliquary，或查看 Dalamud 日志。</value>
   </data>
-  <data name="Recheck" xml:space="preserve">
-    <value>重新检查</value>
-  </data>
-  <data name="RefreshCollectAndMogVault" xml:space="preserve">
-    <value>刷新 FFXIV Collect，并重新读取 MogVault 的背包数量。</value>
-  </data>
-  <data name="FetchLatestRelicProgress" xml:space="preserve">
-    <value>从 FFXIV Collect 获取最新遗器进度。</value>
-  </data>
-  <data name="RereadOwnedRelicItems" xml:space="preserve">
-    <value>从 MogVault 背包重新读取已拥有的遗器物品（及复刻品）。</value>
-  </data>
   <data name="MogVaultPlusCollect" xml:space="preserve">
     <value>MogVault + Collect</value>
   </data>

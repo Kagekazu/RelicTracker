@@ -57,12 +57,6 @@ namespace RelicTracker.Resources.Overview {
             }
         }
 
-        internal static string ClearSearch {
-            get {
-                return ResourceManager.GetString("ClearSearch", resourceCulture);
-            }
-        }
-
         internal static string Icon {
             get {
                 return ResourceManager.GetString("Icon", resourceCulture);
@@ -84,12 +78,6 @@ namespace RelicTracker.Resources.Overview {
         internal static string MogVaultIsOffShowingSavedProgress {
             get {
                 return ResourceManager.GetString("MogVaultIsOffShowingSavedProgress", resourceCulture);
-            }
-        }
-
-        internal static string NoRelicsMatchYourSearch {
-            get {
-                return ResourceManager.GetString("NoRelicsMatchYourSearch", resourceCulture);
             }
         }
 
@@ -126,12 +114,6 @@ namespace RelicTracker.Resources.Overview {
         internal static string ProgressCountAndKind {
             get {
                 return ResourceManager.GetString("ProgressCountAndKind", resourceCulture);
-            }
-        }
-
-        internal static string SearchRelicsExpansionsOrJobs {
-            get {
-                return ResourceManager.GetString("SearchRelicsExpansionsOrJobs", resourceCulture);
             }
         }
 

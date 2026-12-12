@@ -83,18 +83,6 @@
   <data name="RelicDataFailedToLoad" xml:space="preserve">
     <value>유물 데이터를 불러오지 못했습니다. /xlplugins에서 Reliquary를 다시 불러오거나 Dalamud 로그를 확인하세요.</value>
   </data>
-  <data name="Recheck" xml:space="preserve">
-    <value>다시 확인</value>
-  </data>
-  <data name="RefreshCollectAndMogVault" xml:space="preserve">
-    <value>FFXIV Collect를 새로 고치고 MogVault 소지품 수를 다시 읽습니다.</value>
-  </data>
-  <data name="FetchLatestRelicProgress" xml:space="preserve">
-    <value>FFXIV Collect에서 최신 유물 진행도를 가져옵니다.</value>
-  </data>
-  <data name="RereadOwnedRelicItems" xml:space="preserve">
-    <value>MogVault 소지품에서 보유한 유물 아이템과 복제품을 다시 읽습니다.</value>
-  </data>
   <data name="MogVaultPlusCollect" xml:space="preserve">
     <value>MogVault + Collect</value>
   </data>
