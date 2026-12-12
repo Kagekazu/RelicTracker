@@ -95,10 +95,27 @@ public sealed partial class PluginUI
         }
 
         var ultimates = catalog.UltimateLines;
-        var showUltimates = ultimates.Count > 0 && (query.Length == 0 || UltimatesStrings.UltimateWeapons.Contains(query, StringComparison.OrdinalIgnoreCase));
-        if (showUltimates)
+        bool Shown(string label) => query.Length == 0 || label.Contains(query, StringComparison.OrdinalIgnoreCase);
+        var showUltimates = ultimates.Count > 0 && Shown(UltimatesStrings.UltimateWeapons);
+        var showWeaponsGrid = Shown(OverviewStrings.WeaponsOverview);
+        var showToolsGrid = Shown(OverviewStrings.ToolsOverview);
+        if (showUltimates || showWeaponsGrid || showToolsGrid)
         {
             DrawGroupHeader(OverviewStrings.OtherGroup);
+        }
+
+        if (showWeaponsGrid)
+        {
+            DrawOverviewEntry(WeaponsOverviewEntry, OverviewStrings.WeaponsOverview, statuses.Where(status => !ExpansionNames.IsTools(status.Line.Expansion)).ToArray());
+        }
+
+        if (showToolsGrid)
+        {
+            DrawOverviewEntry(ToolsOverviewEntry, OverviewStrings.ToolsOverview, statuses.Where(status => ExpansionNames.IsTools(status.Line.Expansion)).ToArray());
+        }
+
+        if (showUltimates)
+        {
             if (!ReferenceEquals(ultimatesOwned.Ownership, ownership))
             {
                 ultimatesOwned = (ownership, ultimates.Sum(line => Enumerable.Range(0, line.Jobs).Count(slot => ownership.IsStepDone(line, slot, 0))));
@@ -107,14 +124,10 @@ public sealed partial class PluginUI
             var owned = ultimatesOwned.Owned;
             var total = ultimates.Sum(line => line.Jobs);
             DrawCollectionEntry(string.Empty, UltimatesEntry, OverviewStrings.OtherGroup, ultimates[0].RelicIds.FirstOrDefault(id => id != 0),
-                owned, total, total > 0 ? (float)owned / total : 0, null, UltimatesStrings.UltimateWeapons, () =>
-                {
-                    config.DetailCollectType = UltimatesEntry;
-                    config.OnSettingChanged();
-                });
+                owned, total, total > 0 ? (float)owned / total : 0, null, UltimatesStrings.UltimateWeapons, () => SelectEntry(UltimatesEntry));
         }
 
-        if (weapons.Length + tools.Length + armors.Length == 0 && !showUltimates)
+        if (weapons.Length + tools.Length + armors.Length == 0 && !showUltimates && !showWeaponsGrid && !showToolsGrid)
         {
             ImGui.TextUnformatted(OverviewStrings.NoRelicsMatchYourSearch);
             if (ImGui.Button(OverviewStrings.ClearSearch + "##clear_search"))
@@ -122,6 +135,20 @@ public sealed partial class PluginUI
                 collectionSearch = string.Empty;
             }
         }
+    }
+
+    private void SelectEntry(string entry)
+    {
+        config.DetailCollectType = entry;
+        config.OnSettingChanged();
+    }
+
+    private void DrawOverviewEntry(string entry, string label, IReadOnlyList<RelicLineStatus> lines)
+    {
+        var done = lines.Sum(status => status.StepsDone);
+        var total = lines.Sum(status => status.StepsTotal);
+        DrawCollectionEntry(string.Empty, entry, OverviewStrings.OtherGroup, lines.Count > 0 ? lines[0].Line.RelicIds.FirstOrDefault(id => id != 0) : 0,
+            done, total, total > 0 ? (float)done / total : 0, null, label, () => SelectEntry(entry));
     }
 
     private static void DrawGroupHeader(string title)

@@ -111,16 +111,16 @@
     <value>查看公开个人资料时，可在 ffxivcollect.com 的网址中找到角色 ID，例如 ffxivcollect.com/characters/123456。链接仅为此角色保存。清空输入框并点击“保存 ID”即可解除关联。</value>
   </data>
   <data name="CraftsRelicWeaponTurnIns" xml:space="preserve">
-    <value>可从升级页面和材料页面制作遗器武器与工具的交纳物品。</value>
+    <value>制作步骤需要提交的物品。</value>
   </data>
   <data name="UpdateArtisanForRelicLists" xml:space="preserve">
     <value>请在 /xlplugins 中更新 Artisan，以使用遗器制作清单。</value>
   </data>
   <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
-    <value>保存清单以便在 Knightshopper 中查看，或立即购买缺少的材料。在 Knightshopper 设置中打开 IPC，启用两项购买选项，并将 Reliquary 添加到允许的插件中。</value>
+    <value>替你购买缺少的材料，或保存为购物清单。请在 Knightshopper 的 IPC 设置中允许一次 Reliquary。</value>
   </data>
   <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
-    <value>立即采集缺少的材料，或保存到采集清单以便之后采集。</value>
+    <value>替你采集缺少的材料，或保存到采集清单。</value>
   </data>
   <data name="NotInstalled" xml:space="preserve">
     <value>未安装</value>
@@ -153,28 +153,28 @@
     <value>同步中…</value>
   </data>
   <data name="QuestionableRunsRelicQuests" xml:space="preserve">
-    <value>“执行此步骤”会运行遗器任务及其前置任务。</value>
+    <value>完成遗器任务及其所需的前置任务。</value>
   </data>
   <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
-    <value>“执行此步骤”会前往需要兑换的 NPC 处。</value>
+    <value>带你前往步骤需要的 NPC、区域和危命任务。</value>
   </data>
   <data name="TextAdvanceFillsHandIns" xml:space="preserve">
-    <value>“执行此步骤”在兑换时用它填写交付窗口并跳过 NPC 对话。</value>
+    <value>跳过 NPC 对话并填写提交窗口。</value>
   </data>
   <data name="WahToolsCatchesFish" xml:space="preserve">
-    <value>“执行此步骤”会钓取步骤所需的鱼。</value>
+    <value>钓取步骤需要的鱼，并狩猎黄道之书的怪物。</value>
   </data>
   <data name="BossModFightsFates" xml:space="preserve">
-    <value>“执行此步骤”在刷阿特玛和 Luminous Crystal 时用它进行危命任务战斗。</value>
+    <value>刷阿特玛和 Luminous Crystal 时进行危命任务战斗。</value>
   </data>
   <data name="HelpersTab" xml:space="preserve">
     <value>辅助插件</value>
   </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
-    <value>“执行此步骤”会用它进入蜃景幻界新月岛并刷 Demiatma、Crystal Paste 和 Phantom Dispeller。</value>
+    <value>进入蜃景幻界新月岛并刷 Demiatma、Crystal Paste 和 Phantom Dispeller。</value>
   </data>
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
-    <value>“执行此步骤”会用它完成黄道之书的迷宫（解除限制或剧情辅助器）。</value>
+    <value>完成黄道之书的迷宫（解除限制或剧情辅助器）。</value>
   </data>
   <data name="ZodiacGrindDuty" xml:space="preserve">
     <value>光/Mahatma 任务</value>
@@ -183,22 +183,22 @@
     <value>“执行此步骤”会反复完成此任务，以填满 Nexus 之光并唤醒 Mahatma。高出 20 级以上时解除限制，否则使用剧情辅助器。</value>
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
-    <value>“执行此步骤”会用它完成 Cosmic 工具的任务与强化（需要支持遗器流程的版本）。</value>
+    <value>完成 Cosmic 工具的任务与强化（需要支持遗器流程的版本）。</value>
   </data>
   <data name="HelpersIntro" xml:space="preserve">
-    <value>Reliquary 通过这些插件替你完成遗器步骤。追踪进度不需要它们；请安装你的遗器用得到的插件。</value>
+    <value>Reliquary 通过这些插件替你完成遗器步骤。追踪进度不需要它们：安装你正在做的遗器会用到的插件即可。</value>
   </data>
   <data name="HelpersReady" xml:space="preserve">
     <value>{0}/{1} 已就绪</value>
   </data>
   <data name="HelpersNeeded" xml:space="preserve">
-    <value>你的遗器需要 {0} 个</value>
+    <value>已开始的遗器需要 {0} 个</value>
   </data>
   <data name="HelperColumnPlugin" xml:space="preserve">
     <value>插件</value>
   </data>
   <data name="HelperColumnDoes" xml:space="preserve">
-    <value>它为你做什么</value>
+    <value>作用</value>
   </data>
   <data name="HelperColumnUsedBy" xml:space="preserve">
     <value>使用它的遗器</value>
@@ -210,7 +210,7 @@
     <value>所有遗器</value>
   </data>
   <data name="HelperNeededByStartedRelic" xml:space="preserve">
-    <value>你已开始的遗器会用到它。</value>
+    <value>你已开始的遗器需要它。</value>
   </data>
   <data name="HelperGroupCounting" xml:space="preserve">
     <value>统计你的物品</value>

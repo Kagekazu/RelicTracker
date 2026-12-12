@@ -22,7 +22,7 @@
     <value>Stelle die Sprache von Dalamud auf {0} (oder auf „Automatisch“), damit diese Zeichen angezeigt werden.</value>
   </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
-    <value>Zählt Relikte und Materialien in deinen Taschen, bei deinen Gehilfen, in der Kommode und im Arsenal.</value>
+    <value>Zählt deine Relikte und Materialien in Taschen, bei Gehilfen, in der Kommode und im Arsenal.</value>
   </data>
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>Warte, bis {0} vollständig geladen ist, oder aktualisiere es in /xlplugins.</value>
@@ -82,16 +82,16 @@
     <value>Finde deine Charakter-ID in der URL auf ffxivcollect.com, wenn du dein öffentliches Profil aufrufst, z. B. ffxivcollect.com/characters/123456. Die Verknüpfung wird nur für diesen Charakter gespeichert. Leere das Feld und drücke auf „ID speichern“, um die Verknüpfung aufzuheben.</value>
   </data>
   <data name="CraftsRelicWeaponTurnIns" xml:space="preserve">
-    <value>Stellt Abgabegegenstände für Reliktwaffen und Werkzeuge direkt auf Verbesserungsseiten und bei den Materialien her.</value>
+    <value>Stellt die Gegenstände her, die ein Schritt abgibt.</value>
   </data>
   <data name="UpdateArtisanForRelicLists" xml:space="preserve">
     <value>Aktualisiere Artisan in /xlplugins, um Reliktherstellungslisten zu verwenden.</value>
   </data>
   <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
-    <value>Speichere eine Liste zur Ansicht in Knightshopper oder kaufe fehlende Materialien sofort. Öffne in den Knightshopper-Einstellungen den Bereich IPC, aktiviere beide Kaufoptionen und füge Reliquary zu den erlaubten Plugins hinzu.</value>
+    <value>Kauft fehlende Materialien für dich oder speichert sie als Einkaufsliste. Erlaube Reliquary einmal in den IPC-Einstellungen von Knightshopper.</value>
   </data>
   <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
-    <value>Sammle fehlende Materialien jetzt oder speichere sie für später in deiner Sammelliste.</value>
+    <value>Sammelt fehlende Materialien für dich oder speichert sie in deiner Sammelliste.</value>
   </data>
   <data name="NotInstalled" xml:space="preserve">
     <value>Nicht installiert</value>
@@ -124,28 +124,28 @@
     <value>Wird synchronisiert …</value>
   </data>
   <data name="QuestionableRunsRelicQuests" xml:space="preserve">
-    <value>„Diesen Schritt erledigen“ erledigt Relikt-Aufträge und die Aufträge davor.</value>
+    <value>Erledigt die Reliktaufträge und alle früheren Aufträge, die sie brauchen.</value>
   </data>
   <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
-    <value>„Diesen Schritt erledigen“ läuft zu den NPCs, mit denen es tauscht.</value>
+    <value>Bringt dich zu den NPCs, Gebieten und FATEs, die ein Schritt braucht.</value>
   </data>
   <data name="TextAdvanceFillsHandIns" xml:space="preserve">
-    <value>„Diesen Schritt erledigen“ nutzt es, um Abgabefenster zu füllen und bei Tauschgeschäften durch NPC-Dialoge zu klicken.</value>
+    <value>Klickt durch NPC-Dialoge und füllt Abgabefenster aus.</value>
   </data>
   <data name="WahToolsCatchesFish" xml:space="preserve">
-    <value>„Diesen Schritt erledigen“ fängt die Fische, die ein Schritt braucht.</value>
+    <value>Fängt die Fische, die ein Schritt braucht, und jagt die Monster der Zodiak-Tafeln.</value>
   </data>
   <data name="BossModFightsFates" xml:space="preserve">
-    <value>„Diesen Schritt erledigen“ kämpft damit in FATEs, während Atma und Strahlende Kristalle gefarmt werden.</value>
+    <value>Kämpft in FATEs, während Atma und Strahlende Kristalle gefarmt werden.</value>
   </data>
   <data name="HelpersTab" xml:space="preserve">
     <value>Helfer</value>
   </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
-    <value>„Diesen Schritt erledigen“ betritt damit Kreszentia und farmt Demi-Atma, Kristallpaste und Entphantomisierer.</value>
+    <value>Betritt Kreszentia und farmt Demi-Atma, Kristallpaste und Entphantomisierer.</value>
   </data>
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
-    <value>„Diesen Schritt erledigen“ absolviert damit die Dungeons der Zodiak-Tafeln (ohne Stufensynchronisation oder mit Inhaltshelfern).</value>
+    <value>Absolviert die Dungeons der Zodiak-Tafeln (ohne Stufensynchronisation oder mit Inhaltshelfern).</value>
   </data>
   <data name="ZodiacGrindDuty" xml:space="preserve">
     <value>Zodiak-Licht / Mahatma: Inhalt</value>
@@ -154,22 +154,22 @@
     <value>„Diesen Schritt erledigen“ absolviert diesen Inhalt immer wieder, um Nexus-Licht zu füllen und Mahatma zu erwecken. Ohne Stufensynchronisation, wenn du 20+ Stufen darüber bist, sonst mit Inhaltshelfern.</value>
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
-    <value>„Diesen Schritt erledigen“ erledigt damit die Missionen und Verbesserungen der kosmischen Werkzeuge (braucht eine Version mit Relikt-Läufen).</value>
+    <value>Erledigt die Missionen und Verbesserungen der kosmischen Werkzeuge (braucht eine Version mit Relikt-Läufen).</value>
   </data>
   <data name="HelpersIntro" xml:space="preserve">
-    <value>Reliquary steuert diese Plugins, um Reliktschritte für dich zu erledigen. Zum Verfolgen des Fortschritts brauchst du keines davon; installiere die, die deine Relikte nutzen.</value>
+    <value>Reliquary nutzt diese Plugins, um Reliktschritte für dich zu erledigen. Zum Verfolgen des Fortschritts brauchst du keines davon: Installiere die, die deine aktuellen Relikte nutzen.</value>
   </data>
   <data name="HelpersReady" xml:space="preserve">
     <value>{0} von {1} bereit</value>
   </data>
   <data name="HelpersNeeded" xml:space="preserve">
-    <value>{0} von deinen Relikten benötigt</value>
+    <value>{0} für begonnene Relikte nötig</value>
   </data>
   <data name="HelperColumnPlugin" xml:space="preserve">
     <value>Plugin</value>
   </data>
   <data name="HelperColumnDoes" xml:space="preserve">
-    <value>Was es für dich erledigt</value>
+    <value>Was es tut</value>
   </data>
   <data name="HelperColumnUsedBy" xml:space="preserve">
     <value>Genutzt von</value>
@@ -181,7 +181,7 @@
     <value>Jedes Relikt</value>
   </data>
   <data name="HelperNeededByStartedRelic" xml:space="preserve">
-    <value>Ein begonnenes Relikt nutzt es.</value>
+    <value>Für ein begonnenes Relikt nötig.</value>
   </data>
   <data name="HelperGroupCounting" xml:space="preserve">
     <value>Deine Gegenstände zählen</value>

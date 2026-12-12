@@ -122,4 +122,16 @@
   <data name="ListFurthestAt" xml:space="preserve">
     <value>Le plus avancé : {0} ({1})</value>
   </data>
+  <data name="WeaponsOverview" xml:space="preserve">
+    <value>Vue d'ensemble des armes</value>
+  </data>
+  <data name="ToolsOverview" xml:space="preserve">
+    <value>Vue d'ensemble des outils</value>
+  </data>
+  <data name="OverviewGridHint" xml:space="preserve">
+    <value>Les icônes claires sont terminées. Cliquez sur une icône pour ouvrir la relique à ce job et ce stade.</value>
+  </data>
+  <data name="OverviewStage" xml:space="preserve">
+    <value>Stade</value>
+  </data>
 </root>

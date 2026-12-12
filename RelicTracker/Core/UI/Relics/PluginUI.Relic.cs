@@ -22,6 +22,12 @@ public sealed partial class PluginUI
             return;
         }
 
+        if (config.DetailCollectType is WeaponsOverviewEntry or ToolsOverviewEntry)
+        {
+            DrawOverviewGrid(config.DetailCollectType == ToolsOverviewEntry);
+            return;
+        }
+
         RefreshCollectIfStale();
 
         var expansion = config.DetailExpansionId;

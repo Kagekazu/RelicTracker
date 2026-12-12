@@ -112,16 +112,16 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
     <value>キャラクターIDは、ffxivcollect.comで公開プロフィールを表示したときのURLにあります（例: ffxivcollect.com/characters/123456）。連携はこのキャラクターにのみ保存されます。連携を解除するには、欄を空にして「IDを保存」を押してください。</value>
   </data>
   <data name="CraftsRelicWeaponTurnIns" xml:space="preserve">
-    <value>強化ページと素材から、レリック武器・道具の納品アイテムを製作します。</value>
+    <value>段階で納品するアイテムを製作します。</value>
   </data>
   <data name="UpdateArtisanForRelicLists" xml:space="preserve">
     <value>レリックの製作リストを使うには、/xlpluginsでArtisanを更新してください。</value>
   </data>
   <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
-    <value>リストを保存してKnightshopperで確認するか、不足素材をすぐに購入できます。Knightshopperの設定でIPCを開き、購入オプションを両方オンにして、許可するプラグインにReliquaryを追加してください。</value>
+    <value>不足素材を代わりに購入するか、買い物リストとして保存します。KnightshopperのIPC設定でReliquaryを一度許可してください。</value>
   </data>
   <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
-    <value>不足素材を今すぐ採集するか、採集リストに保存して後で採集できます。</value>
+    <value>不足素材を代わりに採集するか、採集リストに保存します。</value>
   </data>
   <data name="NotInstalled" xml:space="preserve">
     <value>未インストール</value>
@@ -154,28 +154,28 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
     <value>同期中…</value>
   </data>
   <data name="QuestionableRunsRelicQuests" xml:space="preserve">
-    <value>「この段階を実行」でレリッククエストとその前提クエストを進めます。</value>
+    <value>レリッククエストと、その前に必要なクエストを進めます。</value>
   </data>
   <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
-    <value>「この段階を実行」で交換相手のNPCのところまで移動します。</value>
+    <value>段階に必要なNPC、エリア、FATEまで移動します。</value>
   </data>
   <data name="TextAdvanceFillsHandIns" xml:space="preserve">
-    <value>「この段階を実行」で、交換中の納品ウィンドウへの入力とNPCとの会話送りに使います。</value>
+    <value>NPCとの会話を送り、納品ウィンドウに入力します。</value>
   </data>
   <data name="WahToolsCatchesFish" xml:space="preserve">
-    <value>「この段階を実行」で段階に必要な魚を釣ります。</value>
+    <value>段階に必要な魚を釣り、ゾディアックの文書の魔物を狩ります。</value>
   </data>
   <data name="BossModFightsFates" xml:space="preserve">
-    <value>「この段階を実行」でアートマと発光性クリスタルを集める際、これを使ってFATEで戦います。</value>
+    <value>アートマと発光性クリスタルを集める際、FATEで戦います。</value>
   </data>
   <data name="HelpersTab" xml:space="preserve">
     <value>補助プラグイン</value>
   </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
-    <value>「この段階を実行」でこれを使ってクレセントアイルに入り、デミアートマ、クリスタルペースト、ファントムディスペラーを集めます。</value>
+    <value>クレセントアイルに入り、デミアートマ、クリスタルペースト、ファントムディスペラーを集めます。</value>
   </data>
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
-    <value>「この段階を実行」でゾディアックの文書のダンジョンをこれで攻略します（制限解除またはコンテンツサポーター）。</value>
+    <value>ゾディアックの文書のダンジョンを攻略します（制限解除またはコンテンツサポーター）。</value>
   </data>
   <data name="ZodiacGrindDuty" xml:space="preserve">
     <value>光・マハトマ用コンテンツ</value>
@@ -184,22 +184,22 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
     <value>「この段階を実行」はこのコンテンツを繰り返し、ネクサスの光を貯め、マハトマを覚醒させます。20レベル以上高ければ制限解除、それ以外はコンテンツサポーターで攻略します。</value>
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
-    <value>「この段階を実行」はこれでコスミックツールのミッションと強化を行います（レリック周回対応版が必要です）。</value>
+    <value>コスミックツールのミッションと強化を行います（レリック周回対応版が必要です）。</value>
   </data>
   <data name="HelpersIntro" xml:space="preserve">
-    <value>Reliquaryはこれらのプラグインを使ってレリックの段階を代わりに進めます。進捗の確認には不要です。使うレリックに必要なものを入れてください。</value>
+    <value>Reliquaryはこれらのプラグインを使ってレリックの段階を代わりに進めます。進捗の確認には不要です。進めているレリックが使うものを入れてください。</value>
   </data>
   <data name="HelpersReady" xml:space="preserve">
     <value>{1}件中{0}件が準備完了</value>
   </data>
   <data name="HelpersNeeded" xml:space="preserve">
-    <value>レリックに必要: {0}件</value>
+    <value>進行中のレリックに必要: {0}件</value>
   </data>
   <data name="HelperColumnPlugin" xml:space="preserve">
     <value>プラグイン</value>
   </data>
   <data name="HelperColumnDoes" xml:space="preserve">
-    <value>代わりに行うこと</value>
+    <value>行うこと</value>
   </data>
   <data name="HelperColumnUsedBy" xml:space="preserve">
     <value>使用するレリック</value>
@@ -211,7 +211,7 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
     <value>すべてのレリック</value>
   </data>
   <data name="HelperNeededByStartedRelic" xml:space="preserve">
-    <value>進行中のレリックで使います。</value>
+    <value>進行中のレリックで必要です。</value>
   </data>
   <data name="HelperGroupCounting" xml:space="preserve">
     <value>アイテムの集計</value>

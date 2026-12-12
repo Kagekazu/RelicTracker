@@ -114,23 +114,27 @@ public sealed partial class PluginUI
                 }
 
                 bool has = ownership.IsStepDone(line, slot, 0);
-                if (item.Icon != 0
-                    && Svc.Texture.TryGetFromGameIcon(new GameIconLookup(item.Icon), out var texture)
-                    && texture.TryGetWrap(out var wrap, out _))
-                {
-                    ImGui.Image(wrap.Handle, new Vector2(iconSize), Vector2.Zero, Vector2.One,
-                        has ? Vector4.One : new Vector4(1f, 1f, 1f, 0.25f));
-                }
-                else
-                {
-                    ImGui.Dummy(new Vector2(iconSize));
-                }
+                DrawItemIcon(item, iconSize, has);
 
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.SetTooltip(Loc.Format(UltimatesStrings.ItemOwnership, item.Name, has ? UltimatesStrings.Owned : UltimatesStrings.NotOwned));
                 }
             }
+        }
+    }
+
+    private static void DrawItemIcon(Item item, float size, bool owned)
+    {
+        if (item.Icon != 0
+            && Svc.Texture.TryGetFromGameIcon(new GameIconLookup(item.Icon), out var texture)
+            && texture.TryGetWrap(out var wrap, out _))
+        {
+            ImGui.Image(wrap.Handle, new Vector2(size), Vector2.Zero, Vector2.One, owned ? Vector4.One : new Vector4(1f, 1f, 1f, 0.25f));
+        }
+        else
+        {
+            ImGui.Dummy(new Vector2(size));
         }
     }
 

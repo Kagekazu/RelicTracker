@@ -93,4 +93,16 @@
   <data name="ListFurthestAt" xml:space="preserve">
     <value>進度最快：{0}（{1}）</value>
   </data>
+  <data name="WeaponsOverview" xml:space="preserve">
+    <value>武器總覽</value>
+  </data>
+  <data name="ToolsOverview" xml:space="preserve">
+    <value>工具總覽</value>
+  </data>
+  <data name="OverviewGridHint" xml:space="preserve">
+    <value>亮起的圖示表示已完成。點擊可開啟該職業與階段的遺物。</value>
+  </data>
+  <data name="OverviewStage" xml:space="preserve">
+    <value>階段</value>
+  </data>
 </root>

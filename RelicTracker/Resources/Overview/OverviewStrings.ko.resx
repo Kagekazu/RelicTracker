@@ -122,4 +122,16 @@
   <data name="ListFurthestAt" xml:space="preserve">
     <value>가장 진행됨: {0}({1})</value>
   </data>
+  <data name="WeaponsOverview" xml:space="preserve">
+    <value>무기 한눈에 보기</value>
+  </data>
+  <data name="ToolsOverview" xml:space="preserve">
+    <value>도구 한눈에 보기</value>
+  </data>
+  <data name="OverviewGridHint" xml:space="preserve">
+    <value>밝은 아이콘은 완료된 것입니다. 클릭하면 해당 직업과 단계로 유물을 엽니다.</value>
+  </data>
+  <data name="OverviewStage" xml:space="preserve">
+    <value>단계</value>
+  </data>
 </root>

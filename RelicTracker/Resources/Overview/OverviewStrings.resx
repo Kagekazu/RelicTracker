@@ -121,4 +121,16 @@
   <data name="ListFurthestAt" xml:space="preserve">
     <value>Furthest: {0} at {1}</value>
   </data>
+  <data name="WeaponsOverview" xml:space="preserve">
+    <value>Weapons overview</value>
+  </data>
+  <data name="ToolsOverview" xml:space="preserve">
+    <value>Tools overview</value>
+  </data>
+  <data name="OverviewGridHint" xml:space="preserve">
+    <value>Bright icons are done. Click one to open that relic at that job and stage.</value>
+  </data>
+  <data name="OverviewStage" xml:space="preserve">
+    <value>Stage</value>
+  </data>
 </root>

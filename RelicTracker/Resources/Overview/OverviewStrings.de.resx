@@ -93,4 +93,16 @@
   <data name="ListFurthestAt" xml:space="preserve">
     <value>Am weitesten: {0} bei {1}</value>
   </data>
+  <data name="WeaponsOverview" xml:space="preserve">
+    <value>Waffenübersicht</value>
+  </data>
+  <data name="ToolsOverview" xml:space="preserve">
+    <value>Werkzeugübersicht</value>
+  </data>
+  <data name="OverviewGridHint" xml:space="preserve">
+    <value>Helle Symbole sind erledigt. Klicke auf eines, um das Relikt bei diesem Job und dieser Stufe zu öffnen.</value>
+  </data>
+  <data name="OverviewStage" xml:space="preserve">
+    <value>Stufe</value>
+  </data>
 </root>

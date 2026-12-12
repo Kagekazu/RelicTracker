@@ -51,7 +51,7 @@
     <value>Réglez la langue de Dalamud sur {0} (ou sur Automatique) pour afficher ces caractères.</value>
   </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
-    <value>Compte les reliques et les matériaux dans vos sacs, chez vos servants, dans votre commode et votre bahut personnel.</value>
+    <value>Compte vos reliques et matériaux dans vos sacs, chez vos servants, dans votre commode et votre bahut personnel.</value>
   </data>
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>Attendez que {0} ait fini de charger, ou mettez-le à jour dans /xlplugins.</value>
@@ -112,16 +112,16 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
     <value>Votre ID de personnage figure dans l'URL de votre profil public sur ffxivcollect.com, p. ex. ffxivcollect.com/characters/123456. Le lien n'est enregistré que pour ce personnage. Videz le champ et cliquez sur Enregistrer l'ID pour le supprimer.</value>
   </data>
   <data name="CraftsRelicWeaponTurnIns" xml:space="preserve">
-    <value>Fabrique les objets à remettre pour les armes et outils reliques depuis les pages d'amélioration et Matériaux.</value>
+    <value>Fabrique les objets qu'une étape doit remettre.</value>
   </data>
   <data name="UpdateArtisanForRelicLists" xml:space="preserve">
     <value>Mettez à jour Artisan dans /xlplugins pour utiliser les listes de fabrication des reliques.</value>
   </data>
   <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
-    <value>Enregistrez une liste à vérifier dans Knightshopper, ou achetez tout de suite les matériaux manquants. Dans les paramètres de Knightshopper, ouvrez IPC, activez les deux options d'achat et ajoutez Reliquary aux plugins autorisés.</value>
+    <value>Achète les matériaux manquants pour vous, ou les enregistre en liste d'achats. Autorisez Reliquary une fois dans les paramètres IPC de Knightshopper.</value>
   </data>
   <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
-    <value>Récoltez maintenant les matériaux manquants ou enregistrez-les dans votre liste de récolte pour plus tard.</value>
+    <value>Récolte les matériaux manquants pour vous, ou les enregistre dans votre liste de récolte.</value>
   </data>
   <data name="NotInstalled" xml:space="preserve">
     <value>Non installé</value>
@@ -154,28 +154,28 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
     <value>Synchronisation…</value>
   </data>
   <data name="QuestionableRunsRelicQuests" xml:space="preserve">
-    <value>« Faire cette étape » effectue les quêtes de relique et les quêtes qui les précèdent.</value>
+    <value>Fait les quêtes des reliques et les quêtes précédentes nécessaires.</value>
   </data>
   <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
-    <value>« Faire cette étape » se rend auprès des PNJ avec lesquels il échange.</value>
+    <value>Vous emmène auprès des PNJ, dans les zones et aux ALEA dont une étape a besoin.</value>
   </data>
   <data name="TextAdvanceFillsHandIns" xml:space="preserve">
-    <value>« Faire cette étape » s'en sert pour remplir les fenêtres de remise et passer les dialogues des PNJ pendant les échanges.</value>
+    <value>Passe les dialogues des PNJ et remplit les fenêtres de remise.</value>
   </data>
   <data name="WahToolsCatchesFish" xml:space="preserve">
-    <value>« Faire cette étape » attrape les poissons dont une étape a besoin.</value>
+    <value>Attrape les poissons dont une étape a besoin et chasse les monstres des livres du zodiaque.</value>
   </data>
   <data name="BossModFightsFates" xml:space="preserve">
-    <value>« Faire cette étape » s'en sert pour combattre dans les ALEA pendant le farm d'âtma et de cristaux lumineux.</value>
+    <value>Combat dans les ALEA pendant le farm d'âtma et de cristaux lumineux.</value>
   </data>
   <data name="HelpersTab" xml:space="preserve">
     <value>Assistants</value>
   </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
-    <value>« Faire cette étape » s'en sert pour entrer sur l'île de Lunule et farmer des demi-âtma, de la pâte de cristal et des dissipateurs spirituels.</value>
+    <value>Entre sur l'île de Lunule et farme des demi-âtma, de la pâte de cristal et des dissipateurs spirituels.</value>
   </data>
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
-    <value>« Faire cette étape » s'en sert pour les donjons des livres du zodiaque (sans synchronisation de niveau ou avec les renforts).</value>
+    <value>Fait les donjons des livres du zodiaque (sans synchronisation de niveau ou avec les renforts).</value>
   </data>
   <data name="ZodiacGrindDuty" xml:space="preserve">
     <value>Mission lumière / Mahatma</value>
@@ -184,22 +184,22 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
     <value>« Faire cette étape » refait cette mission pour remplir la lumière de Nexus et éveiller les Mahatma. Sans synchronisation de niveau si vous avez 20 niveaux de plus, sinon avec les renforts.</value>
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
-    <value>« Faire cette étape » s'en sert pour les missions et améliorations des outils cosmiques (nécessite une version avec les parcours de reliques).</value>
+    <value>Fait les missions et améliorations des outils cosmiques (nécessite une version avec les parcours de reliques).</value>
   </data>
   <data name="HelpersIntro" xml:space="preserve">
-    <value>Reliquary pilote ces plugins pour faire les étapes des reliques à votre place. Aucun n'est nécessaire pour suivre votre progression ; installez ceux qu'utilisent vos reliques.</value>
+    <value>Reliquary utilise ces plugins pour faire les étapes des reliques à votre place. Aucun n'est nécessaire pour suivre votre progression : installez ceux qu'utilisent vos reliques en cours.</value>
   </data>
   <data name="HelpersReady" xml:space="preserve">
     <value>{0} sur {1} prêts</value>
   </data>
   <data name="HelpersNeeded" xml:space="preserve">
-    <value>{0} nécessaires pour vos reliques</value>
+    <value>{0} nécessaires pour vos reliques commencées</value>
   </data>
   <data name="HelperColumnPlugin" xml:space="preserve">
     <value>Plugin</value>
   </data>
   <data name="HelperColumnDoes" xml:space="preserve">
-    <value>Ce qu'il fait pour vous</value>
+    <value>Ce qu'il fait</value>
   </data>
   <data name="HelperColumnUsedBy" xml:space="preserve">
     <value>Utilisé par</value>
@@ -211,7 +211,7 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
     <value>Toutes les reliques</value>
   </data>
   <data name="HelperNeededByStartedRelic" xml:space="preserve">
-    <value>Une relique que vous avez commencée l'utilise.</value>
+    <value>Nécessaire pour une relique commencée.</value>
   </data>
   <data name="HelperGroupCounting" xml:space="preserve">
     <value>Compter vos objets</value>

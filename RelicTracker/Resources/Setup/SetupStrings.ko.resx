@@ -51,7 +51,7 @@
     <value>이 문자를 표시하려면 Dalamud 언어를 {0}(으)로 설정하거나 자동을 선택하세요.</value>
   </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
-    <value>소지품, 집사, 환상의 옷장 및 애장품 보관함의 유물과 재료를 셉니다.</value>
+    <value>소지품, 집사, 환상의 옷장, 애장품 보관함의 유물과 재료를 셉니다.</value>
   </data>
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>{0} 로드가 끝날 때까지 기다리거나 /xlplugins에서 업데이트하세요.</value>
@@ -112,16 +112,16 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
     <value>공개 프로필을 볼 때 ffxivcollect.com의 URL에서 캐릭터 ID를 확인하세요. 예: ffxivcollect.com/characters/123456. 연동 정보는 이 캐릭터에만 저장됩니다. 연결을 해제하려면 입력란을 비우고 ID 저장을 누르세요.</value>
   </data>
   <data name="CraftsRelicWeaponTurnIns" xml:space="preserve">
-    <value>강화 페이지와 재료에서 유물 무기 및 도구 납품품을 제작합니다.</value>
+    <value>단계에서 납품할 아이템을 제작합니다.</value>
   </data>
   <data name="UpdateArtisanForRelicLists" xml:space="preserve">
     <value>유물 제작 목록을 사용하려면 /xlplugins에서 Artisan을 업데이트하세요.</value>
   </data>
   <data name="SaveKnightshopperListOrBuyMaterials" xml:space="preserve">
-    <value>Knightshopper에서 목록을 검토하거나 부족한 재료를 바로 구매하세요. Knightshopper 설정에서 IPC를 열고 두 구매 옵션을 모두 켠 다음 허용된 플러그인에 Reliquary를 추가하세요.</value>
+    <value>부족한 재료를 대신 구매하거나 구매 목록으로 저장합니다. Knightshopper의 IPC 설정에서 Reliquary를 한 번 허용하세요.</value>
   </data>
   <data name="GatherMaterialsOrSaveGatherList" xml:space="preserve">
-    <value>부족한 재료를 지금 채집하거나 나중에 사용할 채집 목록에 저장하세요.</value>
+    <value>부족한 재료를 대신 채집하거나 채집 목록에 저장합니다.</value>
   </data>
   <data name="NotInstalled" xml:space="preserve">
     <value>설치되지 않음</value>
@@ -154,28 +154,28 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
     <value>동기화 중…</value>
   </data>
   <data name="QuestionableRunsRelicQuests" xml:space="preserve">
-    <value>'이 단계 실행'이 유물 퀘스트와 그 이전 퀘스트를 진행합니다.</value>
+    <value>유물 퀘스트와 그 전에 필요한 퀘스트를 진행합니다.</value>
   </data>
   <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
-    <value>'이 단계 실행'이 교환할 NPC에게 이동합니다.</value>
+    <value>단계에 필요한 NPC, 지역, 돌발 임무로 이동합니다.</value>
   </data>
   <data name="TextAdvanceFillsHandIns" xml:space="preserve">
-    <value>'이 단계 실행'이 교환 중 납품 창을 채우고 NPC 대화를 넘기는 데 사용합니다.</value>
+    <value>NPC 대화를 넘기고 납품 창을 채웁니다.</value>
   </data>
   <data name="WahToolsCatchesFish" xml:space="preserve">
-    <value>'이 단계 실행'이 단계에 필요한 물고기를 낚습니다.</value>
+    <value>단계에 필요한 물고기를 낚고 조디악 책의 몬스터를 사냥합니다.</value>
   </data>
   <data name="BossModFightsFates" xml:space="preserve">
-    <value>'이 단계 실행'이 아트마와 Luminous Crystal을 파밍할 때 이것으로 돌발 임무에서 싸웁니다.</value>
+    <value>아트마와 Luminous Crystal을 파밍할 때 돌발 임무에서 싸웁니다.</value>
   </data>
   <data name="HelpersTab" xml:space="preserve">
     <value>보조 플러그인</value>
   </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
-    <value>'이 단계 실행'이 이것으로 Occult Crescent에 들어가 Demiatma, Crystal Paste, Phantom Dispeller를 파밍합니다.</value>
+    <value>Occult Crescent에 들어가 Demiatma, Crystal Paste, Phantom Dispeller를 파밍합니다.</value>
   </data>
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
-    <value>'이 단계 실행'이 이것으로 조디악 책 던전을 공략합니다(레벨 동기화 해제 또는 Duty Support).</value>
+    <value>조디악 책 던전을 공략합니다(레벨 동기화 해제 또는 Duty Support).</value>
   </data>
   <data name="ZodiacGrindDuty" xml:space="preserve">
     <value>빛 / Mahatma 임무</value>
@@ -184,22 +184,22 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
     <value>'이 단계 실행'이 이 임무를 반복해 Nexus 빛을 채우고 Mahatma를 각성합니다. 20레벨 이상 높으면 레벨 동기화 해제, 아니면 Duty Support로 진행합니다.</value>
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
-    <value>'이 단계 실행'이 이것으로 Cosmic 도구 임무와 강화를 진행합니다(유물 진행을 지원하는 버전 필요).</value>
+    <value>Cosmic 도구 임무와 강화를 진행합니다(유물 진행을 지원하는 버전 필요).</value>
   </data>
   <data name="HelpersIntro" xml:space="preserve">
-    <value>Reliquary는 이 플러그인들을 사용해 유물 단계를 대신 진행합니다. 진행 상황 추적에는 필요하지 않으니, 사용하는 유물에 필요한 것만 설치하세요.</value>
+    <value>Reliquary는 이 플러그인들로 유물 단계를 대신 진행합니다. 진행 상황 추적에는 필요 없으니, 진행 중인 유물이 사용하는 것만 설치하세요.</value>
   </data>
   <data name="HelpersReady" xml:space="preserve">
     <value>{1}개 중 {0}개 준비됨</value>
   </data>
   <data name="HelpersNeeded" xml:space="preserve">
-    <value>유물에 필요: {0}개</value>
+    <value>진행 중인 유물에 필요: {0}개</value>
   </data>
   <data name="HelperColumnPlugin" xml:space="preserve">
     <value>플러그인</value>
   </data>
   <data name="HelperColumnDoes" xml:space="preserve">
-    <value>대신 해 주는 일</value>
+    <value>하는 일</value>
   </data>
   <data name="HelperColumnUsedBy" xml:space="preserve">
     <value>사용하는 유물</value>
@@ -211,7 +211,7 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
     <value>모든 유물</value>
   </data>
   <data name="HelperNeededByStartedRelic" xml:space="preserve">
-    <value>진행 중인 유물에서 사용합니다.</value>
+    <value>진행 중인 유물에 필요합니다.</value>
   </data>
   <data name="HelperGroupCounting" xml:space="preserve">
     <value>아이템 집계</value>

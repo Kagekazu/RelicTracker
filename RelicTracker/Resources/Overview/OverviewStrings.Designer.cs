@@ -105,6 +105,18 @@ namespace RelicTracker.Resources.Overview {
             }
         }
 
+        internal static string OverviewGridHint {
+            get {
+                return ResourceManager.GetString("OverviewGridHint", resourceCulture);
+            }
+        }
+
+        internal static string OverviewStage {
+            get {
+                return ResourceManager.GetString("OverviewStage", resourceCulture);
+            }
+        }
+
         internal static string Progress {
             get {
                 return ResourceManager.GetString("Progress", resourceCulture);
@@ -141,9 +153,21 @@ namespace RelicTracker.Resources.Overview {
             }
         }
 
+        internal static string ToolsOverview {
+            get {
+                return ResourceManager.GetString("ToolsOverview", resourceCulture);
+            }
+        }
+
         internal static string Weapons {
             get {
                 return ResourceManager.GetString("Weapons", resourceCulture);
+            }
+        }
+
+        internal static string WeaponsOverview {
+            get {
+                return ResourceManager.GetString("WeaponsOverview", resourceCulture);
             }
         }
 
