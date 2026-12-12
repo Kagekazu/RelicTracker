@@ -50,14 +50,6 @@
   <data name="AlsoShowMaterialsYouAlreadyHaveEnoughOf" xml:space="preserve">
     <value>Also show materials you already have enough of.</value>
   </data>
-  <data name="PurchaseSummary" xml:space="preserve">
-    <value>{0:N0} {1} each
-Need {2:N0} → {3:N0} {4}</value>
-  </data>
-  <data name="PurchaseSummaryShortfall" xml:space="preserve">
-    <value>
-Still short {0:N0} → {1:N0} {2}</value>
-  </data>
   <data name="NoMaterialsOrQuestsLeftToShow" xml:space="preserve">
     <value>No materials or quests left to show.</value>
   </data>
@@ -287,5 +279,11 @@ Still short {0:N0} → {1:N0} {2}</value>
   </data>
   <data name="ToolCraftsFromStage" xml:space="preserve">
     <value>Each crafter's tool items are made by "Do this step" on that crafter's stage.</value>
+  </data>
+  <data name="CostEach" xml:space="preserve">
+    <value>{0:N0} {1} each</value>
+  </data>
+  <data name="CostEachForRest" xml:space="preserve">
+    <value>{0:N0} {1} each, {2:N0} for the rest</value>
   </data>
 </root>

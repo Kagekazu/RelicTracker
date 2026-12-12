@@ -180,53 +180,89 @@ public sealed partial class PluginUI
             return;
         }
 
-        DrawMaterialGroup(MaterialGroup.Buy, MaterialsStrings.BuyAndTrade, buy, line);
-        DrawMaterialGroup(MaterialGroup.Craft, MaterialsStrings.Craft, craft, line);
-        DrawMaterialGroup(MaterialGroup.Gather, MaterialsStrings.GatherAndFish, gather, line);
+        using var tabs = ImRaii.TabBar("##material_groups");
+        if (!tabs)
+        {
+            return;
+        }
+
+        DrawMaterialTab(MaterialGroup.Buy, MaterialsStrings.BuyAndTrade, buy, line);
+        DrawMaterialTab(MaterialGroup.Craft, MaterialsStrings.Craft, craft, line);
+        DrawMaterialTab(MaterialGroup.Gather, MaterialsStrings.GatherAndFish, gather, line);
         if (content.Length > 0 || rewards.Length > 0)
         {
-            DrawMaterialGroup(MaterialGroup.Duties, MaterialsStrings.CollectFromContent, content, line, always: true);
-            if (rewards.Length > 0)
+            using var tab = ImRaii.TabItem(TabLabel(MaterialsStrings.CollectFromContent, ShortCount(content)));
+            if (tab)
             {
-                DrawQuestRewardsSubsection($"{expansionId}|PlanRewards", rewards);
+                DrawMaterialGroup(MaterialGroup.Duties, content, line);
+                if (rewards.Length > 0)
+                {
+                    DrawQuestRewardsSubsection($"{expansionId}|PlanRewards", rewards);
+                }
             }
         }
 
         if (pendingUnlocks.Length > 0)
         {
-            DrawUnlockTasks(line, pendingUnlocks, unlocks);
+            using var tab = ImRaii.TabItem(TabLabel(MaterialsStrings.OneTimeUnlocks, ShortCount(unlocks)));
+            if (tab)
+            {
+                DrawUnlockTasks(line, pendingUnlocks, unlocks);
+            }
         }
 
         if (stages.Count > 0)
         {
-            DrawStagesLeft(line, stages);
+            using var tab = ImRaii.TabItem(TabLabel(MaterialsStrings.StagesLeft, stages.Count));
+            if (tab)
+            {
+                DrawStagesLeft(line, stages);
+            }
         }
     }
 
-    private void DrawMaterialGroup(MaterialGroup group, string title, IReadOnlyList<ShoppingMaterialRow> rows, RelicLine line, bool always = false)
+    private static string TabLabel(string title, int count) => count > 0 ? $"{title} ({count})###{title}" : $"{title}###{title}";
+
+    private static int ShortCount(IEnumerable<ShoppingMaterialRow> rows) => rows.Count(row => row.Resolved && row.Short > 0);
+
+    private void DrawMaterialTab(MaterialGroup group, string title, IReadOnlyList<ShoppingMaterialRow> rows, RelicLine line)
     {
-        if (rows.Count == 0 && !always)
+        if (rows.Count == 0)
         {
             return;
         }
 
-        using var id = ImRaii.PushId(title);
-        ImGui.Spacing();
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextColored(HeaderColor, title);
-        var shortCount = rows.Count(row => row.Resolved && row.Short > 0);
-        if (shortCount > 0)
+        using var tab = ImRaii.TabItem(TabLabel(title, ShortCount(rows)));
+        if (tab)
         {
-            ImGui.SameLine();
-            ImGui.TextColored(ShortColor, Loc.Format(MaterialsStrings.CountShort, shortCount));
+            DrawMaterialGroup(group, rows, line);
         }
+    }
 
-        DrawGroupActions(group, rows, line, title);
+    private void DrawGroupSummary(int shortCount)
+    {
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextColored(shortCount > 0 ? ShortColor : GoodColor, shortCount > 0 ? Loc.Format(MaterialsStrings.CountShort, shortCount) : "✓");
+    }
+
+    private void DrawMaterialGroup(MaterialGroup group, IReadOnlyList<ShoppingMaterialRow> rows, RelicLine line)
+    {
+        using var id = ImRaii.PushId(group.ToString());
+        DrawGroupSummary(ShortCount(rows));
+        DrawGroupActions(group, rows, line, GroupTitle(group));
         foreach (var row in rows.OrderBy(row => row.Resolved && row.Short == 0))
         {
             DrawMaterialRow(row, group == MaterialGroup.Buy);
         }
     }
+
+    private static string GroupTitle(MaterialGroup group) => group switch
+    {
+        MaterialGroup.Buy => MaterialsStrings.BuyAndTrade,
+        MaterialGroup.Craft => MaterialsStrings.Craft,
+        MaterialGroup.Gather => MaterialsStrings.GatherAndFish,
+        _ => MaterialsStrings.CollectFromContent,
+    };
 
     private void DrawGroupActions(MaterialGroup group, IReadOnlyList<ShoppingMaterialRow> rows, RelicLine line, string title)
     {
@@ -436,9 +472,7 @@ public sealed partial class PluginUI
     private void DrawUnlockTasks(RelicLine line, IReadOnlyList<(string Series, string Step)> pendingUnlocks, IReadOnlyList<ShoppingMaterialRow> rows)
     {
         using var id = ImRaii.PushId("unlocks");
-        ImGui.Spacing();
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextColored(HeaderColor, MaterialsStrings.OneTimeUnlocks);
+        DrawGroupSummary(ShortCount(rows));
         DrawBuyActions(rows.Where(HasBuyOrTradeOption).ToArray(), line.CollectType,
             $"{GameText.Name(line.CollectType)}: {MaterialsStrings.OneTimeUnlocks}", "one-time unlocks");
         DrawGroupActions(MaterialGroup.Craft, rows.Where(row => row.Obtain == "craft" || row.Craftable).ToArray(), line, MaterialsStrings.OneTimeUnlocks);
@@ -485,8 +519,6 @@ public sealed partial class PluginUI
     private void DrawStagesLeft(RelicLine line, IReadOnlyList<(string Step, int Tier, int JobsLeft)> stages)
     {
         using var id = ImRaii.PushId("stages_left");
-        ImGui.Spacing();
-        ImGui.TextColored(HeaderColor, MaterialsStrings.StagesLeft);
         foreach (var (step, tier, jobsLeft) in stages)
         {
             ImGui.Separator();

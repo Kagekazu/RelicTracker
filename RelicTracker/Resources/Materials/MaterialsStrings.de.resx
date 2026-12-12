@@ -50,14 +50,6 @@
   <data name="AlsoShowMaterialsYouAlreadyHaveEnoughOf" xml:space="preserve">
     <value>Auch Materialien anzeigen, von denen du bereits genug hast.</value>
   </data>
-  <data name="PurchaseSummary" xml:space="preserve">
-    <value>Je {0:N0} {1}
-Benötigt {2:N0} → {3:N0} {4}</value>
-  </data>
-  <data name="PurchaseSummaryShortfall" xml:space="preserve">
-    <value>
-Noch {0:N0} → {1:N0} {2} fehlend</value>
-  </data>
   <data name="NoMaterialsOrQuestsLeftToShow" xml:space="preserve">
     <value>Keine Materialien oder Aufträge mehr anzuzeigen.</value>
   </data>
@@ -287,5 +279,11 @@ Noch {0:N0} → {1:N0} {2} fehlend</value>
   </data>
   <data name="ToolCraftsFromStage" xml:space="preserve">
     <value>Die Werkzeug-Gegenstände jedes Handwerkers stellt „Diesen Schritt erledigen“ auf seiner Stufe her.</value>
+  </data>
+  <data name="CostEach" xml:space="preserve">
+    <value>{0:N0} {1} pro Stück</value>
+  </data>
+  <data name="CostEachForRest" xml:space="preserve">
+    <value>{0:N0} {1} pro Stück, {2:N0} für den Rest</value>
   </data>
 </root>

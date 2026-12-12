@@ -101,23 +101,10 @@ public sealed partial class PluginUI
         }
     }
 
-    private static string? PurchaseSummary(ShoppingMaterialRow row)
-    {
-        if (row.Purchase is not { Unit: > 0 } purchase)
-        {
-            return string.IsNullOrEmpty(row.ObtainLabel) ? null : row.ObtainLabel;
-        }
-
-        long unit = purchase.Unit;
-        var currency = purchase.Currency;
-        var summary = Loc.Format(MaterialsStrings.PurchaseSummary, unit, currency, row.Need, unit * row.Need, currency);
-        if (row.Short > 0)
-        {
-            summary += Loc.Format(MaterialsStrings.PurchaseSummaryShortfall, row.Short, unit * row.Short, currency);
-        }
-
-        return summary;
-    }
+    private static string? PurchaseSummary(ShoppingMaterialRow row) =>
+        row.Purchase is not { Unit: > 0 } purchase ? null
+        : row.Short > 0 ? Loc.Format(MaterialsStrings.CostEachForRest, purchase.Unit, purchase.Currency, purchase.Unit * row.Short)
+        : Loc.Format(MaterialsStrings.CostEach, purchase.Unit, purchase.Currency);
 
     private void DrawQuestRewardsSubsection(string configKey, IReadOnlyList<ShoppingQuestRewardRow> rewards)
     {

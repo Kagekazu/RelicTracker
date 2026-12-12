@@ -123,6 +123,18 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
+        internal static string CostEach {
+            get {
+                return ResourceManager.GetString("CostEach", resourceCulture);
+            }
+        }
+
+        internal static string CostEachForRest {
+            get {
+                return ResourceManager.GetString("CostEachForRest", resourceCulture);
+            }
+        }
+
         internal static string CountItems {
             get {
                 return ResourceManager.GetString("CountItems", resourceCulture);
@@ -420,18 +432,6 @@ namespace RelicTracker.Resources.Materials {
         internal static string PrefarmedQuestRewards {
             get {
                 return ResourceManager.GetString("PrefarmedQuestRewards", resourceCulture);
-            }
-        }
-
-        internal static string PurchaseSummary {
-            get {
-                return ResourceManager.GetString("PurchaseSummary", resourceCulture);
-            }
-        }
-
-        internal static string PurchaseSummaryShortfall {
-            get {
-                return ResourceManager.GetString("PurchaseSummaryShortfall", resourceCulture);
             }
         }
 

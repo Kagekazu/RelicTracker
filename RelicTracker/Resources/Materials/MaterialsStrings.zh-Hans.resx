@@ -50,14 +50,6 @@
   <data name="AlsoShowMaterialsYouAlreadyHaveEnoughOf" xml:space="preserve">
     <value>也显示数量已经足够的材料。</value>
   </data>
-  <data name="PurchaseSummary" xml:space="preserve">
-    <value>{0:N0} 个 {1}各需
-需要 {2:N0} → {3:N0} 个 {4}</value>
-  </data>
-  <data name="PurchaseSummaryShortfall" xml:space="preserve">
-    <value>
-仍缺少 {0:N0} → {1:N0} 个 {2}</value>
-  </data>
   <data name="NoMaterialsOrQuestsLeftToShow" xml:space="preserve">
     <value>没有剩余材料或任务可显示。</value>
   </data>
@@ -287,5 +279,11 @@
   </data>
   <data name="ToolCraftsFromStage" xml:space="preserve">
     <value>每个能工巧匠职业的工具物品，由该职业阶段中的“执行此步骤”制作。</value>
+  </data>
+  <data name="CostEach" xml:space="preserve">
+    <value>每个 {0:N0} {1}</value>
+  </data>
+  <data name="CostEachForRest" xml:space="preserve">
+    <value>每个 {0:N0} {1}，剩余共 {2:N0}</value>
   </data>
 </root>

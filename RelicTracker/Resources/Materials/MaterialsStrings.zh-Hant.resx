@@ -50,14 +50,6 @@
   <data name="AlsoShowMaterialsYouAlreadyHaveEnoughOf" xml:space="preserve">
     <value>也顯示你已持有足夠數量的素材。</value>
   </data>
-  <data name="PurchaseSummary" xml:space="preserve">
-    <value>每個 {0:N0} {1}
-需要 {2:N0} → {3:N0} {4}</value>
-  </data>
-  <data name="PurchaseSummaryShortfall" xml:space="preserve">
-    <value>
-仍差 {0:N0} → {1:N0} {2}</value>
-  </data>
   <data name="NoMaterialsOrQuestsLeftToShow" xml:space="preserve">
     <value>沒有剩餘的素材或任務。</value>
   </data>
@@ -287,5 +279,11 @@
   </data>
   <data name="ToolCraftsFromStage" xml:space="preserve">
     <value>每個能工巧匠職業的工具物品，由該職業階段中的「執行此步驟」製作。</value>
+  </data>
+  <data name="CostEach" xml:space="preserve">
+    <value>每個 {0:N0} {1}</value>
+  </data>
+  <data name="CostEachForRest" xml:space="preserve">
+    <value>每個 {0:N0} {1}，剩餘共 {2:N0}</value>
   </data>
 </root>

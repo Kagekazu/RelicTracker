@@ -50,14 +50,6 @@
   <data name="AlsoShowMaterialsYouAlreadyHaveEnoughOf" xml:space="preserve">
     <value>Affiche aussi les matériaux que vous avez déjà en quantité suffisante.</value>
   </data>
-  <data name="PurchaseSummary" xml:space="preserve">
-    <value>{0:N0} {1} l'unité
-Besoin de {2:N0} → {3:N0} {4}</value>
-  </data>
-  <data name="PurchaseSummaryShortfall" xml:space="preserve">
-    <value>
-Il manque encore {0:N0} → {1:N0} {2}</value>
-  </data>
   <data name="NoMaterialsOrQuestsLeftToShow" xml:space="preserve">
     <value>Plus aucun matériau ni quête à afficher.</value>
   </data>
@@ -287,5 +279,11 @@ Il manque encore {0:N0} → {1:N0} {2}</value>
   </data>
   <data name="ToolCraftsFromStage" xml:space="preserve">
     <value>Les objets d'outil de chaque artisan sont fabriqués par « Faire cette étape » sur le stade de cet artisan.</value>
+  </data>
+  <data name="CostEach" xml:space="preserve">
+    <value>{0:N0} {1} l'unité</value>
+  </data>
+  <data name="CostEachForRest" xml:space="preserve">
+    <value>{0:N0} {1} l'unité, {2:N0} pour le reste</value>
   </data>
 </root>
