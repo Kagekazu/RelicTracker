@@ -25,7 +25,8 @@ internal static class AutoDutyIpc
         get
         {
             Bind();
-            return _run?.HasAction == true && _isStopped?.HasFunction == true;
+            return _run?.HasAction == true && _isStopped?.HasFunction == true
+                && _pushOverrides?.HasFunction == true && _popOverrides?.HasFunction == true;
         }
     }
 

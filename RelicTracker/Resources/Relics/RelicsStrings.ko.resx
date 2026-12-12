@@ -610,4 +610,34 @@
   <data name="StageDoesItAll" xml:space="preserve">
     <value>이 단계를 모두 대신 진행합니다.</value>
   </data>
+  <data name="RunnerQuestNotUnlockedBecause" xml:space="preserve">
+    <value>퀘스트 "{0}"은(는) 아직 수락할 수 없습니다: {1}</value>
+  </data>
+  <data name="TradeTextAdvancePaused" xml:space="preserve">
+    <value>TextAdvance가 일시 중지되어 있어 납품 창을 채울 수 없습니다. 다시 켜고 재시도하세요.</value>
+  </data>
+  <data name="RunnerTakeFromRetainers" xml:space="preserve">
+    <value>집사에게서 가져오기: {0}</value>
+  </data>
+  <data name="RunnerTakeFromStorage" xml:space="preserve">
+    <value>초코보 가방이나 집사의 판매 목록에서 소지품으로 옮기기: {0}</value>
+  </data>
+  <data name="RestockCouldntReachBell" xml:space="preserve">
+    <value>집사 호출 종에 갈 수 없었습니다.</value>
+  </data>
+  <data name="RestockBellDidntOpen" xml:space="preserve">
+    <value>집사 호출 종이 열리지 않았습니다.</value>
+  </data>
+  <data name="RestockWindowStuck" xml:space="preserve">
+    <value>집사 창이 반응하지 않았습니다.</value>
+  </data>
+  <data name="RestockItemsDidntArrive" xml:space="preserve">
+    <value>아이템이 소지품에 들어오지 않았습니다. 소지품이 가득 찼나요?</value>
+  </data>
+  <data name="RestockNotEnough" xml:space="preserve">
+    <value>집사가 가진 수량이 예상보다 적었습니다.</value>
+  </data>
+  <data name="CraftNeedsFirst" xml:space="preserve">
+    <value>이 제작에 먼저 필요한 것: {0}</value>
+  </data>
 </root>

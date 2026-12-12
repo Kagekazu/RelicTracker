@@ -39,7 +39,9 @@ public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
 
     public string? TravelToZone(uint territory) => MappingTheRealmIpc.TryTravelToTerritory(territory, out var error) ? null : error;
 
-    public string? TravelToFate(uint territory, Vector3 position) => MappingTheRealmIpc.TryTravelToPosition(territory, position, out var error) ? null : error;
+    // Half the radius leaves room for the player to be well inside the FATE on arrival.
+    public string? TravelToFate(uint territory, Vector3 position, float radius) =>
+        MappingTheRealmIpc.TryTravelToArea(territory, position, radius / 2, out var error) ? null : error;
 
     public bool Travelling => MappingTheRealmIpc.IsTravelling();
 

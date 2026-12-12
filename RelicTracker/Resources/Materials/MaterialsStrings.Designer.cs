@@ -57,12 +57,6 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
-        internal static string ArtisanDidntStartTheList {
-            get {
-                return ResourceManager.GetString("ArtisanDidntStartTheList", resourceCulture);
-            }
-        }
-
         internal static string BodyOrLegsAndOtherPieces {
             get {
                 return ResourceManager.GetString("BodyOrLegsAndOtherPieces", resourceCulture);

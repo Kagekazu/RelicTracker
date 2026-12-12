@@ -131,9 +131,6 @@
   <data name="CraftStepWithArtisan" xml:space="preserve">
     <value>Artisanで{0}を製作</value>
   </data>
-  <data name="ArtisanDidntStartTheList" xml:space="preserve">
-    <value>Artisanでリストを開始できませんでした。</value>
-  </data>
   <data name="FirstLucisTool" xml:space="preserve">
     <value>最初のルキスツール</value>
   </data>

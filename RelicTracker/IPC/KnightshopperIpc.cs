@@ -131,8 +131,10 @@ internal static class KnightshopperIpc
     public static bool TryStartItems(
         KnightshopperCurrency currency,
         (uint ItemId, uint Quantity)[] items,
+        out Guid operation,
         out string message)
     {
+        operation = Guid.Empty;
         if (!IsReady || _startItems == null)
         {
             message = IntegrationsStrings.EnableOrUpdateKnightshopperInXlpluginsToBuyMaterials;
@@ -149,6 +151,7 @@ internal static class KnightshopperIpc
                 return false;
             }
 
+            operation = operationId;
             ActiveOperation = operationId;
             ActiveCurrency = currency;
             message = text;
@@ -162,9 +165,11 @@ internal static class KnightshopperIpc
         }
     }
 
-    public static KnightshopperStatus? GetActiveStatus()
+    public static KnightshopperStatus? GetActiveStatus() => ActiveOperation is { } operationId ? GetStatus(operationId) : null;
+
+    public static KnightshopperStatus? GetStatus(Guid operationId)
     {
-        if (ActiveOperation is not { } operationId || !IsReady || _getStatus == null)
+        if (!IsReady || _getStatus == null)
         {
             return null;
         }
@@ -181,9 +186,11 @@ internal static class KnightshopperIpc
         }
     }
 
-    public static bool CancelActive()
+    public static bool CancelActive() => ActiveOperation is { } operationId && Cancel(operationId);
+
+    public static bool Cancel(Guid operationId)
     {
-        if (ActiveOperation is not { } operationId || !IsReady || _cancel == null)
+        if (!IsReady || _cancel == null)
         {
             return false;
         }
@@ -257,12 +264,12 @@ internal static class KnightshopperIpc
             }
 
             var response = _syncList.InvokeFunc((int)currency, name, items);
-            if (response.Result == 0)
+            if (response.Result == (int)KnightshopperStartResult.Started)
             {
                 return (true, Loc.Format(IntegrationsStrings.ShoppingListSavedOpenKnightshopperAndSelectXUnderY, name, CurrencyLabel(currency)));
             }
 
-            if (response.Result == 6)
+            if (response.Result == (int)KnightshopperStartResult.NotAllowed)
             {
                 return (false, IntegrationsStrings.InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker);
             }

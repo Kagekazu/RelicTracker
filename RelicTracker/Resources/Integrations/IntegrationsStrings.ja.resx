@@ -234,4 +234,13 @@
   <data name="IceRefusedTheRun" xml:space="preserve">
     <value>Ice's Cosmic Exploration がレリック周回を開始しませんでした。{0}</value>
   </data>
+  <data name="ArtisanPausedTheList" xml:space="preserve">
+    <value>Artisanが製作リストを一時停止しました。Artisanを確認してから、もう一度実行してください。</value>
+  </data>
+  <data name="MappingTheRealmIsTooOld" xml:space="preserve">
+    <value>MappingTheRealmが古すぎます。/xlpluginsで更新してください。</value>
+  </data>
+  <data name="MappingTheRealmRouteStopped" xml:space="preserve">
+    <value>到着前にMappingTheRealmの移動が停止されました。</value>
+  </data>
 </root>

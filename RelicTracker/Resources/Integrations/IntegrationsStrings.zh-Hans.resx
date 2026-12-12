@@ -233,4 +233,13 @@
   <data name="IceRefusedTheRun" xml:space="preserve">
     <value>Ice's Cosmic Exploration 没有开始遗器流程。{0}</value>
   </data>
+  <data name="ArtisanPausedTheList" xml:space="preserve">
+    <value>Artisan 暂停了制作清单。请检查 Artisan，然后重新运行。</value>
+  </data>
+  <data name="MappingTheRealmIsTooOld" xml:space="preserve">
+    <value>MappingTheRealm 版本过旧。请在 /xlplugins 中更新。</value>
+  </data>
+  <data name="MappingTheRealmRouteStopped" xml:space="preserve">
+    <value>到达之前，MappingTheRealm 的路线被停止了。</value>
+  </data>
 </root>

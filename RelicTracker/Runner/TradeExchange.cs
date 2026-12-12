@@ -2,7 +2,6 @@ namespace RelicTracker.Runner;
 
 public interface ITradeWorld
 {
-    bool NearNpc { get; }
     string? StartTravel();
     bool Travelling { get; }
     string? TravelError { get; }
@@ -78,11 +77,7 @@ public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, Func<st
         switch (phase)
         {
             case Phase.Travel:
-                if (world.NearNpc && !world.Travelling)
-                {
-                    Next(Phase.Talk);
-                }
-                else if (!travelStarted)
+                if (!travelStarted)
                 {
                     travelStarted = true;
                     if (world.StartTravel() is { } error)
@@ -92,7 +87,14 @@ public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, Func<st
                 }
                 else if (!world.Travelling)
                 {
-                    Fail(TradeFailure.Travel, world.TravelError);
+                    if (world.TravelError is { } error)
+                    {
+                        Fail(TradeFailure.Travel, error);
+                    }
+                    else
+                    {
+                        Next(Phase.Talk);
+                    }
                 }
                 else if (elapsed > TravelTimeoutMs)
                 {

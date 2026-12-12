@@ -49,6 +49,8 @@ internal static class ArtisanIpc
     private static ICallGateSubscriber<int, uint, uint>? _relicListGate;
     private static ICallGateSubscriber<int, object>? _startListById;
     private static ICallGateSubscriber<bool>? _isBusy;
+    private static ICallGateSubscriber<bool>? _isListPaused;
+    private static ICallGateSubscriber<bool>? _getStopRequest;
     private static bool _ipcBound;
     private static bool _loggedBindFailure;
     private static long _lastBindAttemptTick;
@@ -81,6 +83,8 @@ internal static class ArtisanIpc
         _relicListGate = null;
         _startListById = null;
         _isBusy = null;
+        _isListPaused = null;
+        _getStopRequest = null;
         _ipcBound = false;
         _loggedBindFailure = false;
         _lastBindAttemptTick = 0;
@@ -179,6 +183,27 @@ internal static class ArtisanIpc
         }
     }
 
+    // Artisan pauses a running list itself on errors and IsBusy stays true while it waits for the player.
+    public static bool IsListHalted()
+    {
+        if (!SupportsRelicToolLists)
+        {
+            return false;
+        }
+
+        try
+        {
+            return _isListPaused?.InvokeFunc() == true || (_getStopRequest?.InvokeFunc() == true && _isBusy?.InvokeFunc() == true);
+        }
+        catch (Exception ex)
+        {
+            Svc.Log.Debug(ex, "[RelicTracker] Artisan pause check failed.");
+            return false;
+        }
+    }
+
+    public static bool IsCrafting() => IsBusy() && !IsListHalted();
+
     private static void EnsureBound()
     {
         if (_ipcBound)
@@ -212,6 +237,8 @@ internal static class ArtisanIpc
             _getRelicToolListId ??= BindRelicToolListIdLookup();
             _startListById ??= Svc.PluginInterface.GetIpcSubscriber<int, object>("Artisan.StartListById");
             _isBusy ??= Svc.PluginInterface.GetIpcSubscriber<bool>("Artisan.IsBusy");
+            _isListPaused ??= Svc.PluginInterface.GetIpcSubscriber<bool>("Artisan.IsListPaused");
+            _getStopRequest ??= Svc.PluginInterface.GetIpcSubscriber<bool>("Artisan.GetStopRequest");
 
             if (_getRelicToolListId == null)
             {

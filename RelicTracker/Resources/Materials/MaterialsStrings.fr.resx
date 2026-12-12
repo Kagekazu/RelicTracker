@@ -131,9 +131,6 @@
   <data name="CraftStepWithArtisan" xml:space="preserve">
     <value>Fabriquer {0} avec Artisan</value>
   </data>
-  <data name="ArtisanDidntStartTheList" xml:space="preserve">
-    <value>Artisan n'a pas lancé la liste.</value>
-  </data>
   <data name="FirstLucisTool" xml:space="preserve">
     <value>Premier outil lucis</value>
   </data>

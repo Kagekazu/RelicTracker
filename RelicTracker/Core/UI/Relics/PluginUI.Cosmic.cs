@@ -80,7 +80,7 @@ public sealed partial class PluginUI
             actions.Add(SwitchJobAction(job, gearset));
         }
 
-        var classJob = FirstCrafterOrGatherer + (uint)slot;
+        var classJob = (uint)JobOf(job);
         var stage = CosmicStages[tier];
         actions.Add(new(
             Loc.Format(RelicsStrings.RunnerCosmicRun, GameText.Job(job)),

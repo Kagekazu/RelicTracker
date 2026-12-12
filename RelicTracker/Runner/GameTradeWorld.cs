@@ -17,26 +17,6 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
     private const int ReceivedItems = 1066;
     private const int RowIndexes = 1310;
     private const int DialogReceivedItem = 8;
-    private const float TalkRange = 6f;
-    private const float ObjectTalkRange = 3.6f;
-
-    // The game's check (0x140B8E050): flat distance minus both hitboxes, 6 y for NPCs, 3.6 y for objects; height -2 to +5.
-    public bool NearNpc
-    {
-        get
-        {
-            if (Svc.ClientState.TerritoryType != territory || Npc() is not { } target || Svc.Objects.LocalPlayer is not { } player)
-            {
-                return false;
-            }
-
-            var flat = Vector2.Distance(new(player.Position.X, player.Position.Z), new(target.Position.X, target.Position.Z))
-                       - player.HitboxRadius - target.HitboxRadius;
-            var height = target.Position.Y - player.Position.Y;
-            var limit = target.ObjectKind == Dalamud.Game.ClientState.Objects.Enums.ObjectKind.EventObj ? ObjectTalkRange : TalkRange;
-            return flat <= limit && height is >= -2f and <= 5f;
-        }
-    }
 
     public string? StartTravel() => MappingTheRealmIpc.TryTravelTo(territory, npc, out var error) ? null : error;
 
@@ -101,48 +81,25 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
         }
     }
 
-    public string? QuestionText =>
-        GenericHelpers.TryGetAddonByName<AddonSelectYesno>("SelectYesno", out var addon) && GenericHelpers.IsAddonReady(&addon->AtkUnitBase)
-            ? new AddonMaster.SelectYesno(addon).Text
-            : null;
+    public string? QuestionText => Open<AddonMaster.SelectYesno>("SelectYesno")?.Text;
 
-    public IReadOnlyList<string>? ListEntries
-    {
-        get
-        {
-            if (GenericHelpers.TryGetAddonByName<AddonSelectString>("SelectString", out var select) && GenericHelpers.IsAddonReady(&select->AtkUnitBase))
-            {
-                return [.. new AddonMaster.SelectString(select).Entries.Select(entry => entry.Text)];
-            }
-
-            if (GenericHelpers.TryGetAddonByName<AddonSelectIconString>("SelectIconString", out var icons) && GenericHelpers.IsAddonReady(&icons->AtkUnitBase))
-            {
-                return [.. new AddonMaster.SelectIconString(icons).Entries.Select(entry => entry.Text)];
-            }
-
-            return null;
-        }
-    }
+    public IReadOnlyList<string>? ListEntries =>
+        Open<AddonMaster.SelectString>("SelectString") is { } select ? [.. select.Entries.Select(entry => entry.Text)]
+        : Open<AddonMaster.SelectIconString>("SelectIconString") is { } icons ? [.. icons.Entries.Select(entry => entry.Text)]
+        : null;
 
     public bool SelectListEntry(int index)
     {
-        if (GenericHelpers.TryGetAddonByName<AddonSelectString>("SelectString", out var select) && GenericHelpers.IsAddonReady(&select->AtkUnitBase))
+        if (Open<AddonMaster.SelectString>("SelectString") is { } select && index < select.Entries.Length)
         {
-            var entries = new AddonMaster.SelectString(select).Entries;
-            if (index < entries.Length)
-            {
-                entries[index].Select();
-                return true;
-            }
+            select.Entries[index].Select();
+            return true;
         }
-        else if (GenericHelpers.TryGetAddonByName<AddonSelectIconString>("SelectIconString", out var icons) && GenericHelpers.IsAddonReady(&icons->AtkUnitBase))
+
+        if (Open<AddonMaster.SelectIconString>("SelectIconString") is { } icons && index < icons.Entries.Length)
         {
-            var entries = new AddonMaster.SelectIconString(icons).Entries;
-            if (index < entries.Length)
-            {
-                entries[index].Select();
-                return true;
-            }
+            icons.Entries[index].Select();
+            return true;
         }
 
         return false;
@@ -166,9 +123,8 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
 
     public void AnswerYesNo(bool yes)
     {
-        if (GenericHelpers.TryGetAddonByName<AddonSelectYesno>("SelectYesno", out var addon) && GenericHelpers.IsAddonReady(&addon->AtkUnitBase))
+        if (Open<AddonMaster.SelectYesno>("SelectYesno") is { } dialog)
         {
-            var dialog = new AddonMaster.SelectYesno(addon);
             if (yes)
             {
                 dialog.Yes();
@@ -194,6 +150,9 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
 
     private Dalamud.Game.ClientState.Objects.Types.IGameObject? Npc() =>
         Svc.Objects.FirstOrDefault(obj => obj.BaseId == npc && obj.IsTargetable);
+
+    private static T? Open<T>(string name) where T : class, IAddonMasterBase =>
+        GenericHelpers.TryGetAddonMaster<T>(name, out var window) && window.IsAddonReady ? window : null;
 
     private static bool Ready(string name, out AtkUnitBase* addon) =>
         GenericHelpers.TryGetAddonByName(name, out addon) && GenericHelpers.IsAddonReady(addon) && addon->IsVisible;

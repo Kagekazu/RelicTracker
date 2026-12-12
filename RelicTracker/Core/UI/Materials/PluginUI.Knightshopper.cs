@@ -2,6 +2,7 @@ using RelicTracker.IPC;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Materials;
+using RelicTracker.Runner;
 
 namespace RelicTracker;
 
@@ -112,6 +113,34 @@ public sealed partial class PluginUI
                 + MaterialsStrings.SavingAgainReplacesListNothingPurchased + "\n\n"
                 + string.Join("\n", items.Select(item => $"  {item.Short:N0} × {item.Name}")));
         }
+    }
+
+    // Each action tracks its own purchase: the Materials tab clears the shared one when it sees it finish.
+    private static StepAction KnightshopperAction(string label, KnightshopperCurrency currency, Func<(uint ItemId, uint Quantity)[]> targets, Func<bool> isDone)
+    {
+        Guid? operation = null;
+        KnightshopperStatus? last = null;
+        return new(
+            label,
+            () =>
+            {
+                var started = KnightshopperIpc.TryStartItems(currency, targets(), out var id, out var message);
+                operation = started ? id : null;
+                last = null;
+                return started ? null : message;
+            },
+            () => operation is { } id
+                && (last = KnightshopperIpc.GetStatus(id) ?? last) is { State: KnightshopperPurchaseState.Running or KnightshopperPurchaseState.CancellationRequested },
+            isDone,
+            () =>
+            {
+                if (operation is { } id)
+                {
+                    KnightshopperIpc.Cancel(id);
+                }
+            },
+            null,
+            () => last is { State: KnightshopperPurchaseState.Failed, Message.Length: > 0 } failed ? Loc.Format(MaterialsStrings.KnightshopperFailed, failed.Message) : null);
     }
 
     private bool DrawKnightshopperProgress()

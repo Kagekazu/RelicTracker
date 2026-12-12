@@ -27,6 +27,11 @@ internal static class WahToolsIpc
 
     public static void Dispose()
     {
+        if (IsCatching())
+        {
+            StopOurs();
+        }
+
         ReleaseIfOurs();
         _isBusy = null;
         _catch = null;
@@ -91,6 +96,8 @@ internal static class WahToolsIpc
         return status.StartsWith("fishing", StringComparison.OrdinalIgnoreCase)
             || status.StartsWith("finishing", StringComparison.OrdinalIgnoreCase);
     }
+
+    public static bool IsCatching() => _catching && IsBusy();
 
     // Hunts in the current zone when the mob lives there, so travel to the right zone first.
     public static bool TryHunt(uint bnpcName, int amount, out string? error)

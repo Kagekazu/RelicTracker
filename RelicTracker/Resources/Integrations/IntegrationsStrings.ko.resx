@@ -234,4 +234,13 @@
   <data name="IceRefusedTheRun" xml:space="preserve">
     <value>Ice's Cosmic Exploration이 유물 진행을 시작하지 않았습니다. {0}</value>
   </data>
+  <data name="ArtisanPausedTheList" xml:space="preserve">
+    <value>Artisan이 제작 목록을 일시 중지했습니다. Artisan을 확인한 뒤 다시 실행하세요.</value>
+  </data>
+  <data name="MappingTheRealmIsTooOld" xml:space="preserve">
+    <value>MappingTheRealm 버전이 너무 오래되었습니다. /xlplugins에서 업데이트하세요.</value>
+  </data>
+  <data name="MappingTheRealmRouteStopped" xml:space="preserve">
+    <value>도착하기 전에 MappingTheRealm 이동이 중지되었습니다.</value>
+  </data>
 </root>

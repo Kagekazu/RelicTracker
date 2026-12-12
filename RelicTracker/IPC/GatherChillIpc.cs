@@ -13,17 +13,18 @@ internal static class GatherChillIpc
     private const int JobStarted = 0;
     private const int JobRunning = 1;
     private const int JobStopping = 2;
+    private const int JobFailed = 4;
     private const string JobOwner = "Reliquary";
     private const long BindRetryMs = 5_000;
 
     private static ICallGateSubscriber<int>? _apiVersion;
     private static ICallGateSubscriber<bool>? _isBusy;
     private static ICallGateSubscriber<uint, bool>? _canGather;
-    private static ICallGateSubscriber<(uint ItemId, uint Amount)[], int>? _addToGatherList;
     private static ICallGateSubscriber<string, uint, int, (int Result, Guid JobId, string Message)>? _startJob;
     private static ICallGateSubscriber<Guid, (int State, int Gathered, int Wanted, string Message)>? _getJob;
     private static ICallGateSubscriber<string, Guid, bool>? _cancelJob;
     private static Guid _jobId;
+    private static string? _jobFailure;
     private static bool _busy;
     private static long _busyCheckedTick;
     private static readonly Dictionary<uint, bool> CanGatherCache = [];
@@ -54,7 +55,6 @@ internal static class GatherChillIpc
         _apiVersion = null;
         _isBusy = null;
         _canGather = null;
-        _addToGatherList = null;
         _startJob = null;
         _getJob = null;
         _cancelJob = null;
@@ -136,30 +136,6 @@ internal static class GatherChillIpc
         }
     }
 
-    // Amounts are how many to gather; an item already listed keeps the larger amount.
-    public static bool TryAddToGatherList((uint ItemId, uint Amount)[] items, out int added, out string? error)
-    {
-        added = 0;
-        error = null;
-        if (!IsReady || _addToGatherList == null)
-        {
-            error = IntegrationsStrings.GatherAndChillIsntLoadedOrIsTooOld;
-            return false;
-        }
-
-        try
-        {
-            added = _addToGatherList.InvokeFunc(items);
-            return true;
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Warning(ex, "[RelicTracker] GatherChill.AddToGatherList failed.");
-            error = IntegrationsStrings.GatherAndChillDidntAcceptTheListTryAgain;
-            return false;
-        }
-    }
-
     public static bool TryStartJob(uint itemId, uint amount, out string? error)
     {
         error = null;
@@ -174,6 +150,7 @@ internal static class GatherChillIpc
             var result = _startJob.InvokeFunc(JobOwner, itemId, (int)amount);
             if (result.Result == JobStarted && result.JobId != Guid.Empty)
             {
+                _jobFailure = null;
                 _jobId = result.JobId;
                 return true;
             }
@@ -229,7 +206,9 @@ internal static class GatherChillIpc
 
         try
         {
-            return _getJob.InvokeFunc(_jobId).State is JobRunning or JobStopping;
+            var job = _getJob.InvokeFunc(_jobId);
+            _jobFailure = job.State == JobFailed && !string.IsNullOrWhiteSpace(job.Message) ? job.Message : null;
+            return job.State is JobRunning or JobStopping;
         }
         catch (Exception ex)
         {
@@ -237,6 +216,8 @@ internal static class GatherChillIpc
             return false;
         }
     }
+
+    public static string? JobFailure() => _jobFailure;
 
     public static bool TryCancelJob(out string? error)
     {
@@ -298,8 +279,6 @@ internal static class GatherChillIpc
             _apiVersion ??= Svc.PluginInterface.GetIpcSubscriber<int>("GatherChill.ApiVersion");
             _isBusy ??= Svc.PluginInterface.GetIpcSubscriber<bool>("GatherChill.IsBusy");
             _canGather ??= Svc.PluginInterface.GetIpcSubscriber<uint, bool>("GatherChill.CanGather");
-            _addToGatherList ??= Svc.PluginInterface.GetIpcSubscriber<(uint ItemId, uint Amount)[], int>(
-                "GatherChill.AddToGatherList");
             _startJob ??= Svc.PluginInterface
                 .GetIpcSubscriber<string, uint, int, (int, Guid, string)>("GatherChill.StartJob");
             _getJob ??= Svc.PluginInterface

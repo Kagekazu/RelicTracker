@@ -10,7 +10,7 @@ public class TradeExchangeTests
 
     private sealed class FakeWorld : ITradeWorld
     {
-        public bool NearNpc { get; set; }
+        public bool AtNpc;
         public bool Travelling { get; set; }
         public string? TravelError { get; set; }
         public bool MenuOpen { get; set; }
@@ -26,7 +26,7 @@ public class TradeExchangeTests
 
         public string? StartTravel()
         {
-            Travelling = true;
+            Travelling = !AtNpc;
             return null;
         }
 
@@ -108,7 +108,6 @@ public class TradeExchangeTests
         Run(trade, 1_000);
         Assert.True(world.Travelling);
         world.Travelling = false;
-        world.NearNpc = true;
         Run(trade, 2_000);
         Assert.Equal(1, world.Confirms);
         Assert.Equal(1, world.Takes);
@@ -124,9 +123,38 @@ public class TradeExchangeTests
     }
 
     [Fact]
+    public void TalksOnceTheRouteEnds()
+    {
+        var world = new FakeWorld();
+        var trade = Trade(world, () => false);
+        trade.Start();
+
+        Run(trade, 500);
+        world.Travelling = false;
+        Run(trade, 1_000);
+        Assert.False(trade.Finished);
+        Assert.True(world.Interacts > 0);
+    }
+
+    [Fact]
+    public void ARouteErrorStillFailsTheTrip()
+    {
+        var world = new FakeWorld();
+        var trade = Trade(world, () => false);
+        trade.Start();
+
+        Run(trade, 500);
+        world.Travelling = false;
+        world.TravelError = "no route";
+        Run(trade, 500);
+        Assert.Equal(TradeFailure.Travel, trade.Failure);
+        Assert.Equal(0, world.Interacts);
+    }
+
+    [Fact]
     public void RepeatsTheExchangeWhileEachOneMakesProgress()
     {
-        var world = new FakeWorld { NearNpc = true };
+        var world = new FakeWorld { AtNpc = true };
         var wanted = 250;
         var held = 0;
         var trade = Trade(world, () => held >= 250, () => wanted - held);
@@ -153,7 +181,7 @@ public class TradeExchangeTests
     [Fact]
     public void StopsQuietlyWhenNoMoreCanBeAfforded()
     {
-        var world = new FakeWorld { NearNpc = true };
+        var world = new FakeWorld { AtNpc = true };
         var affordable = 3;
         var trade = Trade(world, () => false, () => affordable);
         trade.Start();
@@ -170,7 +198,7 @@ public class TradeExchangeTests
     [Fact]
     public void WrongItemInTheDialogIsCancelledNeverConfirmed()
     {
-        var world = new FakeWorld { NearNpc = true, RowGives = 9999 };
+        var world = new FakeWorld { AtNpc = true, RowGives = 9999 };
         var trade = Trade(world, () => false);
         trade.Start();
 
@@ -185,7 +213,7 @@ public class TradeExchangeTests
     [Fact]
     public void AGameQuestionDuringTheHandInStopsAndHandsTextAdvanceBack()
     {
-        var world = new FakeWorld { NearNpc = true };
+        var world = new FakeWorld { AtNpc = true };
         var trade = Trade(world, () => false);
         trade.Start();
         Run(trade, 1_000);
@@ -202,7 +230,7 @@ public class TradeExchangeTests
     [Fact]
     public void MissingMenuEntryStopsBeforeTheShop()
     {
-        var world = new FakeWorld { NearNpc = true, HasMenuEntry = false };
+        var world = new FakeWorld { AtNpc = true, HasMenuEntry = false };
         var trade = Trade(world, () => false);
         trade.Start();
 
@@ -215,7 +243,7 @@ public class TradeExchangeTests
     [Fact]
     public void ShopOpeningWithoutAMenuIsFine()
     {
-        var world = new FakeWorld { NearNpc = true, ShopOpen = true };
+        var world = new FakeWorld { AtNpc = true, ShopOpen = true };
         var received = false;
         var trade = Trade(world, () => received);
         trade.Start();
@@ -231,7 +259,7 @@ public class TradeExchangeTests
     [Fact]
     public void NoHandInHelperCancelsTheDialog()
     {
-        var world = new FakeWorld { NearNpc = true, HandInAvailable = false };
+        var world = new FakeWorld { AtNpc = true, HandInAvailable = false };
         var trade = Trade(world, () => false);
         trade.Start();
 
@@ -245,7 +273,7 @@ public class TradeExchangeTests
     [Fact]
     public void HandInThatNeverCompletesTimesOut()
     {
-        var world = new FakeWorld { NearNpc = true };
+        var world = new FakeWorld { AtNpc = true };
         var trade = Trade(world, () => false);
         trade.Start();
 

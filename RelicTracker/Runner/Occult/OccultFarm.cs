@@ -31,6 +31,7 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
     private const long RetryMs = 3_000;
     private const long DoneCheckMs = 1_000;
     private const int EntryAttempts = 3;
+    private const int Rejoins = 3;
 
     private enum Phase { Quest, Enter, Queue, Farm, Done }
 
@@ -42,6 +43,7 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
     private long farmStartedAt = long.MinValue;
     private bool questStarted;
     private int entryAttempts;
+    private int rejoins;
     private TalkTrade? talk;
 
     public bool Finished => phase == Phase.Done;
@@ -202,9 +204,24 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
 
     private void UpdateFarm(long now, long elapsed)
     {
+        // The instance can close or the player can be dropped out; queue back in rather than give up.
         if (world.Territory != horn)
         {
-            Fail(OccultFailure.Farm, null);
+            if (farmStartedAt != long.MinValue)
+            {
+                world.StopFarm();
+                farmStartedAt = long.MinValue;
+            }
+
+            if (++rejoins > Rejoins)
+            {
+                Fail(OccultFailure.Farm, null);
+                return;
+            }
+
+            entryAttempts = 0;
+            commencedAt = long.MinValue;
+            Next(Phase.Enter);
         }
         else if (farmStartedAt == long.MinValue)
         {

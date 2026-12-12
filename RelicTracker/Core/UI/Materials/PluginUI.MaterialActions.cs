@@ -6,8 +6,6 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    private StatusMessage? artisanResult;
-
     // Inventory is counted once per material, not summed per row.
     private static List<ShoppingMaterialRow> MergeByMaterial(IReadOnlyList<ShoppingMaterialRow> rows)
     {

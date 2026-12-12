@@ -14,7 +14,7 @@ public interface IFateWorld
     IReadOnlyList<FateInfo> Fates { get; }
     ushort CurrentFate { get; }
     string? TravelToZone(uint territory);
-    string? TravelToFate(uint territory, Vector3 position);
+    string? TravelToFate(uint territory, Vector3 position, float radius);
     bool Travelling { get; }
     string? TravelError { get; }
     void StopTravel();
@@ -24,7 +24,7 @@ public interface IFateWorld
 
 public enum FarmFailure { None, Died, Duty, Travel, Fighting }
 
-// Farms FATEs in the given zones until `done` reports the drop is in; the player's own Boss Mod preset fights.
+// Farms FATEs in the given zones until `done` reports the drop is in; Reliquary's Boss Mod preset fights.
 // `only`, when given, limits the farm to those FATEs (Trials of the Braves books name exact FATEs).
 public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList<uint> zones, Func<bool> done, IReadOnlyCollection<ushort>? only = null)
 {
@@ -143,7 +143,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
                 {
                     quietSince = -1;
                     target = fate.Id;
-                    if (world.TravelToFate(CurrentZone, fate.Position) is { } error)
+                    if (world.TravelToFate(CurrentZone, fate.Position, fate.Radius) is { } error)
                     {
                         Fail(FarmFailure.Travel, error);
                         break;

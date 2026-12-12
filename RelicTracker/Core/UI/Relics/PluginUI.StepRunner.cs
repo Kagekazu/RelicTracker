@@ -27,6 +27,8 @@ public sealed partial class PluginUI
     public void OnFrameworkUpdate(IFramework framework)
     {
         stepRunner.Update();
+        TextAdvanceIpc.Update();
+        leavingBell?.Update();
         if (chainLine is not null && !stepRunner.IsRunning)
         {
             ChainTick();
@@ -184,10 +186,13 @@ public sealed partial class PluginUI
     // Upgrade quests and job-bound trades work on the job the player is on.
     private (bool WrongJob, int Gearset) JobFor(RelicLine line, string stepName, string? job)
     {
-        var jobBound = !BuysLucisTool(line, stepName, line.JobList.IndexOf(job ?? string.Empty)) && (catalog.QuestsFor(line.CollectType, stepName) is not null || catalog.TradeFor(line.CollectType, stepName)?.JobBound == true);
-        var wrongJob = jobBound && !string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
+        var wrongJob = IsJobBound(line, stepName, line.JobList.IndexOf(job ?? string.Empty)) && !string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
         return (wrongJob, wrongJob ? GearsetFor(job) : -1);
     }
+
+    private bool IsJobBound(RelicLine line, string stepName, int slot) =>
+        !BuysLucisTool(line, stepName, slot)
+        && (catalog.QuestsFor(line.CollectType, stepName) is not null || catalog.TradeFor(line.CollectType, stepName)?.JobBound == true);
 
     private void StartStage(RelicLine line, string stepName, int slot, bool withTurnIn, string title)
     {
@@ -292,7 +297,9 @@ public sealed partial class PluginUI
                         () => GatherChillIpc.TryStartJob(itemId, remaining, out var error) ? null : error,
                         GatherChillIpc.IsOwnJobActive,
                         () => StepItemRemaining(line, stepName, slot, itemId) == 0,
-                        () => GatherChillIpc.TryCancelJob(out _)));
+                        () => GatherChillIpc.TryCancelJob(out _),
+                        null,
+                        GatherChillIpc.JobFailure));
                     break;
                 case "fish" when ExchangeSourceFor(line, stepName, slot, [itemId]) is not null:
                     manual.Add(Loc.Format(RelicsStrings.RunnerCatchCollectable, what));
@@ -301,7 +308,7 @@ public sealed partial class PluginUI
                     fish.Add(new(
                         Loc.Format(RelicsStrings.RunnerFish, what),
                         () => WahToolsIpc.TryCatch(itemId, remaining, out var error) ? null : error,
-                        WahToolsIpc.IsBusy,
+                        WahToolsIpc.IsCatching,
                         () => StepItemRemaining(line, stepName, slot, itemId) == 0,
                         WahToolsIpc.StopOurs,
                         WahToolsIpc.ReleaseIfOurs));
@@ -358,12 +365,11 @@ public sealed partial class PluginUI
             // Knightshopper takes the bag total to reach, not the amount to buy.
             (uint ItemId, uint Quantity)[] targets = [.. items.Select(item => (item.ItemId, GetOnCharacterItemCount(item.ItemId) + item.Need - item.Owned))];
             uint[] ids = [.. items.Select(item => item.ItemId)];
-            buys.Add(new(
+            buys.Add(KnightshopperAction(
                 Loc.Format(RelicsStrings.RunnerBuy, string.Join(", ", items.Select(item => item.Name)), KnightshopperIpc.CurrencyLabel(currency)),
-                () => KnightshopperIpc.TryStartItems(currency, targets, out var message) ? null : message,
-                () => KnightshopperIpc.IsBusy() || KnightshopperIpc.GetActiveStatus() is { IsFinished: false },
-                () => ids.All(id => StepItemRemaining(line, stepName, slot, id) == 0),
-                () => KnightshopperIpc.CancelActive()));
+                currency,
+                () => targets,
+                () => ids.All(id => StepItemRemaining(line, stepName, slot, id) == 0)));
         }
 
         if (products.Count > 0)
@@ -374,14 +380,26 @@ public sealed partial class PluginUI
             uint[] productIds = [.. products.Select(item => item.ItemId)];
             if ((!isTools || slot <= 7) && ArtisanIpc.TryGetRelicToolListId(artisanStep, craftSlot, out _))
             {
-                crafts.Add(new(
+                // What the stage lists itself has its own action or manual entry; this is only what the recipes need on top.
+                Dictionary<uint, int> listed = [];
+                foreach (var item in GetStepItems(line, stepName, slot).Where(item => item.ItemId != 0 && item.Depth > 0))
+                {
+                    var bags = GetOnCharacterItemCount(item.ItemId);
+                    listed[item.ItemId] = (int)(Math.Max(item.IsPrecraft ? Math.Min(item.Need, item.Owned) : item.Need, bags) - bags);
+                }
+
+                var job = CraftJob(line, slot);
+                manual.AddRange(MissingForCraft(CraftMaterials(CraftTargets(line, stepName, slot), job, itemId => listed.GetValueOrDefault(itemId)))
+                    .Select(what => Loc.Format(RelicsStrings.RunnerManualGet, what)));
+                crafts.Add(WithCraftPrep(new(
                     Loc.Format(RelicsStrings.RunnerCraft, string.Join(", ", products.Select(item => item.Name))),
                     () => ArtisanIpc.TryStartRelicToolList(artisanStep, craftSlot, out var error) ? null : error,
-                    ArtisanIpc.IsBusy,
+                    ArtisanIpc.IsCrafting,
                     () => productIds.All(id => StepItemRemaining(line, stepName, slot, id) == 0),
                     () => { },
                     null,
-                    () => products.Any(item => item.Hq && GetOnCharacterItemCount(item.ItemId) > GetOnCharacterHqCount(item.ItemId)) ? RelicsStrings.CraftNeedsHighQuality : null));
+                    () => ArtisanIpc.IsListHalted() ? Resources.Integrations.IntegrationsStrings.ArtisanPausedTheList
+                        : products.Any(item => item.Hq && GetOnCharacterItemCount(item.ItemId) > GetOnCharacterHqCount(item.ItemId)) ? RelicsStrings.CraftNeedsHighQuality : null), () => CraftTargets(line, stepName, slot), job));
             }
             else
             {
@@ -391,6 +409,22 @@ public sealed partial class PluginUI
                     manual.Add((!isTools || slot <= 7) && !ArtisanIpc.SupportsRelicToolLists ? Loc.Format(RelicsStrings.RunnerNeedsPlugin, task, "Artisan") : task);
                 }
             }
+        }
+
+        List<StepAction> restock = [];
+        var stored = PlanRestock(line, stepName, slot);
+        if (stored.Requests.Count > 0 && MappingTheRealmIpc.IsReady)
+        {
+            restock.Add(RestockAction(stored.Names, () => PlanRestock(line, stepName, slot).Requests));
+        }
+        else if (stored.Requests.Count > 0)
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTakeFromRetainers, string.Join(", ", stored.Names)), "MappingTheRealm"));
+        }
+
+        if (stored.Elsewhere.Count > 0)
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerTakeFromStorage, string.Join(", ", stored.Elsewhere)));
         }
 
         // Materials no plugin can get (Bozja drops) would make the turn-in stop halfway.
@@ -434,7 +468,15 @@ public sealed partial class PluginUI
             (gathers.Count > 0 ? gathers : fish).Insert(0, EquipRelicAction(line.RelicId(slot, toolTier - 1)));
         }
 
-        return ([.. unlock, .. buys, .. gathers, .. fish, .. farms, .. crafts, .. handIns, .. turnIn], manual);
+        // Gathering and crafting change the job the player started on.
+        List<StepAction> jobBack = [];
+        if (handIns.Count + turnIn.Count > 0 && gathers.Count + fish.Count + crafts.Count > 0 && slot < line.JobList.Count
+            && IsJobBound(line, stepName, slot) && GearsetFor(line.JobList[slot]) is var set and >= 0)
+        {
+            jobBack.Add(SwitchJobAction(line.JobList[slot], set));
+        }
+
+        return ([.. unlock, .. buys, .. gathers, .. fish, .. farms, .. restock, .. crafts, .. jobBack, .. handIns, .. turnIn], manual);
     }
 
     // Earlier quests come first; the one-time quest makes the first weapon of a step, later jobs use the repeatable ones, in order.
@@ -471,7 +513,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        if (LucisToolShortcut.Applies(line) && slot < line.JobList.Count && ClassLevel(line.JobList[slot]) < LucisToolShortcut.QuestLevel)
+        if (LucisToolShortcut.Applies(line) && slot < line.JobList.Count && JobLevel(JobOf(line.JobList[slot])) < LucisToolShortcut.QuestLevel)
         {
             manual.Add(Loc.Format(RelicsStrings.RunnerLevelClass, GameText.Job(line.JobList[slot]), LucisToolShortcut.QuestLevel));
             return;
@@ -526,7 +568,7 @@ public sealed partial class PluginUI
         {
             InvalidateOwnershipCache();
             return GetOwnership().IsStepDoneOrManual(line, slot, tier) || (givesCoffer && IsQuestDone(chain[^1] + 65536u));
-        }, holdHandIn: catalog.Exchanges.ContainsKey(line.CollectType)));
+        }));
         if (givesCoffer)
         {
             manual.Add(Loc.Format(RelicsStrings.OpenToolCoffer, ItemDisplayNames.Resolve(coffer, string.Empty)));
@@ -548,23 +590,16 @@ public sealed partial class PluginUI
             return;
         }
 
-        actions.Add(new(
+        actions.Add(KnightshopperAction(
             Loc.Format(RelicsStrings.RunnerBuy, name, KnightshopperIpc.CurrencyLabel(currency)),
-            () => KnightshopperIpc.TryStartItems(currency, [(tool, GetOnCharacterItemCount(tool) + 1)], out var message) ? null : message,
-            () => KnightshopperIpc.IsBusy() || KnightshopperIpc.GetActiveStatus() is { IsFinished: false },
+            currency,
+            () => [(tool, GetOnCharacterItemCount(tool) + 1)],
             () =>
             {
                 InvalidateOwnershipCache();
                 return GetOwnership().IsStepDoneOrManual(line, slot, tier);
-            },
-            () => KnightshopperIpc.CancelActive()));
+            }));
     }
-
-    private static int ClassLevel(string job) =>
-        Svc.Data.GetExcelSheet<ClassJob>().GetRowOrDefault(GameSheets.English<ClassJob>()
-            .FirstOrDefault(row => string.Equals(row.Abbreviation.ToString(), job, StringComparison.OrdinalIgnoreCase)).RowId) is { RowId: > 0 } classJob
-            ? Svc.PlayerState.GetClassJobLevel(classJob)
-            : 0;
 
     private void PlanTrade(RelicLine line, string stepName, int slot, StepTrade trade, List<StepAction> turnIn, List<string> manual)
     {
@@ -787,6 +822,7 @@ public sealed partial class PluginUI
         TradeFailure.NoShopRow => RelicsStrings.TradeItemNotInShop,
         TradeFailure.WrongItem => RelicsStrings.TradeWrongItemCancelled,
         TradeFailure.Question => Loc.Format(RelicsStrings.TradeGameAsked, detail ?? string.Empty),
+        TradeFailure.NoHandIn or TradeFailure.HandInTimedOut when TextAdvanceIpc.IsPaused() => RelicsStrings.TradeTextAdvancePaused,
         TradeFailure.NoHandIn => RelicsStrings.TradeTextAdvanceBusy,
         TradeFailure.HandInTimedOut => RelicsStrings.TradeHandInDidntFinish,
         _ => string.Empty,
@@ -829,63 +865,33 @@ public sealed partial class PluginUI
     }
 
     // Whether a quest can be accepted is checked when it starts: the quests before it unlock it.
-    // holdHandIn: Questionable doesn't fill a quest's hand-in window, so TextAdvance is held for the run.
-    private static StepAction QuestAction(uint questId, string label, Func<bool> isDone, bool holdHandIn = false)
+    // Taking TextAdvance's external control here would lock Questionable out of it and stall the quest.
+    private static StepAction QuestAction(uint questId, string label, Func<bool> isDone)
     {
         var name = QuestName(questId);
-        var holding = false;
         return new(
             Loc.Format(label, name),
             () =>
             {
                 if (!QuestionableIpc.CanStart(questId))
                 {
-                    return Loc.Format(RelicsStrings.RunnerQuestNotUnlocked, name);
-                }
-
-                if (holdHandIn && !(holding = TextAdvanceIpc.TryTakeHandIn()))
-                {
-                    return RelicsStrings.TradeTextAdvanceBusy;
+                    return QuestionableIpc.LockedReason(questId) is { } why
+                        ? Loc.Format(RelicsStrings.RunnerQuestNotUnlockedBecause, name, why)
+                        : Loc.Format(RelicsStrings.RunnerQuestNotUnlocked, name);
                 }
 
                 return QuestionableIpc.TryStart(questId, out var error) ? null : error;
             },
             QuestionableIpc.IsRunning,
             isDone,
-            () =>
-            {
-                QuestionableIpc.StopOurs();
-                Release();
-            },
-            () =>
-            {
-                QuestionableIpc.Finished();
-                Release();
-            },
+            QuestionableIpc.StopOurs,
+            QuestionableIpc.Finished,
             QuestionableIpc.StopReason);
-
-        void Release()
-        {
-            if (holding)
-            {
-                holding = false;
-                TextAdvanceIpc.ReleaseHandIn();
-            }
-        }
     }
 
     private static unsafe int GearsetFor(string? job)
     {
-        uint classJob = 0;
-        foreach (var row in GameSheets.English<ClassJob>())
-        {
-            if (string.Equals(row.Abbreviation.ToString(), job, StringComparison.OrdinalIgnoreCase))
-            {
-                classJob = row.RowId;
-                break;
-            }
-        }
-
+        var classJob = (uint)JobOf(job);
         var module = RaptureGearsetModule.Instance();
         if (classJob == 0 || module == null)
         {

@@ -213,6 +213,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string CraftNeedsFirst {
+            get {
+                return ResourceManager.GetString("CraftNeedsFirst", resourceCulture);
+            }
+        }
+
         internal static string CraftNeedsHighQuality {
             get {
                 return ResourceManager.GetString("CraftNeedsHighQuality", resourceCulture);
@@ -519,6 +525,36 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RestockBellDidntOpen {
+            get {
+                return ResourceManager.GetString("RestockBellDidntOpen", resourceCulture);
+            }
+        }
+
+        internal static string RestockCouldntReachBell {
+            get {
+                return ResourceManager.GetString("RestockCouldntReachBell", resourceCulture);
+            }
+        }
+
+        internal static string RestockItemsDidntArrive {
+            get {
+                return ResourceManager.GetString("RestockItemsDidntArrive", resourceCulture);
+            }
+        }
+
+        internal static string RestockNotEnough {
+            get {
+                return ResourceManager.GetString("RestockNotEnough", resourceCulture);
+            }
+        }
+
+        internal static string RestockWindowStuck {
+            get {
+                return ResourceManager.GetString("RestockWindowStuck", resourceCulture);
+            }
+        }
+
         internal static string RunnerAnotherStepIsRunning {
             get {
                 return ResourceManager.GetString("RunnerAnotherStepIsRunning", resourceCulture);
@@ -729,6 +765,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerQuestNotUnlockedBecause {
+            get {
+                return ResourceManager.GetString("RunnerQuestNotUnlockedBecause", resourceCulture);
+            }
+        }
+
         internal static string RunnerRelicMissing {
             get {
                 return ResourceManager.GetString("RunnerRelicMissing", resourceCulture);
@@ -780,6 +822,18 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerSwitchJob {
             get {
                 return ResourceManager.GetString("RunnerSwitchJob", resourceCulture);
+            }
+        }
+
+        internal static string RunnerTakeFromRetainers {
+            get {
+                return ResourceManager.GetString("RunnerTakeFromRetainers", resourceCulture);
+            }
+        }
+
+        internal static string RunnerTakeFromStorage {
+            get {
+                return ResourceManager.GetString("RunnerTakeFromStorage", resourceCulture);
             }
         }
 
@@ -1020,6 +1074,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string TradeTextAdvanceBusy {
             get {
                 return ResourceManager.GetString("TradeTextAdvanceBusy", resourceCulture);
+            }
+        }
+
+        internal static string TradeTextAdvancePaused {
+            get {
+                return ResourceManager.GetString("TradeTextAdvancePaused", resourceCulture);
             }
         }
 

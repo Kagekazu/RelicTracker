@@ -63,6 +63,12 @@ namespace RelicTracker.Resources.Integrations {
             }
         }
 
+        internal static string ArtisanPausedTheList {
+            get {
+                return ResourceManager.GetString("ArtisanPausedTheList", resourceCulture);
+            }
+        }
+
         internal static string AutoDutyDidntStart {
             get {
                 return ResourceManager.GetString("AutoDutyDidntStart", resourceCulture);
@@ -306,6 +312,18 @@ namespace RelicTracker.Resources.Integrations {
         internal static string MappingTheRealmIsntLoaded {
             get {
                 return ResourceManager.GetString("MappingTheRealmIsntLoaded", resourceCulture);
+            }
+        }
+
+        internal static string MappingTheRealmIsTooOld {
+            get {
+                return ResourceManager.GetString("MappingTheRealmIsTooOld", resourceCulture);
+            }
+        }
+
+        internal static string MappingTheRealmRouteStopped {
+            get {
+                return ResourceManager.GetString("MappingTheRealmRouteStopped", resourceCulture);
             }
         }
 

@@ -171,13 +171,15 @@ public sealed partial class PluginUI
         }
 
         var resplendentTier = artisanStep.StartsWith("Resplendent ", StringComparison.Ordinal) ? artisanStep[^1..] : null;
-        using (ImRaii.Disabled(ArtisanIpc.IsBusy()))
+        using (ImRaii.Disabled(stepRunner.IsRunning || ArtisanIpc.IsBusy()))
         {
-            if (ImGui.Button(resplendentTier is null ? RelicsStrings.CraftWithArtisan + "##craft_artisan" : Loc.Format(RelicsStrings.CraftComponentWithArtisan, resplendentTier) + "##craft_artisan"))
+            var label = resplendentTier is null ? RelicsStrings.CraftWithArtisan : Loc.Format(RelicsStrings.CraftComponentWithArtisan, resplendentTier);
+            if (ImGui.Button(label + "##craft_artisan"))
             {
-                artisanResult = ArtisanIpc.TryStartRelicToolList(artisanStep, craftSlot, out string? error)
-                    ? null
-                    : new(error ?? RelicsStrings.ArtisanDidntStartTheList, true);
+                chainLine = null;
+                stepRunnerTitle = $"{GameText.Name(stepName)}: {label}";
+                StartRun($"materials|{stepName}|{slotIndex}",
+                    [WithCraftPrep(ArtisanListAction(label, artisanStep, craftSlot), () => CraftTargets(line, stepName, slotIndex), CraftJob(line, slotIndex))], []);
             }
         }
 
@@ -190,12 +192,6 @@ public sealed partial class PluginUI
                 : ArtisanIpc.IsPerJobStep(stepName)
                     ? RelicsStrings.ArtisanPerJobTooltip
                     : RelicsStrings.ArtisanStepTooltip);
-        }
-
-        if (artisanResult is not null)
-        {
-            ImGui.SameLine();
-            DrawStatusMessage(ref artisanResult, "artisan_dismiss");
         }
     }
 
@@ -408,7 +404,8 @@ public sealed partial class PluginUI
                 itemIds.FirstOrDefault(id => id != 0),
                 row.OneTime,
                 row.UnlockQuest,
-                row.Hq);
+                row.Hq,
+                itemIds);
         }
     }
 
@@ -561,7 +558,8 @@ public sealed partial class PluginUI
         uint ItemId = 0,
         bool OneTime = false,
         uint UnlockQuest = 0,
-        bool Hq = false)
+        bool Hq = false,
+        IReadOnlyList<uint>? ItemIds = null)
     {
         public uint Owned => OwnedInventory + OwnedQuestCredit;
     }

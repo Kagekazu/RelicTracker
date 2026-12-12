@@ -233,4 +233,13 @@
   <data name="IceRefusedTheRun" xml:space="preserve">
     <value>Ice's Cosmic Exploration didn't start the relic run. {0}</value>
   </data>
+  <data name="ArtisanPausedTheList" xml:space="preserve">
+    <value>Artisan paused the crafting list. Check Artisan, then run this again.</value>
+  </data>
+  <data name="MappingTheRealmIsTooOld" xml:space="preserve">
+    <value>MappingTheRealm is too old. Update it in /xlplugins.</value>
+  </data>
+  <data name="MappingTheRealmRouteStopped" xml:space="preserve">
+    <value>The MappingTheRealm route was stopped before you arrived.</value>
+  </data>
 </root>

@@ -48,7 +48,6 @@ public class CollectableHandInTests
 
     private sealed class FakeNpc(FakeShop shop) : ITradeWorld
     {
-        public bool NearNpc => true;
         public bool Travelling => false;
         public string? TravelError => null;
         public bool ShopOpen => false;
@@ -144,7 +143,7 @@ public class CollectableHandInTests
     public void NeverAcceptsLosingRewardsOverTheCap()
     {
         var (handIn, shop, _) = Create(6);
-        Run(handIn, 4);
+        Run(handIn, 5);
         shop.QuestionText = "You are unable to carry any more. Proceed anyway?";
         Run(handIn, 2);
         Assert.Equal(HandInFailure.Question, handIn.Failure);

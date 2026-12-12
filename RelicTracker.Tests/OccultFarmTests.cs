@@ -59,7 +59,6 @@ public class OccultFarmTests
 
     private sealed class FakeJeffroy(FakeWorld world) : ITradeWorld
     {
-        public bool NearNpc => true;
         public bool Travelling => false;
         public string? TravelError => null;
         public bool ShopOpen => false;
@@ -193,6 +192,21 @@ public class OccultFarmTests
         Assert.True(farm.Finished);
         Assert.Equal(OccultFailure.None, farm.Failure);
         Assert.Equal(1, world.FarmStops);
+    }
+
+    [Fact]
+    public void QueuesBackInAfterBeingDroppedOutOfTheHorn()
+    {
+        var (farm, world, jeffroy) = Create();
+        world.Territory = SouthHorn;
+        Run(farm, 3);
+        Assert.True(world.Farming);
+
+        world.Territory = Village;
+        Run(farm, 8);
+        Assert.False(farm.Finished);
+        Assert.Equal(1, world.FarmStops);
+        Assert.Equal([$"Journey to {Horn}.", "Yes."], jeffroy.Picked);
     }
 
     [Fact]

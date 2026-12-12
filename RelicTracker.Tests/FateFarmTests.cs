@@ -33,7 +33,7 @@ public class FateFarmTests
             return null;
         }
 
-        public string? TravelToFate(uint territory, Vector3 position)
+        public string? TravelToFate(uint territory, Vector3 position, float radius)
         {
             FateTrips.Add(position);
             Travelling = true;
@@ -158,7 +158,7 @@ public class FateFarmTests
         public string? TravelError => "no route";
         public List<uint> ZoneTrips = [];
         public string? TravelToZone(uint territory) { ZoneTrips.Add(territory); return null; }
-        public string? TravelToFate(uint territory, Vector3 position) => null;
+        public string? TravelToFate(uint territory, Vector3 position, float radius) => null;
         public void StopTravel() { }
         public string? StartFighting() => null;
         public void StopFighting() { }

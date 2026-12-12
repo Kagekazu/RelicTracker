@@ -131,9 +131,6 @@
   <data name="CraftStepWithArtisan" xml:space="preserve">
     <value>使用 Artisan 製作{0}</value>
   </data>
-  <data name="ArtisanDidntStartTheList" xml:space="preserve">
-    <value>Artisan 未能開始清單。</value>
-  </data>
   <data name="FirstLucisTool" xml:space="preserve">
     <value>第一件 Lucis 工具</value>
   </data>

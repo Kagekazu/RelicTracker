@@ -605,4 +605,34 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="StageDoesItAll" xml:space="preserve">
     <value>Does this whole stage for you.</value>
   </data>
+  <data name="RunnerQuestNotUnlockedBecause" xml:space="preserve">
+    <value>Quest "{0}" isn't available to accept yet: {1}</value>
+  </data>
+  <data name="TradeTextAdvancePaused" xml:space="preserve">
+    <value>TextAdvance is paused, so it can't fill the hand-in window. Unpause it and try again.</value>
+  </data>
+  <data name="RunnerTakeFromRetainers" xml:space="preserve">
+    <value>Take from your retainers: {0}</value>
+  </data>
+  <data name="RunnerTakeFromStorage" xml:space="preserve">
+    <value>Move into your bags from the saddlebag or a retainer's market listings: {0}</value>
+  </data>
+  <data name="RestockCouldntReachBell" xml:space="preserve">
+    <value>Couldn't reach a summoning bell.</value>
+  </data>
+  <data name="RestockBellDidntOpen" xml:space="preserve">
+    <value>The summoning bell didn't open.</value>
+  </data>
+  <data name="RestockWindowStuck" xml:space="preserve">
+    <value>The retainer window didn't respond.</value>
+  </data>
+  <data name="RestockItemsDidntArrive" xml:space="preserve">
+    <value>An item didn't arrive in your bags. Is your inventory full?</value>
+  </data>
+  <data name="RestockNotEnough" xml:space="preserve">
+    <value>Your retainers had less than expected.</value>
+  </data>
+  <data name="CraftNeedsFirst" xml:space="preserve">
+    <value>This craft needs first: {0}</value>
+  </data>
 </root>

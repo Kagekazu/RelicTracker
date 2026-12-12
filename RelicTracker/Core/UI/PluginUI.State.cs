@@ -236,7 +236,7 @@ public sealed partial class PluginUI
             {
                 var hqOnly = itemId is >= ShoppingListBuilder.HqItemOffset and < 2 * ShoppingListBuilder.HqItemOffset;
                 count = hqOnly ? GetOnCharacterHqCount(itemId - ShoppingListBuilder.HqItemOffset) : GetOnCharacterItemCount(itemId);
-                uint mogVault = mogVaultReady && !hqOnly ? MogVaultIpc.GetOwnedCount(itemId) : 0;
+                uint mogVault = mogVaultReady ? MogVaultIpc.GetOwnedCount(itemId) : 0;
                 if (mogVault > count)
                 {
                     count = mogVault;

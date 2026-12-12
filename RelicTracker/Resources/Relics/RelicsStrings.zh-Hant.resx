@@ -605,4 +605,34 @@
   <data name="StageDoesItAll" xml:space="preserve">
     <value>替你完成整個階段。</value>
   </data>
+  <data name="RunnerQuestNotUnlockedBecause" xml:space="preserve">
+    <value>任務「{0}」還不能接受：{1}</value>
+  </data>
+  <data name="TradeTextAdvancePaused" xml:space="preserve">
+    <value>TextAdvance 已暫停，無法填寫交付視窗。請恢復後重試。</value>
+  </data>
+  <data name="RunnerTakeFromRetainers" xml:space="preserve">
+    <value>從雇員處取出：{0}</value>
+  </data>
+  <data name="RunnerTakeFromStorage" xml:space="preserve">
+    <value>從陸行鳥鞍囊或雇員出售清單移回背包：{0}</value>
+  </data>
+  <data name="RestockCouldntReachBell" xml:space="preserve">
+    <value>無法到達傳喚鈴。</value>
+  </data>
+  <data name="RestockBellDidntOpen" xml:space="preserve">
+    <value>傳喚鈴沒有開啟。</value>
+  </data>
+  <data name="RestockWindowStuck" xml:space="preserve">
+    <value>雇員視窗沒有回應。</value>
+  </data>
+  <data name="RestockItemsDidntArrive" xml:space="preserve">
+    <value>物品沒有進入背包。背包是否已滿？</value>
+  </data>
+  <data name="RestockNotEnough" xml:space="preserve">
+    <value>雇員持有的數量比預期少。</value>
+  </data>
+  <data name="CraftNeedsFirst" xml:space="preserve">
+    <value>此製作需要先準備：{0}</value>
+  </data>
 </root>

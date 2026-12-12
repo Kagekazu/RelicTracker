@@ -51,18 +51,7 @@ public sealed class TalkTrade(
         switch (phase)
         {
             case Phase.Travel:
-                if (world.NearNpc && !world.Travelling)
-                {
-                    if (!world.TakeHandIn())
-                    {
-                        Fail(TradeFailure.NoHandIn, null);
-                        break;
-                    }
-
-                    holdsTalk = true;
-                    Next(Phase.Talk);
-                }
-                else if (!travelStarted)
+                if (!travelStarted)
                 {
                     travelStarted = true;
                     if (world.StartTravel() is { } error)
@@ -72,7 +61,19 @@ public sealed class TalkTrade(
                 }
                 else if (!world.Travelling)
                 {
-                    Fail(TradeFailure.Travel, world.TravelError);
+                    if (world.TravelError is { } error)
+                    {
+                        Fail(TradeFailure.Travel, error);
+                    }
+                    else if (!world.TakeHandIn())
+                    {
+                        Fail(TradeFailure.NoHandIn, null);
+                    }
+                    else
+                    {
+                        holdsTalk = true;
+                        Next(Phase.Talk);
+                    }
                 }
                 else if (elapsed > TravelTimeoutMs)
                 {

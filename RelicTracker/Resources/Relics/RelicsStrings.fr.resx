@@ -610,4 +610,34 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="StageDoesItAll" xml:space="preserve">
     <value>Fait tout ce stade à votre place.</value>
   </data>
+  <data name="RunnerQuestNotUnlockedBecause" xml:space="preserve">
+    <value>La quête « {0} » n'est pas encore disponible : {1}</value>
+  </data>
+  <data name="TradeTextAdvancePaused" xml:space="preserve">
+    <value>TextAdvance est en pause et ne peut pas remplir la fenêtre de remise. Relance-le et réessaie.</value>
+  </data>
+  <data name="RunnerTakeFromRetainers" xml:space="preserve">
+    <value>Récupérer chez vos servants : {0}</value>
+  </data>
+  <data name="RunnerTakeFromStorage" xml:space="preserve">
+    <value>Remettre dans l'inventaire depuis la sacoche ou les ventes d'un servant : {0}</value>
+  </data>
+  <data name="RestockCouldntReachBell" xml:space="preserve">
+    <value>Impossible d'atteindre une sonnette.</value>
+  </data>
+  <data name="RestockBellDidntOpen" xml:space="preserve">
+    <value>La sonnette ne s'est pas ouverte.</value>
+  </data>
+  <data name="RestockWindowStuck" xml:space="preserve">
+    <value>La fenêtre du servant n'a pas répondu.</value>
+  </data>
+  <data name="RestockItemsDidntArrive" xml:space="preserve">
+    <value>Un objet n'est pas arrivé dans l'inventaire. Est-il plein ?</value>
+  </data>
+  <data name="RestockNotEnough" xml:space="preserve">
+    <value>Vos servants en avaient moins que prévu.</value>
+  </data>
+  <data name="CraftNeedsFirst" xml:space="preserve">
+    <value>Cette fabrication nécessite d'abord : {0}</value>
+  </data>
 </root>

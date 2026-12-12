@@ -291,7 +291,9 @@ public sealed partial class PluginUI
                     .ToArray();
                 if (steps.Length > 0)
                 {
-                    DrawRunButton(MaterialsStrings.CraftAll, $"{scope}: {title}", () => [.. steps.Select(CraftStepAction)]);
+                    DrawRunButton(MaterialsStrings.CraftAll, $"{scope}: {title}", () => [.. steps.Select(step => WithCraftPrep(
+                        ArtisanListAction(Loc.Format(MaterialsStrings.CraftStepWithArtisan, GameText.Name(step)), step, ArtisanIpc.AllClassesSlot),
+                        () => CraftSet(line, step), (ECommons.ExcelServices.Job)Svc.PlayerState.ClassJob.RowId))]);
                 }
 
                 break;
@@ -375,28 +377,11 @@ public sealed partial class PluginUI
     private static StepAction BuyAction(KnightshopperCurrency currency, IReadOnlyList<KnightshopperPurchase> items)
     {
         var targets = KnightshopperTargets(items);
-        return new(
+        return KnightshopperAction(
             Loc.Format(RelicsStrings.RunnerBuy, string.Join(", ", items.Select(item => item.Name)), KnightshopperIpc.CurrencyLabel(currency)),
-            () => KnightshopperIpc.TryStartItems(currency, targets, out var message) ? null : message,
-            () => KnightshopperIpc.IsBusy() || KnightshopperIpc.GetActiveStatus() is { IsFinished: false },
-            () => targets.All(target => GetOnCharacterItemCount(target.ItemId) >= target.Quantity),
-            () => KnightshopperIpc.CancelActive());
-    }
-
-    // Artisan's list decides how much it makes, so the action is done once the list has run.
-    private static StepAction CraftStepAction(string step)
-    {
-        var started = false;
-        return new(
-            Loc.Format(MaterialsStrings.CraftStepWithArtisan, GameText.Name(step)),
-            () =>
-            {
-                started = true;
-                return ArtisanIpc.TryStartRelicToolList(step, ArtisanIpc.AllClassesSlot, out var error) ? null : error ?? MaterialsStrings.ArtisanDidntStartTheList;
-            },
-            ArtisanIpc.IsBusy,
-            () => started,
-            () => { });
+            currency,
+            () => targets,
+            () => targets.All(target => GetOnCharacterItemCount(target.ItemId) >= target.Quantity));
     }
 
     private bool IsExchangeCollectable(RelicLine line, ShoppingMaterialRow row) =>
@@ -422,10 +407,10 @@ public sealed partial class PluginUI
         return row.Obtain == "fish"
             ? new(Loc.Format(RelicsStrings.RunnerFish, what),
                 () => WahToolsIpc.TryCatch(itemId, amount, out var error) ? null : error,
-                WahToolsIpc.IsBusy, done, WahToolsIpc.StopOurs, WahToolsIpc.ReleaseIfOurs)
+                WahToolsIpc.IsCatching, done, WahToolsIpc.StopOurs, WahToolsIpc.ReleaseIfOurs)
             : new(Loc.Format(RelicsStrings.RunnerGather, what),
                 () => GatherChillIpc.TryStartJob(itemId, amount, out var error) ? null : error,
-                GatherChillIpc.IsOwnJobActive, done, () => GatherChillIpc.TryCancelJob(out _));
+                GatherChillIpc.IsOwnJobActive, done, () => GatherChillIpc.TryCancelJob(out _), null, GatherChillIpc.JobFailure);
     }
 
     // Done once every row's item reaches the count it was short of when the run was planned.

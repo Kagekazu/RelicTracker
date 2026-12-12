@@ -11,7 +11,6 @@ public class TalkTradeTests
 
     private sealed class FakeNpc : ITradeWorld
     {
-        public bool NearNpc { get; set; } = true;
         public bool Travelling { get; set; }
         public string? TravelError => null;
         public bool ShopOpen => false;

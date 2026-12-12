@@ -234,4 +234,13 @@
   <data name="IceRefusedTheRun" xml:space="preserve">
     <value>Ice's Cosmic Exploration n'a pas lancé le parcours de reliques. {0}</value>
   </data>
+  <data name="ArtisanPausedTheList" xml:space="preserve">
+    <value>Artisan a mis la liste de fabrication en pause. Vérifie Artisan, puis relance ceci.</value>
+  </data>
+  <data name="MappingTheRealmIsTooOld" xml:space="preserve">
+    <value>MappingTheRealm est trop ancien. Mets-le à jour dans /xlplugins.</value>
+  </data>
+  <data name="MappingTheRealmRouteStopped" xml:space="preserve">
+    <value>Le trajet MappingTheRealm a été arrêté avant l'arrivée.</value>
+  </data>
 </root>

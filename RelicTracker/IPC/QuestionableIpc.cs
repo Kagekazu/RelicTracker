@@ -16,6 +16,8 @@ internal static class QuestionableIpc
     private static ICallGateSubscriber<string, bool>? _hasQuestPath;
     private static ICallGateSubscriber<string, bool>? _stop;
     private static ICallGateSubscriber<string>? _getStopReason;
+    private static ICallGateSubscriber<string>? _getStopKind;
+    private static ICallGateSubscriber<string, (bool, string)>? _isQuestLockedReason;
     private static long _lastBindAttemptTick;
     private static bool _started;
 
@@ -41,6 +43,8 @@ internal static class QuestionableIpc
         _hasQuestPath = null;
         _stop = null;
         _getStopReason = null;
+        _getStopKind = null;
+        _isQuestLockedReason = null;
         _lastBindAttemptTick = 0;
     }
 
@@ -97,6 +101,11 @@ internal static class QuestionableIpc
     {
         try
         {
+            if (_getStopKind?.HasFunction == true && _getStopKind.InvokeFunc() == "Finished")
+            {
+                return null;
+            }
+
             var reason = _getStopReason?.InvokeFunc();
             return string.IsNullOrWhiteSpace(reason) ? null : reason;
         }
@@ -131,6 +140,25 @@ internal static class QuestionableIpc
     }
 
     public static void Finished() => _started = false;
+
+    public static string? LockedReason(uint questId)
+    {
+        try
+        {
+            if (!IsReady || _isQuestLockedReason?.HasFunction != true)
+            {
+                return null;
+            }
+
+            var (locked, reason) = _isQuestLockedReason.InvokeFunc(questId.ToString());
+            return locked && !string.IsNullOrWhiteSpace(reason) ? reason : null;
+        }
+        catch (Exception ex)
+        {
+            Svc.Log.Debug(ex, "[Reliquary] Questionable.IsQuestLockedReason failed for {QuestId}.", questId);
+            return null;
+        }
+    }
 
     private static bool Ask(ICallGateSubscriber<string, bool>? gate, uint questId)
     {
@@ -177,6 +205,8 @@ internal static class QuestionableIpc
             _isQuestAccepted = Svc.PluginInterface.GetIpcSubscriber<string, bool>("Questionable.IsQuestAccepted");
             _stop = Svc.PluginInterface.GetIpcSubscriber<string, bool>("Questionable.Stop");
             _getStopReason = Svc.PluginInterface.GetIpcSubscriber<string>("Questionable.GetStopReason");
+            _getStopKind = Svc.PluginInterface.GetIpcSubscriber<string>("Questionable.GetStopKind");
+            _isQuestLockedReason = Svc.PluginInterface.GetIpcSubscriber<string, (bool, string)>("Questionable.IsQuestLockedReason");
             _hasQuestPath = Svc.PluginInterface.GetIpcSubscriber<string, bool>("Questionable.HasQuestPath");
         }
         catch (Exception ex)
