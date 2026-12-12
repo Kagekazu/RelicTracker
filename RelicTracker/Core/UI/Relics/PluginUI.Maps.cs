@@ -108,7 +108,7 @@ public sealed partial class PluginUI
         var exchange = SheetText<Lumina.Excel.Sheets.CustomTalk>(MapExchangeTalk, row => row.MainOption);
         var yes = ScriptRow(MapScript, MapYesRow);
         var question = ScriptRow(MapScript, MapQuestionRow);
-        bool Received() => GetOnCharacterItemCount(MysteriousMap) > 0;
+        static bool Received() => GetOnCharacterItemCount(MysteriousMap) > 0;
         TalkTrade? run = null;
         return new(
             Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(MysteriousMap, string.Empty)),
