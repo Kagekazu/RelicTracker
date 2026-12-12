@@ -99,7 +99,7 @@ internal static unsafe class WksCosmicTools
             return false;
         }
 
-        return manager->ResearchModule->CurrentStages[classIndex] >= milestone;
+        return manager->ResearchModule->CurrentStages[classIndex] > milestone;
     }
 
     private static bool TryGetClassAndMilestone(

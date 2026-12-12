@@ -390,7 +390,7 @@ public sealed partial class PluginUI
         {
             var isTools = ExpansionNames.IsTools(line.Expansion);
             var artisanStep = isTools ? ArtisanIpc.ArtisanStepFor(stepName, slot, GetOnCharacterItemCount) : stepName;
-            var craftSlot = isTools ? slot : ArtisanIpc.AllClassesSlot;
+            var craftSlot = isTools || ArtisanIpc.IsPerJobStep(stepName) ? slot : ArtisanIpc.AllClassesSlot;
             uint[] productIds = [.. products.Select(item => item.ItemId)];
             if ((!isTools || slot <= 7) && ArtisanIpc.TryGetRelicToolListId(artisanStep, craftSlot, out _))
             {
@@ -470,7 +470,7 @@ public sealed partial class PluginUI
             manual.Add(RelicsStrings.RunnerTurnInAfterMaterials);
         }
 
-        if (farms.Count > 0 && farmStep!.EquipPrevious && line.Steps.IndexOf(stepName) is var tier and > 0)
+        if (farms.Count > 0 && farmStep?.EquipPrevious == true && line.Steps.IndexOf(stepName) is var tier and > 0)
         {
             farms.Insert(0, EquipRelicAction(line.RelicId(slot, tier - 1)));
         }
