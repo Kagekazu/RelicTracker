@@ -62,9 +62,6 @@
   <data name="GetMaterials" xml:space="preserve">
     <value>素材を集める</value>
   </data>
-  <data name="MaterialsReady" xml:space="preserve">
-    <value>素材の準備完了</value>
-  </data>
   <data name="TurnIn" xml:space="preserve">
     <value>納品</value>
   </data>
@@ -273,10 +270,6 @@
   <data name="DoThisStep" xml:space="preserve">
     <value>この段階を実行</value>
   </data>
-  <data name="DoThisStepTooltip" xml:space="preserve">
-    <value>この段階でまだ必要なものを、補助プラグインで順番に購入・採集・釣り・製作します。
-その後NPCのところまで移動して強化品と交換し、自動でできないことを一覧にします。</value>
-  </data>
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>別の段階がすでに実行中です。先に停止してください。</value>
   </data>
@@ -330,10 +323,6 @@
   </data>
   <data name="RunnerQuestNotUnlocked" xml:space="preserve">
     <value>クエスト「{0}」はまだ受注できません</value>
-  </data>
-  <data name="DoThisStepQuestTooltip" xml:space="preserve">
-    <value>この強化に必要な前提クエストをQuestionableで進め、まだ必要なものを補助プラグインで購入してから納品します。
-自動でできないことは一覧にします。</value>
   </data>
   <data name="RunnerFinishMainScenario" xml:space="preserve">
     <value>先にメインクエスト「{0}」までクリアしてください</value>
@@ -558,15 +547,6 @@
   <data name="StageNotAutomated" xml:space="preserve">
     <value>この段階はReliquaryでは実行できません。下の手順に従ってください。</value>
   </data>
-  <data name="StageMaterialsMissing" xml:space="preserve">
-    <value>不足している素材: {0}</value>
-  </data>
-  <data name="StageLeftForYou" xml:space="preserve">
-    <value>自分で行うこと</value>
-  </data>
-  <data name="StageNothingLeft" xml:space="preserve">
-    <value>ありません。すべてReliquaryが行えます。</value>
-  </data>
   <data name="SetUpHelper" xml:space="preserve">
     <value>{0}を設定</value>
   </data>
@@ -620,5 +600,14 @@
   </data>
   <data name="RunnerLevelClass" xml:space="preserve">
     <value>{0}をレベル{1}まで上げてください。この道具がもらえるクラスクエストに必要です</value>
+  </data>
+  <data name="StageWaitsForYou" xml:space="preserve">
+    <value>それ以外をすべて行い、納品の前にこれらがそろうのを待ちます。</value>
+  </data>
+  <data name="StageDoesTheRest" xml:space="preserve">
+    <value>この段階のそれ以外をすべて行います。</value>
+  </data>
+  <data name="StageDoesItAll" xml:space="preserve">
+    <value>この段階をすべて代わりに行います。</value>
   </data>
 </root>

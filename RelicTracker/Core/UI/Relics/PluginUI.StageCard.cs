@@ -46,16 +46,12 @@ public sealed partial class PluginUI
         }
         else
         {
-            if (!BuysLucisTool(line, stepName, slot))
-            {
-                DrawMissingChip(line, stepName, slot);
-            }
-
             if (StageRunnable(line, stepName, slot))
             {
-                DrawStagePlan(GetStagePlan(line, stepName, slot));
+                var plan = GetStagePlan(line, stepName, slot);
+                DrawStagePlan(plan);
                 ImGui.Spacing();
-                DrawStepRunner(line, stepName, slot);
+                DrawStepRunner(line, stepName, slot, StageHint(plan));
             }
             else
             {
@@ -101,25 +97,6 @@ public sealed partial class PluginUI
         }
     }
 
-    private void DrawMissingChip(RelicLine line, string stepName, int slot)
-    {
-        if (!MogVaultIpc.IsReady)
-        {
-            return;
-        }
-
-        var items = GetStepItems(line, stepName, slot).Where(item => item.Depth == 0 && !item.IsPrecraft && item.Resolved).ToArray();
-        if (items.Length == 0)
-        {
-            return;
-        }
-
-        var missing = items.Count(item => item.Owned < item.Need);
-        ImGui.SameLine();
-        DrawStatusChip(missing == 0 ? RelicsStrings.MaterialsReady : Loc.Format(RelicsStrings.StageMaterialsMissing, missing),
-            missing == 0 ? StatusChipKind.Ok : StatusChipKind.Warn);
-    }
-
     private StagePlan GetStagePlan(RelicLine line, string stepName, int slot)
     {
         if (stepRunner.IsRunning)
@@ -155,21 +132,20 @@ public sealed partial class PluginUI
 
     private void DrawStagePlan(StagePlan plan)
     {
-        if (plan.Manual.Count == 0)
+        var tasks = plan.Manual.Where(entry => entry != RelicsStrings.RunnerTurnInAfterMaterials).ToArray();
+        if (tasks.Length == 0)
         {
-            DrawWrapped(plan.HasActions ? GoodColor : MutedColor, plan.HasActions ? RelicsStrings.StageNothingLeft : RelicsStrings.StageNothingPlanned);
             return;
         }
 
         ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - PanelPadX);
-        ImGui.TextColored(WarningColor, RelicsStrings.StageLeftForYou);
-
-        for (var index = 0; index < plan.Manual.Count; index++)
+        ImGui.TextColored(WarningColor, RelicsStrings.RunnerStillYours);
+        for (var index = 0; index < tasks.Length; index++)
         {
             ImGui.Bullet();
             ImGui.SameLine();
-            ImGui.TextWrapped(plan.Manual[index]);
-            if (HelperNeededBy(plan.Manual[index]) is { } helper
+            ImGui.TextWrapped(tasks[index]);
+            if (HelperNeededBy(tasks[index]) is { } helper
                 && ImGui.SmallButton(Loc.Format(RelicsStrings.SetUpHelper, helper) + "##setup_helper" + index))
             {
                 OpenHelpers();
@@ -178,6 +154,12 @@ public sealed partial class PluginUI
 
         ImGui.PopTextWrapPos();
     }
+
+    private static string? StageHint(StagePlan plan) =>
+        plan.Manual.Contains(RelicsStrings.RunnerTurnInAfterMaterials) ? RelicsStrings.StageWaitsForYou
+        : !plan.HasActions ? plan.Manual.Count == 0 ? RelicsStrings.StageNothingPlanned : null
+        : plan.Manual.Count > 0 ? RelicsStrings.StageDoesTheRest
+        : RelicsStrings.StageDoesItAll;
 
     // Plugin names are never translated, so the "(needs X)" ending is built in the current language and compared.
     private string? HelperNeededBy(string entry) =>

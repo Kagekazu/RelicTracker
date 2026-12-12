@@ -231,18 +231,6 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string DoThisStepQuestTooltip {
-            get {
-                return ResourceManager.GetString("DoThisStepQuestTooltip", resourceCulture);
-            }
-        }
-
-        internal static string DoThisStepTooltip {
-            get {
-                return ResourceManager.GetString("DoThisStepTooltip", resourceCulture);
-            }
-        }
-
         internal static string EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn {
             get {
                 return ResourceManager.GetString("EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn", resourceCulture);
@@ -384,12 +372,6 @@ namespace RelicTracker.Resources.Relics {
         internal static string MaterialsCountsJobToolAsFirstCategoryLucisThenBuyThisToolForGil {
             get {
                 return ResourceManager.GetString("MaterialsCountsJobToolAsFirstCategoryLucisThenBuyThisToolForGil", resourceCulture);
-            }
-        }
-
-        internal static string MaterialsReady {
-            get {
-                return ResourceManager.GetString("MaterialsReady", resourceCulture);
             }
         }
 
@@ -897,33 +879,27 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string StageDoesItAll {
+            get {
+                return ResourceManager.GetString("StageDoesItAll", resourceCulture);
+            }
+        }
+
+        internal static string StageDoesTheRest {
+            get {
+                return ResourceManager.GetString("StageDoesTheRest", resourceCulture);
+            }
+        }
+
         internal static string StageFinished {
             get {
                 return ResourceManager.GetString("StageFinished", resourceCulture);
             }
         }
 
-        internal static string StageLeftForYou {
-            get {
-                return ResourceManager.GetString("StageLeftForYou", resourceCulture);
-            }
-        }
-
-        internal static string StageMaterialsMissing {
-            get {
-                return ResourceManager.GetString("StageMaterialsMissing", resourceCulture);
-            }
-        }
-
         internal static string StageNotAutomated {
             get {
                 return ResourceManager.GetString("StageNotAutomated", resourceCulture);
-            }
-        }
-
-        internal static string StageNothingLeft {
-            get {
-                return ResourceManager.GetString("StageNothingLeft", resourceCulture);
             }
         }
 
@@ -936,6 +912,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string StageOfJob {
             get {
                 return ResourceManager.GetString("StageOfJob", resourceCulture);
+            }
+        }
+
+        internal static string StageWaitsForYou {
+            get {
+                return ResourceManager.GetString("StageWaitsForYou", resourceCulture);
             }
         }
 

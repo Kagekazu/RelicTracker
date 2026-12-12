@@ -62,9 +62,6 @@
   <data name="GetMaterials" xml:space="preserve">
     <value>获取材料</value>
   </data>
-  <data name="MaterialsReady" xml:space="preserve">
-    <value>材料已齐</value>
-  </data>
   <data name="TurnIn" xml:space="preserve">
     <value>交付</value>
   </data>
@@ -269,10 +266,6 @@
   <data name="DoThisStep" xml:space="preserve">
     <value>执行此步骤</value>
   </data>
-  <data name="DoThisStepTooltip" xml:space="preserve">
-    <value>通过你的辅助插件，依次购买、采集、钓鱼和制作此步骤仍需的物品。
-然后前往 NPC 处兑换升级，并列出无法代你完成的事项。</value>
-  </data>
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>已有另一个步骤正在运行。请先停止它。</value>
   </data>
@@ -326,10 +319,6 @@
   </data>
   <data name="RunnerQuestNotUnlocked" xml:space="preserve">
     <value>任务“{0}”尚不能接取</value>
-  </data>
-  <data name="DoThisStepQuestTooltip" xml:space="preserve">
-    <value>通过 Questionable 完成此升级所需的前置任务，通过辅助插件购买仍缺的物品，然后进行交付。
-并列出无法代你完成的事项。</value>
   </data>
   <data name="RunnerFinishMainScenario" xml:space="preserve">
     <value>请先完成主线任务至“{0}”</value>
@@ -554,15 +543,6 @@
   <data name="StageNotAutomated" xml:space="preserve">
     <value>Reliquary 无法替你完成此阶段。请按照下方步骤操作。</value>
   </data>
-  <data name="StageMaterialsMissing" xml:space="preserve">
-    <value>缺少的材料：{0}</value>
-  </data>
-  <data name="StageLeftForYou" xml:space="preserve">
-    <value>需要你自己完成</value>
-  </data>
-  <data name="StageNothingLeft" xml:space="preserve">
-    <value>无。Reliquary 可以全部完成。</value>
-  </data>
   <data name="SetUpHelper" xml:space="preserve">
     <value>设置 {0}</value>
   </data>
@@ -616,5 +596,14 @@
   </data>
   <data name="RunnerLevelClass" xml:space="preserve">
     <value>请将{0}升到{1}级：给予此工具的职业任务需要该等级</value>
+  </data>
+  <data name="StageWaitsForYou" xml:space="preserve">
+    <value>完成其余所有事项，并在提交前等待这些准备好。</value>
+  </data>
+  <data name="StageDoesTheRest" xml:space="preserve">
+    <value>完成此阶段的其余所有事项。</value>
+  </data>
+  <data name="StageDoesItAll" xml:space="preserve">
+    <value>替你完成整个阶段。</value>
   </data>
 </root>

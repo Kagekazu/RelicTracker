@@ -297,19 +297,18 @@ public sealed partial class PluginUI
             }
             using var id = ImRaii.PushId(item.Name);
             string source = item.IsCraftProduct ? RelicsStrings.TurnInSource : item.IsPrecraft ? RelicsStrings.Precraft : item.IsScrip ? RelicsStrings.Scrips : item.Where ?? string.Empty;
-            using (var detail = DrawMaterialTask(item.ItemId, item.Name, state, source, ready))
-            {
-                if (detail)
-                {
-                    ImGui.TextWrapped(item.Resolved
-                        ? Loc.Format(RelicsStrings.NeedHave, item.Need, item.OwnedInventory)
-                        : Loc.Format(RelicsStrings.NeedInventoryCountUnavailable, item.Need));
-                    if (item.OwnedQuestCredit > 0)
-                    {
-                        ImGui.TextUnformatted(Loc.Format(RelicsStrings.CoveredByQuestRewards, item.OwnedQuestCredit));
-                    }
-                }
-            }
+            ImGui.Separator();
+            DrawSeriesIcon(item.ItemId, ImGui.GetFrameHeight());
+            ImGui.SameLine();
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextColored(ready ? GoodColor : ShortColor, state);
+            ImGui.SameLine();
+            ImGui.TextUnformatted(item.Name);
+            var counts = item.Resolved
+                ? Loc.Format(RelicsStrings.NeedHave, item.Need, item.OwnedInventory)
+                : Loc.Format(RelicsStrings.NeedInventoryCountUnavailable, item.Need);
+            var credit = item.OwnedQuestCredit > 0 ? Loc.Format(RelicsStrings.CoveredByQuestRewards, item.OwnedQuestCredit) : null;
+            DrawWrapped(MutedColor, string.Join(" · ", new[] { counts, source, credit }.Where(part => !string.IsNullOrEmpty(part))));
             if (item.Obtain == "craft" && drawCraft is not null)
             {
                 drawCraft();

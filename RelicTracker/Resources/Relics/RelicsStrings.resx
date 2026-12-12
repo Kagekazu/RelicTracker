@@ -62,9 +62,6 @@
   <data name="GetMaterials" xml:space="preserve">
     <value>Get materials</value>
   </data>
-  <data name="MaterialsReady" xml:space="preserve">
-    <value>Materials ready</value>
-  </data>
   <data name="TurnIn" xml:space="preserve">
     <value>Turn in</value>
   </data>
@@ -268,10 +265,6 @@
   <data name="DoThisStep" xml:space="preserve">
     <value>Do this step</value>
   </data>
-  <data name="DoThisStepTooltip" xml:space="preserve">
-    <value>Buys, gathers, fishes and crafts what this step still needs, one after another, through your helper plugins.
-Then it walks to the NPC and trades for the upgrade, and lists anything it can't do for you.</value>
-  </data>
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>Another step is already running. Stop it first.</value>
   </data>
@@ -325,10 +318,6 @@ Then it walks to the NPC and trades for the upgrade, and lists anything it can't
   </data>
   <data name="RunnerQuestNotUnlocked" xml:space="preserve">
     <value>Quest "{0}" isn't available to accept yet</value>
-  </data>
-  <data name="DoThisStepQuestTooltip" xml:space="preserve">
-    <value>Runs any earlier quests this upgrade needs through Questionable, buys what it still needs through your helper plugins, then turns it in.
-Lists anything it can't do for you.</value>
   </data>
   <data name="RunnerFinishMainScenario" xml:space="preserve">
     <value>Finish the main scenario through "{0}" first</value>
@@ -574,15 +563,6 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="StageNotAutomated" xml:space="preserve">
     <value>Reliquary can't do this stage for you. Follow the steps below.</value>
   </data>
-  <data name="StageMaterialsMissing" xml:space="preserve">
-    <value>Missing materials: {0}</value>
-  </data>
-  <data name="StageLeftForYou" xml:space="preserve">
-    <value>Left for you</value>
-  </data>
-  <data name="StageNothingLeft" xml:space="preserve">
-    <value>Nothing. Reliquary can do all of it.</value>
-  </data>
   <data name="SetUpHelper" xml:space="preserve">
     <value>Set up {0}</value>
   </data>
@@ -615,5 +595,14 @@ If a stage needs something only you can do, it prepares the later stages (their 
   </data>
   <data name="RunnerLevelClass" xml:space="preserve">
     <value>Level {0} to {1}: the class quest that gives this tool needs it</value>
+  </data>
+  <data name="StageWaitsForYou" xml:space="preserve">
+    <value>Does everything else, then waits for these before the turn-in.</value>
+  </data>
+  <data name="StageDoesTheRest" xml:space="preserve">
+    <value>Does everything else for this stage.</value>
+  </data>
+  <data name="StageDoesItAll" xml:space="preserve">
+    <value>Does this whole stage for you.</value>
   </data>
 </root>

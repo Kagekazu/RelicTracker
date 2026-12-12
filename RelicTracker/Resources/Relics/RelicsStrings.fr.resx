@@ -62,9 +62,6 @@
   <data name="GetMaterials" xml:space="preserve">
     <value>Obtenir les matériaux</value>
   </data>
-  <data name="MaterialsReady" xml:space="preserve">
-    <value>Matériaux prêts</value>
-  </data>
   <data name="TurnIn" xml:space="preserve">
     <value>Remettre</value>
   </data>
@@ -273,10 +270,6 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
   <data name="DoThisStep" xml:space="preserve">
     <value>Faire cette étape</value>
   </data>
-  <data name="DoThisStepTooltip" xml:space="preserve">
-    <value>Achète, récolte, pêche et fabrique ce dont cette étape a encore besoin, l'un après l'autre, via vos plugins d'assistance.
-Ensuite, il se rend auprès du PNJ, échange contre l'amélioration et liste ce qu'il ne peut pas faire pour vous.</value>
-  </data>
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>Une autre étape est déjà en cours. Arrêtez-la d'abord.</value>
   </data>
@@ -330,10 +323,6 @@ Ensuite, il se rend auprès du PNJ, échange contre l'amélioration et liste ce 
   </data>
   <data name="RunnerQuestNotUnlocked" xml:space="preserve">
     <value>La quête « {0} » ne peut pas encore être acceptée</value>
-  </data>
-  <data name="DoThisStepQuestTooltip" xml:space="preserve">
-    <value>Effectue via Questionable les quêtes précédentes dont cette amélioration a besoin, achète ce qui manque encore via vos plugins d'assistance, puis le remet.
-Liste ce qu'il ne peut pas faire pour vous.</value>
   </data>
   <data name="RunnerFinishMainScenario" xml:space="preserve">
     <value>Terminez d'abord le scénario principal jusqu'à « {0} »</value>
@@ -558,15 +547,6 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="StageNotAutomated" xml:space="preserve">
     <value>Reliquary ne peut pas faire ce stade pour vous. Suivez les étapes ci-dessous.</value>
   </data>
-  <data name="StageMaterialsMissing" xml:space="preserve">
-    <value>Matériaux manquants : {0}</value>
-  </data>
-  <data name="StageLeftForYou" xml:space="preserve">
-    <value>Reste pour vous</value>
-  </data>
-  <data name="StageNothingLeft" xml:space="preserve">
-    <value>Rien. Reliquary peut tout faire.</value>
-  </data>
   <data name="SetUpHelper" xml:space="preserve">
     <value>Configurer {0}</value>
   </data>
@@ -620,5 +600,14 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   </data>
   <data name="RunnerLevelClass" xml:space="preserve">
     <value>Montez {0} au niveau {1} : la quête de classe qui donne cet outil l'exige</value>
+  </data>
+  <data name="StageWaitsForYou" xml:space="preserve">
+    <value>Fait tout le reste, puis attend ces éléments avant la remise.</value>
+  </data>
+  <data name="StageDoesTheRest" xml:space="preserve">
+    <value>Fait tout le reste pour ce stade.</value>
+  </data>
+  <data name="StageDoesItAll" xml:space="preserve">
+    <value>Fait tout ce stade à votre place.</value>
   </data>
 </root>

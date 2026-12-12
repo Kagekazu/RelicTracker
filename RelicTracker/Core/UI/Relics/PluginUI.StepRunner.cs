@@ -146,7 +146,7 @@ public sealed partial class PluginUI
         }
     }
 
-    private void DrawStepRunner(RelicLine line, string stepName, int slot)
+    private void DrawStepRunner(RelicLine line, string stepName, int slot, string? hint = null)
     {
         if (!StageRunnable(line, stepName, slot) || CurrentStepTier(line, slot, GetOwnership()) != line.Steps.IndexOf(stepName))
         {
@@ -162,14 +162,12 @@ public sealed partial class PluginUI
                 chainLine = null;
                 StartStage(line, stepName, slot, withTurnIn: true, $"{GameText.Name(stepName)} ({GameText.Job(job)})");
             }
+        }
 
-            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            {
-                ImGui.SetTooltip(stepRunner.IsRunning ? RelicsStrings.RunnerAnotherStepIsRunning
-                    : wrongJob && gearset < 0 ? Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job))
-                    : catalog.QuestsFor(line.CollectType, stepName) is null ? RelicsStrings.DoThisStepTooltip
-                    : RelicsStrings.DoThisStepQuestTooltip);
-            }
+        if (hint is not null && !stepRunner.IsRunning && !(wrongJob && gearset < 0))
+        {
+            ImGui.SameLine();
+            DrawWrapped(MutedColor, hint);
         }
 
         if (stepRunner.IsRunning)
@@ -213,7 +211,10 @@ public sealed partial class PluginUI
             ImGui.TextColored(BadColor, stepRunner.Error is { } error
                 ? Loc.Format(RelicsStrings.RunnerStoppedAtBecause, failed, error)
                 : Loc.Format(RelicsStrings.RunnerStoppedAt, failed));
-            ImGui.TextColored(MutedColor, RelicsStrings.RunnerFixThenRetry);
+            if (stepRunner.Key?.StartsWith("materials|", StringComparison.Ordinal) != true)
+            {
+                ImGui.TextColored(MutedColor, RelicsStrings.RunnerFixThenRetry);
+            }
         }
         else if (stepRunner.Finished)
         {

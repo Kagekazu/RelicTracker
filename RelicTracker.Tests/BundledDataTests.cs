@@ -70,4 +70,17 @@ public class BundledDataTests
         var miner = exchanges["Skysteel Tools"].Steps["Augmented Dragonsung"].Slots[8].ItemExchanges.Single();
         Assert.Equal((30335u, 50, 1770303u, 31127u, 10), (miner.Item, miner.Need, miner.Shop, miner.CostItem, miner.CostCount));
     }
+
+    [Fact]
+    public void EveryCountedMaterialBelongsToARelicStage()
+    {
+        var lines = Load<List<RelicLine>>("relic_lines.json");
+        var materials = Load<Dictionary<string, List<ExpansionMaterialRow>>>("tool_extra_materials.json");
+        var orphans = materials
+            .SelectMany(pair => pair.Value.Where(row => row.MaterialIds.Count > 0)
+                .Where(row => !lines.Any(line => line.Expansion == pair.Key && line.Steps.Contains(row.Step?.Trim() ?? string.Empty, StringComparer.OrdinalIgnoreCase)))
+                .Select(row => $"{pair.Key}: {row.Step} / {row.Material}"))
+            .ToArray();
+        Assert.Empty(orphans);
+    }
 }

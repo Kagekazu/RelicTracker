@@ -9,98 +9,31 @@ public sealed partial class PluginUI
         ImGuiTableFlags.BordersInnerV | ImGuiTableFlags.BordersOuterH | ImGuiTableFlags.RowBg;
 
     private string materialFilter = string.Empty;
-    private string? cachedShoppingExpansionId;
-    private string? cachedShoppingLineFilter;
+    private readonly Dictionary<string, List<ShoppingMaterialRow>> cachedShoppingMaterials = [];
+    private readonly Dictionary<string, int> cachedArmorShort = [];
+    private readonly Dictionary<string, int> cachedLineShort = [];
     private int cachedShoppingGeneration;
     private long cachedShoppingOwnedStamp;
-    private List<ShoppingMaterialRow>? cachedShoppingMaterials;
 
     private void DrawTrackerTab()
     {
         trackerTabVisible = true;
         RefreshCollectIfStale();
-        if (config.TrackerLineFilter.Length > 0
-            && !catalog.LinesFor(config.SelectedExpansionId).Any(line => line.CollectType == config.TrackerLineFilter)
-            && !catalog.ArmorLinesFor(config.SelectedExpansionId).Any(armor => armor.LineName == config.TrackerLineFilter))
-        {
-            config.TrackerLineFilter = string.Empty;
-        }
-
+        var selection = MaterialsSelection();
         var listWidth = Math.Min(ImGui.GetFontSize() * 17f, ImGui.GetContentRegionAvail().X * 0.38f);
         using (var list = ImRaii.Child("##material_scopes", new(listWidth, -1), true))
         {
             if (list)
             {
-                DrawMaterialScopes();
+                DrawMaterialsList(selection);
             }
         }
 
         ImGui.SameLine();
         using var detail = ImRaii.Child("##material_detail", new(0, -1), false);
-        if (!detail)
+        if (detail)
         {
-            return;
-        }
-
-        ImGui.TextColored(HeaderColor, config.TrackerLineFilter.Length == 0
-            ? Loc.Format(MaterialsStrings.AllOfExpansion, GameText.Expansion(config.SelectedExpansionId))
-            : GameText.Name(config.TrackerLineFilter));
-        float controlWidth = Math.Min(208, (ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2);
-        ImGui.SetNextItemWidth(controlWidth);
-        ImGui.InputTextWithHint("##MaterialSearch", MaterialsStrings.FindAMaterial, ref materialFilter, 128);
-        ImGui.SameLine();
-        bool showOwned = !config.HideCompleteMaterials;
-        if (ImGui.Checkbox(MaterialsStrings.IncludeReadyItems + "##include_ready_items", ref showOwned))
-        {
-            config.HideCompleteMaterials = !showOwned;
-            config.OnSettingChanged();
-        }
-
-        if (ImGui.IsItemHovered())
-        {
-            ImGui.SetTooltip(MaterialsStrings.AlsoShowMaterialsYouAlreadyHaveEnoughOf);
-        }
-
-        EndStickyHeader();
-
-        DrawMaterialsPlan(config.SelectedExpansionId);
-    }
-
-    // Same list as the Relics and Armor tabs: an expansion as a whole, or one line in it.
-    private void DrawMaterialScopes()
-    {
-        foreach (var expansion in data.Manifest.Expansions)
-        {
-            string[] scopes = [.. catalog.LinesFor(expansion).Select(line => line.CollectType),
-                .. catalog.ArmorLinesFor(expansion).Select(armor => armor.LineName)];
-            if (scopes.Length == 0)
-            {
-                continue;
-            }
-
-            using var id = ImRaii.PushId(expansion);
-            ImGui.Spacing();
-            ImGui.TextColored(HeaderColor, GameText.Expansion(expansion));
-            var isExpansion = config.SelectedExpansionId == expansion;
-            // With one line, "all relics" is that line.
-            if (scopes.Length > 1
-                && ImGui.Selectable(MaterialsStrings.AllRelicsInExpansion + "##all", isExpansion && config.TrackerLineFilter.Length == 0))
-            {
-                config.SelectedExpansionId = expansion;
-                config.TrackerLineFilter = string.Empty;
-                config.OnSettingChanged();
-            }
-
-            foreach (var scope in scopes)
-            {
-                var selected = isExpansion && (config.TrackerLineFilter == scope || (scopes.Length == 1 && config.TrackerLineFilter.Length == 0));
-                if (ImGui.Selectable(GameText.Name(scope) + "##" + scope, selected))
-                {
-                    config.SelectedExpansionId = expansion;
-                    config.TrackerLineFilter = scope;
-                    config.OnSettingChanged();
-                }
-            }
+            DrawMaterialsPage(selection);
         }
     }
 
@@ -116,9 +49,9 @@ public sealed partial class PluginUI
 
     private void InvalidateShoppingCache()
     {
-        cachedShoppingMaterials = null;
-        cachedShoppingExpansionId = null;
-        cachedShoppingLineFilter = null;
+        cachedShoppingMaterials.Clear();
+        cachedArmorShort.Clear();
+        cachedLineShort.Clear();
         cachedShoppingGeneration = 0;
         cachedShoppingOwnedStamp = 0;
     }
@@ -128,14 +61,11 @@ public sealed partial class PluginUI
         string? lineFilter,
         Func<uint, uint> ownedLookup)
     {
-        long ownedStamp = OwnedCountRefreshStamp();
-        if (cachedShoppingMaterials is not null
-            && cachedShoppingExpansionId == expansionId
-            && cachedShoppingLineFilter == lineFilter
-            && cachedShoppingGeneration == cacheGeneration
-            && cachedShoppingOwnedStamp == ownedStamp)
+        RefreshShoppingCache();
+        var key = $"{expansionId}|{lineFilter}";
+        if (cachedShoppingMaterials.TryGetValue(key, out var cached))
         {
-            return cachedShoppingMaterials;
+            return cached;
         }
 
         RelicOwnership ownership = GetOwnership();
@@ -154,12 +84,21 @@ public sealed partial class PluginUI
                 IsQuestDone)
             : [];
 
-        cachedShoppingMaterials = materials;
-        cachedShoppingExpansionId = expansionId;
-        cachedShoppingLineFilter = lineFilter;
-        cachedShoppingGeneration = cacheGeneration;
-        cachedShoppingOwnedStamp = ownedStamp;
+        cachedShoppingMaterials[key] = materials;
         return materials;
+    }
+
+    private void RefreshShoppingCache()
+    {
+        long ownedStamp = OwnedCountRefreshStamp();
+        if (cachedShoppingGeneration != cacheGeneration || cachedShoppingOwnedStamp != ownedStamp)
+        {
+            cachedShoppingMaterials.Clear();
+            cachedArmorShort.Clear();
+            cachedLineShort.Clear();
+            cachedShoppingGeneration = cacheGeneration;
+            cachedShoppingOwnedStamp = ownedStamp;
+        }
     }
 
     private static string? PurchaseSummary(ShoppingMaterialRow row)

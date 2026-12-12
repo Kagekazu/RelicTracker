@@ -1,62 +1,154 @@
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Materials;
+using RelicTracker.Resources.Overview;
+using RelicTracker.Resources.Relics;
+using RelicTracker.Runner;
 
 namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    private void DrawMaterialsPlan(string expansionId)
+    private enum MaterialGroup { Buy, Craft, Gather, Duties }
+
+    // The relic Materials shows: the one picked here, else the one open on Collection, else the first.
+    private (string Expansion, string Name) MaterialsSelection()
+    {
+        bool Exists(string expansion, string name) =>
+            catalog.LinesFor(expansion).Any(line => line.CollectType == name) || catalog.ArmorLinesFor(expansion).Any(armor => armor.LineName == name);
+
+        if (config.TrackerLineFilter.Length > 0 && Exists(config.SelectedExpansionId, config.TrackerLineFilter))
+        {
+            return (config.SelectedExpansionId, config.TrackerLineFilter);
+        }
+
+        if (Exists(config.DetailExpansionId, config.DetailCollectType))
+        {
+            return (config.DetailExpansionId, config.DetailCollectType);
+        }
+
+        var first = catalog.LinesFor(config.SelectedExpansionId).Select(line => line.CollectType)
+            .Concat(catalog.ArmorLinesFor(config.SelectedExpansionId).Select(armor => armor.LineName)).FirstOrDefault();
+        if (first is not null)
+        {
+            return (config.SelectedExpansionId, first);
+        }
+
+        return catalog.Lines.FirstOrDefault() is { } line ? (line.Expansion, line.CollectType) : (string.Empty, string.Empty);
+    }
+
+    private void DrawMaterialsList((string Expansion, string Name) selection)
+    {
+        var ownership = GetOwnership();
+        var ownedLookup = CreateOwnedLookup();
+        var statuses = GetStatuses();
+        foreach (var (title, tools) in new[] { (OverviewStrings.Weapons, false), (OverviewStrings.Tools, true) })
+        {
+            var lines = statuses.Where(status => ExpansionNames.IsTools(status.Line.Expansion) == tools).Select(status => status.Line).ToArray();
+            if (lines.Length == 0)
+            {
+                continue;
+            }
+
+            DrawGroupHeader(title);
+            foreach (var line in lines)
+            {
+                DrawMaterialsEntry(line.Expansion, line.CollectType, line.RelicIds.FirstOrDefault(id => id != 0), LineShortCount(line, ownedLookup), selection);
+            }
+        }
+
+        var armors = catalog.Expansions.SelectMany(catalog.ArmorLinesFor).ToArray();
+        if (armors.Length > 0)
+        {
+            DrawGroupHeader(OverviewStrings.Armor);
+            foreach (var armor in armors)
+            {
+                DrawMaterialsEntry(armor.Expansion, armor.LineName, armor.AllTiers.SelectMany(tier => tier.PieceIds).FirstOrDefault(id => id != 0),
+                    ArmorShortCount(armor, ownedLookup, ownership), selection);
+            }
+        }
+    }
+
+    private void DrawMaterialsEntry(string expansion, string name, uint itemId, int shortCount, (string Expansion, string Name) selection)
+    {
+        using var id = ImRaii.PushId($"{expansion}/{name}");
+        var size = ImGui.GetFrameHeight();
+        DrawSeriesIcon(itemId, size);
+        ImGui.SameLine();
+        var label = shortCount == 0 ? "✓" : Loc.Format(MaterialsStrings.CountShort, shortCount);
+        var right = ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize(label).X;
+        if (ImGui.Selectable(GameText.Name(name) + "##materials_entry", selection == (expansion, name), ImGuiSelectableFlags.None, new(0, size)))
+        {
+            config.SelectedExpansionId = expansion;
+            config.TrackerLineFilter = name;
+            config.OnSettingChanged();
+            materialFilter = string.Empty;
+        }
+
+        ImGui.SameLine(right);
+        ImGui.TextColored(shortCount == 0 ? GoodColor : ShortColor, label);
+    }
+
+    private void DrawMaterialsPage((string Expansion, string Name) selection)
     {
         if (DrawCatalogLoadError())
         {
             return;
         }
 
-        string? scope = string.IsNullOrEmpty(config.TrackerLineFilter) ? null : config.TrackerLineFilter;
-        string query = materialFilter.Trim();
-        using var pane = ImRaii.Child($"##MaterialsPlan_{expansionId}_{scope}", new(0, -1), false);
+        var (expansion, name) = selection;
+        var line = catalog.LinesFor(expansion).FirstOrDefault(candidate => candidate.CollectType == name);
+        var armor = line is null ? catalog.ArmorLinesFor(expansion).FirstOrDefault(candidate => candidate.LineName == name) : null;
+        if (line is null && armor is null)
+        {
+            return;
+        }
+
+        ImGui.TextColored(HeaderColor, GameText.Name(name));
+        ImGui.SameLine();
+        ImGui.TextColored(MutedColor, GameText.Expansion(expansion));
+        float controlWidth = Math.Min(208, (ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2);
+        ImGui.SetNextItemWidth(controlWidth);
+        ImGui.InputTextWithHint("##MaterialSearch", MaterialsStrings.FindAMaterial, ref materialFilter, 128);
+        ImGui.SameLine();
+        bool showOwned = !config.HideCompleteMaterials;
+        if (ImGui.Checkbox(MaterialsStrings.IncludeReadyItems + "##include_ready_items", ref showOwned))
+        {
+            config.HideCompleteMaterials = !showOwned;
+            config.OnSettingChanged();
+        }
+
+        if (ImGui.IsItemHovered())
+        {
+            ImGui.SetTooltip(MaterialsStrings.AlsoShowMaterialsYouAlreadyHaveEnoughOf);
+        }
+
+        EndStickyHeader();
+        using var pane = ImRaii.Child($"##MaterialsPage_{expansion}_{name}", new(0, -1), false);
         if (!pane)
         {
             return;
         }
 
-        bool buying = DrawKnightshopperStatus();
-        var statuses = TrackerStatuses(expansionId, scope);
-        Func<uint, uint> ownedLookup = CreateOwnedLookup();
-        DrawLucisFirstJobPicker(expansionId, scope);
-        if (statuses.Count > 0)
+        DrawKnightshopperStatus();
+        var ownedLookup = CreateOwnedLookup();
+        var query = materialFilter.Trim();
+        if (line is not null)
         {
-            var title = scope is not null ? GameText.Name(scope) : (statuses.Count == 1
-                ? GameText.Name(statuses[0].Line.CollectType)
-                : ExpansionNames.IsTools(expansionId) ? MaterialsStrings.RelicTools : MaterialsStrings.RelicWeapons);
-            DrawWeaponAndToolPlan(expansionId, scope, title, statuses, ownedLookup, query, buying);
+            DrawLucisFirstJobPicker(expansion, name);
+            DrawRelicMaterials(line, ownedLookup, query);
         }
-
-        foreach (var armor in catalog.ArmorLinesFor(expansionId).Where(line => scope is null || line.LineName == scope))
+        else
         {
-            if (statuses.Count > 0)
-            {
-                ImGui.Spacing();
-                ImGui.Separator();
-                ImGui.Spacing();
-            }
-
-            DrawArmorPlan(armor, ownedLookup, query, buying);
+            DrawArmorPlan(armor!, ownedLookup, query);
         }
     }
 
-    private void DrawWeaponAndToolPlan(
-        string expansionId,
-        string? scope,
-        string title,
-        IReadOnlyList<RelicLineStatus> statuses,
-        Func<uint, uint> ownedLookup,
-        string query,
-        bool buying)
+    private void DrawRelicMaterials(RelicLine line, Func<uint, uint> ownedLookup, string query)
     {
-        ImGui.TextColored(HeaderColor, title);
-        var materials = MergeByMaterial(GetTrackerShoppingMaterials(expansionId, scope, ownedLookup));
+        var expansionId = line.Expansion;
+        var statuses = TrackerStatuses(expansionId, line.CollectType);
+        var materials = MergeByMaterial(GetTrackerShoppingMaterials(expansionId, line.CollectType, ownedLookup));
         var visible = materials.Where(row =>
             (!config.HideCompleteMaterials || !row.Resolved || row.Short > 0)
             && (Matches(row.DisplayMaterial, query) || Matches(row.Material, query)
@@ -68,7 +160,6 @@ public sealed partial class PluginUI
         var gather = perWeapon.Where(row => row.Obtain is "gather" or "fish").ToArray();
         var content = perWeapon.Where(row => !IsBuyOrTrade(row) && row.Obtain is not ("craft" or "gather" or "fish")).ToArray();
         var unlocks = visible.Where(row => row.OneTime).ToArray();
-        var activities = GetActivities(expansionId, statuses);
         var rewards = GetPrefarmRewards(expansionId, statuses, ownedLookup)
             .Where(reward => Matches(reward.DisplayMaterial, query) || Matches(reward.Material, query)
                 || Matches(reward.CatalogStep, query)).ToArray();
@@ -81,159 +172,332 @@ public sealed partial class PluginUI
             .Where(task => unlocks.Any(row => row.ForSteps.Contains(task.Step))
                 || (Matches(task.Step, query) && UnlockInstructions(task.Series, task.Step).Any()))
             .ToArray();
+        var stages = StagesLeft(statuses, query);
 
-        if (perWeapon.Length == 0 && pendingUnlocks.Length == 0 && activities.Count == 0 && rewards.Length == 0)
+        if (perWeapon.Length == 0 && pendingUnlocks.Length == 0 && stages.Count == 0 && rewards.Length == 0)
         {
             ImGui.TextUnformatted(query.Length == 0 ? MaterialsStrings.NoMaterialsOrQuestsLeftToShow : MaterialsStrings.NoMatchingMaterialsOrQuests);
             return;
         }
 
-        if (!ImGui.BeginTabBar("##MaterialTasks"))
+        DrawMaterialGroup(MaterialGroup.Buy, MaterialsStrings.BuyAndTrade, buy, line);
+        DrawMaterialGroup(MaterialGroup.Craft, MaterialsStrings.Craft, craft, line);
+        DrawMaterialGroup(MaterialGroup.Gather, MaterialsStrings.GatherAndFish, gather, line);
+        if (content.Length > 0 || rewards.Length > 0)
+        {
+            DrawMaterialGroup(MaterialGroup.Duties, MaterialsStrings.CollectFromContent, content, line, always: true);
+            if (rewards.Length > 0)
+            {
+                DrawQuestRewardsSubsection($"{expansionId}|PlanRewards", rewards);
+            }
+        }
+
+        if (pendingUnlocks.Length > 0)
+        {
+            DrawUnlockTasks(line, pendingUnlocks, unlocks);
+        }
+
+        if (stages.Count > 0)
+        {
+            DrawStagesLeft(line, stages);
+        }
+    }
+
+    private void DrawMaterialGroup(MaterialGroup group, string title, IReadOnlyList<ShoppingMaterialRow> rows, RelicLine line, bool always = false)
+    {
+        if (rows.Count == 0 && !always)
         {
             return;
         }
 
-        try
+        using var id = ImRaii.PushId(title);
+        ImGui.Spacing();
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextColored(HeaderColor, title);
+        var shortCount = rows.Count(row => row.Resolved && row.Short > 0);
+        if (shortCount > 0)
         {
-            if (buy.Length > 0 && ImGui.BeginTabItem(MaterialsStrings.BuyAndTrade + "###Buy"))
-            {
-                if (!buying)
-                {
-                    DrawKnightshopperBar(buy, query.Length == 0 ? null : "search results");
-                }
-                DrawMaterialTasks(buy, showBuySource: true);
-                ImGui.EndTabItem();
-            }
-            if (craft.Length > 0 && ImGui.BeginTabItem(MaterialsStrings.Craft + "##craft_tab"))
-            {
-                if (ExpansionNames.IsTools(expansionId) && ArtisanIpc.SupportsRelicToolLists)
-                {
-                    ImGui.TextWrapped(MaterialsStrings.ChooseCrafterForToolArtisanList);
-                }
-                else
-                {
-                    DrawArtisanWeaponListButtons(expansionId, craft);
-                }
-                DrawMaterialTasks(craft);
-                ImGui.EndTabItem();
-            }
-            if (gather.Length > 0 && ImGui.BeginTabItem(MaterialsStrings.GatherAndFish + "##gather_fish_tab"))
-            {
-                DrawGatherChillButton(gather);
-                DrawMaterialTasks(gather);
-                ImGui.EndTabItem();
-            }
-            if ((content.Length > 0 || activities.Count > 0 || rewards.Length > 0) && ImGui.BeginTabItem(MaterialsStrings.QuestsAndDuties + "##quests_duties_tab"))
-            {
-                if (rewards.Length > 0)
-                {
-                    DrawQuestRewardsSubsection($"{expansionId}|PlanRewards", rewards);
-                }
-                DrawMaterialTasks(content);
-                foreach (var activity in activities)
-                {
-                    using var id = ImRaii.PushId(activity.Line);
-                    using var detail = ImRaii.TreeNode(Loc.Format(MaterialsStrings.ActivityJobsLeft, GameText.Name(activity.Step), Plural(activity.JobsLeft, "job")) + $"###{activity.Step}");
-                    if (detail)
-                    {
-                        DrawMaterialActivityChecklist(activity);
-                        if (!string.IsNullOrWhiteSpace(activity.Note) && ImGui.CollapsingHeader(MaterialsStrings.QuestDetails + "##quest_details"))
-                        {
-                            DrawNote(activity.Note);
-                        }
-                    }
-                }
-                ImGui.EndTabItem();
-            }
-            if (pendingUnlocks.Length > 0 && ImGui.BeginTabItem(MaterialsStrings.OneTimeUnlocks + "##one_time_unlocks"))
-            {
-                DrawUnlockTasks(expansionId, pendingUnlocks, unlocks, buying, query.Length > 0);
-                ImGui.EndTabItem();
-            }
+            ImGui.SameLine();
+            ImGui.TextColored(ShortColor, Loc.Format(MaterialsStrings.CountShort, shortCount));
         }
-        finally
+
+        DrawGroupActions(group, rows, line, title);
+        foreach (var row in rows.OrderBy(row => row.Resolved && row.Short == 0))
         {
-            ImGui.EndTabBar();
+            DrawMaterialRow(row, group == MaterialGroup.Buy);
         }
     }
 
-    private void DrawMaterialActivityChecklist(TrackerActivity activity)
+    private void DrawGroupActions(MaterialGroup group, IReadOnlyList<ShoppingMaterialRow> rows, RelicLine line, string title)
     {
-        var note = catalog.StepChecklist(activity.Line, activity.Step);
-        if (note is not null && note.Contains("[[", StringComparison.Ordinal))
+        var scope = GameText.Name(line.CollectType);
+        switch (group)
         {
-            // Materials covers every class. Let players inspect the variant they need.
-            foreach (var (label, slot) in new[] { (MaterialsStrings.Crafters, 0), (MaterialsStrings.MinerAndBotanist, 8), (MaterialsStrings.Fisher, 10) })
-            {
-                using var role = ImRaii.TreeNode(label + "##" + slot);
-                if (role)
+            case MaterialGroup.Buy:
+                DrawBuyActions(rows, line.CollectType, $"{scope}: {title}");
+                break;
+            case MaterialGroup.Craft when ExpansionNames.IsTools(line.Expansion):
+                if (rows.Any(row => row.Short > 0))
                 {
-                    DrawRelicChecklist(ChecklistLines(NoteForDiscipline(note, slot)));
+                    DrawWrapped(MutedColor, MaterialsStrings.ToolCraftsFromStage);
                 }
-            }
-        }
-        else
-        {
-            DrawRelicChecklist(ChecklistLines(note));
+
+                break;
+            case MaterialGroup.Craft when rows.Any(row => row.Short > 0):
+                if (!ArtisanIpc.SupportsRelicToolLists)
+                {
+                    DrawSetUpButton("Artisan");
+                    break;
+                }
+
+                var steps = rows.Where(row => row.Short > 0).SelectMany(row => row.ForSteps).Distinct(StringComparer.OrdinalIgnoreCase)
+                    .Where(step => !ArtisanIpc.IsPerJobStep(step) && ArtisanIpc.TryGetRelicToolListId(step, ArtisanIpc.AllClassesSlot, out _))
+                    .ToArray();
+                if (steps.Length > 0)
+                {
+                    DrawRunButton(MaterialsStrings.CraftAll, $"{scope}: {title}", () => [.. steps.Select(CraftStepAction)]);
+                }
+
+                break;
+            case MaterialGroup.Gather:
+                var missing = rows.Where(row => row.Resolved && row.Short > 0 && PrimaryItemId(row) != 0 && !(row.Obtain == "fish" && IsExchangeCollectable(line, row))).ToArray();
+                if (missing.Any(row => row.Obtain == "gather") && !GatherChillIpc.IsReady && GatherChillIpc.IsInstalled)
+                {
+                    DrawSetUpButton("Gather & Chill");
+                }
+
+                if (missing.Any(row => row.Obtain == "fish") && !WahToolsIpc.IsReady)
+                {
+                    DrawSetUpButton("WahTools");
+                }
+
+                var runnable = missing.Where(row => row.Obtain == "fish" ? WahToolsIpc.IsReady : GatherChillIpc.IsReady && GatherChillIpc.CanGather(PrimaryItemId(row))).ToArray();
+                if (runnable.Length > 0)
+                {
+                    DrawRunButton(MaterialsStrings.GatherAll, $"{scope}: {title}", () => [.. runnable.Select(GatherAction)]);
+                }
+
+                break;
         }
     }
 
-    private void DrawUnlockTasks(
-        string expansionId,
-        IReadOnlyList<(string Series, string Step)> pendingUnlocks,
-        IReadOnlyList<ShoppingMaterialRow> rows,
-        bool buying,
-        bool filtered)
+    private void DrawBuyActions(IReadOnlyList<ShoppingMaterialRow> rows, string listScope, string runTitle, string? listPurpose = null)
     {
-        ImGui.TextWrapped(MaterialsStrings.CompleteEachUnlockOnceToUpgradeAllJobs);
-        var purchases = rows.Where(row => row.Obtain == "buy" || row.BuyAlternative is not null).ToArray();
-        if (!buying && purchases.Length > 0)
+        if (!KnightshopperIpc.IsReady)
         {
-            DrawKnightshopperBar(purchases, filtered ? "one-time unlocks - search results" : "one-time unlocks");
+            if (rows.Any(row => row.Short > 0 && KnightshopperIpc.TryParseCurrency(row.Obtain == "buy" ? row.ObtainVia : row.BuyAlternative, out _)))
+            {
+                DrawSetUpButton("Knightshopper");
+            }
+
+            return;
         }
 
+        var groups = GroupKnightshopperPurchases(rows);
+        if (groups.Count == 0)
+        {
+            return;
+        }
+
+        DrawRunButton(MaterialsStrings.BuyAll, runTitle, () => [.. groups.Select(pair => BuyAction(pair.Key, pair.Value))]);
+        ImGui.SameLine();
+        DrawKnightshopperSaveAllButton(groups, listScope, listPurpose);
+    }
+
+    private void DrawRunButton(string label, string runTitle, Func<List<StepAction>> actions)
+    {
+        ImGui.SameLine();
+        using (ImRaii.Disabled(stepRunner.IsRunning))
+        {
+            if (ImGui.SmallButton(label + "##run_" + label))
+            {
+                var planned = actions();
+                if (planned.Count > 0)
+                {
+                    chainLine = null;
+                    stepRunnerTitle = runTitle;
+                    StartRun($"materials|{runTitle}", planned, []);
+                }
+            }
+        }
+
+        if (stepRunner.IsRunning && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+        {
+            ImGui.SetTooltip(RelicsStrings.RunnerAnotherStepIsRunning);
+        }
+    }
+
+    private void DrawSetUpButton(string helper)
+    {
+        ImGui.SameLine();
+        if (ImGui.SmallButton(Loc.Format(RelicsStrings.SetUpHelper, helper) + "##setup_" + helper))
+        {
+            OpenHelpers();
+        }
+    }
+
+    private static StepAction BuyAction(KnightshopperCurrency currency, IReadOnlyList<KnightshopperPurchase> items)
+    {
+        var targets = KnightshopperTargets(items);
+        return new(
+            Loc.Format(RelicsStrings.RunnerBuy, string.Join(", ", items.Select(item => item.Name)), KnightshopperIpc.CurrencyLabel(currency)),
+            () => KnightshopperIpc.TryStartItems(currency, targets, out var message) ? null : message,
+            () => KnightshopperIpc.IsBusy() || KnightshopperIpc.GetActiveStatus() is { IsFinished: false },
+            () => targets.All(target => GetOnCharacterItemCount(target.ItemId) >= target.Quantity),
+            () => KnightshopperIpc.CancelActive());
+    }
+
+    // Artisan's list decides how much it makes, so the action is done once the list has run.
+    private static StepAction CraftStepAction(string step)
+    {
+        var started = false;
+        return new(
+            Loc.Format(MaterialsStrings.CraftStepWithArtisan, GameText.Name(step)),
+            () =>
+            {
+                started = true;
+                return ArtisanIpc.TryStartRelicToolList(step, ArtisanIpc.AllClassesSlot, out var error) ? null : error ?? MaterialsStrings.ArtisanDidntStartTheList;
+            },
+            ArtisanIpc.IsBusy,
+            () => started,
+            () => { });
+    }
+
+    private bool IsExchangeCollectable(RelicLine line, ShoppingMaterialRow row) =>
+        row.ForSteps.Any(step => Enumerable.Range(0, line.JobList.Count).Any(slot => ExchangeSourceFor(line, step, slot, [PrimaryItemId(row)]) is not null));
+
+    private int LineShortCount(RelicLine line, Func<uint, uint> ownedLookup)
+    {
+        RefreshShoppingCache();
+        if (!cachedLineShort.TryGetValue(line.CollectType, out var count))
+        {
+            cachedLineShort[line.CollectType] = count = MergeByMaterial(GetTrackerShoppingMaterials(line.Expansion, line.CollectType, ownedLookup)).Count(row => row.Resolved && row.Short > 0);
+        }
+
+        return count;
+    }
+
+    private StepAction GatherAction(ShoppingMaterialRow row)
+    {
+        var itemId = PrimaryItemId(row);
+        var amount = row.Short;
+        var done = HaveAll([row]);
+        var what = $"{amount:N0} × {row.DisplayMaterial}";
+        return row.Obtain == "fish"
+            ? new(Loc.Format(RelicsStrings.RunnerFish, what),
+                () => WahToolsIpc.TryCatch(itemId, amount, out var error) ? null : error,
+                WahToolsIpc.IsBusy, done, WahToolsIpc.StopOurs, WahToolsIpc.ReleaseIfOurs)
+            : new(Loc.Format(RelicsStrings.RunnerGather, what),
+                () => GatherChillIpc.TryStartJob(itemId, amount, out var error) ? null : error,
+                GatherChillIpc.IsOwnJobActive, done, () => GatherChillIpc.TryCancelJob(out _));
+    }
+
+    // Done once every row's item reaches the count it was short of when the run was planned.
+    private Func<bool> HaveAll(IEnumerable<ShoppingMaterialRow> rows)
+    {
+        (uint ItemId, uint Target)[] targets = [.. rows.Select(row => (PrimaryItemId(row), row.OwnedInventory + row.Short)).Where(target => target.Item1 != 0)];
+        return () => targets.All(target => CreateOwnedLookup()(target.ItemId) >= target.Target);
+    }
+
+    private void DrawMaterialRow(ShoppingMaterialRow row, bool showBuySource)
+    {
+        var source = data.MaterialSources.TryGetValue(row.Material, out var location)
+            ? string.IsNullOrWhiteSpace(row.ObtainVia) || location.Contains(row.ObtainVia, StringComparison.OrdinalIgnoreCase)
+                ? DataText.Get("material_sources", location, row.Material)
+                : Loc.Format(MaterialsStrings.LocationVia, DataText.Get("material_sources", location, row.Material),
+                    row.Obtain == "trade" ? row.ObtainLabel : GameText.Name(row.ObtainVia))
+            : row.ObtainLabel;
+        if (showBuySource && row.BuyAlternative is { } currency)
+        {
+            source = VendorAlternativeUnlocked(row) ? Loc.Format(MaterialsStrings.NpcShopCurrency, GameText.Name(currency)) : Loc.Format(MaterialsStrings.NpcShopCurrencyQuestUnlockRequired, GameText.Name(currency));
+        }
+
+        var ready = row.Resolved && row.Short == 0;
+        var state = row.Resolved ? ready ? MaterialsStrings.Ready : Loc.Format(MaterialsStrings.CountLeft, row.Short) : Loc.Format(MaterialsStrings.CountNeeded, row.Need);
+        using var id = ImRaii.PushId(row.Material);
+        ImGui.Separator();
+        DrawSeriesIcon(PrimaryItemId(row), ImGui.GetFrameHeight());
+        ImGui.SameLine();
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextColored(ready ? GoodColor : ShortColor, state);
+        ImGui.SameLine();
+        ImGui.TextUnformatted(row.DisplayMaterial);
+        string?[] parts =
+        [
+            row.Resolved ? Loc.Format(RelicsStrings.NeedHave, row.Need, row.OwnedInventory) : MaterialsStrings.InventoryCouldNotBeMatchedForThisItem,
+            source,
+            row.OwnedQuestCredit > 0 ? Loc.Format(MaterialsStrings.CoveredByQuestRewards, row.OwnedQuestCredit) : null,
+            showBuySource && row.Purchase is { Unit: > 0 } ? PurchaseSummary(row) : null,
+            row.ForSteps.Count > 0 ? Loc.Format(MaterialsStrings.NeededForSteps, string.Join(", ", row.ForSteps.Select(GameText.Name))) : null,
+        ];
+        DrawWrapped(MutedColor, string.Join(" · ", parts.Where(part => !string.IsNullOrWhiteSpace(part))));
+    }
+
+    private void DrawUnlockTasks(RelicLine line, IReadOnlyList<(string Series, string Step)> pendingUnlocks, IReadOnlyList<ShoppingMaterialRow> rows)
+    {
+        using var id = ImRaii.PushId("unlocks");
+        ImGui.Spacing();
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextColored(HeaderColor, MaterialsStrings.OneTimeUnlocks);
+        DrawBuyActions(rows.Where(HasBuyOrTradeOption).ToArray(), line.CollectType,
+            $"{GameText.Name(line.CollectType)}: {MaterialsStrings.OneTimeUnlocks}", "one-time unlocks");
+        DrawGroupActions(MaterialGroup.Craft, rows.Where(row => row.Obtain == "craft" || row.Craftable).ToArray(), line, MaterialsStrings.OneTimeUnlocks);
+        DrawGroupActions(MaterialGroup.Gather, rows.Where(row => row.Obtain is "gather" or "fish").ToArray(), line, MaterialsStrings.OneTimeUnlocks);
+        DrawWrapped(MutedColor, MaterialsStrings.CompleteEachUnlockOnceToUpgradeAllJobs);
         foreach (var (series, step) in pendingUnlocks)
         {
-            using var id = ImRaii.PushId($"{series}/{step}");
-            if (!ImGui.CollapsingHeader(step, ImGuiTreeNodeFlags.DefaultOpen))
-            {
-                continue;
-            }
-
+            using var stepId = ImRaii.PushId($"{series}/{step}");
+            ImGui.Spacing();
+            ImGui.TextColored(RelicTheme.GoldBright, GameText.Name(step));
             foreach (var instruction in UnlockInstructions(series, step))
             {
-                ImGui.TextWrapped(instruction);
+                DrawWrapped(RelicTheme.Ivory, instruction);
             }
 
-            var stepRows = rows.Where(row => row.ForSteps.Contains(step)).ToArray();
-            var buy = stepRows.Where(HasBuyOrTradeOption).ToArray();
-            if (buy.Length > 0)
+            foreach (var row in rows.Where(row => row.ForSteps.Contains(step)).OrderBy(row => row.Resolved && row.Short == 0))
             {
-                ImGui.TextColored(HeaderColor, MaterialsStrings.BuyAndTrade);
-                DrawMaterialTasks(buy, showBuySource: true);
+                DrawMaterialRow(row, true);
             }
+        }
+    }
 
-            var craft = stepRows.Where(row => row.Obtain == "craft" || row.Craftable).ToArray();
-            if (craft.Length > 0)
+    private List<(string Step, int Tier, int JobsLeft)> StagesLeft(IReadOnlyList<RelicLineStatus> statuses, string query)
+    {
+        var ownership = GetOwnership();
+        List<(string Step, int Tier, int JobsLeft)> stages = [];
+        foreach (var (status, tiers, skipped) in UnfinishedSteps(statuses, ownership))
+        {
+            foreach (var tier in tiers)
             {
-                ImGui.TextColored(HeaderColor, MaterialsStrings.Craft);
-                DrawArtisanWeaponListButtons(expansionId, craft);
-                DrawMaterialTasks(craft);
+                var step = status.Line.StepName(tier);
+                var jobsLeft = Enumerable.Range(0, status.Line.Jobs)
+                    .Count(slot => !skipped.Contains(slot) && !ownership.IsStepDoneOrManual(status.Line, slot, tier));
+                if (jobsLeft > 0 && (query.Length == 0 || Matches(step, query)))
+                {
+                    stages.Add((step, tier, jobsLeft));
+                }
             }
+        }
 
-            var gather = stepRows.Where(row => row.Obtain is "gather" or "fish").ToArray();
-            if (gather.Length > 0)
-            {
-                ImGui.TextColored(HeaderColor, MaterialsStrings.GatherAndFish);
-                DrawGatherChillButton(gather);
-                DrawMaterialTasks(gather);
-            }
+        return stages;
+    }
 
-            var content = stepRows.Where(row => !IsBuyOrTrade(row) && row.Obtain is not ("craft" or "gather" or "fish")).ToArray();
-            if (content.Length > 0)
+    private void DrawStagesLeft(RelicLine line, IReadOnlyList<(string Step, int Tier, int JobsLeft)> stages)
+    {
+        using var id = ImRaii.PushId("stages_left");
+        ImGui.Spacing();
+        ImGui.TextColored(HeaderColor, MaterialsStrings.StagesLeft);
+        foreach (var (step, tier, jobsLeft) in stages)
+        {
+            ImGui.Separator();
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextUnformatted(Loc.Format(MaterialsStrings.ActivityJobsLeft, GameText.Name(step), Plural(jobsLeft, "job")));
+            ImGui.SameLine();
+            if (ImGui.SmallButton(MaterialsStrings.OpenStage + "##open_" + tier))
             {
-                ImGui.TextColored(HeaderColor, MaterialsStrings.CollectFromContent);
-                DrawMaterialTasks(content);
+                OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, line.Expansion, line.CollectType));
+                inspectedRelic = (line.CollectType, config.DetailJob, CharacterScope.CurrentContentId);
+                inspectedTier = tier;
             }
         }
     }
@@ -247,53 +511,33 @@ public sealed partial class PluginUI
             .Where(line => line.StartsWith("Once: ", StringComparison.Ordinal))
             .Select(line => Sentence(line[6..]));
 
-    private void DrawMaterialTasks(IEnumerable<ShoppingMaterialRow> rows, bool showBuySource = false)
-    {
-        foreach (var row in rows.OrderBy(row => row.Resolved && row.Short == 0))
+    private (ArmorCostRow Cost, string Currency, uint Inventory, uint Credit, uint Remaining)[] ArmorTierCosts(
+        ArmorLine armor, ArmorSet set, ArmorTier tier, IEnumerable<ArmorCostRow> costs, Func<uint, uint> ownedLookup, RelicOwnership ownership) =>
+    [
+        .. costs.Where(cost => cost.CollectType == tier.CollectType).Select(cost =>
         {
-            var source = data.MaterialSources.TryGetValue(row.Material, out var location)
-                ? string.IsNullOrWhiteSpace(row.ObtainVia) || location.Contains(row.ObtainVia, StringComparison.OrdinalIgnoreCase)
-                    ? DataText.Get("material_sources", location, row.Material)
-                    : Loc.Format(MaterialsStrings.LocationVia, DataText.Get("material_sources", location, row.Material),
-                        row.Obtain == "trade" ? row.ObtainLabel : GameText.Name(row.ObtainVia))
-                : row.ObtainLabel;
-            if (showBuySource && row.BuyAlternative is { } currency)
-            {
-                source = VendorAlternativeUnlocked(row) ? Loc.Format(MaterialsStrings.NpcShopCurrency, GameText.Name(currency)) : Loc.Format(MaterialsStrings.NpcShopCurrencyQuestUnlockRequired, GameText.Name(currency));
-            }
-            var state = row.Resolved ? row.Short == 0 ? MaterialsStrings.Ready : Loc.Format(MaterialsStrings.CountLeft, row.Short) : Loc.Format(MaterialsStrings.CountNeeded, row.Need);
-            using var id = ImRaii.PushId(row.Material);
-            using var detail = DrawMaterialTask(PrimaryItemId(row), row.DisplayMaterial, state, source, row.Resolved && row.Short == 0);
-            if (!detail)
-            {
-                continue;
-            }
+            uint inventory = ownedLookup(cost.CurrencyId);
+            uint credit = ArmorCostCalculator.ArmorPieceCredit(armor, set, tier, cost, ownedLookup, ownership);
+            uint owned = inventory + credit;
+            return (cost, ItemDisplayNames.Resolve(cost.CurrencyId, cost.Currency), inventory, credit, cost.AllTotal > owned ? cost.AllTotal - owned : 0u);
+        }),
+    ];
 
-            ImGui.TextWrapped(row.Resolved
-                ? Loc.Format(MaterialsStrings.TotalNeededInInventory, row.Need, row.OwnedInventory)
-                : MaterialsStrings.InventoryCouldNotBeMatchedForThisItem);
-            if (!showBuySource && row.Resolved && row.Obtain is "gather" or "fish" && GatherChillIpc.IsReady)
-            {
-                DrawGatherChillRowButton(row);
-            }
-            if (row.OwnedQuestCredit > 0)
-            {
-                ImGui.TextUnformatted(Loc.Format(MaterialsStrings.CoveredByQuestRewards, row.OwnedQuestCredit));
-            }
-            if (row.ForSteps.Count > 0)
-            {
-                ImGui.TextWrapped(Loc.Format(MaterialsStrings.NeededForSteps, string.Join(", ", row.ForSteps.Select(GameText.Name))));
-            }
-            if (row.Purchase is { Unit: > 0 } && PurchaseSummary(row) is { } purchase)
-            {
-                ImGui.TextWrapped(purchase);
-            }
+    private int ArmorShortCount(ArmorLine armor, Func<uint, uint> ownedLookup, RelicOwnership ownership)
+    {
+        RefreshShoppingCache();
+        if (!cachedArmorShort.TryGetValue(armor.LineName, out var count))
+        {
+            cachedArmorShort[armor.LineName] = count = data.ArmorCosts.TryGetValue(armor.Expansion, out var costs)
+                ? armor.Sets.SelectMany(set => set.Tiers.SelectMany(tier => ArmorTierCosts(armor, set, tier, costs, ownedLookup, ownership))).Count(row => row.Remaining > 0)
+                : 0;
         }
+
+        return count;
     }
 
-    private void DrawArmorPlan(ArmorLine armor, Func<uint, uint> ownedLookup, string query, bool buying)
+    private void DrawArmorPlan(ArmorLine armor, Func<uint, uint> ownedLookup, string query)
     {
-        ImGui.TextColored(HeaderColor, GameText.Name(armor.LineName));
         if (!data.ArmorCosts.TryGetValue(armor.Expansion, out var costs))
         {
             ImGui.TextUnformatted(MaterialsStrings.NoArmorCostsAreAvailable);
@@ -302,7 +546,7 @@ public sealed partial class PluginUI
 
         var ownership = GetOwnership();
         using var armourScope = ImRaii.PushId(armor.LineName);
-        bool canShop = !buying && KnightshopperIpc.IsReady && armor.Expansion == "DT" && armor.LineName == "Phantom Armor";
+        bool canShop = KnightshopperIpc.IsReady && armor.Expansion == "DT" && armor.LineName == "Phantom Armor";
 
         bool any = false;
         foreach (var set in armor.Sets)
@@ -311,15 +555,7 @@ public sealed partial class PluginUI
             foreach (var tier in set.Tiers)
             {
                 string tierName = $"{set.Name} {tier.Label}";
-                var tierCosts = costs.Where(cost => cost.CollectType == tier.CollectType)
-                    .Select(cost =>
-                    {
-                        uint inventory = ownedLookup(cost.CurrencyId);
-                        uint credit = ArmorCostCalculator.ArmorPieceCredit(armor, set, tier, cost, ownedLookup, ownership);
-                        uint owned = inventory + credit;
-                        return (Cost: cost, Currency: ItemDisplayNames.Resolve(cost.CurrencyId, cost.Currency),
-                            Inventory: inventory, Credit: credit, Remaining: cost.AllTotal > owned ? cost.AllTotal - owned : 0);
-                    })
+                var tierCosts = ArmorTierCosts(armor, set, tier, costs, ownedLookup, ownership)
                     .Where(row => Matches(tierName, query) || Matches(row.Currency, query) || Matches(row.Cost.CollectType, query))
                     .ToArray();
                 var purchases = canShop && (Matches(tierName, query) || tierCosts.Length > 0)
@@ -347,31 +583,37 @@ public sealed partial class PluginUI
 
                 any = true;
                 int have = ownership.OwnedPieceCount(tier.CollectType, tier.Pieces);
-                ImGui.TextUnformatted(Loc.Format(MaterialsStrings.TierPieceCount, GameText.Name(tier.Label), have, tier.Pieces));
                 using var tierId = ImRaii.PushId(tier.CollectType);
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextColored(RelicTheme.GoldBright, Loc.Format(MaterialsStrings.TierPieceCount, GameText.Name(tier.Label), have, tier.Pieces));
                 if (purchases.Count > 0)
                 {
+                    DrawRunButton(MaterialsStrings.BuyAll, $"{GameText.Name(armor.LineName)}: {tierName}",
+                        () => [BuyAction(KnightshopperCurrency.OccultCrescent, purchases)]);
                     ImGui.SameLine();
-                    DrawPhantomArmorShoppingButton(set, tier, purchases);
+                    DrawPhantomArmorShoppingButton(armor, set, tier, purchases);
                 }
+
                 foreach (var row in visibleCosts)
                 {
-                    var state = row.Remaining == 0 ? MaterialsStrings.Ready : Loc.Format(MaterialsStrings.CountLeft, row.Remaining);
                     using var id = ImRaii.PushId(row.Cost.Currency);
-                    using var detail = DrawMaterialTask(row.Cost.CurrencyId, row.Currency, state, ArmorCostPerPiece(row.Cost),
-                        row.Remaining == 0);
-                    if (!detail)
-                    {
-                        continue;
-                    }
-
-                    ImGui.TextWrapped(Loc.Format(MaterialsStrings.TotalCostInventoryCoveredByOwnedPieces, row.Cost.AllTotal, row.Inventory, row.Credit));
-                    ImGui.TextWrapped(MaterialsStrings.EachTierCountsCurrencyInBags);
-                    if (!string.IsNullOrWhiteSpace(row.Cost.Note))
-                    {
-                        ImGui.TextWrapped(DataText.Get("armor_notes", row.Cost.Note, row.Cost.CollectType, row.Cost.Currency));
-                    }
+                    ImGui.Separator();
+                    DrawSeriesIcon(row.Cost.CurrencyId, ImGui.GetFrameHeight());
+                    ImGui.SameLine();
+                    ImGui.AlignTextToFramePadding();
+                    ImGui.TextColored(row.Remaining == 0 ? GoodColor : ShortColor,
+                        row.Remaining == 0 ? MaterialsStrings.Ready : Loc.Format(MaterialsStrings.CountLeft, row.Remaining));
+                    ImGui.SameLine();
+                    ImGui.TextUnformatted(row.Currency);
+                    string?[] parts =
+                    [
+                        ArmorCostPerPiece(row.Cost),
+                        Loc.Format(MaterialsStrings.TotalCostInventoryCoveredByOwnedPieces, row.Cost.AllTotal, row.Inventory, row.Credit),
+                        string.IsNullOrWhiteSpace(row.Cost.Note) ? null : DataText.Get("armor_notes", row.Cost.Note, row.Cost.CollectType, row.Cost.Currency),
+                    ];
+                    DrawWrapped(MutedColor, string.Join(" · ", parts.Where(part => !string.IsNullOrWhiteSpace(part))));
                 }
+
                 ImGui.Spacing();
             }
         }

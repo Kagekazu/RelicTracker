@@ -41,12 +41,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Materials" xml:space="preserve">
-    <value>Materials</value>
-  </data>
-  <data name="AllRelicsInExpansion" xml:space="preserve">
-    <value>All relics in expansion</value>
-  </data>
   <data name="FindAMaterial" xml:space="preserve">
     <value>Find a material</value>
   </data>
@@ -64,12 +58,6 @@ Need {2:N0} → {3:N0} {4}</value>
     <value>
 Still short {0:N0} → {1:N0} {2}</value>
   </data>
-  <data name="RelicTools" xml:space="preserve">
-    <value>Relic tools</value>
-  </data>
-  <data name="RelicWeapons" xml:space="preserve">
-    <value>Relic weapons</value>
-  </data>
   <data name="NoMaterialsOrQuestsLeftToShow" xml:space="preserve">
     <value>No materials or quests left to show.</value>
   </data>
@@ -85,26 +73,11 @@ Still short {0:N0} → {1:N0} {2}</value>
   <data name="GatherAndFish" xml:space="preserve">
     <value>Gather &amp; fish</value>
   </data>
-  <data name="QuestsAndDuties" xml:space="preserve">
-    <value>Quests &amp; duties</value>
-  </data>
   <data name="ActivityJobsLeft" xml:space="preserve">
     <value>{0} · {1} left</value>
   </data>
-  <data name="QuestDetails" xml:space="preserve">
-    <value>Quest details</value>
-  </data>
   <data name="OneTimeUnlocks" xml:space="preserve">
     <value>One-time unlocks</value>
-  </data>
-  <data name="Crafters" xml:space="preserve">
-    <value>Crafters</value>
-  </data>
-  <data name="MinerAndBotanist" xml:space="preserve">
-    <value>Miner &amp; Botanist</value>
-  </data>
-  <data name="Fisher" xml:space="preserve">
-    <value>Fisher</value>
   </data>
   <data name="CompleteEachUnlockOnceToUpgradeAllJobs" xml:space="preserve">
     <value>Complete each unlock once to upgrade all jobs.</value>
@@ -129,9 +102,6 @@ Still short {0:N0} → {1:N0} {2}</value>
   </data>
   <data name="CountLeft" xml:space="preserve">
     <value>{0:N0} left</value>
-  </data>
-  <data name="TotalNeededInInventory" xml:space="preserve">
-    <value>Total needed {0:N0} · In inventory {1:N0}</value>
   </data>
   <data name="InventoryCouldNotBeMatchedForThisItem" xml:space="preserve">
     <value>Inventory could not be matched for this item.</value>
@@ -172,58 +142,6 @@ Still short {0:N0} → {1:N0} {2}</value>
   <data name="ArtisanDidntStartTheList" xml:space="preserve">
     <value>Artisan didn&apos;t start the list.</value>
   </data>
-  <data name="ArtisanIsAlreadyCrafting" xml:space="preserve">
-    <value>Artisan is already crafting.</value>
-  </data>
-  <data name="StartsArtisanPremadeStepList" xml:space="preserve">
-    <value>Starts Artisan&apos;s premade {0} list - one weapon&apos;s worth, precrafts included.
-</value>
-  </data>
-  <data name="VendorMatsAreNotIncludedBuyThoseFirst" xml:space="preserve">
-    <value>Vendor mats are not included - buy those first.</value>
-  </data>
-  <data name="AddCountToGatherAndChill" xml:space="preserve">
-    <value>Add {0} to Gather &amp; Chill</value>
-  </data>
-  <data name="AddedOneItemToGatherChillList" xml:space="preserve">
-    <value>Added {0} item to Gather &amp; Chill&apos;s gather list.</value>
-  </data>
-  <data name="AddedItemsToGatherChillList" xml:space="preserve">
-    <value>Added {0} items to Gather &amp; Chill&apos;s gather list.</value>
-  </data>
-  <data name="GatherAndChillDidntAcceptTheList" xml:space="preserve">
-    <value>Gather &amp; Chill didn&apos;t accept the list.</value>
-  </data>
-  <data name="AddsShortfallToGatherChillList" xml:space="preserve">
-    <value>Adds what&apos;s still short to Gather &amp; Chill&apos;s gather list (items already listed keep the larger amount):</value>
-  </data>
-  <data name="NothingShortHereHasAGatherAndChillRoute" xml:space="preserve">
-    <value>Nothing short here has a Gather &amp; Chill route.</value>
-  </data>
-  <data name="StopGathering" xml:space="preserve">
-    <value>Stop gathering</value>
-  </data>
-  <data name="StoppingRelicTrackersGatheringJob" xml:space="preserve">
-    <value>Stopping Reliquary&apos;s gathering job.</value>
-  </data>
-  <data name="GatherAndChillDidntStop" xml:space="preserve">
-    <value>Gather &amp; Chill didn&apos;t stop.</value>
-  </data>
-  <data name="GatherNow" xml:space="preserve">
-    <value>Gather now</value>
-  </data>
-  <data name="GatherAndChillIsGathering" xml:space="preserve">
-    <value>Gather &amp; Chill is gathering {0}.</value>
-  </data>
-  <data name="GatherAndChillDidntAcceptTheItem" xml:space="preserve">
-    <value>Gather &amp; Chill didn&apos;t accept the item.</value>
-  </data>
-  <data name="GatherAndChillIsAlreadyGathering" xml:space="preserve">
-    <value>Gather &amp; Chill is already gathering.</value>
-  </data>
-  <data name="GathersWithoutChangingSavedList" xml:space="preserve">
-    <value>Gathers {0} without changing your saved gather list.</value>
-  </data>
   <data name="FirstLucisTool" xml:space="preserve">
     <value>First Lucis tool</value>
   </data>
@@ -235,15 +153,6 @@ Still short {0:N0} → {1:N0} {2}</value>
   </data>
   <data name="Gatherer" xml:space="preserve">
     <value>Gatherer</value>
-  </data>
-  <data name="Gatherers" xml:space="preserve">
-    <value>Gatherers</value>
-  </data>
-  <data name="Knightshopper" xml:space="preserve">
-    <value>Knightshopper</value>
-  </data>
-  <data name="BuyNow" xml:space="preserve">
-    <value>Buy now</value>
   </data>
   <data name="SavingWasInterruptedTryAgain" xml:space="preserve">
     <value>Saving was interrupted. Try again.</value>
@@ -259,12 +168,6 @@ Still short {0:N0} → {1:N0} {2}</value>
   </data>
   <data name="SavingAgainReplacesListNothingPurchased" xml:space="preserve">
     <value>Saving again replaces that shopping list. Nothing is purchased.</value>
-  </data>
-  <data name="KnightshopperIsBusy" xml:space="preserve">
-    <value>Knightshopper is busy.</value>
-  </data>
-  <data name="StartsBuyingItemsWithCurrency" xml:space="preserve">
-    <value>Starts buying these items with {0} right away:</value>
   </data>
   <data name="KnightshopperFinishedBuying" xml:space="preserve">
     <value>Knightshopper finished buying.</value>
@@ -320,12 +223,6 @@ Still short {0:N0} → {1:N0} {2}</value>
   <data name="ContentDrop" xml:space="preserve">
     <value>Content drop</value>
   </data>
-  <data name="ChooseCrafterForToolArtisanList" xml:space="preserve">
-    <value>Choose a crafter on the tool&apos;s upgrade page to start its Artisan list.</value>
-  </data>
-  <data name="EachTierCountsCurrencyInBags" xml:space="preserve">
-    <value>Each tier counts all of this currency in your bags, so the same currency shows under every tier that uses it.</value>
-  </data>
   <data name="OnlyJobLucisToProviders" xml:space="preserve">
     <value>Only this job&apos;s Supra and Lucis materials are counted (and sent to Knightshopper / Gather &amp; Chill).
 </value>
@@ -333,9 +230,6 @@ Still short {0:N0} → {1:N0} {2}</value>
   <data name="OnlyJobLucisToKnightshopper" xml:space="preserve">
     <value>Only this job&apos;s Supra and Lucis materials are counted (and sent to Knightshopper).
 </value>
-  </data>
-  <data name="NeededItemsUnavailableInKnightshopper" xml:space="preserve">
-    <value>None of the items you still need can be bought through Knightshopper.</value>
   </data>
   <data name="RewardsInInventory" xml:space="preserve">
     <value>{0}/{1} in inventory</value>
@@ -373,7 +267,25 @@ Still short {0:N0} → {1:N0} {2}</value>
   <data name="ItemNumber" xml:space="preserve">
     <value>Item {0}</value>
   </data>
-  <data name="AllOfExpansion" xml:space="preserve">
-    <value>Everything in {0}</value>
+  <data name="CountShort" xml:space="preserve">
+    <value>{0} short</value>
+  </data>
+  <data name="BuyAll" xml:space="preserve">
+    <value>Buy all</value>
+  </data>
+  <data name="CraftAll" xml:space="preserve">
+    <value>Craft all</value>
+  </data>
+  <data name="GatherAll" xml:space="preserve">
+    <value>Gather all</value>
+  </data>
+  <data name="StagesLeft" xml:space="preserve">
+    <value>Stages left</value>
+  </data>
+  <data name="OpenStage" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="ToolCraftsFromStage" xml:space="preserve">
+    <value>Each crafter's tool items are made by "Do this step" on that crafter's stage.</value>
   </data>
 </root>

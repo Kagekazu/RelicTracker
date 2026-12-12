@@ -51,42 +51,6 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
-        internal static string AddCountToGatherAndChill {
-            get {
-                return ResourceManager.GetString("AddCountToGatherAndChill", resourceCulture);
-            }
-        }
-
-        internal static string AddedItemsToGatherChillList {
-            get {
-                return ResourceManager.GetString("AddedItemsToGatherChillList", resourceCulture);
-            }
-        }
-
-        internal static string AddedOneItemToGatherChillList {
-            get {
-                return ResourceManager.GetString("AddedOneItemToGatherChillList", resourceCulture);
-            }
-        }
-
-        internal static string AddsShortfallToGatherChillList {
-            get {
-                return ResourceManager.GetString("AddsShortfallToGatherChillList", resourceCulture);
-            }
-        }
-
-        internal static string AllOfExpansion {
-            get {
-                return ResourceManager.GetString("AllOfExpansion", resourceCulture);
-            }
-        }
-
-        internal static string AllRelicsInExpansion {
-            get {
-                return ResourceManager.GetString("AllRelicsInExpansion", resourceCulture);
-            }
-        }
-
         internal static string AlsoShowMaterialsYouAlreadyHaveEnoughOf {
             get {
                 return ResourceManager.GetString("AlsoShowMaterialsYouAlreadyHaveEnoughOf", resourceCulture);
@@ -96,12 +60,6 @@ namespace RelicTracker.Resources.Materials {
         internal static string ArtisanDidntStartTheList {
             get {
                 return ResourceManager.GetString("ArtisanDidntStartTheList", resourceCulture);
-            }
-        }
-
-        internal static string ArtisanIsAlreadyCrafting {
-            get {
-                return ResourceManager.GetString("ArtisanIsAlreadyCrafting", resourceCulture);
             }
         }
 
@@ -117,15 +75,15 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
-        internal static string BuyAndTrade {
+        internal static string BuyAll {
             get {
-                return ResourceManager.GetString("BuyAndTrade", resourceCulture);
+                return ResourceManager.GetString("BuyAll", resourceCulture);
             }
         }
 
-        internal static string BuyNow {
+        internal static string BuyAndTrade {
             get {
-                return ResourceManager.GetString("BuyNow", resourceCulture);
+                return ResourceManager.GetString("BuyAndTrade", resourceCulture);
             }
         }
 
@@ -144,12 +102,6 @@ namespace RelicTracker.Resources.Materials {
         internal static string CharacterChangedReopenPageAndSaveList {
             get {
                 return ResourceManager.GetString("CharacterChangedReopenPageAndSaveList", resourceCulture);
-            }
-        }
-
-        internal static string ChooseCrafterForToolArtisanList {
-            get {
-                return ResourceManager.GetString("ChooseCrafterForToolArtisanList", resourceCulture);
             }
         }
 
@@ -213,6 +165,12 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
+        internal static string CountShort {
+            get {
+                return ResourceManager.GetString("CountShort", resourceCulture);
+            }
+        }
+
         internal static string CoveredByQuestRewards {
             get {
                 return ResourceManager.GetString("CoveredByQuestRewards", resourceCulture);
@@ -225,27 +183,21 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
+        internal static string CraftAll {
+            get {
+                return ResourceManager.GetString("CraftAll", resourceCulture);
+            }
+        }
+
         internal static string Crafter {
             get {
                 return ResourceManager.GetString("Crafter", resourceCulture);
             }
         }
 
-        internal static string Crafters {
-            get {
-                return ResourceManager.GetString("Crafters", resourceCulture);
-            }
-        }
-
         internal static string CraftStepWithArtisan {
             get {
                 return ResourceManager.GetString("CraftStepWithArtisan", resourceCulture);
-            }
-        }
-
-        internal static string EachTierCountsCurrencyInBags {
-            get {
-                return ResourceManager.GetString("EachTierCountsCurrencyInBags", resourceCulture);
             }
         }
 
@@ -273,45 +225,15 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
-        internal static string Fisher {
-            get {
-                return ResourceManager.GetString("Fisher", resourceCulture);
-            }
-        }
-
         internal static string Gather {
             get {
                 return ResourceManager.GetString("Gather", resourceCulture);
             }
         }
 
-        internal static string GatherAndChillDidntAcceptTheItem {
+        internal static string GatherAll {
             get {
-                return ResourceManager.GetString("GatherAndChillDidntAcceptTheItem", resourceCulture);
-            }
-        }
-
-        internal static string GatherAndChillDidntAcceptTheList {
-            get {
-                return ResourceManager.GetString("GatherAndChillDidntAcceptTheList", resourceCulture);
-            }
-        }
-
-        internal static string GatherAndChillDidntStop {
-            get {
-                return ResourceManager.GetString("GatherAndChillDidntStop", resourceCulture);
-            }
-        }
-
-        internal static string GatherAndChillIsAlreadyGathering {
-            get {
-                return ResourceManager.GetString("GatherAndChillIsAlreadyGathering", resourceCulture);
-            }
-        }
-
-        internal static string GatherAndChillIsGathering {
-            get {
-                return ResourceManager.GetString("GatherAndChillIsGathering", resourceCulture);
+                return ResourceManager.GetString("GatherAll", resourceCulture);
             }
         }
 
@@ -324,24 +246,6 @@ namespace RelicTracker.Resources.Materials {
         internal static string Gatherer {
             get {
                 return ResourceManager.GetString("Gatherer", resourceCulture);
-            }
-        }
-
-        internal static string Gatherers {
-            get {
-                return ResourceManager.GetString("Gatherers", resourceCulture);
-            }
-        }
-
-        internal static string GatherNow {
-            get {
-                return ResourceManager.GetString("GatherNow", resourceCulture);
-            }
-        }
-
-        internal static string GathersWithoutChangingSavedList {
-            get {
-                return ResourceManager.GetString("GathersWithoutChangingSavedList", resourceCulture);
             }
         }
 
@@ -375,12 +279,6 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
-        internal static string Knightshopper {
-            get {
-                return ResourceManager.GetString("Knightshopper", resourceCulture);
-            }
-        }
-
         internal static string KnightshopperBuyingWithCurrency {
             get {
                 return ResourceManager.GetString("KnightshopperBuyingWithCurrency", resourceCulture);
@@ -396,12 +294,6 @@ namespace RelicTracker.Resources.Materials {
         internal static string KnightshopperFinishedBuying {
             get {
                 return ResourceManager.GetString("KnightshopperFinishedBuying", resourceCulture);
-            }
-        }
-
-        internal static string KnightshopperIsBusy {
-            get {
-                return ResourceManager.GetString("KnightshopperIsBusy", resourceCulture);
             }
         }
 
@@ -429,27 +321,9 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
-        internal static string Materials {
-            get {
-                return ResourceManager.GetString("Materials", resourceCulture);
-            }
-        }
-
-        internal static string MinerAndBotanist {
-            get {
-                return ResourceManager.GetString("MinerAndBotanist", resourceCulture);
-            }
-        }
-
         internal static string NeededForSteps {
             get {
                 return ResourceManager.GetString("NeededForSteps", resourceCulture);
-            }
-        }
-
-        internal static string NeededItemsUnavailableInKnightshopper {
-            get {
-                return ResourceManager.GetString("NeededItemsUnavailableInKnightshopper", resourceCulture);
             }
         }
 
@@ -480,12 +354,6 @@ namespace RelicTracker.Resources.Materials {
         internal static string NoMaterialsOrQuestsLeftToShow {
             get {
                 return ResourceManager.GetString("NoMaterialsOrQuestsLeftToShow", resourceCulture);
-            }
-        }
-
-        internal static string NothingShortHereHasAGatherAndChillRoute {
-            get {
-                return ResourceManager.GetString("NothingShortHereHasAGatherAndChillRoute", resourceCulture);
             }
         }
 
@@ -543,6 +411,12 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
+        internal static string OpenStage {
+            get {
+                return ResourceManager.GetString("OpenStage", resourceCulture);
+            }
+        }
+
         internal static string PrefarmedQuestRewards {
             get {
                 return ResourceManager.GetString("PrefarmedQuestRewards", resourceCulture);
@@ -561,33 +435,9 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
-        internal static string QuestDetails {
-            get {
-                return ResourceManager.GetString("QuestDetails", resourceCulture);
-            }
-        }
-
-        internal static string QuestsAndDuties {
-            get {
-                return ResourceManager.GetString("QuestsAndDuties", resourceCulture);
-            }
-        }
-
         internal static string Ready {
             get {
                 return ResourceManager.GetString("Ready", resourceCulture);
-            }
-        }
-
-        internal static string RelicTools {
-            get {
-                return ResourceManager.GetString("RelicTools", resourceCulture);
-            }
-        }
-
-        internal static string RelicWeapons {
-            get {
-                return ResourceManager.GetString("RelicWeapons", resourceCulture);
             }
         }
 
@@ -645,27 +495,9 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
-        internal static string StartsArtisanPremadeStepList {
+        internal static string StagesLeft {
             get {
-                return ResourceManager.GetString("StartsArtisanPremadeStepList", resourceCulture);
-            }
-        }
-
-        internal static string StartsBuyingItemsWithCurrency {
-            get {
-                return ResourceManager.GetString("StartsBuyingItemsWithCurrency", resourceCulture);
-            }
-        }
-
-        internal static string StopGathering {
-            get {
-                return ResourceManager.GetString("StopGathering", resourceCulture);
-            }
-        }
-
-        internal static string StoppingRelicTrackersGatheringJob {
-            get {
-                return ResourceManager.GetString("StoppingRelicTrackersGatheringJob", resourceCulture);
+                return ResourceManager.GetString("StagesLeft", resourceCulture);
             }
         }
 
@@ -675,15 +507,15 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
-        internal static string TotalCostInventoryCoveredByOwnedPieces {
+        internal static string ToolCraftsFromStage {
             get {
-                return ResourceManager.GetString("TotalCostInventoryCoveredByOwnedPieces", resourceCulture);
+                return ResourceManager.GetString("ToolCraftsFromStage", resourceCulture);
             }
         }
 
-        internal static string TotalNeededInInventory {
+        internal static string TotalCostInventoryCoveredByOwnedPieces {
             get {
-                return ResourceManager.GetString("TotalNeededInInventory", resourceCulture);
+                return ResourceManager.GetString("TotalCostInventoryCoveredByOwnedPieces", resourceCulture);
             }
         }
 
@@ -696,12 +528,6 @@ namespace RelicTracker.Resources.Materials {
         internal static string TradeVia {
             get {
                 return ResourceManager.GetString("TradeVia", resourceCulture);
-            }
-        }
-
-        internal static string VendorMatsAreNotIncludedBuyThoseFirst {
-            get {
-                return ResourceManager.GetString("VendorMatsAreNotIncludedBuyThoseFirst", resourceCulture);
             }
         }
     }

@@ -41,12 +41,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Materials" xml:space="preserve">
-    <value>素材</value>
-  </data>
-  <data name="AllRelicsInExpansion" xml:space="preserve">
-    <value>此資料片的所有遺物</value>
-  </data>
   <data name="FindAMaterial" xml:space="preserve">
     <value>搜尋素材</value>
   </data>
@@ -64,12 +58,6 @@
     <value>
 仍差 {0:N0} → {1:N0} {2}</value>
   </data>
-  <data name="RelicTools" xml:space="preserve">
-    <value>遺物工具</value>
-  </data>
-  <data name="RelicWeapons" xml:space="preserve">
-    <value>遺物武器</value>
-  </data>
   <data name="NoMaterialsOrQuestsLeftToShow" xml:space="preserve">
     <value>沒有剩餘的素材或任務。</value>
   </data>
@@ -85,26 +73,11 @@
   <data name="GatherAndFish" xml:space="preserve">
     <value>採集與釣魚</value>
   </data>
-  <data name="QuestsAndDuties" xml:space="preserve">
-    <value>任務與副本</value>
-  </data>
   <data name="ActivityJobsLeft" xml:space="preserve">
     <value>{0} · 還剩 {1}</value>
   </data>
-  <data name="QuestDetails" xml:space="preserve">
-    <value>任務詳情</value>
-  </data>
   <data name="OneTimeUnlocks" xml:space="preserve">
     <value>一次性解鎖</value>
-  </data>
-  <data name="Crafters" xml:space="preserve">
-    <value>能工巧匠</value>
-  </data>
-  <data name="MinerAndBotanist" xml:space="preserve">
-    <value>採礦工與園藝工</value>
-  </data>
-  <data name="Fisher" xml:space="preserve">
-    <value>捕魚人</value>
   </data>
   <data name="CompleteEachUnlockOnceToUpgradeAllJobs" xml:space="preserve">
     <value>每項解鎖只需完成一次，即可強化所有職業。</value>
@@ -129,9 +102,6 @@
   </data>
   <data name="CountLeft" xml:space="preserve">
     <value>還差 {0:N0}</value>
-  </data>
-  <data name="TotalNeededInInventory" xml:space="preserve">
-    <value>總共需要 {0:N0} · 物品欄中 {1:N0}</value>
   </data>
   <data name="InventoryCouldNotBeMatchedForThisItem" xml:space="preserve">
     <value>無法比對此物品的物品欄數量。</value>
@@ -172,58 +142,6 @@
   <data name="ArtisanDidntStartTheList" xml:space="preserve">
     <value>Artisan 未能開始清單。</value>
   </data>
-  <data name="ArtisanIsAlreadyCrafting" xml:space="preserve">
-    <value>Artisan 正在製作物品。</value>
-  </data>
-  <data name="StartsArtisanPremadeStepList" xml:space="preserve">
-    <value>啟動 Artisan 預設的{0}清單：一把武器的份量，含前置製作。
-</value>
-  </data>
-  <data name="VendorMatsAreNotIncludedBuyThoseFirst" xml:space="preserve">
-    <value>不含商店素材，請先購買。</value>
-  </data>
-  <data name="AddCountToGatherAndChill" xml:space="preserve">
-    <value>將 {0} 加入 Gather &amp; Chill</value>
-  </data>
-  <data name="AddedOneItemToGatherChillList" xml:space="preserve">
-    <value>已將 {0} 項物品加入 Gather &amp; Chill 的採集清單。</value>
-  </data>
-  <data name="AddedItemsToGatherChillList" xml:space="preserve">
-    <value>已將 {0} 項物品加入 Gather &amp; Chill 的採集清單。</value>
-  </data>
-  <data name="GatherAndChillDidntAcceptTheList" xml:space="preserve">
-    <value>Gather &amp; Chill 未接受清單。</value>
-  </data>
-  <data name="AddsShortfallToGatherChillList" xml:space="preserve">
-    <value>將仍不足的數量加入 Gather &amp; Chill 的採集清單（已在清單中的物品保留較大的數量）：</value>
-  </data>
-  <data name="NothingShortHereHasAGatherAndChillRoute" xml:space="preserve">
-    <value>此處不足的物品都沒有 Gather &amp; Chill 路線。</value>
-  </data>
-  <data name="StopGathering" xml:space="preserve">
-    <value>停止採集</value>
-  </data>
-  <data name="StoppingRelicTrackersGatheringJob" xml:space="preserve">
-    <value>正在停止 Reliquary 的採集工作。</value>
-  </data>
-  <data name="GatherAndChillDidntStop" xml:space="preserve">
-    <value>Gather &amp; Chill 未能停止。</value>
-  </data>
-  <data name="GatherNow" xml:space="preserve">
-    <value>立即採集</value>
-  </data>
-  <data name="GatherAndChillIsGathering" xml:space="preserve">
-    <value>Gather &amp; Chill 正在採集{0}。</value>
-  </data>
-  <data name="GatherAndChillDidntAcceptTheItem" xml:space="preserve">
-    <value>Gather &amp; Chill 未接受此物品。</value>
-  </data>
-  <data name="GatherAndChillIsAlreadyGathering" xml:space="preserve">
-    <value>Gather &amp; Chill 正在採集。</value>
-  </data>
-  <data name="GathersWithoutChangingSavedList" xml:space="preserve">
-    <value>採集{0}，不變更你已儲存的採集清單。</value>
-  </data>
   <data name="FirstLucisTool" xml:space="preserve">
     <value>第一件 Lucis 工具</value>
   </data>
@@ -235,15 +153,6 @@
   </data>
   <data name="Gatherer" xml:space="preserve">
     <value>大地使者</value>
-  </data>
-  <data name="Gatherers" xml:space="preserve">
-    <value>大地使者</value>
-  </data>
-  <data name="Knightshopper" xml:space="preserve">
-    <value>Knightshopper</value>
-  </data>
-  <data name="BuyNow" xml:space="preserve">
-    <value>立即購買</value>
   </data>
   <data name="SavingWasInterruptedTryAgain" xml:space="preserve">
     <value>儲存中斷。請再試一次。</value>
@@ -259,12 +168,6 @@
   </data>
   <data name="SavingAgainReplacesListNothingPurchased" xml:space="preserve">
     <value>再次儲存會取代該購物清單，不會購買任何物品。</value>
-  </data>
-  <data name="KnightshopperIsBusy" xml:space="preserve">
-    <value>Knightshopper 正在忙碌中。</value>
-  </data>
-  <data name="StartsBuyingItemsWithCurrency" xml:space="preserve">
-    <value>立即使用{0}開始購買以下物品：</value>
   </data>
   <data name="KnightshopperFinishedBuying" xml:space="preserve">
     <value>Knightshopper 已完成購買。</value>
@@ -320,12 +223,6 @@
   <data name="ContentDrop" xml:space="preserve">
     <value>副本掉落</value>
   </data>
-  <data name="ChooseCrafterForToolArtisanList" xml:space="preserve">
-    <value>請在工具的強化頁面選擇一個製作職業，以啟動其 Artisan 清單。</value>
-  </data>
-  <data name="EachTierCountsCurrencyInBags" xml:space="preserve">
-    <value>每個階段都會計算你背包中所有此貨幣，因此同一貨幣會顯示在每個使用它的階段下。</value>
-  </data>
   <data name="OnlyJobLucisToProviders" xml:space="preserve">
     <value>僅計算此職業的 Supra 與 Lucis 素材（並傳送至 Knightshopper / Gather &amp; Chill）。
 </value>
@@ -333,9 +230,6 @@
   <data name="OnlyJobLucisToKnightshopper" xml:space="preserve">
     <value>僅計算此職業的 Supra 與 Lucis 素材（並傳送至 Knightshopper）。
 </value>
-  </data>
-  <data name="NeededItemsUnavailableInKnightshopper" xml:space="preserve">
-    <value>你仍需要的物品都無法透過 Knightshopper 購買。</value>
   </data>
   <data name="RewardsInInventory" xml:space="preserve">
     <value>物品欄中 {0}/{1}</value>
@@ -373,7 +267,25 @@
   <data name="ItemNumber" xml:space="preserve">
     <value>物品 {0}</value>
   </data>
-  <data name="AllOfExpansion" xml:space="preserve">
-    <value>{0}中的全部</value>
+  <data name="CountShort" xml:space="preserve">
+    <value>缺 {0} 種</value>
+  </data>
+  <data name="BuyAll" xml:space="preserve">
+    <value>全部購買</value>
+  </data>
+  <data name="CraftAll" xml:space="preserve">
+    <value>全部製作</value>
+  </data>
+  <data name="GatherAll" xml:space="preserve">
+    <value>全部採集</value>
+  </data>
+  <data name="StagesLeft" xml:space="preserve">
+    <value>剩餘階段</value>
+  </data>
+  <data name="OpenStage" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="ToolCraftsFromStage" xml:space="preserve">
+    <value>每個能工巧匠職業的工具物品，由該職業階段中的「執行此步驟」製作。</value>
   </data>
 </root>

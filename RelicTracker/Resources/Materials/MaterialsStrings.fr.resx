@@ -41,12 +41,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-    <data name="Materials" xml:space="preserve">
-    <value>Matériaux</value>
-  </data>
-  <data name="AllRelicsInExpansion" xml:space="preserve">
-    <value>Toutes les reliques de l'extension</value>
-  </data>
   <data name="FindAMaterial" xml:space="preserve">
     <value>Rechercher un matériau</value>
   </data>
@@ -64,12 +58,6 @@ Besoin de {2:N0} → {3:N0} {4}</value>
     <value>
 Il manque encore {0:N0} → {1:N0} {2}</value>
   </data>
-  <data name="RelicTools" xml:space="preserve">
-    <value>Outils reliques</value>
-  </data>
-  <data name="RelicWeapons" xml:space="preserve">
-    <value>Armes reliques</value>
-  </data>
   <data name="NoMaterialsOrQuestsLeftToShow" xml:space="preserve">
     <value>Plus aucun matériau ni quête à afficher.</value>
   </data>
@@ -85,26 +73,11 @@ Il manque encore {0:N0} → {1:N0} {2}</value>
   <data name="GatherAndFish" xml:space="preserve">
     <value>Récolte et pêche</value>
   </data>
-  <data name="QuestsAndDuties" xml:space="preserve">
-    <value>Quêtes et missions</value>
-  </data>
   <data name="ActivityJobsLeft" xml:space="preserve">
     <value>{0} · {1} restants</value>
   </data>
-  <data name="QuestDetails" xml:space="preserve">
-    <value>Détails de la quête</value>
-  </data>
   <data name="OneTimeUnlocks" xml:space="preserve">
     <value>Déblocages uniques</value>
-  </data>
-  <data name="Crafters" xml:space="preserve">
-    <value>Artisans</value>
-  </data>
-  <data name="MinerAndBotanist" xml:space="preserve">
-    <value>Mineur et botaniste</value>
-  </data>
-  <data name="Fisher" xml:space="preserve">
-    <value>Pêcheur</value>
   </data>
   <data name="CompleteEachUnlockOnceToUpgradeAllJobs" xml:space="preserve">
     <value>Effectuez chaque déblocage une seule fois pour améliorer tous les jobs.</value>
@@ -129,9 +102,6 @@ Il manque encore {0:N0} → {1:N0} {2}</value>
   </data>
   <data name="CountLeft" xml:space="preserve">
     <value>{0:N0} restants</value>
-  </data>
-  <data name="TotalNeededInInventory" xml:space="preserve">
-    <value>Total requis {0:N0} · Dans l'inventaire {1:N0}</value>
   </data>
   <data name="InventoryCouldNotBeMatchedForThisItem" xml:space="preserve">
     <value>Impossible de retrouver cet objet dans l'inventaire.</value>
@@ -172,58 +142,6 @@ Il manque encore {0:N0} → {1:N0} {2}</value>
   <data name="ArtisanDidntStartTheList" xml:space="preserve">
     <value>Artisan n'a pas lancé la liste.</value>
   </data>
-  <data name="ArtisanIsAlreadyCrafting" xml:space="preserve">
-    <value>Artisan est déjà en train de fabriquer.</value>
-  </data>
-  <data name="StartsArtisanPremadeStepList" xml:space="preserve">
-    <value>Lance la liste Artisan prédéfinie {0} - de quoi faire une arme, fabrications intermédiaires comprises.
-</value>
-  </data>
-  <data name="VendorMatsAreNotIncludedBuyThoseFirst" xml:space="preserve">
-    <value>Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord.</value>
-  </data>
-  <data name="AddCountToGatherAndChill" xml:space="preserve">
-    <value>Ajouter {0} à Gather &amp; Chill</value>
-  </data>
-  <data name="AddedOneItemToGatherChillList" xml:space="preserve">
-    <value>{0} objet ajouté à la liste de récolte de Gather &amp; Chill.</value>
-  </data>
-  <data name="AddedItemsToGatherChillList" xml:space="preserve">
-    <value>{0} objets ajoutés à la liste de récolte de Gather &amp; Chill.</value>
-  </data>
-  <data name="GatherAndChillDidntAcceptTheList" xml:space="preserve">
-    <value>Gather &amp; Chill n'a pas accepté la liste.</value>
-  </data>
-  <data name="AddsShortfallToGatherChillList" xml:space="preserve">
-    <value>Ajoute ce qui manque encore à la liste de récolte de Gather &amp; Chill (les objets déjà listés gardent la plus grande quantité) :</value>
-  </data>
-  <data name="NothingShortHereHasAGatherAndChillRoute" xml:space="preserve">
-    <value>Aucun objet manquant ici n'a d'itinéraire Gather &amp; Chill.</value>
-  </data>
-  <data name="StopGathering" xml:space="preserve">
-    <value>Arrêter la récolte</value>
-  </data>
-  <data name="StoppingRelicTrackersGatheringJob" xml:space="preserve">
-    <value>Arrêt de la tâche de récolte de Reliquary.</value>
-  </data>
-  <data name="GatherAndChillDidntStop" xml:space="preserve">
-    <value>Gather &amp; Chill ne s'est pas arrêté.</value>
-  </data>
-  <data name="GatherNow" xml:space="preserve">
-    <value>Récolter maintenant</value>
-  </data>
-  <data name="GatherAndChillIsGathering" xml:space="preserve">
-    <value>Gather &amp; Chill récolte {0}.</value>
-  </data>
-  <data name="GatherAndChillDidntAcceptTheItem" xml:space="preserve">
-    <value>Gather &amp; Chill n'a pas accepté l'objet.</value>
-  </data>
-  <data name="GatherAndChillIsAlreadyGathering" xml:space="preserve">
-    <value>Gather &amp; Chill est déjà en train de récolter.</value>
-  </data>
-  <data name="GathersWithoutChangingSavedList" xml:space="preserve">
-    <value>Récolte {0} sans modifier votre liste de récolte enregistrée.</value>
-  </data>
   <data name="FirstLucisTool" xml:space="preserve">
     <value>Premier outil lucis</value>
   </data>
@@ -235,15 +153,6 @@ Il manque encore {0:N0} → {1:N0} {2}</value>
   </data>
   <data name="Gatherer" xml:space="preserve">
     <value>Récolteur</value>
-  </data>
-  <data name="Gatherers" xml:space="preserve">
-    <value>Récolteurs</value>
-  </data>
-  <data name="Knightshopper" xml:space="preserve">
-    <value>Knightshopper</value>
-  </data>
-  <data name="BuyNow" xml:space="preserve">
-    <value>Acheter maintenant</value>
   </data>
   <data name="SavingWasInterruptedTryAgain" xml:space="preserve">
     <value>L'enregistrement a été interrompu. Réessayez.</value>
@@ -259,12 +168,6 @@ Il manque encore {0:N0} → {1:N0} {2}</value>
   </data>
   <data name="SavingAgainReplacesListNothingPurchased" xml:space="preserve">
     <value>Un nouvel enregistrement remplace cette liste d'achats. Rien n'est acheté.</value>
-  </data>
-  <data name="KnightshopperIsBusy" xml:space="preserve">
-    <value>Knightshopper est occupé.</value>
-  </data>
-  <data name="StartsBuyingItemsWithCurrency" xml:space="preserve">
-    <value>Commence tout de suite à acheter ces objets avec {0} :</value>
   </data>
   <data name="KnightshopperFinishedBuying" xml:space="preserve">
     <value>Knightshopper a terminé ses achats.</value>
@@ -320,12 +223,6 @@ Il manque encore {0:N0} → {1:N0} {2}</value>
   <data name="ContentDrop" xml:space="preserve">
     <value>Butin de contenu</value>
   </data>
-  <data name="ChooseCrafterForToolArtisanList" xml:space="preserve">
-    <value>Choisissez un artisan sur la page d'amélioration de l'outil pour lancer sa liste Artisan.</value>
-  </data>
-  <data name="EachTierCountsCurrencyInBags" xml:space="preserve">
-    <value>Chaque niveau compte toute cette monnaie dans vos sacs : une même monnaie apparaît donc sous chaque niveau qui l'utilise.</value>
-  </data>
   <data name="OnlyJobLucisToProviders" xml:space="preserve">
     <value>Seuls les matériaux supra et lucis de ce job sont comptés (et envoyés à Knightshopper / Gather &amp; Chill).
 </value>
@@ -333,9 +230,6 @@ Il manque encore {0:N0} → {1:N0} {2}</value>
   <data name="OnlyJobLucisToKnightshopper" xml:space="preserve">
     <value>Seuls les matériaux supra et lucis de ce job sont comptés (et envoyés à Knightshopper).
 </value>
-  </data>
-  <data name="NeededItemsUnavailableInKnightshopper" xml:space="preserve">
-    <value>Aucun des objets qu'il vous manque ne peut être acheté via Knightshopper.</value>
   </data>
   <data name="RewardsInInventory" xml:space="preserve">
     <value>{0}/{1} dans l'inventaire</value>
@@ -373,7 +267,25 @@ Il manque encore {0:N0} → {1:N0} {2}</value>
   <data name="ItemNumber" xml:space="preserve">
     <value>Objet {0}</value>
   </data>
-  <data name="AllOfExpansion" xml:space="preserve">
-    <value>Tout {0}</value>
+  <data name="CountShort" xml:space="preserve">
+    <value>{0} manquants</value>
+  </data>
+  <data name="BuyAll" xml:space="preserve">
+    <value>Tout acheter</value>
+  </data>
+  <data name="CraftAll" xml:space="preserve">
+    <value>Tout fabriquer</value>
+  </data>
+  <data name="GatherAll" xml:space="preserve">
+    <value>Tout récolter</value>
+  </data>
+  <data name="StagesLeft" xml:space="preserve">
+    <value>Stades restants</value>
+  </data>
+  <data name="OpenStage" xml:space="preserve">
+    <value>Ouvrir</value>
+  </data>
+  <data name="ToolCraftsFromStage" xml:space="preserve">
+    <value>Les objets d'outil de chaque artisan sont fabriqués par « Faire cette étape » sur le stade de cet artisan.</value>
   </data>
 </root>

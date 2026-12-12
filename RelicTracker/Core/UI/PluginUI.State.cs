@@ -92,9 +92,9 @@ public sealed partial class PluginUI
             materialFilter = target.Search ?? string.Empty;
         }
 
-        config.TrackerLineFilter = target.Tab == RelicTrackerDestinationTab.Relic
-            ? target.CollectType ?? string.Empty
-            : string.Empty;
+        config.TrackerLineFilter = target.CollectType
+            ?? catalog.LinesFor(target.ExpansionId).Select(line => line.CollectType).FirstOrDefault()
+            ?? string.Empty;
 
         page = target.Tab switch
         {
@@ -148,12 +148,9 @@ public sealed partial class PluginUI
                 Func<uint, uint> ownedLookup = CreateOwnedLookup();
                 inventoryDone = RelicStatusService.BuildStepDoneKeys(catalog, ownedLookup);
                 inventoryArmorDone = RelicStatusService.BuildArmorPieceDoneKeys(catalog, ownedLookup);
-                if (!WksCosmicTools.IsResearchLoaded)
-                {
-                    // Research stages only go up; keep the credit saved while Cosmic Exploration data isn't loaded.
-                    inventoryDone.UnionWith(progress.InventoryStepDone.Where(key =>
-                        key.StartsWith(WksCosmicTools.CollectType + "|", StringComparison.Ordinal)));
-                }
+                // The armoire, retainers and Cosmic research load late; a stage seen done once stays done.
+                inventoryDone.UnionWith(progress.InventoryStepDone);
+                inventoryArmorDone.UnionWith(progress.InventoryArmorPieceDone);
 
                 config.SaveInventorySnapshot(inventoryDone, inventoryArmorDone);
             }

@@ -25,7 +25,7 @@ public sealed record RelicItemTarget(
     int ArmorPiece = -1)
 {
     public string MenuLabel => Tab == RelicTrackerDestinationTab.Tracker
-        ? Loc.Format(SharedStrings.OpenMaterialsX, GameText.Expansion(ExpansionId))
+        ? Loc.Format(SharedStrings.OpenMaterialsX, CollectType is null ? GameText.Expansion(ExpansionId) : GameText.Name(CollectType))
         : Loc.Format(SharedStrings.OpenRelicX, GameText.Name(CollectType));
 }
 
@@ -35,8 +35,8 @@ public sealed class RelicItemNavigationIndex
 
     public RelicItemNavigationIndex(RelicDataService data, RelicCatalog catalog)
     {
-        IndexMaterials(data);
-        IndexArmorCurrency(data);
+        IndexMaterials(data, catalog);
+        IndexArmorCurrency(data, catalog);
         IndexArmorPieces(catalog);
         IndexRelics(catalog);
         Svc.Log.Information("[RelicTracker] Indexed {Count} relic-related item IDs for context menu.", byItemId.Count);
@@ -61,7 +61,7 @@ public sealed class RelicItemNavigationIndex
     private bool TryGet(uint itemId, out RelicItemTarget target) =>
         byItemId.TryGetValue(itemId, out target!);
 
-    private void IndexMaterials(RelicDataService data)
+    private void IndexMaterials(RelicDataService data, RelicCatalog catalog)
     {
         foreach ((string expansionId, ExpansionSheet sheet) in data.Expansions)
         {
@@ -74,9 +74,11 @@ public sealed class RelicItemNavigationIndex
                 }
 
                 var material = row.Material?.Trim();
+                var step = row.Step?.Trim();
                 var target = new RelicItemTarget(
                     RelicTrackerDestinationTab.Tracker,
                     expansionId,
+                    CollectType: catalog.LinesFor(expansionId).FirstOrDefault(line => line.Steps.Contains(step ?? string.Empty, StringComparer.OrdinalIgnoreCase))?.CollectType,
                     Search: material);
                 foreach (uint itemId in row.MaterialIds)
                 {
@@ -89,7 +91,7 @@ public sealed class RelicItemNavigationIndex
         }
     }
 
-    private void IndexArmorCurrency(RelicDataService data)
+    private void IndexArmorCurrency(RelicDataService data, RelicCatalog catalog)
     {
         foreach ((string expansionId, List<ArmorCostRow> costs) in data.ArmorCosts)
         {
@@ -98,6 +100,7 @@ public sealed class RelicItemNavigationIndex
                 Add(cost.CurrencyId, new RelicItemTarget(
                     RelicTrackerDestinationTab.Tracker,
                     expansionId,
+                    CollectType: catalog.ArmorLinesFor(expansionId).FirstOrDefault()?.LineName,
                     Search: cost.Currency));
             }
         }

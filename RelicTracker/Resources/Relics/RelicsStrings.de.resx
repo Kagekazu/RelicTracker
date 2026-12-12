@@ -62,9 +62,6 @@
   <data name="GetMaterials" xml:space="preserve">
     <value>Materialien besorgen</value>
   </data>
-  <data name="MaterialsReady" xml:space="preserve">
-    <value>Materialien bereit</value>
-  </data>
   <data name="TurnIn" xml:space="preserve">
     <value>Abgeben</value>
   </data>
@@ -269,10 +266,6 @@
   <data name="DoThisStep" xml:space="preserve">
     <value>Diesen Schritt erledigen</value>
   </data>
-  <data name="DoThisStepTooltip" xml:space="preserve">
-    <value>Kauft, sammelt, angelt und stellt her, was dieser Schritt noch braucht, nacheinander über deine Hilfs-Plugins.
-Danach läuft es zum NPC, tauscht gegen die Verbesserung ein und listet auf, was es nicht für dich erledigen kann.</value>
-  </data>
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>Ein anderer Schritt läuft bereits. Beende ihn zuerst.</value>
   </data>
@@ -326,10 +319,6 @@ Danach läuft es zum NPC, tauscht gegen die Verbesserung ein und listet auf, was
   </data>
   <data name="RunnerQuestNotUnlocked" xml:space="preserve">
     <value>Der Auftrag „{0}“ kann noch nicht angenommen werden</value>
-  </data>
-  <data name="DoThisStepQuestTooltip" xml:space="preserve">
-    <value>Erledigt über Questionable alle früheren Aufträge, die diese Verbesserung braucht, kauft über deine Hilfs-Plugins, was noch fehlt, und gibt es dann ab.
-Listet auf, was es nicht für dich erledigen kann.</value>
   </data>
   <data name="RunnerFinishMainScenario" xml:space="preserve">
     <value>Schließe zuerst das Hauptszenario bis „{0}“ ab</value>
@@ -554,15 +543,6 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="StageNotAutomated" xml:space="preserve">
     <value>Reliquary kann diese Stufe nicht für dich erledigen. Folge den Schritten unten.</value>
   </data>
-  <data name="StageMaterialsMissing" xml:space="preserve">
-    <value>Fehlende Materialien: {0}</value>
-  </data>
-  <data name="StageLeftForYou" xml:space="preserve">
-    <value>Bleibt für dich</value>
-  </data>
-  <data name="StageNothingLeft" xml:space="preserve">
-    <value>Nichts. Reliquary kann alles erledigen.</value>
-  </data>
   <data name="SetUpHelper" xml:space="preserve">
     <value>{0} einrichten</value>
   </data>
@@ -616,5 +596,14 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   </data>
   <data name="RunnerLevelClass" xml:space="preserve">
     <value>Bring {0} auf Stufe {1}: Der Klassenauftrag, der dieses Werkzeug gibt, setzt sie voraus</value>
+  </data>
+  <data name="StageWaitsForYou" xml:space="preserve">
+    <value>Erledigt alles andere und wartet vor der Abgabe auf diese Dinge.</value>
+  </data>
+  <data name="StageDoesTheRest" xml:space="preserve">
+    <value>Erledigt alles andere für diese Stufe.</value>
+  </data>
+  <data name="StageDoesItAll" xml:space="preserve">
+    <value>Erledigt diese ganze Stufe für dich.</value>
   </data>
 </root>
