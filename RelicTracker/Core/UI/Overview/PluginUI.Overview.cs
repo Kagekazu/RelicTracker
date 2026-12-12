@@ -3,19 +3,15 @@ using Lumina.Excel.Sheets;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Overview;
-using RelicTracker.Resources.Ultimates;
 using System.Numerics;
 
 namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    private const string UltimatesEntry = "Ultimate weapons";
-
     private string collectionSearch = string.Empty;
     private readonly Dictionary<string, string?> listStates = [];
     private (RelicOwnership? Ownership, string? Job) listStatesFor;
-    private (RelicOwnership? Ownership, int Owned) ultimatesOwned;
     private bool restoreCollectionScroll;
 
     private void DrawRelicsTab()
@@ -94,40 +90,7 @@ public sealed partial class PluginUI
             }
         }
 
-        var ultimates = catalog.UltimateLines;
-        bool Shown(string label) => query.Length == 0 || label.Contains(query, StringComparison.OrdinalIgnoreCase);
-        var showUltimates = ultimates.Count > 0 && Shown(UltimatesStrings.UltimateWeapons);
-        var showWeaponsGrid = Shown(OverviewStrings.WeaponsOverview);
-        var showToolsGrid = Shown(OverviewStrings.ToolsOverview);
-        if (showUltimates || showWeaponsGrid || showToolsGrid)
-        {
-            DrawGroupHeader(OverviewStrings.OtherGroup);
-        }
-
-        if (showWeaponsGrid)
-        {
-            DrawOverviewEntry(WeaponsOverviewEntry, OverviewStrings.WeaponsOverview, statuses.Where(status => !ExpansionNames.IsTools(status.Line.Expansion)).ToArray());
-        }
-
-        if (showToolsGrid)
-        {
-            DrawOverviewEntry(ToolsOverviewEntry, OverviewStrings.ToolsOverview, statuses.Where(status => ExpansionNames.IsTools(status.Line.Expansion)).ToArray());
-        }
-
-        if (showUltimates)
-        {
-            if (!ReferenceEquals(ultimatesOwned.Ownership, ownership))
-            {
-                ultimatesOwned = (ownership, ultimates.Sum(line => Enumerable.Range(0, line.Jobs).Count(slot => ownership.IsStepDone(line, slot, 0))));
-            }
-
-            var owned = ultimatesOwned.Owned;
-            var total = ultimates.Sum(line => line.Jobs);
-            DrawCollectionEntry(string.Empty, UltimatesEntry, OverviewStrings.OtherGroup, ultimates[0].RelicIds.FirstOrDefault(id => id != 0),
-                owned, total, total > 0 ? (float)owned / total : 0, null, UltimatesStrings.UltimateWeapons, () => SelectEntry(UltimatesEntry));
-        }
-
-        if (weapons.Length + tools.Length + armors.Length == 0 && !showUltimates && !showWeaponsGrid && !showToolsGrid)
+        if (weapons.Length + tools.Length + armors.Length == 0)
         {
             ImGui.TextUnformatted(OverviewStrings.NoRelicsMatchYourSearch);
             if (ImGui.Button(OverviewStrings.ClearSearch + "##clear_search"))
@@ -135,20 +98,6 @@ public sealed partial class PluginUI
                 collectionSearch = string.Empty;
             }
         }
-    }
-
-    private void SelectEntry(string entry)
-    {
-        config.DetailCollectType = entry;
-        config.OnSettingChanged();
-    }
-
-    private void DrawOverviewEntry(string entry, string label, IReadOnlyList<RelicLineStatus> lines)
-    {
-        var done = lines.Sum(status => status.StepsDone);
-        var total = lines.Sum(status => status.StepsTotal);
-        DrawCollectionEntry(string.Empty, entry, OverviewStrings.OtherGroup, lines.Count > 0 ? lines[0].Line.RelicIds.FirstOrDefault(id => id != 0) : 0,
-            done, total, total > 0 ? (float)done / total : 0, null, label, () => SelectEntry(entry));
     }
 
     private static void DrawGroupHeader(string title)
@@ -211,12 +160,12 @@ public sealed partial class PluginUI
         Matches(GameText.Expansion(expansion), query) || Matches(ExpansionNames.LongName(expansion), query) || Matches(expansion, query);
 
     private void DrawCollectionEntry(
-        string expansion, string name, string kind, uint itemId, int done, int total, float progress, string? sub, string? label = null, System.Action? open = null)
+        string expansion, string name, string kind, uint itemId, int done, int total, float progress, string? sub)
     {
         using var id = ImRaii.PushId($"{expansion}/{name}/{kind}");
         var lineHeight = ImGui.GetTextLineHeight();
         var height = sub is null ? ImGui.GetFrameHeight() : lineHeight * 2 + ImGui.GetStyle().ItemSpacing.Y;
-        var selected = config.DetailCollectType == name && (open is not null || config.DetailExpansionId == expansion);
+        var selected = config.DetailCollectType == name && config.DetailExpansionId == expansion;
         var finished = done == total && total > 0;
         var count = finished ? $"{done}/{total} ✓" : $"{done}/{total}";
         var icon = ImGui.GetFrameHeight();
@@ -224,14 +173,7 @@ public sealed partial class PluginUI
         var right = start.X + ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize(count).X;
         if (ImGui.Selectable("##Open", selected, ImGuiSelectableFlags.None, new Vector2(0, height)))
         {
-            if (open is not null)
-            {
-                open();
-            }
-            else
-            {
-                OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, expansion, name));
-            }
+            OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, expansion, name));
         }
 
         if (ImGui.IsItemHovered())
@@ -244,7 +186,7 @@ public sealed partial class PluginUI
         ImGui.SetCursorPos(start);
         DrawSeriesIcon(itemId, icon);
         ImGui.SetCursorPos(new Vector2(start.X + icon + ImGui.GetStyle().ItemSpacing.X, textTop));
-        ImGui.TextUnformatted(label ?? GameText.Name(name));
+        ImGui.TextUnformatted(GameText.Name(name));
         if (sub is not null)
         {
             ImGui.SetCursorPosX(start.X + icon + ImGui.GetStyle().ItemSpacing.X);

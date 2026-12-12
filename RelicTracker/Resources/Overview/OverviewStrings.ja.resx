@@ -80,8 +80,8 @@
   <data name="Armor" xml:space="preserve">
     <value>防具</value>
   </data>
-  <data name="OtherGroup" xml:space="preserve">
-    <value>その他</value>
+  <data name="OverviewTab" xml:space="preserve">
+    <value>一覧</value>
   </data>
   <data name="WelcomeTitle" xml:space="preserve">
     <value>Reliquaryへようこそ</value>
@@ -121,12 +121,6 @@
   </data>
   <data name="ListFurthestAt" xml:space="preserve">
     <value>最も進んでいる: {0}（{1}）</value>
-  </data>
-  <data name="WeaponsOverview" xml:space="preserve">
-    <value>武器の一覧</value>
-  </data>
-  <data name="ToolsOverview" xml:space="preserve">
-    <value>道具の一覧</value>
   </data>
   <data name="OverviewGridHint" xml:space="preserve">
     <value>明るいアイコンは完了済みです。クリックすると、そのジョブと段階でレリックを開きます。</value>

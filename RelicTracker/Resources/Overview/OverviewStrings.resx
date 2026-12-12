@@ -79,8 +79,8 @@
   <data name="Armor" xml:space="preserve">
     <value>Armor</value>
   </data>
-  <data name="OtherGroup" xml:space="preserve">
-    <value>Other</value>
+  <data name="OverviewTab" xml:space="preserve">
+    <value>Overview</value>
   </data>
   <data name="WelcomeTitle" xml:space="preserve">
     <value>Welcome to Reliquary</value>
@@ -120,12 +120,6 @@
   </data>
   <data name="ListFurthestAt" xml:space="preserve">
     <value>Furthest: {0} at {1}</value>
-  </data>
-  <data name="WeaponsOverview" xml:space="preserve">
-    <value>Weapons overview</value>
-  </data>
-  <data name="ToolsOverview" xml:space="preserve">
-    <value>Tools overview</value>
   </data>
   <data name="OverviewGridHint" xml:space="preserve">
     <value>Bright icons are done. Click one to open that relic at that job and stage.</value>

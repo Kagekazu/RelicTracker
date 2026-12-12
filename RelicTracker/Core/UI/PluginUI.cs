@@ -2,6 +2,7 @@ using Dalamud.Interface;
 using Dalamud.Interface.Windowing;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
+using RelicTracker.Resources.Overview;
 using RelicTracker.Resources.Setup;
 using RelicTracker.Resources.Shared;
 using System.Numerics;
@@ -29,7 +30,7 @@ public sealed partial class PluginUI : Window
     private readonly FfxivCollectService ffxivCollect;
 
     private bool trackerTabVisible;
-    private enum Page { Collection, Upgrade, Materials, Helpers, Setup }
+    private enum Page { Collection, Upgrade, Overview, Materials, Helpers, Setup }
     private Page page;
     private Page pageBeforeSetup;
     private Page? drawnTab;
@@ -97,6 +98,9 @@ public sealed partial class PluginUI : Window
             case Page.Upgrade:
                 DrawRelicsTab();
                 break;
+            case Page.Overview:
+                DrawOverviewTab();
+                break;
             case Page.Helpers:
                 DrawHelpersTab();
                 break;
@@ -128,6 +132,7 @@ public sealed partial class PluginUI : Window
         }
 
         DrawTab(SharedStrings.CollectionTab + "###tab_relics", Page.Collection, group, forced);
+        DrawTab(OverviewStrings.OverviewTab + "###tab_overview", Page.Overview, group, forced);
         DrawTab(SharedStrings.Materials + "###tab_materials", Page.Materials, group, forced);
         DrawTab((setUp > 0 ? Loc.Format(SharedStrings.HelpersToSetUp, setUp) : SetupStrings.HelpersTab) + "###tab_helpers", Page.Helpers, group, forced);
         if (stepRunner.Key is not null && !RunnerWindow.IsOpen

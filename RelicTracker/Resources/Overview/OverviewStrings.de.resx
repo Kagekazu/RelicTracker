@@ -51,8 +51,8 @@
   <data name="Armor" xml:space="preserve">
     <value>Rüstung</value>
   </data>
-  <data name="OtherGroup" xml:space="preserve">
-    <value>Sonstiges</value>
+  <data name="OverviewTab" xml:space="preserve">
+    <value>Übersicht</value>
   </data>
   <data name="WelcomeTitle" xml:space="preserve">
     <value>Willkommen bei Reliquary</value>
@@ -92,12 +92,6 @@
   </data>
   <data name="ListFurthestAt" xml:space="preserve">
     <value>Am weitesten: {0} bei {1}</value>
-  </data>
-  <data name="WeaponsOverview" xml:space="preserve">
-    <value>Waffenübersicht</value>
-  </data>
-  <data name="ToolsOverview" xml:space="preserve">
-    <value>Werkzeugübersicht</value>
   </data>
   <data name="OverviewGridHint" xml:space="preserve">
     <value>Helle Symbole sind erledigt. Klicke auf eines, um das Relikt bei diesem Job und dieser Stufe zu öffnen.</value>

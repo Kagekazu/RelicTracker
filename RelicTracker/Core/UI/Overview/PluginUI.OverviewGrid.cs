@@ -1,14 +1,44 @@
 using Lumina.Excel.Sheets;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Overview;
+using RelicTracker.Resources.Ultimates;
 
 namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    private const string WeaponsOverviewEntry = "Weapons overview", ToolsOverviewEntry = "Tools overview";
-
     private readonly Dictionary<bool, string[]> overviewJobs = [];
+
+    private void DrawOverviewTab()
+    {
+        using var tabs = ImRaii.TabBar("##overview_tabs");
+        if (!tabs)
+        {
+            return;
+        }
+
+        using (var weapons = ImRaii.TabItem(OverviewStrings.Weapons + "###overview_weapons"))
+        {
+            if (weapons)
+            {
+                DrawOverviewGrid(false);
+            }
+        }
+
+        using (var tools = ImRaii.TabItem(OverviewStrings.Tools + "###overview_tools"))
+        {
+            if (tools)
+            {
+                DrawOverviewGrid(true);
+            }
+        }
+
+        using var ultimates = ImRaii.TabItem(UltimatesStrings.UltimateWeapons + "###overview_ultimates");
+        if (ultimates)
+        {
+            DrawUltimatesTab();
+        }
+    }
 
     // Every stage of every weapon (or tool) line against every job; bright icons are done.
     private void DrawOverviewGrid(bool tools)
@@ -20,9 +50,7 @@ public sealed partial class PluginUI
             overviewJobs[tools] = jobs = UltimateJobRows(lines);
         }
 
-        ImGui.TextColored(HeaderColor, tools ? OverviewStrings.ToolsOverview : OverviewStrings.WeaponsOverview);
         ImGui.TextColored(MutedColor, OverviewStrings.OverviewGridHint);
-        EndStickyHeader();
 
         var iconSize = ImGui.GetTextLineHeightWithSpacing() * 1.4f;
         using var table = ImRaii.Table("##overview_grid", jobs.Length + 1,

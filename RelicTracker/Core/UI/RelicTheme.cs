@@ -66,9 +66,9 @@ internal static class RelicTheme
         // Dalamud's ImGuiCol names: TabActive / TabUnfocused / TabUnfocusedActive.
         (ImGuiCol.Tab, Control),
         (ImGuiCol.TabHovered, ControlHover),
-        (ImGuiCol.TabActive, ControlActive),
+        (ImGuiCol.TabActive, GoldDark),
         (ImGuiCol.TabUnfocused, Control),
-        (ImGuiCol.TabUnfocusedActive, ControlActive),
+        (ImGuiCol.TabUnfocusedActive, GoldDark),
 
         (ImGuiCol.Separator, WithAlpha(GoldDark, 0.50f)),
         (ImGuiCol.SeparatorHovered, Gold),
