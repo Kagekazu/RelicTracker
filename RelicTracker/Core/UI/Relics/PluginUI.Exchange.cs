@@ -112,20 +112,26 @@ public sealed partial class PluginUI
             return blocked;
         }
 
-        var shopName = SheetText<Lumina.Excel.Sheets.CollectablesShop>(exchange.Shop, row => row.Name);
         List<HandInSource> sources = [.. entry.Components.SelectMany(component => component.Sources.Select(source =>
             new HandInSource(source.Collectable, () => GetOnCharacterItemCount(component.Item) >= component.Need ? 0 : CollectableCount(source.Collectable, source.MinCollectability))))];
-        CollectableHandIn? run = null;
         // Hand-ins go before the upgrade quest; the swap-out stays right before the quest.
-        turnIn.Insert(0, new(
+        turnIn.Insert(0, HandInAction(exchange.Npc, exchange.Territory, exchange.Shop, slot, sources, ComponentsIn));
+        return blocked;
+    }
+
+    private static StepAction HandInAction(uint npcId, uint territory, uint shop, int tab, IReadOnlyList<HandInSource> sources, Func<bool> done)
+    {
+        var shopName = SheetText<Lumina.Excel.Sheets.CollectablesShop>(shop, row => row.Name);
+        CollectableHandIn? run = null;
+        return new(
             RelicsStrings.RunnerHandInCollectables,
             () =>
             {
-                var npc = new GameTradeWorld(exchange.Npc, exchange.Territory, skipTalk: true);
+                var npc = new GameTradeWorld(npcId, territory, skipTalk: true);
                 run = new(new GameCollectablesWorld(npc), () => Environment.TickCount64,
                     () => new TalkTrade(npc, () => Environment.TickCount64, entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase),
                         string.Empty, null, () => new GameCollectablesWorld(npc).ShopOpen),
-                    slot, sources, ComponentsIn);
+                    tab, sources, done);
                 run.Start();
                 return null;
             },
@@ -134,11 +140,10 @@ public sealed partial class PluginUI
                 run?.Update();
                 return run is { Finished: false };
             },
-            ComponentsIn,
+            done,
             () => run?.Abort(),
             null,
-            () => run is { Failure: not HandInFailure.None } failed ? HandInFailureText(failed) : RelicsStrings.HandInNotEnough));
-        return blocked;
+            () => run is { Failure: not HandInFailure.None } failed ? HandInFailureText(failed) : RelicsStrings.HandInNotEnough);
     }
 
     private StepAction ItemExchangeAction(ItemExchange trade)

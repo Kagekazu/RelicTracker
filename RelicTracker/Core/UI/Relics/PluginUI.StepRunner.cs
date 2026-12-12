@@ -245,6 +245,11 @@ public sealed partial class PluginUI
             return withTurnIn ? PlanCosmic(line, stepName, slot) : ([], []);
         }
 
+        if (line.CollectType == ResplendentLine)
+        {
+            return withTurnIn && ResplendentFor(line, slot) is { } resplendent ? PlanResplendent(line, stepName, slot, resplendent) : ([], []);
+        }
+
         if (BuysLucisTool(line, stepName, slot))
         {
             List<StepAction> purchase = [];

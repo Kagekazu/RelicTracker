@@ -31,17 +31,19 @@ FATES_OUT = ROOT / "extracted" / "fate_farming.json"
 BOOKS_OUT = ROOT / "extracted" / "zodiac_books.json"
 GRIND_OUT = ROOT / "extracted" / "zodiac_grind.json"
 TOMESTONES_OUT = ROOT / "extracted" / "tomestone_farming.json"
+RESPLENDENT_OUT = ROOT / "extracted" / "resplendent_chain.json"
 EXCHANGES_OUT = ROOT / "extracted" / "collectable_exchanges.json"
 QUEST_ROW_BASE = 65536
 MAIN_SCENARIO_SECTIONS = {0, 1}
 # Lines whose quest matches were checked by hand; Zodiac also matches unrelated quests that show a relic.
-CHECKED_LINES = {"Manderville Weapons", "Resistance Weapons", "Anima Weapons", "Phantom Weapons", "A Relic Reborn", "Splendorous Tools", "Skysteel Tools", "Lucis Tools"}
+CHECKED_LINES = {"Manderville Weapons", "Resistance Weapons", "Anima Weapons", "Phantom Weapons", "A Relic Reborn", "Splendorous Tools", "Skysteel Tools", "Lucis Tools", "Resplendent Tools"}
 # Each job has its own quest for these steps; the quest whose reward is that job's relic.
 PER_JOB_STEPS = {("A Relic Reborn", "Relic"), ("Lucis Tools", "Mastercraft")}
 # NPC upgrades with no quest (Zodiac Zenith to Zeta); unrelated quests that show these weapons are ignored.
 QUESTLESS_STEPS = {("A Relic Reborn", step) for step in ("Zenith", "Atma", "Animus", "Novus", "Nexus", "Zeta")} | {
     ("Skysteel Tools", "Skysteel +1"), ("Skysteel Tools", "Dragonsung"),  # traded at Denys
-    ("Lucis Tools", "Supra"), ("Lucis Tools", "Lucis")}  # traded at Talan
+    ("Lucis Tools", "Supra"), ("Lucis Tools", "Lucis"),  # traded at Talan
+    ("Resplendent Tools", "Resplendent")}  # traded at Limbeth
 # One-time quests that open an NPC upgrade step (from the step notes); they run before the trade.
 STEP_UNLOCKS = {
     ("A Relic Reborn", "Atma"): [1435],  # Up in Arms
@@ -50,6 +52,7 @@ STEP_UNLOCKS = {
     ("A Relic Reborn", "Nexus"): [206],  # Mmmmmm, Soulglazed Relics
     ("A Relic Reborn", "Zeta"): [560],  # Rise and Shine
     ("Lucis Tools", "Supra"): [1423],  # Just Tooling Around
+    ("Resplendent Tools", "Resplendent"): [3603],  # The Boutique Always Wins
 }
 # Quests whose PreviousQuest columns don't list what they need: His Dark Materia follows Wherefore Art Thou, Zodiac.
 EXTRA_PREVIOUS = {361: [356]}
@@ -576,6 +579,59 @@ def item_exchange_offers():
 CRAFTER_GATHERER_CATEGORY = 9  # QuestClassJobReward subrow i is ClassJobCategory 9 + i = CRP ... FSH
 
 
+# Limbeth has no Level row; Eulmore's planevent.lgb places her (2026-12-12).
+LIMBETH, EULMORE = 1027566, 820
+RESPLENDENT_SHOP, RESPLENDENT_TOOL_SHOP = 3866630, 1770333
+
+
+def build_resplendent(line):
+    """Crafters only: material A to C, the component each makes, what it trades for, and the final material the tool costs."""
+    def rows_of(name):
+        header, rows = load_sheet(SHEETS, name)
+        return [dict(zip(header, row)) for row in rows]
+
+    if not {RESPLENDENT_SHOP, RESPLENDENT_TOOL_SHOP} <= npc_events(LIMBETH):
+        raise SystemExit("Limbeth doesn't offer both Resplendent shops")
+    header, shops = load_sheet(SHEETS, "SpecialShop")
+    columns = {name: index for index, name in enumerate(header)}
+    tool_shop = next(row for row in shops if row[0] == str(RESPLENDENT_TOOL_SHOP))
+    if not opens_item_exchange(tool_shop, columns):
+        raise SystemExit("Limbeth's tool shop doesn't open the item exchange window the runner drives")
+    tool_costs = {int(tool_shop[columns[f"Item[{slot}].Item[0]"]] or 0):
+                  (int(tool_shop[columns[f"Item[{slot}].ItemCost[0]"]] or 0), int(tool_shop[columns[f"Item[{slot}].CurrencyCost[0]"]] or 0))
+                  for slot in range(60) if f"Item[{slot}].Item[0]" in columns}
+    shop = next(row for row in rows_of("CollectablesShop") if row["#"] == str(RESPLENDENT_SHOP))
+    refines = {row["#"]: row for row in rows_of("CollectablesShopRefine")}
+    rewards = {row["#"]: row for row in rows_of("CollectablesShopRewardItem")}
+    shop_items, recipes = rows_of("CollectablesShopItem"), rows_of("Recipe")
+    slots = []
+    for slot in range(8):
+        final, need = tool_costs[line["relicIds"][slot]]
+        made_from = {}
+        for entry in shop_items:
+            if entry["#"].split(".")[0] != shop[f"ShopItems[{slot}]"] or entry["Item"] in ("", "0"):
+                continue
+            recipe = next(row for row in recipes if row["ItemResult"] == entry["Item"] and row["CraftType"] == str(slot))
+            # Items 2-19 are crystals.
+            parts = [(int(recipe[f"Ingredient[{index}]"]), int(recipe[f"AmountIngredient[{index}]"])) for index in range(8)
+                     if int(recipe[f"Ingredient[{index}]"] or 0) > 19]
+            reward, refine = rewards[entry["CollectablesShopRewardScrip"]], refines[entry["CollectablesShopRefine"]]
+            if len(parts) != 1:
+                raise SystemExit(f"Resplendent component {entry['Item']} takes {len(parts)} materials")
+            made_from[int(reward["Item"])] = {
+                "material": parts[0][0], "perCraft": parts[0][1], "component": int(entry["Item"]),
+                "minCollectability": int(refine["LowCollectability"]), "best": max(int(reward[f"Reward{tier}"]) for tier in ("Low", "Mid", "High"))}
+        tiers, gives = [], final
+        while gives in made_from:
+            tiers.insert(0, made_from.pop(gives))
+            gives = tiers[0]["material"]
+        best = {tier.pop("best") for tier in tiers}
+        if len(tiers) != 3 or made_from or len(best) != 1 or any(tier["perCraft"] > max(best) for tier in tiers):
+            raise SystemExit(f"Resplendent slot {slot}: the components don't form one chain to the final material")
+        slots.append({"tiers": tiers, "final": final, "need": need, "bestReward": best.pop()})
+    return {"npc": LIMBETH, "territory": EULMORE, "shop": RESPLENDENT_SHOP, "toolShop": RESPLENDENT_TOOL_SHOP, "slots": slots}
+
+
 def build_exchanges(actions):
     lines = {line["collectType"]: line for line in json.loads(LINES.read_text(encoding="utf-8"))}
     quest_header, quests = load_sheet(SHEETS, "Quest")
@@ -718,6 +774,7 @@ def main():
     BOOKS_OUT.write_text(json.dumps(build_books(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     GRIND_OUT.write_text(json.dumps(build_grind(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     TOMESTONES_OUT.write_text(json.dumps(build_tomestones(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    RESPLENDENT_OUT.write_text(json.dumps(build_resplendent(lines["Resplendent Tools"]), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     trades = build_trades()
     TRADES_OUT.write_text(json.dumps(trades, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     result = build()

@@ -62,6 +62,15 @@ public class BundledDataTests
     }
 
     [Fact]
+    public void ResplendentChainLoadsIntoItsRecord()
+    {
+        var chain = Load<ResplendentChain>("resplendent_chain.json");
+        Assert.Equal((1027566u, 820u), (chain.Npc, chain.Territory));
+        Assert.Equal([33186u, 33194u, 33202u], chain.Slots[0].Tiers.Select(tier => tier.Material));
+        Assert.Equal((33210u, 60u, 2u), (chain.Slots[0].Final, chain.Slots[0].Need, chain.Slots[0].BestReward));
+    }
+
+    [Fact]
     public void GrindLoadsIntoItsRecord()
     {
         var grind = Load<ZodiacGrind>("zodiac_grind.json");

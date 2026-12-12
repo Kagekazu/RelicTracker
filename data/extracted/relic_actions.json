@@ -1406,6 +1406,20 @@
       ]
     }
   },
+  "Resplendent Tools": {
+    "Resplendent": {
+      "oneTime": [],
+      "repeatable": [],
+      "prerequisites": [
+        2095,
+        3603
+      ],
+      "mainScenario": [
+        1582,
+        3286
+      ]
+    }
+  },
   "Splendorous Tools": {
     "Splendorous": {
       "itemQuests": [],

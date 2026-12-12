@@ -17,6 +17,11 @@ public sealed partial class PluginUI
 
     private bool StageRunnable(RelicLine line, string stepName, int slot)
     {
+        if (line.CollectType == ResplendentLine)
+        {
+            return ResplendentFor(line, slot) is not null;
+        }
+
         if (!LucisToolShortcut.Applies(line))
         {
             return line.CollectType == CosmicLine || catalog.QuestsFor(line.CollectType, stepName) is not null || catalog.TradeFor(line.CollectType, stepName) is not null;

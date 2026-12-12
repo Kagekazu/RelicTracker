@@ -268,6 +268,25 @@ public sealed record TomestoneFarming(
     [property: JsonPropertyName("prices")] Dictionary<uint, TomestonePrice> Prices,
     [property: JsonPropertyName("duties")] Dictionary<uint, List<TomestoneDuty>> Duties);
 
+public sealed record ResplendentTier(
+    [property: JsonPropertyName("material")] uint Material,
+    [property: JsonPropertyName("perCraft")] uint PerCraft,
+    [property: JsonPropertyName("component")] uint Component,
+    [property: JsonPropertyName("minCollectability")] int MinCollectability);
+
+public sealed record ResplendentSlot(
+    [property: JsonPropertyName("tiers")] List<ResplendentTier> Tiers,
+    [property: JsonPropertyName("final")] uint Final,
+    [property: JsonPropertyName("need")] uint Need,
+    [property: JsonPropertyName("bestReward")] uint BestReward);
+
+public sealed record ResplendentChain(
+    [property: JsonPropertyName("npc")] uint Npc,
+    [property: JsonPropertyName("territory")] uint Territory,
+    [property: JsonPropertyName("shop")] uint Shop,
+    [property: JsonPropertyName("toolShop")] uint ToolShop,
+    [property: JsonPropertyName("slots")] List<ResplendentSlot> Slots);
+
 public sealed record ComponentSource(
     [property: JsonPropertyName("collectable")] uint Collectable,
     [property: JsonPropertyName("minCollectability")] int MinCollectability,
@@ -336,6 +355,8 @@ public sealed class RelicCatalog
 
     public TomestoneFarming? Tomestones { get; private set; }
 
+    public ResplendentChain? Resplendent { get; private set; }
+
     public Dictionary<string, CollectableExchange> Exchanges { get; private set; } = [];
 
     public IReadOnlyList<RelicLine> Lines { get; private set; } = [];
@@ -378,6 +399,7 @@ public sealed class RelicCatalog
         Books = BundledData.ReadJson<Dictionary<uint, ZodiacBook>>("zodiac_books.json", JsonOptions) ?? [];
         Grind = BundledData.ReadJson<ZodiacGrind>("zodiac_grind.json", JsonOptions);
         Tomestones = BundledData.ReadJson<TomestoneFarming>("tomestone_farming.json", JsonOptions);
+        Resplendent = BundledData.ReadJson<ResplendentChain>("resplendent_chain.json", JsonOptions);
         Exchanges = BundledData.ReadJson<Dictionary<string, CollectableExchange>>("collectable_exchanges.json", JsonOptions) ?? [];
         UltimateLines = BundledData.ReadJson<List<RelicLine>>("ultimate_weapons.json", JsonOptions) ?? [];
         ArmorLines = BundledData.ReadJson<List<ArmorLine>>("relic_armor.json", JsonOptions) ?? [];

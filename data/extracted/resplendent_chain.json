@@ -1,0 +1,208 @@
+{
+  "npc": 1027566,
+  "territory": 820,
+  "shop": 3866630,
+  "toolShop": 1770333,
+  "slots": [
+    {
+      "tiers": [
+        {
+          "material": 33186,
+          "perCraft": 1,
+          "component": 36311,
+          "minCollectability": 1200
+        },
+        {
+          "material": 33194,
+          "perCraft": 2,
+          "component": 36319,
+          "minCollectability": 1230
+        },
+        {
+          "material": 33202,
+          "perCraft": 2,
+          "component": 36327,
+          "minCollectability": 1330
+        }
+      ],
+      "final": 33210,
+      "need": 60,
+      "bestReward": 2
+    },
+    {
+      "tiers": [
+        {
+          "material": 33187,
+          "perCraft": 1,
+          "component": 36312,
+          "minCollectability": 1200
+        },
+        {
+          "material": 33195,
+          "perCraft": 2,
+          "component": 36320,
+          "minCollectability": 1230
+        },
+        {
+          "material": 33203,
+          "perCraft": 2,
+          "component": 36328,
+          "minCollectability": 1330
+        }
+      ],
+      "final": 33211,
+      "need": 60,
+      "bestReward": 2
+    },
+    {
+      "tiers": [
+        {
+          "material": 33188,
+          "perCraft": 1,
+          "component": 36313,
+          "minCollectability": 1200
+        },
+        {
+          "material": 33196,
+          "perCraft": 2,
+          "component": 36321,
+          "minCollectability": 1230
+        },
+        {
+          "material": 33204,
+          "perCraft": 2,
+          "component": 36329,
+          "minCollectability": 1330
+        }
+      ],
+      "final": 33212,
+      "need": 60,
+      "bestReward": 2
+    },
+    {
+      "tiers": [
+        {
+          "material": 33189,
+          "perCraft": 1,
+          "component": 36314,
+          "minCollectability": 1200
+        },
+        {
+          "material": 33197,
+          "perCraft": 2,
+          "component": 36322,
+          "minCollectability": 1230
+        },
+        {
+          "material": 33205,
+          "perCraft": 2,
+          "component": 36330,
+          "minCollectability": 1330
+        }
+      ],
+      "final": 33213,
+      "need": 60,
+      "bestReward": 2
+    },
+    {
+      "tiers": [
+        {
+          "material": 33190,
+          "perCraft": 1,
+          "component": 36315,
+          "minCollectability": 1200
+        },
+        {
+          "material": 33198,
+          "perCraft": 2,
+          "component": 36323,
+          "minCollectability": 1230
+        },
+        {
+          "material": 33206,
+          "perCraft": 2,
+          "component": 36331,
+          "minCollectability": 1330
+        }
+      ],
+      "final": 33214,
+      "need": 60,
+      "bestReward": 2
+    },
+    {
+      "tiers": [
+        {
+          "material": 33191,
+          "perCraft": 1,
+          "component": 36316,
+          "minCollectability": 1200
+        },
+        {
+          "material": 33199,
+          "perCraft": 2,
+          "component": 36324,
+          "minCollectability": 1230
+        },
+        {
+          "material": 33207,
+          "perCraft": 2,
+          "component": 36332,
+          "minCollectability": 1330
+        }
+      ],
+      "final": 33215,
+      "need": 60,
+      "bestReward": 2
+    },
+    {
+      "tiers": [
+        {
+          "material": 33192,
+          "perCraft": 1,
+          "component": 36317,
+          "minCollectability": 1200
+        },
+        {
+          "material": 33200,
+          "perCraft": 2,
+          "component": 36325,
+          "minCollectability": 1230
+        },
+        {
+          "material": 33208,
+          "perCraft": 2,
+          "component": 36333,
+          "minCollectability": 1330
+        }
+      ],
+      "final": 33216,
+      "need": 60,
+      "bestReward": 2
+    },
+    {
+      "tiers": [
+        {
+          "material": 33193,
+          "perCraft": 1,
+          "component": 36318,
+          "minCollectability": 1200
+        },
+        {
+          "material": 33201,
+          "perCraft": 2,
+          "component": 36326,
+          "minCollectability": 1230
+        },
+        {
+          "material": 33209,
+          "perCraft": 2,
+          "component": 36334,
+          "minCollectability": 1330
+        }
+      ],
+      "final": 33217,
+      "need": 60,
+      "bestReward": 2
+    }
+  ]
+}

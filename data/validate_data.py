@@ -257,6 +257,15 @@ def main() -> int:
         if len(contents) != len(set(contents)) or any(not duty.get("territory") or duty.get("reward", 0) <= 0 for duty in duties):
             fail(errors, f"tomestone_farming: tomestone {tomestone} has a repeated duty or one without territory or reward")
 
+    chain = load_json(DATA / "resplendent_chain.json")
+    if not chain.get("npc") or not chain.get("territory") or not chain.get("shop") or not chain.get("toolShop") or len(chain.get("slots", [])) != 8:
+        fail(errors, "resplendent_chain: needs npc, territory, both shops and one slot per crafter")
+    for slot, entry in enumerate(chain.get("slots", [])):
+        if len(entry.get("tiers", [])) != 3 or not entry.get("final") or entry.get("need", 0) <= 0 or entry.get("bestReward", 0) <= 0 or any(
+                not tier.get("material") or not tier.get("component") or tier.get("perCraft", 0) <= 0 or tier.get("minCollectability", 0) <= 0
+                for tier in entry["tiers"]):
+            fail(errors, f"resplendent_chain: slot {slot} needs three complete tiers, the final material and its amount")
+
     grind = load_json(DATA / "zodiac_grind.json")
     if not grind.get("duties") or any(not duty.get("content") or not duty.get("territory") for duty in grind["duties"]):
         fail(errors, "zodiac_grind: needs duties with content and territory")
