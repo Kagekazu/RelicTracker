@@ -57,12 +57,6 @@ namespace RelicTracker.Resources.Integrations {
             }
         }
 
-        internal static string ArtisanIsntReadyReloadOrUpdateItInXlplugins {
-            get {
-                return ResourceManager.GetString("ArtisanIsntReadyReloadOrUpdateItInXlplugins", resourceCulture);
-            }
-        }
-
         internal static string ArtisanPausedTheList {
             get {
                 return ResourceManager.GetString("ArtisanPausedTheList", resourceCulture);
@@ -171,27 +165,9 @@ namespace RelicTracker.Resources.Integrations {
             }
         }
 
-        internal static string GatherAndChillCouldntStopTheRelicTrackerJob {
-            get {
-                return ResourceManager.GetString("GatherAndChillCouldntStopTheRelicTrackerJob", resourceCulture);
-            }
-        }
-
-        internal static string GatherAndChillDidntAcceptTheListTryAgain {
-            get {
-                return ResourceManager.GetString("GatherAndChillDidntAcceptTheListTryAgain", resourceCulture);
-            }
-        }
-
         internal static string GatherAndChillDidntStartGatheringTryAgain {
             get {
                 return ResourceManager.GetString("GatherAndChillDidntStartGatheringTryAgain", resourceCulture);
-            }
-        }
-
-        internal static string GatherAndChillDidntStopTryAgain {
-            get {
-                return ResourceManager.GetString("GatherAndChillDidntStopTryAgain", resourceCulture);
             }
         }
 
@@ -204,12 +180,6 @@ namespace RelicTracker.Resources.Integrations {
         internal static string GatherAndChillIsAlreadyGathering {
             get {
                 return ResourceManager.GetString("GatherAndChillIsAlreadyGathering", resourceCulture);
-            }
-        }
-
-        internal static string GatherAndChillIsntLoadedOrIsTooOld {
-            get {
-                return ResourceManager.GetString("GatherAndChillIsntLoadedOrIsTooOld", resourceCulture);
             }
         }
 
@@ -267,18 +237,6 @@ namespace RelicTracker.Resources.Integrations {
             }
         }
 
-        internal static string KnightshopperCouldNotSaveTheListTryAgainAfterReopening {
-            get {
-                return ResourceManager.GetString("KnightshopperCouldNotSaveTheListTryAgainAfterReopening", resourceCulture);
-            }
-        }
-
-        internal static string KnightshopperCouldNotSaveYourListReloadOrUpdateInXlplugins {
-            get {
-                return ResourceManager.GetString("KnightshopperCouldNotSaveYourListReloadOrUpdateInXlplugins", resourceCulture);
-            }
-        }
-
         internal static string KnightshopperDidNotStartTryAgain {
             get {
                 return ResourceManager.GetString("KnightshopperDidNotStartTryAgain", resourceCulture);
@@ -330,12 +288,6 @@ namespace RelicTracker.Resources.Integrations {
         internal static string NoArtisanPremadeListForThisStep {
             get {
                 return ResourceManager.GetString("NoArtisanPremadeListForThisStep", resourceCulture);
-            }
-        }
-
-        internal static string NoRelicTrackerGatheringJobIsAvailableToStop {
-            get {
-                return ResourceManager.GetString("NoRelicTrackerGatheringJobIsAvailableToStop", resourceCulture);
             }
         }
 
@@ -420,12 +372,6 @@ namespace RelicTracker.Resources.Integrations {
         internal static string WahToolsDidntAcceptThisFish {
             get {
                 return ResourceManager.GetString("WahToolsDidntAcceptThisFish", resourceCulture);
-            }
-        }
-
-        internal static string WahToolsDidntStartFishingTryAgain {
-            get {
-                return ResourceManager.GetString("WahToolsDidntStartFishingTryAgain", resourceCulture);
             }
         }
 

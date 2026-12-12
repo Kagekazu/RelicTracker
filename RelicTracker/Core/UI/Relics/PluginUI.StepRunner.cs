@@ -297,7 +297,7 @@ public sealed partial class PluginUI
                         () => GatherChillIpc.TryStartJob(itemId, remaining, out var error) ? null : error,
                         GatherChillIpc.IsOwnJobActive,
                         () => StepItemRemaining(line, stepName, slot, itemId) == 0,
-                        () => GatherChillIpc.TryCancelJob(out _),
+                        GatherChillIpc.CancelOwnJob,
                         null,
                         GatherChillIpc.JobFailure));
                     break;

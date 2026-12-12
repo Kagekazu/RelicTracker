@@ -47,17 +47,8 @@
   <data name="ArtisanIsAlreadyCrafting" xml:space="preserve">
     <value>Artisan est déjà en train de fabriquer.</value>
   </data>
-  <data name="ArtisanIsntReadyReloadOrUpdateItInXlplugins" xml:space="preserve">
-    <value>Artisan n'est pas prêt. Rechargez-le ou mettez-le à jour dans /xlplugins.</value>
-  </data>
   <data name="ArtisanDidntStartTheListTryAgain" xml:space="preserve">
     <value>Artisan n'a pas lancé la liste. Réessayez.</value>
-  </data>
-  <data name="GatherAndChillIsntLoadedOrIsTooOld" xml:space="preserve">
-    <value>Gather &amp; Chill n'est pas chargé ou est obsolète.</value>
-  </data>
-  <data name="GatherAndChillDidntAcceptTheListTryAgain" xml:space="preserve">
-    <value>Gather &amp; Chill n'a pas accepté la liste. Réessayez.</value>
   </data>
   <data name="GatherAndChillsTemporaryJobsArentAvailable" xml:space="preserve">
     <value>Les tâches temporaires de Gather &amp; Chill ne sont pas disponibles.</value>
@@ -73,15 +64,6 @@
   </data>
   <data name="GatherAndChillDidntStartGatheringTryAgain" xml:space="preserve">
     <value>Gather &amp; Chill n'a pas lancé la récolte. Réessayez.</value>
-  </data>
-  <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
-    <value>Aucune tâche de récolte Reliquary à arrêter.</value>
-  </data>
-  <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
-    <value>Gather &amp; Chill n'a pas pu arrêter la tâche Reliquary.</value>
-  </data>
-  <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
-    <value>Gather &amp; Chill ne s'est pas arrêté. Réessayez.</value>
   </data>
   <data name="EnableOrUpdateKnightshopperInXlpluginsToBuyMaterials" xml:space="preserve">
     <value>Activez ou mettez à jour Knightshopper dans /xlplugins pour acheter des matériaux.</value>
@@ -113,9 +95,6 @@
   <data name="EnableOrUpdateKnightshopperInXlpluginsToSaveShoppingLists" xml:space="preserve">
     <value>Activez ou mettez à jour Knightshopper dans /xlplugins pour enregistrer les listes d'achats.</value>
   </data>
-  <data name="KnightshopperCouldNotSaveYourListReloadOrUpdateInXlplugins" xml:space="preserve">
-    <value>Knightshopper n'a pas pu enregistrer votre liste. Rechargez-le ou mettez-le à jour dans /xlplugins.</value>
-  </data>
   <data name="ShoppingListSavedOpenKnightshopperAndSelectXUnderY" xml:space="preserve">
     <value>Liste d'achats enregistrée. Ouvrez Knightshopper et sélectionnez {0} sous {1}.</value>
   </data>
@@ -124,9 +103,6 @@
   </data>
   <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
     <value>Knightshopper n'a pas pu enregistrer la liste. Réessayez.</value>
-  </data>
-  <data name="KnightshopperCouldNotSaveTheListTryAgainAfterReopening" xml:space="preserve">
-    <value>Knightshopper n'a pas pu enregistrer la liste. Rouvrez Knightshopper, puis réessayez.</value>
   </data>
   <data name="KnightshopperIsAlreadyBusy" xml:space="preserve">
     <value>Knightshopper est déjà occupé.</value>
@@ -185,9 +161,6 @@
   </data>
   <data name="WahToolsDidntAcceptThisFish" xml:space="preserve">
     <value>WahTools n'a pas accepté ce poisson.</value>
-  </data>
-  <data name="WahToolsDidntStartFishingTryAgain" xml:space="preserve">
-    <value>WahTools n'a pas lancé la pêche. Réessayez.</value>
   </data>
   <data name="QuestionableIsntLoaded" xml:space="preserve">
     <value>Questionable n'est pas chargé. Activez-le dans /xlplugins.</value>

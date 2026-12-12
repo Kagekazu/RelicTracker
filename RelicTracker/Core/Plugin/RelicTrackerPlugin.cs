@@ -2,12 +2,15 @@ using System.Threading;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
 using ECommons;
+using ECommons.EzIpcManager;
 using RelicTracker.IPC;
 namespace RelicTracker;
 
 public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) : IAsyncDalamudPlugin
 {
     private static readonly string[] CommandNames = ["/reliquary", "/relictracker", "/rtracker"];
+
+    private static readonly Dictionary<string, long> IpcErrorLoggedAt = [];
 
     private readonly FfxivCollectService ffxivCollect = new();
     private readonly RelicCatalog relicCatalog = new();
@@ -25,16 +28,12 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         cancellationToken.ThrowIfCancellationRequested();
         ECommonsMain.Init(pluginInterface, this);
         ecommonsInitialized = true;
+        EzIPC.OnSafeInvocationException += LogIpcError;
 
         LegacyConfigMigration.Run(Svc.PluginInterface.ConfigFile);
         Configuration = Svc.PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
         Configuration.Initialize(Svc.PluginInterface);
         Resources.Localization.Init(Configuration);
-
-        MogVaultIpc.Init();
-        ArtisanIpc.Init();
-        KnightshopperIpc.Init();
-        GatherChillIpc.Init();
 
         relicData.Load();
         relicCatalog.Load();
@@ -106,22 +105,30 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         Svc.PluginInterface.UiBuilder.OpenConfigUi -= OpenSetup;
         Svc.PluginInterface.UiBuilder.OpenMainUi -= ToggleUi;
         windowSystem.RemoveAllWindows();
-        MogVaultIpc.Dispose();
-        ArtisanIpc.Dispose();
-        KnightshopperIpc.Dispose();
-        GatherChillIpc.Dispose();
         WahToolsIpc.Dispose();
-        QuestionableIpc.Dispose();
-        MappingTheRealmIpc.Dispose();
-        TextAdvanceIpc.Dispose();
+        QuestionableIpc.StopOurs();
+        MappingTheRealmIpc.StopOurs();
+        TextAdvanceIpc.ReleaseHandIn();
         RetainerHelpersPause.Release();
-        BossModIpc.Dispose();
-        BocchiIpc.Dispose();
-        AutoDutyIpc.Dispose();
-        IceIpc.Dispose();
+        BossModIpc.DeactivateFatePreset();
+        BocchiIpc.StopOurs();
+        AutoDutyIpc.StopOurs();
+        IceIpc.StopOurs();
+        EzIPC.OnSafeInvocationException -= LogIpcError;
         Resources.Localization.Dispose();
         ECommonsMain.Dispose();
         return ValueTask.CompletedTask;
+    }
+
+    // Some calls run every frame, so the same failure is logged once a minute.
+    private static void LogIpcError(Exception ex)
+    {
+        var now = Environment.TickCount64;
+        if (!IpcErrorLoggedAt.TryGetValue(ex.Message, out var loggedAt) || now - loggedAt > 60_000)
+        {
+            IpcErrorLoggedAt[ex.Message] = now;
+            Svc.Log.Warning(ex, "[Reliquary] A helper plugin's call failed.");
+        }
     }
 
     private void OnCommand(string command, string args) => ToggleUi();

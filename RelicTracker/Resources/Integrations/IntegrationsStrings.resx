@@ -47,17 +47,8 @@
   <data name="ArtisanIsAlreadyCrafting" xml:space="preserve">
     <value>Artisan is already crafting.</value>
   </data>
-  <data name="ArtisanIsntReadyReloadOrUpdateItInXlplugins" xml:space="preserve">
-    <value>Artisan isn't ready. Reload or update it in /xlplugins.</value>
-  </data>
   <data name="ArtisanDidntStartTheListTryAgain" xml:space="preserve">
     <value>Artisan didn't start the list. Try again.</value>
-  </data>
-  <data name="GatherAndChillIsntLoadedOrIsTooOld" xml:space="preserve">
-    <value>Gather &amp; Chill isn't loaded, or is too old.</value>
-  </data>
-  <data name="GatherAndChillDidntAcceptTheListTryAgain" xml:space="preserve">
-    <value>Gather &amp; Chill didn't accept the list. Try again.</value>
   </data>
   <data name="GatherAndChillsTemporaryJobsArentAvailable" xml:space="preserve">
     <value>Gather &amp; Chill's temporary jobs aren't available.</value>
@@ -73,15 +64,6 @@
   </data>
   <data name="GatherAndChillDidntStartGatheringTryAgain" xml:space="preserve">
     <value>Gather &amp; Chill didn't start gathering. Try again.</value>
-  </data>
-  <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
-    <value>No Reliquary gathering job is available to stop.</value>
-  </data>
-  <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
-    <value>Gather &amp; Chill couldn't stop the Reliquary job.</value>
-  </data>
-  <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
-    <value>Gather &amp; Chill didn't stop. Try again.</value>
   </data>
   <data name="EnableOrUpdateKnightshopperInXlpluginsToBuyMaterials" xml:space="preserve">
     <value>Enable or update Knightshopper in /xlplugins to buy materials.</value>
@@ -113,9 +95,6 @@
   <data name="EnableOrUpdateKnightshopperInXlpluginsToSaveShoppingLists" xml:space="preserve">
     <value>Enable or update Knightshopper in /xlplugins to save shopping lists.</value>
   </data>
-  <data name="KnightshopperCouldNotSaveYourListReloadOrUpdateInXlplugins" xml:space="preserve">
-    <value>Knightshopper could not save your list. Reload or update Knightshopper in /xlplugins.</value>
-  </data>
   <data name="ShoppingListSavedOpenKnightshopperAndSelectXUnderY" xml:space="preserve">
     <value>Shopping list saved. Open Knightshopper and select {0} under {1}.</value>
   </data>
@@ -124,9 +103,6 @@
   </data>
   <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
     <value>Knightshopper could not save the list. Try again.</value>
-  </data>
-  <data name="KnightshopperCouldNotSaveTheListTryAgainAfterReopening" xml:space="preserve">
-    <value>Knightshopper could not save the list. Try again after reopening Knightshopper.</value>
   </data>
   <data name="KnightshopperIsAlreadyBusy" xml:space="preserve">
     <value>Knightshopper is already busy.</value>
@@ -184,9 +160,6 @@
   </data>
   <data name="WahToolsDidntAcceptThisFish" xml:space="preserve">
     <value>WahTools didn't accept this fish.</value>
-  </data>
-  <data name="WahToolsDidntStartFishingTryAgain" xml:space="preserve">
-    <value>WahTools didn't start fishing. Try again.</value>
   </data>
   <data name="QuestionableIsntLoaded" xml:space="preserve">
     <value>Questionable isn't loaded. Enable it in /xlplugins.</value>

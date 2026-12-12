@@ -47,17 +47,8 @@
   <data name="ArtisanIsAlreadyCrafting" xml:space="preserve">
     <value>Artisan 已在制作中。</value>
   </data>
-  <data name="ArtisanIsntReadyReloadOrUpdateItInXlplugins" xml:space="preserve">
-    <value>Artisan 尚未就绪。请在 /xlplugins 中重新加载或更新。</value>
-  </data>
   <data name="ArtisanDidntStartTheListTryAgain" xml:space="preserve">
     <value>Artisan 未能开始清单。请重试。</value>
-  </data>
-  <data name="GatherAndChillIsntLoadedOrIsTooOld" xml:space="preserve">
-    <value>Gather &amp; Chill 未加载或版本过旧。</value>
-  </data>
-  <data name="GatherAndChillDidntAcceptTheListTryAgain" xml:space="preserve">
-    <value>Gather &amp; Chill 未接受清单。请重试。</value>
   </data>
   <data name="GatherAndChillsTemporaryJobsArentAvailable" xml:space="preserve">
     <value>Gather &amp; Chill 的临时任务不可用。</value>
@@ -73,15 +64,6 @@
   </data>
   <data name="GatherAndChillDidntStartGatheringTryAgain" xml:space="preserve">
     <value>Gather &amp; Chill 未能开始采集。请重试。</value>
-  </data>
-  <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
-    <value>没有可停止的 Reliquary 采集任务。</value>
-  </data>
-  <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
-    <value>Gather &amp; Chill 无法停止 Reliquary 任务。</value>
-  </data>
-  <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
-    <value>Gather &amp; Chill 未能停止。请重试。</value>
   </data>
   <data name="EnableOrUpdateKnightshopperInXlpluginsToBuyMaterials" xml:space="preserve">
     <value>请在 /xlplugins 中启用或更新 Knightshopper，以购买材料。</value>
@@ -113,9 +95,6 @@
   <data name="EnableOrUpdateKnightshopperInXlpluginsToSaveShoppingLists" xml:space="preserve">
     <value>请在 /xlplugins 中启用或更新 Knightshopper，以保存购物清单。</value>
   </data>
-  <data name="KnightshopperCouldNotSaveYourListReloadOrUpdateInXlplugins" xml:space="preserve">
-    <value>Knightshopper 无法保存清单。请在 /xlplugins 中重新加载或更新。</value>
-  </data>
   <data name="ShoppingListSavedOpenKnightshopperAndSelectXUnderY" xml:space="preserve">
     <value>购物清单已保存。打开 Knightshopper，并在 {1} 下选择 {0}。</value>
   </data>
@@ -124,9 +103,6 @@
   </data>
   <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
     <value>Knightshopper 无法保存清单。请重试。</value>
-  </data>
-  <data name="KnightshopperCouldNotSaveTheListTryAgainAfterReopening" xml:space="preserve">
-    <value>Knightshopper 无法保存清单。重新打开后请重试。</value>
   </data>
   <data name="KnightshopperIsAlreadyBusy" xml:space="preserve">
     <value>Knightshopper 正忙。</value>
@@ -184,9 +160,6 @@
   </data>
   <data name="WahToolsDidntAcceptThisFish" xml:space="preserve">
     <value>WahTools 未接受这条鱼。</value>
-  </data>
-  <data name="WahToolsDidntStartFishingTryAgain" xml:space="preserve">
-    <value>WahTools 未能开始钓鱼。请重试。</value>
   </data>
   <data name="QuestionableIsntLoaded" xml:space="preserve">
     <value>Questionable 未加载。请在 /xlplugins 中启用。</value>

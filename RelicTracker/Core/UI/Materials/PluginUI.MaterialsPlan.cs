@@ -410,7 +410,7 @@ public sealed partial class PluginUI
                 WahToolsIpc.IsCatching, done, WahToolsIpc.StopOurs, WahToolsIpc.ReleaseIfOurs)
             : new(Loc.Format(RelicsStrings.RunnerGather, what),
                 () => GatherChillIpc.TryStartJob(itemId, amount, out var error) ? null : error,
-                GatherChillIpc.IsOwnJobActive, done, () => GatherChillIpc.TryCancelJob(out _), null, GatherChillIpc.JobFailure);
+                GatherChillIpc.IsOwnJobActive, done, GatherChillIpc.CancelOwnJob, null, GatherChillIpc.JobFailure);
     }
 
     // Done once every row's item reaches the count it was short of when the run was planned.

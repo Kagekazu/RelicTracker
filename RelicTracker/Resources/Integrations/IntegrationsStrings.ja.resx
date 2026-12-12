@@ -47,17 +47,8 @@
   <data name="ArtisanIsAlreadyCrafting" xml:space="preserve">
     <value>Artisanはすでに製作中です。</value>
   </data>
-  <data name="ArtisanIsntReadyReloadOrUpdateItInXlplugins" xml:space="preserve">
-    <value>Artisanの準備ができていません。/xlpluginsで再読み込みまたは更新してください。</value>
-  </data>
   <data name="ArtisanDidntStartTheListTryAgain" xml:space="preserve">
     <value>Artisanでリストを開始できませんでした。もう一度お試しください。</value>
-  </data>
-  <data name="GatherAndChillIsntLoadedOrIsTooOld" xml:space="preserve">
-    <value>Gather &amp; Chillが読み込まれていないか、バージョンが古すぎます。</value>
-  </data>
-  <data name="GatherAndChillDidntAcceptTheListTryAgain" xml:space="preserve">
-    <value>Gather &amp; Chillがリストを受け付けませんでした。もう一度お試しください。</value>
   </data>
   <data name="GatherAndChillsTemporaryJobsArentAvailable" xml:space="preserve">
     <value>Gather &amp; Chillの一時ジョブを利用できません。</value>
@@ -73,15 +64,6 @@
   </data>
   <data name="GatherAndChillDidntStartGatheringTryAgain" xml:space="preserve">
     <value>Gather &amp; Chillで採集を開始できませんでした。もう一度お試しください。</value>
-  </data>
-  <data name="NoRelicTrackerGatheringJobIsAvailableToStop" xml:space="preserve">
-    <value>停止できるReliquaryの採集ジョブはありません。</value>
-  </data>
-  <data name="GatherAndChillCouldntStopTheRelicTrackerJob" xml:space="preserve">
-    <value>Gather &amp; ChillがReliquaryのジョブを停止できませんでした。</value>
-  </data>
-  <data name="GatherAndChillDidntStopTryAgain" xml:space="preserve">
-    <value>Gather &amp; Chillが停止しませんでした。もう一度お試しください。</value>
   </data>
   <data name="EnableOrUpdateKnightshopperInXlpluginsToBuyMaterials" xml:space="preserve">
     <value>素材を購入するには、/xlpluginsでKnightshopperを有効にするか更新してください。</value>
@@ -113,9 +95,6 @@
   <data name="EnableOrUpdateKnightshopperInXlpluginsToSaveShoppingLists" xml:space="preserve">
     <value>買い物リストを保存するには、/xlpluginsでKnightshopperを有効にするか更新してください。</value>
   </data>
-  <data name="KnightshopperCouldNotSaveYourListReloadOrUpdateInXlplugins" xml:space="preserve">
-    <value>Knightshopperでリストを保存できませんでした。/xlpluginsでKnightshopperを再読み込みまたは更新してください。</value>
-  </data>
   <data name="ShoppingListSavedOpenKnightshopperAndSelectXUnderY" xml:space="preserve">
     <value>買い物リストを保存しました。Knightshopperを開き、{1}から{0}を選択してください。</value>
   </data>
@@ -124,9 +103,6 @@
   </data>
   <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
     <value>Knightshopperでリストを保存できませんでした。もう一度お試しください。</value>
-  </data>
-  <data name="KnightshopperCouldNotSaveTheListTryAgainAfterReopening" xml:space="preserve">
-    <value>Knightshopperでリストを保存できませんでした。Knightshopperを開き直してから、もう一度お試しください。</value>
   </data>
   <data name="KnightshopperIsAlreadyBusy" xml:space="preserve">
     <value>Knightshopperはすでに処理中です。</value>
@@ -185,9 +161,6 @@
   </data>
   <data name="WahToolsDidntAcceptThisFish" xml:space="preserve">
     <value>WahToolsがこの魚を受け付けませんでした。</value>
-  </data>
-  <data name="WahToolsDidntStartFishingTryAgain" xml:space="preserve">
-    <value>WahToolsで釣りを開始できませんでした。もう一度お試しください。</value>
   </data>
   <data name="QuestionableIsntLoaded" xml:space="preserve">
     <value>Questionableが読み込まれていません。/xlpluginsで有効にしてください。</value>

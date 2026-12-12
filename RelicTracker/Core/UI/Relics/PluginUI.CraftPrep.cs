@@ -139,7 +139,7 @@ public sealed partial class PluginUI
                         () => GatherChillIpc.TryStartJob(material.ItemId, (uint)material.Amount, out var error) ? null : error,
                         GatherChillIpc.IsOwnJobActive,
                         () => GetOnCharacterItemCount(material.ItemId) >= material.Total,
-                        () => GatherChillIpc.TryCancelJob(out _),
+                        GatherChillIpc.CancelOwnJob,
                         null,
                         GatherChillIpc.JobFailure));
                 }

@@ -1,0 +1,185 @@
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using Dalamud.Plugin;
+using Dalamud.Plugin.Services;
+using ECommons.DalamudServices;
+using ECommons.EzIpcManager;
+using RelicTracker.IPC;
+using Xunit;
+
+namespace RelicTracker.Tests;
+
+public class HelperConnectionTests
+{
+    private static readonly Assembly Dalamud = typeof(IDalamudPluginInterface).Assembly;
+    private static readonly Dictionary<string, object> Channels = [];
+
+    // Stands in for Dalamud's service container, but hands out its real call channels.
+    public class FakeDalamud : DispatchProxy
+    {
+        protected override object? Invoke(MethodInfo? method, object?[]? args)
+        {
+            if (method!.Name == "GetIpcSubscriber")
+            {
+                var types = method.GetGenericArguments();
+                var gate = RuntimeHelpers.GetUninitializedObject(Dalamud.GetType($"Dalamud.Plugin.Ipc.Internal.CallGatePubSub`{types.Length}")!.MakeGenericType(types));
+                Member(gate, "Channel").SetValue(gate, Channel((string)args![0]!));
+                return gate;
+            }
+
+            return method.ReturnType.IsValueType && method.ReturnType != typeof(void) ? Activator.CreateInstance(method.ReturnType) : null;
+        }
+    }
+
+    static HelperConnectionTests()
+    {
+        foreach (var service in new[] { typeof(IDalamudPluginInterface), typeof(IPluginLog) })
+        {
+            typeof(Svc).GetProperties(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
+                .Single(property => property.PropertyType == service)
+                .SetValue(null, DispatchProxy.Create(service, typeof(FakeDalamud)));
+        }
+    }
+
+    public HelperConnectionTests() => Unload();
+
+    private static PropertyInfo Member(object target, string name)
+    {
+        var type = target.GetType();
+        while (type.GetProperty(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly) is null)
+        {
+            type = type.BaseType!;
+        }
+
+        return type.GetProperty(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)!;
+    }
+
+    private static object Channel(string name) =>
+        Channels.TryGetValue(name, out var channel) ? channel : Channels[name] = Activator.CreateInstance(Dalamud.GetType("Dalamud.Plugin.Ipc.Internal.CallGateChannel")!,
+            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, [name], null)!;
+
+    private static void Offer(string name, Delegate call) =>
+        Member(Channel(name), call.Method.ReturnType == typeof(void) ? "Action" : "Func").SetValue(Channel(name), call);
+
+    private static void Unload()
+    {
+        foreach (var channel in Channels.Values)
+        {
+            Member(channel, "Func").SetValue(channel, null);
+            Member(channel, "Action").SetValue(channel, null);
+        }
+    }
+
+    private static T Broken<T>() => throw new InvalidOperationException("broken helper");
+
+    [Fact]
+    public void EveryCallIsConnected()
+    {
+        var connections = typeof(KnightshopperIpc).Assembly.GetTypes().Where(type => type.Namespace == "RelicTracker.IPC")
+            .Select(type => (Type: type, Calls: type.GetProperties(BindingFlags.Static | BindingFlags.NonPublic)
+                .Where(property => property.GetCustomAttribute<EzIPCAttribute>() is not null).ToList()))
+            .Where(entry => entry.Calls.Count > 0).ToList();
+        Assert.Equal(12, connections.Count);
+        foreach (var (type, calls) in connections)
+        {
+            RuntimeHelpers.RunClassConstructor(type.TypeHandle);
+            Assert.All(calls, call => Assert.True(call.GetValue(null) is not null, $"{type.Name}.{call.Name}"));
+        }
+    }
+
+    [Fact]
+    public void MissingHelpersAreNotReadyAndNeverThrow()
+    {
+        Assert.False(MogVaultIpc.IsReady || ArtisanIpc.SupportsRelicToolLists || KnightshopperIpc.IsReady || GatherChillIpc.IsReady);
+        Assert.False(WahToolsIpc.IsReady || QuestionableIpc.IsReady || MappingTheRealmIpc.IsReady || BossModIpc.IsReady);
+        Assert.False(BocchiIpc.IsReady || AutoDutyIpc.IsReady || IceIpc.IsReady || TextAdvanceIpc.IsPaused());
+        Assert.False(AutoDutyIpc.IsRunningOurs() || ArtisanIpc.IsCrafting() || GatherChillIpc.IsOwnJobActive() || MappingTheRealmIpc.IsTravelling());
+        Assert.Null(QuestionableIpc.StopReason());
+    }
+
+    [Fact]
+    public void AStartThatThrowsIsNeverTakenForStarted()
+    {
+        Offer("Knightshopper.ApiVersion", () => 4);
+        Offer("Knightshopper.Purchase.StartItems", (int _, (uint, uint)[] _) => Broken<(int, Guid, string)>());
+        Offer("Knightshopper.List.SyncShoppingList", (int _, string _, (uint, uint)[] _) => Broken<(int, Guid, string)>());
+        Assert.False(KnightshopperIpc.TryStartItems(KnightshopperCurrency.Gil, [(1, 1)], out _, out _));
+        Assert.Null(KnightshopperIpc.ActiveOperation);
+        Assert.False(KnightshopperIpc.SyncList(KnightshopperCurrency.Gil, "list", [(1, 1)]).Saved);
+
+        Offer("GatherChill.ApiVersion", () => 5);
+        Offer("GatherChill.StartJob", (string _, uint _, int _) => Broken<(int, Guid, string)>());
+        Assert.False(GatherChillIpc.TryStartJob(1, 1, out _));
+
+        Offer("Artisan.GetRelicToolListId", (int step, uint slot) => 900_000u + ((uint)step * 10) + slot);
+        Offer("Artisan.StartListById", new Action<int>(_ => Broken<int>()));
+        Assert.False(ArtisanIpc.TryStartRelicToolList("Lucis", 0, out var error));
+        Assert.NotNull(error);
+    }
+
+    [Fact]
+    public void AFailedQuestionIsNotAnAnswer()
+    {
+        Offer("Knightshopper.ApiVersion", () => 4);
+        Offer("Knightshopper.Purchase.GetStatus", (Guid _) => Broken<(int, int, int, uint, string)>());
+        Assert.Null(KnightshopperIpc.GetStatus(Guid.NewGuid()));
+
+        Offer("GatherChill.ApiVersion", () => 5);
+        Offer("GatherChill.CanGather", (uint _) => Broken<bool>());
+        Assert.False(GatherChillIpc.CanGather(77));
+        Offer("GatherChill.CanGather", (uint _) => true);
+        Assert.True(GatherChillIpc.CanGather(77));
+
+        Offer("AutoDuty.PushConfigOverrides", (object _) => true);
+        Offer("AutoDuty.Run", (uint _, int _, bool _) => { });
+        Offer("AutoDuty.IsStopped", () => false);
+        Assert.True(AutoDutyIpc.TryRun(1, "Support", false, out _));
+        Offer("AutoDuty.IsStopped", () => Broken<bool>());
+        Assert.False(AutoDutyIpc.IsRunningOurs());
+    }
+
+    [Fact]
+    public void AnArtisanWithoutTheWeaponListsStillCraftsToolParts()
+    {
+        Offer("Artisan.GetRelicToolListId", (int step, uint _) => step <= 16 ? 900_130u : 0u);
+        Assert.True(ArtisanIpc.SupportsRelicToolLists);
+        Assert.True(ArtisanIpc.TryGetRelicToolListId("Lucis", 0, out _));
+        Assert.False(ArtisanIpc.TryGetRelicToolListId("Zodiac", 8, out _));
+    }
+
+    [Fact]
+    public void AReloadedHelperIsPickedUpAgain()
+    {
+        Offer("GatherChill.ApiVersion", () => 5);
+        Assert.True(GatherChillIpc.IsReady);
+        Unload();
+        Assert.False(GatherChillIpc.IsReady);
+        Offer("GatherChill.ApiVersion", () => 5);
+        Assert.True(GatherChillIpc.IsReady);
+    }
+
+    [Fact]
+    public void AnAutoDutyThatUnloadsMidRunCountsAsStopped()
+    {
+        Offer("AutoDuty.PushConfigOverrides", (object _) => true);
+        Offer("AutoDuty.Run", (uint _, int _, bool _) => { });
+        Offer("AutoDuty.IsStopped", () => false);
+        Assert.True(AutoDutyIpc.TryRun(1, "Support", false, out _));
+        Assert.True(AutoDutyIpc.IsRunningOurs());
+        Unload();
+        Assert.False(AutoDutyIpc.IsRunningOurs());
+    }
+
+    [Fact]
+    public void ABuyReportsItsOwnStatus()
+    {
+        var operation = Guid.NewGuid();
+        Offer("Knightshopper.ApiVersion", () => 4);
+        Offer("Knightshopper.Purchase.StartItems", (int _, (uint, uint)[] _) => (0, operation, "ok"));
+        Offer("Knightshopper.Purchase.GetStatus", (Guid _) => (1, 0, 1, 5u, "buying"));
+        Assert.True(KnightshopperIpc.TryStartItems(KnightshopperCurrency.Gil, [(1, 1)], out var started, out _));
+        Assert.Equal(operation, started);
+        Assert.Equal(KnightshopperPurchaseState.Running, KnightshopperIpc.GetStatus(started)!.Value.State);
+        KnightshopperIpc.ClearActive();
+    }
+}

@@ -1,5 +1,6 @@
-using Dalamud.Plugin.Ipc;
+using ECommons.EzIpcManager;
 using ECommons.Reflection;
+using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.IPC;
 
@@ -9,63 +10,45 @@ internal static class BossModIpc
     private const string InternalName = "BossMod";
     public const string FatePreset = "Reliquary - FATE";
 
-    private static ICallGateSubscriber<string, bool, bool>? _create;
-    private static ICallGateSubscriber<string, bool>? _setActive;
-    private static ICallGateSubscriber<List<string>>? _getActiveList;
-    private static ICallGateSubscriber<List<string>, bool>? _setActiveList;
-    private static ICallGateSubscriber<string, bool>? _deactivate;
+    [EzIPC("Presets.Create")] private static Func<string, bool, bool> Create { get; set; } = null!;
+    [EzIPC("Presets.SetActive")] private static Func<string, bool> SetActive { get; set; } = null!;
+    [EzIPC("Presets.GetActiveList")] private static Func<List<string>?> GetActiveList { get; set; } = null!;
+    [EzIPC("Presets.SetActiveList")] private static Func<List<string>, bool> SetActiveList { get; set; } = null!;
+    [EzIPC("Presets.Deactivate")] private static Func<string, bool> Deactivate { get; set; } = null!;
     private static List<string> _before = [];
     private static bool _created;
     private static bool _active;
 
+    static BossModIpc() => EzIPC.Init(typeof(BossModIpc), InternalName, SafeWrapper.AnyException);
+
     public static bool IsEnabled =>
         DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
 
-    public static bool IsReady
-    {
-        get
-        {
-            Bind();
-            return _setActive?.HasFunction == true && _create?.HasFunction == true;
-        }
-    }
+    public static bool IsReady => IpcGate.HasFunction("BossMod.Presets.SetActive");
 
     public static bool TryActivateFatePreset(out string? error)
     {
         error = null;
         if (!IsReady)
         {
-            error = Resources.Integrations.IntegrationsStrings.BossModIsntLoaded;
+            error = IntegrationsStrings.BossModIsntLoaded;
             return false;
         }
 
-        try
+        if (!_active)
         {
-            if (!_active)
-            {
-                _before = (_getActiveList?.InvokeFunc() ?? []).Where(n => n != FatePreset).ToList();
-            }
-
-            _active = EnsureCreated() && _setActive!.InvokeFunc(FatePreset);
-            if (!_active)
-            {
-                _created = false;
-                _active = EnsureCreated() && _setActive!.InvokeFunc(FatePreset);
-            }
-
-            if (!_active)
-            {
-                error = Resources.Integrations.IntegrationsStrings.BossModRefusedThePreset;
-            }
-
-            return _active;
+            _before = [.. (GetActiveList() ?? []).Where(name => name != FatePreset)];
         }
-        catch (Exception ex)
+
+        _active = Activate();
+        if (!_active)
         {
-            Svc.Log.Warning(ex, "[Reliquary] Boss Mod preset setup failed.");
-            error = Resources.Integrations.IntegrationsStrings.BossModRefusedThePreset;
-            return false;
+            _created = false;
+            _active = Activate();
         }
+
+        error = _active ? null : IntegrationsStrings.BossModRefusedThePreset;
+        return _active;
     }
 
     public static void DeactivateFatePreset()
@@ -76,64 +59,16 @@ internal static class BossModIpc
         }
 
         _active = false;
-        try
+        if (GetActiveList()?.Contains(FatePreset) == true && !SetActiveList(_before))
         {
-            if (_getActiveList?.InvokeFunc()?.Contains(FatePreset) != true)
-            {
-                return;
-            }
-
-            if (_setActiveList?.InvokeFunc(_before) != true)
-            {
-                _deactivate?.InvokeFunc(FatePreset);
-            }
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Debug(ex, "[Reliquary] Boss Mod preset restore failed.");
+            Deactivate(FatePreset);
         }
     }
 
-    private static bool EnsureCreated()
+    private static bool Activate()
     {
-        if (!_created)
-        {
-            var json = File.ReadAllText(Path.Combine(BundledData.DirectoryPath, "bossmod_fate_preset.json"));
-            _created = _create!.InvokeFunc(json, true);
-        }
-
-        return _created;
-    }
-
-    public static void Dispose()
-    {
-        DeactivateFatePreset();
-        _create = null;
-        _setActive = null;
-        _getActiveList = null;
-        _setActiveList = null;
-        _deactivate = null;
-        _created = false;
-    }
-
-    private static void Bind()
-    {
-        if (_setActive != null || !IsEnabled)
-        {
-            return;
-        }
-
-        try
-        {
-            _create = Svc.PluginInterface.GetIpcSubscriber<string, bool, bool>("BossMod.Presets.Create");
-            _getActiveList = Svc.PluginInterface.GetIpcSubscriber<List<string>>("BossMod.Presets.GetActiveList");
-            _setActiveList = Svc.PluginInterface.GetIpcSubscriber<List<string>, bool>("BossMod.Presets.SetActiveList");
-            _deactivate = Svc.PluginInterface.GetIpcSubscriber<string, bool>("BossMod.Presets.Deactivate");
-            _setActive = Svc.PluginInterface.GetIpcSubscriber<string, bool>("BossMod.Presets.SetActive");
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Debug(ex, "[Reliquary] Boss Mod IPC not available yet.");
-        }
+        var preset = Path.Combine(BundledData.DirectoryPath, "bossmod_fate_preset.json");
+        _created = _created || (File.Exists(preset) && Create(File.ReadAllText(preset), true));
+        return _created && SetActive(FatePreset);
     }
 }

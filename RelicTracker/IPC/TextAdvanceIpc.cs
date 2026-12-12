@@ -1,4 +1,4 @@
-using Dalamud.Plugin.Ipc;
+using ECommons.EzIpcManager;
 using ECommons.Reflection;
 
 namespace RelicTracker.IPC;
@@ -8,11 +8,13 @@ internal static class TextAdvanceIpc
     private const string InternalName = "TextAdvance";
     private const string Owner = "Reliquary";
 
-    private static ICallGateSubscriber<string, ExternalTerritoryConfig, bool>? _enable;
-    private static ICallGateSubscriber<string, bool>? _disable;
-    private static ICallGateSubscriber<bool>? _isPaused;
+    [EzIPC] private static Func<string, ExternalTerritoryConfig, bool> EnableExternalControl { get; set; } = null!;
+    [EzIPC] private static Func<string, bool> DisableExternalControl { get; set; } = null!;
+    [EzIPC("IsPaused")] private static Func<bool> Paused { get; set; } = null!;
     private static bool _holding;
     private static long _retryReleaseAt;
+
+    static TextAdvanceIpc() => EzIPC.Init(typeof(TextAdvanceIpc), InternalName, SafeWrapper.AnyException);
 
     public static bool IsEnabled =>
         DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
@@ -20,78 +22,35 @@ internal static class TextAdvanceIpc
     // Fills and hands over the game's hand-in window; only while this plugin holds it.
     public static bool TryTakeHandIn(bool skipTalk = false)
     {
-        if (!IsEnabled)
+        if (IsPaused())
         {
             return false;
         }
 
-        try
+        _retryReleaseAt = 0;
+        _holding = EnableExternalControl(Owner, new()
         {
-            _enable ??= Svc.PluginInterface.GetIpcSubscriber<string, ExternalTerritoryConfig, bool>("TextAdvance.EnableExternalControl");
-            if (IsPaused())
-            {
-                return false;
-            }
-
-            _retryReleaseAt = 0;
-            _holding = _enable.InvokeFunc(Owner, new()
-            {
-                EnableQuestAccept = false,
-                EnableQuestComplete = false,
-                EnableRewardPick = false,
-                EnableRequestHandin = true,
-                EnableRequestFill = true,
-                EnableAutoInteract = false,
-                EnableTalkSkip = skipTalk ? true : null,
-            });
-            return _holding;
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Warning(ex, "[Reliquary] TextAdvance.EnableExternalControl failed.");
-            return false;
-        }
+            EnableQuestAccept = false,
+            EnableQuestComplete = false,
+            EnableRewardPick = false,
+            EnableRequestHandin = true,
+            EnableRequestFill = true,
+            EnableAutoInteract = false,
+            EnableTalkSkip = skipTalk ? true : null,
+        });
+        return _holding;
     }
 
     // Knightshopper and Lifestream pause TextAdvance while they work.
-    public static bool IsPaused()
-    {
-        if (!IsEnabled)
-        {
-            return false;
-        }
+    public static bool IsPaused() => Paused();
 
-        try
-        {
-            _isPaused ??= Svc.PluginInterface.GetIpcSubscriber<bool>("TextAdvance.IsPaused");
-            return _isPaused.InvokeFunc();
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Debug(ex, "[Reliquary] TextAdvance.IsPaused failed.");
-            return false;
-        }
-    }
-
-    // A failed release keeps the hold, so the next release tries again.
+    // A failed release keeps the hold and tries again; a TextAdvance that is gone holds nothing.
     public static void ReleaseHandIn()
     {
-        if (!_holding)
+        if (_holding)
         {
-            return;
-        }
-
-        try
-        {
-            _disable ??= Svc.PluginInterface.GetIpcSubscriber<string, bool>("TextAdvance.DisableExternalControl");
-            _disable.InvokeFunc(Owner);
-            _holding = false;
-            _retryReleaseAt = 0;
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Warning(ex, "[Reliquary] TextAdvance.DisableExternalControl failed.");
-            _retryReleaseAt = Environment.TickCount64 + 1_000;
+            _holding = !DisableExternalControl(Owner) && IsEnabled;
+            _retryReleaseAt = _holding ? Environment.TickCount64 + 1_000 : 0;
         }
     }
 
@@ -101,14 +60,6 @@ internal static class TextAdvanceIpc
         {
             ReleaseHandIn();
         }
-    }
-
-    public static void Dispose()
-    {
-        ReleaseHandIn();
-        _enable = null;
-        _disable = null;
-        _isPaused = null;
     }
 
     // Field names from TextAdvance's external config (via Questionable); null keeps the player's setting.
