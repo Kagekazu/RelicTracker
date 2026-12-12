@@ -167,6 +167,11 @@ public sealed partial class PluginUI
 
     private void DrawArtisanCraftButton(RelicLine line, string stepName, int slotIndex)
     {
+        if (StageRunnable(line, stepName, slotIndex) && CurrentStepTier(line, slotIndex, GetOwnership()) == line.Steps.IndexOf(stepName))
+        {
+            return;
+        }
+
         // Tool lines: one list per crafter class. Weapon lines: the job's own list if the step has
         // one (the Zodiac base weapons), else one list per step across all classes; a one-time
         // step's list goes away once any job is past that step.
@@ -235,7 +240,7 @@ public sealed partial class PluginUI
         var hasFisherSection = filterBySlot && ShoppingListBuilder.ToolStepHasFisherSection(sheet, stepName);
         var oneTimeUnlocked = IsStepUnlockedOnAnyJob(line, stepName);
         HashSet<string> seen = new(StringComparer.OrdinalIgnoreCase);
-        Func<uint, uint> ownedLookup = CreateOwnedLookup();
+        Func<uint, uint> ownedLookup = ShoppingListBuilder.HqAware(sheet, CreateOwnedLookup());
         var questIndex = ShoppingListBuilder.BuildQuestRewardIndex(sheet);
 
         List<ExpansionMaterialRow> matched = [];
@@ -390,7 +395,8 @@ public sealed partial class PluginUI
                 name,
                 weaponsCap: 1,
                 questIndex,
-                ownedLookup);
+                ownedLookup,
+                filterBySlot ? slotIndex : -1);
             // Collectables traded for components: only ones good enough count, and components already held cover some.
             if (ExchangeSourceFor(line, stepName, slotIndex, itemIds) is var (component, source))
             {
@@ -403,7 +409,7 @@ public sealed partial class PluginUI
                 need = (uint)((trade.Need + trade.ReceiveCount - 1) / trade.ReceiveCount * trade.CostCount);
                 ownedQuestCredit = Math.Min(need, GetOnCharacterItemCount(trade.Item) / (uint)trade.ReceiveCount * (uint)trade.CostCount);
             }
-            var displayName = ItemDisplayNames.Label(itemIds, name);
+            var displayName = ItemDisplayNames.Label(itemIds, name) + (row.Hq ? ShoppingListBuilder.HqMark : string.Empty);
             var where = data.MaterialSources.TryGetValue(name, out var src) ? DataText.Get("material_sources", src, name) : row.ObtainLabel;
             return new(
                 displayName,
@@ -420,7 +426,8 @@ public sealed partial class PluginUI
                 row.ObtainVia,
                 itemIds.FirstOrDefault(id => id != 0),
                 row.OneTime,
-                row.UnlockQuest);
+                row.UnlockQuest,
+                row.Hq);
         }
     }
 
@@ -572,7 +579,8 @@ public sealed partial class PluginUI
         string? ObtainVia = null,
         uint ItemId = 0,
         bool OneTime = false,
-        uint UnlockQuest = 0)
+        uint UnlockQuest = 0,
+        bool Hq = false)
     {
         public uint Owned => OwnedInventory + OwnedQuestCredit;
     }

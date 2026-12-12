@@ -186,7 +186,7 @@ public sealed partial class PluginUI
     // Upgrade quests and job-bound trades work on the job the player is on.
     private (bool WrongJob, int Gearset) JobFor(RelicLine line, string stepName, string? job)
     {
-        var jobBound = catalog.QuestsFor(line.CollectType, stepName) is not null || catalog.TradeFor(line.CollectType, stepName)?.JobBound == true;
+        var jobBound = !BuysLucisTool(line, stepName, line.JobList.IndexOf(job ?? string.Empty)) && (catalog.QuestsFor(line.CollectType, stepName) is not null || catalog.TradeFor(line.CollectType, stepName)?.JobBound == true);
         var wrongJob = jobBound && !string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
         return (wrongJob, wrongJob ? GearsetFor(job) : -1);
     }
@@ -237,6 +237,18 @@ public sealed partial class PluginUI
         if (line.CollectType == CosmicLine)
         {
             return withTurnIn ? PlanCosmic(line, stepName, slot) : ([], []);
+        }
+
+        if (BuysLucisTool(line, stepName, slot))
+        {
+            List<StepAction> purchase = [];
+            List<string> left = [];
+            if (withTurnIn)
+            {
+                PlanBuyTool(line, slot, line.TierCount - 1, "Gil", purchase, left);
+            }
+
+            return (purchase, left);
         }
 
         List<StepAction> buys = [];
@@ -366,7 +378,9 @@ public sealed partial class PluginUI
                     () => ArtisanIpc.TryStartRelicToolList(artisanStep, craftSlot, out var error) ? null : error,
                     ArtisanIpc.IsBusy,
                     () => productIds.All(id => StepItemRemaining(line, stepName, slot, id) == 0),
-                    () => { }));
+                    () => { },
+                    null,
+                    () => products.Any(item => item.Hq && GetOnCharacterItemCount(item.ItemId) > GetOnCharacterHqCount(item.ItemId)) ? RelicsStrings.CraftNeedsHighQuality : null));
             }
             else
             {
@@ -446,24 +460,19 @@ public sealed partial class PluginUI
             }
 
             // After the first class's coffer, the other classes' base tools are bought.
-            if (toolLine is not null && line.Steps.IndexOf(stepName) == 0
-                && KnightshopperIpc.IsReady && KnightshopperIpc.TryParseCurrency(toolLine.BaseToolCurrency, out var currency))
+            if (toolLine is not null && line.Steps.IndexOf(stepName) == 0)
             {
-                var tool = line.RelicId(slot, 0);
-                turnIn.Add(new(
-                    Loc.Format(RelicsStrings.RunnerBuy, ItemDisplayNames.Resolve(tool, string.Empty), KnightshopperIpc.CurrencyLabel(currency)),
-                    () => KnightshopperIpc.TryStartItems(currency, [(tool, GetOnCharacterItemCount(tool) + 1)], out var message) ? null : message,
-                    () => KnightshopperIpc.IsBusy() || KnightshopperIpc.GetActiveStatus() is { IsFinished: false },
-                    () =>
-                    {
-                        InvalidateOwnershipCache();
-                        return GetOwnership().IsStepDoneOrManual(line, slot, 0);
-                    },
-                    () => KnightshopperIpc.CancelActive()));
+                PlanBuyTool(line, slot, 0, toolLine.BaseToolCurrency, turnIn, manual);
                 return;
             }
 
             manual.Add(stepName == "Zodiac" ? RelicsStrings.ZodiacRecreationManual : RelicsStrings.RunnerTradeForWeapon);
+            return;
+        }
+
+        if (LucisToolShortcut.Applies(line) && slot < line.JobList.Count && ClassLevel(line.JobList[slot]) < LucisToolShortcut.QuestLevel)
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerLevelClass, GameText.Job(line.JobList[slot]), LucisToolShortcut.QuestLevel));
             return;
         }
 
@@ -522,6 +531,39 @@ public sealed partial class PluginUI
             manual.Add(Loc.Format(RelicsStrings.OpenToolCoffer, ItemDisplayNames.Resolve(coffer, string.Empty)));
         }
     }
+
+    private bool BuysLucisTool(RelicLine line, string stepName, int slot) =>
+        LucisToolShortcut.Applies(line) && slot >= 0 && LucisToolShortcut.IsUnlocked(line, GetOwnership(), slot)
+        && (stepName != line.StepName(0)
+            || catalog.QuestsFor(line.CollectType, stepName)?.ForSlot(slot)?.OneTime.All(id => IsQuestDone(id + 65536u)) == true);
+
+    private void PlanBuyTool(RelicLine line, int slot, int tier, string currencyName, List<StepAction> actions, List<string> manual)
+    {
+        var tool = line.RelicId(slot, tier);
+        var name = ItemDisplayNames.Resolve(tool, string.Empty);
+        if (!KnightshopperIpc.IsReady || !KnightshopperIpc.TryParseCurrency(currencyName, out var currency))
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerManualBuy, name, GameText.Name(currencyName)), "Knightshopper"));
+            return;
+        }
+
+        actions.Add(new(
+            Loc.Format(RelicsStrings.RunnerBuy, name, KnightshopperIpc.CurrencyLabel(currency)),
+            () => KnightshopperIpc.TryStartItems(currency, [(tool, GetOnCharacterItemCount(tool) + 1)], out var message) ? null : message,
+            () => KnightshopperIpc.IsBusy() || KnightshopperIpc.GetActiveStatus() is { IsFinished: false },
+            () =>
+            {
+                InvalidateOwnershipCache();
+                return GetOwnership().IsStepDoneOrManual(line, slot, tier);
+            },
+            () => KnightshopperIpc.CancelActive()));
+    }
+
+    private static int ClassLevel(string job) =>
+        Svc.Data.GetExcelSheet<ClassJob>().GetRowOrDefault(GameSheets.English<ClassJob>()
+            .FirstOrDefault(row => string.Equals(row.Abbreviation.ToString(), job, StringComparison.OrdinalIgnoreCase)).RowId) is { RowId: > 0 } classJob
+            ? Svc.PlayerState.GetClassJobLevel(classJob)
+            : 0;
 
     private void PlanTrade(RelicLine line, string stepName, int slot, StepTrade trade, List<StepAction> turnIn, List<string> manual)
     {

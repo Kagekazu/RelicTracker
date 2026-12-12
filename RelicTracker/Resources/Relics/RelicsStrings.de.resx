@@ -617,4 +617,10 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="OpenToolCoffer" xml:space="preserve">
     <value>Öffne „{0}“ aus deinem Inventar: Darin ist das Werkzeug für deine aktuelle Klasse.</value>
   </data>
+  <data name="CraftNeedsHighQuality" xml:space="preserve">
+    <value>Einige haben nur normale Qualität. Dieser Tausch nimmt nur hochwertige an.</value>
+  </data>
+  <data name="RunnerLevelClass" xml:space="preserve">
+    <value>Bring {0} auf Stufe {1}: Der Klassenauftrag, der dieses Werkzeug gibt, setzt sie voraus</value>
+  </data>
 </root>

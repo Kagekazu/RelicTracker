@@ -219,6 +219,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string CraftNeedsHighQuality {
+            get {
+                return ResourceManager.GetString("CraftNeedsHighQuality", resourceCulture);
+            }
+        }
+
         internal static string CraftWithArtisan {
             get {
                 return ResourceManager.GetString("CraftWithArtisan", resourceCulture);
@@ -684,6 +690,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerIdle {
             get {
                 return ResourceManager.GetString("RunnerIdle", resourceCulture);
+            }
+        }
+
+        internal static string RunnerLevelClass {
+            get {
+                return ResourceManager.GetString("RunnerLevelClass", resourceCulture);
             }
         }
 

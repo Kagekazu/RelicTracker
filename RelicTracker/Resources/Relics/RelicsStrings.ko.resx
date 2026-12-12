@@ -621,4 +621,10 @@
   <data name="OpenToolCoffer" xml:space="preserve">
     <value>소지품에서 '{0}'을(를) 여세요. 현재 클래스의 도구를 얻을 수 있습니다.</value>
   </data>
+  <data name="CraftNeedsHighQuality" xml:space="preserve">
+    <value>일부가 일반 품질로 제작되었습니다. 이 교환은 고품질(HQ)만 받습니다.</value>
+  </data>
+  <data name="RunnerLevelClass" xml:space="preserve">
+    <value>{0} 레벨을 {1}까지 올리세요. 이 도구를 주는 클래스 퀘스트에 필요합니다</value>
+  </data>
 </root>

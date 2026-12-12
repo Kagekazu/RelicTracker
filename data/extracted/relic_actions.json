@@ -1093,6 +1093,255 @@
       ]
     }
   },
+  "Lucis Tools": {
+    "Mastercraft": {
+      "oneTime": [],
+      "repeatable": [],
+      "prerequisites": [],
+      "mainScenario": [],
+      "slots": [
+        {
+          "oneTime": [
+            539
+          ],
+          "repeatable": [],
+          "prerequisites": [
+            184,
+            138,
+            205,
+            139,
+            140,
+            141,
+            142,
+            168,
+            169,
+            536,
+            537,
+            538
+          ],
+          "mainScenario": []
+        },
+        {
+          "oneTime": [
+            302
+          ],
+          "repeatable": [],
+          "prerequisites": [
+            185,
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301
+          ],
+          "mainScenario": []
+        },
+        {
+          "oneTime": [
+            284
+          ],
+          "repeatable": [],
+          "prerequisites": [
+            186,
+            273,
+            274,
+            275,
+            276,
+            277,
+            278,
+            279,
+            280,
+            281,
+            282,
+            283
+          ],
+          "mainScenario": []
+        },
+        {
+          "oneTime": [
+            658
+          ],
+          "repeatable": [],
+          "prerequisites": [
+            187,
+            608,
+            610,
+            611,
+            613,
+            614,
+            615,
+            616,
+            617,
+            655,
+            656,
+            657
+          ],
+          "mainScenario": []
+        },
+        {
+          "oneTime": [
+            66
+          ],
+          "repeatable": [],
+          "prerequisites": [
+            188,
+            105,
+            209,
+            106,
+            135,
+            136,
+            137,
+            51,
+            61,
+            63,
+            64,
+            65
+          ],
+          "mainScenario": []
+        },
+        {
+          "oneTime": [
+            654
+          ],
+          "repeatable": [],
+          "prerequisites": [
+            189,
+            534,
+            535,
+            587,
+            589,
+            590,
+            591,
+            592,
+            593,
+            651,
+            652,
+            653
+          ],
+          "mainScenario": []
+        },
+        {
+          "oneTime": [
+            650
+          ],
+          "repeatable": [],
+          "prerequisites": [
+            190,
+            575,
+            577,
+            578,
+            580,
+            581,
+            582,
+            583,
+            584,
+            647,
+            648,
+            649
+          ],
+          "mainScenario": []
+        },
+        {
+          "oneTime": [
+            270
+          ],
+          "repeatable": [],
+          "prerequisites": [
+            191,
+            271,
+            254,
+            255,
+            257,
+            258,
+            259,
+            260,
+            266,
+            267,
+            268,
+            269
+          ],
+          "mainScenario": []
+        },
+        {
+          "oneTime": [
+            646
+          ],
+          "repeatable": [],
+          "prerequisites": [
+            192,
+            597,
+            599,
+            600,
+            602,
+            603,
+            604,
+            605,
+            606,
+            643,
+            644,
+            645
+          ],
+          "mainScenario": []
+        },
+        {
+          "oneTime": [
+            13
+          ],
+          "repeatable": [],
+          "prerequisites": [
+            193,
+            3,
+            208,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "mainScenario": []
+        },
+        {
+          "oneTime": [
+            1118
+          ],
+          "repeatable": [],
+          "prerequisites": [
+            1134,
+            1107,
+            1108,
+            1109,
+            1110,
+            1111,
+            1112,
+            1113,
+            1114,
+            1115,
+            1116,
+            1117
+          ],
+          "mainScenario": []
+        }
+      ]
+    },
+    "Supra": {
+      "oneTime": [],
+      "repeatable": [],
+      "prerequisites": [
+        1423
+      ],
+      "mainScenario": []
+    }
+  },
   "Skysteel Tools": {
     "Skysteel": {
       "itemQuests": [],

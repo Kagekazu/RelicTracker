@@ -59,6 +59,30 @@ public class AuditFixTests
     }
 
     [Fact]
+    public void AnotherJobsSealGivesNoCredit()
+    {
+        ExpansionMaterialRow Row(string material, string role, int job, string? craftOf = null, uint id = 0) => new()
+        {
+            Step = "Supra", Material = material, Role = role, CraftOf = craftOf, PerUnit = 2, MaterialIds = id == 0 ? [] : [id],
+            Jobs = [.. Enumerable.Range(0, 11).Select(slot => (bool?)(slot == job))],
+        };
+        var index = ShoppingListBuilder.BuildQuestRewardIndex(Sheet("DoHDoL", Row("Mining Seal", "quest", 8, id: 900), Row("Demimateria", "covers", 8, "Mining Seal")));
+
+        Assert.Equal(2u, ShoppingListBuilder.QuestCreditFor("Supra", "Demimateria", 1, index, id => id == 900 ? 1u : 0u, toolSlot: 8));
+        Assert.Equal(0u, ShoppingListBuilder.QuestCreditFor("Supra", "Demimateria", 1, index, id => id == 900 ? 1u : 0u, toolSlot: 9));
+    }
+
+    [Fact]
+    public void HighQualityPartsOnlyCountTheirHighQualityCopies()
+    {
+        var sheet = Sheet("DoHDoL", new ExpansionMaterialRow { Material = "Petrified Orb", MaterialIds = [10100], Hq = true });
+        var owned = ShoppingListBuilder.HqAware(sheet, id => id switch { 10100 => 5u, 10100 + ShoppingListBuilder.HqItemOffset => 2u, 10124 => 7u, _ => 0u });
+
+        Assert.Equal(2u, owned(10100));
+        Assert.Equal(7u, owned(10124));
+    }
+
+    [Fact]
     public void ArmorCostsComeFromShopPricesPerSlot()
     {
         var line = new ArmorLine

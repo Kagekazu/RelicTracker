@@ -87,6 +87,7 @@ public static class ShoppingListBuilder
         }
 
         QuestRewardIndex questRewards = BuildQuestRewardIndex(sheet);
+        ownedLookup = HqAware(sheet, ownedLookup);
 
         // Lucis Tools: only the first job per category farms materials; the rest buy their tool
         // from a Calamity Salvager once that first Lucis tool exists.
@@ -258,7 +259,7 @@ public static class ShoppingListBuilder
                 Step = key.Source,
                 StepOrder = stepOrder,
                 Material = key.Material,
-                DisplayMaterial = ItemDisplayNames.Label(itemIds, key.Material),
+                DisplayMaterial = ItemDisplayNames.Label(itemIds, key.Material) + (firstRow.Hq ? HqMark : string.Empty),
                 Need = need,
                 OwnedInventory = ownedInventory,
                 OwnedQuestCredit = ownedQuestCredit,
@@ -307,6 +308,15 @@ public static class ShoppingListBuilder
         }
 
         return result;
+    }
+
+    public const uint HqItemOffset = 1_000_000;
+    public const string HqMark = " \uE03C";
+
+    public static Func<uint, uint> HqAware(ExpansionSheet sheet, Func<uint, uint> ownedLookup)
+    {
+        var hqOnly = sheet.Materials.Where(row => row.Hq).SelectMany(row => row.MaterialIds).ToHashSet();
+        return itemId => ownedLookup(hqOnly.Contains(itemId) ? itemId + HqItemOffset : itemId);
     }
 
     // A row with several IDs needs one of each (the 12 Atma), so each item only counts up to its share.
@@ -433,7 +443,8 @@ public static class ShoppingListBuilder
         string material,
         int weaponsCap,
         QuestRewardIndex questRewards,
-        Func<uint, uint> ownedLookup)
+        Func<uint, uint> ownedLookup,
+        int toolSlot = -1)
     {
         if (weaponsCap <= 0
             || !questRewards.CoversByStep.TryGetValue(catalogStep, out var byProduct))
@@ -450,7 +461,9 @@ public static class ShoppingListBuilder
                 continue;
             }
 
-            if (!questRewards.ProductIds.TryGetValue(product, out var productIds))
+            if (!questRewards.ProductIds.TryGetValue(product, out var productIds)
+                || (toolSlot >= 0 && questRewards.ProductJobs.TryGetValue(product, out var jobs)
+                    && !ToolMaterialAppliesToSlot(jobs, toolSlot, stepHasFisherSection: true)))
             {
                 continue;
             }

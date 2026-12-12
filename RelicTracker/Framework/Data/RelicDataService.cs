@@ -74,6 +74,9 @@ public sealed class ExpansionMaterialRow
     [JsonPropertyName("craftable")]
     public bool Craftable { get; set; }
 
+    [JsonPropertyName("hq")]
+    public bool Hq { get; set; }
+
     [JsonIgnore]
     public string ObtainLabel => MaterialObtain.Label(Obtain, ObtainVia);
 }

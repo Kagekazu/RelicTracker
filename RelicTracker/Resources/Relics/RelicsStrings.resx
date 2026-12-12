@@ -616,4 +616,10 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="AllJobsTable" xml:space="preserve">
     <value>All jobs table</value>
   </data>
+  <data name="CraftNeedsHighQuality" xml:space="preserve">
+    <value>Some came out normal quality. This trade only takes high-quality ones.</value>
+  </data>
+  <data name="RunnerLevelClass" xml:space="preserve">
+    <value>Level {0} to {1}: the class quest that gives this tool needs it</value>
+  </data>
 </root>

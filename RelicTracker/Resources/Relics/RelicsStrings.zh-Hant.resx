@@ -616,4 +616,10 @@
   <data name="OpenToolCoffer" xml:space="preserve">
     <value>從背包中開啟「{0}」：它會給出你目前職業的工具。</value>
   </data>
+  <data name="CraftNeedsHighQuality" xml:space="preserve">
+    <value>部分成品為普通品質。此兌換只接受高品質（HQ）物品。</value>
+  </data>
+  <data name="RunnerLevelClass" xml:space="preserve">
+    <value>請將{0}升到{1}級：給予此工具的職業任務需要該等級</value>
+  </data>
 </root>

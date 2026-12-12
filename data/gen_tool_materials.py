@@ -52,7 +52,6 @@ def add(step, material, per, *slots, role=None, craft_of=None, purchase=None):
     rows.append(row)
 
 # ===== Lucis Tools (ARR) - shared currencies =====
-rows.append({"step":"Supra","material":"Fieldcraft Demimateria III","perUnit":2,"jobs":ALL})
 rows.append({"step":"Supra","material":"Mastercraft Demimateria","perUnit":1,"jobs":ALL})
 rows.append({"step":"Lucis","material":"Moonstone","perUnit":5,"jobs":ALL,"purchase":{"currency":"GC seals","unit":4000}})
 
@@ -65,9 +64,9 @@ def talan_seal(step, cls, seal, items):
         add(step, name, count, s)
         add(step, name, count, s, role="covers", craft_of=seal)
 
-talan_seal("Supra", "MIN", "Talan's Seal of Mining", [("Antumbral Rock", 30)])
-talan_seal("Supra", "BTN", "Talan's Seal of Botany", [("Redolent Log", 30)])
-talan_seal("Supra", "FSH", "Talan's Seal of Fishing", [("Olgoi-Khorkhoi", 1)])
+talan_seal("Supra", "MIN", "Talan's Seal of Mining", [("Antumbral Rock", 30), ("Fieldcraft Demimateria III", 2)])
+talan_seal("Supra", "BTN", "Talan's Seal of Botany", [("Redolent Log", 30), ("Fieldcraft Demimateria III", 2)])
+talan_seal("Supra", "FSH", "Talan's Seal of Fishing", [("Olgoi-Khorkhoi", 1), ("Fieldcraft Demimateria III", 2)])
 talan_seal("Lucis", "MIN", "Talan's Seal of Mining Mastery", [("Magicked Oilcloth", 15), ("Antumbral Rock", 30)])
 talan_seal("Lucis", "BTN", "Talan's Seal of Botany Mastery", [("Bamboo Paper", 15), ("Redolent Log", 30)])
 talan_seal("Lucis", "FSH", "Talan's Seal of Fishing Mastery", [("Glacier Crystal", 15), ("Gigant Clam", 10)])
@@ -94,11 +93,13 @@ def raw_materials(item_id, quantity):
             total[raw] = total.get(raw, 0) + raw_amount
     return total
 
-def craft_step(step, count, products, flatten=False):
-    """One turn-in item per crafter (CRP..CUL) with its game recipe; flatten lists raws without their precrafts."""
+def craft_step(step, count, products, flatten=False, hq=False):
+    """One turn-in item per crafter (CRP..CUL) with its game recipe; flatten lists raws without their precrafts; hq: the trade only takes HQ."""
     shared = {row["material"] for row in rows if row["step"] == step and all(row["jobs"])}
     for s, product in enumerate(products):
         add(step, product, count, s, role="craft")
+        if hq:
+            rows[-1]["hq"] = True
         for part, amount in ingredients(item_index.resolve(product), count, s).items():
             name = item_names[part]
             if name in shared:
@@ -112,17 +113,17 @@ def craft_step(step, count, products, flatten=False):
             for raw, raw_amount in raw_materials(part, amount).items():
                 add(step, item_names[raw], raw_amount, s, craft_of=name if precraft else product)
 
-# Lucis Tools crafters craft a class turn-in each step; the shared demimateria / Moonstone rows above
+# Lucis Tools crafters craft a class turn-in each step; the shared Mastercraft Demimateria / Moonstone rows above
 # cover the rest.
 craft_step("Supra", 1, [
     "Reinforced Spruce Plywood", "Balanced Darksteel Hook", "Reinforced Darksteel Wire", "Calibrated Rose Gold Cog",
     "Water-hardened Hippogryph Strap", "Intricate Silver Brocade", "Concentrated Spirits of Salt", "Rich Tomato Relish",
 ])
-# Talan takes 5 of the class item per Lucis tool.
+# Talan takes 5 of the class item per Lucis tool, HQ only (SpecialShop 1769555, CostType 1).
 craft_step("Lucis", 5, [
     "Petrified Orb", "Mummer's Daggers", "Lapdog Collar Bell", "Fluorite Lens",
     "Patent Leather", "Camlet", "Enchanted Quicksilver", "Duck Broth",
-])
+], hq=True)
 
 # ===== Skysteel +1 (IL455) - craft 20 =====
 craft_step("Skysteel +1", 20, [

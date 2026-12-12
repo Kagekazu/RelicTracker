@@ -621,4 +621,10 @@
   <data name="OpenToolCoffer" xml:space="preserve">
     <value>所持品の「{0}」を開けてください。現在のクラスの道具が手に入ります。</value>
   </data>
+  <data name="CraftNeedsHighQuality" xml:space="preserve">
+    <value>一部が通常品質で完成しました。この交換ではHQ品しか受け付けません。</value>
+  </data>
+  <data name="RunnerLevelClass" xml:space="preserve">
+    <value>{0}をレベル{1}まで上げてください。この道具がもらえるクラスクエストに必要です</value>
+  </data>
 </root>

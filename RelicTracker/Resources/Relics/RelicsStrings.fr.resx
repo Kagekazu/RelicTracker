@@ -621,4 +621,10 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="OpenToolCoffer" xml:space="preserve">
     <value>Ouvrez « {0} » depuis votre inventaire : vous obtiendrez l'outil de votre classe actuelle.</value>
   </data>
+  <data name="CraftNeedsHighQuality" xml:space="preserve">
+    <value>Certains objets sont de qualité normale. Cet échange n'accepte que la haute qualité.</value>
+  </data>
+  <data name="RunnerLevelClass" xml:space="preserve">
+    <value>Montez {0} au niveau {1} : la quête de classe qui donne cet outil l'exige</value>
+  </data>
 </root>

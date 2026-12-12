@@ -30,6 +30,8 @@ public class BundledDataTests
         var quests = Load<Dictionary<string, Dictionary<string, StepQuests>>>("relic_actions.json");
         Assert.Contains(361u, quests["A Relic Reborn"]["Zodiac"].OneTime);
         Assert.Equal(10, quests["A Relic Reborn"]["Relic"].Slots.Count);
+        Assert.Equal([539u], quests["Lucis Tools"]["Mastercraft"].ForSlot(0)!.OneTime);
+        Assert.Equal([1423u], quests["Lucis Tools"]["Supra"].Prerequisites);
     }
 
     [Fact]

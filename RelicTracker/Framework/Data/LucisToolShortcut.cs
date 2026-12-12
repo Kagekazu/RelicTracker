@@ -6,6 +6,7 @@ public static class LucisToolShortcut
 {
     public const string CollectType = "Lucis Tools";
     public const int SalvagerGil = 1_000;
+    public const int QuestLevel = 50;
 
     public static readonly IReadOnlyList<string> CategoryNames = ["crafter", "gatherer"];
 

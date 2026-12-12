@@ -22,11 +22,12 @@ public sealed partial class PluginUI
             return line.CollectType == CosmicLine || catalog.QuestsFor(line.CollectType, stepName) is not null || catalog.TradeFor(line.CollectType, stepName) is not null;
         }
 
-        var ownership = GetOwnership();
-        return stepName != line.StepName(0)
-            && !LucisToolShortcut.IsUnlocked(line, ownership, slot)
-            && !LucisToolShortcut.SkippedSlots(line, ownership, config.LucisFirstJob).Contains(slot);
+        return stepName == line.StepName(0) || BuysLucisTool(line, stepName, slot) || !WaitsForFirstLucis(line, slot);
     }
+
+    private bool WaitsForFirstLucis(RelicLine line, int slot) =>
+        LucisToolShortcut.Applies(line) && !LucisToolShortcut.IsUnlocked(line, GetOwnership(), slot)
+        && LucisToolShortcut.SkippedSlots(line, GetOwnership(), config.LucisFirstJob).Contains(slot);
 
     private void DrawStageCard(RelicLine line, string job, int slot, int tier, int current, int tierCount, RelicOwnership ownership)
     {
@@ -45,7 +46,11 @@ public sealed partial class PluginUI
         }
         else
         {
-            DrawMissingChip(line, stepName, slot);
+            if (!BuysLucisTool(line, stepName, slot))
+            {
+                DrawMissingChip(line, stepName, slot);
+            }
+
             if (StageRunnable(line, stepName, slot))
             {
                 DrawStagePlan(GetStagePlan(line, stepName, slot));
@@ -64,7 +69,7 @@ public sealed partial class PluginUI
     private void DrawFinishRelicButton(RelicLine line, string job, int slot, RelicOwnership ownership)
     {
         var current = slot < 0 ? int.MaxValue : CurrentStepTier(line, slot, ownership);
-        if (current >= VisibleTierCount(line) || !StageRunnable(line, line.StepName(current), slot))
+        if (current >= VisibleTierCount(line) || !StageRunnable(line, line.StepName(current), slot) || WaitsForFirstLucis(line, slot))
         {
             return;
         }

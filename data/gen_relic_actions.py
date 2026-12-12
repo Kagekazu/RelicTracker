@@ -34,12 +34,13 @@ EXCHANGES_OUT = ROOT / "extracted" / "collectable_exchanges.json"
 QUEST_ROW_BASE = 65536
 MAIN_SCENARIO_SECTIONS = {0, 1}
 # Lines whose quest matches were checked by hand; Zodiac also matches unrelated quests that show a relic.
-CHECKED_LINES = {"Manderville Weapons", "Resistance Weapons", "Anima Weapons", "Phantom Weapons", "A Relic Reborn", "Splendorous Tools", "Skysteel Tools"}
+CHECKED_LINES = {"Manderville Weapons", "Resistance Weapons", "Anima Weapons", "Phantom Weapons", "A Relic Reborn", "Splendorous Tools", "Skysteel Tools", "Lucis Tools"}
 # Each job has its own quest for these steps; the quest whose reward is that job's relic.
-PER_JOB_STEPS = {("A Relic Reborn", "Relic")}
+PER_JOB_STEPS = {("A Relic Reborn", "Relic"), ("Lucis Tools", "Mastercraft")}
 # NPC upgrades with no quest (Zodiac Zenith to Zeta); unrelated quests that show these weapons are ignored.
 QUESTLESS_STEPS = {("A Relic Reborn", step) for step in ("Zenith", "Atma", "Animus", "Novus", "Nexus", "Zeta")} | {
-    ("Skysteel Tools", "Skysteel +1"), ("Skysteel Tools", "Dragonsung")}  # traded at Denys
+    ("Skysteel Tools", "Skysteel +1"), ("Skysteel Tools", "Dragonsung"),  # traded at Denys
+    ("Lucis Tools", "Supra"), ("Lucis Tools", "Lucis")}  # traded at Talan
 # One-time quests that open an NPC upgrade step (from the step notes); they run before the trade.
 STEP_UNLOCKS = {
     ("A Relic Reborn", "Atma"): [1435],  # Up in Arms
@@ -47,6 +48,7 @@ STEP_UNLOCKS = {
     ("A Relic Reborn", "Novus"): [1462, 1464],  # Celestial Radiance, Star Light, Star Bright
     ("A Relic Reborn", "Nexus"): [206],  # Mmmmmm, Soulglazed Relics
     ("A Relic Reborn", "Zeta"): [560],  # Rise and Shine
+    ("Lucis Tools", "Supra"): [1423],  # Just Tooling Around
 }
 # Quests whose PreviousQuest columns don't list what they need: His Dark Materia follows Wherefore Art Thou, Zodiac.
 EXTRA_PREVIOUS = {361: [356]}

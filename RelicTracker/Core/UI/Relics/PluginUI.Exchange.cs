@@ -14,6 +14,7 @@ public sealed partial class PluginUI
     {
         ["Splendorous Tools"] = new(38809, "Scrips", null),
         ["Skysteel Tools"] = new(29679, "Gil", "Augmented Dragonsung"),
+        [LucisToolShortcut.CollectType] = new(0, "Gil", null),
     };
 
     private ExchangeSlot? ExchangeSlotFor(RelicLine line, string stepName, int slot, out ExchangeStep step)

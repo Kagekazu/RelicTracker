@@ -237,8 +237,9 @@ public sealed partial class PluginUI
         {
             if (!cache.TryGetValue(itemId, out uint count))
             {
-                count = GetOnCharacterItemCount(itemId);
-                uint mogVault = mogVaultReady ? MogVaultIpc.GetOwnedCount(itemId) : 0;
+                var hqOnly = itemId is >= ShoppingListBuilder.HqItemOffset and < 2 * ShoppingListBuilder.HqItemOffset;
+                count = hqOnly ? GetOnCharacterHqCount(itemId - ShoppingListBuilder.HqItemOffset) : GetOnCharacterItemCount(itemId);
+                uint mogVault = mogVaultReady && !hqOnly ? MogVaultIpc.GetOwnedCount(itemId) : 0;
                 if (mogVault > count)
                 {
                     count = mogVault;
@@ -259,6 +260,12 @@ public sealed partial class PluginUI
     }
 
     private const uint CollectableItemOffset = 500_000;
+
+    private static unsafe uint GetOnCharacterHqCount(uint itemId)
+    {
+        var inventory = InventoryManager.Instance();
+        return inventory == null ? 0 : (uint)Math.Max(0, inventory->GetInventoryItemCount(itemId, isHq: true));
+    }
 
     private static unsafe uint GetOnCharacterItemCount(uint itemId)
     {
