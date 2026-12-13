@@ -43,7 +43,7 @@ public sealed partial class PluginUI
         }
 
         ProgressLoop? loop = null;
-        var rounds = 0;
+        int rounds;
         farms.Add(new(
             Loc.Format(RelicsStrings.RunnerDigMaps, what),
             () =>
