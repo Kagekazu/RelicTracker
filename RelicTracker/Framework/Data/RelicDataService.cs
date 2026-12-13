@@ -1,4 +1,3 @@
-using System.Globalization;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Materials;
 
@@ -6,75 +5,45 @@ namespace RelicTracker.Framework;
 
 public sealed class RelicManifest
 {
-    [JsonPropertyName("source")]
-    public string Source { get; set; } = string.Empty;
-
-    [JsonPropertyName("sheetVersion")]
     public string SheetVersion { get; set; } = string.Empty;
-
-    [JsonPropertyName("patch")]
-    public string Patch { get; set; } = string.Empty;
-
-    [JsonPropertyName("expansions")]
-    public List<string> Expansions { get; set; } = [];
 }
 
 public sealed class ExpansionMaterialRow
 {
-    [JsonPropertyName("step")]
     public string? Step { get; set; }
 
-    [JsonPropertyName("material")]
     public string? Material { get; set; }
 
-    [JsonPropertyName("materialIds")]
     public List<uint> MaterialIds { get; set; } = [];
 
-    [JsonPropertyName("jobs")]
     public List<bool?> Jobs { get; set; } = [];
 
-    [JsonPropertyName("perUnit")]
-    [JsonConverter(typeof(FlexibleDoubleJsonConverter))]
-    public double? PerUnit { get; set; }
+    public uint PerUnit { get; set; }
 
-    [JsonIgnore]
-    public uint PerUnitCount => (uint)Math.Max(0, Math.Round(PerUnit ?? 0));
-
-    [JsonPropertyName("purchase")]
     public MaterialPurchase? Purchase { get; set; }
 
-    [JsonPropertyName("role")]
     public string? Role { get; set; }
 
-    [JsonPropertyName("craftOf")]
     public string? CraftOf { get; set; }
 
     // craft, gather, fish, buy, trade, or content
-    [JsonPropertyName("obtain")]
     public string? Obtain { get; set; }
 
     // Currency for buy, token for trades, or a zone hint.
-    [JsonPropertyName("obtainVia")]
     public string? ObtainVia { get; set; }
 
-    [JsonPropertyName("buyAlternative")]
     public string? BuyAlternative { get; set; }
 
-    [JsonPropertyName("buyAlternativeQuest")]
     public uint BuyAlternativeQuest { get; set; }
 
     // Needed once, before the first weapon of the step - not per job.
-    [JsonPropertyName("oneTime")]
     public bool OneTime { get; set; }
 
-    [JsonPropertyName("unlockQuest")]
     public uint UnlockQuest { get; set; }
 
     // Has a recipe although it's usually obtained another way (bought Anima crafts).
-    [JsonPropertyName("craftable")]
     public bool Craftable { get; set; }
 
-    [JsonPropertyName("hq")]
     public bool Hq { get; set; }
 
     [JsonIgnore]
@@ -101,17 +70,13 @@ public static class MaterialObtain
 
 public sealed class MaterialPurchase
 {
-    [JsonPropertyName("currency")]
     public string Currency { get; set; } = string.Empty;
 
-    [JsonPropertyName("unit")]
     public int Unit { get; set; }
 }
 
 public sealed class ExpansionSheet
 {
-    public string Id { get; set; } = string.Empty;
-
     public List<ExpansionMaterialRow> Materials { get; set; } = [];
 }
 
@@ -132,49 +97,8 @@ public sealed class ArmorCostRow
     public uint AllTotal => (uint)(SlotPrices.Sum(price => price) * Sets);
 }
 
-internal sealed class FlexibleDoubleJsonConverter : JsonConverter<double?>
-{
-    public override double? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
-        reader.TokenType switch
-        {
-            JsonTokenType.Null => null,
-            JsonTokenType.Number => reader.GetDouble(),
-            JsonTokenType.String => TryParse(reader.GetString()),
-            var _ => null
-        };
-
-    public override void Write(Utf8JsonWriter writer, double? value, JsonSerializerOptions options)
-    {
-        if (value is null)
-        {
-            writer.WriteNullValue();
-        }
-        else
-        {
-            writer.WriteNumberValue(value.Value);
-        }
-    }
-
-    private static double? TryParse(string? text)
-    {
-        if (string.IsNullOrWhiteSpace(text))
-        {
-            return null;
-        }
-
-        text = text.Trim().Replace(",", string.Empty);
-        return double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var value) ? value : null;
-    }
-}
-
 public sealed class RelicDataService
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNameCaseInsensitive = true,
-        Converters = { new FlexibleDoubleJsonConverter() }
-    };
-
     public RelicManifest Manifest { get; private set; } = new();
 
     public Dictionary<string, ExpansionSheet> Expansions { get; } = new(StringComparer.Ordinal);
@@ -188,9 +112,9 @@ public sealed class RelicDataService
 
     public void Load()
     {
-        Manifest = BundledData.ReadJson<RelicManifest>("manifest.json", JsonOptions) ?? new RelicManifest();
+        Manifest = BundledData.ReadJson<RelicManifest>("manifest.json") ?? new RelicManifest();
         MaterialSources = new(
-            BundledData.ReadJson<Dictionary<string, string>>("material_sources.json", JsonOptions) ?? [],
+            BundledData.ReadJson<Dictionary<string, string>>("material_sources.json") ?? [],
             StringComparer.OrdinalIgnoreCase);
         LoadMaterials();
         BuildMaterialIdIndex();
@@ -202,8 +126,7 @@ public sealed class RelicDataService
     private void LoadMaterials()
     {
         var extra = BundledData.ReadJson<Dictionary<string, List<ExpansionMaterialRow>>>(
-            "tool_extra_materials.json",
-            JsonOptions);
+            "tool_extra_materials.json");
         if (extra is null)
         {
             return;
@@ -211,7 +134,7 @@ public sealed class RelicDataService
 
         foreach ((var expansionId, var materials) in extra)
         {
-            Expansions[expansionId] = new() { Id = expansionId, Materials = materials };
+            Expansions[expansionId] = new() { Materials = materials };
         }
     }
 

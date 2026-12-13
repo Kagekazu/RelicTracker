@@ -86,7 +86,7 @@ public sealed partial class PluginUI
                 foreach (var job in jobs)
                 {
                     ImGui.TableNextColumn();
-                    var slot = IndexOfJob(line.JobList, job);
+                    var slot = line.JobList.IndexOf(job);
                     var itemId = slot >= 0 ? line.RelicId(slot, tier) : 0;
                     if (itemId == 0 || !items.TryGetRow(itemId, out var item))
                     {
@@ -94,7 +94,7 @@ public sealed partial class PluginUI
                     }
 
                     using var cell = ImRaii.PushId(tier * 100 + slot);
-                    DrawItemIcon(item, iconSize, ownership.IsStepDoneOrManual(line, slot, tier));
+                    DrawSeriesIcon(itemId, iconSize, ownership.IsStepDoneOrManual(line, slot, tier) ? 1f : NotOwnedAlpha);
                     if (ImGui.IsItemHovered())
                     {
                         ImGui.SetTooltip($"{GameText.Job(job)} - {GameText.Name(line.StepName(tier))}\n{item.Name}");

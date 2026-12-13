@@ -1,5 +1,4 @@
 using ECommons.EzIpcManager;
-using ECommons.Reflection;
 using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.IPC;
@@ -25,11 +24,9 @@ internal static class GatherChillIpc
 
     static GatherChillIpc() => EzIPC.Init(typeof(GatherChillIpc), InternalName, SafeWrapper.AnyException);
 
-    public static bool IsInstalled =>
-        IsEnabled || Svc.PluginInterface.InstalledPlugins.Any(plugin => plugin.InternalName == InternalName);
+    public static bool IsInstalled => IpcGate.IsInstalled(InternalName);
 
-    public static bool IsEnabled =>
-        DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
+    public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
     public static bool IsReady => ApiVersion() >= RequiredApiVersion;
 

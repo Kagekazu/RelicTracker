@@ -2,7 +2,7 @@ namespace RelicTracker.Runner;
 
 // Plan a round, run it, re-plan while `progress` keeps rising (Zodiac books, light, Mahatma).
 // A round that moves nothing stops the loop with its leftovers.
-public sealed class ProgressLoop(Func<long> clockMs, Func<bool> complete, Func<int> progress, Func<(List<StepAction> Actions, List<string> Manual)> plan)
+public sealed class ProgressLoop(Func<long> clockMs, Func<bool> complete, Func<int> progress, Func<(List<StepAction> Actions, List<string> Manual)> plan) : IRun
 {
     private readonly StepRunner runner = new(clockMs);
     private int? roundStart;
@@ -14,6 +14,10 @@ public sealed class ProgressLoop(Func<long> clockMs, Func<bool> complete, Func<i
     public string? Error { get; private set; }
 
     public IReadOnlyList<string> Manual => runner.Manual;
+
+    public void Start()
+    {
+    }
 
     public void Update()
     {

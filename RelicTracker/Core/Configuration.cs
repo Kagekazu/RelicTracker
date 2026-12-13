@@ -111,41 +111,22 @@ public sealed class Configuration : IPluginConfiguration
         return progress;
     }
 
+    // Only ever grows: what was seen done once stays done. Logged out there is no progress of anyone's to add to.
     public void SaveInventorySnapshot(IEnumerable<string> stepKeys, IEnumerable<string> armorPieceKeys)
     {
-        ulong contentId = CharacterScope.CurrentContentId;
-        if (contentId == 0)
+        if (CharacterScope.CurrentContentId == 0)
         {
             return;
         }
 
         CharacterProgress progress = CurrentCharacterProgress();
-        bool stepsDirty = !progress.InventoryStepDone.SetEquals(stepKeys);
-        bool armorDirty = !progress.InventoryArmorPieceDone.SetEquals(armorPieceKeys);
-        if (!stepsDirty && !armorDirty)
+        int saved = progress.InventoryStepDone.Count + progress.InventoryArmorPieceDone.Count;
+        progress.InventoryStepDone.UnionWith(stepKeys);
+        progress.InventoryArmorPieceDone.UnionWith(armorPieceKeys);
+        if (progress.InventoryStepDone.Count + progress.InventoryArmorPieceDone.Count != saved)
         {
-            return;
+            OnSettingChanged();
         }
-
-        if (stepsDirty)
-        {
-            progress.InventoryStepDone.Clear();
-            foreach (string key in stepKeys)
-            {
-                progress.InventoryStepDone.Add(key);
-            }
-        }
-
-        if (armorDirty)
-        {
-            progress.InventoryArmorPieceDone.Clear();
-            foreach (string key in armorPieceKeys)
-            {
-                progress.InventoryArmorPieceDone.Add(key);
-            }
-        }
-
-        OnSettingChanged();
     }
 
     public void OnSettingChanged() => _pendingPersist = true;

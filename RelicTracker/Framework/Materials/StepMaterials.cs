@@ -34,7 +34,7 @@ public static class StepMaterials
             }
 
             var name = row.Material.Trim();
-            if (seen.Add($"{name}|{row.CraftOf}") && row.PerUnitCount > 0 && !skip(row))
+            if (seen.Add($"{name}|{row.CraftOf}") && row.PerUnit > 0 && !skip(row))
             {
                 rows.Add((row, name));
             }
@@ -43,12 +43,12 @@ public static class StepMaterials
         List<StepMaterial> result = [];
         foreach (var (row, name) in rows.Where(entry => HasRole(entry.Row, "craft")))
         {
-            AddParts(name, row.PerUnitCount, Add(row, name, row.PerUnitCount, 0), 1);
+            AddParts(name, row.PerUnit, Add(row, name, row.PerUnit, 0), 1);
         }
 
         foreach (var (row, name) in rows.Where(entry => !HasRole(entry.Row, "craft") && string.IsNullOrWhiteSpace(entry.Row.CraftOf)))
         {
-            Add(row, name, row.PerUnitCount, 0);
+            Add(row, name, row.PerUnit, 0);
         }
 
         return result;
@@ -74,10 +74,10 @@ public static class StepMaterials
 
             foreach (var (row, name) in parts.Where(entry => depth == 1 && HasRole(entry.Row, "precraft")))
             {
-                AddParts(name, row.PerUnitCount, Add(row, name, Share(row), depth), depth + 1);
+                AddParts(name, row.PerUnit, Add(row, name, Share(row), depth), depth + 1);
             }
 
-            uint Share(ExpansionMaterialRow row) => (uint)((((ulong)row.PerUnitCount * left) + made - 1) / made);
+            uint Share(ExpansionMaterialRow row) => (uint)((((ulong)row.PerUnit * left) + made - 1) / made);
         }
 
         // Two crafts can use the same material; it is one row, because both draw on the same bags.

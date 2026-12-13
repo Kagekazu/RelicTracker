@@ -1,6 +1,5 @@
 using System.Text.Json;
 using ECommons.EzIpcManager;
-using ECommons.Reflection;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Integrations;
 
@@ -74,11 +73,9 @@ internal static class KnightshopperIpc
 
     public static KnightshopperCurrency? ActiveCurrency { get; private set; }
 
-    public static bool IsInstalled =>
-        IsEnabled || Svc.PluginInterface.InstalledPlugins.Any(plugin => plugin.InternalName == InternalName);
+    public static bool IsInstalled => IpcGate.IsInstalled(InternalName);
 
-    public static bool IsEnabled =>
-        DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
+    public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
     public static bool IsReady => ApiVersion() >= RequiredApiVersion;
 

@@ -50,9 +50,6 @@
   <data name="Setup" xml:space="preserve">
     <value>设置</value>
   </data>
-  <data name="AllRelics" xml:space="preserve">
-    <value>全部遗器</value>
-  </data>
   <data name="Materials" xml:space="preserve">
     <value>材料</value>
   </data>

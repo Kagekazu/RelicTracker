@@ -1,5 +1,4 @@
 using ECommons.EzIpcManager;
-using ECommons.Reflection;
 using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.IPC;
@@ -22,8 +21,7 @@ internal static class QuestionableIpc
 
     static QuestionableIpc() => EzIPC.Init(typeof(QuestionableIpc), InternalName, SafeWrapper.AnyException);
 
-    public static bool IsEnabled =>
-        DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
+    public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
     public static bool IsReady => IpcGate.HasFunction("Questionable.HasQuestPath");
 

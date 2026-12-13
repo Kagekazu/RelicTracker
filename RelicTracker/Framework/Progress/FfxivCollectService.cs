@@ -15,22 +15,18 @@ public sealed class FfxivCollectSnapshot
 
 public sealed class FfxivCollectRelic
 {
-    [JsonPropertyName("order")]
     public int Order { get; set; }
 
-    [JsonPropertyName("type")]
     public FfxivCollectRelicType? Type { get; set; }
 }
 
 public sealed class FfxivCollectRelicType
 {
-    [JsonPropertyName("name")]
     public string Name { get; set; } = string.Empty;
 }
 
 internal sealed class FfxivCollectApiError
 {
-    [JsonPropertyName("error")]
     public string? Error { get; set; }
 }
 
@@ -159,11 +155,9 @@ public sealed class FfxivCollectService
 
     public DateTime? LastRefreshUtc { get; private set; }
 
-    public void Refresh(ulong characterId) => Refresh(characterId, false);
-
     public void ForceRefresh(ulong characterId) => Refresh(characterId, true);
 
-    private void Refresh(ulong characterId, bool force)
+    private void Refresh(ulong characterId, bool force = false)
     {
         if (characterId == 0)
         {
@@ -209,34 +203,6 @@ public sealed class FfxivCollectService
                     snapshot.Owned.Count,
                     characterId);
             }
-            catch (FfxivCollectException ex)
-            {
-                lock (gate)
-                {
-                    if (generation != refreshGeneration)
-                    {
-                        return;
-                    }
-
-                    StatusMessage = ex.Message;
-                }
-
-                Svc.Log.Warning("[RelicTracker] FFXIV Collect: {Message}", ex.Message);
-            }
-            catch (TaskCanceledException)
-            {
-                lock (gate)
-                {
-                    if (generation != refreshGeneration)
-                    {
-                        return;
-                    }
-
-                    StatusMessage = IntegrationsStrings.FfxivCollectTimedOutMogVaultProgressStillWorksPressRecheckLater;
-                }
-
-                Svc.Log.Warning("[RelicTracker] FFXIV Collect timed out for character {CharacterId}.", characterId);
-            }
             catch (Exception ex)
             {
                 lock (gate)
@@ -246,10 +212,15 @@ public sealed class FfxivCollectService
                         return;
                     }
 
-                    StatusMessage = IntegrationsStrings.CouldNotReachFfxivCollectMogVaultProgressStillWorks;
+                    StatusMessage = ex switch
+                    {
+                        FfxivCollectException => ex.Message,
+                        TaskCanceledException => IntegrationsStrings.FfxivCollectTimedOutMogVaultProgressStillWorksPressRecheckLater,
+                        _ => IntegrationsStrings.CouldNotReachFfxivCollectMogVaultProgressStillWorks,
+                    };
                 }
 
-                Svc.Log.Warning(ex, "[RelicTracker] FFXIV Collect request failed.");
+                Svc.Log.Warning(ex, "[RelicTracker] FFXIV Collect request failed for character {CharacterId}.", characterId);
             }
             finally
             {

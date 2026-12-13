@@ -17,24 +17,11 @@ public sealed partial class PluginUI
     private StepAction GrindAction(
         string label, uint weapon, string job, Func<int> progress, Func<bool> complete, Func<List<StepAction>, List<string>, bool> ready, uint offHand = 0)
     {
-        ProgressLoop? loop = null;
-        return new(
+        return RunAction(
             label,
-            () =>
-            {
-                loop = new(() => Environment.TickCount64, complete, progress, () => PlanGrindRound(weapon, job, ready, offHand));
-                return null;
-            },
-            () =>
-            {
-                loop?.Update();
-                return loop is { Finished: false };
-            },
+            () => new ProgressLoop(() => Environment.TickCount64, complete, progress, () => PlanGrindRound(weapon, job, ready, offHand)),
             complete,
-            () => loop?.Abort(),
-            null,
-            () => LoopOutcome(loop),
-            DrivesItself: true);
+            LoopOutcome);
     }
 
     // `ready` plans or lists anything that has to happen before a run counts (buying the next Mahatma) and says whether to run.
@@ -82,7 +69,7 @@ public sealed partial class PluginUI
             return false;
         }
 
-        if (!string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase) && !PlanJobAndWeapon(job, zodiac, actions, manual))
+        if (!IsOnJob(job) && !PlanJobAndWeapon(job, zodiac, actions, manual))
         {
             return false;
         }
@@ -104,9 +91,9 @@ public sealed partial class PluginUI
             return null;
         }
 
-        if (!MappingTheRealmIpc.IsReady || !TextAdvanceIpc.IsEnabled)
+        if (MissingForTalk() is { } missing)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, RelicsStrings.ZodiacBuyMahatma, !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : "TextAdvance"));
+            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, RelicsStrings.ZodiacBuyMahatma, missing));
             return null;
         }
 
@@ -129,28 +116,18 @@ public sealed partial class PluginUI
         bool IsMenuEntry(string entry) =>
             string.Equals(entry, exchange, StringComparison.OrdinalIgnoreCase) || TextMatches(available.Value, entry);
 
-        TalkTrade? run = null;
-        var before = 0;
-        return new(
+        int? before = null;
+        bool bought() => MahatmaProgress(zodiac) > before;
+        return RunAction(
             RelicsStrings.ZodiacBuyMahatma,
             () =>
             {
                 before = MahatmaProgress(zodiac);
-                run = new(new GameTradeWorld(shop.Npc, shop.Territory, skipTalk: true), () => Environment.TickCount64,
-                    IsMenuEntry, weaponName, shown => TextMatches(question.Value, shown), () => MahatmaProgress(zodiac) > before);
-                run.Start();
-                return null;
+                return new TalkTrade(new GameTradeWorld(shop.Npc, shop.Territory, skipTalk: true), () => Environment.TickCount64,
+                    IsMenuEntry, weaponName, shown => TextMatches(question.Value, shown), bought);
             },
-            () =>
-            {
-                run?.Update();
-                return run is { Finished: false };
-            },
-            () => run is not null && MahatmaProgress(zodiac) > before,
-            () => run?.Abort(),
-            null,
-            () => run is { Failure: not TradeFailure.None } failed ? TalkFailureText(failed.Failure, failed.Detail, weaponName) : null,
-            DrivesItself: true);
+            bought,
+            run => TalkFailureText(run, weaponName));
     }
 
     private static int LightProgress(uint novus) => ZodiacProgress.Light(novus) ?? 0;

@@ -44,15 +44,6 @@
   <data name="NoUpgradesAvailable" xml:space="preserve">
     <value>強化できる項目はありません。</value>
   </data>
-  <data name="Complete" xml:space="preserve">
-    <value>完了</value>
-  </data>
-  <data name="NextUpgrade" xml:space="preserve">
-    <value>次の強化</value>
-  </data>
-  <data name="LaterUpgrade" xml:space="preserve">
-    <value>後続の強化</value>
-  </data>
   <data name="MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter" xml:space="preserve">
     <value>MogVaultが無効です。所持数にはこのキャラクターのアイテムのみ表示されます。</value>
   </data>
@@ -116,9 +107,6 @@
   <data name="ShowOwned" xml:space="preserve">
     <value>所持品を表示</value>
   </data>
-  <data name="OwnedTotalNext" xml:space="preserve">
-    <value>{0}/{1} · 次</value>
-  </data>
   <data name="EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn" xml:space="preserve">
     <value>所持部位を確認するには、MogVaultを有効にするか、セットアップでFFXIV Collectを連携してください。</value>
   </data>
@@ -170,15 +158,6 @@
   <data name="Casting" xml:space="preserve">
     <value>キャスター</value>
   </data>
-  <data name="AllRelics" xml:space="preserve">
-    <value>‹ すべてのレリック</value>
-  </data>
-  <data name="UpgradePath" xml:space="preserve">
-    <value>強化ルート</value>
-  </data>
-  <data name="NoRelicLinesAvailable" xml:space="preserve">
-    <value>レリックシリーズはありません。</value>
-  </data>
   <data name="Job" xml:space="preserve">
     <value>ジョブ</value>
   </data>
@@ -188,20 +167,11 @@
   <data name="Syncing" xml:space="preserve">
     <value>同期中…</value>
   </data>
-  <data name="AllJobsSeries" xml:space="preserve">
-    <value>すべてのジョブ · {0}</value>
-  </data>
-  <data name="Step" xml:space="preserve">
-    <value>段階</value>
-  </data>
   <data name="WhatToDo" xml:space="preserve">
     <value>この段階の流れ</value>
   </data>
   <data name="CraftWithArtisan" xml:space="preserve">
     <value>Artisanで製作</value>
-  </data>
-  <data name="CraftComponentWithArtisan" xml:space="preserve">
-    <value>Artisanで中間素材{0}を製作</value>
   </data>
   <data name="ArtisanDidntStartTheList" xml:space="preserve">
     <value>Artisanでリストを開始できませんでした。</value>
@@ -236,10 +206,6 @@
   <data name="BuyOilForPoeticsFromAurianaThenHandItToGerolt" xml:space="preserve">
     <value>モードゥナのオーリアナからアラガントームストーン:詩学15で{0}を購入し、ゲロルトに渡してください。</value>
   </data>
-  <data name="ArtisanResplendentTooltip" xml:space="preserve">
-    <value>所持品の素材{0}から中間素材{0}を製作します（最大30個、条件による）。
-リンベスに中間素材を納品し、次の段階でもう一度押してください。</value>
-  </data>
   <data name="ArtisanToolTooltip" xml:space="preserve">
     <value>この段階のArtisan登録済みリスト（中間素材と納品用製作）を開始します。
 交換素材（スクリップ、軍票、ギル）は含まれません。先に購入してください。</value>
@@ -251,9 +217,6 @@
   <data name="ArtisanStepTooltip" xml:space="preserve">
     <value>この段階の製作に使うArtisan登録済みリストを開始します。製作者クラスをまたいだ武器1個分の素材製作も含みます。
 交換素材は含まれません。先に購入してください。</value>
-  </data>
-  <data name="StepCompletionRow" xml:space="preserve">
-    <value>{0}. {1} ({2}/{3})</value>
   </data>
   <data name="TurnInSource" xml:space="preserve">
     <value>納品</value>
@@ -401,9 +364,6 @@
   </data>
   <data name="ZodiacRecreationManual" xml:space="preserve">
     <value>別のゾディアックウェポンの再生成は、ジャルザーンで自分で行ってください。1.4%の確率でレリックがマテリアに変わり、失敗するとレリックは失われます。</value>
-  </data>
-  <data name="ZodiacFinishBooks" xml:space="preserve">
-    <value>先に黄道十二文書を達成してください（現在{0}冊達成）。</value>
   </data>
   <data name="TalkRelicNotListed" xml:space="preserve">
     <value>NPCのリストに{0}が表示されませんでした。まだ準備ができていない、装備したまま、または所持品やアーマリーチェストにない可能性があります。何も渡していません。</value>

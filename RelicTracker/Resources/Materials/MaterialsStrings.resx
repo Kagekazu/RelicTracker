@@ -238,12 +238,6 @@
   <data name="CountJobs" xml:space="preserve">
     <value>{0} jobs</value>
   </data>
-  <data name="OneItem" xml:space="preserve">
-    <value>{0} item</value>
-  </data>
-  <data name="CountItems" xml:space="preserve">
-    <value>{0} items</value>
-  </data>
   <data name="SetAtSouthHorn" xml:space="preserve">
     <value>{0} · South Horn</value>
   </data>

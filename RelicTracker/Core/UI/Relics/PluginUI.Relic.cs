@@ -27,7 +27,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.TextColored(HeaderColor, armor is not null || weapon is not null ? GameText.Name(armor?.LineName ?? weapon?.CollectType) : RelicsStrings.UpgradePath);
+        ImGui.TextColored(HeaderColor, GameText.Name(armor?.LineName ?? weapon!.CollectType));
         ImGui.SameLine();
         ImGui.TextColored(MutedColor, GameText.Expansion(expansion));
 
@@ -41,22 +41,15 @@ public sealed partial class PluginUI
             return;
         }
 
-        if (weapon is null)
-        {
-            ImGui.TextColored(MutedColor, RelicsStrings.NoRelicLinesAvailable);
-            EndStickyHeader();
-            return;
-        }
-
-        var jobList = weapon.JobList;
+        var jobList = weapon!.JobList;
         var job = jobList.Contains(config.DetailJob, StringComparer.Ordinal)
             ? config.DetailJob
             : jobList.ElementAtOrDefault(DefaultJobSlot(weapon, ownership)) ?? string.Empty;
 
-        DrawFinishRelicButton(weapon, job, IndexOfJob(jobList, job), ownership, DrawRelicWeaponStatusChips());
+        DrawFinishRelicButton(weapon, job, jobList.IndexOf(job), ownership, DrawRelicWeaponStatusChips());
         EndStickyHeader();
 
-        var slotIndex = IndexOfJob(jobList, job);
+        var slotIndex = jobList.IndexOf(job);
         DrawWeaponUpgradeDetail(weapon, jobList, job, slotIndex, ownership);
     }
 
@@ -89,19 +82,6 @@ public sealed partial class PluginUI
                 _ => stepName,
             }
             : stepName;
-
-    private static int IndexOfJob(IReadOnlyList<string> jobList, string job)
-    {
-        for (var i = 0; i < jobList.Count; i++)
-        {
-            if (string.Equals(jobList[i], job, StringComparison.Ordinal))
-            {
-                return i;
-            }
-        }
-
-        return -1;
-    }
 
     private static string LucisCategoryLabel(string category) =>
         category == "crafter" ? RelicsStrings.CrafterLower : RelicsStrings.GathererLower;
@@ -163,35 +143,29 @@ public sealed partial class PluginUI
             return;
         }
 
-        var artisanStep = isTools ? ArtisanIpc.ArtisanStepFor(stepName, slotIndex, GetOnCharacterItemCount) : stepName;
         var craftSlot = isTools || ArtisanIpc.IsPerJobStep(stepName) ? slotIndex : ArtisanIpc.AllClassesSlot;
-        if (!ArtisanIpc.TryGetRelicToolListId(artisanStep, craftSlot, out _))
+        if (!ArtisanIpc.TryGetRelicToolListId(stepName, craftSlot, out _))
         {
             return;
         }
 
-        var resplendentTier = artisanStep.StartsWith("Resplendent ", StringComparison.Ordinal) ? artisanStep[^1..] : null;
         using (ImRaii.Disabled(stepRunner.IsRunning || ArtisanIpc.IsBusy()))
         {
-            var label = resplendentTier is null ? RelicsStrings.CraftWithArtisan : Loc.Format(RelicsStrings.CraftComponentWithArtisan, resplendentTier);
+            var label = RelicsStrings.CraftWithArtisan;
             if (ImGui.Button(label + "##craft_artisan"))
             {
                 chainLine = null;
                 stepRunnerTitle = $"{GameText.Name(stepName)}: {label}";
                 StartRun($"materials|{stepName}|{slotIndex}",
-                    [WithCraftPrep(ArtisanListAction(label, artisanStep, craftSlot), () => CraftTargets(line, stepName, slotIndex), CraftJob(line, slotIndex))], []);
+                    [WithCraftPrep(ArtisanListAction(label, stepName, craftSlot), () => CraftTargets(line, stepName, slotIndex), CraftJob(line, slotIndex))], []);
             }
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
-            ImGui.SetTooltip(resplendentTier is not null
-            ? Loc.Format(RelicsStrings.ArtisanResplendentTooltip, resplendentTier)
-            : isTools
-                ? RelicsStrings.ArtisanToolTooltip
-                : ArtisanIpc.IsPerJobStep(stepName)
-                    ? RelicsStrings.ArtisanPerJobTooltip
-                    : RelicsStrings.ArtisanStepTooltip);
+            ImGui.SetTooltip(isTools ? RelicsStrings.ArtisanToolTooltip
+                : ArtisanIpc.IsPerJobStep(stepName) ? RelicsStrings.ArtisanPerJobTooltip
+                : RelicsStrings.ArtisanStepTooltip);
         }
     }
 
@@ -299,7 +273,7 @@ public sealed partial class PluginUI
         var weapon = ZodiacBaseWeapon(slot);
         var materia = GetStepItems(line, stepName, slot).FirstOrDefault(item => item.Obtain != "craft" && item.ObtainVia != "Tomestones");
         return materia.ItemId != 0 && ZodiacProgress.Melded(weapon, materia.ItemId) < materia.Need
-            ? Loc.Format(RelicsStrings.RunnerMeldMateria, $"{materia.Need:N0} × {materia.Name}", ItemDisplayNames.Resolve(weapon, string.Empty))
+            ? Loc.Format(RelicsStrings.RunnerMeldMateria, $"{materia.Need:N0} × {materia.Name}", ItemDisplayNames.Resolve(weapon))
             : null;
     }
 
@@ -416,23 +390,8 @@ public sealed partial class PluginUI
     private bool IsStepUnlockedOnAnyJob(RelicLine line, string stepName)
     {
         var ownership = GetOwnership();
-        for (var tier = 0; tier < line.TierCount; tier++)
-        {
-            if (!string.Equals(line.StepName(tier), stepName, StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-
-            for (var slot = 0; slot < line.Jobs; slot++)
-            {
-                if (ownership.IsStepDoneOrManual(line, slot, tier))
-                {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        var tier = line.Steps.IndexOf(stepName);
+        return tier >= 0 && Enumerable.Range(0, line.Jobs).Any(slot => ownership.IsStepDoneOrManual(line, slot, tier));
     }
 
     private readonly record struct StepItem

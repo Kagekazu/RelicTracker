@@ -41,23 +41,8 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-    <data name="AllRelics" xml:space="preserve">
-    <value>Toutes les reliques</value>
-  </data>
-  <data name="SeriesCount" xml:space="preserve">
-    <value>{0} séries</value>
-  </data>
-  <data name="MogVaultIsOffShowingSavedProgress" xml:space="preserve">
+    <data name="MogVaultIsOffShowingSavedProgress" xml:space="preserve">
     <value>MogVault est désactivé. Affichage de la progression enregistrée.</value>
-  </data>
-  <data name="Icon" xml:space="preserve">
-    <value>Icône</value>
-  </data>
-  <data name="Series" xml:space="preserve">
-    <value>Série</value>
-  </data>
-  <data name="Progress" xml:space="preserve">
-    <value>Progression</value>
   </data>
   <data name="ProgressCountAndKind" xml:space="preserve">
     <value>{0}/{1} · {2}</value>

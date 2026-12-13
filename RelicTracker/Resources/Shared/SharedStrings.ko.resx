@@ -50,9 +50,6 @@
   <data name="Setup" xml:space="preserve">
     <value>설정</value>
   </data>
-  <data name="AllRelics" xml:space="preserve">
-    <value>모든 유물</value>
-  </data>
   <data name="Materials" xml:space="preserve">
     <value>재료</value>
   </data>

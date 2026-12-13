@@ -545,10 +545,7 @@ public sealed partial class PluginUI
             {
                 if (ImGui.Selectable(GameText.Job(jobs[row]) + "##job", row == slot, ImGuiSelectableFlags.None, new(0, rowHeight)))
                 {
-                    config.DetailJob = jobs[row];
-                    config.OnSettingChanged();
-                    inspectedRelic = (line.CollectType, jobs[row], CharacterScope.CurrentContentId);
-                    inspectedTier = null;
+                    SelectJob(line, jobs[row]);
                     selected = Math.Min(next, tiers - 1);
                 }
             }
@@ -568,9 +565,7 @@ public sealed partial class PluginUI
                 {
                     if (ImGui.Selectable(mark, row == slot && tier == selected, ImGuiSelectableFlags.None, new(0, rowHeight)))
                     {
-                        config.DetailJob = jobs[row];
-                        config.OnSettingChanged();
-                        inspectedRelic = (line.CollectType, jobs[row], CharacterScope.CurrentContentId);
+                        SelectJob(line, jobs[row]);
                         inspectedTier = tier == next ? null : tier;
                         selected = tier;
                     }
@@ -578,7 +573,7 @@ public sealed partial class PluginUI
 
                 if (ImGui.IsItemHovered())
                 {
-                    ImGui.SetTooltip($"{GameText.Job(jobs[row])} - {GameText.Name(line.StepName(tier))}\n{ItemDisplayNames.Resolve(line.RelicId(row, tier), string.Empty)}");
+                    ImGui.SetTooltip($"{GameText.Job(jobs[row])} - {GameText.Name(line.StepName(tier))}\n{ItemDisplayNames.Resolve(line.RelicId(row, tier))}");
                 }
             }
         }

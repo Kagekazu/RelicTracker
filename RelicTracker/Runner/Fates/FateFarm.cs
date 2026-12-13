@@ -27,7 +27,7 @@ public enum FarmFailure { None, Died, Duty, Travel, Fighting }
 
 // Farms FATEs in the given zones until `done` reports the drop is in; Reliquary's Boss Mod preset fights.
 // `only`, when given, limits the farm to those FATEs (Trials of the Braves books name exact FATEs).
-public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList<uint> zones, Func<bool> done, IReadOnlyCollection<ushort>? only = null)
+public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList<uint> zones, Func<bool> done, IReadOnlyCollection<ushort>? only = null) : IRun
 {
     public const int MinSecondsLeft = 120;
     public const int MaxProgress = 70;

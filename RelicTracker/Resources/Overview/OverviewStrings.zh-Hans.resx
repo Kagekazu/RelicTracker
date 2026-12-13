@@ -41,23 +41,8 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="AllRelics" xml:space="preserve">
-    <value>全部遗器</value>
-  </data>
-  <data name="SeriesCount" xml:space="preserve">
-    <value>{0} 个系列</value>
-  </data>
   <data name="MogVaultIsOffShowingSavedProgress" xml:space="preserve">
     <value>MogVault 已关闭。正在显示已保存的进度。</value>
-  </data>
-  <data name="Icon" xml:space="preserve">
-    <value>图标</value>
-  </data>
-  <data name="Series" xml:space="preserve">
-    <value>系列</value>
-  </data>
-  <data name="Progress" xml:space="preserve">
-    <value>进度</value>
   </data>
   <data name="ProgressCountAndKind" xml:space="preserve">
     <value>{0}/{1} · {2}</value>

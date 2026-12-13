@@ -123,15 +123,7 @@ public sealed partial class PluginUI
             showResolvedTooltip: true);
     }
 
-    private static string Plural(int count, string noun) => Loc.Format(
-        (noun, count == 1) switch
-        {
-            ("job", true) => MaterialsStrings.OneJob,
-            ("job", false) => MaterialsStrings.CountJobs,
-            ("item", true) => MaterialsStrings.OneItem,
-            ("item", false) => MaterialsStrings.CountItems,
-            _ => count == 1 ? MaterialsStrings.OneReward : MaterialsStrings.CountRewards,
-        }, count);
+    private static string JobCount(int count) => Loc.Format(count == 1 ? MaterialsStrings.OneJob : MaterialsStrings.CountJobs, count);
 
     private bool DrawCollapsingSection(string configKey, string header, bool defaultOpen)
     {

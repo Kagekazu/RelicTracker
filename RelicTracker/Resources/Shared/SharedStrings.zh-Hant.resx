@@ -21,9 +21,6 @@
   <data name="Setup" xml:space="preserve">
     <value>設定</value>
   </data>
-  <data name="AllRelics" xml:space="preserve">
-    <value>所有遺物</value>
-  </data>
   <data name="Materials" xml:space="preserve">
     <value>素材</value>
   </data>

@@ -71,7 +71,7 @@ public sealed partial class PluginUI
 
         var zone = CosmicZones[tier];
         actions.Add(TravelAction(zone, StepDone));
-        if (!string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase))
+        if (!IsOnJob(job))
         {
             actions.Add(SwitchJobAction(job, gearset));
         }

@@ -2,37 +2,26 @@ namespace RelicTracker.Framework;
 
 public sealed class RelicLine
 {
-    [JsonPropertyName("collectType")]
     public string CollectType { get; set; } = string.Empty;
 
-    [JsonPropertyName("expansion")]
     public string Expansion { get; set; } = string.Empty;
 
-    [JsonPropertyName("jobs")]
     public int Jobs { get; set; }
 
-    [JsonPropertyName("tierCount")]
     public int TierCount { get; set; }
 
-    [JsonPropertyName("steps")]
     public List<string> Steps { get; set; } = [];
 
-    [JsonPropertyName("jobList")]
     public List<string> JobList { get; set; } = [];
 
-    [JsonPropertyName("relicIds")]
     public List<uint> RelicIds { get; set; } = [];
 
-    [JsonPropertyName("achievementIds")]
     public List<uint> AchievementIds { get; set; } = [];
 
-    [JsonPropertyName("relicReplicaIds")]
     public List<List<uint>> RelicReplicaIds { get; set; } = [];
 
-    [JsonPropertyName("shortName")]
     public string ShortName { get; set; } = string.Empty;
 
-    [JsonPropertyName("typeOrder")]
     public int TypeOrder { get; set; }
 
     public string StepName(int tierIndex) =>
@@ -93,37 +82,28 @@ public sealed class RelicLine
 
 public sealed class ArmorTier
 {
-    [JsonPropertyName("collectType")]
     public string CollectType { get; set; } = string.Empty;
 
-    [JsonPropertyName("label")]
     public string Label { get; set; } = string.Empty;
 
-    [JsonPropertyName("pieces")]
     public int Pieces { get; set; }
 
-    [JsonPropertyName("pieceIds")]
     public List<uint> PieceIds { get; set; } = [];
 }
 
 public sealed class ArmorSet
 {
-    [JsonPropertyName("name")]
     public string Name { get; set; } = string.Empty;
 
-    [JsonPropertyName("tiers")]
     public List<ArmorTier> Tiers { get; set; } = [];
 }
 
 public sealed class ArmorLine
 {
-    [JsonPropertyName("expansion")]
     public string Expansion { get; set; } = string.Empty;
 
-    [JsonPropertyName("lineName")]
     public string LineName { get; set; } = string.Empty;
 
-    [JsonPropertyName("sets")]
     public List<ArmorSet> Sets { get; set; } = [];
 
     [JsonIgnore]
@@ -133,217 +113,99 @@ public sealed class ArmorLine
     public int TotalPieces => AllTiers.Sum(tier => tier.Pieces);
 }
 
-public sealed record ItemQuest(
-    [property: JsonPropertyName("quest")] uint Quest,
-    [property: JsonPropertyName("item")] uint Item,
-    [property: JsonPropertyName("fromSequence")] int FromSequence = 0);
+public sealed record ItemQuest(uint Quest, uint Item, int FromSequence = 0);
 
 public sealed class StepQuests
 {
-    [JsonPropertyName("oneTime")]
     public List<uint> OneTime { get; set; } = [];
 
-    [JsonPropertyName("repeatable")]
     public List<uint> Repeatable { get; set; } = [];
 
-    [JsonPropertyName("prerequisites")]
     public List<uint> Prerequisites { get; set; } = [];
 
-    [JsonPropertyName("mainScenario")]
     public List<uint> MainScenario { get; set; } = [];
 
-    [JsonPropertyName("slots")]
     public List<StepQuests> Slots { get; set; } = [];
 
-    [JsonPropertyName("itemQuests")]
     public List<ItemQuest> ItemQuests { get; set; } = [];
 
     public StepQuests ForSlot(int slot) => slot >= 0 && slot < Slots.Count ? Slots[slot] : this;
 }
 
-public sealed record ShopExchange(
-    [property: JsonPropertyName("shop")] uint Shop,
-    [property: JsonPropertyName("item")] uint Item,
-    [property: JsonPropertyName("cost")] uint Cost = 0);
+public sealed record ShopExchange(uint Shop, uint Item, uint Cost = 0);
 
-public sealed record SlotTrade(
-    [property: JsonPropertyName("shop")] uint Shop,
-    [property: JsonPropertyName("item")] uint Item,
-    [property: JsonPropertyName("before")] List<ShopExchange> Before);
+public sealed record SlotTrade(uint Shop, uint Item, List<ShopExchange> Before);
 
 public sealed record StepTalk(
-    [property: JsonPropertyName("customTalk")] uint CustomTalk,
-    [property: JsonPropertyName("script")] string Script,
-    [property: JsonPropertyName("option")] string? Option = null,
-    [property: JsonPropertyName("question")] string? Question = null,
+    uint CustomTalk, string Script, string? Option = null, string? Question = null,
     [property: JsonPropertyName("notOptions")] List<string>? NotOptionKeys = null)
 {
     [JsonIgnore]
     public List<string> NotOptions => NotOptionKeys ?? [];
 }
 
-public sealed record ScriptMenu(
-    [property: JsonPropertyName("script")] string Script,
-    [property: JsonPropertyName("option")] string Option,
-    [property: JsonPropertyName("notOptions")] List<string> NotOptions);
+public sealed record ScriptMenu(string Script, string Option, List<string> NotOptions);
 
-public sealed record StepTrade(
-    [property: JsonPropertyName("npc")] uint Npc,
-    [property: JsonPropertyName("territory")] uint Territory,
-    [property: JsonPropertyName("slots")] List<SlotTrade> Slots,
-    [property: JsonPropertyName("talks")] List<StepTalk>? Talks = null,
-    [property: JsonPropertyName("menu")] ScriptMenu? Menu = null,
-    [property: JsonPropertyName("jobBound")] bool JobBound = false);
+public sealed record StepTrade(uint Npc, uint Territory, List<SlotTrade> Slots, List<StepTalk>? Talks = null, ScriptMenu? Menu = null, bool JobBound = false);
 
-public sealed record FarmStep([property: JsonPropertyName("equipPrevious")] bool EquipPrevious);
+public sealed record FarmStep(bool EquipPrevious);
 
-public sealed record FarmItem(
-    [property: JsonPropertyName("zones")] List<uint> Zones,
-    [property: JsonPropertyName("verified")] bool Verified);
+public sealed record FarmItem(List<uint> Zones);
 
-public sealed record OccultFarmItem(
-    [property: JsonPropertyName("territory")] uint Territory,
-    [property: JsonPropertyName("content")] uint Content,
-    [property: JsonPropertyName("quest")] uint Quest,
-    [property: JsonPropertyName("fates")] uint[] Fates,
-    [property: JsonPropertyName("criticalEncounters")] uint[] CriticalEncounters);
+public sealed record OccultFarmItem(uint Territory, uint Content, uint Quest, uint[] Fates, uint[] CriticalEncounters);
 
-public sealed record BookKill(
-    [property: JsonPropertyName("bnpcName")] uint BNpcName,
-    [property: JsonPropertyName("count")] int Count,
-    [property: JsonPropertyName("territories")] uint[] Territories);
+public sealed record BookKill(uint BNpcName, int Count, uint[] Territories);
 
-public sealed record BookDungeon(
-    [property: JsonPropertyName("bnpcName")] uint BNpcName,
-    [property: JsonPropertyName("content")] uint Content,
-    [property: JsonPropertyName("territory")] uint Territory,
-    [property: JsonPropertyName("level")] int Level);
+public sealed record BookDungeon(uint Content, uint Territory, int Level);
 
-public sealed record BookFate(
-    [property: JsonPropertyName("fate")] uint Fate,
-    [property: JsonPropertyName("territory")] uint Territory);
+public sealed record BookFate(uint Fate, uint Territory);
 
-public sealed record BookLeve(
-    [property: JsonPropertyName("leve")] uint Leve,
-    [property: JsonPropertyName("type")] int Type,
-    [property: JsonPropertyName("levemete")] uint Levemete,
-    [property: JsonPropertyName("territory")] uint Territory);
+public sealed record BookLeve(uint Leve, uint Territory);
 
 // One Trials of the Braves book (RelicNote row); list order matches UIState.RelicNote's progress slots.
-public sealed record ZodiacBook(
-    [property: JsonPropertyName("eventItem")] uint EventItem,
-    [property: JsonPropertyName("kills")] List<BookKill> Kills,
-    [property: JsonPropertyName("dungeons")] List<BookDungeon> Dungeons,
-    [property: JsonPropertyName("fates")] List<BookFate> Fates,
-    [property: JsonPropertyName("leves")] List<BookLeve> Leves);
+public sealed record ZodiacBook(uint EventItem, List<BookKill> Kills, List<BookDungeon> Dungeons, List<BookFate> Fates, List<BookLeve> Leves);
 
-public sealed record GrindDuty(
-    [property: JsonPropertyName("content")] uint Content,
-    [property: JsonPropertyName("territory")] uint Territory,
-    [property: JsonPropertyName("level")] int Level,
-    [property: JsonPropertyName("contentType")] int ContentType);
+public sealed record GrindDuty(uint Content, uint Territory, int Level, int ContentType);
 
-public sealed record MahatmaShop(
-    [property: JsonPropertyName("npc")] uint Npc,
-    [property: JsonPropertyName("territory")] uint Territory,
-    [property: JsonPropertyName("customTalk")] uint CustomTalk,
-    [property: JsonPropertyName("script")] string Script);
+public sealed record MahatmaShop(uint Npc, uint Territory, uint CustomTalk, string Script);
 
 // Nexus light / Zeta Mahatma: the duties that fill them, and Remon who sells Mahatma.
-public sealed record ZodiacGrind(
-    [property: JsonPropertyName("duties")] List<GrindDuty> Duties,
-    [property: JsonPropertyName("mahatma")] MahatmaShop Mahatma);
+public sealed record ZodiacGrind(List<GrindDuty> Duties, MahatmaShop Mahatma);
 
-public sealed record TomestonePrice(
-    [property: JsonPropertyName("tomestone")] uint Tomestone,
-    [property: JsonPropertyName("cost")] uint Cost);
+public sealed record TomestonePrice(uint Tomestone, uint Cost);
 
-public sealed record TomestoneDuty(
-    [property: JsonPropertyName("content")] uint Content,
-    [property: JsonPropertyName("territory")] uint Territory,
-    [property: JsonPropertyName("level")] int Level,
-    [property: JsonPropertyName("itemLevel")] int ItemLevel,
-    [property: JsonPropertyName("reward")] uint Reward);
+public sealed record TomestoneDuty(uint Content, uint Territory, int Level, int ItemLevel, uint Reward);
 
-public sealed record TomestoneFarming(
-    [property: JsonPropertyName("items")] Dictionary<uint, uint> Items,
-    [property: JsonPropertyName("prices")] Dictionary<uint, TomestonePrice> Prices,
-    [property: JsonPropertyName("duties")] Dictionary<uint, List<TomestoneDuty>> Duties);
+public sealed record TomestoneFarming(Dictionary<uint, uint> Items, Dictionary<uint, TomestonePrice> Prices, Dictionary<uint, List<TomestoneDuty>> Duties);
 
-public sealed record ResplendentTier(
-    [property: JsonPropertyName("material")] uint Material,
-    [property: JsonPropertyName("perCraft")] uint PerCraft,
-    [property: JsonPropertyName("component")] uint Component,
-    [property: JsonPropertyName("minCollectability")] int MinCollectability);
+public sealed record ResplendentTier(uint Material, uint PerCraft, uint Component, int MinCollectability);
 
-public sealed record ResplendentSlot(
-    [property: JsonPropertyName("tiers")] List<ResplendentTier> Tiers,
-    [property: JsonPropertyName("final")] uint Final,
-    [property: JsonPropertyName("need")] uint Need,
-    [property: JsonPropertyName("bestReward")] uint BestReward);
+public sealed record ResplendentSlot(List<ResplendentTier> Tiers, uint Final, uint Need, uint BestReward);
 
-public sealed record ResplendentChain(
-    [property: JsonPropertyName("npc")] uint Npc,
-    [property: JsonPropertyName("territory")] uint Territory,
-    [property: JsonPropertyName("shop")] uint Shop,
-    [property: JsonPropertyName("toolShop")] uint ToolShop,
-    [property: JsonPropertyName("slots")] List<ResplendentSlot> Slots);
+public sealed record ResplendentChain(uint Npc, uint Territory, uint Shop, uint ToolShop, List<ResplendentSlot> Slots);
 
-public sealed record ComponentSource(
-    [property: JsonPropertyName("collectable")] uint Collectable,
-    [property: JsonPropertyName("minCollectability")] int MinCollectability,
-    [property: JsonPropertyName("perCollectable")] int PerCollectable,
-    [property: JsonPropertyName("requiredQuest")] uint RequiredQuest);
+public sealed record ComponentSource(uint Collectable, int MinCollectability, int PerCollectable);
 
-public sealed record ExchangeComponent(
-    [property: JsonPropertyName("item")] uint Item,
-    [property: JsonPropertyName("need")] int Need,
-    [property: JsonPropertyName("sources")] List<ComponentSource> Sources);
+public sealed record ExchangeComponent(uint Item, int Need, List<ComponentSource> Sources);
 
-public sealed record GatheredItem(
-    [property: JsonPropertyName("item")] uint Item,
-    [property: JsonPropertyName("need")] int Need);
+public sealed record GatheredItem(uint Item, int Need);
 
 // A component bought with plain items at an item-exchange shop (SpecialShop), e.g. 10 gathered items for 1.
-public sealed record ItemExchange(
-    [property: JsonPropertyName("item")] uint Item,
-    [property: JsonPropertyName("need")] int Need,
-    [property: JsonPropertyName("shop")] uint Shop,
-    [property: JsonPropertyName("costItem")] uint CostItem,
-    [property: JsonPropertyName("costCount")] int CostCount,
-    [property: JsonPropertyName("receiveCount")] int ReceiveCount,
-    [property: JsonPropertyName("npc")] uint Npc,
-    [property: JsonPropertyName("territory")] uint Territory);
+public sealed record ItemExchange(uint Item, int Need, uint Shop, uint CostItem, int CostCount, int ReceiveCount, uint Npc, uint Territory);
 
-public sealed record ExchangeSlot(
-    [property: JsonPropertyName("components")] List<ExchangeComponent> Components,
-    [property: JsonPropertyName("itemExchanges")] List<ItemExchange> ItemExchanges,
-    [property: JsonPropertyName("gathered")] List<GatheredItem> Gathered);
+public sealed record ExchangeSlot(List<ExchangeComponent> Components, List<ItemExchange> ItemExchanges, List<GatheredItem> Gathered);
 
 // One step's CollectablesShop (NPC and shop) and one slot per job.
-public sealed record ExchangeStep(
-    [property: JsonPropertyName("npc")] uint Npc,
-    [property: JsonPropertyName("territory")] uint Territory,
-    [property: JsonPropertyName("shop")] uint Shop,
-    [property: JsonPropertyName("slots")] List<ExchangeSlot> Slots);
+public sealed record ExchangeStep(uint Npc, uint Territory, uint Shop, List<ExchangeSlot> Slots);
 
 // Upgrade components traded for collectables at a CollectablesShop, per step.
-public sealed record CollectableExchange(
-    [property: JsonPropertyName("steps")] Dictionary<string, ExchangeStep> Steps);
+public sealed record CollectableExchange(Dictionary<string, ExchangeStep> Steps);
 
 public sealed record FateFarming(
-    [property: JsonPropertyName("steps")] Dictionary<string, Dictionary<string, FarmStep>> Steps,
-    [property: JsonPropertyName("items")] Dictionary<uint, FarmItem> Items,
-    [property: JsonPropertyName("escortRule")] int EscortRule,
-    [property: JsonPropertyName("occult")] Dictionary<uint, OccultFarmItem> Occult);
+    Dictionary<string, Dictionary<string, FarmStep>> Steps, Dictionary<uint, FarmItem> Items, int EscortRule, Dictionary<uint, OccultFarmItem> Occult);
 
 public sealed class RelicCatalog
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNameCaseInsensitive = true
-    };
-
     private Dictionary<string, Dictionary<string, string>> stepNotes = new(StringComparer.Ordinal);
     private Dictionary<string, Dictionary<string, string>> stepChecklists = new(StringComparer.Ordinal);
     private Dictionary<string, Dictionary<string, StepQuests>> stepQuests = new(StringComparer.Ordinal);
@@ -369,11 +231,9 @@ public sealed class RelicCatalog
 
     public IReadOnlyList<string> Expansions { get; private set; } = [];
 
-    public bool IsLoaded { get; private set; }
-
     public void Load()
     {
-        Lines = BundledData.ReadJson<List<RelicLine>>("relic_lines.json", JsonOptions) ?? [];
+        Lines = BundledData.ReadJson<List<RelicLine>>("relic_lines.json") ?? [];
         if (Lines.Count > 0)
         {
             Expansions =
@@ -382,29 +242,27 @@ public sealed class RelicCatalog
                     .Select(line => line.Expansion)
                     .Distinct(StringComparer.Ordinal)
             ];
-            IsLoaded = true;
             Svc.Log.Information("[RelicTracker] Loaded relic catalog: {LineCount} lines.", Lines.Count);
         }
 
         stepNotes = BundledData.ReadJson<Dictionary<string, Dictionary<string, string>>>(
-                        "relic_step_notes.json",
-                        JsonOptions)
+                        "relic_step_notes.json")
                     ?? new(StringComparer.Ordinal);
         stepChecklists = BundledData.ReadJson<Dictionary<string, Dictionary<string, string>>>(
-                             "relic_checklists.json", JsonOptions)
+                             "relic_checklists.json")
                          ?? new(StringComparer.Ordinal);
-        stepQuests = BundledData.ReadJson<Dictionary<string, Dictionary<string, StepQuests>>>("relic_actions.json", JsonOptions)
+        stepQuests = BundledData.ReadJson<Dictionary<string, Dictionary<string, StepQuests>>>("relic_actions.json")
                      ?? new(StringComparer.Ordinal);
-        stepTrades = BundledData.ReadJson<Dictionary<string, Dictionary<string, StepTrade>>>("relic_trades.json", JsonOptions)
+        stepTrades = BundledData.ReadJson<Dictionary<string, Dictionary<string, StepTrade>>>("relic_trades.json")
                      ?? new(StringComparer.Ordinal);
-        Farming = BundledData.ReadJson<FateFarming>("fate_farming.json", JsonOptions);
-        Books = BundledData.ReadJson<Dictionary<uint, ZodiacBook>>("zodiac_books.json", JsonOptions) ?? [];
-        Grind = BundledData.ReadJson<ZodiacGrind>("zodiac_grind.json", JsonOptions);
-        Tomestones = BundledData.ReadJson<TomestoneFarming>("tomestone_farming.json", JsonOptions);
-        Resplendent = BundledData.ReadJson<ResplendentChain>("resplendent_chain.json", JsonOptions);
-        Exchanges = BundledData.ReadJson<Dictionary<string, CollectableExchange>>("collectable_exchanges.json", JsonOptions) ?? [];
-        UltimateLines = BundledData.ReadJson<List<RelicLine>>("ultimate_weapons.json", JsonOptions) ?? [];
-        ArmorLines = BundledData.ReadJson<List<ArmorLine>>("relic_armor.json", JsonOptions) ?? [];
+        Farming = BundledData.ReadJson<FateFarming>("fate_farming.json");
+        Books = BundledData.ReadJson<Dictionary<uint, ZodiacBook>>("zodiac_books.json") ?? [];
+        Grind = BundledData.ReadJson<ZodiacGrind>("zodiac_grind.json");
+        Tomestones = BundledData.ReadJson<TomestoneFarming>("tomestone_farming.json");
+        Resplendent = BundledData.ReadJson<ResplendentChain>("resplendent_chain.json");
+        Exchanges = BundledData.ReadJson<Dictionary<string, CollectableExchange>>("collectable_exchanges.json") ?? [];
+        UltimateLines = BundledData.ReadJson<List<RelicLine>>("ultimate_weapons.json") ?? [];
+        ArmorLines = BundledData.ReadJson<List<ArmorLine>>("relic_armor.json") ?? [];
         if (ArmorLines.Count > 0)
         {
             Svc.Log.Information("[RelicTracker] Loaded {Count} relic armor lines.", ArmorLines.Count);
@@ -467,16 +325,5 @@ internal static class ExpansionNames
 
     public static bool IsTools(string? expansionId) => expansionId == ToolsId;
 
-    public static string LongName(string expansionId) =>
-        expansionId switch
-        {
-            "ARR" => "A Realm Reborn",
-            "HW" => "Heavensward",
-            "SB" => "Stormblood",
-            "ShB" => "Shadowbringers",
-            "EW" => "Endwalker",
-            "DT" => "Dawntrail",
-            ToolsId => "Crafters & Gatherers",
-            _ => expansionId
-        };
+    public static string LongName(string expansionId) => IsTools(expansionId) ? "Crafters & Gatherers" : expansionId;
 }

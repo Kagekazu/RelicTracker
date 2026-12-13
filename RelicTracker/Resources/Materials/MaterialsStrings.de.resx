@@ -238,12 +238,6 @@
   <data name="CountJobs" xml:space="preserve">
     <value>{0} Jobs</value>
   </data>
-  <data name="OneItem" xml:space="preserve">
-    <value>{0} Gegenstand</value>
-  </data>
-  <data name="CountItems" xml:space="preserve">
-    <value>{0} Gegenstände</value>
-  </data>
   <data name="SetAtSouthHorn" xml:space="preserve">
     <value>{0} · Südliches Kreszentia</value>
   </data>

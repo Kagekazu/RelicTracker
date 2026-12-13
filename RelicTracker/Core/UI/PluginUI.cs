@@ -115,7 +115,7 @@ public sealed partial class PluginUI : Window
                     DrawMogVaultBlocker();
                 break;
             case Page.Setup:
-                DrawSettingsTab();
+                DrawDisplaySettings();
                 break;
         }
 
@@ -130,7 +130,7 @@ public sealed partial class PluginUI : Window
         if (now - oldPluginCheckedAt >= OldPluginCheckMs)
         {
             oldPluginCheckedAt = now;
-            oldPluginLoaded = Svc.PluginInterface.InstalledPlugins.Any(plugin => plugin.InternalName == OldPlugin && plugin.IsLoaded);
+            oldPluginLoaded = IpcGate.IsLoaded(OldPlugin);
         }
 
         if (oldPluginLoaded)

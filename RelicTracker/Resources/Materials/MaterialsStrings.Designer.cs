@@ -129,12 +129,6 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
-        internal static string CountItems {
-            get {
-                return ResourceManager.GetString("CountItems", resourceCulture);
-            }
-        }
-
         internal static string CountJobs {
             get {
                 return ResourceManager.GetString("CountJobs", resourceCulture);
@@ -378,12 +372,6 @@ namespace RelicTracker.Resources.Materials {
         internal static string OnceLucisToolSalvagerSellsOthers {
             get {
                 return ResourceManager.GetString("OnceLucisToolSalvagerSellsOthers", resourceCulture);
-            }
-        }
-
-        internal static string OneItem {
-            get {
-                return ResourceManager.GetString("OneItem", resourceCulture);
             }
         }
 

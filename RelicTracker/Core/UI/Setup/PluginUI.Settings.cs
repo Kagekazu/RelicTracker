@@ -10,32 +10,25 @@ public sealed partial class PluginUI
     private bool collectInputInitialized;
     private bool collectIdInvalid;
 
-    private void DrawSettingsTab() => DrawDisplaySettings();
-
     private void DrawDisplaySettings()
     {
-        if (BeginPanel("settings_display"))
+        BeginPanel("settings_display");
+        ImGui.TextColored(HeaderColor, SetupStrings.Display);
+        ImGui.Spacing();
+        DrawLanguageSelector();
+        var hidePhyseos = config.HidePhyseosRelics;
+        if (ImGui.Checkbox(SetupStrings.HidePhyseosEurekaWeapons + "##hide_physeos", ref hidePhyseos))
         {
-            ImGui.TextColored(HeaderColor, SetupStrings.Display);
-            ImGui.Spacing();
-            DrawLanguageSelector();
-            var hidePhyseos = config.HidePhyseosRelics;
-            if (ImGui.Checkbox(SetupStrings.HidePhyseosEurekaWeapons + "##hide_physeos", ref hidePhyseos))
-            {
-                config.HidePhyseosRelics = hidePhyseos;
-                config.OnSettingChanged();
-            }
-
-            if (ImGui.IsItemHovered())
-            {
-                ImGui.SetTooltip(SetupStrings.PhyseosTooltip);
-            }
-
-            DrawGrindDutySelector();
-            DrawTomestoneSettings();
-            DrawClearManualMarks();
-            EndPanel();
+            config.HidePhyseosRelics = hidePhyseos;
+            config.OnSettingChanged();
         }
+
+        Tooltip(SetupStrings.PhyseosTooltip);
+
+        DrawGrindDutySelector();
+        DrawTomestoneSettings();
+        DrawClearManualMarks();
+        EndPanel();
     }
 
     private void DrawGrindDutySelector()
@@ -62,10 +55,7 @@ public sealed partial class PluginUI
             }
         }
 
-        if (ImGui.IsItemHovered())
-        {
-            ImGui.SetTooltip(SetupStrings.ZodiacGrindDutyTooltip);
-        }
+        Tooltip(SetupStrings.ZodiacGrindDutyTooltip);
     }
 
     private void DrawTomestoneSettings()
@@ -77,10 +67,7 @@ public sealed partial class PluginUI
             config.OnSettingChanged();
         }
 
-        if (ImGui.IsItemHovered())
-        {
-            ImGui.SetTooltip(SetupStrings.FarmTomestonesTooltip);
-        }
+        Tooltip(SetupStrings.FarmTomestonesTooltip);
 
         if (!farm || catalog.Tomestones is not { } farming)
         {
@@ -215,36 +202,31 @@ public sealed partial class PluginUI
             }
         }
 
-        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-        {
-            ImGui.SetTooltip(SetupStrings.ManualMarksTooltip);
-        }
+        Tooltip(SetupStrings.ManualMarksTooltip, ImGuiHoveredFlags.AllowWhenDisabled);
     }
 
     private void DrawCollectSettings()
     {
-        if (BeginPanel("settings_collect"))
+        BeginPanel("settings_collect");
+        ImGui.TextColored(HeaderColor, SetupStrings.FfxivCollect);
+        ImGui.SameLine();
+        if (config.CollectCharacterId != 0)
         {
-            ImGui.TextColored(HeaderColor, SetupStrings.FfxivCollect);
-            ImGui.SameLine();
-            if (config.CollectCharacterId != 0)
-            {
-                DrawStatusChip(ffxivCollect.IsLoading ? SetupStrings.Syncing : SetupStrings.Linked, ffxivCollect.IsLoading ? StatusChipKind.Warn : StatusChipKind.Ok);
-            }
-            else
-            {
-                DrawStatusChip(SetupStrings.Off, StatusChipKind.Muted);
-            }
-
-            using (ImRaii.PushColor(ImGuiCol.Text, MutedColor))
-            {
-                ImGui.TextWrapped(SetupStrings.FfxivCollectDescription);
-            }
-
-            ImGui.Spacing();
-            DrawCollectSection();
-            EndPanel();
+            DrawStatusChip(ffxivCollect.IsLoading ? SetupStrings.Syncing : SetupStrings.Linked, ffxivCollect.IsLoading ? StatusChipKind.Warn : StatusChipKind.Ok);
         }
+        else
+        {
+            DrawStatusChip(SetupStrings.Off, StatusChipKind.Muted);
+        }
+
+        using (ImRaii.PushColor(ImGuiCol.Text, MutedColor))
+        {
+            ImGui.TextWrapped(SetupStrings.FfxivCollectDescription);
+        }
+
+        ImGui.Spacing();
+        DrawCollectSection();
+        EndPanel();
     }
 
     private void DrawCollectSection()
@@ -338,7 +320,4 @@ public sealed partial class PluginUI
             ImGui.TextWrapped(SetupStrings.FindCharacterIdUnlink);
         }
     }
-
-    private static bool IsPluginInstalled(string internalName) =>
-        Svc.PluginInterface.InstalledPlugins.Any(plugin => plugin.InternalName == internalName);
 }

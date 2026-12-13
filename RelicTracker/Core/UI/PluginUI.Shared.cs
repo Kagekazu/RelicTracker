@@ -43,11 +43,7 @@ public sealed partial class PluginUI
 
     private void DrawMogVaultBlocker()
     {
-        if (!BeginPanel("mogvault_required"))
-        {
-            return;
-        }
-
+        BeginPanel("mogvault_required");
         ImGui.TextColored(HeaderColor, SharedStrings.MogVaultIsRequired);
         ImGui.Spacing();
 
@@ -77,13 +73,21 @@ public sealed partial class PluginUI
 
     private bool DrawCatalogLoadError()
     {
-        if (catalog.IsLoaded && catalog.Lines.Count > 0)
+        if (catalog.Lines.Count > 0)
         {
             return false;
         }
 
         ImGui.TextColored(WarningColor, SharedStrings.RelicDataFailedToLoad);
         return true;
+    }
+
+    private static void Tooltip(string text, ImGuiHoveredFlags flags = ImGuiHoveredFlags.None)
+    {
+        if (ImGui.IsItemHovered(flags))
+        {
+            ImGui.SetTooltip(text);
+        }
     }
 
     private void EndStickyHeader()
@@ -93,7 +97,7 @@ public sealed partial class PluginUI
         ImGui.Dummy(new Vector2(0, 6));
     }
 
-    private bool BeginPanel(string id)
+    private void BeginPanel(string id)
     {
         ImGui.PushID(id);
         float width = ImGui.GetContentRegionAvail().X;
@@ -106,7 +110,6 @@ public sealed partial class PluginUI
         ImGui.BeginGroup();
         ImGui.Dummy(new Vector2(width, PanelPadY));
         ImGui.Indent(PanelPadX);
-        return true;
     }
 
     private void EndPanel()
@@ -267,10 +270,10 @@ public sealed partial class PluginUI
     private static readonly Vector4 TipColor = new(0.55f, 0.8f, 0.95f, 1f);
 
     // Note markup, per line: "1. " and "- " lists, "Tip:" lines, a short line ending in ':' as a heading, blank = spacing.
-    private void DrawNote(string note, float wrapPos = 0f)
+    private void DrawNote(string note)
     {
         const float listIndent = 8f;
-        ImGui.PushTextWrapPos(wrapPos);
+        ImGui.PushTextWrapPos(0f);
         foreach (var raw in note.Replace("\r", string.Empty).Split('\n'))
         {
             var line = raw.Trim();
@@ -336,12 +339,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        var text = versionLabel ??= GetVersionLabel();
-        if (string.IsNullOrEmpty(text))
-        {
-            return;
-        }
-
+        var text = versionLabel ??= "v" + FormatVersion(Svc.PluginInterface.Manifest.AssemblyVersion);
         var textSize = ImGui.CalcTextSize(text);
         var style = ImGui.GetStyle();
         var buttonSize = ImGui.GetFontSize();
@@ -368,18 +366,6 @@ public sealed partial class PluginUI
     }
 
     private static string? versionLabel;
-
-    private static string GetVersionLabel()
-    {
-        var manifestVersion = Svc.PluginInterface.Manifest.AssemblyVersion;
-        if (manifestVersion != null)
-        {
-            return "v" + FormatVersion(manifestVersion);
-        }
-
-        var assemblyVersion = Assembly.GetExecutingAssembly().GetName().Version;
-        return assemblyVersion != null ? "v" + FormatVersion(assemblyVersion) : "v?.?.?.?";
-    }
 
     private static string FormatVersion(Version version) =>
         version.Revision >= 0 ? version.ToString(4) : version.ToString(3);

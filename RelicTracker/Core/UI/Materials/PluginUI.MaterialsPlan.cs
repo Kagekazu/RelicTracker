@@ -118,10 +118,7 @@ public sealed partial class PluginUI
             config.OnSettingChanged();
         }
 
-        if (ImGui.IsItemHovered())
-        {
-            ImGui.SetTooltip(MaterialsStrings.AlsoShowMaterialsYouAlreadyHaveEnoughOf);
-        }
+        Tooltip(MaterialsStrings.AlsoShowMaterialsYouAlreadyHaveEnoughOf);
 
         EndStickyHeader();
         using var pane = ImRaii.Child($"##MaterialsPage_{expansion}_{name}", new(0, -1), false);
@@ -410,12 +407,8 @@ public sealed partial class PluginUI
         var done = HaveAll([row]);
         var what = $"{amount:N0} × {row.DisplayMaterial}";
         return row.Obtain == "fish"
-            ? new(Loc.Format(RelicsStrings.RunnerFish, what),
-                () => WahToolsIpc.TryCatch(itemId, amount, out var error) ? null : error,
-                WahToolsIpc.IsCatching, done, WahToolsIpc.StopOurs, WahToolsIpc.ReleaseIfOurs)
-            : new(Loc.Format(RelicsStrings.RunnerGather, what),
-                () => GatherChillIpc.TryStartJob(itemId, amount, out var error) ? null : error,
-                GatherChillIpc.IsOwnJobActive, done, GatherChillIpc.CancelOwnJob, null, GatherChillIpc.JobFailure);
+            ? FishAction(itemId, amount, what, done)
+            : GatherAction(itemId, amount, what, done);
     }
 
     // Done once every row's item reaches the count it was short of when the run was planned.
@@ -513,7 +506,7 @@ public sealed partial class PluginUI
         {
             ImGui.Separator();
             ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted(Loc.Format(MaterialsStrings.ActivityJobsLeft, GameText.Name(step), Plural(jobsLeft, "job")));
+            ImGui.TextUnformatted(Loc.Format(MaterialsStrings.ActivityJobsLeft, GameText.Name(step), JobCount(jobsLeft)));
             ImGui.SameLine();
             if (ImGui.SmallButton(MaterialsStrings.OpenStage + "##open_" + tier))
             {

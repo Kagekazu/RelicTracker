@@ -21,33 +21,13 @@ public sealed partial class PluginUI
                 continue;
             }
 
-            List<string> steps = [];
-            foreach (var step in group.OrderBy(row => row.StepOrder).SelectMany(row => row.ForSteps))
+            merged.Add(first with
             {
-                if (!steps.Contains(step, StringComparer.OrdinalIgnoreCase))
-                {
-                    steps.Add(step);
-                }
-            }
-
-            merged.Add(new()
-            {
-                Step = first.Step,
                 StepOrder = group.Min(row => row.StepOrder),
-                Material = first.Material,
-                DisplayMaterial = first.DisplayMaterial,
                 Need = (uint)group.Sum(row => row.Need),
-                OwnedInventory = first.OwnedInventory,
                 OwnedQuestCredit = (uint)group.Sum(row => row.OwnedQuestCredit),
-                Resolved = first.Resolved,
                 Purchase = group.Select(row => row.Purchase).FirstOrDefault(purchase => purchase is not null),
-                Obtain = first.Obtain,
-                ObtainVia = first.ObtainVia,
-                BuyAlternative = first.BuyAlternative,
-                BuyAlternativeQuest = first.BuyAlternativeQuest,
-                OneTime = first.OneTime,
-                Craftable = first.Craftable,
-                ForSteps = steps,
+                ForSteps = [.. group.OrderBy(row => row.StepOrder).SelectMany(row => row.ForSteps).Distinct(StringComparer.OrdinalIgnoreCase)],
             });
         }
 

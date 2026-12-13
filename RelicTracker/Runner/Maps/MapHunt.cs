@@ -34,7 +34,7 @@ public interface IMapWorld
 public enum MapFailure { None, Died, Decipher, Travel, Dig, Fighting, FightTooLong, Question, Coffer }
 
 // The first opening uses the map up and calls guardians; the second one pays.
-public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
+public sealed class MapHunt(IMapWorld world, Func<long> clockMs) : IRun
 {
     public const long FightTimeoutMs = 10 * 60_000;
     private const long TravelTimeoutMs = 10 * 60_000;

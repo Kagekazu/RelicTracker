@@ -23,7 +23,7 @@ public sealed partial class PluginUI
     private unsafe uint TomestonesHeld(uint tomestone) =>
         TomestoneItem(tomestone) is var item and not 0 && InventoryManager.Instance() is var inventory && inventory != null ? inventory->GetTomestoneCount(item) : 0;
 
-    private string TomestoneName(uint tomestone) => ItemDisplayNames.Resolve(TomestoneItem(tomestone), string.Empty);
+    private string TomestoneName(uint tomestone) => ItemDisplayNames.Resolve(TomestoneItem(tomestone));
 
     // The best-geared job that can enter a paying duty, with the chosen duty or else the best-paying one it can enter.
     private TomestonePick? PickTomestoneRun(uint tomestone)
@@ -79,7 +79,7 @@ public sealed partial class PluginUI
             return false;
         }
 
-        if (!string.Equals(EnglishJobs.Current, pick.Job, StringComparison.OrdinalIgnoreCase))
+        if (!IsOnJob(pick.Job))
         {
             actions.Add(SwitchJobAction(pick.Job, pick.Gearset));
         }
@@ -133,34 +133,24 @@ public sealed partial class PluginUI
         }
 
         var runs = TomestoneBudget.RunsLeft(held, owed, pick.Duty.Reward);
-        ProgressLoop? loop = null;
         var returnTo = string.Empty;
         (uint Owed, uint Reward, string Duty) last = (owed, pick.Duty.Reward, DutyName(pick.Duty.Content));
         bool Bought() => items.All(item => remaining(item.ItemId) == 0);
-        buys.Add(new(
+        buys.Add(RunAction(
             runs == 0 ? label : Loc.Format(RelicsStrings.RunnerBuyAfterFarming, label, runs, last.Duty),
             () =>
             {
                 returnTo = EnglishJobs.Current ?? string.Empty;
-                loop = new(() => Environment.TickCount64,
-                    () => Bought() && (GearsetFor(returnTo) < 0 || string.Equals(EnglishJobs.Current, returnTo, StringComparison.OrdinalIgnoreCase)),
+                return new ProgressLoop(() => Environment.TickCount64,
+                    () => Bought() && (GearsetFor(returnTo) < 0 || IsOnJob(returnTo)),
                     () => TomestoneBudget.Progress(TomestonesHeld(tomestone), Owed(StillWanted())),
                     PlanRound);
-                return null;
-            },
-            () =>
-            {
-                loop?.Update();
-                return loop is { Finished: false };
             },
             Bought,
-            () => loop?.Abort(),
-            null,
-            () => LoopOutcome(loop),
-            () => TomestonesHeld(tomestone) is var now && TomestoneBudget.RunsLeft(now, last.Owed, last.Reward) is var left and > 0
+            LoopOutcome,
+            loop => TomestonesHeld(tomestone) is var now && TomestoneBudget.RunsLeft(now, last.Owed, last.Reward) is var left and > 0
                 ? Loc.Format(RelicsStrings.RunnerTomestoneStatus, TomestoneName(tomestone), now, last.Owed, left, last.Duty)
-                : loop?.CurrentLabel,
-            DrivesItself: true));
+                : loop.CurrentLabel));
 
         (List<StepAction> Actions, List<string> Manual) PlanRound()
         {

@@ -1,5 +1,4 @@
 using ECommons.EzIpcManager;
-using ECommons.Reflection;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Integrations;
 
@@ -19,8 +18,7 @@ internal static class IceIpc
 
     static IceIpc() => EzIPC.Init(typeof(IceIpc), InternalName, SafeWrapper.AnyException);
 
-    public static bool IsEnabled =>
-        DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
+    public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
     // An ICE without the relic-run calls (older, or a newer breaking one) counts as missing.
     public static bool IsReady => Version() == ApiVersion;

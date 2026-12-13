@@ -1,5 +1,4 @@
 using ECommons.EzIpcManager;
-using ECommons.Reflection;
 
 namespace RelicTracker.IPC;
 
@@ -16,8 +15,7 @@ internal static class TextAdvanceIpc
 
     static TextAdvanceIpc() => EzIPC.Init(typeof(TextAdvanceIpc), InternalName, SafeWrapper.AnyException);
 
-    public static bool IsEnabled =>
-        DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
+    public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
     // Fills and hands over the game's hand-in window; only while this plugin holds it.
     public static bool TryTakeHandIn(bool skipTalk = false)

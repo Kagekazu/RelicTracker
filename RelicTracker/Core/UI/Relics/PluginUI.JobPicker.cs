@@ -7,7 +7,7 @@ public sealed partial class PluginUI
 {
     private int DefaultJobSlot(RelicLine line, RelicOwnership ownership) =>
         RelicStatusService.DefaultJobSlot(
-            EnglishJobs.Current is { } job ? IndexOfJob(line.JobList, job) : -1,
+            EnglishJobs.Current is { } job ? line.JobList.IndexOf(job) : -1,
             [.. line.JobList.Select((_, slot) => CurrentStepTier(line, slot, ownership))],
             VisibleTierCount(line));
 

@@ -41,23 +41,8 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-    <data name="AllRelics" xml:space="preserve">
-    <value>모든 유물</value>
-  </data>
-  <data name="SeriesCount" xml:space="preserve">
-    <value>{0}개 계열</value>
-  </data>
-  <data name="MogVaultIsOffShowingSavedProgress" xml:space="preserve">
+    <data name="MogVaultIsOffShowingSavedProgress" xml:space="preserve">
     <value>MogVault가 꺼져 있습니다. 저장된 진행도를 표시합니다.</value>
-  </data>
-  <data name="Icon" xml:space="preserve">
-    <value>아이콘</value>
-  </data>
-  <data name="Series" xml:space="preserve">
-    <value>계열</value>
-  </data>
-  <data name="Progress" xml:space="preserve">
-    <value>진행도</value>
   </data>
   <data name="ProgressCountAndKind" xml:space="preserve">
     <value>{0}/{1} · {2}</value>

@@ -44,15 +44,6 @@
   <data name="NoUpgradesAvailable" xml:space="preserve">
     <value>Keine Verbesserungen verfügbar.</value>
   </data>
-  <data name="Complete" xml:space="preserve">
-    <value>Abgeschlossen</value>
-  </data>
-  <data name="NextUpgrade" xml:space="preserve">
-    <value>Nächste Verbesserung</value>
-  </data>
-  <data name="LaterUpgrade" xml:space="preserve">
-    <value>Spätere Verbesserung</value>
-  </data>
   <data name="MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter" xml:space="preserve">
     <value>MogVault ist deaktiviert. Die Mengen berücksichtigen nur Gegenstände dieses Charakters.</value>
   </data>
@@ -116,9 +107,6 @@
   <data name="ShowOwned" xml:space="preserve">
     <value>Vorhandene anzeigen</value>
   </data>
-  <data name="OwnedTotalNext" xml:space="preserve">
-    <value>{0}/{1} · Nächste</value>
-  </data>
   <data name="EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn" xml:space="preserve">
     <value>Aktiviere MogVault oder verknüpfe FFXIV Collect unter „Einrichtung“, um deine vorhandenen Teile zu sehen.</value>
   </data>
@@ -170,15 +158,6 @@
   <data name="Casting" xml:space="preserve">
     <value>Magie</value>
   </data>
-  <data name="AllRelics" xml:space="preserve">
-    <value>‹ Alle Relikte</value>
-  </data>
-  <data name="UpgradePath" xml:space="preserve">
-    <value>Verbesserungsweg</value>
-  </data>
-  <data name="NoRelicLinesAvailable" xml:space="preserve">
-    <value>Keine Reliktreihen verfügbar.</value>
-  </data>
   <data name="Job" xml:space="preserve">
     <value>Job</value>
   </data>
@@ -188,20 +167,11 @@
   <data name="Syncing" xml:space="preserve">
     <value>Synchronisierung …</value>
   </data>
-  <data name="AllJobsSeries" xml:space="preserve">
-    <value>Alle Jobs · {0}</value>
-  </data>
-  <data name="Step" xml:space="preserve">
-    <value>Schritt</value>
-  </data>
   <data name="WhatToDo" xml:space="preserve">
     <value>So läuft diese Stufe ab</value>
   </data>
   <data name="CraftWithArtisan" xml:space="preserve">
     <value>Mit Artisan herstellen</value>
-  </data>
-  <data name="CraftComponentWithArtisan" xml:space="preserve">
-    <value>Komponente {0} mit Artisan herstellen</value>
   </data>
   <data name="ArtisanDidntStartTheList" xml:space="preserve">
     <value>Artisan hat die Liste nicht gestartet.</value>
@@ -236,9 +206,6 @@
   <data name="BuyOilForPoeticsFromAurianaThenHandItToGerolt" xml:space="preserve">
     <value>Kauf {0} für 15 Allagische Steine der Poesie bei Auriana in Mor Dhona und gib es dann Gerolt.</value>
   </data>
-  <data name="ArtisanResplendentTooltip" xml:space="preserve">
-    <value>Stellt Komponente {0} aus dem Material {0} in deinem Inventar her (bis zu 30, im besten Fall).&#xA;Gib die Komponenten bei Limbeth ab und drück dann erneut für die nächste Stufe.</value>
-  </data>
   <data name="ArtisanToolTooltip" xml:space="preserve">
     <value>Startet Artisans vorbereitete Liste für diesen Schritt (Vorarbeiten und Abgabeherstellungen).&#xA;Händlermaterialien (Sammlerscheine, Staatstaler, Gil) sind nicht enthalten – besorg sie zuerst.</value>
   </data>
@@ -247,9 +214,6 @@
   </data>
   <data name="ArtisanStepTooltip" xml:space="preserve">
     <value>Startet Artisans vorbereitete Liste für die Herstellungsaufgaben dieses Schritts – genug für eine Waffe, über mehrere Handwerkerklassen hinweg und einschließlich Vorarbeiten.&#xA;Händlermaterialien sind nicht enthalten – besorg sie zuerst.</value>
-  </data>
-  <data name="StepCompletionRow" xml:space="preserve">
-    <value>{0}. {1} ({2}/{3})</value>
   </data>
   <data name="TurnInSource" xml:space="preserve">
     <value>Abgabe</value>
@@ -397,9 +361,6 @@
   </data>
   <data name="ZodiacRecreationManual" xml:space="preserve">
     <value>Eine weitere Zodiak-Waffe bei Jalzahn neu zu erschaffen, musst du selbst erledigen: Dabei wird dein Relikt mit 1,4 % Chance zu Materia, und schlägt es fehl, ist das Relikt verloren.</value>
-  </data>
-  <data name="ZodiacFinishBooks" xml:space="preserve">
-    <value>Schließe zuerst deine Tafeln aus „Die Ephemeriden“ ab (bisher {0} abgeschlossen).</value>
   </data>
   <data name="TalkRelicNotListed" xml:space="preserve">
     <value>Der NPC hat {0} nicht aufgeführt. Die Waffe ist vielleicht noch nicht bereit, noch ausgerüstet oder weder in deinem Inventar noch im Arsenal. Es wurde nichts abgegeben.</value>

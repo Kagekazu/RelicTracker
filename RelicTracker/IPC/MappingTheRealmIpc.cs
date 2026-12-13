@@ -2,7 +2,6 @@ using System.Numerics;
 using System.Threading;
 using System.Threading.Tasks;
 using ECommons.EzIpcManager;
-using ECommons.Reflection;
 using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.IPC;
@@ -23,8 +22,7 @@ internal static class MappingTheRealmIpc
 
     static MappingTheRealmIpc() => EzIPC.Init(typeof(MappingTheRealmIpc), InternalName, SafeWrapper.AnyException);
 
-    public static bool IsEnabled =>
-        DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
+    public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
     public static bool IsReady => ApiVersion() >= MinApiVersion;
 

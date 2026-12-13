@@ -21,9 +21,6 @@
   <data name="Setup" xml:space="preserve">
     <value>Einrichtung</value>
   </data>
-  <data name="AllRelics" xml:space="preserve">
-    <value>Alle Relikte</value>
-  </data>
   <data name="Materials" xml:space="preserve">
     <value>Materialien</value>
   </data>

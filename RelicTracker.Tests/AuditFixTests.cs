@@ -222,7 +222,7 @@ public class AuditFixTests
         RelicIds = [.. Enumerable.Range(1, 11).Select(id => (uint)id)],
     };
 
-    private static ExpansionMaterialRow ToolRow(string material, int per, string? craftOf = null, string? role = null)
+    private static ExpansionMaterialRow ToolRow(string material, uint per, string? craftOf = null, string? role = null)
     {
         var jobs = new List<bool?>(new bool?[11]) { [1] = true };
         // Item ID 0 keeps the display-name lookup off the game's item sheet. All three rows share it,
@@ -230,12 +230,12 @@ public class AuditFixTests
         return new() { Step = "Skysteel +1", Material = material, PerUnit = per, Jobs = jobs, CraftOf = craftOf, Role = role, MaterialIds = [0], Obtain = "gather" };
     }
 
-    private static ExpansionSheet Sheet(string id, params ExpansionMaterialRow[] rows) => new() { Id = id, Materials = [.. rows] };
+    private static ExpansionSheet Sheet(string id, params ExpansionMaterialRow[] rows) => new() { Materials = [.. rows] };
 
     private static RelicCatalog Catalog()
     {
         var catalog = new RelicCatalog();
-        var armor = JsonSerializer.Deserialize<List<ArmorLine>>(File.ReadAllText(RepoFile("data", "extracted", "relic_armor.json")))!;
+        var armor = JsonSerializer.Deserialize<List<ArmorLine>>(File.ReadAllText(RepoFile("data", "extracted", "relic_armor.json")), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
         Set(catalog, nameof(RelicCatalog.ArmorLines), armor);
         return catalog;
     }

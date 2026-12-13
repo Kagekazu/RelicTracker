@@ -36,7 +36,7 @@ public interface IRetainerWorld
 }
 
 // One trip to the nearest bell: open the retainers that hold what is short, take it, and close every window again.
-public sealed class RetainerRestock(IRetainerWorld world, Func<long> clockMs, IReadOnlyList<RetainerRequest> requests)
+public sealed class RetainerRestock(IRetainerWorld world, Func<long> clockMs, IReadOnlyList<RetainerRequest> requests) : IRun
 {
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long StepTimeoutMs = 15_000;

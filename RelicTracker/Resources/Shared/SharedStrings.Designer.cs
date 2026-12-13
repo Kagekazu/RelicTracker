@@ -45,12 +45,6 @@ namespace RelicTracker.Resources.Shared {
             }
         }
 
-        internal static string AllRelics {
-            get {
-                return ResourceManager.GetString("AllRelics", resourceCulture);
-            }
-        }
-
         internal static string CloseSetup {
             get {
                 return ResourceManager.GetString("CloseSetup", resourceCulture);

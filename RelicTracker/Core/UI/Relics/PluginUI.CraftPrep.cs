@@ -67,7 +67,7 @@ public sealed partial class PluginUI
     private static List<string> MissingForCraft(IEnumerable<CraftPlan.Material> materials) =>
         [.. materials.Where(material => material.Source == CraftPlan.ESource.Missing).Select(MaterialText)];
 
-    private static string MaterialText(CraftPlan.Material material) => $"{material.Amount:N0} × {ItemDisplayNames.Resolve(material.ItemId, string.Empty)}";
+    private static string MaterialText(CraftPlan.Material material) => $"{material.Amount:N0} × {ItemDisplayNames.Resolve(material.ItemId)}";
 
     private IEnumerable<(uint ItemId, int Missing)> CraftTargets(RelicLine line, string stepName, int slot) =>
         GetStepItems(line, stepName, slot).Where(item => item.Obtain == "craft" && item.Depth == 0 && item.ItemId != 0)
@@ -79,7 +79,7 @@ public sealed partial class PluginUI
             ? sheet.Materials
                 .Where(row => row.Obtain == "craft" && string.IsNullOrWhiteSpace(row.CraftOf) && row.MaterialIds.Count > 0
                     && string.Equals(row.Step?.Trim(), stepName, StringComparison.OrdinalIgnoreCase))
-                .Select(row => (row.MaterialIds[0], (int)row.PerUnitCount - (int)BagCount(row.MaterialIds[0], row.Hq)))
+                .Select(row => (row.MaterialIds[0], (int)row.PerUnit - (int)BagCount(row.MaterialIds[0], row.Hq)))
             : [];
 
     // Artisan's list decides how much it makes, so the action is done once the list has run.
@@ -134,14 +134,7 @@ public sealed partial class PluginUI
 
                 foreach (var material in materials.Where(material => material.Source == CraftPlan.ESource.Gathering))
                 {
-                    actions.Add(new(
-                        Loc.Format(RelicsStrings.RunnerGather, MaterialText(material)),
-                        () => GatherChillIpc.TryStartJob(material.ItemId, (uint)material.Amount, out var error) ? null : error,
-                        GatherChillIpc.IsOwnJobActive,
-                        () => GetOnCharacterItemCount(material.ItemId) >= material.Total,
-                        GatherChillIpc.CancelOwnJob,
-                        null,
-                        GatherChillIpc.JobFailure));
+                    actions.Add(GatherAction(material.ItemId, (uint)material.Amount, MaterialText(material), () => GetOnCharacterItemCount(material.ItemId) >= material.Total));
                 }
 
                 actions.Add(list);

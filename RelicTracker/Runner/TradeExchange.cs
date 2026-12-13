@@ -39,7 +39,7 @@ public enum TradeFailure
 
 // One exchange at an NPC's shop: walk there, talk, pick the shop, pick the row, check the dialog, hand in.
 public sealed class TradeExchange(
-    ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received, Func<int>? amount = null, Func<string, bool>? isHarmless = null)
+    ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received, Func<int>? amount = null, Func<string, bool>? isHarmless = null) : IRun
 {
     private const int MaxPerExchange = 99;
 

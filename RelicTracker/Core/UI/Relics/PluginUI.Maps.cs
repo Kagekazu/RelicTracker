@@ -24,7 +24,7 @@ public sealed partial class PluginUI
     private void PlanAlexandrite(StepItem item, string job, Func<bool> done, List<StepAction> farms, List<string> manual)
     {
         var what = $"{item.Need - item.Owned:N0} × {item.Name}";
-        var missing = !BossModIpc.IsReady ? "Boss Mod" : !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : !TextAdvanceIpc.IsEnabled ? "TextAdvance" : null;
+        var missing = !BossModIpc.IsReady ? "Boss Mod" : MissingForTalk();
         if (missing is not null)
         {
             manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerDigMaps, what), missing));
@@ -42,28 +42,18 @@ public sealed partial class PluginUI
             farms.Add(QuestAction(DecipherQuest, RelicsStrings.RunnerDoQuest, () => IsQuestDone(DecipherQuest + 65536u)));
         }
 
-        ProgressLoop? loop = null;
         int rounds;
-        farms.Add(new(
+        farms.Add(RunAction(
             Loc.Format(RelicsStrings.RunnerDigMaps, what),
             () =>
             {
                 rounds = 0;
                 // Every action checks its own gain, so a round that finishes is progress.
-                loop = new(() => Environment.TickCount64, done, () => rounds, PlanRound);
-                return null;
-            },
-            () =>
-            {
-                loop?.Update();
-                return loop is { Finished: false };
+                return new ProgressLoop(() => Environment.TickCount64, done, () => rounds, PlanRound);
             },
             done,
-            () => loop?.Abort(),
-            null,
-            () => LoopOutcome(loop),
-            () => $"{loop?.CurrentLabel} ({GetOnCharacterItemCount(Alexandrite):N0} / {item.Need:N0} × {item.Name})",
-            DrivesItself: true));
+            LoopOutcome,
+            loop => $"{loop.CurrentLabel} ({GetOnCharacterItemCount(Alexandrite):N0} / {item.Need:N0} × {item.Name})"));
 
         (List<StepAction> Actions, List<string> Manual) PlanRound()
         {
@@ -83,13 +73,13 @@ public sealed partial class PluginUI
                 }
                 else if (!PlanTomestoneRun(PoeticsTomestone, actions))
                 {
-                    return (actions, [Loc.Format(RelicsStrings.RunnerNeedTomestones, MapPoetics - PoeticsHeld(), TomestoneName(PoeticsTomestone), ItemDisplayNames.Resolve(MysteriousMap, string.Empty))]);
+                    return (actions, [Loc.Format(RelicsStrings.RunnerNeedTomestones, MapPoetics - PoeticsHeld(), TomestoneName(PoeticsTomestone), ItemDisplayNames.Resolve(MysteriousMap))]);
                 }
 
                 return (actions, []);
             }
 
-            if (!string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase))
+            if (!IsOnJob(job))
             {
                 if (GearsetFor(job) is not (var gearset and >= 0))
                 {
@@ -110,55 +100,24 @@ public sealed partial class PluginUI
         var yes = ScriptRow(MapScript, MapYesRow);
         var question = ScriptRow(MapScript, MapQuestionRow);
         static bool Received() => GetOnCharacterItemCount(MysteriousMap) > 0;
-        TalkTrade? run = null;
-        return new(
-            Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(MysteriousMap, string.Empty)),
-            () =>
-            {
-                if (exchange.Length == 0 || question is null)
-                {
-                    return Loc.Format(RelicsStrings.TradeNoMenuEntry, string.Empty);
-                }
-
-                run = new(new GameTradeWorld(Auriana, MorDhona, skipTalk: true), () => Environment.TickCount64,
-                    entry => string.Equals(entry, exchange, StringComparison.OrdinalIgnoreCase) || (yes is { } line && TextMatches(line, entry)),
-                    string.Empty, shown => TextMatches(question.Value, shown), Received);
-                run.Start();
-                return null;
-            },
-            () =>
-            {
-                run?.Update();
-                return run is { Finished: false };
-            },
+        var purchase = RunAction(
+            Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(MysteriousMap)),
+            () => new TalkTrade(new GameTradeWorld(Auriana, MorDhona, skipTalk: true), () => Environment.TickCount64,
+                entry => string.Equals(entry, exchange, StringComparison.OrdinalIgnoreCase) || (yes is { } line && TextMatches(line, entry)),
+                string.Empty, shown => TextMatches(question!.Value, shown), Received),
             Received,
-            () => run?.Abort(),
-            null,
-            () => run is { Failure: not TradeFailure.None } failed ? TalkFailureText(failed.Failure, failed.Detail, string.Empty) : null,
-            DrivesItself: true);
+            run => TalkFailureText(run, string.Empty));
+        return exchange.Length == 0 || question is null ? purchase with { Start = () => Loc.Format(RelicsStrings.TradeNoMenuEntry, string.Empty) } : purchase;
     }
 
     private static StepAction HuntAction()
     {
         MapHunt? run = null;
-        return new(
+        return RunAction(
             RelicsStrings.RunnerDigMap,
-            () =>
-            {
-                run = new(new GameMapWorld(MysteriousMap, MysteriousMapRank, () => GetOnCharacterItemCount(Alexandrite), IsCofferQuestion), () => Environment.TickCount64);
-                run.Start();
-                return null;
-            },
-            () =>
-            {
-                run?.Update();
-                return run is { Finished: false };
-            },
+            () => run = new MapHunt(new GameMapWorld(MysteriousMap, MysteriousMapRank, () => GetOnCharacterItemCount(Alexandrite), IsCofferQuestion), () => Environment.TickCount64),
             () => run is { Finished: true, Failure: MapFailure.None },
-            () => run?.Abort(),
-            null,
-            () => run is { } failed ? MapFailureText(failed) : null,
-            DrivesItself: true);
+            MapFailureText);
 
         static bool IsCofferQuestion(string shown) =>
             Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Addon>().GetRowOrDefault(CofferQuestionAddon)?.Text is { } question && TextMatches(question, shown);

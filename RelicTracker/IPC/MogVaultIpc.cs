@@ -1,6 +1,5 @@
 using System.Text.Json;
 using ECommons.EzIpcManager;
-using ECommons.Reflection;
 
 namespace RelicTracker.IPC;
 
@@ -18,11 +17,9 @@ internal static class MogVaultIpc
 
     static MogVaultIpc() => EzIPC.Init(typeof(MogVaultIpc), InternalName, SafeWrapper.AnyException);
 
-    public static bool IsInstalled =>
-        Svc.PluginInterface.InstalledPlugins.Any(plugin => plugin.InternalName == InternalName);
+    public static bool IsInstalled => IpcGate.IsInstalled(InternalName);
 
-    public static bool IsEnabled =>
-        DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
+    public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
     public static bool IsReady => Version() == RequiredContractVersion && VaultReady();
 

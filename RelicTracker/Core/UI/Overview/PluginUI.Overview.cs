@@ -167,14 +167,14 @@ public sealed partial class PluginUI
         ImGui.ProgressBar(Math.Clamp(progress, 0f, 1f), new Vector2(-1, lineHeight * 0.2f), string.Empty);
     }
 
-    private static void DrawSeriesIcon(uint itemId, float size)
+    private static void DrawSeriesIcon(uint itemId, float size, float alpha = 1f)
     {
         var items = Svc.Data.GetExcelSheet<Item>();
         if (itemId != 0 && items.TryGetRow(itemId, out var item) && item.Icon != 0
             && Svc.Texture.TryGetFromGameIcon(new GameIconLookup(item.Icon), out var texture)
             && texture.TryGetWrap(out var wrap, out _))
         {
-            ImGui.Image(wrap.Handle, new Vector2(size));
+            ImGui.Image(wrap.Handle, new Vector2(size), Vector2.Zero, Vector2.One, new Vector4(1f, 1f, 1f, alpha));
         }
         else
         {

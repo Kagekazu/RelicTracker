@@ -99,7 +99,7 @@ public static class ArmorCostCalculator
                 return false;
             }
 
-            var augTier = FindAugmentedTierIndex(lawsOrder);
+            var augTier = Enumerable.Range(0, lawsOrder.Tiers.Count).FirstOrDefault(tier => IsAugmentedTier(lawsOrder, tier), -1);
             return augTier >= 0
                    && OwnedAtOrAbove(lawsOrder, augTier, pieceIndex, ownedLookup);
         }
@@ -125,31 +125,8 @@ public static class ArmorCostCalculator
         && tierIndex < set.Tiers.Count
         && string.Equals(set.Tiers[tierIndex].Label, "Augmented", StringComparison.OrdinalIgnoreCase);
 
-    private static int FindAugmentedTierIndex(ArmorSet set)
-    {
-        for (var i = 0; i < set.Tiers.Count; i++)
-        {
-            if (IsAugmentedTier(set, i))
-            {
-                return i;
-            }
-        }
-
-        return -1;
-    }
-
-    private static ArmorSet? FindSet(ArmorLine line, string setName)
-    {
-        foreach (var set in line.Sets)
-        {
-            if (string.Equals(set.Name, setName, StringComparison.OrdinalIgnoreCase))
-            {
-                return set;
-            }
-        }
-
-        return null;
-    }
+    private static ArmorSet? FindSet(ArmorLine line, string setName) =>
+        line.Sets.Find(set => string.Equals(set.Name, setName, StringComparison.OrdinalIgnoreCase));
 
     private static bool OwnedAtOrAbove(
         ArmorSet set,

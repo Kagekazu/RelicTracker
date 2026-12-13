@@ -84,25 +84,7 @@ public static unsafe class ZodiacProgress
         return [.. groups.Select(group => group.Count(note => note != 0))];
     }
 
-    public static int BooksDone(uint atmaWeapon)
-    {
-        var item = Find(atmaWeapon);
-        if (item == null)
-        {
-            return 0;
-        }
-
-        var done = 0;
-        for (byte slot = 0; slot < 4; slot++)
-        {
-            if (item->Materia[slot] != 0)
-            {
-                done += item->MateriaGrades[slot] + 1;
-            }
-        }
-
-        return done;
-    }
+    public static int BooksDone(uint atmaWeapon) => Enumerable.Range(0, 4).Sum(category => BooksInCategory(atmaWeapon, category));
 
     // Books finished in one category (Fire, Fall, Wind, Earth): that materia slot's grade + 1 (0x140C346D0).
     public static int BooksInCategory(uint atmaWeapon, int category)
@@ -112,25 +94,8 @@ public static unsafe class ZodiacProgress
     }
 
     // The game's rule (0x140C337F0): each of the four book groups is full when its slot's count matches the Relic sheet.
-    public static bool BooksComplete(uint atmaWeapon)
-    {
-        var item = Find(atmaWeapon);
-        if (item == null || Groups(atmaWeapon) is not { } groups)
-        {
-            return false;
-        }
-
-        for (byte slot = 0; slot < groups.Length; slot++)
-        {
-            var done = item->Materia[slot] != 0 ? item->MateriaGrades[slot] + 1 : 0;
-            if (done != groups[slot])
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
+    public static bool BooksComplete(uint atmaWeapon) =>
+        Groups(atmaWeapon) is { } groups && groups.Select((books, category) => BooksInCategory(atmaWeapon, category) == books).All(full => full);
 
     public static int? Light(uint novusWeapon) => Soulglazed(novusWeapon) is { } value ? Math.Min(value, FullLight) : null;
 
@@ -227,14 +192,5 @@ public static unsafe class ZodiacProgress
         return count;
     }
 
-    private static int Bits(uint value, int first, int count)
-    {
-        var set = 0;
-        for (var bit = first; bit < first + count; bit++)
-        {
-            set += (int)((value >> bit) & 1);
-        }
-
-        return set;
-    }
+    private static int Bits(uint value, int first, int count) => System.Numerics.BitOperations.PopCount((value >> first) & ((1u << count) - 1));
 }

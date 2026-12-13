@@ -128,10 +128,7 @@ public sealed partial class PluginUI
                 stepRunner.Stop();
             }
 
-            if (ImGui.IsItemHovered())
-            {
-                ImGui.SetTooltip(RelicsStrings.RunnerStopTooltip);
-            }
+            Tooltip(RelicsStrings.RunnerStopTooltip);
 
             ImGui.SameLine();
             DrawRunnerOpenRelic();
@@ -195,7 +192,7 @@ public sealed partial class PluginUI
     // Upgrade quests and job-bound trades work on the job the player is on.
     private (bool WrongJob, int Gearset) JobFor(RelicLine line, string stepName, string? job)
     {
-        var wrongJob = IsJobBound(line, stepName, line.JobList.IndexOf(job ?? string.Empty)) && !string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
+        var wrongJob = IsJobBound(line, stepName, line.JobList.IndexOf(job ?? string.Empty)) && !IsOnJob(job);
         return (wrongJob, wrongJob ? GearsetFor(job) : -1);
     }
 
@@ -319,26 +316,13 @@ public sealed partial class PluginUI
                     products.Add(item);
                     break;
                 case "gather" when item.Resolved && GatherChillIpc.IsReady && GatherChillIpc.CanGather(itemId):
-                    gathers.Add(new(
-                        Loc.Format(RelicsStrings.RunnerGather, what),
-                        () => GatherChillIpc.TryStartJob(itemId, remaining, out var error) ? null : error,
-                        GatherChillIpc.IsOwnJobActive,
-                        () => StepItemRemaining(line, stepName, slot, itemId) == 0,
-                        GatherChillIpc.CancelOwnJob,
-                        null,
-                        GatherChillIpc.JobFailure));
+                    gathers.Add(GatherAction(itemId, remaining, what, () => StepItemRemaining(line, stepName, slot, itemId) == 0));
                     break;
                 case "fish" when ExchangeSourceFor(line, stepName, slot, [itemId]) is not null:
                     manual.Add(Loc.Format(RelicsStrings.RunnerCatchCollectable, what));
                     break;
                 case "fish" when item.Resolved && WahToolsIpc.IsReady:
-                    fish.Add(new(
-                        Loc.Format(RelicsStrings.RunnerFish, what),
-                        () => WahToolsIpc.TryCatch(itemId, remaining, out var error) ? null : error,
-                        WahToolsIpc.IsCatching,
-                        () => StepItemRemaining(line, stepName, slot, itemId) == 0,
-                        WahToolsIpc.StopOurs,
-                        WahToolsIpc.ReleaseIfOurs));
+                    fish.Add(FishAction(itemId, remaining, what, () => StepItemRemaining(line, stepName, slot, itemId) == 0));
                     break;
                 case "content" when itemId == Alexandrite && slot < line.JobList.Count:
                     PlanAlexandrite(item, line.JobList[slot], () => StepItemRemaining(line, stepName, slot, itemId) == 0, farms, manual);
@@ -411,10 +395,9 @@ public sealed partial class PluginUI
         if (products.Count > 0)
         {
             var isTools = ExpansionNames.IsTools(line.Expansion);
-            var artisanStep = isTools ? ArtisanIpc.ArtisanStepFor(stepName, slot, GetOnCharacterItemCount) : stepName;
             var craftSlot = isTools || ArtisanIpc.IsPerJobStep(stepName) ? slot : ArtisanIpc.AllClassesSlot;
             uint[] productIds = [.. products.Select(item => item.ItemId)];
-            if ((!isTools || slot <= 7) && ArtisanIpc.TryGetRelicToolListId(artisanStep, craftSlot, out _))
+            if ((!isTools || slot <= 7) && ArtisanIpc.TryGetRelicToolListId(stepName, craftSlot, out _))
             {
                 // What the stage lists itself has its own action or manual entry; this is only what the recipes need on top.
                 Dictionary<uint, int> listed = [];
@@ -429,7 +412,7 @@ public sealed partial class PluginUI
                     .Select(what => Loc.Format(RelicsStrings.RunnerManualGet, what)));
                 crafts.Add(WithCraftPrep(new(
                     Loc.Format(RelicsStrings.RunnerCraft, string.Join(", ", products.Select(item => item.Name))),
-                    () => ArtisanIpc.TryStartRelicToolList(artisanStep, craftSlot, out var error) ? null : error,
+                    () => ArtisanIpc.TryStartRelicToolList(stepName, craftSlot, out var error) ? null : error,
                     ArtisanIpc.IsCrafting,
                     () => productIds.All(id => StepItemRemaining(line, stepName, slot, id) == 0),
                     () => { },
@@ -523,7 +506,7 @@ public sealed partial class PluginUI
             ToolLines.TryGetValue(line.CollectType, out var toolLine);
             if (toolLine is not null && GetOnCharacterItemCount(toolLine.Coffer) > 0)
             {
-                manual.Add(Loc.Format(RelicsStrings.OpenToolCoffer, ItemDisplayNames.Resolve(toolLine.Coffer, string.Empty)));
+                manual.Add(Loc.Format(RelicsStrings.OpenToolCoffer, ItemDisplayNames.Resolve(toolLine.Coffer)));
                 return;
             }
 
@@ -598,7 +581,7 @@ public sealed partial class PluginUI
             () => StepDoneNow(line, slot, tier) || (givesCoffer && IsQuestDone(upgrade + 65536u))));
         if (givesCoffer)
         {
-            manual.Add(Loc.Format(RelicsStrings.OpenToolCoffer, ItemDisplayNames.Resolve(coffer, string.Empty)));
+            manual.Add(Loc.Format(RelicsStrings.OpenToolCoffer, ItemDisplayNames.Resolve(coffer)));
         }
     }
 
@@ -610,7 +593,7 @@ public sealed partial class PluginUI
     private void PlanBuyTool(RelicLine line, int slot, int tier, string currencyName, List<StepAction> actions, List<string> manual)
     {
         var tool = line.RelicId(slot, tier);
-        var name = ItemDisplayNames.Resolve(tool, string.Empty);
+        var name = ItemDisplayNames.Resolve(tool);
         if (!KnightshopperIpc.IsReady || !KnightshopperIpc.TryParseCurrency(currencyName, out var currency))
         {
             manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerManualBuy, name, GameText.Name(currencyName)), "Knightshopper"));
@@ -626,16 +609,16 @@ public sealed partial class PluginUI
 
     private void PlanTrade(RelicLine line, string stepName, int slot, StepTrade trade, List<StepAction> turnIn, List<string> manual)
     {
-        if (trade.Talks is { Count: > 0 } talks)
+        var missing = MissingForTalk();
+        if (missing is not null)
         {
-            PlanTalk(line, stepName, slot, trade, talks, turnIn, manual);
+            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(trade.Slots[slot].Item)), missing));
             return;
         }
 
-        var missing = !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : !TextAdvanceIpc.IsEnabled ? "TextAdvance" : null;
-        if (missing is not null)
+        if (trade.Talks is { Count: > 0 } talks)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(trade.Slots[slot].Item, string.Empty)), missing));
+            PlanTalk(line, stepName, slot, trade, talks, turnIn, manual);
             return;
         }
 
@@ -661,13 +644,6 @@ public sealed partial class PluginUI
         var tier = line.Steps.IndexOf(stepName);
         var from = line.RelicId(slot, tier - 1);
         var job = slot < line.JobList.Count ? line.JobList[slot] : string.Empty;
-        var missing = !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : !TextAdvanceIpc.IsEnabled ? "TextAdvance" : null;
-        if (missing is not null)
-        {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(trade.Slots[slot].Item, string.Empty)), missing));
-            return;
-        }
-
         // The books run first, then the Jalzahn trade below; the runner stops before the trade if books are left.
         if (stepName == "Animus" && !ZodiacProgress.BooksComplete(from))
         {
@@ -682,7 +658,7 @@ public sealed partial class PluginUI
 
         if (stepName == "Novus" && ZodiacProgress.Scroll(NovusOf(line, slot)) is var scroll && scroll.Infused < scroll.Limit)
         {
-            manual.Add(Loc.Format(RelicsStrings.ZodiacFillScroll, ItemDisplayNames.Resolve(scroll.Item, string.Empty), scroll.Infused, scroll.Limit));
+            manual.Add(Loc.Format(RelicsStrings.ZodiacFillScroll, ItemDisplayNames.Resolve(scroll.Item), scroll.Infused, scroll.Limit));
             return;
         }
 
@@ -721,39 +697,25 @@ public sealed partial class PluginUI
 
     private StepAction TalkAction(StepTrade trade, StepTalk talk, uint fromWeapon, Func<bool> isDone)
     {
-        TalkTrade? run = null;
         var mainOption = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CustomTalk>().GetRowOrDefault(talk.CustomTalk)?.MainOption.ExtractText() ?? string.Empty;
         var weaponName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(fromWeapon)?.Name.ExtractText() ?? string.Empty;
         var expected = ScriptQuestion(talk.Script, talk.Question ?? "YESNO_MESSAGE", weaponName);
         var isMenuEntry = talk.Option is not null
             ? ScriptOption(new ScriptMenu(talk.Script, talk.Option, talk.NotOptions))
             : entry => string.Equals(entry, mainOption, StringComparison.OrdinalIgnoreCase);
-        return new(
+        return RunAction(
             Loc.Format(RelicsStrings.RunnerTalkTo, mainOption),
-            () =>
-            {
-                run = new(new GameTradeWorld(trade.Npc, trade.Territory, skipTalk: true), () => Environment.TickCount64, isMenuEntry, weaponName, expected, isDone,
-                    confirmUpgrade: true);
-                run.Start();
-                return null;
-            },
-            () =>
-            {
-                run?.Update();
-                return run is { Finished: false };
-            },
+            () => new TalkTrade(new GameTradeWorld(trade.Npc, trade.Territory, skipTalk: true), () => Environment.TickCount64, isMenuEntry, weaponName, expected, isDone,
+                confirmUpgrade: true),
             isDone,
-            () => run?.Abort(),
-            null,
-            () => run is { Failure: not TradeFailure.None } failed ? TalkFailureText(failed.Failure, failed.Detail, weaponName) : null,
-            DrivesItself: true);
+            run => TalkFailureText(run, weaponName));
     }
 
-    private static string TalkFailureText(TradeFailure failure, string? detail, string weaponName) => failure switch
+    private static string? TalkFailureText(TalkTrade run, string weaponName) => run.Failure switch
     {
         TradeFailure.NoShopRow => Loc.Format(RelicsStrings.TalkRelicNotListed, weaponName),
         TradeFailure.HandInTimedOut => RelicsStrings.TalkDidntFinish,
-        _ => TradeFailureText(failure, detail),
+        _ => TradeFailureText(run.Failure, run.Detail),
     };
 
     // The yes/no the script asks, in the client language; its item names are macros, so match the text around them.
@@ -801,27 +763,13 @@ public sealed partial class PluginUI
     // The runner polls IsBusy every frame, so it also drives the trade.
     private StepAction TradeAction(StepTrade trade, ShopExchange exchange, Func<bool> isDone)
     {
-        TradeExchange? run = null;
         var shopName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.SpecialShop>().GetRowOrDefault(exchange.Shop)?.Name.ToString() ?? string.Empty;
         var isMenuEntry = trade.Menu is { } menu ? ScriptOption(menu) : entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase);
-        return new(
-            Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(exchange.Item, string.Empty)),
-            () =>
-            {
-                run = new(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64, isMenuEntry, exchange.Item, isDone, isHarmless: IsHarmlessTradeQuestion);
-                run.Start();
-                return null;
-            },
-            () =>
-            {
-                run?.Update();
-                return run is { Finished: false };
-            },
+        return RunAction(
+            Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(exchange.Item)),
+            () => new TradeExchange(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64, isMenuEntry, exchange.Item, isDone, isHarmless: IsHarmlessTradeQuestion),
             isDone,
-            () => run?.Abort(),
-            null,
-            () => run is { Failure: not TradeFailure.None } failed ? TradeFailureText(failed.Failure, failed.Detail) : null,
-            DrivesItself: true);
+            run => TradeFailureText(run.Failure, run.Detail));
     }
 
     // "You cannot currently equip this item" (another class is fine) and "trade a high-quality item". Melded materia is never given up.
@@ -833,7 +781,7 @@ public sealed partial class PluginUI
         return HarmlessTradeQuestions.Any(row => sheet.GetRowOrDefault(row)?.Text is { } question && TextMatches(question, shown));
     }
 
-    private static string TradeFailureText(TradeFailure failure, string? detail) => failure switch
+    private static string? TradeFailureText(TradeFailure failure, string? detail) => failure switch
     {
         TradeFailure.Travel => detail ?? RelicsStrings.TradeCouldntReachNpc,
         TradeFailure.NoNpc => RelicsStrings.TradeNpcDidntAnswer,
@@ -844,7 +792,7 @@ public sealed partial class PluginUI
         TradeFailure.NoHandIn or TradeFailure.HandInTimedOut when TextAdvanceIpc.IsPaused() => RelicsStrings.TradeTextAdvancePaused,
         TradeFailure.NoHandIn => RelicsStrings.TradeTextAdvanceBusy,
         TradeFailure.HandInTimedOut => RelicsStrings.TradeHandInDidntFinish,
-        _ => string.Empty,
+        _ => null,
     };
 
     // From the first quest that takes this step's materials on, prerequisites wait until the materials are in.
@@ -911,6 +859,52 @@ public sealed partial class PluginUI
     private const long GearRetryMs = 10_000;
     private const long GearAttemptMs = 1_000;
 
+    private static StepAction GatherAction(uint item, uint amount, string what, Func<bool> isDone) => new(
+        Loc.Format(RelicsStrings.RunnerGather, what),
+        () => GatherChillIpc.TryStartJob(item, amount, out var error) ? null : error,
+        GatherChillIpc.IsOwnJobActive,
+        isDone,
+        GatherChillIpc.CancelOwnJob,
+        null,
+        GatherChillIpc.JobFailure);
+
+    private static StepAction FishAction(uint item, uint amount, string what, Func<bool> isDone) => new(
+        Loc.Format(RelicsStrings.RunnerFish, what),
+        () => WahToolsIpc.TryCatch(item, amount, out var error) ? null : error,
+        WahToolsIpc.IsCatching,
+        isDone,
+        WahToolsIpc.StopOurs,
+        WahToolsIpc.ReleaseIfOurs);
+
+    private static StepAction RunAction<T>(string label, Func<T> create, Func<bool> isDone, Func<T, string?> why, Func<T, string?>? status = null) where T : class, IRun
+    {
+        T? run = null;
+        return new(
+            label,
+            () =>
+            {
+                run = create();
+                run.Start();
+                return null;
+            },
+            () =>
+            {
+                run?.Update();
+                return run is { Finished: false };
+            },
+            isDone,
+            () => run?.Abort(),
+            null,
+            () => run is null ? null : why(run),
+            () => run is null ? null : status?.Invoke(run),
+            DrivesItself: true);
+    }
+
+    private static bool IsOnJob(string? job) => string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
+
+    // Walking to an NPC and talking to it.
+    private static string? MissingForTalk() => !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : !TextAdvanceIpc.IsEnabled ? "TextAdvance" : null;
+
     private static unsafe int GearsetFor(string? job)
     {
         var classJob = (uint)JobOf(job);
@@ -936,7 +930,7 @@ public sealed partial class PluginUI
         var change = RetryAction(
             Loc.Format(RelicsStrings.RunnerSwitchJob, GameText.Job(job)),
             () => EquipGearset(gearset),
-            () => string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase),
+            () => IsOnJob(job),
             RelicsStrings.RunnerCouldntSwitchJob);
         return change with { IsBusy = () => ConfirmMissingMainHand() || change.IsBusy() };
     }
@@ -1020,22 +1014,13 @@ public sealed partial class PluginUI
     private StepAction FarmAction(uint itemId, string itemName, FarmItem farmItem, Func<bool> isDone)
     {
         FateFarm? run = null;
-        return new(
+        return RunAction(
             Loc.Format(RelicsStrings.RunnerFarmFates, itemName),
-            () =>
-            {
-                run = new(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, DropZones(), isDone);
-                run.Start();
-                return null;
-            },
-            () =>
-            {
-                run?.Update();
-                return run is { Finished: false };
-            },
+            () => run = new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, DropZones(), isDone),
             isDone,
-            () => run?.Abort(),
-            () =>
+            FarmFailureText) with
+        {
+            Finished = () =>
             {
                 if (run is { Failure: FarmFailure.None } && isDone() && config.FateDropZones.GetValueOrDefault(itemId) != run.CurrentZone)
                 {
@@ -1043,8 +1028,7 @@ public sealed partial class PluginUI
                     config.OnSettingChanged();
                 }
             },
-            () => run is { Failure: not FarmFailure.None } failed ? FarmFailureText(failed) : null,
-            DrivesItself: true);
+        };
 
         // Read when the farm starts: the farms before it in the same run may have found their zones.
         List<uint> DropZones()
@@ -1074,8 +1058,7 @@ public sealed partial class PluginUI
     // Questionable is only needed to accept the quest the drops depend on.
     private static string? OccultPluginMissing(OccultFarmItem occult) =>
         !BocchiIpc.IsReady ? "BOCCHI"
-        : !MappingTheRealmIpc.IsReady ? "MappingTheRealm"
-        : !TextAdvanceIpc.IsEnabled ? "TextAdvance"
+        : MissingForTalk() is { } missing ? missing
         : !QuestionableIpc.IsReady && !QuestManager.IsQuestComplete(occult.Quest) && !IsQuestAccepted(occult.Quest) ? "Questionable"
         : null;
 
@@ -1093,58 +1076,40 @@ public sealed partial class PluginUI
     // The Horns are queued for at Jeffroy in the Phantom Village: his menu names the content, then a Yes./No. menu confirms.
     private StepAction OccultAction(uint horn, uint quest, uint[] items, string itemNames, Func<bool> isDone)
     {
-        OccultFarm? run = null;
         var occult = catalog.Farming!.Occult.Values.First(entry => entry.Territory == horn && entry.Quest == quest);
         uint[] fates = [.. catalog.Farming.Occult.Where(entry => items.Contains(entry.Key)).SelectMany(entry => entry.Value.Fates).Distinct()];
         uint[] encounters = [.. catalog.Farming.Occult.Where(entry => items.Contains(entry.Key)).SelectMany(entry => entry.Value.CriticalEncounters).Distinct()];
         var content = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.ContentFinderCondition>().GetRowOrDefault(occult.Content)?.Name.ExtractText() ?? string.Empty;
         var yes = ScriptLine(JeffroyScript, "A1_000_005")?.ExtractText().Trim() ?? string.Empty;
-        return new(
+        var farm = RunAction(
             Loc.Format(RelicsStrings.RunnerFarmOccult, itemNames),
-            () =>
-            {
-                if (content.Length == 0 || yes.Length == 0)
-                {
-                    return RelicsStrings.OccultCouldntQueue;
-                }
-
-                run = new(new GameOccultWorld(quest, content, fates, encounters), () => Environment.TickCount64, horn,
-                    () => new TalkTrade(new GameTradeWorld(Jeffroy, PhantomVillage, skipTalk: true), () => Environment.TickCount64,
-                        entry => entry.Contains(content, StringComparison.OrdinalIgnoreCase), yes, null,
-                        () => Svc.Condition[ConditionFlag.InDutyQueue] || Svc.Condition[ConditionFlag.WaitingForDutyFinder] || Svc.ClientState.TerritoryType == horn),
-                    isDone);
-                run.Start();
-                return null;
-            },
-            () =>
-            {
-                run?.Update();
-                return run is { Finished: false };
-            },
+            () => new OccultFarm(new GameOccultWorld(quest, content, fates, encounters), () => Environment.TickCount64, horn,
+                () => new TalkTrade(new GameTradeWorld(Jeffroy, PhantomVillage, skipTalk: true), () => Environment.TickCount64,
+                    entry => entry.Contains(content, StringComparison.OrdinalIgnoreCase), yes, null,
+                    () => Svc.Condition[ConditionFlag.InDutyQueue] || Svc.Condition[ConditionFlag.WaitingForDutyFinder] || Svc.ClientState.TerritoryType == horn),
+                isDone),
             isDone,
-            () => run?.Abort(),
-            null,
-            () => run is { Failure: not OccultFailure.None } failed ? OccultFailureText(failed) : null,
-            DrivesItself: true);
+            OccultFailureText);
+        return content.Length == 0 || yes.Length == 0 ? farm with { Start = () => RelicsStrings.OccultCouldntQueue } : farm;
     }
 
-    private static string OccultFailureText(OccultFarm farm) => farm.Failure switch
+    private static string? OccultFailureText(OccultFarm farm) => farm.Failure switch
     {
         OccultFailure.Quest => farm.Detail ?? RelicsStrings.OccultQuestNotAccepted,
         OccultFailure.Entry => farm.Detail ?? RelicsStrings.OccultCouldntQueue,
         OccultFailure.Queue => RelicsStrings.OccultQueueDidntPop,
         OccultFailure.Farm => farm.Detail ?? RelicsStrings.OccultBocchiStopped,
         OccultFailure.OtherQueue => RelicsStrings.OccultAlreadyQueued,
-        _ => string.Empty,
+        _ => null,
     };
 
-    private static string FarmFailureText(FateFarm farm) => farm.Failure switch
+    private static string? FarmFailureText(FateFarm farm) => farm.Failure switch
     {
         FarmFailure.Died => RelicsStrings.FarmStoppedYouDied,
         FarmFailure.Duty => RelicsStrings.FarmStoppedForDuty,
         FarmFailure.Travel => farm.Detail ?? RelicsStrings.TradeCouldntReachNpc,
         FarmFailure.Fighting => farm.Detail ?? RelicsStrings.FarmBossModRefused,
-        _ => string.Empty,
+        _ => null,
     };
 
     private const ushort MainHand = 0;
@@ -1156,10 +1121,10 @@ public sealed partial class PluginUI
     private static StepAction EquipOffHandAction(uint shield) => EquipAction(shield, InventoryType.ArmoryOffHand, OffHand);
 
     private static StepAction EquipAction(uint item, InventoryType armoury, ushort slot) => RetryAction(
-        Loc.Format(RelicsStrings.RunnerEquip, ItemDisplayNames.Resolve(item, string.Empty)),
+        Loc.Format(RelicsStrings.RunnerEquip, ItemDisplayNames.Resolve(item)),
         () => Equip([armoury, .. Bags], slot, held => held == item),
         () => Equipped(slot) == item,
-        Loc.Format(RelicsStrings.RunnerRelicMissing, ItemDisplayNames.Resolve(item, string.Empty)));
+        Loc.Format(RelicsStrings.RunnerRelicMissing, ItemDisplayNames.Resolve(item)));
 
     // The game can't hand over equipped items, and a Paladin hands the shield over with the sword.
     private static void AddSwapOut(uint oldWeapon, string job, List<StepAction> actions)

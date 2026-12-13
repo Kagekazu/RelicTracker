@@ -1,5 +1,4 @@
 using ECommons.EzIpcManager;
-using ECommons.Reflection;
 using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.IPC;
@@ -20,8 +19,7 @@ internal static class WahToolsIpc
 
     static WahToolsIpc() => EzIPC.Init(typeof(WahToolsIpc), InternalName, SafeWrapper.AnyException);
 
-    public static bool IsEnabled =>
-        DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
+    public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
     public static bool IsReady => IpcGate.HasFunction("WahTools.Feesh.CatchStatus");
 

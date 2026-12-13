@@ -44,15 +44,6 @@
     <data name="NoUpgradesAvailable" xml:space="preserve">
     <value>Aucune amélioration disponible.</value>
   </data>
-  <data name="Complete" xml:space="preserve">
-    <value>Terminé</value>
-  </data>
-  <data name="NextUpgrade" xml:space="preserve">
-    <value>Amélioration suivante</value>
-  </data>
-  <data name="LaterUpgrade" xml:space="preserve">
-    <value>Amélioration ultérieure</value>
-  </data>
   <data name="MogVaultIsOffCountsOnlyIncludeItemsOnThisCharacter" xml:space="preserve">
     <value>MogVault est désactivé. Seuls les objets de ce personnage sont comptés.</value>
   </data>
@@ -116,9 +107,6 @@
   <data name="ShowOwned" xml:space="preserve">
     <value>Afficher les possédées</value>
   </data>
-  <data name="OwnedTotalNext" xml:space="preserve">
-    <value>{0}/{1} · Suivant</value>
-  </data>
   <data name="EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn" xml:space="preserve">
     <value>Activez MogVault ou liez FFXIV Collect dans la configuration pour voir les pièces que vous possédez.</value>
   </data>
@@ -170,15 +158,6 @@
   <data name="Casting" xml:space="preserve">
     <value>Incantateur</value>
   </data>
-  <data name="AllRelics" xml:space="preserve">
-    <value>‹ Toutes les reliques</value>
-  </data>
-  <data name="UpgradePath" xml:space="preserve">
-    <value>Parcours d'amélioration</value>
-  </data>
-  <data name="NoRelicLinesAvailable" xml:space="preserve">
-    <value>Aucune série de reliques disponible.</value>
-  </data>
   <data name="Job" xml:space="preserve">
     <value>Job</value>
   </data>
@@ -188,20 +167,11 @@
   <data name="Syncing" xml:space="preserve">
     <value>Synchronisation…</value>
   </data>
-  <data name="AllJobsSeries" xml:space="preserve">
-    <value>Tous les jobs · {0}</value>
-  </data>
-  <data name="Step" xml:space="preserve">
-    <value>Étape</value>
-  </data>
   <data name="WhatToDo" xml:space="preserve">
     <value>Déroulement de ce stade</value>
   </data>
   <data name="CraftWithArtisan" xml:space="preserve">
     <value>Fabriquer avec Artisan</value>
-  </data>
-  <data name="CraftComponentWithArtisan" xml:space="preserve">
-    <value>Fabriquer le composant {0} avec Artisan</value>
   </data>
   <data name="ArtisanDidntStartTheList" xml:space="preserve">
     <value>Artisan n'a pas lancé la liste.</value>
@@ -236,10 +206,6 @@
   <data name="BuyOilForPoeticsFromAurianaThenHandItToGerolt" xml:space="preserve">
     <value>Achetez {0} pour 15 mémoquartz allagois poétiques auprès d'Auriana à Mor Dhona, puis remettez-la à Gerolt.</value>
   </data>
-  <data name="ArtisanResplendentTooltip" xml:space="preserve">
-    <value>Fabrique le composant {0} à partir du matériau {0} dans vos sacs (jusqu'à 30, au mieux).
-Remettez les composants à Limbeth, puis cliquez à nouveau pour le niveau suivant.</value>
-  </data>
   <data name="ArtisanToolTooltip" xml:space="preserve">
     <value>Lance la liste Artisan prédéfinie de cette étape (fabrications intermédiaires et objets à remettre).
 Les matériaux vendus par les marchands (assignats, sceaux de compagnie, gils) ne sont pas inclus - achetez-les d'abord.</value>
@@ -251,9 +217,6 @@ Sertissez vous-même la matéria avant de la remettre.</value>
   <data name="ArtisanStepTooltip" xml:space="preserve">
     <value>Lance la liste Artisan prédéfinie des fabrications de cette étape - de quoi faire une arme, toutes classes d'artisan confondues, fabrications intermédiaires comprises.
 Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord.</value>
-  </data>
-  <data name="StepCompletionRow" xml:space="preserve">
-    <value>{0}. {1} ({2}/{3})</value>
   </data>
   <data name="TurnInSource" xml:space="preserve">
     <value>À remettre</value>
@@ -401,9 +364,6 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
   </data>
   <data name="ZodiacRecreationManual" xml:space="preserve">
     <value>Recréer une autre arme du zodiaque auprès de Jalzahn est à faire vous-même : votre relique devient une matéria avec 1,4 % de chances, et la relique est perdue en cas d'échec.</value>
-  </data>
-  <data name="ZodiacFinishBooks" xml:space="preserve">
-    <value>Terminez d'abord vos livres des Chroniques du zodiaque ({0} terminés jusqu'ici).</value>
   </data>
   <data name="TalkRelicNotListed" xml:space="preserve">
     <value>Le PNJ n'a pas proposé {0}. L'arme n'est peut-être pas encore prête, encore équipée, ou ni dans vos sacs ni dans votre arsenal. Rien n'a été remis.</value>

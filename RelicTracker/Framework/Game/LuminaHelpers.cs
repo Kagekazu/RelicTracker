@@ -33,7 +33,7 @@ internal static class ItemDisplayNames
         return Resolve(itemIds[0], bundledName);
     }
 
-    public static string Resolve(uint itemId, string fallback)
+    public static string Resolve(uint itemId, string fallback = "")
     {
         if (itemId == 0)
         {
@@ -56,7 +56,9 @@ internal static class BundledData
     public static string DirectoryPath =>
         Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName ?? ".", "Data");
 
-    public static T? ReadJson<T>(string fileName, JsonSerializerOptions? options = null)
+    private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
+
+    public static T? ReadJson<T>(string fileName)
     {
         var path = Path.Combine(DirectoryPath, fileName);
         if (!File.Exists(path))
@@ -67,7 +69,7 @@ internal static class BundledData
 
         try
         {
-            return JsonSerializer.Deserialize<T>(File.ReadAllText(path), options);
+            return JsonSerializer.Deserialize<T>(File.ReadAllText(path), JsonOptions);
         }
         catch (Exception ex)
         {

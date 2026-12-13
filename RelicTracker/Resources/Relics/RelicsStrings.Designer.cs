@@ -57,21 +57,9 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string AllJobsSeries {
-            get {
-                return ResourceManager.GetString("AllJobsSeries", resourceCulture);
-            }
-        }
-
         internal static string AllJobsTable {
             get {
                 return ResourceManager.GetString("AllJobsTable", resourceCulture);
-            }
-        }
-
-        internal static string AllRelics {
-            get {
-                return ResourceManager.GetString("AllRelics", resourceCulture);
             }
         }
 
@@ -96,12 +84,6 @@ namespace RelicTracker.Resources.Relics {
         internal static string ArtisanPerJobTooltip {
             get {
                 return ResourceManager.GetString("ArtisanPerJobTooltip", resourceCulture);
-            }
-        }
-
-        internal static string ArtisanResplendentTooltip {
-            get {
-                return ResourceManager.GetString("ArtisanResplendentTooltip", resourceCulture);
             }
         }
 
@@ -171,12 +153,6 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string Complete {
-            get {
-                return ResourceManager.GetString("Complete", resourceCulture);
-            }
-        }
-
         internal static string ComponentsTooPoor {
             get {
                 return ResourceManager.GetString("ComponentsTooPoor", resourceCulture);
@@ -204,12 +180,6 @@ namespace RelicTracker.Resources.Relics {
         internal static string CoveredByQuestRewards {
             get {
                 return ResourceManager.GetString("CoveredByQuestRewards", resourceCulture);
-            }
-        }
-
-        internal static string CraftComponentWithArtisan {
-            get {
-                return ResourceManager.GetString("CraftComponentWithArtisan", resourceCulture);
             }
         }
 
@@ -369,12 +339,6 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string LaterUpgrade {
-            get {
-                return ResourceManager.GetString("LaterUpgrade", resourceCulture);
-            }
-        }
-
         internal static string Maiming {
             get {
                 return ResourceManager.GetString("Maiming", resourceCulture);
@@ -459,21 +423,9 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string NextUpgrade {
-            get {
-                return ResourceManager.GetString("NextUpgrade", resourceCulture);
-            }
-        }
-
         internal static string NoArmorSetsAvailable {
             get {
                 return ResourceManager.GetString("NoArmorSetsAvailable", resourceCulture);
-            }
-        }
-
-        internal static string NoRelicLinesAvailable {
-            get {
-                return ResourceManager.GetString("NoRelicLinesAvailable", resourceCulture);
             }
         }
 
@@ -528,12 +480,6 @@ namespace RelicTracker.Resources.Relics {
         internal static string Owned {
             get {
                 return ResourceManager.GetString("Owned", resourceCulture);
-            }
-        }
-
-        internal static string OwnedTotalNext {
-            get {
-                return ResourceManager.GetString("OwnedTotalNext", resourceCulture);
             }
         }
 
@@ -1089,18 +1035,6 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string Step {
-            get {
-                return ResourceManager.GetString("Step", resourceCulture);
-            }
-        }
-
-        internal static string StepCompletionRow {
-            get {
-                return ResourceManager.GetString("StepCompletionRow", resourceCulture);
-            }
-        }
-
         internal static string StepNumber {
             get {
                 return ResourceManager.GetString("StepNumber", resourceCulture);
@@ -1233,12 +1167,6 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string UpgradePath {
-            get {
-                return ResourceManager.GetString("UpgradePath", resourceCulture);
-            }
-        }
-
         internal static string WhatToDo {
             get {
                 return ResourceManager.GetString("WhatToDo", resourceCulture);
@@ -1290,12 +1218,6 @@ namespace RelicTracker.Resources.Relics {
         internal static string ZodiacFillScroll {
             get {
                 return ResourceManager.GetString("ZodiacFillScroll", resourceCulture);
-            }
-        }
-
-        internal static string ZodiacFinishBooks {
-            get {
-                return ResourceManager.GetString("ZodiacFinishBooks", resourceCulture);
             }
         }
 

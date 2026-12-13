@@ -50,9 +50,6 @@
   <data name="Setup" xml:space="preserve">
     <value>Configuration</value>
   </data>
-  <data name="AllRelics" xml:space="preserve">
-    <value>Toutes les reliques</value>
-  </data>
   <data name="Materials" xml:space="preserve">
     <value>Matériaux</value>
   </data>

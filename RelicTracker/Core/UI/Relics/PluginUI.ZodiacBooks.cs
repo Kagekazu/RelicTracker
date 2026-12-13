@@ -30,28 +30,16 @@ public sealed partial class PluginUI
 
     private StepAction BooksAction(uint atma, string job)
     {
-        ProgressLoop? loop = null;
-        return new(
+        bool complete() => ZodiacProgress.BooksComplete(atma);
+        return RunAction(
             RelicsStrings.RunnerZodiacBooks,
-            () =>
-            {
-                loop = new(() => Environment.TickCount64, () => ZodiacProgress.BooksComplete(atma), () => BookProgress(atma), () => PlanBookRound(atma, job));
-                return null;
-            },
-            () =>
-            {
-                loop?.Update();
-                return loop is { Finished: false };
-            },
-            () => ZodiacProgress.BooksComplete(atma),
-            () => loop?.Abort(),
-            null,
-            () => LoopOutcome(loop),
-            DrivesItself: true);
+            () => new ProgressLoop(() => Environment.TickCount64, complete, () => BookProgress(atma), () => PlanBookRound(atma, job)),
+            complete,
+            LoopOutcome);
     }
 
-    private static string? LoopOutcome(ProgressLoop? loop) =>
-        loop is null ? null : loop.Error ?? (loop.Manual.Count > 0 ? string.Join("\n", loop.Manual) : RelicsStrings.RunnerNoProgress);
+    private static string LoopOutcome(ProgressLoop loop) =>
+        loop.Error ?? (loop.Manual.Count > 0 ? string.Join("\n", loop.Manual) : RelicsStrings.RunnerNoProgress);
 
     private int BookProgress(uint atma)
     {
@@ -191,7 +179,7 @@ public sealed partial class PluginUI
     // Equipping another class's weapon would drop the job, so the gearset comes first.
     private static bool PlanJobAndWeapon(string job, uint weapon, List<StepAction> actions, List<string> manual)
     {
-        if (!string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase))
+        if (!IsOnJob(job))
         {
             if (GearsetFor(job) is not (var gearset and >= 0))
             {
@@ -220,9 +208,9 @@ public sealed partial class PluginUI
             return null;
         }
 
-        if (!MappingTheRealmIpc.IsReady || !TextAdvanceIpc.IsEnabled)
+        if (MissingForTalk() is { } missing)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, RelicsStrings.RunnerGetBook, !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : "TextAdvance"));
+            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, RelicsStrings.RunnerGetBook, missing));
             return null;
         }
 
@@ -250,26 +238,12 @@ public sealed partial class PluginUI
         // Only while no book is held: the other yes/no here discards the held book.
         bool IsBuyQuestion(string shown) => ZodiacProgress.CurrentBook() is null && TextMatches(question.Value, shown);
 
-        TalkTrade? run = null;
-        return new(
+        static bool held() => ZodiacProgress.CurrentBook() is not null;
+        return RunAction(
             RelicsStrings.RunnerGetBook,
-            () =>
-            {
-                run = new(new GameTradeWorld(GJusana, MorDhona, skipTalk: true), () => Environment.TickCount64,
-                    IsMenuEntry, string.Empty, IsBuyQuestion, () => ZodiacProgress.CurrentBook() is not null);
-                run.Start();
-                return null;
-            },
-            () =>
-            {
-                run?.Update();
-                return run is { Finished: false };
-            },
-            () => ZodiacProgress.CurrentBook() is not null,
-            () => run?.Abort(),
-            null,
-            () => run is { Failure: not TradeFailure.None } failed ? TalkFailureText(failed.Failure, failed.Detail, string.Empty) : null,
-            DrivesItself: true);
+            () => new TalkTrade(new GameTradeWorld(GJusana, MorDhona, skipTalk: true), () => Environment.TickCount64, IsMenuEntry, string.Empty, IsBuyQuestion, held),
+            held,
+            run => TalkFailureText(run, string.Empty));
     }
 
     // Unsynced (Regular, unrestricted party) when well over the dungeon's level; otherwise Duty Support where it exists.
@@ -317,27 +291,13 @@ public sealed partial class PluginUI
 
     private StepAction BookFatesAction(List<BookFate> fates, Func<bool> done)
     {
-        FateFarm? run = null;
         List<uint> zones = [.. fates.Select(fate => fate.Territory).Distinct()];
         ushort[] only = [.. fates.Select(fate => (ushort)fate.Fate)];
-        return new(
+        return RunAction(
             RelicsStrings.RunnerBookFates,
-            () =>
-            {
-                run = new(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, zones, done, only);
-                run.Start();
-                return null;
-            },
-            () =>
-            {
-                run?.Update();
-                return run is { Finished: false };
-            },
+            () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, zones, done, only),
             done,
-            () => run?.Abort(),
-            null,
-            () => run is { Failure: not FarmFailure.None } failed ? FarmFailureText(failed) : null,
-            DrivesItself: true);
+            FarmFailureText);
     }
 
     private static StepAction TravelAction(uint territory, Func<bool> skip) => new(

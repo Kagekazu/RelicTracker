@@ -50,22 +50,15 @@ public sealed class StepRunner(Func<long> clockMs)
 
     public void Start(string key, IEnumerable<StepAction> actions, IReadOnlyList<string> manual)
     {
-        Stop();
+        Clear();
         Key = key;
         Manual = manual;
-        FailedAction = null;
-        Error = null;
-        Finished = false;
-        Done = 0;
-        List<string> labels = [];
         foreach (var action in actions)
         {
             queue.Enqueue(action);
-            labels.Add(action.Label);
         }
 
-        Labels = labels;
-
+        Labels = [.. queue.Select(action => action.Label)];
         Finished = queue.Count == 0;
     }
 

@@ -10,7 +10,7 @@ public sealed class TalkTrade(
     string weaponName,
     Func<string, bool>? isExpectedQuestion,
     Func<bool> received,
-    bool confirmUpgrade = false)
+    bool confirmUpgrade = false) : IRun
 {
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long StepTimeoutMs = 15_000;

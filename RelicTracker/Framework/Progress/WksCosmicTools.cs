@@ -9,17 +9,7 @@ internal static unsafe class WksCosmicTools
 
     public static void AttachStageReplicas(IReadOnlyList<RelicLine> lines)
     {
-        RelicLine? cosmic = null;
-        foreach (RelicLine line in lines)
-        {
-            if (string.Equals(line.CollectType, CollectType, StringComparison.Ordinal))
-            {
-                cosmic = line;
-                break;
-            }
-        }
-
-        if (cosmic is null)
+        if (lines.FirstOrDefault(line => line.CollectType == CollectType) is not { } cosmic)
         {
             return;
         }
@@ -69,15 +59,6 @@ internal static unsafe class WksCosmicTools
         if (added > 0)
         {
             Svc.Log.Information("[RelicTracker] Linked {Count} Cosmic tool stages from WKSCosmoToolClass.", added);
-        }
-    }
-
-    public static bool IsResearchLoaded
-    {
-        get
-        {
-            WKSManager* manager = WKSManager.Instance();
-            return manager is not null && manager->ResearchModule is not null && manager->ResearchModule->IsLoaded;
         }
     }
 

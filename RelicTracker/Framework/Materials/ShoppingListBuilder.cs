@@ -3,7 +3,7 @@ using RelicTracker.Resources.Materials;
 
 namespace RelicTracker.Framework;
 
-public sealed class ShoppingMaterialRow
+public sealed record ShoppingMaterialRow
 {
     public required string Step { get; init; }
 
@@ -132,18 +132,18 @@ public static class ShoppingListBuilder
         // How many of a product are already covered by owning it, or by owning what it is crafted into.
         uint CraftedCover(string step, string product, int jobs, int depth)
         {
-            if (depth > 4 || !productRows.TryGetValue($"{step}|{product}", out var productRow) || productRow.PerUnitCount == 0)
+            if (depth > 4 || !productRows.TryGetValue($"{step}|{product}", out var productRow) || productRow.PerUnit == 0)
             {
                 return 0;
             }
 
-            var productNeed = productRow.PerUnitCount * (uint)jobs;
+            var productNeed = productRow.PerUnit * (uint)jobs;
             var owned = materialIdsByName.TryGetValue(product, out var productIds) ? SumOwned(productIds, ownedLookup) : 0;
             var parent = productRow.CraftOf?.Trim();
             if (!string.IsNullOrEmpty(parent)
-                && productRows.TryGetValue($"{step}|{parent}", out var parentRow) && parentRow.PerUnitCount > 0)
+                && productRows.TryGetValue($"{step}|{parent}", out var parentRow) && parentRow.PerUnit > 0)
             {
-                owned += CraftedCover(step, parent, jobs, depth + 1) * productRow.PerUnitCount / parentRow.PerUnitCount;
+                owned += CraftedCover(step, parent, jobs, depth + 1) * productRow.PerUnit / parentRow.PerUnit;
             }
 
             return Math.Min(owned, productNeed);
@@ -175,7 +175,7 @@ public static class ShoppingListBuilder
                 continue;
             }
 
-            var perUnit = row.PerUnitCount;
+            var perUnit = row.PerUnit;
             if (perUnit == 0)
             {
                 continue;
@@ -208,9 +208,9 @@ public static class ShoppingListBuilder
                 : perUnit * (uint)jobsNeeding;
             var craftOf = row.CraftOf?.Trim();
             if (isTools && need > 0 && !string.IsNullOrEmpty(craftOf)
-                && productRows.TryGetValue($"{step}|{craftOf}", out var made) && made.PerUnitCount > 0)
+                && productRows.TryGetValue($"{step}|{craftOf}", out var made) && made.PerUnit > 0)
             {
-                need -= Math.Min(need, CraftedCover(step!, craftOf, jobsNeeding, 0) * perUnit / made.PerUnitCount);
+                need -= Math.Min(need, CraftedCover(step!, craftOf, jobsNeeding, 0) * perUnit / made.PerUnit);
             }
 
             if (need == 0)
@@ -423,7 +423,7 @@ public static class ShoppingListBuilder
                 continue;
             }
 
-            var per = row.PerUnitCount;
+            var per = row.PerUnit;
             if (per == 0)
             {
                 continue;
@@ -532,21 +532,8 @@ public static class ShoppingListBuilder
         bool stepHasFisherSection,
         IReadOnlySet<int>? skippedSlots)
     {
-        var count = 0;
-        for (var slot = 0; slot < line.Jobs; slot++)
-        {
-            if (skippedSlots is not null && skippedSlots.Contains(slot))
-            {
-                continue;
-            }
-
-            if (ToolMaterialAppliesToSlot(jobs, slot, stepHasFisherSection) && !ownership.IsStepDoneOrManual(line, slot, tier))
-            {
-                count++;
-            }
-        }
-
-        return count;
+        return Enumerable.Range(0, line.Jobs).Count(slot => skippedSlots?.Contains(slot) != true
+            && ToolMaterialAppliesToSlot(jobs, slot, stepHasFisherSection) && !ownership.IsStepDoneOrManual(line, slot, tier));
     }
 
     private static bool IsFisherOnly(IReadOnlyList<bool?> jobs)

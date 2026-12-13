@@ -45,21 +45,9 @@ namespace RelicTracker.Resources.Overview {
             }
         }
 
-        internal static string AllRelics {
-            get {
-                return ResourceManager.GetString("AllRelics", resourceCulture);
-            }
-        }
-
         internal static string Armor {
             get {
                 return ResourceManager.GetString("Armor", resourceCulture);
-            }
-        }
-
-        internal static string Icon {
-            get {
-                return ResourceManager.GetString("Icon", resourceCulture);
             }
         }
 
@@ -105,27 +93,9 @@ namespace RelicTracker.Resources.Overview {
             }
         }
 
-        internal static string Progress {
-            get {
-                return ResourceManager.GetString("Progress", resourceCulture);
-            }
-        }
-
         internal static string ProgressCountAndKind {
             get {
                 return ResourceManager.GetString("ProgressCountAndKind", resourceCulture);
-            }
-        }
-
-        internal static string Series {
-            get {
-                return ResourceManager.GetString("Series", resourceCulture);
-            }
-        }
-
-        internal static string SeriesCount {
-            get {
-                return ResourceManager.GetString("SeriesCount", resourceCulture);
             }
         }
 

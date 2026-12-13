@@ -1,5 +1,4 @@
 using ECommons.EzIpcManager;
-using ECommons.Reflection;
 using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.IPC;
@@ -19,8 +18,7 @@ internal static class BocchiIpc
 
     static BocchiIpc() => EzIPC.Init(typeof(BocchiIpc), InternalName, SafeWrapper.AnyException);
 
-    public static bool IsEnabled =>
-        DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
+    public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
     // A BOCCHI without this API (older, or a newer breaking one) counts as missing.
     public static bool IsReady => Version() == ApiVersion;

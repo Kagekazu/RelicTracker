@@ -10,7 +10,7 @@ public class StepPlanTests
 {
     private const int Alchemist = 6;
 
-    private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true, Converters = { new FlexibleDoubleJsonConverter() } };
+    private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true };
 
     private static T Load<T>(string file, [CallerFilePath] string self = "") =>
         JsonSerializer.Deserialize<T>(File.ReadAllText(Path.Combine(Path.GetDirectoryName(self)!, "..", "data", "extracted", file)), Options)!;
@@ -19,7 +19,7 @@ public class StepPlanTests
     private static readonly List<RelicLine> Lines = Load<List<RelicLine>>("relic_lines.json");
 
     private static List<StepMaterial> Build(string expansion, string step, int slot, Func<string, uint>? owned = null) =>
-        StepMaterials.Build(new() { Id = expansion, Materials = Rows[expansion] }, step, expansion == "DoHDoL", slot, _ => false,
+        StepMaterials.Build(new() { Materials = Rows[expansion] }, step, expansion == "DoHDoL", slot, _ => false,
             (row, need) => new(need, owned?.Invoke(row.Material!) ?? 0, 0));
 
     [Fact]
@@ -55,18 +55,18 @@ public class StepPlanTests
         foreach (var line in Lines.Where(line => Rows.ContainsKey(line.Expansion)))
         {
             var isTools = line.Expansion == "DoHDoL";
-            var sheet = new ExpansionSheet { Id = line.Expansion, Materials = Rows[line.Expansion] };
+            var sheet = new ExpansionSheet { Materials = Rows[line.Expansion] };
             foreach (var step in line.Steps)
             {
                 var fisher = isTools && ShoppingListBuilder.ToolStepHasFisherSection(sheet, step);
                 for (var slot = 0; slot < line.Jobs; slot++)
                 {
                     var expected = sheet.Materials
-                        .Where(row => row.Step == step && row.PerUnitCount > 0 && !ShoppingListBuilder.IsQuestRewardRow(row)
+                        .Where(row => row.Step == step && row.PerUnit > 0 && !ShoppingListBuilder.IsQuestRewardRow(row)
                             && (isTools ? ShoppingListBuilder.ToolMaterialAppliesToSlot(row.Jobs, slot, fisher)
                                 : !ShoppingListBuilder.IsJobSpecific(row.Jobs) || row.Jobs[slot] == true))
                         .DistinctBy(row => (row.Material, row.CraftOf))
-                        .GroupBy(row => row.Material!).ToDictionary(group => group.Key, group => (uint)group.Sum(row => row.PerUnitCount));
+                        .GroupBy(row => row.Material!).ToDictionary(group => group.Key, group => (uint)group.Sum(row => row.PerUnit));
                     var actual = Build(line.Expansion, step, slot).ToDictionary(item => item.Name, item => item.Count.Need);
                     Assert.Equal(expected.OrderBy(entry => entry.Key, StringComparer.Ordinal), actual.OrderBy(entry => entry.Key, StringComparer.Ordinal));
                     stages += expected.Count > 0 ? 1 : 0;

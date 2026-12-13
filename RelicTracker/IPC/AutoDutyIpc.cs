@@ -1,5 +1,4 @@
 using ECommons.EzIpcManager;
-using ECommons.Reflection;
 using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.IPC;
@@ -19,8 +18,7 @@ internal static class AutoDutyIpc
 
     static AutoDutyIpc() => EzIPC.Init(typeof(AutoDutyIpc), InternalName, SafeWrapper.AnyException);
 
-    public static bool IsEnabled =>
-        DalamudReflector.TryGetDalamudPlugin(InternalName, out _, false, true);
+    public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
     public static bool IsReady => IpcGate.HasFunction("AutoDuty.PushConfigOverrides");
 

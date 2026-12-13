@@ -20,7 +20,7 @@ public interface IOccultWorld
 public enum OccultFailure { None, Quest, Entry, Queue, Farm, OtherQueue }
 
 // Farms one Occult Crescent drop: accept the quest that makes it drop, queue at Jeffroy, enter the Horn, let BOCCHI farm until `done`.
-public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn, Func<TalkTrade> entry, Func<bool> done)
+public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn, Func<TalkTrade> entry, Func<bool> done) : IRun
 {
     private const long QuestTimeoutMs = 10 * 60_000;
     private const long QuestStartGraceMs = 10_000;

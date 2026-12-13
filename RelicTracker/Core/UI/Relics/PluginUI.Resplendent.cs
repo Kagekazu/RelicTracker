@@ -19,13 +19,11 @@ public sealed partial class PluginUI
         List<StepAction> actions = [];
         List<string> manual = [];
         var chain = catalog.Resplendent!;
-        var final = ItemDisplayNames.Resolve(entry.Final, string.Empty);
+        var final = ItemDisplayNames.Resolve(entry.Final);
         var make = Loc.Format(RelicsStrings.RunnerMakeComponents, $"{entry.Need:N0} × {final}");
         var missing = !KnightshopperIpc.IsReady ? "Knightshopper"
             : !ArtisanIpc.TryGetRelicToolListId(ResplendentLists[0], slot, out _) ? "Artisan"
-            : !MappingTheRealmIpc.IsReady ? "MappingTheRealm"
-            : !TextAdvanceIpc.IsEnabled ? "TextAdvance"
-            : null;
+            : MissingForTalk();
         if (missing is not null)
         {
             manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, make, missing));
@@ -70,30 +68,20 @@ public sealed partial class PluginUI
             return (actions, manual);
         }
 
-        ProgressLoop? loop = null;
         var rounds = 0;
         var bought = 0u;
-        actions.Add(new(
+        actions.Add(RunAction(
             make,
             () =>
             {
                 rounds = 0;
                 bought = 0;
                 // Every action checks its own gain, so a round that finishes is progress.
-                loop = new(() => Environment.TickCount64, () => Finals() >= entry.Need, () => rounds, PlanRound);
-                return null;
-            },
-            () =>
-            {
-                loop?.Update();
-                return loop is { Finished: false };
+                return new ProgressLoop(() => Environment.TickCount64, () => Finals() >= entry.Need, () => rounds, PlanRound);
             },
             () => Finals() >= entry.Need,
-            () => loop?.Abort(),
-            null,
-            () => LoopOutcome(loop),
-            () => $"{loop?.CurrentLabel} ({Finals():N0} / {entry.Need:N0} × {final})",
-            DrivesItself: true));
+            LoopOutcome,
+            loop => $"{loop.CurrentLabel} ({Finals():N0} / {entry.Need:N0} × {final})"));
         actions.Add(TradeAction(new(chain.Npc, chain.Territory, []), new(chain.ToolShop, line.RelicId(slot, 0)), () => StepDoneNow(line, slot, 0)));
         return (actions, manual);
 
@@ -118,7 +106,7 @@ public sealed partial class PluginUI
 
         StepAction CraftComponents(int tier, uint amount)
         {
-            var list = ArtisanListAction(Loc.Format(RelicsStrings.RunnerCraft, ItemDisplayNames.Resolve(entry.Tiers[tier].Component, string.Empty)), ResplendentLists[tier], slot);
+            var list = ArtisanListAction(Loc.Format(RelicsStrings.RunnerCraft, ItemDisplayNames.Resolve(entry.Tiers[tier].Component)), ResplendentLists[tier], slot);
             return list with
             {
                 IsDone = () => list.IsDone() && !ComponentChain.BatchFailed(amount, Tiers()[tier].Components),
@@ -131,7 +119,7 @@ public sealed partial class PluginUI
     {
         var target = GetOnCharacterItemCount(material) + amount;
         return KnightshopperAction(
-            Loc.Format(RelicsStrings.RunnerBuy, $"{amount:N0} × {ItemDisplayNames.Resolve(material, string.Empty)}", KnightshopperIpc.CurrencyLabel(KnightshopperCurrency.Scrip)),
+            Loc.Format(RelicsStrings.RunnerBuy, $"{amount:N0} × {ItemDisplayNames.Resolve(material)}", KnightshopperIpc.CurrencyLabel(KnightshopperCurrency.Scrip)),
             KnightshopperCurrency.Scrip,
             () => [(material, target)],
             () => GetOnCharacterItemCount(material) >= target);

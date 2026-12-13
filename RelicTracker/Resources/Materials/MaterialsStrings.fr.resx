@@ -238,12 +238,6 @@
   <data name="CountJobs" xml:space="preserve">
     <value>{0} jobs</value>
   </data>
-  <data name="OneItem" xml:space="preserve">
-    <value>{0} objet</value>
-  </data>
-  <data name="CountItems" xml:space="preserve">
-    <value>{0} objets</value>
-  </data>
   <data name="SetAtSouthHorn" xml:space="preserve">
     <value>{0} · Île de Lunule méridionale</value>
   </data>

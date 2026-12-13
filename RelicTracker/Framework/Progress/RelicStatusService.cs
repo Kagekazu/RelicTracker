@@ -17,19 +17,7 @@ public sealed class RelicLineStatus
 
     public int JobsComplete => TierCount > 0 ? ReachedPerStep[TierCount - 1] : 0;
 
-    public int StepsDone
-    {
-        get
-        {
-            var sum = 0;
-            for (var tier = 0; tier < TierCount; tier++)
-            {
-                sum += ReachedPerStep[tier];
-            }
-
-            return sum;
-        }
-    }
+    public int StepsDone => ReachedPerStep.Take(TierCount).Sum();
 
     public int StepsTotal => Line.Jobs * TierCount;
 
@@ -55,19 +43,7 @@ public sealed class RelicOwnership
         .GroupBy(relic => relic.Type!.Name, StringComparer.Ordinal)
         .ToDictionary(group => group.Key, group => group.Select(relic => relic.Order).ToHashSet(), StringComparer.Ordinal);
 
-    public int OwnedPieceCount(string collectType, int pieces)
-    {
-        var count = 0;
-        for (var i = 0; i < pieces; i++)
-        {
-            if (IsArmorPieceOwned(collectType, i))
-            {
-                count++;
-            }
-        }
-
-        return count;
-    }
+    public int OwnedPieceCount(string collectType, int pieces) => Enumerable.Range(0, pieces).Count(piece => IsArmorPieceOwned(collectType, piece));
 
     public bool IsArmorPieceOwned(string collectType, int pieceIndex) =>
         inventoryArmor.Contains(ProgressKeys.ArmorPiece(collectType, pieceIndex))
@@ -154,16 +130,7 @@ public static class RelicStatusService
             var reached = new int[line.TierCount];
             for (var tier = 0; tier < line.TierCount; tier++)
             {
-                var count = 0;
-                for (var slot = 0; slot < line.Jobs; slot++)
-                {
-                    if (ownership.IsStepDoneOrManual(line, slot, tier))
-                    {
-                        count++;
-                    }
-                }
-
-                reached[tier] = count;
+                reached[tier] = Enumerable.Range(0, line.Jobs).Count(slot => ownership.IsStepDoneOrManual(line, slot, tier));
             }
 
             statuses.Add(new()
@@ -256,24 +223,6 @@ public static class RelicStatusService
         return done;
     }
 
-    private static bool IsRelicOrReplicaOwned(
-        uint relicId,
-        IReadOnlyList<uint> replicaIds,
-        Func<uint, uint> ownedLookup)
-    {
-        if (relicId > 0 && ownedLookup(relicId) > 0)
-        {
-            return true;
-        }
-
-        foreach (uint replicaId in replicaIds)
-        {
-            if (replicaId > 0 && ownedLookup(replicaId) > 0)
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
+    private static bool IsRelicOrReplicaOwned(uint relicId, IReadOnlyList<uint> replicaIds, Func<uint, uint> ownedLookup) =>
+        replicaIds.Prepend(relicId).Any(id => id > 0 && ownedLookup(id) > 0);
 }

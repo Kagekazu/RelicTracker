@@ -62,7 +62,7 @@ public sealed partial class PluginUI
     {
         RetainerRestock? run = null;
         List<RetainerRequest> requests = [];
-        return new(
+        return RunAction(
             Loc.Format(RelicsStrings.RunnerTakeFromRetainers, string.Join(", ", names)),
             () =>
             {
@@ -70,30 +70,24 @@ public sealed partial class PluginUI
                 requests = plan();
                 var stock = MogVaultIpc.Locations(CharacterScope.CurrentContentId, [.. requests.Select(request => request.Item).Distinct()])
                     .Where(IsTakeable).Select(entry => new RetainerStock(entry.RetainerId, entry.ItemId, entry.Hq, entry.Quantity));
-                run = new(new GameRetainerWorld { Stock = [.. stock] }, () => Environment.TickCount64, requests);
-                run.Start();
-                return null;
-            },
-            () =>
-            {
-                run?.Update();
-                return run is { Finished: false };
+                return run = new RetainerRestock(new GameRetainerWorld { Stock = [.. stock] }, () => Environment.TickCount64, requests);
             },
             () => (run is null ? plan() : requests).All(request => BagCount(request.Item, request.Hq) >= request.Target),
-            () =>
+            failed => failed.Failure switch
             {
-                run?.Leave();
-                leavingBell = run;
-            },
-            null,
-            () => run?.Failure switch
-            {
-                RestockFailure.Travel => run.Detail ?? RelicsStrings.RestockCouldntReachBell,
+                RestockFailure.Travel => failed.Detail ?? RelicsStrings.RestockCouldntReachBell,
                 RestockFailure.NoBell => RelicsStrings.RestockBellDidntOpen,
                 RestockFailure.Window => RelicsStrings.RestockWindowStuck,
                 RestockFailure.NotReceived => RelicsStrings.RestockItemsDidntArrive,
                 _ => RelicsStrings.RestockNotEnough,
+            }) with
+        {
+            // Not an abort: the retainer windows still have to be closed one by one.
+            Cancel = () =>
+            {
+                run?.Leave();
+                leavingBell = run;
             },
-            DrivesItself: true);
+        };
     }
 }

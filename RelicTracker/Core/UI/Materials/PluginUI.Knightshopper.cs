@@ -18,14 +18,13 @@ public sealed partial class PluginUI
 
     private readonly record struct KnightshopperPurchase(uint ItemId, string Name, uint Short);
 
-    // True while a purchase is running, so callers can hide their buy buttons.
     private void DrawKnightshopperSaveAllButton(
-        Dictionary<KnightshopperCurrency, List<KnightshopperPurchase>> groups, string scope, string? listPurpose)
+        Dictionary<KnightshopperCurrency, List<KnightshopperPurchase>> groups, string scope, string? listPurpose, string? label = null)
     {
         var name = listPurpose is null ? $"Reliquary materials - {scope}" : $"Reliquary materials - {scope} - {listPurpose}";
         using (ImRaii.Disabled(knightshopperSync is not null))
         {
-            if (ImGui.SmallButton(MaterialsStrings.SaveShoppingList + "##ks_save_all"))
+            if (ImGui.SmallButton((label ?? MaterialsStrings.SaveShoppingList) + "##ks_save_all"))
             {
                 ulong character = CharacterScope.CurrentContentId;
                 var lists = groups.Select(pair => (pair.Key, WithStorage(KnightshopperTargets(pair.Value)))).ToArray();
@@ -60,7 +59,7 @@ public sealed partial class PluginUI
         }
     }
 
-    private bool DrawKnightshopperStatus()
+    private void DrawKnightshopperStatus()
     {
         if (knightshopperSync is { IsCompleted: true } sync)
         {
@@ -76,43 +75,9 @@ public sealed partial class PluginUI
             }
         }
 
-        if (KnightshopperIpc.IsReady && DrawKnightshopperProgress())
+        if (!KnightshopperIpc.IsReady || !DrawKnightshopperProgress())
         {
-            return true;
-        }
-
-        DrawStatusMessage(ref knightshopperResult, "ks_dismiss");
-        return false;
-    }
-
-    private void DrawKnightshopperSaveButton(
-        KnightshopperCurrency currency, IReadOnlyList<KnightshopperPurchase> items, string scope, string? listPurpose = null,
-        string? label = null)
-    {
-        var name = $"Reliquary materials - {scope}";
-        if (listPurpose is not null)
-        {
-            name = $"{name} - {listPurpose}";
-        }
-        using (ImRaii.Disabled(knightshopperSync is not null))
-        {
-            if (ImGui.SmallButton($"{label ?? MaterialsStrings.SaveShoppingList}##ks_save_{currency}"))
-            {
-                ulong character = CharacterScope.CurrentContentId;
-                var itemsToSave = items.ToArray();
-                knightshopperSync = Svc.Framework.RunOnFrameworkThread(() =>
-                    character == 0 || character != CharacterScope.CurrentContentId
-                        ? (false, MaterialsStrings.CharacterChangedReopenPageAndSaveList)
-                        : KnightshopperIpc.SyncList(currency, name, WithStorage(KnightshopperTargets(itemsToSave))));
-            }
-        }
-
-        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-        {
-            ImGui.SetTooltip(
-                Loc.Format(MaterialsStrings.FindListInKnightshopperUnderCurrency, name, KnightshopperIpc.CurrencyLabel(currency)) + "\n"
-                + MaterialsStrings.SavingAgainReplacesListNothingPurchased + "\n\n"
-                + string.Join("\n", items.Select(item => $"  {item.Short:N0} × {item.Name}")));
+            DrawStatusMessage(ref knightshopperResult, "ks_dismiss");
         }
     }
 
@@ -294,14 +259,14 @@ public sealed partial class PluginUI
             : PhantomUpgradeMaterialPurchases(armor, tier, missing, available);
     }
 
-    private void DrawPhantomArmorShoppingButton(ArmorLine armor, ArmorSet set, ArmorTier tier, IReadOnlyList<KnightshopperPurchase> purchases)
+    private void DrawPhantomArmorShoppingButton(ArmorLine armor, ArmorSet set, ArmorTier tier, List<KnightshopperPurchase> purchases)
     {
         if (!KnightshopperIpc.IsReady)
         {
             return;
         }
 
-        DrawKnightshopperSaveButton(KnightshopperCurrency.OccultCrescent, purchases, armor.LineName, $"{set.Name} {tier.Label}",
+        DrawKnightshopperSaveAllButton(new() { [KnightshopperCurrency.OccultCrescent] = purchases }, armor.LineName, $"{set.Name} {tier.Label}",
             tier.Label == "Base" ? MaterialsStrings.SaveMissingPiecesToKnightshopper : MaterialsStrings.SaveUpgradeMaterialsToKnightshopper);
     }
 

@@ -69,17 +69,10 @@ public sealed partial class PluginUI
                 continue;
             }
 
-            var what = $"{left:N0} × {ItemDisplayNames.Resolve(item, string.Empty)}";
+            var what = $"{left:N0} × {ItemDisplayNames.Resolve(item)}";
             if (GatherChillIpc.IsReady && GatherChillIpc.CanGather(item))
             {
-                gathers.Add(new(
-                    Loc.Format(RelicsStrings.RunnerGather, what),
-                    () => GatherChillIpc.TryStartJob(item, (uint)left, out var error) ? null : error,
-                    GatherChillIpc.IsOwnJobActive,
-                    () => GetOnCharacterItemCount(item) >= gathered.Need,
-                    GatherChillIpc.CancelOwnJob,
-                    null,
-                    GatherChillIpc.JobFailure));
+                gathers.Add(GatherAction(item, (uint)left, what, () => GetOnCharacterItemCount(item) >= gathered.Need));
             }
             else
             {
@@ -96,9 +89,9 @@ public sealed partial class PluginUI
             return blocked;
         }
 
-        if (!MappingTheRealmIpc.IsReady || !TextAdvanceIpc.IsEnabled)
+        if (MissingForTalk() is { } missing)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, RelicsStrings.RunnerHandInCollectables, !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : "TextAdvance"));
+            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, RelicsStrings.RunnerHandInCollectables, missing));
             return true;
         }
 
@@ -122,34 +115,22 @@ public sealed partial class PluginUI
     private static StepAction HandInAction(uint npcId, uint territory, uint shop, int tab, IReadOnlyList<HandInSource> sources, Func<bool> done)
     {
         var shopName = SheetText<Lumina.Excel.Sheets.CollectablesShop>(shop, row => row.Name);
-        CollectableHandIn? run = null;
-        return new(
+        return RunAction(
             RelicsStrings.RunnerHandInCollectables,
             () =>
             {
                 var npc = new GameTradeWorld(npcId, territory, skipTalk: true);
-                run = new(new GameCollectablesWorld(npc), () => Environment.TickCount64,
+                return new CollectableHandIn(new GameCollectablesWorld(npc), () => Environment.TickCount64,
                     () => new TalkTrade(npc, () => Environment.TickCount64, entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase),
                         string.Empty, null, () => new GameCollectablesWorld(npc).ShopOpen),
                     tab, sources, done);
-                run.Start();
-                return null;
-            },
-            () =>
-            {
-                run?.Update();
-                return run is { Finished: false };
             },
             done,
-            () => run?.Abort(),
-            null,
-            () => run is { Failure: not HandInFailure.None } failed ? HandInFailureText(failed) : RelicsStrings.HandInNotEnough,
-            DrivesItself: true);
+            HandInFailureText);
     }
 
     private StepAction ItemExchangeAction(ItemExchange trade)
     {
-        TradeExchange? run = null;
         var shopName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.SpecialShop>().GetRowOrDefault(trade.Shop)?.Name.ToString() ?? string.Empty;
         bool received() => GetOnCharacterItemCount(trade.Item) >= trade.Need;
 
@@ -159,32 +140,14 @@ public sealed partial class PluginUI
             return Math.Min(left, (int)GetOnCharacterItemCount(trade.CostItem) / trade.CostCount);
         }
 
-        return new(
-            Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(trade.Item, string.Empty)),
-            () =>
-            {
-                if (wanted() <= 0)
-                {
-                    return Loc.Format(RelicsStrings.RunnerManualGet, ItemDisplayNames.Resolve(trade.CostItem, string.Empty));
-                }
-
-                run = new(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64,
-                    entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase), trade.Item, received, wanted, IsHarmlessTradeQuestion);
-                run.Start();
-                return null;
-            },
-            () =>
-            {
-                run?.Update();
-                return run is { Finished: false };
-            },
+        var getCost = Loc.Format(RelicsStrings.RunnerManualGet, ItemDisplayNames.Resolve(trade.CostItem));
+        var exchange = RunAction(
+            Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(trade.Item)),
+            () => new TradeExchange(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64,
+                entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase), trade.Item, received, wanted, IsHarmlessTradeQuestion),
             received,
-            () => run?.Abort(),
-            null,
-            () => run is { Failure: not TradeFailure.None } failed
-                ? TradeFailureText(failed.Failure, failed.Detail)
-                : Loc.Format(RelicsStrings.RunnerManualGet, ItemDisplayNames.Resolve(trade.CostItem, string.Empty)),
-            DrivesItself: true);
+            run => TradeFailureText(run.Failure, run.Detail) ?? getCost);
+        return exchange with { Start = () => wanted() <= 0 ? getCost : exchange.Start() };
     }
 
     private static string HandInFailureText(CollectableHandIn run) => run.Failure switch
@@ -192,6 +155,7 @@ public sealed partial class PluginUI
         HandInFailure.Open => run.Detail ?? RelicsStrings.HandInCouldntOpen,
         HandInFailure.NoRow => RelicsStrings.HandInNoRow,
         HandInFailure.Question => RelicsStrings.HandInWouldLose,
+        HandInFailure.None => RelicsStrings.HandInNotEnough,
         _ => RelicsStrings.HandInStuck,
     };
 }

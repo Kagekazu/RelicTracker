@@ -71,6 +71,18 @@ public class BundledDataTests
     }
 
     [Fact]
+    public void EveryLabelStillFindsItsProperty()
+    {
+        Assert.NotEqual(string.Empty, Load<RelicManifest>("manifest.json").SheetVersion);
+        var ultimate = Load<List<RelicLine>>("ultimate_weapons.json")[0];
+        Assert.True(ultimate.Jobs > 0 && ultimate.RelicIds.Count > 0);
+        Assert.All(Load<List<RelicLine>>("relic_lines.json"), line => Assert.True(line.Steps.Count > 0 && line.JobList.Count == line.Jobs && line.RelicIds.Count > 0));
+        Assert.Contains(Load<Dictionary<string, List<ExpansionMaterialRow>>>("tool_extra_materials.json")["DoHDoL"], row => row is { Hq: true, PerUnit: > 0, Role: "craft" });
+        Assert.Contains(Load<Dictionary<string, Dictionary<string, StepTrade>>>("relic_trades.json").Values.SelectMany(steps => steps.Values), trade => trade.Menu is { NotOptions.Count: > 0 });
+        Assert.NotEmpty(Load<Dictionary<string, CollectableExchange>>("collectable_exchanges.json").Values.SelectMany(line => line.Steps.Values).SelectMany(step => step.Slots).SelectMany(slot => slot.Components).SelectMany(part => part.Sources));
+    }
+
+    [Fact]
     public void GrindLoadsIntoItsRecord()
     {
         var grind = Load<ZodiacGrind>("zodiac_grind.json");

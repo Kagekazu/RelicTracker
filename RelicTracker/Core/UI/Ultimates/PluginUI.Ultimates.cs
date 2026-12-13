@@ -105,7 +105,7 @@ public sealed partial class PluginUI
             foreach (var line in lines)
             {
                 ImGui.TableNextColumn();
-                int slot = IndexOfJob(line.JobList, job);
+                int slot = line.JobList.IndexOf(job);
                 uint itemId = slot >= 0 ? line.RelicId(slot, 0) : 0;
                 if (itemId == 0 || !items.TryGetRow(itemId, out var item))
                 {
@@ -113,7 +113,7 @@ public sealed partial class PluginUI
                 }
 
                 bool has = ownership.IsStepDone(line, slot, 0);
-                DrawItemIcon(item, iconSize, has);
+                DrawSeriesIcon(itemId, iconSize, has ? 1f : NotOwnedAlpha);
 
                 if (ImGui.IsItemHovered())
                 {
@@ -123,19 +123,7 @@ public sealed partial class PluginUI
         }
     }
 
-    private static void DrawItemIcon(Item item, float size, bool owned)
-    {
-        if (item.Icon != 0
-            && Svc.Texture.TryGetFromGameIcon(new GameIconLookup(item.Icon), out var texture)
-            && texture.TryGetWrap(out var wrap, out _))
-        {
-            ImGui.Image(wrap.Handle, new Vector2(size), Vector2.Zero, Vector2.One, owned ? Vector4.One : new Vector4(1f, 1f, 1f, 0.25f));
-        }
-        else
-        {
-            ImGui.Dummy(new Vector2(size));
-        }
-    }
+    private const float NotOwnedAlpha = 0.25f;
 
     private static string[] UltimateJobRows(IReadOnlyList<RelicLine> lines)
     {
