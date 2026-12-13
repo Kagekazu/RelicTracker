@@ -34,7 +34,8 @@ public interface IMapWorld
 public enum MapFailure { None, Died, Decipher, Travel, Dig, Fighting, FightTooLong, Question, Coffer }
 
 // The first opening uses the map up and calls guardians; the second one pays.
-public sealed class MapHunt(IMapWorld world, Func<long> clockMs) : IRun
+public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
+    : PhasedRun<MapHunt.Phase, MapFailure>(clockMs, RetryMs, MapHunt.Phase.Done)
 {
     public const long FightTimeoutMs = 10 * 60_000;
     private const long TravelTimeoutMs = 10 * 60_000;
@@ -45,11 +46,8 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs) : IRun
     private const long FightCheckMs = 1_000;
     private const long MapGoneMs = 5_000;
 
-    private enum Phase { Decipher, Travel, Dig, Coffer, Leave, Done }
+    public enum Phase { Decipher, Travel, Dig, Coffer, Leave, Done }
 
-    private Phase phase;
-    private long phaseStarted;
-    private long lastAction = long.MinValue;
     private long? fightStarted;
     private long? calmSince;
     private long? mapGoneSince;
@@ -57,19 +55,13 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs) : IRun
     private uint rewardBefore;
     private bool travelStarted;
 
-    public bool Finished => phase == Phase.Done;
-
-    public MapFailure Failure { get; private set; }
-
-    public string? Detail { get; private set; }
-
-    public void Start()
+    public override void Start()
     {
         rewardBefore = world.Reward;
         Next(!world.MapActive && world.CofferThere ? Phase.Coffer : Phase.Decipher);
     }
 
-    public void Update()
+    public override void Update()
     {
         if (Finished)
         {
@@ -92,7 +84,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs) : IRun
             return;
         }
 
-        var now = clockMs();
+        var now = Now;
         switch (phase)
         {
             case Phase.Decipher:
@@ -109,7 +101,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs) : IRun
                     // The map leaves the bags a moment before the hunt counts as active.
                     mapGoneSince ??= now;
                 }
-                else if (!world.InHunt && OnFoot() && Due(now))
+                else if (!world.InHunt && OnFoot() && Due())
                 {
                     world.Decipher();
                 }
@@ -127,7 +119,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs) : IRun
                 {
                     Fail(MapFailure.Dig, null);
                 }
-                else if (OnFoot() && Due(now))
+                else if (OnFoot() && Due())
                 {
                     world.Dig();
                 }
@@ -147,7 +139,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs) : IRun
         }
     }
 
-    public void Abort() => Stop();
+    public override void Abort() => Stop();
 
     private void Coffer(long now)
     {
@@ -157,7 +149,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs) : IRun
             {
                 Fail(MapFailure.Question, question);
             }
-            else if (Due(now))
+            else if (Due())
             {
                 world.AnswerYes();
             }
@@ -178,12 +170,12 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs) : IRun
 
         if (!world.CofferInReach)
         {
-            if (Due(now) && world.TravelToCoffer() is { } error)
+            if (Due() && world.TravelToCoffer() is { } error)
             {
                 Fail(MapFailure.Travel, error);
             }
         }
-        else if (OnFoot() && Due(now))
+        else if (OnFoot() && Due())
         {
             world.OpenCoffer();
         }
@@ -191,7 +183,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs) : IRun
 
     private bool Fight()
     {
-        var now = clockMs();
+        var now = Now;
         if (world.Threatened)
         {
             calmSince = null;
@@ -288,30 +280,12 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs) : IRun
             return true;
         }
 
-        if (Due(clockMs()))
+        if (Due())
         {
             world.Dismount();
         }
 
         return false;
-    }
-
-    private bool Due(long now)
-    {
-        if (lastAction != long.MinValue && now - lastAction < RetryMs)
-        {
-            return false;
-        }
-
-        lastAction = now;
-        return true;
-    }
-
-    private void Next(Phase next)
-    {
-        phase = next;
-        phaseStarted = clockMs();
-        lastAction = long.MinValue;
     }
 
     private void Stop()

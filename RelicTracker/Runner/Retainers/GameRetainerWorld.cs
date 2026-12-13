@@ -263,5 +263,5 @@ public sealed unsafe class GameRetainerWorld : IRetainerWorld
     }
 
     private static bool Ready(string name, out AtkUnitBase* addon) =>
-        GenericHelpers.TryGetAddonByName(name, out addon) && GenericHelpers.IsAddonReady(addon) && addon->IsVisible;
+        GenericHelpers.TryGetAddonByName(name, out addon) && GenericHelpers.IsAddonReady(addon);
 }

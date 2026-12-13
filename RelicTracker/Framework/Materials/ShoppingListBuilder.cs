@@ -57,34 +57,22 @@ public static class ShoppingListBuilder
     private const int FisherSlot = 10;
 
     public static List<ShoppingMaterialRow> Build(
-        string expansionId,
         ExpansionSheet sheet,
-        IReadOnlyList<RelicLineStatus> statuses,
+        RelicLineStatus status,
         RelicOwnership ownership,
         Func<uint, uint> ownedLookup,
         IReadOnlyDictionary<string, string> sources,
         IReadOnlyDictionary<string, IReadOnlyList<uint>> materialIdsByName,
-        string? lineFilter = null,
         IReadOnlyDictionary<string, string>? lucisFirstJobs = null,
         Func<uint, bool>? isQuestDone = null,
         Func<RelicLine, string, int, ExpansionMaterialRow, uint, uint>? usedToward = null)
     {
-        var isTools = ExpansionNames.IsTools(expansionId);
-
-        Dictionary<string, (RelicLineStatus Status, int Tier, int Order)> stepInfo = new(StringComparer.OrdinalIgnoreCase);
-        var order = 0;
-        foreach (var status in statuses
-            .Where(s => string.Equals(s.Line.Expansion, expansionId, StringComparison.Ordinal))
-            .Where(s => string.IsNullOrEmpty(lineFilter) || string.Equals(s.Line.CollectType, lineFilter, StringComparison.Ordinal))
-            .OrderBy(s => s.Line.TypeOrder))
+        var line = status.Line;
+        var isTools = ExpansionNames.IsTools(line.Expansion);
+        Dictionary<string, int> tiers = new(StringComparer.OrdinalIgnoreCase);
+        for (var tier = 0; tier < status.TierCount; tier++)
         {
-            for (var tier = 0; tier < status.TierCount; tier++)
-            {
-                if (stepInfo.TryAdd(status.Line.StepName(tier), (status, tier, order)))
-                {
-                    order++;
-                }
-            }
+            tiers.TryAdd(line.StepName(tier), tier);
         }
 
         QuestRewardIndex questRewards = BuildQuestRewardIndex(sheet);
@@ -92,16 +80,7 @@ public static class ShoppingListBuilder
 
         // Lucis Tools: only the first job per category farms materials; the rest buy their tool
         // from a Calamity Salvager once that first Lucis tool exists.
-        Dictionary<RelicLine, HashSet<int>> skippedSlots = [];
-        Dictionary<RelicLine, IReadOnlyList<int>> salvagerSlots = [];
-        foreach (var line in stepInfo.Values.Select(info => info.Status.Line).Distinct())
-        {
-            if (isTools && LucisToolShortcut.Applies(line))
-            {
-                skippedSlots[line] = LucisToolShortcut.SkippedSlots(line, ownership, lucisFirstJobs);
-                salvagerSlots[line] = LucisToolShortcut.SalvagerSlots(line, ownership);
-            }
-        }
+        var skippedSlots = LucisToolShortcut.SkippedSlots(line, ownership, lucisFirstJobs);
 
         Dictionary<(string Source, string Material), (uint Need, int Order, int JobsNeeding, string CatalogStep)> accumulated = [];
         List<(string Source, string Material)> keyOrder = [];
@@ -181,30 +160,20 @@ public static class ShoppingListBuilder
                 continue;
             }
 
-            if (!stepInfo.TryGetValue(step!, out var info))
+            if (!tiers.TryGetValue(step!, out var tier))
             {
                 continue;
             }
 
-            var jobsNeeding = isTools
-                ? CountFlaggedJobsNeeding(
-                    row.Jobs,
-                    info.Status.Line,
-                    info.Tier,
-                    ownership,
-                    fisherSteps!.Contains(step!),
-                    skippedSlots.GetValueOrDefault(info.Status.Line))
-                : IsJobSpecific(row.Jobs)
-                    ? Enumerable.Range(0, info.Status.Line.Jobs).Count(slot =>
-                        slot < row.Jobs.Count && row.Jobs[slot] == true
-                        && !ownership.IsStepDoneOrManual(info.Status.Line, slot, info.Tier))
-                    : Math.Max(0, info.Status.Line.Jobs - info.Status.ReachedPerStep[info.Tier]);
-
+            var slotsNeeding = Enumerable.Range(0, line.Jobs).Where(slot => !ownership.IsStepDoneOrManual(line, slot, tier) && (isTools
+                ? !skippedSlots.Contains(slot) && ToolMaterialAppliesToSlot(row.Jobs, slot, fisherSteps!.Contains(step!))
+                : !IsJobSpecific(row.Jobs) || (slot < row.Jobs.Count && row.Jobs[slot] == true))).ToList();
+            var jobsNeeding = slotsNeeding.Count;
             var source = sources.TryGetValue(material!, out var mappedSource) ? mappedSource : step!;
 
             // One-time unlocks are needed once, and only until any job has reached the step.
             var need = row.OneTime
-                ? (jobsNeeding > 0 && info.Status.ReachedPerStep[info.Tier] == 0 && isQuestDone?.Invoke(row.UnlockQuest) != true ? perUnit : 0)
+                ? (jobsNeeding > 0 && status.ReachedPerStep[tier] == 0 && isQuestDone?.Invoke(row.UnlockQuest) != true ? perUnit : 0)
                 : perUnit * (uint)jobsNeeding;
             var craftOf = row.CraftOf?.Trim();
             if (isTools && need > 0 && !string.IsNullOrEmpty(craftOf)
@@ -233,19 +202,16 @@ public static class ShoppingListBuilder
 
             if (usedToward is not null && !isTools && !row.OneTime)
             {
-                usedByKey[key] = usedByKey.GetValueOrDefault(key) + (uint)Enumerable.Range(0, info.Status.Line.Jobs)
-                    .Where(slot => (!IsJobSpecific(row.Jobs) || (slot < row.Jobs.Count && row.Jobs[slot] == true))
-                        && !ownership.IsStepDoneOrManual(info.Status.Line, slot, info.Tier))
-                    .Sum(slot => Math.Min(perUnit, usedToward(info.Status.Line, step!, slot, row, perUnit)));
+                usedByKey[key] = usedByKey.GetValueOrDefault(key) + (uint)slotsNeeding.Sum(slot => Math.Min(perUnit, usedToward(line, step!, slot, row, perUnit)));
             }
 
             if (accumulated.TryGetValue(key, out var existing))
             {
-                accumulated[key] = (existing.Need + need, Math.Min(existing.Order, info.Order), jobsNeeding, step!);
+                accumulated[key] = (existing.Need + need, Math.Min(existing.Order, tier), jobsNeeding, step!);
             }
             else
             {
-                accumulated[key] = (need, info.Order, jobsNeeding, step!);
+                accumulated[key] = (need, tier, jobsNeeding, step!);
                 keyOrder.Add(key);
             }
         }
@@ -285,36 +251,31 @@ public static class ShoppingListBuilder
             });
         }
 
-        foreach ((RelicLine line, IReadOnlyList<int> slots) in salvagerSlots)
+        var top = line.TierCount - 1;
+        foreach (var slot in LucisToolShortcut.SalvagerSlots(line, ownership))
         {
-            var top = line.TierCount - 1;
-            var step = line.StepName(top);
-            var stepOrder = stepInfo.TryGetValue(step, out var topInfo) ? topInfo.Order : int.MaxValue;
-            foreach (var slot in slots)
+            uint toolId = line.RelicId(slot, top);
+            if (toolId == 0)
             {
-                uint toolId = line.RelicId(slot, top);
-                if (toolId == 0)
-                {
-                    continue;
-                }
-
-                var name = ItemDisplayNames.Label([toolId], Loc.Format(MaterialsStrings.LucisToolForJob, GameText.Job(line.JobList[slot])));
-                result.Add(new()
-                {
-                    Step = step,
-                    StepOrder = stepOrder,
-                    Material = name,
-                    DisplayMaterial = name,
-                    Need = 1,
-                    OwnedInventory = ownedLookup(toolId),
-                    OwnedQuestCredit = 0,
-                    Resolved = true,
-                    Purchase = new() { Currency = "gil", Unit = LucisToolShortcut.SalvagerGil },
-                    Obtain = "buy",
-                    ObtainVia = "Calamity Salvager",
-                    ForSteps = [step]
-                });
+                continue;
             }
+
+            var name = ItemDisplayNames.Label([toolId], Loc.Format(MaterialsStrings.LucisToolForJob, GameText.Job(line.JobList[slot])));
+            result.Add(new()
+            {
+                Step = line.StepName(top),
+                StepOrder = top,
+                Material = name,
+                DisplayMaterial = name,
+                Need = 1,
+                OwnedInventory = ownedLookup(toolId),
+                OwnedQuestCredit = 0,
+                Resolved = true,
+                Purchase = new() { Currency = "gil", Unit = LucisToolShortcut.SalvagerGil },
+                Obtain = "buy",
+                ObtainVia = "Calamity Salvager",
+                ForSteps = [line.StepName(top)]
+            });
         }
 
         return result;
@@ -522,18 +483,6 @@ public static class ShoppingListBuilder
         }
 
         return result;
-    }
-
-    private static int CountFlaggedJobsNeeding(
-        IReadOnlyList<bool?> jobs,
-        RelicLine line,
-        int tier,
-        RelicOwnership ownership,
-        bool stepHasFisherSection,
-        IReadOnlySet<int>? skippedSlots)
-    {
-        return Enumerable.Range(0, line.Jobs).Count(slot => skippedSlots?.Contains(slot) != true
-            && ToolMaterialAppliesToSlot(jobs, slot, stepHasFisherSection) && !ownership.IsStepDoneOrManual(line, slot, tier));
     }
 
     private static bool IsFisherOnly(IReadOnlyList<bool?> jobs)

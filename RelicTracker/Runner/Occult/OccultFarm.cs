@@ -20,7 +20,8 @@ public interface IOccultWorld
 public enum OccultFailure { None, Quest, Entry, Queue, Farm, OtherQueue }
 
 // Farms one Occult Crescent drop: accept the quest that makes it drop, queue at Jeffroy, enter the Horn, let BOCCHI farm until `done`.
-public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn, Func<TalkTrade> entry, Func<bool> done) : IRun
+public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn, Func<TalkTrade> entry, Func<bool> done)
+    : PhasedRun<OccultFarm.Phase, OccultFailure>(clockMs, RetryMs, OccultFarm.Phase.Done)
 {
     private const long QuestTimeoutMs = 10 * 60_000;
     private const long QuestStartGraceMs = 10_000;
@@ -34,11 +35,8 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
     private const int EntryAttempts = 3;
     private const int Rejoins = 3;
 
-    private enum Phase { Quest, Enter, Queue, Farm, Done }
+    public enum Phase { Quest, Enter, Queue, Farm, Done }
 
-    private Phase phase;
-    private long phaseStarted;
-    private long lastAction = long.MinValue;
     private long lastDoneCheck = long.MinValue;
     private long commencedAt = long.MinValue;
     private long farmStartedAt = long.MinValue;
@@ -47,13 +45,7 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
     private int rejoins;
     private TalkTrade? talk;
 
-    public bool Finished => phase == Phase.Done;
-
-    public OccultFailure Failure { get; private set; }
-
-    public string? Detail { get; private set; }
-
-    public void Start()
+    public override void Start()
     {
         Next(Phase.Quest);
         if (world.Territory != horn && world.Queued)
@@ -62,14 +54,14 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
         }
     }
 
-    public void Update()
+    public override void Update()
     {
         if (Finished)
         {
             return;
         }
 
-        var now = clockMs();
+        var now = Now;
         if (lastDoneCheck == long.MinValue || now - lastDoneCheck >= DoneCheckMs)
         {
             lastDoneCheck = now;
@@ -170,7 +162,7 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
 
         if (world.PopShown)
         {
-            if (Due(now))
+            if (Due())
             {
                 world.Commence();
                 commencedAt = now;
@@ -245,7 +237,7 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
         }
     }
 
-    public void Abort()
+    public override void Abort()
     {
         talk?.Abort();
         talk = null;
@@ -266,24 +258,6 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
         }
 
         phase = Phase.Done;
-    }
-
-    private bool Due(long now)
-    {
-        if (lastAction != long.MinValue && now - lastAction < RetryMs)
-        {
-            return false;
-        }
-
-        lastAction = now;
-        return true;
-    }
-
-    private void Next(Phase next)
-    {
-        phase = next;
-        phaseStarted = clockMs();
-        lastAction = long.MinValue;
     }
 
     private void Fail(OccultFailure failure, string? detail)

@@ -132,7 +132,7 @@ public sealed partial class PluginUI
         var query = materialFilter.Trim();
         if (line is not null)
         {
-            DrawLucisFirstJobPicker(expansion, name);
+            DrawLucisFirstJobPicker(line);
             DrawRelicMaterials(line, ownedLookup, query);
         }
         else
@@ -143,10 +143,8 @@ public sealed partial class PluginUI
 
     private void DrawRelicMaterials(RelicLine line, Func<uint, uint> ownedLookup, string query)
     {
-        var expansionId = line.Expansion;
-        var statuses = TrackerStatuses(expansionId, line.CollectType);
-        var materials = MergeByMaterial(GetTrackerShoppingMaterials(expansionId, line.CollectType, ownedLookup));
-        var visible = materials.Where(row =>
+        var status = StatusOf(line);
+        var visible = MaterialsFor(line, ownedLookup).Where(row =>
             (!config.HideCompleteMaterials || !row.Resolved || row.Short > 0)
             && (Matches(row.DisplayMaterial, query) || Matches(row.Material, query)
                 || Matches(row.Step, query) || row.ForSteps.Any(step => Matches(step, query)))).ToArray();
@@ -157,19 +155,17 @@ public sealed partial class PluginUI
         var gather = perWeapon.Where(row => row.Obtain is "gather" or "fish").ToArray();
         var content = perWeapon.Where(row => !IsBuyOrTrade(row) && row.Obtain is not ("craft" or "gather" or "fish")).ToArray();
         var unlocks = visible.Where(row => row.OneTime).ToArray();
-        var rewards = GetPrefarmRewards(expansionId, statuses, ownedLookup)
+        var rewards = GetPrefarmRewards(status, ownedLookup)
             .Where(reward => Matches(reward.DisplayMaterial, query) || Matches(reward.Material, query)
                 || Matches(reward.CatalogStep, query)).ToArray();
 
         // Quest objectives still matter after all the items for an unlock are in the player's bags.
-        var pendingUnlocks = statuses
-            .SelectMany(status => Enumerable.Range(0, status.TierCount)
-                .Where(tier => status.ReachedPerStep[tier] == 0)
-                .Select(tier => (Series: status.Line.CollectType, Step: status.Line.StepName(tier))))
-            .Where(task => unlocks.Any(row => row.ForSteps.Contains(task.Step))
-                || (Matches(task.Step, query) && UnlockInstructions(task.Series, task.Step).Any()))
+        var pendingUnlocks = Enumerable.Range(0, status.TierCount)
+            .Where(tier => status.ReachedPerStep[tier] == 0)
+            .Select(line.StepName)
+            .Where(step => unlocks.Any(row => row.ForSteps.Contains(step)) || (Matches(step, query) && UnlockInstructions(line.CollectType, step).Any()))
             .ToArray();
-        var stages = StagesLeft(statuses, query);
+        var stages = StagesLeft(status, query);
 
         if (perWeapon.Length == 0 && pendingUnlocks.Length == 0 && stages.Count == 0 && rewards.Length == 0)
         {
@@ -194,7 +190,7 @@ public sealed partial class PluginUI
                 DrawMaterialGroup(MaterialGroup.Duties, content, line);
                 if (rewards.Length > 0)
                 {
-                    DrawQuestRewardsSubsection($"{expansionId}|PlanRewards", rewards);
+                    DrawQuestRewardsSubsection($"{line.Expansion}|PlanRewards", rewards);
                 }
             }
         }
@@ -394,7 +390,7 @@ public sealed partial class PluginUI
         RefreshShoppingCache();
         if (!cachedLineShort.TryGetValue(line.CollectType, out var count))
         {
-            cachedLineShort[line.CollectType] = count = MergeByMaterial(GetTrackerShoppingMaterials(line.Expansion, line.CollectType, ownedLookup)).Count(row => row.Resolved && row.Short > 0);
+            cachedLineShort[line.CollectType] = count = MaterialsFor(line, ownedLookup).Count(row => row.Resolved && row.Short > 0);
         }
 
         return count;
@@ -452,7 +448,7 @@ public sealed partial class PluginUI
         DrawWrapped(MutedColor, string.Join(" · ", parts.Where(part => !string.IsNullOrWhiteSpace(part))));
     }
 
-    private void DrawUnlockTasks(RelicLine line, IReadOnlyList<(string Series, string Step)> pendingUnlocks, IReadOnlyList<ShoppingMaterialRow> rows)
+    private void DrawUnlockTasks(RelicLine line, IReadOnlyList<string> pendingUnlocks, IReadOnlyList<ShoppingMaterialRow> rows)
     {
         using var id = ImRaii.PushId("unlocks");
         DrawGroupSummary(ShortCount(rows));
@@ -461,12 +457,12 @@ public sealed partial class PluginUI
         DrawGroupActions(MaterialGroup.Craft, rows.Where(row => row.Obtain == "craft" || row.Craftable).ToArray(), line, MaterialsStrings.OneTimeUnlocks);
         DrawGroupActions(MaterialGroup.Gather, rows.Where(row => row.Obtain is "gather" or "fish").ToArray(), line, MaterialsStrings.OneTimeUnlocks);
         DrawWrapped(MutedColor, MaterialsStrings.CompleteEachUnlockOnceToUpgradeAllJobs);
-        foreach (var (series, step) in pendingUnlocks)
+        foreach (var step in pendingUnlocks)
         {
-            using var stepId = ImRaii.PushId($"{series}/{step}");
+            using var stepId = ImRaii.PushId(step);
             ImGui.Spacing();
             ImGui.TextColored(RelicTheme.GoldBright, GameText.Name(step));
-            foreach (var instruction in UnlockInstructions(series, step))
+            foreach (var instruction in UnlockInstructions(line.CollectType, step))
             {
                 DrawWrapped(RelicTheme.Ivory, instruction);
             }
@@ -478,25 +474,18 @@ public sealed partial class PluginUI
         }
     }
 
-    private List<(string Step, int Tier, int JobsLeft)> StagesLeft(IReadOnlyList<RelicLineStatus> statuses, string query)
+    private List<(string Step, int Tier, int JobsLeft)> StagesLeft(RelicLineStatus status, string query)
     {
+        var line = status.Line;
         var ownership = GetOwnership();
-        List<(string Step, int Tier, int JobsLeft)> stages = [];
-        foreach (var (status, tiers, skipped) in UnfinishedSteps(statuses, ownership))
-        {
-            foreach (var tier in tiers)
-            {
-                var step = status.Line.StepName(tier);
-                var jobsLeft = Enumerable.Range(0, status.Line.Jobs)
-                    .Count(slot => !skipped.Contains(slot) && !ownership.IsStepDoneOrManual(status.Line, slot, tier));
-                if (jobsLeft > 0 && (query.Length == 0 || Matches(step, query)))
-                {
-                    stages.Add((step, tier, jobsLeft));
-                }
-            }
-        }
-
-        return stages;
+        var skipped = LucisToolShortcut.SkippedSlots(line, ownership, config.LucisFirstJob);
+        return
+        [
+            .. UnfinishedTiers(status)
+                .Select(tier => (Step: line.StepName(tier), Tier: tier,
+                    JobsLeft: Enumerable.Range(0, line.Jobs).Count(slot => !skipped.Contains(slot) && !ownership.IsStepDoneOrManual(line, slot, tier))))
+                .Where(stage => stage.JobsLeft > 0 && (query.Length == 0 || Matches(stage.Step, query))),
+        ];
     }
 
     private void DrawStagesLeft(RelicLine line, IReadOnlyList<(string Step, int Tier, int JobsLeft)> stages)

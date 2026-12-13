@@ -39,7 +39,8 @@ public enum TradeFailure
 
 // One exchange at an NPC's shop: walk there, talk, pick the shop, pick the row, check the dialog, hand in.
 public sealed class TradeExchange(
-    ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received, Func<int>? amount = null, Func<string, bool>? isHarmless = null) : IRun
+    ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received, Func<int>? amount = null, Func<string, bool>? isHarmless = null)
+    : PhasedRun<TradeExchange.Phase, TradeFailure>(clockMs, RetryMs, TradeExchange.Phase.Done)
 {
     private const int MaxPerExchange = 99;
 
@@ -48,34 +49,20 @@ public sealed class TradeExchange(
     private const long HandInTimeoutMs = 30_000;
     private const long RetryMs = 3_000;
 
-    private enum Phase { Travel, Talk, Menu, Shop, Dialog, HandIn, Done }
+    public enum Phase { Travel, Talk, Menu, Shop, Dialog, HandIn, Done }
 
-    private Phase phase = Phase.Travel;
-    private long phaseStarted;
     private bool travelStarted;
     private bool holdsHandIn;
-    private long lastAction = long.MinValue;
     private int roundAmount;
 
-    public bool Finished => phase == Phase.Done;
-
-    public TradeFailure Failure { get; private set; }
-
-    public string? Detail { get; private set; }
-
-    public void Start()
-    {
-        phaseStarted = clockMs();
-    }
-
-    public void Update()
+    public override void Update()
     {
         if (Finished)
         {
             return;
         }
 
-        var elapsed = clockMs() - phaseStarted;
+        var elapsed = Now - phaseStarted;
         switch (phase)
         {
             case Phase.Travel:
@@ -226,7 +213,7 @@ public sealed class TradeExchange(
         }
     }
 
-    public void Abort()
+    public override void Abort()
     {
         if (phase == Phase.Travel && travelStarted)
         {
@@ -235,25 +222,6 @@ public sealed class TradeExchange(
 
         Release();
         phase = Phase.Done;
-    }
-
-    private bool Due()
-    {
-        var now = clockMs();
-        if (lastAction != long.MinValue && now - lastAction < RetryMs)
-        {
-            return false;
-        }
-
-        lastAction = now;
-        return true;
-    }
-
-    private void Next(Phase next)
-    {
-        phase = next;
-        phaseStarted = clockMs();
-        lastAction = long.MinValue;
     }
 
     private void Fail(TradeFailure failure, string? detail)

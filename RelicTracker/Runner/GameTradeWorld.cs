@@ -156,7 +156,7 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
         GenericHelpers.TryGetAddonMaster<T>(name, out var window) && window.IsAddonReady ? window : null;
 
     private static bool Ready(string name, out AtkUnitBase* addon) =>
-        GenericHelpers.TryGetAddonByName(name, out addon) && GenericHelpers.IsAddonReady(addon) && addon->IsVisible;
+        GenericHelpers.TryGetAddonByName(name, out addon) && GenericHelpers.IsAddonReady(addon);
 
     // Shop windows add 1,000,000 for HQ and 500,000 for collectables.
     private static uint BaseItem(uint id) => id % 500_000;

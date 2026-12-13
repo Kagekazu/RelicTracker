@@ -37,13 +37,7 @@ public sealed partial class PluginUI
         }
     }
 
-    private IReadOnlyList<RelicLineStatus> TrackerStatuses(string expansionId, string? lineFilter) =>
-    [
-        .. GetStatuses()
-            .Where(status => string.Equals(status.Line.Expansion, expansionId, StringComparison.Ordinal))
-            .Where(status => string.IsNullOrEmpty(lineFilter)
-                             || string.Equals(status.Line.CollectType, lineFilter, StringComparison.Ordinal))
-    ];
+    private RelicLineStatus StatusOf(RelicLine line) => GetStatuses().First(status => status.Line == line);
 
     public void OnLanguageChanged() => InvalidateShoppingCache();
 
@@ -56,36 +50,17 @@ public sealed partial class PluginUI
         cachedShoppingOwnedStamp = 0;
     }
 
-    private List<ShoppingMaterialRow> GetTrackerShoppingMaterials(
-        string expansionId,
-        string? lineFilter,
-        Func<uint, uint> ownedLookup)
+    private List<ShoppingMaterialRow> MaterialsFor(RelicLine line, Func<uint, uint> ownedLookup)
     {
         RefreshShoppingCache();
-        var key = $"{expansionId}|{lineFilter}";
-        if (cachedShoppingMaterials.TryGetValue(key, out var cached))
+        if (!cachedShoppingMaterials.TryGetValue(line.CollectType, out var materials))
         {
-            return cached;
+            cachedShoppingMaterials[line.CollectType] = materials = data.Expansions.TryGetValue(line.Expansion, out var sheet)
+                ? MergeByMaterial(ShoppingListBuilder.Build(sheet, StatusOf(line), GetOwnership(), ownedLookup, data.MaterialSources, data.MaterialIdsByName,
+                    config.LucisFirstJob, IsQuestDone, UsedToward))
+                : [];
         }
 
-        RelicOwnership ownership = GetOwnership();
-        IReadOnlyList<RelicLineStatus> statuses = GetStatuses();
-        List<ShoppingMaterialRow> materials = data.Expansions.TryGetValue(expansionId, out var sheet)
-            ? ShoppingListBuilder.Build(
-                expansionId,
-                sheet,
-                statuses,
-                ownership,
-                ownedLookup,
-                data.MaterialSources,
-                data.MaterialIdsByName,
-                lineFilter,
-                config.LucisFirstJob,
-                IsQuestDone,
-                UsedToward)
-            : [];
-
-        cachedShoppingMaterials[key] = materials;
         return materials;
     }
 

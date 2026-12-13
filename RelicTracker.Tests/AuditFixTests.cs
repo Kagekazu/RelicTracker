@@ -21,7 +21,7 @@ public class AuditFixTests
         });
 
         // 24 of one Atma covers only that Atma's share (2 jobs need 1 each), not the whole 24.
-        var row = Assert.Single(Build("ARR", sheet, line, id => id == 100 ? 24u : 0u));
+        var row = Assert.Single(Build(sheet, line, id => id == 100 ? 24u : 0u));
         Assert.Equal(24u, row.Need);
         Assert.Equal(2u, row.OwnedInventory);
         Assert.Equal(22u, row.Short);
@@ -36,13 +36,13 @@ public class AuditFixTests
             ToolRow("Iron Sand", 20, craftOf: "Rivets", role: "scrip"),
             ToolRow("Manasilver", 20, craftOf: "Rivets"));
 
-        var none = Build("DoHDoL", sheet, line, _ => 0u);
+        var none = Build(sheet, line, _ => 0u);
         Assert.Equal(new uint[] { 20, 20, 20 }, none.Select(row => row.Need));
 
-        var half = Build("DoHDoL", sheet, line, _ => 10u);
+        var half = Build(sheet, line, _ => 10u);
         Assert.Equal(10u, half.Single(row => row.Material == "Iron Sand").Need);
 
-        var all = Build("DoHDoL", sheet, line, _ => 20u);
+        var all = Build(sheet, line, _ => 20u);
         Assert.Equal(["Rivets"], all.Select(row => row.Material));
     }
 
@@ -123,8 +123,8 @@ public class AuditFixTests
             Step = "Relic", Material = "Axle", MaterialIds = [0], PerUnit = 30, Jobs = [true, true], OneTime = true, UnlockQuest = 7,
         });
 
-        Assert.Equal(30u, Assert.Single(Build("ARR", sheet, line, _ => 0u, quest => quest == 8)).Need);
-        Assert.Empty(Build("ARR", sheet, line, _ => 0u, quest => quest == 7));
+        Assert.Equal(30u, Assert.Single(Build(sheet, line, _ => 0u, quest => quest == 8)).Need);
+        Assert.Empty(Build(sheet, line, _ => 0u, quest => quest == 7));
     }
 
     [Fact]
@@ -197,7 +197,7 @@ public class AuditFixTests
         Assert.Equal(2, new RelicLine { TierCount = 2, Steps = ["Base", "Anemos"] }.EffectiveTierCount(hidePhyseos: true));
     }
 
-    private static List<ShoppingMaterialRow> Build(string expansion, ExpansionSheet sheet, RelicLine line, Func<uint, uint> owned,
+    private static List<ShoppingMaterialRow> Build(ExpansionSheet sheet, RelicLine line, Func<uint, uint> owned,
         Func<uint, bool>? isQuestDone = null)
     {
         var catalog = new RelicCatalog();
@@ -207,7 +207,7 @@ public class AuditFixTests
             .Where(row => row.MaterialIds.Count > 0)
             .GroupBy(row => row.Material!)
             .ToDictionary(group => group.Key, group => (IReadOnlyList<uint>)group.First().MaterialIds, StringComparer.OrdinalIgnoreCase);
-        return ShoppingListBuilder.Build(expansion, sheet, RelicStatusService.Build(ownership, catalog), ownership, owned,
+        return ShoppingListBuilder.Build(sheet, Assert.Single(RelicStatusService.Build(ownership, catalog)), ownership, owned,
             new Dictionary<string, string>(), ids, isQuestDone: isQuestDone);
     }
 

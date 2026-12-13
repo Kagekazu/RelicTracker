@@ -1,5 +1,4 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
-using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -90,23 +89,6 @@ public sealed partial class PluginUI
     }
 
     // ICE swaps to this job for the turn-in, because the tool can't be handed in while equipped.
-    private static unsafe uint BattleGearsetJob()
-    {
-        var module = RaptureGearsetModule.Instance();
-        if (module == null)
-        {
-            return 0;
-        }
-
-        foreach (ref var entry in module->Entries)
-        {
-            if (module->IsValidGearset(entry.Id) && entry.ClassJob != 0
-                && (entry.ClassJob < FirstCrafterOrGatherer || entry.ClassJob > LastCrafterOrGatherer))
-            {
-                return entry.ClassJob;
-            }
-        }
-
-        return 0;
-    }
+    private static uint BattleGearsetJob() =>
+        Gearsets().Select(set => (uint)set.Job).FirstOrDefault(job => job is < FirstCrafterOrGatherer or > LastCrafterOrGatherer);
 }

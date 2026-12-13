@@ -1,9 +1,7 @@
 using ECommons.ExcelServices;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
-using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using Lumina.Excel.Sheets;
-using RelicTracker.Framework;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -50,26 +48,10 @@ public sealed partial class PluginUI
     private static unsafe bool IsDutyUnlocked(uint content) =>
         Svc.Data.GetExcelSheet<ContentFinderCondition>().GetRowOrDefault(content) is { } duty && UIState.IsInstanceContentUnlocked(duty.Content.RowId);
 
-    private static unsafe List<(Job Job, int Gearset, int ItemLevel)> CombatGearsets()
+    private static IEnumerable<(Job Job, int Id, int ItemLevel)> CombatGearsets()
     {
-        List<(Job Job, int Gearset, int ItemLevel)> result = [];
-        var module = RaptureGearsetModule.Instance();
-        if (module == null)
-        {
-            return result;
-        }
-
         var jobs = Svc.Data.GetExcelSheet<ClassJob>();
-        foreach (ref var entry in module->Entries)
-        {
-            if (module->IsValidGearset(entry.Id) && jobs.GetRowOrDefault(entry.ClassJob) is { JobIndex: > 0, IsLimitedJob: false })
-            {
-                result.Add(((Job)entry.ClassJob, entry.Id, entry.ItemLevel));
-            }
-        }
-
-        result.Sort((left, right) => right.ItemLevel.CompareTo(left.ItemLevel));
-        return result;
+        return Gearsets().Where(set => jobs.GetRowOrDefault((uint)set.Job) is { JobIndex: > 0, IsLimitedJob: false }).OrderByDescending(set => set.ItemLevel);
     }
 
     private bool PlanTomestoneRun(uint tomestone, List<StepAction> actions)

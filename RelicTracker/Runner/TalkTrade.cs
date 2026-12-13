@@ -10,7 +10,8 @@ public sealed class TalkTrade(
     string weaponName,
     Func<string, bool>? isExpectedQuestion,
     Func<bool> received,
-    bool confirmUpgrade = false) : IRun
+    bool confirmUpgrade = false)
+    : PhasedRun<TalkTrade.Phase, TradeFailure>(clockMs, RetryMs, TalkTrade.Phase.Done)
 {
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long StepTimeoutMs = 15_000;
@@ -20,11 +21,8 @@ public sealed class TalkTrade(
     private const long QuietMs = 1_000;
     private const long FinishTimeoutMs = 10_000;
 
-    private enum Phase { Travel, Talk, Converse, Finish, Done }
+    public enum Phase { Travel, Talk, Converse, Finish, Done }
 
-    private Phase phase = Phase.Travel;
-    private long phaseStarted;
-    private long lastAction = long.MinValue;
     private long lastPick;
     private bool travelStarted;
     private bool holdsTalk;
@@ -34,22 +32,14 @@ public sealed class TalkTrade(
     private int upgradesConfirmed;
     private long? quietSince;
 
-    public bool Finished => phase == Phase.Done;
-
-    public TradeFailure Failure { get; private set; }
-
-    public string? Detail { get; private set; }
-
-    public void Start() => phaseStarted = clockMs();
-
-    public void Update()
+    public override void Update()
     {
         if (Finished)
         {
             return;
         }
 
-        var now = clockMs();
+        var now = Now;
         var elapsed = now - phaseStarted;
         switch (phase)
         {
@@ -187,7 +177,7 @@ public sealed class TalkTrade(
         }
     }
 
-    public void Abort()
+    public override void Abort()
     {
         if (phase == Phase.Travel && travelStarted)
         {
@@ -220,23 +210,9 @@ public sealed class TalkTrade(
         return -1;
     }
 
-    private bool Due()
+    protected override void Next(Phase next)
     {
-        var now = clockMs();
-        if (lastAction != long.MinValue && now - lastAction < RetryMs)
-        {
-            return false;
-        }
-
-        lastAction = now;
-        return true;
-    }
-
-    private void Next(Phase next)
-    {
-        phase = next;
-        phaseStarted = clockMs();
-        lastAction = long.MinValue;
+        base.Next(next);
         lastPick = phaseStarted;
     }
 

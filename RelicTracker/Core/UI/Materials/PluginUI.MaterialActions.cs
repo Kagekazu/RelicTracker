@@ -34,11 +34,9 @@ public sealed partial class PluginUI
         return merged;
     }
 
-    private void DrawLucisFirstJobPicker(string expansionId, string? lineFilter)
+    private void DrawLucisFirstJobPicker(RelicLine line)
     {
-        if (!ExpansionNames.IsTools(expansionId)
-            || (!string.IsNullOrEmpty(lineFilter) && lineFilter != LucisToolShortcut.CollectType)
-            || catalog.LinesFor(expansionId).FirstOrDefault(LucisToolShortcut.Applies) is not { } line)
+        if (!LucisToolShortcut.Applies(line))
         {
             return;
         }
@@ -89,40 +87,39 @@ public sealed partial class PluginUI
         }
     }
 
-    private List<ShoppingQuestRewardRow> GetPrefarmRewards(string expansionId, IReadOnlyList<RelicLineStatus> statuses, Func<uint, uint> ownedLookup)
+    private List<ShoppingQuestRewardRow> GetPrefarmRewards(RelicLineStatus status, Func<uint, uint> ownedLookup)
     {
-        if (!data.Expansions.TryGetValue(expansionId, out var sheet))
+        var line = status.Line;
+        if (!data.Expansions.TryGetValue(line.Expansion, out var sheet))
         {
             return [];
         }
 
         var questRewards = ShoppingListBuilder.BuildQuestRewardIndex(sheet);
         var ownership = GetOwnership();
-        var isTools = ExpansionNames.IsTools(expansionId);
+        var isTools = ExpansionNames.IsTools(line.Expansion);
+        var skipped = LucisToolShortcut.SkippedSlots(line, ownership, config.LucisFirstJob);
         List<ShoppingQuestRewardRow> rewards = [];
         HashSet<string> seen = new(StringComparer.OrdinalIgnoreCase);
-        foreach (var (status, tiers, skipped) in UnfinishedSteps(statuses, ownership))
+        foreach (var tier in UnfinishedTiers(status))
         {
-            foreach (var tier in tiers)
+            foreach (var reward in ShoppingListBuilder.GetQuestRewards(line.StepName(tier), questRewards, ownedLookup))
             {
-                foreach (var reward in ShoppingListBuilder.GetQuestRewards(status.Line.StepName(tier), questRewards, ownedLookup))
+                // On tool lines a reward belongs to specific jobs (a Talan seal per gatherer); keep it
+                // only while one of those jobs still needs the step and isn't buying its Lucis tool.
+                if (isTools
+                    && questRewards.ProductJobs.TryGetValue(reward.Material, out var jobs)
+                    && !Enumerable.Range(0, line.Jobs).Any(slot =>
+                        ShoppingListBuilder.ToolMaterialAppliesToSlot(jobs, slot, stepHasFisherSection: true)
+                        && !skipped.Contains(slot)
+                        && !ownership.IsStepDoneOrManual(line, slot, tier)))
                 {
-                    // On tool lines a reward belongs to specific jobs (a Talan seal per gatherer); keep it
-                    // only while one of those jobs still needs the step and isn't buying its Lucis tool.
-                    if (isTools
-                        && questRewards.ProductJobs.TryGetValue(reward.Material, out var jobs)
-                        && !Enumerable.Range(0, status.Line.Jobs).Any(slot =>
-                            ShoppingListBuilder.ToolMaterialAppliesToSlot(jobs, slot, stepHasFisherSection: true)
-                            && !skipped.Contains(slot)
-                            && !ownership.IsStepDoneOrManual(status.Line, slot, tier)))
-                    {
-                        continue;
-                    }
+                    continue;
+                }
 
-                    if (seen.Add(reward.Material))
-                    {
-                        rewards.Add(reward);
-                    }
+                if (seen.Add(reward.Material))
+                {
+                    rewards.Add(reward);
                 }
             }
         }
@@ -130,17 +127,6 @@ public sealed partial class PluginUI
         return rewards;
     }
 
-    private IEnumerable<(RelicLineStatus Status, List<int> Tiers, HashSet<int> Skipped)> UnfinishedSteps(
-        IReadOnlyList<RelicLineStatus> statuses,
-        RelicOwnership ownership)
-    {
-        foreach (var status in statuses.OrderBy(status => status.Line.TypeOrder))
-        {
-            List<int> tiers = [.. Enumerable.Range(0, status.TierCount).Where(tier => status.Line.Jobs - status.ReachedPerStep[tier] > 0)];
-            if (tiers.Count > 0)
-            {
-                yield return (status, tiers, LucisToolShortcut.SkippedSlots(status.Line, ownership, config.LucisFirstJob));
-            }
-        }
-    }
+    private static IEnumerable<int> UnfinishedTiers(RelicLineStatus status) =>
+        Enumerable.Range(0, status.TierCount).Where(tier => status.Line.Jobs > status.ReachedPerStep[tier]);
 }

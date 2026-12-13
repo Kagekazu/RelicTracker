@@ -1,4 +1,3 @@
-using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
 
@@ -167,58 +166,5 @@ public sealed partial class PluginUI
         {
             ImGui.TextWrapped(text);
         }
-    }
-
-    private void DrawRunnerActions()
-    {
-        var labels = stepRunner.Labels;
-        if (labels.Count == 0)
-        {
-            return;
-        }
-
-        ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + ImGui.GetFontSize() * 26);
-        for (var index = 0; index < labels.Count; index++)
-        {
-            var running = index == stepRunner.Done && stepRunner.IsRunning;
-            var failed = index == stepRunner.Done && stepRunner.FailedAction is not null;
-            var (mark, color) = index < stepRunner.Done ? ("✓", GoodColor)
-                : running ? ("●", HeaderColor)
-                : failed ? ("×", BadColor)
-                : ("·", MutedColor);
-            ImGui.TextColored(color, mark);
-            ImGui.SameLine();
-            if (running)
-            {
-                ImGui.TextColored(MutedColor, TimeSpan.FromMilliseconds(stepRunner.CurrentElapsedMs).ToString(@"m\:ss"));
-                ImGui.SameLine();
-            }
-
-            DrawWrapped(index < stepRunner.Done || running || failed ? RelicTheme.Ivory : MutedColor, labels[index]);
-            if (running && stepRunner.CurrentStatus is { } status)
-            {
-                DrawWrapped(MutedColor, status);
-            }
-        }
-
-        ImGui.PopTextWrapPos();
-        ImGui.Spacing();
-    }
-
-    private void DrawRunnerOpenRelic()
-    {
-        var parts = stepRunner.Key?.Split('|');
-        if (parts is not { Length: >= 2 } || !int.TryParse(parts[^1], out var slot)
-            || catalog.Lines.FirstOrDefault(line => line.CollectType == parts[0]) is not { } line)
-        {
-            return;
-        }
-
-        if (ImGui.Button(RelicsStrings.RunnerOpenRelic + "##runner_open"))
-        {
-            OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, line.Expansion, line.CollectType, slot < line.JobList.Count ? line.JobList[slot] : null));
-        }
-
-        ImGui.SameLine();
     }
 }

@@ -1,6 +1,3 @@
-using Dalamud.Game.ClientState.Conditions;
-using FFXIVClientStructs.FFXIV.Client.Game;
-using RelicTracker.Framework;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -23,10 +20,6 @@ public sealed partial class PluginUI
     private const uint SwordRow = 7;
     private const uint BuyQuestionRow = 24;
     private const uint HolyShieldAtma = 7833;
-    private const int UnsyncedLevelMargin = 20;
-    private const int DungeonContentType = 2;
-    private const int TrialContentType = 4;
-    private const int RaidContentType = 5;
 
     private StepAction BooksAction(uint atma, string job)
     {
@@ -37,9 +30,6 @@ public sealed partial class PluginUI
             complete,
             LoopOutcome);
     }
-
-    private static string LoopOutcome(ProgressLoop loop) =>
-        loop.Error ?? (loop.Manual.Count > 0 ? string.Join("\n", loop.Manual) : RelicsStrings.RunnerNoProgress);
 
     private int BookProgress(uint atma)
     {
@@ -176,28 +166,6 @@ public sealed partial class PluginUI
         return (actions, manual);
     }
 
-    // Equipping another class's weapon would drop the job, so the gearset comes first.
-    private static bool PlanJobAndWeapon(string job, uint weapon, List<StepAction> actions, List<string> manual)
-    {
-        if (!IsOnJob(job))
-        {
-            if (GearsetFor(job) is not (var gearset and >= 0))
-            {
-                manual.Add(Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job)));
-                return false;
-            }
-
-            actions.Add(SwitchJobAction(job, gearset));
-        }
-
-        if (Equipped(MainHand) != weapon)
-        {
-            actions.Add(EquipRelicAction(weapon));
-        }
-
-        return true;
-    }
-
     private StepAction? BuyBookAction(uint atma, List<string> manual)
     {
         var paladin = atma == CurtanaAtma;
@@ -246,49 +214,6 @@ public sealed partial class PluginUI
             run => TalkFailureText(run, string.Empty));
     }
 
-    // Unsynced (Regular, unrestricted party) when well over the dungeon's level; otherwise Duty Support where it exists.
-    // ContentFinderCondition.ContentType: trials and raids have no Duty Support, so they only run unsynced.
-    private static bool PlanDuty(uint content, uint territory, int level, int contentType, Func<bool> done, List<StepAction> actions, List<string> manual)
-    {
-        var name = SheetText<Lumina.Excel.Sheets.ContentFinderCondition>(content, row => row.Name);
-        var unsynced = (Svc.Objects.LocalPlayer?.Level ?? 0) >= level + UnsyncedLevelMargin;
-        var support = !unsynced && contentType == DungeonContentType
-                      && Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DawnContent>().Any(row => row.Content.RowId == content);
-        var mode = !unsynced ? "Support" : contentType switch { TrialContentType => "Trial", RaidContentType => "Raid", _ => "Regular" };
-        if (!AutoDutyIpc.IsReady || !AutoDutyIpc.HasPath(territory) || (!unsynced && !support))
-        {
-            manual.Add(!AutoDutyIpc.IsReady ? Loc.Format(RelicsStrings.RunnerNeedsPlugin, name, "AutoDuty") : Loc.Format(RelicsStrings.ZodiacBookDungeonManual, name));
-            return false;
-        }
-
-        actions.Add(new(
-            Loc.Format(RelicsStrings.RunnerBookDungeon, name),
-            () => AutoDutyIpc.TryRun(territory, mode, unsynced, out var error) ? null : error,
-            DutyBusy(() => false),
-            done,
-            AutoDutyIpc.StopOurs));
-        return true;
-    }
-
-    private static bool LeavingDuty() => Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BetweenAreas];
-
-    // AutoDuty reports stopped before the player is out; job changes and the next duty are refused until then.
-    private static Func<bool> DutyBusy(Func<bool> stillWaiting)
-    {
-        long? stoppedAt = null;
-        return () =>
-        {
-            if (AutoDutyIpc.IsRunningOurs())
-            {
-                stoppedAt = null;
-                return true;
-            }
-
-            stoppedAt ??= Environment.TickCount64;
-            return (LeavingDuty() || stillWaiting()) && Environment.TickCount64 - stoppedAt < DutyExitMs;
-        };
-    }
-
     private StepAction BookFatesAction(List<BookFate> fates, Func<bool> done)
     {
         List<uint> zones = [.. fates.Select(fate => fate.Territory).Distinct()];
@@ -300,27 +225,5 @@ public sealed partial class PluginUI
             FarmFailureText);
     }
 
-    private static StepAction TravelAction(uint territory, Func<bool> skip) => new(
-        Loc.Format(RelicsStrings.RunnerTravelTo, ZoneName(territory)),
-        () => MappingTheRealmIpc.TryTravelToTerritory(territory, out var error) ? null : error,
-        MappingTheRealmIpc.IsTravelling,
-        () => skip() || Svc.ClientState.TerritoryType == territory,
-        MappingTheRealmIpc.StopOurs,
-        null,
-        MappingTheRealmIpc.RouteError);
-
     private uint PoeticsHeld() => TomestonesHeld(PoeticsTomestone);
-
-    private static Lumina.Text.ReadOnly.ReadOnlySeString? ScriptRow(string script, uint row)
-    {
-        try
-        {
-            return Svc.Data.GetExcelSheet<ScriptText>(name: script).GetRowOrDefault(row)?.Value;
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Warning(ex, "[Reliquary] Could not read {Script}.", script);
-            return null;
-        }
-    }
 }
