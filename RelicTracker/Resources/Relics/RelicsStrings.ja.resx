@@ -663,4 +663,7 @@
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>{1}に{0}を装着</value>
   </data>
+  <data name="RunnerOldRelicStored" xml:space="preserve">
+    <value>強化するには所持品かアーマリーチェストに入っている必要があります。愛蔵品キャビネットなどの保管場所から取り出してください：{0}</value>
+  </data>
 </root>

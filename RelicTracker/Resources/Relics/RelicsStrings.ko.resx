@@ -663,4 +663,7 @@
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>{1}에 {0} 장착</value>
   </data>
+  <data name="RunnerOldRelicStored" xml:space="preserve">
+    <value>강화하려면 소지품이나 병기고에 있어야 합니다. 애장품 보관함 등 보관한 곳에서 꺼내세요: {0}</value>
+  </data>
 </root>

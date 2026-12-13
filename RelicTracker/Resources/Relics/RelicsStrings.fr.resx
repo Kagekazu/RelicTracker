@@ -663,4 +663,7 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>Sertir {0} sur {1}</value>
   </data>
+  <data name="RunnerOldRelicStored" xml:space="preserve">
+    <value>L'amélioration demande ceci dans votre inventaire ou votre arsenal. Sortez-le du bahut personnel ou de l'endroit où il est rangé : {0}</value>
+  </data>
 </root>

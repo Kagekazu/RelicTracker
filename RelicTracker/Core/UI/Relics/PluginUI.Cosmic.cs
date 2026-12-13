@@ -30,6 +30,11 @@ public sealed partial class PluginUI
             return (actions, manual);
         }
 
+        if (!PlanOldRelic(line, slot, tier, 0, null, actions, manual))
+        {
+            return (actions, manual);
+        }
+
         var job = line.JobList[slot];
         bool StepDone() => StepDoneNow(line, slot, tier);
 

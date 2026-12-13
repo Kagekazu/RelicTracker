@@ -370,15 +370,19 @@ public sealed partial class PluginUI
             manual.Add(melding);
         }
 
+        var trade = catalog.TradeFor(line.CollectType, stepName);
+        // Phantom: a stage's one-time quest gives its first weapon; later jobs trade at the NPC.
+        var byQuest = quests is not null && (trade is null || quests.OneTime.Any(id => !IsQuestDone(id + 65536u)));
+        List<StepAction> fetchOld = [];
+        var oldRelicStored = withTurnIn && !PlanOldRelic(line, slot, line.Steps.IndexOf(stepName), byQuest ? UpgradeQuest(quests!) : 0, byQuest ? null : trade, fetchOld, manual);
+
         // Materials no plugin can get (Bozja drops) would make the turn-in stop halfway.
         var materialsMissing = manual.Count > 0;
         TurnInPlan ending = new();
         var (unlock, handIns, turnIn) = (ending.Unlock, ending.HandIns, ending.TurnIn);
-        var trade = catalog.TradeFor(line.CollectType, stepName);
-        // Phantom: a stage's one-time quest gives its first weapon; later jobs trade at the NPC.
-        if (quests is not null && (trade is null || quests.OneTime.Any(id => !IsQuestDone(id + 65536u))))
+        if (byQuest)
         {
-            PlanUpgradeQuests(line, stepName, slot, quests, materialQuests, unlock, handIns, turnIn, manual);
+            PlanUpgradeQuests(line, stepName, slot, quests!, materialQuests, unlock, handIns, turnIn, manual);
             materialsMissing |= PlanExchange(line, stepName, slot, gathers, turnIn, manual);
         }
         else if (trade is not null && slot < trade.Slots.Count && (quests is null || PlanPrerequisites(quests, [], materialQuests, unlock, handIns, manual)))
@@ -393,14 +397,29 @@ public sealed partial class PluginUI
 
         if (farms.Count > 0 && farmStep?.EquipPrevious == true && line.Steps.IndexOf(stepName) is var tier and > 0)
         {
-            farms.Insert(0, EquipRelicAction(line.RelicId(slot, tier - 1)));
+            if (oldRelicStored)
+            {
+                farms.Clear();
+            }
+            else
+            {
+                farms.Insert(0, EquipRelicAction(line.RelicId(slot, tier - 1)));
+            }
         }
 
         if (gathers.Count + fish.Count > 0 && slot < line.JobList.Count && line.JobList[slot] is "MIN" or "BTN" or "FSH"
             && ToolLines.TryGetValue(line.CollectType, out var toolLine) && toolLine.EquipToGatherFrom is { } from
             && line.Steps.IndexOf(stepName) is var toolTier and > 0 && toolTier >= line.Steps.IndexOf(from))
         {
-            (gathers.Count > 0 ? gathers : fish).Insert(0, EquipRelicAction(line.RelicId(slot, toolTier - 1)));
+            if (oldRelicStored)
+            {
+                gathers.Clear();
+                fish.Clear();
+            }
+            else
+            {
+                (gathers.Count > 0 ? gathers : fish).Insert(0, EquipRelicAction(line.RelicId(slot, toolTier - 1)));
+            }
         }
 
         // Gathering and crafting change the job the player started on.
@@ -411,15 +430,18 @@ public sealed partial class PluginUI
             jobBack.Add(SwitchJobAction(line.JobList[slot], set));
         }
 
-        return ([.. unlock, .. buys, .. gathers, .. fish, .. farms, .. restock, .. crafts, .. jobBack, .. handIns, .. turnIn], manual);
+        return ([.. fetchOld, .. unlock, .. buys, .. gathers, .. fish, .. farms, .. restock, .. crafts, .. jobBack, .. handIns, .. turnIn], manual);
     }
+
+    private uint UpgradeQuest(StepQuests quests) =>
+        quests.OneTime.FirstOrDefault(id => !IsQuestDone(id + 65536u)) is var oneTime and not 0 ? oneTime : quests.Repeatable.FirstOrDefault();
 
     // Earlier quests come first; the one-time quest makes the first weapon of a step, later jobs use the repeatable ones, in order.
     private void PlanUpgradeQuests(
         RelicLine line, string stepName, int slot, StepQuests quests, IReadOnlySet<uint> materialQuests,
         List<StepAction> unlock, List<StepAction> handIns, List<StepAction> turnIn, List<string> manual)
     {
-        var upgrade = quests.OneTime.FirstOrDefault(id => !IsQuestDone(id + 65536u)) is var oneTime and not 0 ? oneTime : quests.Repeatable.FirstOrDefault();
+        var upgrade = UpgradeQuest(quests);
         if (upgrade == 0)
         {
             ToolLines.TryGetValue(line.CollectType, out var toolLine);

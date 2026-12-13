@@ -660,4 +660,7 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>{0} in {1} einsetzen</value>
   </data>
+  <data name="RunnerOldRelicStored" xml:space="preserve">
+    <value>Für die Aufwertung muss das in deinem Inventar oder Arsenal sein. Hol es aus dem Kostbarkeitenkabinett oder von dort, wo du es lagerst: {0}</value>
+  </data>
 </root>

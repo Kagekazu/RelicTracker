@@ -58,6 +58,44 @@ public sealed partial class PluginUI
         return plan;
     }
 
+    // An accepted quest may have taken the old relic already; then only a copy seen in storage counts.
+    private static bool PlanOldRelic(RelicLine line, int slot, int tier, uint quest, StepTrade? trade, List<StepAction> fetch, List<string> manual)
+    {
+        if (tier <= 0 || line.RelicId(slot, tier - 1) is not (var old and not 0))
+        {
+            return true;
+        }
+
+        var excel = Svc.Data.Excel;
+        uint[] taken = [old, .. OldRelic.Taken(excel, old, trade is not null && slot < trade.Slots.Count ? trade.Slots[slot].Shop : 0, quest)];
+        var mustHave = trade is not null || (quest != 0 && taken.Length > 1 && !IsQuestAccepted(quest + 65536u));
+        static bool OnCharacter(uint id) => GetOnCharacterItemCount(id) > 0;
+        static bool SeenInStorage(uint id) => MogVaultIpc.GetOwnedCount(id) > 0;
+        uint[] stored =
+        [
+            .. OldRelic.Missing(taken, mustHave, OnCharacter, SeenInStorage),
+            .. OldRelic.Missing([OldRelic.ZodiacShield(excel, old)], false, OnCharacter, SeenInStorage),
+        ];
+
+        uint[] atRetainers = stored.Length == 0 || !MappingTheRealmIpc.IsReady
+            ? []
+            : [.. MogVaultIpc.Locations(CharacterScope.CurrentContentId, stored).Where(IsTakeable).Select(entry => entry.ItemId).Distinct()];
+        if (atRetainers.Length > 0)
+        {
+            fetch.Add(RestockAction([.. atRetainers.Select(id => ItemDisplayNames.Resolve(id))],
+                () => [.. atRetainers.Where(id => !OnCharacter(id)).Select(id => new RetainerRequest(id, false, 1))]));
+        }
+
+        var elsewhere = stored.Except(atRetainers).Select(id => ItemDisplayNames.Resolve(id)).ToArray();
+        if (elsewhere.Length == 0)
+        {
+            return true;
+        }
+
+        manual.Insert(0, Loc.Format(RelicsStrings.RunnerOldRelicStored, string.Join(", ", elsewhere)));
+        return false;
+    }
+
     private static StepAction RestockAction(IReadOnlyList<string> names, Func<List<RetainerRequest>> plan)
     {
         RetainerRestock? run = null;

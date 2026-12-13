@@ -659,4 +659,7 @@
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>將 {0} 鑲嵌到 {1}</value>
   </data>
+  <data name="RunnerOldRelicStored" xml:space="preserve">
+    <value>升級時它必須在你的背包或兵裝庫中。請先從收藏櫃或其他存放處取出：{0}</value>
+  </data>
 </root>

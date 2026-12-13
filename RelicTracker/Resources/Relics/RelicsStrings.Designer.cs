@@ -795,6 +795,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerOldRelicStored {
+            get {
+                return ResourceManager.GetString("RunnerOldRelicStored", resourceCulture);
+            }
+        }
+
         internal static string RunnerOpenRelic {
             get {
                 return ResourceManager.GetString("RunnerOpenRelic", resourceCulture);

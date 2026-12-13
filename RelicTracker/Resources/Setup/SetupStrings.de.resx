@@ -22,7 +22,7 @@
     <value>Stelle die Sprache von Dalamud auf {0} (oder auf „Automatisch“), damit diese Zeichen angezeigt werden.</value>
   </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
-    <value>Zählt deine Relikte und Materialien in Taschen, bei Gehilfen, in der Kommode und im Arsenal.</value>
+    <value>Zählt deine Relikte und Materialien in Taschen, bei Gehilfen, in der Kommode und im Kostbarkeitenkabinett.</value>
   </data>
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>Warte, bis {0} vollständig geladen ist, oder aktualisiere es in /xlplugins.</value>
