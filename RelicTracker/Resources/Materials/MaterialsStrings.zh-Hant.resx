@@ -99,7 +99,7 @@
     <value>無法比對此物品的物品欄數量。</value>
   </data>
   <data name="CoveredByQuestRewards" xml:space="preserve">
-    <value>已由任務獎勵抵扣 {0:N0}</value>
+    <value>已抵扣 {0:N0}</value>
   </data>
   <data name="NeededForSteps" xml:space="preserve">
     <value>用於{0}</value>

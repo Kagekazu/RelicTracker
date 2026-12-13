@@ -131,4 +131,7 @@
   <data name="HelpersToSetUp" xml:space="preserve">
     <value>補助プラグイン（{0}件 要設定）</value>
   </data>
+  <data name="OldPluginStillOn" xml:space="preserve">
+    <value>旧プラグイン「RelicTracker」がまだ有効です。プラグインインストーラーで無効にしてください。Reliquaryが後継で、進行状況はすでに引き継いでいます。</value>
+  </data>
 </root>

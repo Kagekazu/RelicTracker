@@ -57,7 +57,10 @@ STEP_UNLOCKS = {
 # Quests whose PreviousQuest columns don't list what they need: His Dark Materia follows Wherefore Art Thou, Zodiac.
 EXTRA_PREVIOUS = {361: [356]}
 # Repeatable quests run for an item the step's quest takes; the item comes from the quest's Reward column.
-ITEM_QUESTS = {("A Relic Reborn", "Zodiac"): [357, 358, 359, 360]}
+ITEM_QUESTS = {("A Relic Reborn", "Zodiac"): [357, 358, 359, 360],
+               ("Anima Weapons", "Complete"): [2397]}  # Some Assembly Required, for the Newborn Soulstone
+# The step's own quest must first reach this sequence (2396 asks for the soulstone at 4, from its script and path).
+ITEM_QUEST_SEQUENCES = {2397: 4}
 # Steps finished at an NPC's exchange shop rather than through a quest.
 TRADE_NPCS = {
     ("Lucis Tools", "Supra"): 1006972,  # Talan
@@ -100,6 +103,8 @@ TALK_STEPS = {
     ("Eureka Weapons", "Eureka"): (1027119, [(721455, "A1_000_001", None)]),
     ("Eureka Weapons", "Physeos"): (1027119, [(721455, "A1_000_002", None)]),
 }
+# The Paladin's shield is a row of its own in this shop; it is only traded while the old one is held.
+SHIELD_TRADES = {("A Relic Reborn", "Zenith"): (6266, 2306)}
 # Shops opened from an NPC's talk script rather than listed in ENpcData: the Anemos Gerolt's script registers the
 # job shops 1769820-1769834 as nested handlers; its "(<job>)" entry opens the current job's shop.
 EUREKA_GEROLT = 1025047
@@ -112,7 +117,7 @@ NPC_TERRITORY_OVERRIDES = {1032900: 418, 2002555: 154}
 EOBJ_FIRST_ID = 2000000
 # These quests give the weapon from their script, so it isn't in their Reward or ScriptArg columns.
 STEP_QUEST_OVERRIDES = {
-    ("Anima Weapons", "Complete"): {2396, 2397},  # Born Again Anima, then Some Assembly Required
+    ("Anima Weapons", "Complete"): {2396},  # Born Again Anima
     ("Anima Weapons", "Lux"): {2404},  # Best Friends Forever
     ("A Relic Reborn", "Zodiac"): {361},  # His Dark Materia: the first Zodiac weapon; later ones are recreated at Jalzahn
     # Splendorous upgrades take and give tools through QuestClassJobReward, not the Quest sheet's item columns.
@@ -243,9 +248,8 @@ def build():
             if not making:
                 raise SystemExit(f"{line['collectType']} / {name} matched no upgrade quest")
             chain = sorted(quest for quest in making if repeatable[quest])
-            for earlier, later in zip(chain, chain[1:]):
-                if earlier not in links[later][0]:
-                    raise SystemExit(f"{line['collectType']} / {name}: quest {later} doesn't follow {earlier}")
+            if len(chain) > 1:
+                raise SystemExit(f"{line['collectType']} / {name}: more than one repeatable quest {chain}")
             order, gates = prerequisites(making, links, msq_genres)
             if (line["collectType"], name) in PER_JOB_STEPS:
                 slots = []
@@ -264,11 +268,12 @@ def build():
                 if len(given) != 1 or not repeatable[quest]:
                     raise SystemExit(f"{line['collectType']} / {name}: item quest {quest} must be repeatable with one reward")
                 item_quests.append({"quest": quest, "item": given[0]})
+                if sequence := ITEM_QUEST_SEQUENCES.get(quest):
+                    item_quests[-1]["fromSequence"] = sequence
             steps[name] = {
                 "itemQuests": item_quests,
                 "oneTime": sorted(quest for quest in making if not repeatable[quest]),
-                # Sorted by ID is the order they're done in (a later quest needs the earlier one).
-                "repeatable": sorted(quest for quest in making if repeatable[quest]),
+                "repeatable": chain,
                 "prerequisites": order,
                 "mainScenario": gates,
             }
@@ -758,6 +763,11 @@ def build_trades():
             # A previous-stage relic is handed in, never bought again.
             before = [{"shop": shop, "item": cost} for cost in costs
                       if cost not in line["relicIds"] and any(other == shop for other, _ in offers.get(cost, []))]
+            if line["jobList"][slot] == "PLD" and (shield := SHIELD_TRADES.get((collect_type, step))):
+                given, taken = shield
+                if not any(other == shop and taken in cost for other, cost in offers.get(given, [])):
+                    raise SystemExit(f"{collect_type} / {step}: shop {shop} doesn't trade {taken} for {given}")
+                before.append({"shop": shop, "item": given, "cost": taken})
             slots.append({"shop": shop, "item": item, "before": before})
         entry = {"npc": npc, "territory": territory, "slots": slots, "jobBound": (collect_type, step) in JOB_BOUND_STEPS}
         if npc in SCRIPT_SHOPS:

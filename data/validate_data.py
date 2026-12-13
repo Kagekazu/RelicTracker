@@ -381,8 +381,8 @@ def main() -> int:
         craft_of = (row.get("craftOf") or "").strip()
         if craft_of and role != "covers" and (expansion, step.casefold(), craft_of.casefold()) not in products:
             fail(errors, f"{expansion}[{index}] craftOf {craft_of!r} is not a material in step {step!r}")
-        if bool(row.get("oneTime")) != bool(row.get("unlockQuest")):
-            fail(errors, f"{expansion}[{index}] needs both oneTime and unlockQuest, or neither")
+        if row.get("oneTime") and not row.get("unlockQuest"):
+            fail(errors, f"{expansion}[{index}] is oneTime but names no unlockQuest")
 
         material_ids = row.get("materialIds") or []
         if not isinstance(material_ids, list) or not material_ids:

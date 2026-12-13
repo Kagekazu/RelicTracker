@@ -102,7 +102,7 @@
     <value>需要 {0:N0} · 无法获取库存数量</value>
   </data>
   <data name="CoveredByQuestRewards" xml:space="preserve">
-    <value>任务奖励可满足 {0:N0}</value>
+    <value>已满足 {0:N0}</value>
   </data>
   <data name="NoArmorSetsAvailable" xml:space="preserve">
     <value>暂无可用的防具套装。</value>
@@ -417,7 +417,7 @@
     <value>装备 {0}</value>
   </data>
   <data name="RunnerRelicMissing" xml:space="preserve">
-    <value>{0} 不在你的兵装库中，因此无法装备用于刷取。</value>
+    <value>无法装备 {0}。它必须在你的兵装库或背包中。</value>
   </data>
   <data name="FarmStoppedYouDied" xml:space="preserve">
     <value>你已阵亡，刷取已停止。</value>
@@ -689,5 +689,14 @@
   </data>
   <data name="MapCofferStayedShut" xml:space="preserve">
     <value>宝箱没有给出奖励。请自行打开，然后重试。</value>
+  </data>
+  <data name="RunnerPlanFailed" xml:space="preserve">
+    <value>规划此阶段时出错。详情见 /xllog。</value>
+  </data>
+  <data name="ZodiacFillScroll" xml:space="preserve">
+    <value>获取并填满{0}：已注入魔晶石 {1:N0} / {2:N0}</value>
+  </data>
+  <data name="RunnerMeldMateria" xml:space="preserve">
+    <value>将 {0} 镶嵌到 {1}</value>
   </data>
 </root>

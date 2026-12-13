@@ -26,6 +26,7 @@ public interface IMapWorld
     bool IsCofferQuestion(string question);
     void AnswerYes();
     string? StartFighting();
+    void KeepFighting();
     void TargetGuardian();
     void StopFighting();
 }
@@ -41,6 +42,8 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
     private const long RetryMs = 4_000;
     private const long CalmMs = 2_000;
     private const long LeaveMs = 30_000;
+    private const long FightCheckMs = 1_000;
+    private const long MapGoneMs = 5_000;
 
     private enum Phase { Decipher, Travel, Dig, Coffer, Leave, Done }
 
@@ -49,6 +52,8 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
     private long lastAction = long.MinValue;
     private long? fightStarted;
     private long? calmSince;
+    private long? mapGoneSince;
+    private long lastFightCheck;
     private uint rewardBefore;
     private bool travelStarted;
 
@@ -95,9 +100,14 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
                 {
                     Next(Phase.Travel);
                 }
-                else if (!world.MapHeld || now - phaseStarted > StepTimeoutMs)
+                else if (now - phaseStarted > StepTimeoutMs || now - mapGoneSince > MapGoneMs)
                 {
                     Fail(MapFailure.Decipher, null);
+                }
+                else if (!world.MapHeld)
+                {
+                    // The map leaves the bags a moment before the hunt counts as active.
+                    mapGoneSince ??= now;
                 }
                 else if (!world.InHunt && OnFoot() && Due(now))
                 {
@@ -205,6 +215,12 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
             {
                 Fail(MapFailure.FightTooLong, null);
                 return true;
+            }
+
+            if (now - lastFightCheck >= FightCheckMs)
+            {
+                lastFightCheck = now;
+                world.KeepFighting();
             }
 
             world.TargetGuardian();

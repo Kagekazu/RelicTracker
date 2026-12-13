@@ -8,6 +8,7 @@ public interface IOccultWorld
     bool QuestRunning { get; }
     void StopQuest();
     bool Queued { get; }
+    void LeaveQueue();
     bool PopShown { get; }
     void Commence();
     bool FarmReady { get; }
@@ -257,6 +258,11 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
         if (farmStartedAt != long.MinValue)
         {
             world.StopFarm();
+        }
+
+        if (phase is Phase.Enter or Phase.Queue && world.Territory != horn && world.Queued && commencedAt == long.MinValue)
+        {
+            world.LeaveQueue();
         }
 
         phase = Phase.Done;

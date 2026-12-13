@@ -12,6 +12,7 @@ internal static class QuestionableIpc
     [EzIPC] private static Func<string, bool> StartSingleQuest { get; set; } = null!;
     [EzIPC] private static Func<string, bool> IsReadyToAcceptQuest { get; set; } = null!;
     [EzIPC] private static Func<string, bool> IsQuestAccepted { get; set; } = null!;
+    [EzIPC] private static Func<string, bool> CanRedoQuest { get; set; } = null!;
     [EzIPC] private static Func<string, bool> HasQuestPath { get; set; } = null!;
     [EzIPC] private static Func<string, bool> Stop { get; set; } = null!;
     [EzIPC] private static Func<string?> GetStopReason { get; set; } = null!;
@@ -28,7 +29,7 @@ internal static class QuestionableIpc
 
     public static bool HasPath(uint questId) => HasQuestPath(questId.ToString());
 
-    public static bool CanStart(uint questId) => IsQuestAccepted(questId.ToString()) || IsReadyToAcceptQuest(questId.ToString());
+    public static bool CanStart(uint questId) => IsQuestAccepted(questId.ToString()) || IsReadyToAcceptQuest(questId.ToString()) || CanRedoQuest(questId.ToString());
 
     public static bool TryStart(uint questId, out string? error)
     {

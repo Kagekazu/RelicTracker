@@ -13,6 +13,7 @@ public class MapHuntTests
         public int Deciphers, Digs, Opens, Yeses, Fights, FightStops, FightFrames;
         public bool GuardiansBeaten, GuardiansNeverDie;
         public string Question = "Open the coffer?";
+        public bool SlowToActivate;
 
         public uint Reward { get; set; }
         public bool MapHeld { get; set; } = true;
@@ -34,7 +35,7 @@ public class MapHuntTests
         public void Decipher()
         {
             Deciphers++;
-            (MapHeld, MapActive) = (false, true);
+            (MapHeld, MapActive) = (false, !SlowToActivate);
         }
 
         public void Dig()
@@ -83,6 +84,9 @@ public class MapHuntTests
             Fights++;
             return null;
         }
+
+        public int Keeps;
+        public void KeepFighting() => Keeps++;
 
         public void TargetGuardian()
         {
@@ -139,6 +143,27 @@ public class MapHuntTests
         var hunt = Run(world, 60_000);
         Assert.Equal(MapFailure.None, hunt.Failure);
         Assert.Equal((5u, 0, 0, 1), (world.Reward, world.Deciphers, world.Digs, world.Opens));
+    }
+
+    [Fact]
+    public void AMapThatTakesAMomentToActivateIsNotAFailure()
+    {
+        var world = new FakeWorld { SlowToActivate = true };
+        var hunt = new MapHunt(world, () => now);
+        hunt.Start();
+        for (var i = 0; i < 20; i++)
+        {
+            now += 100;
+            hunt.Update();
+        }
+
+        Assert.False(hunt.Finished);
+        world.MapActive = true;
+        now += 100;
+        hunt.Update();
+        Assert.False(hunt.Finished);
+
+        Assert.Equal(MapFailure.Decipher, Run(new FakeWorld { MapHeld = false }, 10_000).Failure);
     }
 
     [Fact]

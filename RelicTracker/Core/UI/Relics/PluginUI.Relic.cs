@@ -206,207 +206,101 @@ public sealed partial class PluginUI
     {
         if (!data.Expansions.TryGetValue(line.Expansion, out var sheet))
         {
-            yield break;
+            return [];
         }
 
-        // On tool lines the material flag columns line up with the relic job slots, so a Fisher
-        // only sees fishing parts and crafters don't see them. Weapon-line rows apply to every job
-        // unless they're job-specific (see ShoppingListBuilder.IsJobSpecific).
-        var filterBySlot = ExpansionNames.IsTools(line.Expansion);
-
-        var hasFisherSection = filterBySlot && ShoppingListBuilder.ToolStepHasFisherSection(sheet, stepName);
+        var isTools = ExpansionNames.IsTools(line.Expansion);
         var oneTimeUnlocked = IsStepUnlockedOnAnyJob(line, stepName);
-        HashSet<string> seen = new(StringComparer.OrdinalIgnoreCase);
         Func<uint, uint> ownedLookup = ShoppingListBuilder.HqAware(sheet, CreateOwnedLookup());
         var questIndex = ShoppingListBuilder.BuildQuestRewardIndex(sheet);
+        return StepMaterials.Build(sheet, stepName, isTools, slotIndex, row => row.OneTime && (oneTimeUnlocked || IsQuestDone(row.UnlockQuest)), Count)
+            .Select(item => new StepItem(
+                ItemDisplayNames.Label(item.Row.MaterialIds, item.Name) + (item.Row.Hq ? ShoppingListBuilder.HqMark : string.Empty),
+                data.MaterialSources.TryGetValue(item.Name, out var source) ? DataText.Get("material_sources", source, item.Name) : item.Row.ObtainLabel,
+                item.Count.Need,
+                item.Count.Inventory,
+                item.Count.Credit,
+                item.Row.MaterialIds.Count > 0,
+                item.Depth,
+                item.IsCraftProduct,
+                item.IsPrecraft,
+                item.IsScrip,
+                item.Row.Obtain,
+                item.Row.ObtainVia,
+                item.Row.MaterialIds.FirstOrDefault(id => id != 0),
+                item.Row.OneTime,
+                item.Row.UnlockQuest,
+                item.Row.Hq,
+                item.Row.MaterialIds));
 
-        List<ExpansionMaterialRow> matched = [];
-        foreach (var row in sheet.Materials)
+        MaterialCount Count(ExpansionMaterialRow row, uint need)
         {
-            if (string.IsNullOrWhiteSpace(row.Step)
-                || !string.Equals(row.Step.Trim(), stepName, StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-
-            if (ShoppingListBuilder.IsQuestRewardRow(row))
-            {
-                continue;
-            }
-
-            if (filterBySlot
-                    ? !ShoppingListBuilder.ToolMaterialAppliesToSlot(row.Jobs, slotIndex, hasFisherSection)
-                    : ShoppingListBuilder.IsJobSpecific(row.Jobs) && !(slotIndex < row.Jobs.Count && row.Jobs[slotIndex] == true))
-            {
-                continue;
-            }
-
-            var name = row.Material?.Trim();
-            if (string.IsNullOrWhiteSpace(name) || !seen.Add(name))
-            {
-                continue;
-            }
-
-            if (row.PerUnitCount == 0 || (row.OneTime && (oneTimeUnlocked || IsQuestDone(row.UnlockQuest))))
-            {
-                continue;
-            }
-
-            matched.Add(row);
-        }
-
-        foreach (var row in matched)
-        {
-            if (!string.Equals(row.Role, "craft", StringComparison.OrdinalIgnoreCase))
-            {
-                continue;
-            }
-
-            var product = row.Material?.Trim();
-            if (string.IsNullOrWhiteSpace(product))
-            {
-                continue;
-            }
-
-            var productItem = ToStepItem(row, product, 0, true);
-            yield return productItem;
-            // Once the turn-in item is crafted, its ingredients and precrafts are no longer needed.
-            if (Covered(productItem))
-            {
-                continue;
-            }
-
-            foreach (var ingredient in matched)
-            {
-                if (!string.Equals(ingredient.CraftOf, product, StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(ingredient.Role, "precraft", StringComparison.OrdinalIgnoreCase))
-                {
-                    continue;
-                }
-
-                var ingredientName = ingredient.Material?.Trim();
-                if (string.IsNullOrWhiteSpace(ingredientName))
-                {
-                    continue;
-                }
-
-                var isScrip = string.Equals(ingredient.Role, "scrip", StringComparison.OrdinalIgnoreCase)
-                              || ingredientName.StartsWith("Select ", StringComparison.OrdinalIgnoreCase)
-                              || ingredientName.StartsWith("Oddly Specific ", StringComparison.OrdinalIgnoreCase)
-                              || ingredientName.StartsWith("Oddly Delicate ", StringComparison.OrdinalIgnoreCase);
-                yield return ToStepItem(ingredient, ingredientName, 1, isScrip: isScrip);
-            }
-
-            foreach (var precraft in matched)
-            {
-                if (!string.Equals(precraft.CraftOf, product, StringComparison.OrdinalIgnoreCase)
-                    || !string.Equals(precraft.Role, "precraft", StringComparison.OrdinalIgnoreCase))
-                {
-                    continue;
-                }
-
-                var precraftName = precraft.Material?.Trim();
-                if (string.IsNullOrWhiteSpace(precraftName))
-                {
-                    continue;
-                }
-
-                var precraftItem = ToStepItem(precraft, precraftName, 1, isPrecraft: true);
-                yield return precraftItem;
-                if (Covered(precraftItem))
-                {
-                    continue;
-                }
-
-                foreach (var raw in matched)
-                {
-                    if (!string.Equals(raw.CraftOf, precraftName, StringComparison.OrdinalIgnoreCase))
-                    {
-                        continue;
-                    }
-
-                    var rawName = raw.Material?.Trim();
-                    if (string.IsNullOrWhiteSpace(rawName))
-                    {
-                        continue;
-                    }
-
-                    yield return ToStepItem(raw, rawName, 2);
-                }
-            }
-        }
-
-        foreach (var row in matched)
-        {
-            if (string.Equals(row.Role, "craft", StringComparison.OrdinalIgnoreCase)
-                || !string.IsNullOrWhiteSpace(row.CraftOf))
-            {
-                continue;
-            }
-
-            var name = row.Material?.Trim();
-            if (string.IsNullOrWhiteSpace(name))
-            {
-                continue;
-            }
-
-            yield return ToStepItem(row, name);
-        }
-
-        static bool Covered(StepItem item) => item.Resolved && item.OwnedInventory + item.OwnedQuestCredit >= item.Need;
-
-        StepItem ToStepItem(
-            ExpansionMaterialRow row,
-            string name,
-            int depth = 0,
-            bool isCraftProduct = false,
-            bool isPrecraft = false,
-            bool isScrip = false)
-        {
-            var need = row.PerUnitCount;
-            var itemIds = row.MaterialIds;
-            var resolved = itemIds.Count > 0;
-            var ownedInventory = ShoppingListBuilder.OwnedTowardNeed(itemIds, need, ownedLookup);
-            var ownedQuestCredit = ShoppingListBuilder.QuestCreditFor(
-                stepName,
-                name,
-                weaponsCap: 1,
-                questIndex,
-                ownedLookup,
-                filterBySlot ? slotIndex : -1);
+            var ids = row.MaterialIds;
             // Collectables traded for components: only ones good enough count, and components already held cover some.
-            if (ExchangeSourceFor(line, stepName, slotIndex, itemIds) is var (component, source))
+            if (ExchangeSourceFor(line, stepName, slotIndex, ids) is var (component, source))
             {
                 need = (uint)((component.Need + source.PerCollectable - 1) / source.PerCollectable);
-                ownedInventory = Math.Min(need, CollectableCount(source.Collectable, source.MinCollectability));
-                ownedQuestCredit = GetOnCharacterItemCount(component.Item) / (uint)source.PerCollectable;
+                return new(need, Math.Min(need, CollectableCount(source.Collectable, source.MinCollectability)), GetOnCharacterItemCount(component.Item) / (uint)source.PerCollectable);
             }
-            else if (ItemExchangeFor(line, stepName, slotIndex, itemIds) is { } trade)
+
+            if (ItemExchangeFor(line, stepName, slotIndex, ids) is { } trade)
             {
                 need = (uint)((trade.Need + trade.ReceiveCount - 1) / trade.ReceiveCount * trade.CostCount);
-                ownedQuestCredit = Math.Min(need, GetOnCharacterItemCount(trade.Item) / (uint)trade.ReceiveCount * (uint)trade.CostCount);
+                return new(need, ShoppingListBuilder.OwnedTowardNeed(ids, need, ownedLookup),
+                    Math.Min(need, GetOnCharacterItemCount(trade.Item) / (uint)trade.ReceiveCount * (uint)trade.CostCount));
             }
-            var displayName = ItemDisplayNames.Label(itemIds, name) + (row.Hq ? ShoppingListBuilder.HqMark : string.Empty);
-            var where = data.MaterialSources.TryGetValue(name, out var src) ? DataText.Get("material_sources", src, name) : row.ObtainLabel;
-            return new(
-                displayName,
-                where,
-                need,
-                ownedInventory,
-                ownedQuestCredit,
-                resolved,
-                depth,
-                isCraftProduct,
-                isPrecraft,
-                isScrip,
-                row.Obtain,
-                row.ObtainVia,
-                itemIds.FirstOrDefault(id => id != 0),
-                row.OneTime,
-                row.UnlockQuest,
-                row.Hq,
-                itemIds);
+
+            return new(need, ShoppingListBuilder.OwnedTowardNeed(ids, need, ownedLookup),
+                ShoppingListBuilder.QuestCreditFor(stepName, row.Material!.Trim(), 1, questIndex, ownedLookup, isTools ? slotIndex : -1)
+                + UsedToward(line, stepName, slotIndex, row, need));
         }
+    }
+
+    private const uint ZodiacWeaponTakenAt = 4;
+    private const uint SuperiorEnchantedInk = 7885;
+    private const uint Pneumite = 16933;
+
+    private static uint[] NovusOf(RelicLine line, int slot) =>
+        line.RelicId(slot, line.Steps.IndexOf("Novus")) is var novus && slot < line.JobList.Count && line.JobList[slot] == "PLD" ? [novus, HolyShieldNovus] : [novus];
+
+    // Materials a job has used up already (melded, infused or handed in), which no bag shows any more.
+    private uint UsedToward(RelicLine line, string stepName, int slot, ExpansionMaterialRow row, uint need)
+    {
+        var item = row.MaterialIds.FirstOrDefault();
+        switch (line.CollectType, stepName)
+        {
+            case ("A Relic Reborn", "Relic") when row.ObtainVia != "Tomestones":
+                return QuestSequence(ZodiacQuest(line, slot)) >= ZodiacWeaponTakenAt ? need
+                    : row.Obtain != "craft" && ZodiacBaseWeapon(slot) is var weapon ? (uint)ZodiacProgress.Melded(weapon, item) : 0;
+            case ("A Relic Reborn", "Novus"):
+                var scroll = ZodiacProgress.Scroll(NovusOf(line, slot));
+                return item == Alexandrite ? (uint)scroll.Infused : item == SuperiorEnchantedInk && scroll.Held ? need : 0;
+            case ("Anima Weapons", "Complete") when item == Pneumite
+                && catalog.QuestsFor(line.CollectType, stepName) is { ItemQuests: [{ } soulstone, ..], Repeatable: [var upgrade, ..] }:
+                return GetOnCharacterItemCount(soulstone.Item) > 0 || QuestSequence(upgrade) > soulstone.FromSequence ? need : 0;
+            default:
+                return 0;
+        }
+    }
+
+    private uint ZodiacQuest(RelicLine line, int slot) => catalog.QuestsFor(line.CollectType, "Relic")?.ForSlot(slot).OneTime.FirstOrDefault() ?? 0;
+
+    private uint ZodiacBaseWeapon(int slot) => data.Expansions["ARR"].Materials
+        .FirstOrDefault(row => row is { Step: "Relic", Obtain: "craft" } && slot < row.Jobs.Count && row.Jobs[slot] == true)?.MaterialIds.FirstOrDefault() ?? 0;
+
+    // Gerolt only takes the weapon with both materia melded.
+    private string? ZodiacMelding(RelicLine line, string stepName, int slot)
+    {
+        if (line.CollectType != "A Relic Reborn" || stepName != "Relic" || QuestSequence(ZodiacQuest(line, slot)) >= ZodiacWeaponTakenAt)
+        {
+            return null;
+        }
+
+        var weapon = ZodiacBaseWeapon(slot);
+        var materia = GetStepItems(line, stepName, slot).FirstOrDefault(item => item.Obtain != "craft" && item.ObtainVia != "Tomestones");
+        return materia.ItemId != 0 && ZodiacProgress.Melded(weapon, materia.ItemId) < materia.Need
+            ? Loc.Format(RelicsStrings.RunnerMeldMateria, $"{materia.Need:N0} × {materia.Name}", ItemDisplayNames.Resolve(weapon, string.Empty))
+            : null;
     }
 
     private void DrawStepQuestRewards(string configKey, IReadOnlyList<ShoppingQuestRewardRow> rewards)

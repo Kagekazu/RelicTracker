@@ -534,14 +534,13 @@ public sealed partial class PluginUI
             .Select(line => Sentence(line[6..]));
 
     private (ArmorCostRow Cost, string Currency, uint Inventory, uint Credit, uint Remaining)[] ArmorTierCosts(
-        ArmorLine armor, ArmorSet set, ArmorTier tier, IEnumerable<ArmorCostRow> costs, Func<uint, uint> ownedLookup, RelicOwnership ownership) =>
+        ArmorLine armor, ArmorSet set, ArmorTier tier, IEnumerable<ArmorCostRow> costs, Func<uint, uint> ownedLookup, RelicOwnership ownership, Dictionary<uint, uint> bags) =>
     [
         .. costs.Where(cost => cost.CollectType == tier.CollectType).Select(cost =>
         {
-            uint inventory = ownedLookup(cost.CurrencyId);
             uint credit = ArmorCostCalculator.ArmorPieceCredit(armor, set, tier, cost, ownedLookup, ownership);
-            uint owned = inventory + credit;
-            return (cost, ItemDisplayNames.Resolve(cost.CurrencyId, cost.Currency), inventory, credit, cost.AllTotal > owned ? cost.AllTotal - owned : 0u);
+            var (inventory, remaining) = ArmorCostCalculator.TakeFromBags(cost.CurrencyId, cost.AllTotal - Math.Min(credit, cost.AllTotal), bags, ownedLookup);
+            return (cost, ItemDisplayNames.Resolve(cost.CurrencyId, cost.Currency), inventory, credit, remaining);
         }),
     ];
 
@@ -550,8 +549,9 @@ public sealed partial class PluginUI
         RefreshShoppingCache();
         if (!cachedArmorShort.TryGetValue(armor.LineName, out var count))
         {
+            Dictionary<uint, uint> bags = [];
             cachedArmorShort[armor.LineName] = count = data.ArmorCosts.TryGetValue(armor.Expansion, out var costs)
-                ? armor.Sets.SelectMany(set => set.Tiers.SelectMany(tier => ArmorTierCosts(armor, set, tier, costs, ownedLookup, ownership))).Count(row => row.Remaining > 0)
+                ? armor.Sets.SelectMany(set => set.Tiers.SelectMany(tier => ArmorTierCosts(armor, set, tier, costs, ownedLookup, ownership, bags))).Count(row => row.Remaining > 0)
                 : 0;
         }
 
@@ -571,17 +571,19 @@ public sealed partial class PluginUI
         bool canShop = KnightshopperIpc.IsReady && armor.Expansion == "DT" && armor.LineName == "Phantom Armor";
 
         bool any = false;
+        Dictionary<uint, uint> bags = [];
         foreach (var set in armor.Sets)
         {
             bool drewSet = false;
             foreach (var tier in set.Tiers)
             {
                 string tierName = $"{set.Name} {tier.Label}";
-                var tierCosts = ArmorTierCosts(armor, set, tier, costs, ownedLookup, ownership)
-                    .Where(row => Matches(tierName, query) || Matches(row.Currency, query) || Matches(row.Cost.CollectType, query))
+                var allCosts = ArmorTierCosts(armor, set, tier, costs, ownedLookup, ownership, bags);
+                var tierCosts = allCosts
+                    .Where(row => Matches(tierName, query) || Matches(row.Currency, query) || Matches(row.Cost.Currency, query) || Matches(row.Cost.CollectType, query))
                     .ToArray();
                 var purchases = canShop && (Matches(tierName, query) || tierCosts.Length > 0)
-                    ? GetPhantomArmorPurchases(armor, set, tier, ownership, ownedLookup)
+                    ? GetPhantomArmorPurchases(armor, set, tier, ownership, ownedLookup, itemId => allCosts.FirstOrDefault(row => row.Cost.CurrencyId == itemId).Inventory)
                     : [];
                 var visibleCosts = tierCosts.Where(row =>
                     !config.HideCompleteMaterials || row.Remaining > 0).ToArray();
@@ -610,7 +612,7 @@ public sealed partial class PluginUI
                 ImGui.TextColored(RelicTheme.GoldBright, Loc.Format(MaterialsStrings.TierPieceCount, GameText.Name(tier.Label), have, tier.Pieces));
                 if (purchases.Count > 0)
                 {
-                    DrawRunButton(MaterialsStrings.BuyAll, $"{GameText.Name(armor.LineName)}: {tierName}",
+                    DrawRunButton(MaterialsStrings.BuyAll, $"{GameText.Name(armor.LineName)}: {GameText.Name(set.Name)} {GameText.Name(tier.Label)}",
                         () => [BuyAction(KnightshopperCurrency.OccultCrescent, purchases)]);
                     ImGui.SameLine();
                     DrawPhantomArmorShoppingButton(armor, set, tier, purchases);

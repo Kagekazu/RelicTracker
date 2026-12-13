@@ -11,7 +11,10 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI : Window
 {
-    private const string WindowId = "RelicTracker";
+    // Not the old plugin's "RelicTracker": with both loaded they would draw into one window.
+    private const string WindowId = "Reliquary";
+    private const string OldPlugin = "RelicTracker";
+    private const long OldPluginCheckMs = 5_000;
 
     private static readonly Vector4 HeaderColor = new(0.85f, 0.72f, 0.35f, 1f);
     private static readonly Vector4 MutedColor = new(0.65f, 0.65f, 0.65f, 1f);
@@ -34,6 +37,8 @@ public sealed partial class PluginUI : Window
     private Page page;
     private Page pageBeforeSetup;
     private Page? drawnTab;
+    private bool oldPluginLoaded;
+    private long oldPluginCheckedAt = -OldPluginCheckMs;
 
     public RunnerWindow RunnerWindow { get; }
 
@@ -85,6 +90,7 @@ public sealed partial class PluginUI : Window
     {
         FlushInventoryCountInvalidation();
         trackerTabVisible = false;
+        DrawOldPluginWarning();
         if (page != Page.Setup)
         {
             DrawTabs();
@@ -116,6 +122,21 @@ public sealed partial class PluginUI : Window
         DrawTitleBarVersion(
             TitleBarButtons.Count,
             AllowPinning || AllowClickthrough);
+    }
+
+    private void DrawOldPluginWarning()
+    {
+        var now = Environment.TickCount64;
+        if (now - oldPluginCheckedAt >= OldPluginCheckMs)
+        {
+            oldPluginCheckedAt = now;
+            oldPluginLoaded = Svc.PluginInterface.InstalledPlugins.Any(plugin => plugin.InternalName == OldPlugin && plugin.IsLoaded);
+        }
+
+        if (oldPluginLoaded)
+        {
+            DrawWrapped(WarningColor, SharedStrings.OldPluginStillOn);
+        }
     }
 
     // `page` is the source of truth; a page change from code (context menu, links) selects its tab.

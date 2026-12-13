@@ -19,6 +19,7 @@ public sealed unsafe class GameMapWorld(uint map, uint rank, Func<uint> reward, 
     private const uint DecipherAction = 1694;
     private const uint DigGeneralAction = 20;
     private const uint DismountGeneralAction = 23;
+    private const uint TreasureHuntContent = 0x8009;
     private const float SpotRadius = 5f;
     // Dig finds a coffer within 30 yalms (GeneralAction 20).
     private const float CofferSearch = 35f;
@@ -92,6 +93,8 @@ public sealed unsafe class GameMapWorld(uint map, uint rank, Func<uint> reward, 
 
     public string? StartFighting() => BossModIpc.TryActivateFatePreset(out var error) ? null : error;
 
+    public void KeepFighting() => BossModIpc.KeepFatePreset();
+
     public void TargetGuardian()
     {
         if (Svc.Targets.Target is not IBattleNpc { IsDead: false } && Guardian() is { } guardian)
@@ -105,7 +108,10 @@ public sealed unsafe class GameMapWorld(uint map, uint rank, Func<uint> reward, 
     // A stopped hunt leaves an opened coffer behind with the map already used up.
     public static bool CofferLeftBehind => ActiveRank == 0 && Bound && Svc.Objects.LocalPlayer is { } player && NearestCoffer(player.Position) is not null;
 
-    private static bool Bound => Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BoundByDuty56];
+    private static bool Bound => Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BoundByDuty56] || HuntEvent != 0;
+
+    // The game's own Decipher check looks at this event rather than a duty condition (IDA 0x140B06020).
+    private static uint HuntEvent => Svc.Objects.LocalPlayer is { } player && ((GameObject*)player.Address)->EventId is var id && (uint)id.ContentId == TreasureHuntContent ? id.Id : 0;
 
     private static IGameObject? NearestCoffer(Vector3 from) =>
         Svc.Objects.Where(obj => obj.ObjectKind == ObjectKind.Treasure && obj.IsTargetable && Vector3.Distance(obj.Position, from) <= CofferSearch)
@@ -116,7 +122,7 @@ public sealed unsafe class GameMapWorld(uint map, uint rank, Func<uint> reward, 
 
     private static IBattleNpc? Guardian() =>
         Svc.Objects.LocalPlayer is { } player
-            ? Svc.Objects.OfType<IBattleNpc>().FirstOrDefault(npc => npc.OwnerId == player.EntityId && npc.IsTargetable && !npc.IsDead && npc.IsHostile())
+            ? Svc.Objects.OfType<IBattleNpc>().FirstOrDefault(npc => (npc.OwnerId == player.EntityId || (HuntEvent != 0 && ((GameObject*)npc.Address)->EventId.Id == HuntEvent)) && npc.IsTargetable && !npc.IsDead && npc.IsHostile())
             : null;
 
     private IGameObject? Coffer() =>

@@ -131,4 +131,7 @@
   <data name="HelpersToSetUp" xml:space="preserve">
     <value>보조 플러그인({0}개 설정 필요)</value>
   </data>
+  <data name="OldPluginStillOn" xml:space="preserve">
+    <value>이전 플러그인 RelicTracker가 아직 켜져 있습니다. 플러그인 설치 관리자에서 끄세요. Reliquary가 이를 대체하며 진행 상황은 이미 복사되었습니다.</value>
+  </data>
 </root>

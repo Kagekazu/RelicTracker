@@ -81,7 +81,8 @@ public sealed partial class PluginUI
                 data.MaterialIdsByName,
                 lineFilter,
                 config.LucisFirstJob,
-                IsQuestDone)
+                IsQuestDone,
+                UsedToward)
             : [];
 
         cachedShoppingMaterials[key] = materials;
@@ -103,8 +104,8 @@ public sealed partial class PluginUI
 
     private static string? PurchaseSummary(ShoppingMaterialRow row) =>
         row.Purchase is not { Unit: > 0 } purchase ? null
-        : row.Short > 0 ? Loc.Format(MaterialsStrings.CostEachForRest, purchase.Unit, purchase.Currency, purchase.Unit * row.Short)
-        : Loc.Format(MaterialsStrings.CostEach, purchase.Unit, purchase.Currency);
+        : row.Short > 0 ? Loc.Format(MaterialsStrings.CostEachForRest, purchase.Unit, GameText.Name(purchase.Currency), purchase.Unit * row.Short)
+        : Loc.Format(MaterialsStrings.CostEach, purchase.Unit, GameText.Name(purchase.Currency));
 
     private void DrawQuestRewardsSubsection(string configKey, IReadOnlyList<ShoppingQuestRewardRow> rewards)
     {

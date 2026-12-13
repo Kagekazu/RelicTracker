@@ -102,7 +102,7 @@
     <value>需要 {0:N0} · 無法取得物品欄數量</value>
   </data>
   <data name="CoveredByQuestRewards" xml:space="preserve">
-    <value>已由任務獎勵抵扣 {0:N0}</value>
+    <value>已抵扣 {0:N0}</value>
   </data>
   <data name="NoArmorSetsAvailable" xml:space="preserve">
     <value>目前沒有可用的防具套裝。</value>
@@ -416,7 +416,7 @@
     <value>裝備{0}</value>
   </data>
   <data name="RunnerRelicMissing" xml:space="preserve">
-    <value>{0}不在你的兵裝庫中，因此無法裝備來刷取。</value>
+    <value>無法裝備{0}。它必須在你的兵裝庫或背包中。</value>
   </data>
   <data name="FarmStoppedYouDied" xml:space="preserve">
     <value>你已陣亡，刷取已停止。</value>
@@ -688,5 +688,14 @@
   </data>
   <data name="MapCofferStayedShut" xml:space="preserve">
     <value>寶箱沒有給出獎勵。請自行打開，然後重試。</value>
+  </data>
+  <data name="RunnerPlanFailed" xml:space="preserve">
+    <value>規劃此階段時發生錯誤。詳情請見 /xllog。</value>
+  </data>
+  <data name="ZodiacFillScroll" xml:space="preserve">
+    <value>取得並填滿{0}：已注入魔晶石 {1:N0} / {2:N0}</value>
+  </data>
+  <data name="RunnerMeldMateria" xml:space="preserve">
+    <value>將 {0} 鑲嵌到 {1}</value>
   </data>
 </root>

@@ -87,6 +87,33 @@ public class HelperConnectionTests
         }
     }
 
+    [Theory]
+    [InlineData("{\"UseMogVaultForTotalAmounts\":true}", true)]
+    [InlineData("{\"UseMogVaultForTotalAmounts\":false}", false)]
+    [InlineData("{\"Version\":1}", false)]
+    public void KnightshoppersStorageSettingIsRead(string settings, bool counts) => Assert.Equal(counts, KnightshopperIpc.CountsStorage(settings));
+
+    // Need 10 with 4 on a retainer: 6 to buy, and Knightshopper already sees the 4.
+    [Theory]
+    [InlineData(6, 4, 0, 10)]
+    [InlineData(9, 7, 3, 13)]
+    [InlineData(6, 0, 0, 6)]
+    [InlineData(6, 1, 2, 6)]
+    public void StoredItemsAreAddedToWhatKnightshopperBuysUpTo(uint bagTarget, uint owned, uint bags, uint expected) =>
+        Assert.Equal(expected, PluginUI.AddStored(bagTarget, owned, bags));
+
+    [Fact]
+    public void ARepeatableQuestDoneBeforeCanStillStart()
+    {
+        Offer("Questionable.IsQuestAccepted", (string _) => false);
+        Offer("Questionable.IsReadyToAcceptQuest", (string _) => false);
+        Assert.False(QuestionableIpc.CanStart(4731));
+
+        Offer("Questionable.CanRedoQuest", (string quest) => quest == "4731");
+        Assert.True(QuestionableIpc.CanStart(4731));
+        Assert.False(QuestionableIpc.CanStart(4732));
+    }
+
     [Fact]
     public void MissingHelpersAreNotReadyAndNeverThrow()
     {

@@ -1,3 +1,4 @@
+using Dalamud.Game.ClientState.Conditions;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using RelicTracker.Framework;
 using RelicTracker.IPC;
@@ -45,7 +46,8 @@ public sealed partial class PluginUI
             () => ZodiacProgress.BooksComplete(atma),
             () => loop?.Abort(),
             null,
-            () => LoopOutcome(loop));
+            () => LoopOutcome(loop),
+            DrivesItself: true);
     }
 
     private static string? LoopOutcome(ProgressLoop? loop) =>
@@ -200,7 +202,7 @@ public sealed partial class PluginUI
             actions.Add(SwitchJobAction(job, gearset));
         }
 
-        if (EquippedMainHand() != weapon)
+        if (Equipped(MainHand) != weapon)
         {
             actions.Add(EquipRelicAction(weapon));
         }
@@ -266,7 +268,8 @@ public sealed partial class PluginUI
             () => ZodiacProgress.CurrentBook() is not null,
             () => run?.Abort(),
             null,
-            () => run is { Failure: not TradeFailure.None } failed ? TalkFailureText(failed.Failure, failed.Detail, string.Empty) : null);
+            () => run is { Failure: not TradeFailure.None } failed ? TalkFailureText(failed.Failure, failed.Detail, string.Empty) : null,
+            DrivesItself: true);
     }
 
     // Unsynced (Regular, unrestricted party) when well over the dungeon's level; otherwise Duty Support where it exists.
@@ -287,10 +290,29 @@ public sealed partial class PluginUI
         actions.Add(new(
             Loc.Format(RelicsStrings.RunnerBookDungeon, name),
             () => AutoDutyIpc.TryRun(territory, mode, unsynced, out var error) ? null : error,
-            AutoDutyIpc.IsRunningOurs,
+            DutyBusy(() => false),
             done,
             AutoDutyIpc.StopOurs));
         return true;
+    }
+
+    private static bool LeavingDuty() => Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BetweenAreas];
+
+    // AutoDuty reports stopped before the player is out; job changes and the next duty are refused until then.
+    private static Func<bool> DutyBusy(Func<bool> stillWaiting)
+    {
+        long? stoppedAt = null;
+        return () =>
+        {
+            if (AutoDutyIpc.IsRunningOurs())
+            {
+                stoppedAt = null;
+                return true;
+            }
+
+            stoppedAt ??= Environment.TickCount64;
+            return (LeavingDuty() || stillWaiting()) && Environment.TickCount64 - stoppedAt < DutyExitMs;
+        };
     }
 
     private StepAction BookFatesAction(List<BookFate> fates, Func<bool> done)
@@ -314,7 +336,8 @@ public sealed partial class PluginUI
             done,
             () => run?.Abort(),
             null,
-            () => run is { Failure: not FarmFailure.None } failed ? FarmFailureText(failed) : null);
+            () => run is { Failure: not FarmFailure.None } failed ? FarmFailureText(failed) : null,
+            DrivesItself: true);
     }
 
     private static StepAction TravelAction(uint territory, Func<bool> skip) => new(

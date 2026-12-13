@@ -12,6 +12,7 @@ public sealed partial class PluginUI
 
     private KnightshopperStatus? knightshopperStatus;
     private long knightshopperStatusTick;
+    private bool knightshopperSawRunning;
     private StatusMessage? knightshopperResult;
     private Task<(bool Saved, string Message)>? knightshopperSync;
 
@@ -27,7 +28,7 @@ public sealed partial class PluginUI
             if (ImGui.SmallButton(MaterialsStrings.SaveShoppingList + "##ks_save_all"))
             {
                 ulong character = CharacterScope.CurrentContentId;
-                var lists = groups.Select(pair => (pair.Key, KnightshopperTargets(pair.Value))).ToArray();
+                var lists = groups.Select(pair => (pair.Key, WithStorage(KnightshopperTargets(pair.Value)))).ToArray();
                 knightshopperSync = Svc.Framework.RunOnFrameworkThread(() =>
                 {
                     if (character == 0 || character != CharacterScope.CurrentContentId)
@@ -102,7 +103,7 @@ public sealed partial class PluginUI
                 knightshopperSync = Svc.Framework.RunOnFrameworkThread(() =>
                     character == 0 || character != CharacterScope.CurrentContentId
                         ? (false, MaterialsStrings.CharacterChangedReopenPageAndSaveList)
-                        : KnightshopperIpc.SyncList(currency, name, KnightshopperTargets(itemsToSave)));
+                        : KnightshopperIpc.SyncList(currency, name, WithStorage(KnightshopperTargets(itemsToSave))));
             }
         }
 
@@ -124,13 +125,13 @@ public sealed partial class PluginUI
             label,
             () =>
             {
-                var started = KnightshopperIpc.TryStartItems(currency, targets(), out var id, out var message);
+                var started = KnightshopperIpc.TryStartItems(currency, WithStorage(targets()), out var id, out var message);
                 operation = started ? id : null;
                 last = null;
                 return started ? null : message;
             },
             () => operation is { } id
-                && (last = KnightshopperIpc.GetStatus(id) ?? last) is { State: KnightshopperPurchaseState.Running or KnightshopperPurchaseState.CancellationRequested },
+                && (last = KnightshopperIpc.GetStatus(id) ?? (KnightshopperIpc.IsReady ? last : null)) is { State: KnightshopperPurchaseState.Running or KnightshopperPurchaseState.CancellationRequested },
             isDone,
             () =>
             {
@@ -160,7 +161,7 @@ public sealed partial class PluginUI
 
         if (knightshopperStatus is not { } status || status.State == KnightshopperPurchaseState.Unknown || status.IsFinished)
         {
-            if (knightshopperStatus is { IsFinished: true } finished)
+            if (knightshopperSawRunning && knightshopperStatus is { IsFinished: true } finished)
             {
                 knightshopperResult = new(
                     finished.State switch
@@ -176,8 +177,11 @@ public sealed partial class PluginUI
 
             KnightshopperIpc.ClearActive();
             knightshopperStatus = null;
+            knightshopperSawRunning = false;
             return false;
         }
+
+        knightshopperSawRunning = true;
 
         var currencyLabel = KnightshopperIpc.ActiveCurrency is { } currency ? KnightshopperIpc.CurrencyLabel(currency) : MaterialsStrings.Items;
         var item = status.CurrentItemId != 0 ? ItemDisplayNames.Label([status.CurrentItemId], string.Empty) : string.Empty;
@@ -259,18 +263,26 @@ public sealed partial class PluginUI
     private static (uint ItemId, uint Quantity)[] KnightshopperTargets(IReadOnlyList<KnightshopperPurchase> items) =>
         [.. items.Select(item => (item.ItemId, GetOnCharacterItemCount(item.ItemId) + item.Short))];
 
-    private List<KnightshopperPurchase> GetPhantomArmorPurchases(
-        ArmorLine armor, ArmorSet set, ArmorTier tier, RelicOwnership ownership, Func<uint, uint> ownedLookup)
+    // The shortfall already leaves out what is stored elsewhere, so a Knightshopper that counts it too would buy that much too little.
+    private static (uint ItemId, uint Quantity)[] WithStorage((uint ItemId, uint Quantity)[] bagTargets)
     {
-        // Phantom Vision +1/+2 can also be exchanged 1:1 for the matching Arcanaut's piece, with no materials.
-        var exchangeTier = set.Name == ArmorCostCalculator.PhantomVisionSet && tier.Label is "+1" or "+2"
-            ? armor.Sets.FirstOrDefault(candidate => candidate.Name == ArmorCostCalculator.ArcanautsSet)?
-                .Tiers.FirstOrDefault(candidate => candidate.Label == tier.Label)
-            : null;
+        if (!MogVaultIpc.IsReady || !KnightshopperIpc.CountsStorage())
+        {
+            return bagTargets;
+        }
+
+        return [.. bagTargets.Select(target => (target.ItemId, AddStored(target.Quantity, MogVaultIpc.GetOwnedCount(target.ItemId), GetOnCharacterItemCount(target.ItemId))))];
+    }
+
+    public static uint AddStored(uint bagTarget, uint owned, uint bags) => bagTarget + (owned > bags ? owned - bags : 0);
+
+    private List<KnightshopperPurchase> GetPhantomArmorPurchases(
+        ArmorLine armor, ArmorSet set, ArmorTier tier, RelicOwnership ownership, Func<uint, uint> ownedLookup, Func<uint, uint> available)
+    {
+        var tierIndex = set.Tiers.IndexOf(tier);
         var missing = Enumerable.Range(0, tier.Pieces)
             .Where(index => !ownership.IsArmorPieceOwned(tier.CollectType, index)
-                            && (exchangeTier is null || index >= exchangeTier.PieceIds.Count
-                                || ownedLookup(exchangeTier.PieceIds[index]) == 0))
+                            && !ArmorCostCalculator.PieceSatisfied(armor, set, tierIndex, index, ownedLookup))
             .ToArray();
         if (missing.Length == 0)
         {
@@ -279,7 +291,7 @@ public sealed partial class PluginUI
 
         return tier.Label == "Base"
             ? PhantomBasePiecePurchases(tier, missing)
-            : PhantomUpgradeMaterialPurchases(armor, tier, missing, ownedLookup);
+            : PhantomUpgradeMaterialPurchases(armor, tier, missing, available);
     }
 
     private void DrawPhantomArmorShoppingButton(ArmorLine armor, ArmorSet set, ArmorTier tier, IReadOnlyList<KnightshopperPurchase> purchases)
@@ -303,7 +315,7 @@ public sealed partial class PluginUI
     ];
 
     private List<KnightshopperPurchase> PhantomUpgradeMaterialPurchases(
-        ArmorLine armor, ArmorTier tier, IReadOnlyList<int> missing, Func<uint, uint> ownedLookup)
+        ArmorLine armor, ArmorTier tier, IReadOnlyList<int> missing, Func<uint, uint> available)
     {
         if (!data.ArmorCosts.TryGetValue(armor.Expansion, out var costs))
         {
@@ -323,7 +335,7 @@ public sealed partial class PluginUI
 
             uint need = missing.Aggregate(0u, (sum, piece) =>
                 sum + cost.SlotPrices[piece % ArmorCostCalculator.PiecesPerSet]);
-            uint owned = ownedLookup(itemId);
+            uint owned = available(itemId);
             if (owned < need)
             {
                 purchases.Add(new(itemId, ItemDisplayNames.Resolve(itemId, cost.Currency), need - owned));

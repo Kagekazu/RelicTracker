@@ -1,4 +1,3 @@
-using Dalamud.Game.ClientState.Conditions;
 using ECommons.ExcelServices;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
@@ -86,9 +85,7 @@ public sealed partial class PluginUI
         }
 
         uint? before = null;
-        long? stoppedAt = null;
         bool Paid() => before is { } start && TomestonesHeld(tomestone) > start;
-        bool Leaving() => Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BetweenAreas];
         actions.Add(new(
             Loc.Format(RelicsStrings.RunnerFarmTomestones, DutyName(pick.Duty.Content)),
             () =>
@@ -96,18 +93,8 @@ public sealed partial class PluginUI
                 before = TomestonesHeld(tomestone);
                 return AutoDutyIpc.TryRun(pick.Duty.Territory, "Support", false, out var error) ? null : error;
             },
-            () =>
-            {
-                if (AutoDutyIpc.IsRunningOurs())
-                {
-                    stoppedAt = null;
-                    return true;
-                }
-
-                stoppedAt ??= Environment.TickCount64;
-                return (Leaving() || !Paid()) && Environment.TickCount64 - stoppedAt < DutyExitMs;
-            },
-            () => Paid() && !Leaving(),
+            DutyBusy(() => !Paid()),
+            () => Paid() && !LeavingDuty(),
             AutoDutyIpc.StopOurs,
             null,
             () => Loc.Format(RelicsStrings.TomestoneRunEndedEarly, DutyName(pick.Duty.Content))));
@@ -172,7 +159,8 @@ public sealed partial class PluginUI
             () => LoopOutcome(loop),
             () => TomestonesHeld(tomestone) is var now && TomestoneBudget.RunsLeft(now, last.Owed, last.Reward) is var left and > 0
                 ? Loc.Format(RelicsStrings.RunnerTomestoneStatus, TomestoneName(tomestone), now, last.Owed, left, last.Duty)
-                : loop?.CurrentLabel));
+                : loop?.CurrentLabel,
+            DrivesItself: true));
 
         (List<StepAction> Actions, List<string> Manual) PlanRound()
         {

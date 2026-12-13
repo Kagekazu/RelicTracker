@@ -99,7 +99,7 @@
     <value>Inventory could not be matched for this item.</value>
   </data>
   <data name="CoveredByQuestRewards" xml:space="preserve">
-    <value>Covered by quest rewards {0:N0}</value>
+    <value>Already covered {0:N0}</value>
   </data>
   <data name="NeededForSteps" xml:space="preserve">
     <value>Needed for {0}</value>

@@ -121,18 +121,8 @@ public sealed partial class PluginUI
             return stagePlan;
         }
 
-        try
-        {
-            var (actions, manual) = PlanStep(line, stepName, slot);
-            stagePlan = new(key, now, actions.Count > 0, manual);
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Warning(ex, "[RelicTracker] Planning {Stage} failed", key);
-            stagePlan = new(key, now, false, []);
-        }
-
-        return stagePlan;
+        var (actions, manual) = TryPlanStep(line, stepName, slot);
+        return stagePlan = new(key, now, actions.Count > 0, manual);
     }
 
     private void DrawStagePlan(StagePlan plan)

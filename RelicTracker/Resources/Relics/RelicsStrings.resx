@@ -102,7 +102,7 @@
     <value>Need {0:N0} · Inventory count unavailable</value>
   </data>
   <data name="CoveredByQuestRewards" xml:space="preserve">
-    <value>Covered by quest rewards {0:N0}</value>
+    <value>Already covered {0:N0}</value>
   </data>
   <data name="NoArmorSetsAvailable" xml:space="preserve">
     <value>No armor sets available.</value>
@@ -416,7 +416,7 @@
     <value>Equip {0}</value>
   </data>
   <data name="RunnerRelicMissing" xml:space="preserve">
-    <value>{0} isn't in your Armoury Chest, so it can't be equipped for farming.</value>
+    <value>{0} couldn't be equipped. It has to be in your Armoury Chest or bags.</value>
   </data>
   <data name="FarmStoppedYouDied" xml:space="preserve">
     <value>You died, so farming stopped.</value>
@@ -688,5 +688,14 @@ If a stage needs something only you can do, it prepares the later stages (their 
   </data>
   <data name="MapCofferStayedShut" xml:space="preserve">
     <value>The treasure coffer didn't give its reward. Open it yourself, then try again.</value>
+  </data>
+  <data name="RunnerPlanFailed" xml:space="preserve">
+    <value>Something went wrong while planning this stage. Details are in /xllog.</value>
+  </data>
+  <data name="ZodiacFillScroll" xml:space="preserve">
+    <value>Get and fill {0}: {1:N0} of {2:N0} materia infused</value>
+  </data>
+  <data name="RunnerMeldMateria" xml:space="preserve">
+    <value>Meld {0} into {1}</value>
   </data>
 </root>

@@ -92,12 +92,9 @@ public sealed partial class PluginUI
             () => loop?.Abort(),
             null,
             () => LoopOutcome(loop),
-            () => $"{loop?.CurrentLabel} ({Finals():N0} / {entry.Need:N0} × {final})"));
-        actions.Add(TradeAction(new(chain.Npc, chain.Territory, []), new(chain.ToolShop, line.RelicId(slot, 0)), () =>
-        {
-            InvalidateOwnershipCache();
-            return GetOwnership().IsStepDoneOrManual(line, slot, 0);
-        }));
+            () => $"{loop?.CurrentLabel} ({Finals():N0} / {entry.Need:N0} × {final})",
+            DrivesItself: true));
+        actions.Add(TradeAction(new(chain.Npc, chain.Territory, []), new(chain.ToolShop, line.RelicId(slot, 0)), () => StepDoneNow(line, slot, 0)));
         return (actions, manual);
 
         (List<StepAction> Actions, List<string> Manual) PlanRound()

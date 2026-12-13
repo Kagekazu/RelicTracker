@@ -33,7 +33,8 @@ public sealed partial class PluginUI
             complete,
             () => loop?.Abort(),
             null,
-            () => LoopOutcome(loop));
+            () => LoopOutcome(loop),
+            DrivesItself: true);
     }
 
     // `ready` plans or lists anything that has to happen before a run counts (buying the next Mahatma) and says whether to run.
@@ -46,7 +47,7 @@ public sealed partial class PluginUI
             return (actions, manual);
         }
 
-        if (offHand != 0 && EquippedOffHand() != offHand)
+        if (offHand != 0 && Equipped(OffHand) != offHand)
         {
             actions.Add(EquipOffHandAction(offHand));
         }
@@ -148,7 +149,8 @@ public sealed partial class PluginUI
             () => run is not null && MahatmaProgress(zodiac) > before,
             () => run?.Abort(),
             null,
-            () => run is { Failure: not TradeFailure.None } failed ? TalkFailureText(failed.Failure, failed.Detail, weaponName) : null);
+            () => run is { Failure: not TradeFailure.None } failed ? TalkFailureText(failed.Failure, failed.Detail, weaponName) : null,
+            DrivesItself: true);
     }
 
     private static int LightProgress(uint novus) => ZodiacProgress.Light(novus) ?? 0;

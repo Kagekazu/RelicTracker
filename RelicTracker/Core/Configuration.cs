@@ -80,7 +80,9 @@ public sealed class Configuration : IPluginConfiguration
 
     public Dictionary<uint, uint> FateDropZones { get; set; } = new();
 
-    public int Version { get; set; } = 6;
+    private const int CurrentVersion = 7;
+
+    public int Version { get; set; } = CurrentVersion;
 
     public HashSet<string> RelicStepDone { get; set; } = new(StringComparer.Ordinal);
 
@@ -172,14 +174,15 @@ public sealed class Configuration : IPluginConfiguration
             OnSettingChanged();
         }
 
-        if (Version >= 6)
+        if (Version >= CurrentVersion)
         {
             return;
         }
 
-        if (RelicStepDone.Count == 0 && ArmorPieceDone.Count == 0)
+        if (Version == 6 || (RelicStepDone.Count == 0 && ArmorPieceDone.Count == 0))
         {
-            Version = 6;
+            ForgetCosmicStages();
+            Version = CurrentVersion;
             WriteToDisk();
             return;
         }
@@ -203,8 +206,18 @@ public sealed class Configuration : IPluginConfiguration
 
         RelicStepDone = new HashSet<string>(StringComparer.Ordinal);
         ArmorPieceDone = new HashSet<string>(StringComparer.Ordinal);
-        Version = 6;
+        ForgetCosmicStages();
+        Version = CurrentVersion;
         WriteToDisk();
+    }
+
+    // Versions before 7 saved Cosmic stages as done one tool stage early; the game's own research data fills them in again.
+    public void ForgetCosmicStages()
+    {
+        foreach (CharacterProgress progress in ProgressByCharacter.Values)
+        {
+            progress.InventoryStepDone.RemoveWhere(key => key.StartsWith(WksCosmicTools.CollectType + "|", StringComparison.Ordinal));
+        }
     }
 
     private void WriteToDisk() => pluginInterface!.SavePluginConfig(this);

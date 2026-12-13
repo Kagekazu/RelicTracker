@@ -1,3 +1,4 @@
+using System.Text.Json;
 using ECommons.EzIpcManager;
 using ECommons.Reflection;
 using RelicTracker.Resources;
@@ -82,6 +83,27 @@ internal static class KnightshopperIpc
     public static bool IsReady => ApiVersion() >= RequiredApiVersion;
 
     public static bool IsBusy() => IsReady && Busy();
+
+    // With this setting on, retainers and other storage count toward the totals it buys up to. Its IPC doesn't say which is on.
+    public static bool CountsStorage()
+    {
+        try
+        {
+            var settings = Path.Combine(Svc.PluginInterface.ConfigFile.DirectoryName ?? string.Empty, $"{InternalName}.json");
+            return File.Exists(settings) && CountsStorage(File.ReadAllText(settings));
+        }
+        catch (Exception ex)
+        {
+            Svc.Log.Warning(ex, "[Reliquary] Could not read Knightshopper's storage setting.");
+            return false;
+        }
+    }
+
+    public static bool CountsStorage(string settings)
+    {
+        using var json = JsonDocument.Parse(settings);
+        return json.RootElement.TryGetProperty("UseMogVaultForTotalAmounts", out var value) && value.ValueKind == JsonValueKind.True;
+    }
 
     // Quantities are target inventory totals, not amounts to buy.
     public static bool TryStartItems(

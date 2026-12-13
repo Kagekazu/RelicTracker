@@ -43,6 +43,8 @@ public class FateFarmTests
         public void StopTravel() => Travelling = false;
         public string? TravelError => null;
         public string? StartFighting() { Starts++; return null; }
+        public int Keeps;
+        public void KeepFighting() => Keeps++;
         public void StopFighting() => Stops++;
     }
 
@@ -161,7 +163,20 @@ public class FateFarmTests
         public string? TravelToFate(uint territory, Vector3 position, float radius) => null;
         public void StopTravel() { }
         public string? StartFighting() => null;
+        public void KeepFighting() { }
         public void StopFighting() { }
+    }
+
+    [Fact]
+    public void ThePresetIsKeptOnWhileFighting()
+    {
+        var world = new FakeWorld { FateList = [Fate(7, 100)], CurrentFate = 7 };
+        var farm = new FateFarm(world, () => now, [134], () => false);
+        farm.Start();
+        Run(farm, 5_000);
+
+        Assert.Equal(1, world.Starts);
+        Assert.InRange(world.Keeps, 3, 5);
     }
 
     [Fact]

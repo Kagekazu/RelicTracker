@@ -13,16 +13,25 @@ public static class LegacyConfigMigration
             return;
         }
 
-        try
+        // A failure ends the load on purpose: starting empty would save a new file, and the copy would never be tried again.
+        var temp = configFile.FullName + ".tmp";
+        File.WriteAllText(temp, RewriteAssemblyName(ReadWhenFree(oldFile)));
+        File.Move(temp, configFile.FullName);
+        Svc.Log.Information("[Reliquary] Copied saved progress from RelicTracker.");
+    }
+
+    private static string ReadWhenFree(string path)
+    {
+        for (var attempt = 1; ; attempt++)
         {
-            var temp = configFile.FullName + ".tmp";
-            File.WriteAllText(temp, RewriteAssemblyName(File.ReadAllText(oldFile)));
-            File.Move(temp, configFile.FullName);
-            Svc.Log.Information("[Reliquary] Copied saved progress from RelicTracker.");
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Warning(ex, "[Reliquary] Could not copy saved progress from RelicTracker.");
+            try
+            {
+                return File.ReadAllText(path);
+            }
+            catch (IOException) when (attempt < 5)
+            {
+                System.Threading.Thread.Sleep(500);
+            }
         }
     }
 

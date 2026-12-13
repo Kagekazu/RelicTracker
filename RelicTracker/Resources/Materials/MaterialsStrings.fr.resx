@@ -99,7 +99,7 @@
     <value>Impossible de retrouver cet objet dans l'inventaire.</value>
   </data>
   <data name="CoveredByQuestRewards" xml:space="preserve">
-    <value>Couvert par les récompenses de quête {0:N0}</value>
+    <value>Déjà couvert : {0:N0}</value>
   </data>
   <data name="NeededForSteps" xml:space="preserve">
     <value>Requis pour {0}</value>

@@ -292,7 +292,7 @@ public sealed partial class PluginUI
             {
                 ImGui.TextColored(TipColor, SharedStrings.Tip + line[4..]);
             }
-            else if (line.EndsWith(':') && line.Length <= 40)
+            else if ((line.EndsWith(':') || line.EndsWith('：')) && line.Length <= 40)
             {
                 ImGui.Spacing();
                 ImGui.TextColored(HeaderColor, line);

@@ -17,8 +17,10 @@ public sealed class TalkTrade(
     private const long ConverseTimeoutMs = 90_000;
     private const long RetryMs = 3_000;
     private const long UnknownListMs = 1_500;
+    private const long QuietMs = 1_000;
+    private const long FinishTimeoutMs = 10_000;
 
-    private enum Phase { Travel, Talk, Converse, Done }
+    private enum Phase { Travel, Talk, Converse, Finish, Done }
 
     private Phase phase = Phase.Travel;
     private long phaseStarted;
@@ -30,6 +32,7 @@ public sealed class TalkTrade(
     private readonly HashSet<string> pickedMenus = [];
     private bool pickedWeapon;
     private int upgradesConfirmed;
+    private long? quietSince;
 
     public bool Finished => phase == Phase.Done;
 
@@ -100,6 +103,16 @@ public sealed class TalkTrade(
             case Phase.Converse:
                 Converse(now, elapsed);
                 break;
+            case Phase.Finish:
+                // The NPC can keep talking after the item arrives; letting go of TextAdvance then leaves the window open.
+                quietSince = world.Talking ? null : quietSince ?? now;
+                if (now - quietSince >= QuietMs || elapsed > FinishTimeoutMs)
+                {
+                    Release();
+                    Next(Phase.Done);
+                }
+
+                break;
         }
     }
 
@@ -107,8 +120,7 @@ public sealed class TalkTrade(
     {
         if (received())
         {
-            Release();
-            Next(Phase.Done);
+            Next(Phase.Finish);
             return;
         }
 

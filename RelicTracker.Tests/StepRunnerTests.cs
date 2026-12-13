@@ -36,6 +36,33 @@ public class StepRunnerTests
     }
 
     [Fact]
+    public void AnActionThatDrivesItselfFailsWithoutTheStartGrace()
+    {
+        var runner = new StepRunner(() => now);
+        FakeJob loop = new(), plugin = new();
+        runner.Start("k", [Action("loop", loop) with { DrivesItself = true }], []);
+        Run(runner, 4_000);
+        Assert.Equal("loop", runner.FailedAction);
+
+        runner.Start("k", [Action("plugin", plugin)], []);
+        Run(runner, 4_000);
+        Assert.Null(runner.FailedAction);
+    }
+
+    [Fact]
+    public void AThrowingActionStopsTheRunAndIsCancelled()
+    {
+        var runner = new StepRunner(() => now);
+        FakeJob broken = new(), next = new();
+        runner.Start("k", [Action("broken", broken) with { IsBusy = () => throw new InvalidOperationException("boom") }, Action("next", next)], []);
+        Run(runner, 1_000);
+
+        Assert.Equal(("broken", "boom"), (runner.FailedAction, runner.Error));
+        Assert.Equal((1, 0), (broken.Cancels, next.Starts));
+        Assert.False(runner.IsRunning);
+    }
+
+    [Fact]
     public void RunsActionsInOrderAndWaitsForEachToSettle()
     {
         var runner = new StepRunner(() => now);

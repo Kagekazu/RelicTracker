@@ -67,6 +67,7 @@ public class TalkTradeTests
         public bool LingeringQuestion;
         public void CloseShop() { }
         public string? UpgradeFrom { get; set; }
+        public bool Talking { get; set; }
         public bool UpgradeAfterRelic;
         public int Upgrades;
         public void ConfirmUpgrade()
@@ -103,9 +104,28 @@ public class TalkTradeTests
         Assert.Equal([true], npc.Answers);
 
         done = true;
-        Run(trade, 500);
+        Run(trade, 1_500);
         Assert.True(trade.Finished);
         Assert.Equal(TradeFailure.None, trade.Failure);
+    }
+
+    [Fact]
+    public void TextAdvanceIsKeptUntilTheNpcStopsTalking()
+    {
+        var npc = new FakeNpc();
+        var done = false;
+        var trade = Talk(npc, () => done);
+        trade.Start();
+        Run(trade, 8_000);
+
+        (done, npc.Talking) = (true, true);
+        Run(trade, 5_000);
+        Assert.Equal(0, npc.Releases);
+
+        npc.Talking = false;
+        Run(trade, 1_500);
+        Assert.True(trade.Finished);
+        Assert.Equal(1, npc.Releases);
     }
 
     [Fact]
@@ -135,7 +155,7 @@ public class TalkTradeTests
         npc.QuestionText = null;
         Run(trade, 300);
         done = true;
-        Run(trade, 300);
+        Run(trade, 1_500);
 
         Assert.Equal(TradeFailure.None, trade.Failure);
         Assert.Equal([true], npc.Answers);

@@ -187,6 +187,46 @@ public static unsafe class ZodiacProgress
         return null;
     }
 
+    // The Sphere Scrolls that make this Novus weapon (a Paladin's sword and shield each have one) and how far they are filled.
+    public static (uint Item, bool Held, int Infused, int Limit) Scroll(IReadOnlyCollection<uint> novus)
+    {
+        (uint Item, bool Held, int Infused, int Limit) total = default;
+        foreach (var row in GameSheets.English<Lumina.Excel.Sheets.Relic3>().Where(row => novus.Contains(row.ItemNovus.RowId)))
+        {
+            var item = Find(row.ItemScroll.RowId);
+            total = (total.Item == 0 ? row.ItemScroll.RowId : total.Item, total.Held || item != null, total.Infused, total.Limit + row.MateriaLimit);
+            for (var slot = 0; item != null && slot < 5; slot++)
+            {
+                total.Infused += ScrollPoints(item->Materia[slot], item->MateriaGrades[slot], ScrollMateria.Value);
+            }
+        }
+
+        return total;
+    }
+
+    private static readonly Lazy<ushort[][]> ScrollMateria = new(() =>
+        [.. GameSheets.English<Lumina.Excel.Sheets.Relic3Materia>().Select(row => new[] { row.Unknown1, row.Unknown2, row.Unknown3, row.Unknown4, row.Unknown5 })]);
+
+    // A scroll slot counts past the ten materia grades by moving to the next materia of its stat (IDA 0x140C36360).
+    public static int ScrollPoints(ushort materia, byte grade, IEnumerable<ushort[]> stats) =>
+        materia == 0 ? 0 : stats.Select(stat => Array.IndexOf(stat, materia)).Where(step => step >= 0).Select(step => grade + (10 * step) + 1).FirstOrDefault();
+
+    public static int Melded(uint weapon, uint materiaItem)
+    {
+        var item = Find(weapon);
+        var count = 0;
+        for (var slot = 0; item != null && slot < 5; slot++)
+        {
+            if (item->Materia[slot] != 0 && GameSheets.English<Lumina.Excel.Sheets.Materia>().GetRowOrDefault(item->Materia[slot]) is { } row
+                && row.Item[item->MateriaGrades[slot]].RowId == materiaItem)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
     private static int Bits(uint value, int first, int count)
     {
         var set = 0;

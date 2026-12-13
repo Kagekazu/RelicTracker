@@ -19,6 +19,7 @@ public interface IFateWorld
     string? TravelError { get; }
     void StopTravel();
     string? StartFighting();
+    void KeepFighting();
     void StopFighting();
 }
 
@@ -51,6 +52,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
     private long lastTravel = long.MinValue;
     private long lastDoneCheck = long.MinValue;
     private bool isDone;
+    private long lastFightCheck;
 
     public bool Finished => phase == Phase.Done;
 
@@ -191,6 +193,11 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
                     }
 
                     Next(Phase.Pick, now);
+                }
+                else if (now - lastFightCheck >= DoneCheckMs)
+                {
+                    lastFightCheck = now;
+                    world.KeepFighting();
                 }
 
                 break;

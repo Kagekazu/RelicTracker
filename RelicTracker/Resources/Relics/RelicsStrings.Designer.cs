@@ -807,6 +807,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerMeldMateria {
+            get {
+                return ResourceManager.GetString("RunnerMeldMateria", resourceCulture);
+            }
+        }
+
         internal static string RunnerNeedsPlugin {
             get {
                 return ResourceManager.GetString("RunnerNeedsPlugin", resourceCulture);
@@ -846,6 +852,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerOpenRelic {
             get {
                 return ResourceManager.GetString("RunnerOpenRelic", resourceCulture);
+            }
+        }
+
+        internal static string RunnerPlanFailed {
+            get {
+                return ResourceManager.GetString("RunnerPlanFailed", resourceCulture);
             }
         }
 
@@ -1272,6 +1284,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string ZodiacBuyMahatma {
             get {
                 return ResourceManager.GetString("ZodiacBuyMahatma", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacFillScroll {
+            get {
+                return ResourceManager.GetString("ZodiacFillScroll", resourceCulture);
             }
         }
 

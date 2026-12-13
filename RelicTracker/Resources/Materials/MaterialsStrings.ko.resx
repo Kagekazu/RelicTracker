@@ -99,7 +99,7 @@
     <value>이 아이템은 소지품과 대조할 수 없습니다.</value>
   </data>
   <data name="CoveredByQuestRewards" xml:space="preserve">
-    <value>퀘스트 보상으로 충당 {0:N0}</value>
+    <value>이미 충당됨 {0:N0}</value>
   </data>
   <data name="NeededForSteps" xml:space="preserve">
     <value>{0}에 필요</value>

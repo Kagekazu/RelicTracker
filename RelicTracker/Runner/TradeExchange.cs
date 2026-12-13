@@ -21,6 +21,7 @@ public interface ITradeWorld
     void AnswerYesNo(bool yes);
     string? UpgradeFrom { get; }
     void ConfirmUpgrade();
+    bool Talking { get; }
 }
 
 public enum TradeFailure
@@ -37,7 +38,8 @@ public enum TradeFailure
 }
 
 // One exchange at an NPC's shop: walk there, talk, pick the shop, pick the row, check the dialog, hand in.
-public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received, Func<int>? amount = null)
+public sealed class TradeExchange(
+    ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received, Func<int>? amount = null, Func<string, bool>? isHarmless = null)
 {
     private const int MaxPerExchange = 99;
 
@@ -207,13 +209,17 @@ public sealed class TradeExchange(ITradeWorld world, Func<long> clockMs, Func<st
                     Release();
                     Next(Phase.Shop);
                 }
-                else if (world.QuestionText is { } question)
+                else if (world.QuestionText is { } question && isHarmless?.Invoke(question) != true)
                 {
                     Fail(TradeFailure.Question, question);
                 }
                 else if (elapsed > HandInTimeoutMs)
                 {
                     Fail(TradeFailure.HandInTimedOut, null);
+                }
+                else if (world.QuestionText is not null && Due())
+                {
+                    world.AnswerYesNo(true);
                 }
 
                 break;

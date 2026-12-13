@@ -102,7 +102,7 @@
     <value>Requis {0:N0} · Quantité en inventaire indisponible</value>
   </data>
   <data name="CoveredByQuestRewards" xml:space="preserve">
-    <value>Couvert par les récompenses de quête {0:N0}</value>
+    <value>Déjà couvert : {0:N0}</value>
   </data>
   <data name="NoArmorSetsAvailable" xml:space="preserve">
     <value>Aucun ensemble d'armure disponible.</value>
@@ -421,7 +421,7 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
     <value>Équiper {0}</value>
   </data>
   <data name="RunnerRelicMissing" xml:space="preserve">
-    <value>{0} n'est pas dans votre arsenal : impossible de l'équiper pour le farm.</value>
+    <value>Impossible d'équiper {0}. L'objet doit être dans votre arsenal ou votre inventaire.</value>
   </data>
   <data name="FarmStoppedYouDied" xml:space="preserve">
     <value>Vous êtes mort, le farm a donc été arrêté.</value>
@@ -693,5 +693,14 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   </data>
   <data name="MapCofferStayedShut" xml:space="preserve">
     <value>Le coffre n'a pas donné sa récompense. Ouvrez-le vous-même, puis réessayez.</value>
+  </data>
+  <data name="RunnerPlanFailed" xml:space="preserve">
+    <value>Un problème est survenu lors de la planification de ce stade. Détails dans /xllog.</value>
+  </data>
+  <data name="ZodiacFillScroll" xml:space="preserve">
+    <value>Obtenir et remplir {0} : {1:N0} matérias infusées sur {2:N0}</value>
+  </data>
+  <data name="RunnerMeldMateria" xml:space="preserve">
+    <value>Sertir {0} sur {1}</value>
   </data>
 </root>

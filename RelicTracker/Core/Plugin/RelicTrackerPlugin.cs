@@ -23,11 +23,25 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
 
     public Configuration Configuration { get; private set; } = null!;
 
-    public Task LoadAsync(CancellationToken cancellationToken)
+    public async Task LoadAsync(CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         ECommonsMain.Init(pluginInterface, this);
         ecommonsInitialized = true;
+        try
+        {
+            Load(cancellationToken);
+        }
+        catch
+        {
+            // Dalamud doesn't dispose a plugin whose load failed.
+            await DisposeAsync();
+            throw;
+        }
+    }
+
+    private void Load(CancellationToken cancellationToken)
+    {
         EzIPC.OnSafeInvocationException += LogIpcError;
 
         LegacyConfigMigration.Run(Svc.PluginInterface.ConfigFile);
@@ -67,16 +81,20 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         Svc.PluginInterface.UiBuilder.OpenMainUi += ToggleUi;
 
         Svc.Log.Information("Loaded {Name} (data {Version}).", Svc.PluginInterface.Manifest.Name, relicData.Manifest.SheetVersion);
-        return Task.CompletedTask;
     }
 
-    public ValueTask DisposeAsync()
+    // Dalamud calls this off the main thread, but stopping a run touches game windows and other plugins.
+    public async ValueTask DisposeAsync()
     {
-        if (!ecommonsInitialized)
+        if (ecommonsInitialized)
         {
-            return ValueTask.CompletedTask;
+            ecommonsInitialized = false;
+            await Svc.Framework.RunOnFrameworkThread(Unload);
         }
+    }
 
+    private void Unload()
+    {
         if (pluginUi is not null)
         {
             Svc.ClientState.Login -= pluginUi.OnCharacterChanged;
@@ -117,7 +135,6 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         EzIPC.OnSafeInvocationException -= LogIpcError;
         Resources.Localization.Dispose();
         ECommonsMain.Dispose();
-        return ValueTask.CompletedTask;
     }
 
     // Some calls run every frame, so the same failure is logged once a minute.

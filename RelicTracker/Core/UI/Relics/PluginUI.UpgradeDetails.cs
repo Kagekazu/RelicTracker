@@ -603,7 +603,7 @@ public sealed partial class PluginUI
         ImGui.TableSetupColumn(RelicsStrings.Job, ImGuiTableColumnFlags.WidthFixed, ImGui.GetFontSize() * 6f);
         foreach (var tier in set.Tiers)
         {
-            ImGui.TableSetupColumn(tier.Label, ImGuiTableColumnFlags.WidthFixed, ImGui.GetFontSize() * 3.5f);
+            ImGui.TableSetupColumn(GameText.Name(tier.Label), ImGuiTableColumnFlags.WidthFixed, ImGui.GetFontSize() * 3.5f);
         }
 
         ImGui.TableHeadersRow();
@@ -632,7 +632,7 @@ public sealed partial class PluginUI
 
                 if (ImGui.IsItemHovered())
                 {
-                    ImGui.SetTooltip($"{label} - {set.Tiers[tierIndex].Label}");
+                    ImGui.SetTooltip($"{label} - {GameText.Name(set.Tiers[tierIndex].Label)}");
                 }
             }
         }

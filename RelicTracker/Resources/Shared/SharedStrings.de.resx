@@ -102,4 +102,7 @@
   <data name="HelpersToSetUp" xml:space="preserve">
     <value>Helfer ({0} einzurichten)</value>
   </data>
+  <data name="OldPluginStillOn" xml:space="preserve">
+    <value>Das alte Plugin RelicTracker ist noch aktiv. Schalte es im Plugin-Installer aus: Reliquary ersetzt es und hat deinen Fortschritt bereits übernommen.</value>
+  </data>
 </root>

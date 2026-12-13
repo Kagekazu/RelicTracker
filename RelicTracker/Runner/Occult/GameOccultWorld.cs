@@ -2,6 +2,7 @@ using Dalamud.Game.ClientState.Conditions;
 using ECommons;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
+using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using RelicTracker.IPC;
 
@@ -27,6 +28,14 @@ public sealed unsafe class GameOccultWorld(uint quest, string content, uint[] fa
     public void StopQuest() => QuestionableIpc.StopOurs();
 
     public bool Queued => Svc.Condition[ConditionFlag.InDutyQueue] || Svc.Condition[ConditionFlag.WaitingForDutyFinder];
+
+    public void LeaveQueue()
+    {
+        if (ContentsFinder.Instance() is var finder && finder != null)
+        {
+            finder->QueueInfo.CancelQueue();
+        }
+    }
 
     public bool PopShown => OurPop() != null;
 

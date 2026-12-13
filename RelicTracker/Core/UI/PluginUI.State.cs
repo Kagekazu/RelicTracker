@@ -10,6 +10,7 @@ public sealed partial class PluginUI
     private const long InventoryCacheBucketMs = 10_000;
     private const long TrackerInventoryRefreshMs = 2_000;
     private const long InventoryCountsDebounceMs = 1_000;
+    private const long StepDoneScanMs = 1_000;
 
     private RelicOwnership? cachedOwnership;
     private ulong cachedLocalContentId;
@@ -21,6 +22,7 @@ public sealed partial class PluginUI
     private int cacheGeneration;
     private bool inventoryCountsDirty;
     private long lastInventoryCountsInvalidateTick;
+    private long lastStepDoneScan;
 
     // Fires constantly in Eureka and other loot-heavy zones. Don't wipe relic ownership here: that rebuild walks
     // every relic via MogVault and hitched frames. Ownership still rolls on the 10s stamp.
@@ -141,24 +143,14 @@ public sealed partial class PluginUI
                 ? ffxivCollect.Snapshot
                 : FfxivCollectSnapshot.Empty;
             CharacterProgress progress = config.CurrentCharacterProgress();
-            HashSet<string> inventoryDone;
-            HashSet<string> inventoryArmorDone;
-            if (MogVaultIpc.IsReady)
-            {
-                Func<uint, uint> ownedLookup = CreateOwnedLookup();
-                inventoryDone = RelicStatusService.BuildStepDoneKeys(catalog, ownedLookup);
-                inventoryArmorDone = RelicStatusService.BuildArmorPieceDoneKeys(catalog, ownedLookup);
-                // The armoire, retainers and Cosmic research load late; a stage seen done once stays done.
-                inventoryDone.UnionWith(progress.InventoryStepDone);
-                inventoryArmorDone.UnionWith(progress.InventoryArmorPieceDone);
-
-                config.SaveInventorySnapshot(inventoryDone, inventoryArmorDone);
-            }
-            else
-            {
-                inventoryDone = new HashSet<string>(progress.InventoryStepDone, StringComparer.Ordinal);
-                inventoryArmorDone = new HashSet<string>(progress.InventoryArmorPieceDone, StringComparer.Ordinal);
-            }
+            // Without MogVault this only sees what is on the character.
+            Func<uint, uint> ownedLookup = CreateOwnedLookup();
+            HashSet<string> inventoryDone = RelicStatusService.BuildStepDoneKeys(catalog, ownedLookup);
+            HashSet<string> inventoryArmorDone = RelicStatusService.BuildArmorPieceDoneKeys(catalog, ownedLookup);
+            // The armoire, retainers and Cosmic research load late; a stage seen done once stays done.
+            inventoryDone.UnionWith(progress.InventoryStepDone);
+            inventoryArmorDone.UnionWith(progress.InventoryArmorPieceDone);
+            config.SaveInventorySnapshot(inventoryDone, inventoryArmorDone);
 
             if (localContentId != 0 && AchievementsLoaded())
             {
@@ -196,6 +188,24 @@ public sealed partial class PluginUI
         cacheGeneration++;
         InvalidateShoppingCache();
         InvalidateOwnedCountCache();
+    }
+
+    // Runs ask this every frame: the bags answer at once, the full ownership scan (which hitches frames) at most once a second.
+    private bool StepDoneNow(RelicLine line, int slot, int tier)
+    {
+        if (GetOnCharacterItemCount(line.RelicId(slot, tier)) > 0)
+        {
+            return true;
+        }
+
+        var now = Environment.TickCount64;
+        if (now - lastStepDoneScan >= StepDoneScanMs)
+        {
+            lastStepDoneScan = now;
+            InvalidateOwnershipCache();
+        }
+
+        return GetOwnership().IsStepDoneOrManual(line, slot, tier);
     }
 
     private static long InventoryCacheStamp() => Environment.TickCount64 / InventoryCacheBucketMs;

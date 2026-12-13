@@ -62,7 +62,8 @@ public sealed partial class PluginUI
             () => loop?.Abort(),
             null,
             () => LoopOutcome(loop),
-            () => $"{loop?.CurrentLabel} ({GetOnCharacterItemCount(Alexandrite):N0} / {item.Need:N0} × {item.Name})"));
+            () => $"{loop?.CurrentLabel} ({GetOnCharacterItemCount(Alexandrite):N0} / {item.Need:N0} × {item.Name})",
+            DrivesItself: true));
 
         (List<StepAction> Actions, List<string> Manual) PlanRound()
         {
@@ -133,7 +134,8 @@ public sealed partial class PluginUI
             Received,
             () => run?.Abort(),
             null,
-            () => run is { Failure: not TradeFailure.None } failed ? TalkFailureText(failed.Failure, failed.Detail, string.Empty) : null);
+            () => run is { Failure: not TradeFailure.None } failed ? TalkFailureText(failed.Failure, failed.Detail, string.Empty) : null,
+            DrivesItself: true);
     }
 
     private static StepAction HuntAction()
@@ -155,7 +157,8 @@ public sealed partial class PluginUI
             () => run is { Finished: true, Failure: MapFailure.None },
             () => run?.Abort(),
             null,
-            () => run is { } failed ? MapFailureText(failed) : null);
+            () => run is { } failed ? MapFailureText(failed) : null,
+            DrivesItself: true);
 
         static bool IsCofferQuestion(string shown) =>
             Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Addon>().GetRowOrDefault(CofferQuestionAddon)?.Text is { } question && TextMatches(question, shown);

@@ -8,7 +8,9 @@ public sealed record StepAction(
     Action Cancel,
     Action? Finished = null,
     Func<string?>? WhyUnfinished = null,
-    Func<string?>? Status = null);
+    Func<string?>? Status = null,
+    // Its IsBusy is our own loop, true from the start, so there is no plugin to wait for.
+    bool DrivesItself = false);
 
 public sealed class StepRunner(Func<long> clockMs)
 {
@@ -88,6 +90,23 @@ public sealed class StepRunner(Func<long> clockMs)
 
     public void Update()
     {
+        try
+        {
+            Advance();
+        }
+        catch (Exception ex)
+        {
+            var failed = current;
+            current = null;
+            queue.Clear();
+            FailedAction = failed?.Label;
+            Error = ex.Message;
+            failed?.Cancel();
+        }
+    }
+
+    private void Advance()
+    {
         if (current is null)
         {
             if (queue.Count == 0)
@@ -119,7 +138,7 @@ public sealed class StepRunner(Func<long> clockMs)
             }
 
             startedAt = doneCheckedAt = clockMs();
-            sawBusy = false;
+            sawBusy = current.DrivesItself;
             idleSince = -1;
             return;
         }

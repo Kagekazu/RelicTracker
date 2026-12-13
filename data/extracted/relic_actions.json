@@ -482,11 +482,16 @@
       ]
     },
     "Complete": {
-      "itemQuests": [],
+      "itemQuests": [
+        {
+          "quest": 2397,
+          "item": 16932,
+          "fromSequence": 4
+        }
+      ],
       "oneTime": [],
       "repeatable": [
-        2396,
-        2397
+        2396
       ],
       "prerequisites": [
         2211

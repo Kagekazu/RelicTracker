@@ -32,11 +32,7 @@ public sealed partial class PluginUI
         }
 
         var job = line.JobList[slot];
-        bool StepDone()
-        {
-            InvalidateOwnershipCache();
-            return GetOwnership().IsStepDoneOrManual(line, slot, tier);
-        }
+        bool StepDone() => StepDoneNow(line, slot, tier);
 
         // The first prototype comes from A Cosmic Homecoming; each cap quest opens the next tier.
         var quest = tier == 0 ? CosmicHomecoming : CosmicCapQuests[tier];

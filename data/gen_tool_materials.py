@@ -292,6 +292,7 @@ for sign in ["Lion", "Water-bearer", "Ram", "Crab", "Fish", "Bull", "Scales", "T
 # Animus: 9 Trials of the Braves books, held one at a time -> note only.
 # Novus: Sphere Scroll = 3 Superior Enchanted Ink + 75 Alexandrite (+ ~75 materia, grade I-IV -> note).
 arr_add("Novus", "Superior Enchanted Ink", 3)
+arr_rows[-1]["unlockQuest"] = 65536 + 1462  # Celestial Radiance takes the ink, so it runs after the ink is in
 arr_add("Novus", "Alexandrite", 75)
 # Nexus: Light grind (Soulglaze) -> note only.
 # Zodiac (Braves): 4 sub-quests; per weapon = purchased + 8 HQ crafted items.

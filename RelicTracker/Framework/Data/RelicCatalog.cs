@@ -135,7 +135,8 @@ public sealed class ArmorLine
 
 public sealed record ItemQuest(
     [property: JsonPropertyName("quest")] uint Quest,
-    [property: JsonPropertyName("item")] uint Item);
+    [property: JsonPropertyName("item")] uint Item,
+    [property: JsonPropertyName("fromSequence")] int FromSequence = 0);
 
 public sealed class StepQuests
 {
@@ -162,7 +163,8 @@ public sealed class StepQuests
 
 public sealed record ShopExchange(
     [property: JsonPropertyName("shop")] uint Shop,
-    [property: JsonPropertyName("item")] uint Item);
+    [property: JsonPropertyName("item")] uint Item,
+    [property: JsonPropertyName("cost")] uint Cost = 0);
 
 public sealed record SlotTrade(
     [property: JsonPropertyName("shop")] uint Shop,

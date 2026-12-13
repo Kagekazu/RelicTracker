@@ -38,6 +38,7 @@ internal static class AutoDutyIpc
 
         Dictionary<string, string> overrides = new()
         {
+            ["Meta.AutoDutyModeEnum"] = "Looping",
             ["Meta.DutyModeEnum"] = mode,
             ["Meta.Unsynced"] = unsynced ? "true" : "false",
             ["Meta.LoopTimes"] = "1",

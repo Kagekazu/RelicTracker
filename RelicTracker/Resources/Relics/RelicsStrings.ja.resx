@@ -102,7 +102,7 @@
     <value>必要 {0:N0} · 所持数を取得できません</value>
   </data>
   <data name="CoveredByQuestRewards" xml:space="preserve">
-    <value>クエスト報酬で入手 {0:N0}</value>
+    <value>充足済み {0:N0}</value>
   </data>
   <data name="NoArmorSetsAvailable" xml:space="preserve">
     <value>防具セットはありません。</value>
@@ -421,7 +421,7 @@
     <value>{0}を装備</value>
   </data>
   <data name="RunnerRelicMissing" xml:space="preserve">
-    <value>{0}がアーマリーチェストにないため、周回用に装備できません。</value>
+    <value>{0}を装備できませんでした。アーマリーチェストか所持品に入れておいてください。</value>
   </data>
   <data name="FarmStoppedYouDied" xml:space="preserve">
     <value>戦闘不能になったため、周回を停止しました。</value>
@@ -693,5 +693,14 @@
   </data>
   <data name="MapCofferStayedShut" xml:space="preserve">
     <value>宝箱から報酬を受け取れませんでした。自分で開けてから、もう一度お試しください。</value>
+  </data>
+  <data name="RunnerPlanFailed" xml:space="preserve">
+    <value>この段階の計画中に問題が発生しました。詳細は /xllog を確認してください。</value>
+  </data>
+  <data name="ZodiacFillScroll" xml:space="preserve">
+    <value>{0}を入手してマテリアを装着：{1:N0} / {2:N0}</value>
+  </data>
+  <data name="RunnerMeldMateria" xml:space="preserve">
+    <value>{1}に{0}を装着</value>
   </data>
 </root>

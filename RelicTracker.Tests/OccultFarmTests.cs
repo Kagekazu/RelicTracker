@@ -20,6 +20,13 @@ public class OccultFarmTests
         public int QuestStops;
         public bool Queued { get; set; }
         public bool PopShown { get; set; }
+        public int QueueLeaves;
+        public void LeaveQueue()
+        {
+            QueueLeaves++;
+            Queued = false;
+        }
+
         public int Commences;
         public bool FarmReady { get; set; } = true;
         public bool Farming { get; set; }
@@ -106,6 +113,7 @@ public class OccultFarmTests
         public void CancelDialog() { }
         public void CloseShop() { }
         public string? UpgradeFrom { get; set; }
+        public bool Talking => false;
         public int Upgrades;
         public void ConfirmUpgrade()
         {
@@ -141,7 +149,7 @@ public class OccultFarmTests
     public void QueuesAtJeffroyCommencesAndStartsBocchi()
     {
         var (farm, world, jeffroy) = Create();
-        Run(farm, 8);
+        Run(farm, 10);
         Assert.Equal([$"Journey to {Horn}.", "Yes."], jeffroy.Picked);
         Assert.True(world.Queued);
         Assert.Equal(0, jeffroy.Holds);
@@ -155,6 +163,17 @@ public class OccultFarmTests
         Run(farm, 3);
         Assert.True(world.Farming);
         Assert.False(farm.Finished);
+    }
+
+    [Fact]
+    public void StoppingInTheQueueLeavesIt()
+    {
+        var (farm, world, _) = Create();
+        Run(farm, 10);
+        Assert.True(world.Queued);
+
+        farm.Abort();
+        Assert.Equal((1, false), (world.QueueLeaves, world.Queued));
     }
 
     [Fact]

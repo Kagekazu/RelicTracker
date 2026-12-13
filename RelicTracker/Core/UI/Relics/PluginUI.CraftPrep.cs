@@ -90,8 +90,8 @@ public sealed partial class PluginUI
             label,
             () =>
             {
-                started = true;
-                return ArtisanIpc.TryStartRelicToolList(step, craftSlot, out var error) ? null : error ?? RelicsStrings.ArtisanDidntStartTheList;
+                started = ArtisanIpc.TryStartRelicToolList(step, craftSlot, out var error);
+                return started ? null : error ?? RelicsStrings.ArtisanDidntStartTheList;
             },
             ArtisanIpc.IsCrafting,
             () => started && !ArtisanIpc.IsListHalted(),
@@ -157,6 +157,7 @@ public sealed partial class PluginUI
             WhyUnfinished = () => runner.FailedAction is { } failed && failed != list.Label
                 ? runner.Error is { } error ? $"{failed}: {error}" : failed
                 : runner.Error ?? list.WhyUnfinished?.Invoke(),
+            DrivesItself = true,
         };
     }
 }

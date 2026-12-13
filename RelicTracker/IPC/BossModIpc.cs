@@ -14,8 +14,12 @@ internal static class BossModIpc
     [EzIPC("Presets.SetActive")] private static Func<string, bool> SetActive { get; set; } = null!;
     [EzIPC("Presets.GetActiveList")] private static Func<List<string>?> GetActiveList { get; set; } = null!;
     [EzIPC("Presets.SetActiveList")] private static Func<List<string>, bool> SetActiveList { get; set; } = null!;
+    [EzIPC("Presets.Activate")] private static Func<string, bool> ActivateAlso { get; set; } = null!;
+    [EzIPC("Presets.GetForceDisabled")] private static Func<bool> GetForceDisabled { get; set; } = null!;
+    [EzIPC("Presets.SetForceDisabled")] private static Func<bool> SetForceDisabled { get; set; } = null!;
     [EzIPC("Presets.Deactivate")] private static Func<string, bool> Deactivate { get; set; } = null!;
     private static List<string> _before = [];
+    private static bool _wasForceDisabled;
     private static bool _created;
     private static bool _active;
 
@@ -37,7 +41,8 @@ internal static class BossModIpc
 
         if (!_active)
         {
-            _before = [.. (GetActiveList() ?? []).Where(name => name != FatePreset)];
+            _wasForceDisabled = GetForceDisabled();
+            _before = _wasForceDisabled ? [] : [.. (GetActiveList() ?? []).Where(name => name != FatePreset)];
         }
 
         _active = Activate();
@@ -59,9 +64,29 @@ internal static class BossModIpc
         }
 
         _active = false;
-        if (GetActiveList()?.Contains(FatePreset) == true && !SetActiveList(_before))
+        if (GetActiveList()?.Contains(FatePreset) != true)
         {
+            return;
+        }
+
+        if (_wasForceDisabled)
+        {
+            SetForceDisabled();
+        }
+        else if (!SetActiveList(_before))
+        {
+            // One preset deleted meanwhile refuses the whole list, so the others are turned back on one by one.
             Deactivate(FatePreset);
+            _before.ForEach(name => ActivateAlso(name));
+        }
+    }
+
+    // Boss Mod can be set to drop its presets whenever combat ends. A player who force-disables it keeps it off.
+    public static void KeepFatePreset()
+    {
+        if (_active && GetActiveList() is { Count: 0 })
+        {
+            SetActive(FatePreset);
         }
     }
 

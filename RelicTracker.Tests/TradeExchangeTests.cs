@@ -81,9 +81,16 @@ public class TradeExchangeTests
         public void ReleaseHandIn() => Releases++;
         public void CloseShop() => Closes++;
         public string? UpgradeFrom => null;
+        public bool Talking => false;
         public void ConfirmUpgrade() { }
         public void StopTravel() => Stops++;
-        public void AnswerYesNo(bool yes) { }
+        public int Answers;
+
+        public void AnswerYesNo(bool yes)
+        {
+            Answers++;
+            QuestionText = null;
+        }
     }
 
     private TradeExchange Trade(FakeWorld world, Func<bool> received, Func<int>? amount = null) =>
@@ -268,6 +275,30 @@ public class TradeExchangeTests
         Assert.Equal(TradeFailure.NoHandIn, trade.Failure);
         Assert.Equal(0, world.Confirms);
         Assert.Equal(1, world.Cancels);
+    }
+
+    [Theory]
+    [InlineData("You cannot currently equip this item.", TradeFailure.None, 1)]
+    [InlineData("The materia will be lost.", TradeFailure.Question, 0)]
+    public void OnlyAHarmlessQuestionIsAnswered(string question, TradeFailure failure, int answers)
+    {
+        var world = new FakeWorld { AtNpc = true };
+        var done = false;
+        var trade = new TradeExchange(world, () => now, entry => entry == "Supra Tools (DoH)", Tool, () => done,
+            isHarmless: shown => shown.StartsWith("You cannot", StringComparison.Ordinal));
+        trade.Start();
+        while (world.Confirms == 0)
+        {
+            Run(trade, 100);
+        }
+
+        world.QuestionText = question;
+        Run(trade, 1_000);
+        Assert.Equal((failure, answers), (trade.Failure, world.Answers));
+
+        done = true;
+        Run(trade, 1_000);
+        Assert.True(trade.Finished);
     }
 
     [Fact]

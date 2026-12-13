@@ -99,7 +99,7 @@
     <value>无法核对该物品的背包数量。</value>
   </data>
   <data name="CoveredByQuestRewards" xml:space="preserve">
-    <value>任务奖励可抵扣 {0:N0}</value>
+    <value>已满足 {0:N0}</value>
   </data>
   <data name="NeededForSteps" xml:space="preserve">
     <value>{0} 所需</value>

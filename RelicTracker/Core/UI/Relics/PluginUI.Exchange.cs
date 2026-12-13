@@ -143,22 +143,18 @@ public sealed partial class PluginUI
             done,
             () => run?.Abort(),
             null,
-            () => run is { Failure: not HandInFailure.None } failed ? HandInFailureText(failed) : RelicsStrings.HandInNotEnough);
+            () => run is { Failure: not HandInFailure.None } failed ? HandInFailureText(failed) : RelicsStrings.HandInNotEnough,
+            DrivesItself: true);
     }
 
     private StepAction ItemExchangeAction(ItemExchange trade)
     {
         TradeExchange? run = null;
         var shopName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.SpecialShop>().GetRowOrDefault(trade.Shop)?.Name.ToString() ?? string.Empty;
-        bool received()
-        {
-            InvalidateOwnedCountCache();
-            return GetOnCharacterItemCount(trade.Item) >= trade.Need;
-        }
+        bool received() => GetOnCharacterItemCount(trade.Item) >= trade.Need;
 
         int wanted()
         {
-            InvalidateOwnedCountCache();
             var left = (trade.Need - (int)GetOnCharacterItemCount(trade.Item) + trade.ReceiveCount - 1) / trade.ReceiveCount;
             return Math.Min(left, (int)GetOnCharacterItemCount(trade.CostItem) / trade.CostCount);
         }
@@ -173,7 +169,7 @@ public sealed partial class PluginUI
                 }
 
                 run = new(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64,
-                    entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase), trade.Item, received, wanted);
+                    entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase), trade.Item, received, wanted, IsHarmlessTradeQuestion);
                 run.Start();
                 return null;
             },
@@ -187,7 +183,8 @@ public sealed partial class PluginUI
             null,
             () => run is { Failure: not TradeFailure.None } failed
                 ? TradeFailureText(failed.Failure, failed.Detail)
-                : Loc.Format(RelicsStrings.RunnerManualGet, ItemDisplayNames.Resolve(trade.CostItem, string.Empty)));
+                : Loc.Format(RelicsStrings.RunnerManualGet, ItemDisplayNames.Resolve(trade.CostItem, string.Empty)),
+            DrivesItself: true);
     }
 
     private static string HandInFailureText(CollectableHandIn run) => run.Failure switch

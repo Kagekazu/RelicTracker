@@ -102,7 +102,7 @@
     <value>Benötigt {0:N0} · Inventarmenge nicht verfügbar</value>
   </data>
   <data name="CoveredByQuestRewards" xml:space="preserve">
-    <value>Durch Questbelohnungen abgedeckt: {0:N0}</value>
+    <value>Bereits abgedeckt: {0:N0}</value>
   </data>
   <data name="NoArmorSetsAvailable" xml:space="preserve">
     <value>Keine Rüstungssets verfügbar.</value>
@@ -417,7 +417,7 @@
     <value>{0} ausrüsten</value>
   </data>
   <data name="RunnerRelicMissing" xml:space="preserve">
-    <value>{0} ist nicht in deinem Arsenal und kann daher nicht zum Farmen ausgerüstet werden.</value>
+    <value>{0} konnte nicht ausgerüstet werden. Der Gegenstand muss in deinem Arsenal oder Inventar liegen.</value>
   </data>
   <data name="FarmStoppedYouDied" xml:space="preserve">
     <value>Du bist gestorben, daher wurde das Farmen beendet.</value>
@@ -689,5 +689,14 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   </data>
   <data name="MapCofferStayedShut" xml:space="preserve">
     <value>Die Schatztruhe hat keine Belohnung gegeben. Öffne sie selbst und versuch es dann erneut.</value>
+  </data>
+  <data name="RunnerPlanFailed" xml:space="preserve">
+    <value>Beim Planen dieser Stufe ist etwas schiefgelaufen. Details stehen in /xllog.</value>
+  </data>
+  <data name="ZodiacFillScroll" xml:space="preserve">
+    <value>{0} besorgen und füllen: {1:N0} von {2:N0} Materia eingesetzt</value>
+  </data>
+  <data name="RunnerMeldMateria" xml:space="preserve">
+    <value>{0} in {1} einsetzen</value>
   </data>
 </root>

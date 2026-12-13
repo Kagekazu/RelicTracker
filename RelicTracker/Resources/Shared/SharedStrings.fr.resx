@@ -131,4 +131,7 @@
   <data name="HelpersToSetUp" xml:space="preserve">
     <value>Assistants ({0} à configurer)</value>
   </data>
+  <data name="OldPluginStillOn" xml:space="preserve">
+    <value>L'ancien plugin RelicTracker est encore actif. Désactivez-le dans l'installateur de plugins : Reliquary le remplace et a déjà copié votre progression.</value>
+  </data>
 </root>

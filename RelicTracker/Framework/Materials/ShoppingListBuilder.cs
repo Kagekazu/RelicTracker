@@ -66,7 +66,8 @@ public static class ShoppingListBuilder
         IReadOnlyDictionary<string, IReadOnlyList<uint>> materialIdsByName,
         string? lineFilter = null,
         IReadOnlyDictionary<string, string>? lucisFirstJobs = null,
-        Func<uint, bool>? isQuestDone = null)
+        Func<uint, bool>? isQuestDone = null,
+        Func<RelicLine, string, int, ExpansionMaterialRow, uint, uint>? usedToward = null)
     {
         var isTools = ExpansionNames.IsTools(expansionId);
 
@@ -108,6 +109,7 @@ public static class ShoppingListBuilder
         Dictionary<string, MaterialPurchase> purchaseByMaterial = new(StringComparer.OrdinalIgnoreCase);
         Dictionary<(string Source, string Material), ExpansionMaterialRow> firstRowByKey = [];
         Dictionary<(string Source, string Material), List<string>> stepsByKey = [];
+        Dictionary<(string Source, string Material), uint> usedByKey = [];
 
         // Steps that carry their own Fisher-only section (e.g. Skybuilders', Lodestar). In those
         // the blanket/crafter rows are crafter-side only; in a step with no Fisher section (e.g.
@@ -229,6 +231,14 @@ public static class ShoppingListBuilder
                 keySteps.Add(step!);
             }
 
+            if (usedToward is not null && !isTools && !row.OneTime)
+            {
+                usedByKey[key] = usedByKey.GetValueOrDefault(key) + (uint)Enumerable.Range(0, info.Status.Line.Jobs)
+                    .Where(slot => (!IsJobSpecific(row.Jobs) || (slot < row.Jobs.Count && row.Jobs[slot] == true))
+                        && !ownership.IsStepDoneOrManual(info.Status.Line, slot, info.Tier))
+                    .Sum(slot => Math.Min(perUnit, usedToward(info.Status.Line, step!, slot, row, perUnit)));
+            }
+
             if (accumulated.TryGetValue(key, out var existing))
             {
                 accumulated[key] = (existing.Need + need, Math.Min(existing.Order, info.Order), jobsNeeding, step!);
@@ -253,7 +263,7 @@ public static class ShoppingListBuilder
                 key.Material,
                 jobsNeeding,
                 questRewards,
-                ownedLookup);
+                ownedLookup) + usedByKey.GetValueOrDefault(key);
             result.Add(new()
             {
                 Step = key.Source,
