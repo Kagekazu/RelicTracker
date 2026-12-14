@@ -326,13 +326,13 @@ def npc_events(npc):
     return {int(row[index]) for index in columns if row[index] not in ("", "0")}
 
 
-# FATE drop zones aren't in the game data; these come from the step notes and are unverified until seen in game.
-# Atma: the notes only name the region, so every overworld zone of that region is a candidate.
-ATMA_REGIONS = {
-    "La Noscea": ["Lion", "Water-bearer", "Ram", "Crab", "Fish"],
-    "Thanalan": ["Bull", "Scales", "Twins", "Scorpion"],
-    "The Black Shroud": ["Archer", "Goat", "Maiden"],
+# From the journal text of the quest Up in Arms (66971), which names the zone of each Atma.
+ATMA_ZONES = {
+    "Lion": "Outer La Noscea", "Water-bearer": "Upper La Noscea", "Ram": "Middle La Noscea", "Crab": "Western La Noscea",
+    "Fish": "Lower La Noscea", "Bull": "Eastern Thanalan", "Scales": "Central Thanalan", "Twins": "Western Thanalan",
+    "Scorpion": "Southern Thanalan", "Archer": "North Shroud", "Goat": "East Shroud", "Maiden": "Central Shroud",
 }
+# From the step notes.
 LUMINOUS_ZONES = {
     "Wind": "The Sea of Clouds", "Fire": "Azys Lla", "Lightning": "The Churning Mists",
     "Ice": "Coerthas Western Highlands", "Earth": "The Dravanian Forelands", "Water": "The Dravanian Hinterlands",
@@ -376,12 +376,10 @@ def build_fates(lines):
     ids = {row["material"]: row["materialIds"][0] for rows in extra.values() for row in rows if row.get("materialIds")}
     by_name = {name: zone for zone, (_, name) in zones.items()}
     items = {}
-    for region, signs in ATMA_REGIONS.items():
-        candidates = sorted(zone for zone, (zone_region, name) in zones.items() if zone_region == region and "Pier" not in name)
-        for sign in signs:
-            items[ids[f"Atma of the {sign}"]] = {"zones": candidates, "verified": False}
+    for sign, zone_name in ATMA_ZONES.items():
+        items[ids[f"Atma of the {sign}"]] = {"zones": [by_name[zone_name]]}
     for element, zone_name in LUMINOUS_ZONES.items():
-        items[ids[f"Luminous {element} Crystal"]] = {"zones": [by_name[zone_name]], "verified": False}
+        items[ids[f"Luminous {element} Crystal"]] = {"zones": [by_name[zone_name]]}
     quests = {row["material"]: row.get("unlockQuest") for rows in extra.values() for row in rows}
     _, fates = load_sheet(SHEETS, "Fate")
     fate_ids = {int(row[0]) for row in fates if row[0].isdigit()}

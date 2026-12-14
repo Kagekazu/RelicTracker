@@ -17,6 +17,7 @@ public class FateFarmTests
         public Vector3 PlayerPosition { get; set; }
         public int PlayerLevel { get; set; } = 50;
         public bool Dead { get; set; }
+        public bool InCombat { get; set; }
         public bool BoundByDuty { get; set; }
         public List<FateInfo> FateList = [];
         public IReadOnlyList<FateInfo> Fates => FateList;
@@ -30,7 +31,7 @@ public class FateFarmTests
         public string? TravelToZone(uint territory)
         {
             ZoneTrips.Add(territory);
-            Territory = territory;
+            Territory = InCombat ? Territory : territory;
             return null;
         }
 
@@ -84,7 +85,7 @@ public class FateFarmTests
     {
         var world = new FakeWorld { Territory = 1, FateList = [Fate(7, 100)] };
         var dropped = false;
-        var farm = new FateFarm(world, () => now, [134], () => dropped);
+        var farm = new FateFarm(world, () => now, () => [134], () => dropped);
         farm.Start();
 
         Run(farm, 500);
@@ -106,7 +107,7 @@ public class FateFarmTests
     public void GoesForTheMiddleAndSettlesForInsideWhenThatCantBeReached()
     {
         var world = new FakeWorld { FateList = [Fate(7, 100)] };
-        var farm = new FateFarm(world, () => now, [134], () => false);
+        var farm = new FateFarm(world, () => now, () => [134], () => false);
         farm.Start();
         Run(farm, 500);
 
@@ -120,7 +121,7 @@ public class FateFarmTests
     public void LandsBeforeFighting()
     {
         var world = new FakeWorld { FateList = [Fate(7, 100)], Mounted = true };
-        var farm = new FateFarm(world, () => now, [134], () => false);
+        var farm = new FateFarm(world, () => now, () => [134], () => false);
         farm.Start();
         Run(farm, 2_000);
 
@@ -142,7 +143,7 @@ public class FateFarmTests
     public void AFinishedFateStopsTheFightAndPicksAnother()
     {
         var world = new FakeWorld { FateList = [Fate(7, 100)], CurrentFate = 7 };
-        var farm = new FateFarm(world, () => now, [134], () => false);
+        var farm = new FateFarm(world, () => now, () => [134], () => false);
         farm.Start();
         Run(farm, 300);
         Assert.Equal(1, world.Starts);
@@ -156,12 +157,12 @@ public class FateFarmTests
     }
 
     [Fact]
-    public void FatesThatNeverDropTheItemMoveTheFarmToTheNextZone()
+    public void BookFatesMoveOnWhenAZoneKeepsFinishingThemWithoutCredit()
     {
         var world = new FakeWorld { Territory = 134 };
-        var farm = new FateFarm(world, () => now, [134, 135], () => false);
+        var farm = new FateFarm(world, () => now, () => [134, 135], () => false, [1, 2, 3, 4]);
         farm.Start();
-        for (ushort fate = 1; fate <= FateFarm.FatesPerZone; fate++)
+        for (ushort fate = 1; fate <= FateFarm.BookFatesPerZone; fate++)
         {
             world.FateList = [Fate(fate, 10)];
             world.CurrentFate = fate;
@@ -179,7 +180,7 @@ public class FateFarmTests
     public void AZoneThatCantBeReachedFailsAfterAFewTries()
     {
         var world = new StuckWorld { Territory = 1 };
-        var farm = new FateFarm(world, () => now, [134], () => false);
+        var farm = new FateFarm(world, () => now, () => [134], () => false);
         farm.Start();
 
         Run(farm, 60_000);
@@ -194,6 +195,7 @@ public class FateFarmTests
         public Vector3 PlayerPosition => Vector3.Zero;
         public int PlayerLevel => 50;
         public bool Dead => false;
+        public bool InCombat => false;
         public bool BoundByDuty => false;
         public IReadOnlyList<FateInfo> Fates => [];
         public ushort CurrentFate => 0;
@@ -214,7 +216,7 @@ public class FateFarmTests
     public void ThePresetIsKeptOnWhileFighting()
     {
         var world = new FakeWorld { FateList = [Fate(7, 100)], CurrentFate = 7 };
-        var farm = new FateFarm(world, () => now, [134], () => false);
+        var farm = new FateFarm(world, () => now, () => [134], () => false);
         farm.Start();
         Run(farm, 5_000);
 
@@ -226,7 +228,7 @@ public class FateFarmTests
     public void DeathStopsTheRun()
     {
         var world = new FakeWorld { FateList = [Fate(7, 100)], CurrentFate = 7 };
-        var farm = new FateFarm(world, () => now, [134], () => false);
+        var farm = new FateFarm(world, () => now, () => [134], () => false);
         farm.Start();
         Run(farm, 300);
 
@@ -238,15 +240,80 @@ public class FateFarmTests
     }
 
     [Fact]
-    public void AQuietZoneMovesOnToTheNextCandidate()
+    public void AQuietZoneMovesOnAndIsTriedAgainLater()
     {
         var world = new FakeWorld { Territory = 134 };
-        var farm = new FateFarm(world, () => now, [134, 135], () => false);
+        var farm = new FateFarm(world, () => now, () => [134, 135]);
         farm.Start();
 
-        Run(farm, 6 * 60_000);
+        Run(farm, 50_000);
+        Assert.Empty(world.ZoneTrips);
 
-        Assert.Contains(135u, world.ZoneTrips);
+        Run(farm, 85_000);
+        Assert.Equal([135u, 134u], world.ZoneTrips);
+    }
+
+    [Fact]
+    public void BookFatesWaitLongerInAQuietZone()
+    {
+        var world = new FakeWorld { Territory = 134 };
+        var farm = new FateFarm(world, () => now, () => [134, 135], () => false, [7]);
+        farm.Start();
+
+        Run(farm, 4 * 60_000);
+        Assert.Empty(world.ZoneTrips);
+
+        Run(farm, 2 * 60_000);
+        Assert.Equal([135u], world.ZoneTrips);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void FinishesTheFightBeforeLeavingOrEnding(bool last)
+    {
+        var world = new FakeWorld { Territory = 135, FateList = [Fate(7, 100)], CurrentFate = 7 };
+        List<uint> left = last ? [135] : [135, 136];
+        var farm = new FateFarm(world, () => now, () => [.. left]);
+        farm.Start();
+        Run(farm, 2_000);
+
+        world.InCombat = true;
+        left.Remove(135);
+        (world.CurrentFate, world.FateList) = (0, []);
+        Run(farm, 60_000);
+        Assert.False(farm.Finished);
+        Assert.Equal((0, world.Starts - 1), (world.ZoneTrips.Count, world.Stops));
+
+        world.InCombat = false;
+        Run(farm, 2_000);
+        Assert.Equal(world.Starts, world.Stops);
+        Assert.Equal(last ? [] : [136u], world.ZoneTrips);
+        Assert.Equal((last, FarmFailure.None), (farm.Finished, farm.Failure));
+    }
+
+    [Fact]
+    public void ADropLeavesItsZoneAndTheLastOneEndsTheFarm()
+    {
+        var world = new FakeWorld { Territory = 135, FateList = [Fate(7, 100)] };
+        List<uint> left = [134, 135, 136];
+        var farm = new FateFarm(world, () => now, () => [.. left]);
+        farm.Start();
         Assert.Equal(135u, farm.CurrentZone);
+
+        Run(farm, 500);
+        world.CurrentFate = 7;
+        Run(farm, 500);
+        Assert.Equal(1, world.Starts);
+
+        left.Remove(135);
+        (world.CurrentFate, world.FateList) = (0, []);
+        Run(farm, 2_000);
+        Assert.Equal((1, 2), (world.Stops, farm.ZonesLeft));
+        Assert.Equal([136u], world.ZoneTrips);
+
+        left.Clear();
+        Run(farm, 2_000);
+        Assert.Equal((true, FarmFailure.None), (farm.Finished, farm.Failure));
     }
 }

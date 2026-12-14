@@ -47,7 +47,8 @@ public class BundledDataTests
     {
         var farming = Load<FateFarming>("fate_farming.json");
         Assert.True(farming.Steps["A Relic Reborn"]["Atma"].EquipPrevious);
-        Assert.Contains(134u, farming.Items[7858].Zones);
+        Assert.Equal([180u], farming.Items[7858].Zones);
+        Assert.All(farming.Items.Values, item => Assert.Single(item.Zones));
     }
 
     [Fact]

@@ -99,7 +99,7 @@
     <value>购物清单已保存。打开 Knightshopper，并在 {1} 下选择 {0}。</value>
   </data>
   <data name="InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker" xml:space="preserve">
-    <value>在 Knightshopper 设置中打开 IPC，启用两项购买选项，并将 Reliquary 添加到允许的插件中。</value>
+    <value>在 Knightshopper 设置中打开 IPC，启用两项购买选项，并将 RelicTracker 添加到允许的插件中。</value>
   </data>
   <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
     <value>Knightshopper 无法保存清单。请重试。</value>

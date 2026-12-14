@@ -44,7 +44,6 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
     {
         EzIPC.OnSafeInvocationException += LogIpcError;
 
-        LegacyConfigMigration.Run(Svc.PluginInterface.ConfigFile);
         Configuration = Svc.PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
         Configuration.Initialize(Svc.PluginInterface);
         Resources.Localization.Init(Configuration);

@@ -207,6 +207,7 @@ public sealed partial class PluginUI
         List<StepAction> fish = [];
         List<StepAction> farms = [];
         Dictionary<(uint Horn, uint Quest), List<(uint Id, string Name)>> occultDrops = [];
+        List<(uint Id, string Name, List<uint> Zones)> fateDrops = [];
         HashSet<uint> materialQuests = [];
         var quests = catalog.QuestsFor(line.CollectType, stepName)?.ForSlot(slot);
         // Farming that needs this stage's starting weapon equipped can't run ahead of the stage.
@@ -259,7 +260,7 @@ public sealed partial class PluginUI
                     break;
                 case "content" when farmStep is not null && catalog.Farming!.Items.TryGetValue(itemId, out var farmItem)
                                    && BossModIpc.IsReady && MappingTheRealmIpc.IsReady:
-                    farms.Add(FarmAction(itemId, item.Name, farmItem, () => StepItemRemaining(line, stepName, slot, itemId) == 0));
+                    fateDrops.Add((itemId, item.Name, farmItem.Zones));
                     break;
                 case "buy" when item.Resolved && KnightshopperIpc.IsReady && KnightshopperIpc.TryParseCurrency(item.ObtainVia, out var currency):
                     if (!purchases.TryGetValue(currency, out var list))
@@ -286,6 +287,18 @@ public sealed partial class PluginUI
                     manual.Add(plugin is null ? task : Loc.Format(RelicsStrings.RunnerNeedsPlugin, task, plugin));
                     break;
             }
+        }
+
+        if (fateDrops.Count > 0)
+        {
+            IReadOnlyList<uint> ZonesLeft()
+            {
+                InvalidateOwnedCountCache();
+                var missing = GetStepItems(line, stepName, slot).Where(item => item.Need > item.Owned).Select(item => item.ItemId).ToHashSet();
+                return [.. fateDrops.Where(drop => missing.Contains(drop.Id)).SelectMany(drop => drop.Zones).Distinct()];
+            }
+
+            farms.Add(FarmAction(string.Join(", ", fateDrops.Select(drop => drop.Name)), ZonesLeft().Count, ZonesLeft));
         }
 
         foreach (var ((horn, quest), drops) in occultDrops)

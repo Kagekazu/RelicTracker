@@ -219,46 +219,12 @@ public sealed partial class PluginUI
         _ => null,
     };
 
-    // Farms FATEs for one drop; the zone it finally drops in is remembered and tried first next time.
-    private StepAction FarmAction(uint itemId, string itemName, FarmItem farmItem, Func<bool> isDone)
-    {
-        FateFarm? run = null;
-        return RunAction(
-            Loc.Format(RelicsStrings.RunnerFarmFates, itemName),
-            () => run = new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, DropZones(), isDone),
-            isDone,
-            FarmFailureText) with
-        {
-            Finished = () =>
-            {
-                if (run is { Failure: FarmFailure.None } && isDone() && config.FateDropZones.GetValueOrDefault(itemId) != run.CurrentZone)
-                {
-                    config.FateDropZones[itemId] = run.CurrentZone;
-                    config.OnSettingChanged();
-                }
-            },
-        };
-
-        // Read when the farm starts: the farms before it in the same run may have found their zones.
-        List<uint> DropZones()
-        {
-            List<uint> zones = [.. farmItem.Zones];
-            if (config.FateDropZones.TryGetValue(itemId, out var learned) && zones.Remove(learned))
-            {
-                zones.Insert(0, learned);
-                return zones;
-            }
-
-            // A zone known to drop a different item of the same kind can't be this one's.
-            var taken = config.FateDropZones.Where(entry => entry.Key != itemId).Select(entry => entry.Value).ToHashSet();
-            if (zones.Any(zone => !taken.Contains(zone)))
-            {
-                zones.RemoveAll(taken.Contains);
-            }
-
-            return zones;
-        }
-    }
+    private StepAction FarmAction(string itemNames, int zones, Func<IReadOnlyList<uint>> zonesLeft) => RunAction(
+        Loc.Format(RelicsStrings.RunnerFarmFates, itemNames),
+        () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, zonesLeft),
+        () => zonesLeft().Count == 0,
+        FarmFailureText,
+        farm => $"{ZoneName(farm.CurrentZone)} ({zones - farm.ZonesLeft} / {zones})");
 
     private static string? FarmFailureText(FateFarm farm) => farm.Failure switch
     {

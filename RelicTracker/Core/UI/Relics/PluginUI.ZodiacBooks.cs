@@ -220,7 +220,7 @@ public sealed partial class PluginUI
         ushort[] only = [.. fates.Select(fate => (ushort)fate.Fate)];
         return RunAction(
             RelicsStrings.RunnerBookFates,
-            () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, zones, done, only),
+            () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, () => zones, done, only),
             done,
             FarmFailureText);
     }

@@ -18,7 +18,7 @@ Reliquary used to be called RelicTracker.
 3. Open `/xlplugins` and install **Reliquary** and **MogVault**. MogVault counts the relics and materials in your bags, retainers, dresser and armoire.
 4. Open Reliquary with `/reliquary`.
 
-**Coming from RelicTracker?** Your saved progress moves over the first time you start Reliquary. `/relictracker` and `/rtracker` still work. If you use Knightshopper, allow Reliquary once in its IPC settings.
+**Coming from RelicTracker?** It's the same plugin with a new name, so it updates like before and keeps your progress. `/relictracker` and `/rtracker` still work.
 
 ## How to use it
 
@@ -81,7 +81,7 @@ Keep them up to date: some steps only work with the newest versions.
 
 **A helper isn't working.** Open the **Helpers** tab. It shows whether the plugin is installed, switched on and ready, and how to fix it.
 
-**Knightshopper won't buy anything.** In Knightshopper's **IPC** settings, turn on both purchase options and add Reliquary to the allowed plugins.
+**Knightshopper won't buy anything.** In Knightshopper's **IPC** settings, turn on both purchase options and add RelicTracker (the name it knows Reliquary by) to the allowed plugins.
 
 **Quests don't turn themselves in.** Turn on **Configure TextAdvance** in Questionable's settings.
 
@@ -93,4 +93,4 @@ Keep them up to date: some steps only work with the newest versions.
 
 ## Support
 
-[Issues](https://github.com/Kagekazu/Reliquary/issues) · [Ko-fi](https://ko-fi.com/kagekazu)
+[Issues](https://github.com/Kagekazu/RelicTracker/issues) · [Ko-fi](https://ko-fi.com/kagekazu)

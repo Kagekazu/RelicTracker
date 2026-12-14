@@ -99,7 +99,4 @@
   <data name="HelpersToSetUp" xml:space="preserve">
     <value>輔助插件（{0} 個待設定）</value>
   </data>
-  <data name="OldPluginStillOn" xml:space="preserve">
-    <value>舊插件 RelicTracker 仍在啟用。請在插件安裝器中將其關閉：Reliquary 已取代它，並已複製你的進度。</value>
-  </data>
 </root>

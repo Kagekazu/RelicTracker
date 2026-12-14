@@ -99,7 +99,7 @@
     <value>Shopping list saved. Open Knightshopper and select {0} under {1}.</value>
   </data>
   <data name="InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker" xml:space="preserve">
-    <value>In Knightshopper Settings, open IPC, turn on both purchase options, and add Reliquary to the allowed plugins.</value>
+    <value>In Knightshopper Settings, open IPC, turn on both purchase options, and add RelicTracker to the allowed plugins.</value>
   </data>
   <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
     <value>Knightshopper could not save the list. Try again.</value>

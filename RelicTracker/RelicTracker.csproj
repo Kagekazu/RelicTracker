@@ -3,8 +3,6 @@
     <PropertyGroup>
         <Authors>Kagekazu</Authors>
         <Version>3.0.0.0</Version>
-        <AssemblyName>Reliquary</AssemblyName>
-        <RootNamespace>RelicTracker</RootNamespace>
     </PropertyGroup>
 
     <PropertyGroup>
@@ -33,7 +31,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <None Update="Reliquary.json">
+        <None Update="RelicTracker.json">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
         <None Include="..\images\icon.png" Link="images\icon.png">

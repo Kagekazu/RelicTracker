@@ -99,7 +99,7 @@
     <value>Liste d'achats enregistrée. Ouvrez Knightshopper et sélectionnez {0} sous {1}.</value>
   </data>
   <data name="InKnightshopperSettingsOpenIpcTurnOnBothPurchaseOptionsAndAddRelicTracker" xml:space="preserve">
-    <value>Dans les paramètres de Knightshopper, ouvrez IPC, activez les deux options d'achat et ajoutez Reliquary aux plugins autorisés.</value>
+    <value>Dans les paramètres de Knightshopper, ouvrez IPC, activez les deux options d'achat et ajoutez RelicTracker aux plugins autorisés.</value>
   </data>
   <data name="KnightshopperCouldNotSaveTheListTryAgain" xml:space="preserve">
     <value>Knightshopper n'a pas pu enregistrer la liste. Réessayez.</value>

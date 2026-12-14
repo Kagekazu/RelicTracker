@@ -20,6 +20,8 @@ public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
 
     public bool Dead => Svc.Objects.LocalPlayer?.IsDead ?? false;
 
+    public bool InCombat => Svc.Condition[ConditionFlag.InCombat];
+
     public bool BoundByDuty =>
         Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BoundByDuty56] || Svc.Condition[ConditionFlag.BoundByDuty95]
         || (GenericHelpers.TryGetAddonByName<FFXIVClientStructs.FFXIV.Component.GUI.AtkUnitBase>("ContentsFinderConfirm", out var pop) && pop->IsVisible);

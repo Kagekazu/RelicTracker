@@ -1,0 +1,16 @@
+{
+  "Author": "Kagekazu",
+  "Name": "Reliquary",
+  "Punchline": "See what every relic still needs, and let your helper plugins do the work.",
+  "Description": "Shows what every relic weapon, tool and armor set still needs on each of your jobs. With helper plugins like Questionable, Artisan, Knightshopper and AutoDuty, it can also do relic weapon and tool steps for you: quests, shopping, gathering, crafting, farming and trading. MogVault counts your relics and materials in bags, retainers, dresser and armoire. Linking FFXIV Collect is optional and covers relics you no longer have.",
+  "InternalName": "RelicTracker",
+  "IconUrl": "https://raw.githubusercontent.com/Kagekazu/RelicTracker/main/images/icon.png",
+  "RepoUrl": "https://github.com/Kagekazu/RelicTracker",
+  "Tags": [
+    "relic",
+    "inventory",
+    "crafting",
+    "utility"
+  ],
+  "Changelog": "- RelicTracker is now called Reliquary. Your progress and settings stay as they are. Open it with /reliquary; /relictracker and /rtracker still work.\n- New \"Do this step\" button on relic weapons and tools. With your helper plugins, Reliquary does the quests, shopping, gathering, crafting, farming and trading for you. Before you start, it shows what is left for you, and Stop works at any time.\n- New \"Finish this relic\" button: runs all the remaining stages in a row, and stops when it needs you.\n- Zodiac weapons: farms Atma, works through the Animus books, digs up Alexandrite with treasure maps, fills Nexus light, awakens Mahatma and does the trades.\n- Anima and Manderville weapons: buys the tomestone materials and does the upgrade quests. Luminous crystals are farmed from FATEs. Some Anima dungeons and trials are still yours.\n- Phantom weapons: does the quests, crafts and trades, and farms the Occult Crescent drops with BOCCHI.\n- Eureka and Resistance weapons: does the quests and trades. Farming inside Eureka and Bozja is still yours.\n- Tools: Lucis, Skysteel, Resplendent (crafters), Splendorous and Cosmic tools can be upgraded too, collectables included.\n- Short on tomestones? Reliquary farms them with AutoDuty and Duty Support, then buys what the step needs. Choose the duty or turn this off in the settings.\n- Materials on your retainers are fetched for you when a step needs them.\n- New look: your relics are on the left, and each page shows the stage you're on and what it still needs.\n- New Overview tab: every stage of every weapon and tool against every job.\n- The Materials tab now has one page per relic, with \"Buy all\", \"Craft all\" and \"Gather all\".\n- New Helpers tab: which plugins Reliquary can use, what they do, and how to fix one that isn't ready.\n- Now in German, French, Japanese, Korean, Simplified Chinese and Traditional Chinese.\n- Collectables and high-quality items now count toward what you need, and relics in your armoire stay marked as done.\n- Fixed counts: Cosmic tools are no longer marked done one stage early, Alchemist's Splendorous materials are no longer too low, and armor stages no longer count the same materials twice.\n- Keep your helper plugins up to date: some steps need their newest versions."
+}

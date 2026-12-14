@@ -10,6 +10,7 @@ public interface IFateWorld
     Vector3 PlayerPosition { get; }
     int PlayerLevel { get; }
     bool Dead { get; }
+    bool InCombat { get; }
     bool BoundByDuty { get; }
     IReadOnlyList<FateInfo> Fates { get; }
     ushort CurrentFate { get; }
@@ -27,26 +28,28 @@ public interface IFateWorld
 
 public enum FarmFailure { None, Died, Duty, Travel, Fighting }
 
-// Farms FATEs in the given zones until `done` reports the drop is in; Reliquary's Boss Mod preset fights.
+// Farms FATEs in the zones that still have something to drop; Reliquary's Boss Mod preset fights.
 // `only`, when given, limits the farm to those FATEs (Trials of the Braves books name exact FATEs).
-public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList<uint> zones, Func<bool> done, IReadOnlyCollection<ushort>? only = null) : IRun
+public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnlyList<uint>> zones, Func<bool>? done = null, IReadOnlyCollection<ushort>? only = null) : IRun
 {
     public const int MinSecondsLeft = 120;
     public const int MaxProgress = 70;
-    private const long ZoneQuietMs = 5 * 60_000;
+    private const long ZoneQuietMs = 60_000;
+    private const long BookQuietMs = 5 * 60_000;
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long RetryTravelMs = 5_000;
+    private const long StopTravelMs = 1_000;
     private const long DoneCheckMs = 1_000;
     private const long DismountMs = 1_000;
-    // The zone decides which Atma drops, so a zone that keeps finishing FATEs without it is the wrong one.
-    public const int FatesPerZone = 4;
+    public const int BookFatesPerZone = 4;
     private const int TravelAttempts = 3;
     private const float Middle = 5f;
 
     private enum Phase { Zone, Pick, ToFate, Fight, Done }
 
     private Phase phase = Phase.Zone;
-    private int zoneIndex;
+    private IReadOnlyList<uint> order = [];
+    private IReadOnlyList<uint> left = [];
     private long phaseStarted;
     private long quietSince = -1;
     private ushort target;
@@ -66,9 +69,16 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
 
     public string? Detail { get; private set; }
 
-    public uint CurrentZone => zones.Count > 0 ? zones[zoneIndex % zones.Count] : 0;
+    public uint CurrentZone { get; private set; }
 
-    public void Start() => phaseStarted = clockMs();
+    public int ZonesLeft => left.Count;
+
+    public void Start()
+    {
+        phaseStarted = clockMs();
+        order = left = zones();
+        CurrentZone = left.Contains(world.Territory) ? world.Territory : left.FirstOrDefault();
+    }
 
     public static FateInfo? Pick(IReadOnlyList<FateInfo> fates, Vector3 from, int playerLevel, IReadOnlyCollection<ushort>? only = null) =>
         fates.Where(fate => !fate.Escort && (only is null || only.Contains(fate.Id)) && fate.Level <= playerLevel && fate.SecondsLeft >= MinSecondsLeft && fate.Progress < MaxProgress)
@@ -87,12 +97,20 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
         if (lastDoneCheck == long.MinValue || clock - lastDoneCheck >= DoneCheckMs)
         {
             lastDoneCheck = clock;
-            isDone = done();
+            left = zones();
+            isDone = done?.Invoke() ?? left.Count == 0;
         }
 
         if (isDone)
         {
-            Stop(Phase.Done);
+            // What follows (gear changes, travel) is refused in combat.
+            if (!world.InCombat || world.Dead)
+            {
+                Stop(Phase.Done);
+                return;
+            }
+
+            FightOff(clock);
             return;
         }
 
@@ -109,6 +127,18 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
         }
 
         var now = clockMs();
+        if (left.Count > 0 && !left.Contains(CurrentZone))
+        {
+            if (world.Travelling)
+            {
+                // MappingTheRealm refuses a new route until the stopped one has ended.
+                world.StopTravel();
+                lastTravel = now - RetryTravelMs + StopTravelMs;
+            }
+
+            NextZone(now);
+        }
+
         switch (phase)
         {
             case Phase.Zone:
@@ -123,8 +153,13 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
                     world.StopTravel();
                     Fail(FarmFailure.Travel, null);
                 }
+                else if (!world.Travelling && world.InCombat)
+                {
+                    FightOff(now);
+                }
                 else if (!world.Travelling && (lastTravel == long.MinValue || now - lastTravel >= RetryTravelMs))
                 {
+                    StopFight();
                     if (++travelAttempts > TravelAttempts)
                     {
                         Fail(FarmFailure.Travel, world.TravelError);
@@ -163,11 +198,9 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
                 }
 
                 quietSince = quietSince < 0 ? now : quietSince;
-                if (zones.Count > 1 && now - quietSince > ZoneQuietMs)
+                if (left.Count > 1 && now - quietSince > (only is null ? ZoneQuietMs : BookQuietMs))
                 {
-                    quietSince = -1;
-                    zoneIndex++;
-                    Next(Phase.Zone, now);
+                    NextZone(now);
                 }
 
                 break;
@@ -185,10 +218,9 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
                 }
                 else if (world.CurrentFate == target)
                 {
-                    if (!world.Travelling && now - lastDismount >= DismountMs)
+                    if (!world.Travelling)
                     {
-                        lastDismount = now;
-                        world.Dismount();
+                        Dismount(now);
                     }
                 }
                 else if (!world.Travelling && now - phaseStarted > 5_000)
@@ -202,19 +234,17 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
                 if (world.Fates.All(fate => fate.Id != target) || world.CurrentFate != target)
                 {
                     StopFight();
-                    if (zones.Count > 1 && ++fatesInZone >= FatesPerZone)
+                    if (only is not null && left.Count > 1 && ++fatesInZone >= BookFatesPerZone)
                     {
-                        zoneIndex++;
-                        Next(Phase.Zone, now);
+                        NextZone(now);
                         break;
                     }
 
                     Next(Phase.Pick, now);
                 }
-                else if (now - lastFightCheck >= DoneCheckMs)
+                else
                 {
-                    lastFightCheck = now;
-                    world.KeepFighting();
+                    KeepFighting(now);
                 }
 
                 break;
@@ -225,18 +255,56 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
 
     private void Fight(long now)
     {
-        if (!fighting)
+        if (Engage())
         {
-            if (world.StartFighting() is { } error)
-            {
-                Fail(FarmFailure.Fighting, error);
-                return;
-            }
+            Next(Phase.Fight, now);
+        }
+    }
 
-            fighting = true;
+    private bool Engage()
+    {
+        if (!fighting && world.StartFighting() is { } error)
+        {
+            Fail(FarmFailure.Fighting, error);
+            return false;
         }
 
-        Next(Phase.Fight, now);
+        fighting = true;
+        return true;
+    }
+
+    private void FightOff(long now)
+    {
+        if (world.Travelling)
+        {
+            world.StopTravel();
+        }
+        else if (world.Mounted)
+        {
+            Dismount(now);
+        }
+        else if (Engage())
+        {
+            KeepFighting(now);
+        }
+    }
+
+    private void KeepFighting(long now)
+    {
+        if (now - lastFightCheck >= DoneCheckMs)
+        {
+            lastFightCheck = now;
+            world.KeepFighting();
+        }
+    }
+
+    private void Dismount(long now)
+    {
+        if (now - lastDismount >= DismountMs)
+        {
+            lastDismount = now;
+            world.Dismount();
+        }
     }
 
     private void StopFight()
@@ -246,6 +314,13 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
             fighting = false;
             world.StopFighting();
         }
+    }
+
+    private void NextZone(long now)
+    {
+        CurrentZone = order.SkipWhile(zone => zone != CurrentZone).Skip(1).Concat(order).FirstOrDefault(left.Contains, left[0]);
+        quietSince = -1;
+        Next(Phase.Zone, now);
     }
 
     private void Next(Phase next, long now)

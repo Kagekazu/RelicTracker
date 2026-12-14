@@ -141,12 +141,6 @@ namespace RelicTracker.Resources.Shared {
             }
         }
 
-        internal static string OldPluginStillOn {
-            get {
-                return ResourceManager.GetString("OldPluginStillOn", resourceCulture);
-            }
-        }
-
         internal static string OpenMaterialsX {
             get {
                 return ResourceManager.GetString("OpenMaterialsX", resourceCulture);
