@@ -251,6 +251,12 @@
   <data name="RunnerGather" xml:space="preserve">
     <value>{0} sammeln</value>
   </data>
+  <data name="RunnerGathered" xml:space="preserve">
+    <value>{0} / {1} gesammelt</value>
+  </data>
+  <data name="RunnerGatheredNextNode" xml:space="preserve">
+    <value>{0} / {1} gesammelt, nächste Sammelstelle in {2}</value>
+  </data>
   <data name="RunnerFish" xml:space="preserve">
     <value>{0} angeln</value>
   </data>

@@ -687,6 +687,18 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerGathered {
+            get {
+                return ResourceManager.GetString("RunnerGathered", resourceCulture);
+            }
+        }
+
+        internal static string RunnerGatheredNextNode {
+            get {
+                return ResourceManager.GetString("RunnerGatheredNextNode", resourceCulture);
+            }
+        }
+
         internal static string RunnerGetBook {
             get {
                 return ResourceManager.GetString("RunnerGetBook", resourceCulture);

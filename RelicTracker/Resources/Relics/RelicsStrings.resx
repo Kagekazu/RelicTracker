@@ -250,6 +250,12 @@
   <data name="RunnerGather" xml:space="preserve">
     <value>Gather {0}</value>
   </data>
+  <data name="RunnerGathered" xml:space="preserve">
+    <value>{0} / {1} gathered</value>
+  </data>
+  <data name="RunnerGatheredNextNode" xml:space="preserve">
+    <value>{0} / {1} gathered, next node in {2}</value>
+  </data>
   <data name="RunnerFish" xml:space="preserve">
     <value>Catch {0}</value>
   </data>

@@ -254,6 +254,12 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
   <data name="RunnerGather" xml:space="preserve">
     <value>Récolter {0}</value>
   </data>
+  <data name="RunnerGathered" xml:space="preserve">
+    <value>{0} / {1} récoltés</value>
+  </data>
+  <data name="RunnerGatheredNextNode" xml:space="preserve">
+    <value>{0} / {1} récoltés, prochain point de récolte dans {2}</value>
+  </data>
   <data name="RunnerFish" xml:space="preserve">
     <value>Pêcher {0}</value>
   </data>

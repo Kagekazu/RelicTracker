@@ -150,6 +150,7 @@ public sealed partial class PluginUI
             WhyUnfinished = () => runner.FailedAction is { } failed && failed != list.Label
                 ? runner.Error is { } error ? $"{failed}: {error}" : failed
                 : runner.Error ?? list.WhyUnfinished?.Invoke(),
+            Status = () => runner.CurrentStatus is { } status ? $"{runner.CurrentLabel}: {status}" : null,
             DrivesItself = true,
         };
     }

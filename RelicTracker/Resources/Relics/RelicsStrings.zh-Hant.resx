@@ -250,6 +250,12 @@
   <data name="RunnerGather" xml:space="preserve">
     <value>採集{0}</value>
   </data>
+  <data name="RunnerGathered" xml:space="preserve">
+    <value>已採集 {0} / {1}</value>
+  </data>
+  <data name="RunnerGatheredNextNode" xml:space="preserve">
+    <value>已採集 {0} / {1}，距離下一個採集點出現還有 {2}</value>
+  </data>
   <data name="RunnerFish" xml:space="preserve">
     <value>釣取{0}</value>
   </data>

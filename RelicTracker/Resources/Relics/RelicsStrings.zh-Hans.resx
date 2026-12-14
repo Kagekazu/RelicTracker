@@ -251,6 +251,12 @@
   <data name="RunnerGather" xml:space="preserve">
     <value>采集 {0}</value>
   </data>
+  <data name="RunnerGathered" xml:space="preserve">
+    <value>已采集 {0} / {1}</value>
+  </data>
+  <data name="RunnerGatheredNextNode" xml:space="preserve">
+    <value>已采集 {0} / {1}，距离下一个采集点出现还有 {2}</value>
+  </data>
   <data name="RunnerFish" xml:space="preserve">
     <value>钓取 {0}</value>
   </data>

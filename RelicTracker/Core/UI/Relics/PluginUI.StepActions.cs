@@ -76,14 +76,33 @@ public sealed partial class PluginUI
             QuestionableIpc.StopReason);
     }
 
-    private static StepAction GatherAction(uint item, uint amount, string what, Func<bool> isDone) => new(
-        Loc.Format(RelicsStrings.RunnerGather, what),
-        () => GatherChillIpc.TryStartJob(item, amount, out var error) ? null : error,
-        GatherChillIpc.IsOwnJobActive,
-        isDone,
-        GatherChillIpc.CancelOwnJob,
-        null,
-        GatherChillIpc.JobFailure);
+    private static StepAction GatherAction(uint item, uint amount, string what, Func<bool> isDone)
+    {
+        (int Start, int Length)[]? windows = null;
+        return new(
+            Loc.Format(RelicsStrings.RunnerGather, what),
+            () => GatherChillIpc.TryStartJob(item, amount, out var error) ? null : error,
+            GatherChillIpc.IsOwnJobActive,
+            isDone,
+            GatherChillIpc.CancelOwnJob,
+            null,
+            GatherChillIpc.JobFailure,
+            () => GatherStatus(windows ??= NodeTimes.Of(Svc.Data.Excel, item)));
+    }
+
+    private static unsafe string? GatherStatus((int Start, int Length)[] windows)
+    {
+        var (gathered, wanted) = GatherChillIpc.JobProgress();
+        if (wanted == 0)
+        {
+            return null;
+        }
+
+        var eorzeaMinutes = FFXIVClientStructs.FFXIV.Client.System.Framework.Framework.Instance()->ClientTime.EorzeaTime / 60d;
+        return NodeTimes.UntilOpen(windows, eorzeaMinutes) is { } wait && wait > TimeSpan.Zero
+            ? Loc.Format(RelicsStrings.RunnerGatheredNextNode, gathered, wanted, $"{(int)wait.TotalMinutes}:{wait.Seconds:00}")
+            : Loc.Format(RelicsStrings.RunnerGathered, gathered, wanted);
+    }
 
     private static StepAction FishAction(uint item, uint amount, string what, Func<bool> isDone) => new(
         Loc.Format(RelicsStrings.RunnerFish, what),

@@ -20,6 +20,7 @@ internal static class GatherChillIpc
     [EzIPC("CancelJob")] private static Func<string, Guid, bool> Cancel { get; set; } = null!;
     private static Guid _jobId;
     private static string? _jobFailure;
+    private static (int Gathered, int Wanted) _jobProgress;
     private static readonly Dictionary<uint, bool> CanGatherCache = [];
 
     static GatherChillIpc() => EzIPC.Init(typeof(GatherChillIpc), InternalName, SafeWrapper.AnyException);
@@ -67,6 +68,7 @@ internal static class GatherChillIpc
         if (result == 0 && jobId != Guid.Empty)
         {
             _jobFailure = null;
+            _jobProgress = (0, (int)amount);
             _jobId = jobId;
             return true;
         }
@@ -90,11 +92,14 @@ internal static class GatherChillIpc
         }
 
         var job = GetJob(_jobId);
+        _jobProgress = (job.Gathered, job.Wanted);
         _jobFailure = job.State == JobFailed && !string.IsNullOrWhiteSpace(job.Message) ? job.Message : null;
         return job.State is JobRunning or JobStopping;
     }
 
     public static string? JobFailure() => _jobFailure;
+
+    public static (int Gathered, int Wanted) JobProgress() => _jobProgress;
 
     public static void CancelOwnJob()
     {

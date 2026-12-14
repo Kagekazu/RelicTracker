@@ -254,6 +254,12 @@
   <data name="RunnerGather" xml:space="preserve">
     <value>{0}を採集</value>
   </data>
+  <data name="RunnerGathered" xml:space="preserve">
+    <value>{0} / {1} 採集済み</value>
+  </data>
+  <data name="RunnerGatheredNextNode" xml:space="preserve">
+    <value>{0} / {1} 採集済み、次の採集場所まで{2}</value>
+  </data>
   <data name="RunnerFish" xml:space="preserve">
     <value>{0}を釣る</value>
   </data>
