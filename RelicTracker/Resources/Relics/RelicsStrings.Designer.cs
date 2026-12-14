@@ -807,6 +807,18 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerOldRelicGone {
+            get {
+                return ResourceManager.GetString("RunnerOldRelicGone", resourceCulture);
+            }
+        }
+
+        internal static string RunnerOldRelicGoneStops {
+            get {
+                return ResourceManager.GetString("RunnerOldRelicGoneStops", resourceCulture);
+            }
+        }
+
         internal static string RunnerOldRelicStored {
             get {
                 return ResourceManager.GetString("RunnerOldRelicStored", resourceCulture);

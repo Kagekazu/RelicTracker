@@ -1,12 +1,9 @@
 namespace RelicTracker.IPC;
 
-// AutoRetainer and YesAlready answer the same retainer windows, so they wait while Reliquary is at the bell.
+// AutoRetainer answers the same retainer windows, so it waits while Reliquary is at the bell.
 internal static class RetainerHelpersPause
 {
-    private const string Name = "Reliquary";
-
     private static bool _suppressed;
-    private static HashSet<string>? _yesAlready;
 
     public static void Hold()
     {
@@ -23,12 +20,6 @@ internal static class RetainerHelpersPause
         {
             Svc.Log.Debug(ex, "[Reliquary] Couldn't pause AutoRetainer.");
         }
-
-        if (_yesAlready is null && Svc.PluginInterface.TryGetData<HashSet<string>>("YesAlready.StopRequests", out var requests))
-        {
-            _yesAlready = requests;
-            requests.Add(Name);
-        }
     }
 
     public static void Release()
@@ -44,13 +35,6 @@ internal static class RetainerHelpersPause
             {
                 Svc.Log.Debug(ex, "[Reliquary] Couldn't resume AutoRetainer.");
             }
-        }
-
-        if (_yesAlready is not null)
-        {
-            _yesAlready.Remove(Name);
-            _yesAlready = null;
-            Svc.PluginInterface.RelinquishData("YesAlready.StopRequests");
         }
     }
 }

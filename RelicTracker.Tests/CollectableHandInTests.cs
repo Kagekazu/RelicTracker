@@ -56,6 +56,7 @@ public class CollectableHandInTests
         public IReadOnlyList<string>? ListEntries { get; private set; }
         public string? UpgradeFrom => null;
         public bool Talking => false;
+        public void SkipTalk() { }
         public int Talks;
 
         public string? StartTravel() => null;

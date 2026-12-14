@@ -137,6 +137,8 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
 
     public bool Talking => Ready("Talk", out _);
 
+    public void SkipTalk() => Open<AddonMaster.Talk>("Talk")?.Click();
+
     public bool TakeHandIn() => TextAdvanceIpc.TryTakeHandIn(skipTalk);
 
     public void ReleaseHandIn() => TextAdvanceIpc.ReleaseHandIn();

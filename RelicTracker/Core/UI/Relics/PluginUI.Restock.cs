@@ -86,14 +86,41 @@ public sealed partial class PluginUI
                 () => [.. atRetainers.Where(id => !OnCharacter(id)).Select(id => new RetainerRequest(id, false, 1))]));
         }
 
-        var elsewhere = stored.Except(atRetainers).Select(id => ItemDisplayNames.Resolve(id)).ToArray();
-        if (elsewhere.Length == 0)
+        // Only Zodiac: a Skysteel base tool is sold too, for 80,000 gil.
+        var (elsewhere, buy, gone) = OldRelic.Sort(stored.Except(atRetainers), id => !MogVaultIpc.IsReady || SeenInStorage(id),
+            id => line.CollectType == ZodiacLine && SoldForGil(id));
+        static string Names(IEnumerable<uint> ids) => string.Join(", ", ids.Select(id => ItemDisplayNames.Resolve(id)));
+        var gil = KnightshopperIpc.CurrencyLabel(KnightshopperCurrency.Gil);
+        if (buy.Length > 0 && KnightshopperIpc.IsReady)
         {
-            return true;
+            fetch.Add(KnightshopperAction(Loc.Format(RelicsStrings.RunnerBuy, Names(buy), gil), KnightshopperCurrency.Gil,
+                () => [.. buy.Where(id => !OnCharacter(id)).Select(id => (id, 1u))], () => buy.All(OnCharacter)));
+            buy = [];
         }
 
-        manual.Insert(0, Loc.Format(RelicsStrings.RunnerOldRelicStored, string.Join(", ", elsewhere)));
-        return false;
+        List<string> tasks = [];
+        if (elsewhere.Length > 0)
+        {
+            tasks.Add(Loc.Format(RelicsStrings.RunnerOldRelicStored, Names(elsewhere)));
+        }
+
+        if (buy.Length > 0)
+        {
+            tasks.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerManualBuy, Names(buy), gil), "Knightshopper"));
+        }
+
+        if (gone.Length > 0)
+        {
+            tasks.Add(Loc.Format(RelicsStrings.RunnerOldRelicGone, Names(gone)));
+        }
+
+        if (buy.Length + gone.Length > 0)
+        {
+            tasks.Add(RelicsStrings.RunnerOldRelicGoneStops);
+        }
+
+        manual.InsertRange(0, tasks);
+        return tasks.Count == 0;
     }
 
     private static StepAction RestockAction(IReadOnlyList<string> names, Func<List<RetainerRequest>> plan)

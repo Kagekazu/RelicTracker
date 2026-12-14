@@ -669,6 +669,12 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>Sertir {0} sur {1}</value>
   </data>
+  <data name="RunnerOldRelicGone" xml:space="preserve">
+    <value>L'amélioration demande ceci, mais ce n'est ni dans votre inventaire ni dans un rangement visible par Reliquary : {0}</value>
+  </data>
+  <data name="RunnerOldRelicGoneStops" xml:space="preserve">
+    <value>Les étapes suivantes ne sont pas préparées tant que vous ne l'avez pas. Si c'est dans le bahut personnel ou la coiffeuse mirage, ouvrez-les une fois.</value>
+  </data>
   <data name="RunnerOldRelicStored" xml:space="preserve">
     <value>L'amélioration demande ceci dans votre inventaire ou votre arsenal. Sortez-le du bahut personnel ou de l'endroit où il est rangé : {0}</value>
   </data>

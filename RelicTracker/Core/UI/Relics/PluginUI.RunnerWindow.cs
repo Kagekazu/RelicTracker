@@ -17,6 +17,7 @@ public sealed partial class PluginUI
         DrawRunnerActions();
         if (stepRunner.IsRunning)
         {
+            DrawStepRunnerManual();
             if (ImGui.Button(RelicsStrings.RunnerStop + "##runner_stop"))
             {
                 chainLine = null;
@@ -67,16 +68,22 @@ public sealed partial class PluginUI
             ImGui.TextColored(GoodColor, RelicsStrings.RunnerDone);
         }
 
-        if (stepRunner.Manual.Count > 0)
+        ImGui.PopTextWrapPos();
+        DrawStepRunnerManual();
+    }
+
+    private void DrawStepRunnerManual()
+    {
+        if (stepRunner.Manual.Count == 0)
         {
-            ImGui.TextColored(HeaderColor, RelicsStrings.RunnerStillYours);
-            foreach (var line in stepRunner.Manual)
-            {
-                ImGui.BulletText(line);
-            }
+            return;
         }
 
-        ImGui.PopTextWrapPos();
+        ImGui.TextColored(HeaderColor, RelicsStrings.RunnerStillYours);
+        foreach (var line in stepRunner.Manual)
+        {
+            ImGui.BulletText(line);
+        }
     }
 
     private void DrawRunnerActions()

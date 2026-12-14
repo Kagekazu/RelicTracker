@@ -68,6 +68,7 @@ public class TalkTradeTests
         public void CloseShop() { }
         public string? UpgradeFrom { get; set; }
         public bool Talking { get; set; }
+        public void SkipTalk() { }
         public bool UpgradeAfterRelic;
         public int Upgrades;
         public void ConfirmUpgrade()

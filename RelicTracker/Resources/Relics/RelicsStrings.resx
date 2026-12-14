@@ -665,6 +665,12 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>Meld {0} into {1}</value>
   </data>
+  <data name="RunnerOldRelicGone" xml:space="preserve">
+    <value>The upgrade needs this, but it isn't in your bags or in any storage Reliquary can see: {0}</value>
+  </data>
+  <data name="RunnerOldRelicGoneStops" xml:space="preserve">
+    <value>Later stages aren't prepared until you have it. If it's in your armoire or glamour dresser, open that once.</value>
+  </data>
   <data name="RunnerOldRelicStored" xml:space="preserve">
     <value>The upgrade needs this in your bags or Armoury Chest. Take it out of the armoire or wherever it's stored: {0}</value>
   </data>

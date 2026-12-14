@@ -114,6 +114,7 @@ public class OccultFarmTests
         public void CloseShop() { }
         public string? UpgradeFrom { get; set; }
         public bool Talking => false;
+        public void SkipTalk() { }
         public int Upgrades;
         public void ConfirmUpgrade()
         {

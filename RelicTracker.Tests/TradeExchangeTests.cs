@@ -41,11 +41,12 @@ public class TradeExchangeTests
         {
             MenuPicks++;
             MenuOpen = false;
-            ShopOpen = true;
+            ShopOpen = Greetings == 0;
             return true;
         }
 
-        public int LastAmount;
+        public int LastAmount, Exchanged;
+        public bool ConfirmedElsewhere;
 
         public bool SelectRow(uint item, int amount)
         {
@@ -54,6 +55,12 @@ public class TradeExchangeTests
             if (!HasRow)
             {
                 return false;
+            }
+
+            if (ConfirmedElsewhere)
+            {
+                Exchanged += amount;
+                return true;
             }
 
             DialogItem = RowGives;
@@ -81,7 +88,15 @@ public class TradeExchangeTests
         public void ReleaseHandIn() => Releases++;
         public void CloseShop() => Closes++;
         public string? UpgradeFrom => null;
-        public bool Talking => false;
+        public int Greetings, Skips;
+        public bool Talking => Greetings > 0 && !MenuOpen && Interacts > 0;
+
+        public void SkipTalk()
+        {
+            Skips++;
+            ShopOpen = --Greetings == 0;
+        }
+
         public void ConfirmUpgrade() { }
         public void StopTravel() => Stops++;
         public int Answers;
@@ -102,6 +117,79 @@ public class TradeExchangeTests
         {
             trade.Update();
         }
+    }
+
+    [Fact]
+    public void ClicksThroughTheGreetingBeforeTheShop()
+    {
+        var world = new FakeWorld { AtNpc = true, Greetings = 2 };
+        var trade = Trade(world, () => world.Confirms > 0);
+        trade.Start();
+
+        Run(trade, 10_000);
+
+        Assert.Equal((TradeFailure.None, 2, 1, 1), (trade.Failure, world.Skips, world.Interacts, world.MenuPicks));
+        Assert.True(trade.Finished);
+    }
+
+    [Fact]
+    public void ExchangeConfirmedByAnotherPluginIsNotPaidTwice()
+    {
+        var world = new FakeWorld { AtNpc = true, ConfirmedElsewhere = true };
+        var trade = Trade(world, () => world.Exchanged > 0);
+        trade.Start();
+
+        Run(trade, 20_000);
+
+        Assert.True(trade.Finished);
+        Assert.Equal((TradeFailure.None, 1, 1, 1), (trade.Failure, world.RowPicks, world.Takes, world.Releases));
+        Assert.Equal(1, world.Closes);
+    }
+
+    [Fact]
+    public void RepeatedExchangeConfirmedByAnotherPluginStopsAtTheAmount()
+    {
+        var world = new FakeWorld { AtNpc = true, ConfirmedElsewhere = true };
+        var trade = Trade(world, () => world.Exchanged >= 250, () => 250 - world.Exchanged);
+        trade.Start();
+
+        Run(trade, 20_000);
+
+        Assert.Equal((TradeFailure.None, 3, 250), (trade.Failure, world.RowPicks, world.Exchanged));
+        Assert.Equal(world.Takes, world.Releases);
+    }
+
+    [Fact]
+    public void DialogConfirmedElsewhereAfterWeSawItStillCounts()
+    {
+        var world = new FakeWorld { AtNpc = true };
+        var trade = Trade(world, () => world.Exchanged > 0);
+        trade.Start();
+        while (world.DialogItem is null)
+        {
+            Run(trade, 100);
+        }
+
+        trade.Update();
+        (world.DialogItem, world.Exchanged) = (null, 1);
+        Run(trade, 1_000);
+
+        Assert.True(trade.Finished);
+        Assert.Equal((TradeFailure.None, 1), (trade.Failure, world.RowPicks));
+    }
+
+    [Fact]
+    public void QuestionAfterAnotherPluginConfirmedStillStops()
+    {
+        var world = new FakeWorld { AtNpc = true, ConfirmedElsewhere = true };
+        var trade = Trade(world, () => false);
+        trade.Start();
+        Run(trade, 500);
+
+        world.QuestionText = "Exchange anyway?";
+        Run(trade, 500);
+
+        Assert.Equal((TradeFailure.Question, 1, 1), (trade.Failure, world.RowPicks, world.Releases));
     }
 
     [Fact]
@@ -214,7 +302,7 @@ public class TradeExchangeTests
         Assert.Equal(TradeFailure.WrongItem, trade.Failure);
         Assert.Equal(0, world.Confirms);
         Assert.Equal(1, world.Cancels);
-        Assert.Equal(0, world.Takes);
+        Assert.Equal((1, 1), (world.Takes, world.Releases));
     }
 
     [Fact]
@@ -264,7 +352,7 @@ public class TradeExchangeTests
     }
 
     [Fact]
-    public void NoHandInHelperCancelsTheDialog()
+    public void NoHandInHelperStopsBeforeTheExchange()
     {
         var world = new FakeWorld { AtNpc = true, HandInAvailable = false };
         var trade = Trade(world, () => false);
@@ -273,8 +361,7 @@ public class TradeExchangeTests
         Run(trade, 2_000);
 
         Assert.Equal(TradeFailure.NoHandIn, trade.Failure);
-        Assert.Equal(0, world.Confirms);
-        Assert.Equal(1, world.Cancels);
+        Assert.Equal((0, 0), (world.Confirms, world.RowPicks));
     }
 
     [Theory]

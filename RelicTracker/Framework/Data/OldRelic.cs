@@ -27,6 +27,13 @@ public static class OldRelic
     public static uint[] Missing(IEnumerable<uint> taken, bool mustHave, Func<uint, bool> onCharacter, Func<uint, bool> seenInStorage) =>
         [.. taken.Where(id => id != 0 && !onCharacter(id) && (mustHave || seenInStorage(id))).Distinct()];
 
+    public static (uint[] Stored, uint[] Buy, uint[] Gone) Sort(IEnumerable<uint> missing, Func<uint, bool> seenInStorage, Func<uint, bool> canBuy)
+    {
+        var all = missing.ToLookup(seenInStorage);
+        var unseen = all[false].ToLookup(canBuy);
+        return ([.. all[true]], [.. unseen[true]], [.. unseen[false]]);
+    }
+
     public static uint ZodiacShield(ExcelModule excel, uint sword) =>
         excel.GetSheet<RelicItem>().Where(row => row.GladiatorItem.RowId == sword).Select(row => row.ShieldItem.RowId).FirstOrDefault();
 }

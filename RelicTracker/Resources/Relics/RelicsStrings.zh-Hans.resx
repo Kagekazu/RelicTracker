@@ -666,6 +666,12 @@
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>将 {0} 镶嵌到 {1}</value>
   </data>
+  <data name="RunnerOldRelicGone" xml:space="preserve">
+    <value>升级需要它，但背包和Reliquary能看到的存放处都没有：{0}</value>
+  </data>
+  <data name="RunnerOldRelicGoneStops" xml:space="preserve">
+    <value>在你拥有它之前，不会准备后续阶段。如果它在收藏柜或投影台中，请先打开一次。</value>
+  </data>
   <data name="RunnerOldRelicStored" xml:space="preserve">
     <value>升级时它必须在你的背包或兵装库中。请先从收藏柜或其他存放处取出：{0}</value>
   </data>

@@ -22,6 +22,7 @@ public interface ITradeWorld
     string? UpgradeFrom { get; }
     void ConfirmUpgrade();
     bool Talking { get; }
+    void SkipTalk();
 }
 
 public enum TradeFailure
@@ -48,10 +49,12 @@ public sealed class TradeExchange(
     private const long StepTimeoutMs = 15_000;
     private const long HandInTimeoutMs = 30_000;
     private const long RetryMs = 3_000;
+    private const long SkipTalkMs = 500;
 
     public enum Phase { Travel, Talk, Menu, Shop, Dialog, HandIn, Done }
 
     private bool travelStarted;
+    private long? talkSkippedAt;
     private bool holdsHandIn;
     private int roundAmount;
 
@@ -106,7 +109,7 @@ public sealed class TradeExchange(
                 {
                     Fail(TradeFailure.NoNpc, null);
                 }
-                else if (Due())
+                else if (!SkipTalk() && Due())
                 {
                     world.Interact();
                 }
@@ -134,12 +137,26 @@ public sealed class TradeExchange(
                         Fail(TradeFailure.NoMenuEntry, null);
                     }
                 }
+                else if (world.ListEntries is null)
+                {
+                    SkipTalk();
+                }
 
                 break;
             case Phase.Shop:
+                // Another plugin can confirm the dialog before we see it; picking the row again would pay twice.
+                if (roundAmount > 0 && Settled())
+                {
+                    break;
+                }
+
                 if (world.DialogItem is not null)
                 {
                     Next(Phase.Dialog);
+                }
+                else if (roundAmount > 0 && world.QuestionText is not null)
+                {
+                    Next(Phase.HandIn);
                 }
                 else if (elapsed > StepTimeoutMs)
                 {
@@ -147,6 +164,12 @@ public sealed class TradeExchange(
                 }
                 else if (world.ShopOpen && Due())
                 {
+                    if (!holdsHandIn && !(holdsHandIn = world.TakeHandIn()))
+                    {
+                        Fail(TradeFailure.NoHandIn, null);
+                        break;
+                    }
+
                     roundAmount = Math.Max(1, amount?.Invoke() ?? 1);
                     if (!world.SelectRow(item, Math.Min(roundAmount, MaxPerExchange)))
                     {
@@ -158,11 +181,7 @@ public sealed class TradeExchange(
             case Phase.Dialog:
                 if (world.DialogItem is not { } shown)
                 {
-                    if (elapsed > StepTimeoutMs)
-                    {
-                        Fail(TradeFailure.WrongItem, null);
-                    }
-
+                    Next(Phase.HandIn);
                     break;
                 }
 
@@ -173,30 +192,16 @@ public sealed class TradeExchange(
                     break;
                 }
 
-                if (!world.TakeHandIn())
-                {
-                    world.CancelDialog();
-                    Fail(TradeFailure.NoHandIn, null);
-                    break;
-                }
-
-                holdsHandIn = true;
                 world.ConfirmDialog();
                 Next(Phase.HandIn);
                 break;
             case Phase.HandIn:
-                if (received() || amount is not null && world.DialogItem is null && amount() <= 0)
+                if (Settled())
                 {
-                    Release();
-                    world.CloseShop();
-                    Next(Phase.Done);
+                    break;
                 }
-                else if (amount is not null && world.DialogItem is null && amount() < roundAmount)
-                {
-                    Release();
-                    Next(Phase.Shop);
-                }
-                else if (world.QuestionText is { } question && isHarmless?.Invoke(question) != true)
+
+                if (world.QuestionText is { } question && isHarmless?.Invoke(question) != true)
                 {
                     Fail(TradeFailure.Question, question);
                 }
@@ -222,6 +227,44 @@ public sealed class TradeExchange(
 
         Release();
         phase = Phase.Done;
+    }
+
+    private bool Settled()
+    {
+        if (received() || amount is not null && world.DialogItem is null && amount() <= 0)
+        {
+            Release();
+            world.CloseShop();
+            Next(Phase.Done);
+            return true;
+        }
+
+        if (amount is null || world.DialogItem is not null || amount() >= roundAmount)
+        {
+            return false;
+        }
+
+        Release();
+        roundAmount = 0;
+        Next(Phase.Shop);
+        return true;
+    }
+
+    // Talan greets you before his shop opens, and TextAdvance isn't ours until the hand-in.
+    private bool SkipTalk()
+    {
+        if (!world.Talking)
+        {
+            return false;
+        }
+
+        if (talkSkippedAt is null || Now - talkSkippedAt >= SkipTalkMs)
+        {
+            talkSkippedAt = Now;
+            world.SkipTalk();
+        }
+
+        return true;
     }
 
     private void Fail(TradeFailure failure, string? detail)

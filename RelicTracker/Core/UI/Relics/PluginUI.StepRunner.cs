@@ -21,6 +21,7 @@ public sealed partial class PluginUI
 
     public void OnFrameworkUpdate(IFramework framework)
     {
+        YesAlreadyPause.Set(stepRunner.IsRunning || chainLine is not null || leavingBell is { Finished: false });
         stepRunner.Update();
         TextAdvanceIpc.Update();
         leavingBell?.Update();
@@ -61,7 +62,8 @@ public sealed partial class PluginUI
         InvalidateOwnershipCache();
         var tiers = VisibleTierCount(line);
         var next = CurrentStepTier(line, slot, GetOwnership());
-        var move = RelicChain.Next(next, tiers, chainLastTier, chainLastTier is not null && stepRunner.FailedAction is not null, chainPrepared);
+        var move = RelicChain.Next(next, tiers, chainLastTier, chainLastTier is not null && stepRunner.FailedAction is not null,
+            chainPrepared || stepRunner.Manual.Contains(RelicsStrings.RunnerOldRelicGoneStops));
         var title = $"{GameText.Name(line.CollectType)} ({GameText.Job(job)})";
         switch (move)
         {

@@ -28,6 +28,14 @@ public class OldRelicTests
     }
 
     [Fact]
+    public void MissingRelicIsBoughtBackOnlyWhenItIsNowhere()
+    {
+        var (stored, buy, gone) = OldRelic.Sort([1, 2, 3], id => id == 1, id => id != 3);
+
+        Assert.Equal([[1u], [2u], [3u]], new[] { stored, buy, gone });
+    }
+
+    [Fact]
     public void NoShieldIsNotAnItem() =>
         Assert.Empty(OldRelic.Missing([0], true, _ => false, _ => true));
 }
