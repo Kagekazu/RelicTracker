@@ -2,6 +2,7 @@ using System.Numerics;
 using Dalamud.Game.ClientState.Conditions;
 
 using ECommons;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Fate;
 using RelicTracker.IPC;
 
@@ -9,6 +10,8 @@ namespace RelicTracker.Runner.Fates;
 
 public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
 {
+    private const uint DismountGeneralAction = 23;
+
     public uint Territory => Svc.ClientState.TerritoryType;
 
     public Vector3 PlayerPosition => Svc.Objects.LocalPlayer?.Position ?? Vector3.Zero;
@@ -39,15 +42,18 @@ public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
 
     public string? TravelToZone(uint territory) => MappingTheRealmIpc.TryTravelToTerritory(territory, out var error) ? null : error;
 
-    // Half the radius leaves room for the player to be well inside the FATE on arrival.
     public string? TravelToFate(uint territory, Vector3 position, float radius) =>
-        MappingTheRealmIpc.TryTravelToArea(territory, position, radius / 2, out var error) ? null : error;
+        MappingTheRealmIpc.TryTravelToArea(territory, position, radius, out var error) ? null : error;
 
     public bool Travelling => MappingTheRealmIpc.IsTravelling();
 
     public string? TravelError => MappingTheRealmIpc.RouteError();
 
     public void StopTravel() => MappingTheRealmIpc.StopOurs();
+
+    public bool Mounted => Svc.Condition[ConditionFlag.Mounted];
+
+    public void Dismount() => ActionManager.Instance()->UseAction(ActionType.GeneralAction, DismountGeneralAction);
 
     public string? StartFighting() => BossModIpc.TryActivateFatePreset(out var error) ? null : error;
 

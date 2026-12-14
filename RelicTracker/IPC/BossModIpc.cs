@@ -17,6 +17,7 @@ internal static class BossModIpc
     [EzIPC("Presets.GetForceDisabled")] private static Func<bool> GetForceDisabled { get; set; } = null!;
     [EzIPC("Presets.SetForceDisabled")] private static Func<bool> SetForceDisabled { get; set; } = null!;
     [EzIPC("Presets.Deactivate")] private static Func<string, bool> Deactivate { get; set; } = null!;
+    [EzIPC("Presets.Delete")] private static Func<string, bool> Delete { get; set; } = null!;
     private static List<string> _before = [];
     private static bool _wasForceDisabled;
     private static bool _created;
@@ -62,21 +63,23 @@ internal static class BossModIpc
         }
 
         _active = false;
-        if (GetActiveList()?.Contains(FatePreset) != true)
+        if (GetActiveList()?.Contains(FatePreset) == true)
         {
-            return;
+            if (_wasForceDisabled)
+            {
+                SetForceDisabled();
+            }
+            else if (!SetActiveList(_before))
+            {
+                // One preset deleted meanwhile refuses the whole list, so the others are turned back on one by one.
+                Deactivate(FatePreset);
+                _before.ForEach(name => ActivateAlso(name));
+            }
         }
 
-        if (_wasForceDisabled)
-        {
-            SetForceDisabled();
-        }
-        else if (!SetActiveList(_before))
-        {
-            // One preset deleted meanwhile refuses the whole list, so the others are turned back on one by one.
-            Deactivate(FatePreset);
-            _before.ForEach(name => ActivateAlso(name));
-        }
+        // Boss Mod saves every preset it is given.
+        Delete(FatePreset);
+        _created = false;
     }
 
     // Boss Mod can be set to drop its presets whenever combat ends. A player who force-disables it keeps it off.

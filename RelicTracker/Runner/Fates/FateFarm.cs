@@ -18,6 +18,8 @@ public interface IFateWorld
     bool Travelling { get; }
     string? TravelError { get; }
     void StopTravel();
+    bool Mounted { get; }
+    void Dismount();
     string? StartFighting();
     void KeepFighting();
     void StopFighting();
@@ -35,9 +37,11 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long RetryTravelMs = 5_000;
     private const long DoneCheckMs = 1_000;
+    private const long DismountMs = 1_000;
     // The zone decides which Atma drops, so a zone that keeps finishing FATEs without it is the wrong one.
     public const int FatesPerZone = 4;
     private const int TravelAttempts = 3;
+    private const float Middle = 5f;
 
     private enum Phase { Zone, Pick, ToFate, Fight, Done }
 
@@ -46,6 +50,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
     private long phaseStarted;
     private long quietSince = -1;
     private ushort target;
+    private ushort middleBlocked;
     private bool fighting;
     private int fatesInZone;
     private int travelAttempts;
@@ -53,6 +58,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
     private long lastDoneCheck = long.MinValue;
     private bool isDone;
     private long lastFightCheck;
+    private long lastDismount;
 
     public bool Finished => phase == Phase.Done;
 
@@ -137,7 +143,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
                 if (world.CurrentFate != 0 && (only is null || only.Contains(world.CurrentFate)) && world.Fates.Any(fate => fate.Id == world.CurrentFate && !fate.Escort))
                 {
                     target = world.CurrentFate;
-                    Fight(now);
+                    Next(Phase.ToFate, now);
                     break;
                 }
 
@@ -145,7 +151,8 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
                 {
                     quietSince = -1;
                     target = fate.Id;
-                    if (world.TravelToFate(CurrentZone, fate.Position, fate.Radius) is { } error)
+                    var inside = fate.Radius / 2;
+                    if (world.TravelToFate(CurrentZone, fate.Position, fate.Id == middleBlocked ? inside : Math.Min(Middle, inside)) is { } error)
                     {
                         Fail(FarmFailure.Travel, error);
                         break;
@@ -165,7 +172,8 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
 
                 break;
             case Phase.ToFate:
-                if (world.CurrentFate == target)
+                // The FATE counts as joined while still flying over it, where nothing can fight.
+                if (world.CurrentFate == target && !world.Mounted)
                 {
                     world.StopTravel();
                     Fight(now);
@@ -175,8 +183,17 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, IReadOnlyList
                     world.StopTravel();
                     Next(Phase.Pick, now);
                 }
+                else if (world.CurrentFate == target)
+                {
+                    if (!world.Travelling && now - lastDismount >= DismountMs)
+                    {
+                        lastDismount = now;
+                        world.Dismount();
+                    }
+                }
                 else if (!world.Travelling && now - phaseStarted > 5_000)
                 {
+                    middleBlocked = target;
                     Next(Phase.Pick, now);
                 }
 

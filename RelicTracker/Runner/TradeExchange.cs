@@ -51,7 +51,7 @@ public sealed class TradeExchange(
     private const long RetryMs = 3_000;
     private const long SkipTalkMs = 500;
 
-    public enum Phase { Travel, Talk, Menu, Shop, Dialog, HandIn, Done }
+    public enum Phase { Travel, Talk, Menu, Shop, Dialog, HandIn, Close, Done }
 
     private bool travelStarted;
     private long? talkSkippedAt;
@@ -215,6 +215,17 @@ public sealed class TradeExchange(
                 }
 
                 break;
+            case Phase.Close:
+                if (!world.ShopOpen || elapsed > StepTimeoutMs)
+                {
+                    Next(Phase.Done);
+                }
+                else if (Due())
+                {
+                    world.CloseShop();
+                }
+
+                break;
         }
     }
 
@@ -234,8 +245,7 @@ public sealed class TradeExchange(
         if (received() || amount is not null && world.DialogItem is null && amount() <= 0)
         {
             Release();
-            world.CloseShop();
-            Next(Phase.Done);
+            Next(Phase.Close);
             return true;
         }
 

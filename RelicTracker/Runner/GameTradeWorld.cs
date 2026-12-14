@@ -143,11 +143,12 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
 
     public void ReleaseHandIn() => TextAdvanceIpc.ReleaseHandIn();
 
+    // Close(true) leaves the shop open and the player stuck in the conversation.
     public void CloseShop()
     {
         if (Ready("ShopExchangeItem", out var addon))
         {
-            addon->Close(true);
+            Callback.Fire(addon, true, -1);
         }
     }
 

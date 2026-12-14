@@ -16,6 +16,14 @@ public class BundledDataTests
     }
 
     [Fact]
+    public void FatePresetHasOneRotationForEveryJob()
+    {
+        var modules = Load<JsonElement>(Path.Combine("..", "bossmod_fate_preset.json")).GetProperty("Modules").EnumerateObject().Select(module => module.Name).ToArray();
+        var jobs = Load<List<RelicLine>>("relic_lines.json").Single(line => line.CollectType == "Phantom Weapons").JobList;
+        Assert.All(jobs, job => Assert.Single(modules, module => module.EndsWith(job, StringComparison.Ordinal)));
+    }
+
+    [Fact]
     public void TradesLoadIntoTheirRecords()
     {
         var trades = Load<Dictionary<string, Dictionary<string, StepTrade>>>("relic_trades.json");

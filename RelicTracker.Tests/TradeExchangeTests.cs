@@ -86,7 +86,14 @@ public class TradeExchangeTests
         }
 
         public void ReleaseHandIn() => Releases++;
-        public void CloseShop() => Closes++;
+        public int IgnoredCloses;
+
+        public void CloseShop()
+        {
+            Closes++;
+            ShopOpen = Closes <= IgnoredCloses;
+        }
+
         public string? UpgradeFrom => null;
         public int Greetings, Skips;
         public bool Talking => Greetings > 0 && !MenuOpen && Interacts > 0;
@@ -190,6 +197,26 @@ public class TradeExchangeTests
         Run(trade, 500);
 
         Assert.Equal((TradeFailure.Question, 1, 1), (trade.Failure, world.RowPicks, world.Releases));
+    }
+
+    [Fact]
+    public void WaitsUntilTheShopIsReallyClosed()
+    {
+        var world = new FakeWorld { AtNpc = true, ConfirmedElsewhere = true, IgnoredCloses = 1 };
+        var trade = Trade(world, () => world.Exchanged > 0);
+        trade.Start();
+
+        while (world.Closes == 0)
+        {
+            Run(trade, 100);
+        }
+
+        Run(trade, 1_000);
+        Assert.False(trade.Finished);
+
+        Run(trade, 5_000);
+        Assert.True(trade.Finished);
+        Assert.Equal((TradeFailure.None, 2, false), (trade.Failure, world.Closes, world.ShopOpen));
     }
 
     [Fact]

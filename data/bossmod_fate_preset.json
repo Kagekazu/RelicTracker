@@ -1,11 +1,7 @@
 {
   "Name": "Reliquary - FATE",
   "Modules": {
-    "BossMod.Autorotation.xan.DNC": [
-      {
-        "Track": "Buffs",
-        "Option": "Automatic"
-      },
+    "BossMod.Autorotation.kage.KageDNC": [
       {
         "Track": "AOE",
         "Option": "AOE"
@@ -15,11 +11,7 @@
         "Option": "Manual"
       }
     ],
-    "BossMod.Autorotation.xan.MCH": [
-      {
-        "Track": "Buffs",
-        "Option": "Automatic"
-      },
+    "BossMod.Autorotation.kage.KageMCH": [
       {
         "Track": "AOE",
         "Option": "AOE"
@@ -39,29 +31,7 @@
         "Option": "Manual"
       }
     ],
-    "BossMod.Autorotation.xan.PCT": [
-      {
-        "Track": "Buffs",
-        "Option": "Automatic"
-      },
-      {
-        "Track": "AOE",
-        "Option": "AOE"
-      },
-      {
-        "Track": "Targeting",
-        "Option": "Manual"
-      },
-      {
-        "Track": "Motifs",
-        "Option": "Downtime"
-      }
-    ],
-    "BossMod.Autorotation.xan.PLD": [
-      {
-        "Track": "Buffs",
-        "Option": "Automatic"
-      },
+    "BossMod.Autorotation.kage.KagePCT": [
       {
         "Track": "AOE",
         "Option": "AOE"
@@ -71,11 +41,7 @@
         "Option": "Manual"
       }
     ],
-    "BossMod.Autorotation.xan.SAM": [
-      {
-        "Track": "Buffs",
-        "Option": "Automatic"
-      },
+    "BossMod.Autorotation.kage.KagePLD": [
       {
         "Track": "AOE",
         "Option": "AOE"
@@ -85,7 +51,7 @@
         "Option": "Manual"
       }
     ],
-    "BossMod.Autorotation.xan.SGE": [
+    "BossMod.Autorotation.kage.KageSAM": [
       {
         "Track": "AOE",
         "Option": "AOE"
@@ -95,11 +61,17 @@
         "Option": "Manual"
       }
     ],
-    "BossMod.Autorotation.xan.VPR": [
+    "BossMod.Autorotation.kage.KageSGE": [
       {
-        "Track": "Buffs",
-        "Option": "Automatic"
+        "Track": "AOE",
+        "Option": "AOE"
       },
+      {
+        "Track": "Targeting",
+        "Option": "Manual"
+      }
+    ],
+    "BossMod.Autorotation.kage.KageVPR": [
       {
         "Track": "AOE",
         "Option": "AOE"
@@ -165,11 +137,7 @@
         "Option": "Manual"
       }
     ],
-    "BossMod.Autorotation.xan.RPR": [
-      {
-        "Track": "Buffs",
-        "Option": "Automatic"
-      },
+    "BossMod.Autorotation.kage.KageRPR": [
       {
         "Track": "AOE",
         "Option": "AOE"
@@ -179,11 +147,7 @@
         "Option": "Manual"
       }
     ],
-    "BossMod.Autorotation.xan.WHM": [
-      {
-        "Track": "Buffs",
-        "Option": "Automatic"
-      },
+    "BossMod.Autorotation.kage.KageWHM": [
       {
         "Track": "AOE",
         "Option": "AOE"
@@ -235,7 +199,7 @@
         "Option": "Manual"
       }
     ],
-    "BossMod.Autorotation.xan.BLM": [
+    "BossMod.Autorotation.kage.KageBLM": [
       {
         "Track": "AOE",
         "Option": "AOE"
@@ -259,11 +223,7 @@
         "Option": "Manual"
       }
     ],
-    "BossMod.Autorotation.xan.DRG": [
-      {
-        "Track": "Buffs",
-        "Option": "Automatic"
-      },
+    "BossMod.Autorotation.kage.KageDRG": [
       {
         "Track": "AOE",
         "Option": "AOE"

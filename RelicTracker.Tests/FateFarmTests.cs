@@ -24,6 +24,7 @@ public class FateFarmTests
         public bool Travelling { get; set; }
         public List<uint> ZoneTrips = [];
         public List<Vector3> FateTrips = [];
+        public List<float> Radii = [];
         public int Starts, Stops;
 
         public string? TravelToZone(uint territory)
@@ -36,11 +37,15 @@ public class FateFarmTests
         public string? TravelToFate(uint territory, Vector3 position, float radius)
         {
             FateTrips.Add(position);
+            Radii.Add(radius);
             Travelling = true;
             return null;
         }
 
         public void StopTravel() => Travelling = false;
+        public bool Mounted { get; set; }
+        public int Dismounts;
+        public void Dismount() => Dismounts++;
         public string? TravelError => null;
         public string? StartFighting() { Starts++; return null; }
         public int Keeps;
@@ -95,6 +100,42 @@ public class FateFarmTests
         Assert.True(farm.Finished);
         Assert.Equal(FarmFailure.None, farm.Failure);
         Assert.Equal(1, world.Stops);
+    }
+
+    [Fact]
+    public void GoesForTheMiddleAndSettlesForInsideWhenThatCantBeReached()
+    {
+        var world = new FakeWorld { FateList = [Fate(7, 100)] };
+        var farm = new FateFarm(world, () => now, [134], () => false);
+        farm.Start();
+        Run(farm, 500);
+
+        world.Travelling = false;
+        Run(farm, 6_000);
+
+        Assert.Equal([5f, 10f], world.Radii);
+    }
+
+    [Fact]
+    public void LandsBeforeFighting()
+    {
+        var world = new FakeWorld { FateList = [Fate(7, 100)], Mounted = true };
+        var farm = new FateFarm(world, () => now, [134], () => false);
+        farm.Start();
+        Run(farm, 2_000);
+
+        world.CurrentFate = 7;
+        Run(farm, 2_000);
+        Assert.True(world.Travelling);
+        Assert.Equal((0, 0), (world.Dismounts, world.Starts));
+
+        world.Travelling = false;
+        Run(farm, 2_000);
+        Assert.Equal((2, 0), (world.Dismounts, world.Starts));
+
+        world.Mounted = false;
+        Run(farm, 500);
+        Assert.Equal((2, 1), (world.Dismounts, world.Starts));
     }
 
     [Fact]
@@ -162,6 +203,8 @@ public class FateFarmTests
         public string? TravelToZone(uint territory) { ZoneTrips.Add(territory); return null; }
         public string? TravelToFate(uint territory, Vector3 position, float radius) => null;
         public void StopTravel() { }
+        public bool Mounted => false;
+        public void Dismount() { }
         public string? StartFighting() => null;
         public void KeepFighting() { }
         public void StopFighting() { }
