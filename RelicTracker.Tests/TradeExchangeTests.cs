@@ -385,7 +385,7 @@ public class TradeExchangeTests
         var trade = Trade(world, () => false);
         trade.Start();
 
-        Run(trade, 2_000);
+        Run(trade, 20_000);
 
         Assert.Equal(TradeFailure.NoHandIn, trade.Failure);
         Assert.Equal((0, 0), (world.Confirms, world.RowPicks));

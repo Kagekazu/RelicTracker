@@ -50,6 +50,7 @@ public sealed class TradeExchange(
     private const long HandInTimeoutMs = 30_000;
     private const long RetryMs = 3_000;
     private const long SkipTalkMs = 500;
+    private const long TakeHandInMs = 10_000;
 
     public enum Phase { Travel, Talk, Menu, Shop, Dialog, HandIn, Close, Done }
 
@@ -166,7 +167,11 @@ public sealed class TradeExchange(
                 {
                     if (!holdsHandIn && !(holdsHandIn = world.TakeHandIn()))
                     {
-                        Fail(TradeFailure.NoHandIn, null);
+                        if (elapsed > TakeHandInMs)
+                        {
+                            Fail(TradeFailure.NoHandIn, null);
+                        }
+
                         break;
                     }
 

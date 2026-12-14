@@ -298,7 +298,9 @@ public sealed partial class PluginUI
                 return [.. fateDrops.Where(drop => missing.Contains(drop.Id)).SelectMany(drop => drop.Zones).Distinct()];
             }
 
-            farms.Add(FarmAction(string.Join(", ", fateDrops.Select(drop => drop.Name)), ZonesLeft().Count, ZonesLeft));
+            (string Name, uint Zone)[] all = [.. GetStepItems(line, stepName, slot).Where(item => catalog.Farming!.Items.ContainsKey(item.ItemId))
+                .Select(item => (item.Name, catalog.Farming!.Items[item.ItemId].Zones[0]))];
+            farms.Add(FarmAction(all.Length == 1 ? all[0].Name : GameText.Name(stepName), all, ZonesLeft));
         }
 
         foreach (var ((horn, quest), drops) in occultDrops)

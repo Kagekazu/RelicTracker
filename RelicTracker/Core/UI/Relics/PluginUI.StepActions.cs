@@ -219,12 +219,12 @@ public sealed partial class PluginUI
         _ => null,
     };
 
-    private StepAction FarmAction(string itemNames, int zones, Func<IReadOnlyList<uint>> zonesLeft) => RunAction(
-        Loc.Format(RelicsStrings.RunnerFarmFates, itemNames),
+    private StepAction FarmAction(string what, IReadOnlyList<(string Name, uint Zone)> drops, Func<IReadOnlyList<uint>> zonesLeft) => RunAction(
+        Loc.Format(RelicsStrings.RunnerFarmFates, what),
         () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, zonesLeft),
         () => zonesLeft().Count == 0,
         FarmFailureText,
-        farm => $"{ZoneName(farm.CurrentZone)} ({zones - farm.ZonesLeft} / {zones})");
+        farm => FateFarm.Overview(drops, farm.ZonesLeft, farm.CurrentZone, ZoneName(farm.CurrentZone)));
 
     private static string? FarmFailureText(FateFarm farm) => farm.Failure switch
     {

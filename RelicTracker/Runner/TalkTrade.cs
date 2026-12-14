@@ -15,6 +15,7 @@ public sealed class TalkTrade(
 {
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long StepTimeoutMs = 15_000;
+    private const long TakeHandInMs = 10_000;
     private const long ConverseTimeoutMs = 90_000;
     private const long RetryMs = 3_000;
     private const long UnknownListMs = 1_500;
@@ -25,6 +26,7 @@ public sealed class TalkTrade(
 
     private long lastPick;
     private bool travelStarted;
+    private long? arrivedAt;
     private bool holdsTalk;
     private bool answered;
     private readonly HashSet<string> pickedMenus = [];
@@ -58,9 +60,14 @@ public sealed class TalkTrade(
                     {
                         Fail(TradeFailure.Travel, error);
                     }
+                    // MappingTheRealm pauses TextAdvance on the way and can let go of it a moment after arriving.
                     else if (!world.TakeHandIn())
                     {
-                        Fail(TradeFailure.NoHandIn, null);
+                        arrivedAt ??= now;
+                        if (now - arrivedAt > TakeHandInMs)
+                        {
+                            Fail(TradeFailure.NoHandIn, null);
+                        }
                     }
                     else
                     {

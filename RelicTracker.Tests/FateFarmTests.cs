@@ -267,6 +267,83 @@ public class FateFarmTests
         Assert.Equal([135u], world.ZoneTrips);
     }
 
+    private FateFarm FightFate7(FakeWorld world, IReadOnlyCollection<ushort>? only, params uint[] zones)
+    {
+        (world.FateList, world.CurrentFate) = ([Fate(7, 100)], 7);
+        var farm = new FateFarm(world, () => now, () => zones, () => false, only);
+        farm.Start();
+        Run(farm, 1_000);
+        Assert.Equal(1, world.Starts);
+        return farm;
+    }
+
+    [Fact]
+    public void AFateWithoutProgressIsLeftForAnotherAndSkipped()
+    {
+        var world = new FakeWorld();
+        var farm = FightFate7(world, null, 134);
+        world.FateList.Add(Fate(8, 50));
+
+        Run(farm, 110_000);
+        Assert.Equal((0, 0), (world.Stops, world.FateTrips.Count));
+
+        Run(farm, 15_000);
+        Assert.Equal(1, world.Stops);
+        Assert.Equal(new Vector3(50, 0, 0), Assert.Single(world.FateTrips));
+
+        (world.CurrentFate, world.Travelling) = (8, false);
+        Run(farm, 1_000);
+        (world.CurrentFate, world.FateList) = (7, [Fate(7, 100)]);
+        Run(farm, 5_000);
+        Assert.Equal((2, 2), (world.Starts, world.Stops));
+    }
+
+    [Theory]
+    [InlineData(0, true)]
+    [InlineData(60, false)]
+    public void ASlowFateIsOnlyLeftWhenItIsFarFromDone(int start, bool leaves)
+    {
+        var world = new FakeWorld();
+        var farm = FightFate7(world, null, 134, 135);
+        for (var minute = 0; minute < 6; minute++)
+        {
+            world.FateList = [Fate(7, 100, progress: start + (minute * 3))];
+            Run(farm, 60_000);
+        }
+
+        Assert.Equal(leaves, world.ZoneTrips.Contains(135u));
+    }
+
+    [Fact]
+    public void AFateThatIsLeftAgainAndAgainIsSkipped()
+    {
+        var world = new FakeWorld();
+        var farm = FightFate7(world, null, 134, 135);
+        for (var exit = 1; exit <= 3; exit++)
+        {
+            Assert.Empty(world.ZoneTrips);
+            world.CurrentFate = 0;
+            Run(farm, 1_000);
+            (world.CurrentFate, world.Travelling) = (7, false);
+            Run(farm, 1_000);
+        }
+
+        Assert.Equal([135u], world.ZoneTrips);
+        Assert.Equal((2, 3, 3), (world.FateTrips.Count, world.Starts, world.Stops));
+    }
+
+    [Fact]
+    public void AStuckFateIsKeptWhenThereIsNothingElseOrABookNeedsIt()
+    {
+        var alone = new FakeWorld();
+        Run(FightFate7(alone, null, 134), 10 * 60_000);
+        Assert.Equal(0, alone.Stops);
+
+        var book = new FakeWorld();
+        Run(FightFate7(book, [7], 134, 135), 10 * 60_000);
+        Assert.Equal(0, book.Stops);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
@@ -293,6 +370,16 @@ public class FateFarmTests
     }
 
     [Fact]
+    public void TheOverviewNamesWhatItFarmsWhatIsLeftAndWhatYouHave()
+    {
+        (string, uint)[] drops = [("Lion", 180), ("Ram", 134), ("Archer", 154), ("Goat", 152), ("Maiden", 148)];
+
+        Assert.Equal("● Archer - North Shroud\n· Goat, Maiden\n✓ Lion, Ram (2 / 5)", FateFarm.Overview(drops, [154, 152, 148], 154, "North Shroud"));
+        Assert.Equal("● Maiden - Central Shroud\n✓ Lion, Ram, Archer, Goat (4 / 5)", FateFarm.Overview(drops, [148], 148, "Central Shroud"));
+        Assert.Equal("· Lion, Ram, Archer, Goat, Maiden", FateFarm.Overview(drops, [180, 134, 154, 152, 148], 0, string.Empty));
+    }
+
+    [Fact]
     public void ADropLeavesItsZoneAndTheLastOneEndsTheFarm()
     {
         var world = new FakeWorld { Territory = 135, FateList = [Fate(7, 100)] };
@@ -309,7 +396,7 @@ public class FateFarmTests
         left.Remove(135);
         (world.CurrentFate, world.FateList) = (0, []);
         Run(farm, 2_000);
-        Assert.Equal((1, 2), (world.Stops, farm.ZonesLeft));
+        Assert.Equal((1, 2), (world.Stops, farm.ZonesLeft.Count));
         Assert.Equal([136u], world.ZoneTrips);
 
         left.Clear();

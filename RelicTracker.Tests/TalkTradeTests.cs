@@ -61,7 +61,19 @@ public class TalkTradeTests
         public bool SelectRow(uint item, int amount) => false;
         public void ConfirmDialog() { }
         public void CancelDialog() { }
-        public bool TakeHandIn() { Holds++; return true; }
+        public int PausedFor;
+        public bool TakeHandIn()
+        {
+            if (PausedFor > 0)
+            {
+                PausedFor--;
+                return false;
+            }
+
+            Holds++;
+            return true;
+        }
+
         public void ReleaseHandIn() => Releases++;
         public int Holds, Releases;
         public bool LingeringQuestion;
@@ -90,6 +102,20 @@ public class TalkTradeTests
         {
             trade.Update();
         }
+    }
+
+    [Theory]
+    [InlineData(20, TradeFailure.None)]
+    [InlineData(int.MaxValue, TradeFailure.NoHandIn)]
+    public void WaitsForAPausedTextAdvanceButNotForever(int updates, TradeFailure failure)
+    {
+        var npc = new FakeNpc { PausedFor = updates };
+        var trade = Talk(npc, () => npc.Answers.Count > 0);
+        trade.Start();
+
+        Run(trade, 30_000);
+
+        Assert.Equal((true, failure), (trade.Finished, trade.Failure));
     }
 
     [Fact]

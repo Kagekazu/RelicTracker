@@ -40,6 +40,9 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private const long RetryTravelMs = 5_000;
     private const long StopTravelMs = 1_000;
     private const long DoneCheckMs = 1_000;
+    private const long StalledMs = 2 * 60_000;
+    private const long LongFateMs = 5 * 60_000;
+    private const int MaxExits = 3;
     private const long DismountMs = 1_000;
     public const int BookFatesPerZone = 4;
     private const int TravelAttempts = 3;
@@ -54,6 +57,12 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private long quietSince = -1;
     private ushort target;
     private ushort middleBlocked;
+    private readonly HashSet<ushort> skipped = [];
+    private ushort fought;
+    private long foughtSince;
+    private int progress;
+    private long progressedAt;
+    private int exits;
     private bool fighting;
     private int fatesInZone;
     private int travelAttempts;
@@ -71,13 +80,28 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
     public uint CurrentZone { get; private set; }
 
-    public int ZonesLeft => left.Count;
+    public IReadOnlyList<uint> ZonesLeft => left;
 
     public void Start()
     {
         phaseStarted = clockMs();
         order = left = zones();
         CurrentZone = left.Contains(world.Territory) ? world.Territory : left.FirstOrDefault();
+    }
+
+    public static string Overview(IReadOnlyList<(string Name, uint Zone)> drops, IReadOnlyList<uint> left, uint current, string currentName)
+    {
+        string Names(Func<uint, bool> which) => string.Join(", ", drops.Where(drop => which(drop.Zone)).Select(drop => drop.Name));
+        var now = left.Contains(current) ? Names(zone => zone == current) : string.Empty;
+        var later = Names(zone => zone != current && left.Contains(zone));
+        var have = Names(zone => !left.Contains(zone));
+        string[] lines =
+        [
+            now.Length > 0 ? $"● {now} - {currentName}" : string.Empty,
+            later.Length > 0 ? $"· {later}" : string.Empty,
+            have.Length > 0 ? $"✓ {have} ({drops.Count(drop => !left.Contains(drop.Zone))} / {drops.Count})" : string.Empty,
+        ];
+        return string.Join("\n", lines.Where(line => line.Length > 0));
     }
 
     public static FateInfo? Pick(IReadOnlyList<FateInfo> fates, Vector3 from, int playerLevel, IReadOnlyCollection<ushort>? only = null) =>
@@ -175,14 +199,14 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
                 break;
             case Phase.Pick:
-                if (world.CurrentFate != 0 && (only is null || only.Contains(world.CurrentFate)) && world.Fates.Any(fate => fate.Id == world.CurrentFate && !fate.Escort))
+                if (world.CurrentFate != 0 && !skipped.Contains(world.CurrentFate) && (only is null || only.Contains(world.CurrentFate)) && world.Fates.Any(fate => fate.Id == world.CurrentFate && !fate.Escort))
                 {
                     target = world.CurrentFate;
                     Next(Phase.ToFate, now);
                     break;
                 }
 
-                if (Pick(world.Fates, world.PlayerPosition, world.PlayerLevel, only) is { } fate)
+                if (NextFate() is { } fate)
                 {
                     quietSince = -1;
                     target = fate.Id;
@@ -231,8 +255,15 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
                 break;
             case Phase.Fight:
-                if (world.Fates.All(fate => fate.Id != target) || world.CurrentFate != target)
+                var running = world.Fates.Any(fate => fate.Id == target);
+                if (!running || world.CurrentFate != target)
                 {
+                    // Falling off a ledge leaves the FATE; going back to the same spot falls again.
+                    if (running && only is null && ++exits >= MaxExits && LeaveFate(now))
+                    {
+                        break;
+                    }
+
                     StopFight();
                     if (only is not null && left.Count > 1 && ++fatesInZone >= BookFatesPerZone)
                     {
@@ -242,7 +273,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
                     Next(Phase.Pick, now);
                 }
-                else
+                else if (!IsStuck(now) || !LeaveFate(now))
                 {
                     KeepFighting(now);
                 }
@@ -257,8 +288,49 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     {
         if (Engage())
         {
+            if (fought != target)
+            {
+                (fought, foughtSince, progress, progressedAt, exits) = (target, now, -1, now, 0);
+            }
+
             Next(Phase.Fight, now);
         }
+    }
+
+    private FateInfo? NextFate() => Pick([.. world.Fates.Where(fate => !skipped.Contains(fate.Id))], world.PlayerPosition, world.PlayerLevel, only);
+
+    private bool IsStuck(long now)
+    {
+        var current = world.Fates.First(fate => fate.Id == target).Progress;
+        if (current != progress)
+        {
+            (progress, progressedAt) = (current, now);
+        }
+
+        return only is null && (now - progressedAt > StalledMs || (now - foughtSince > LongFateMs && current < MaxProgress));
+    }
+
+    private bool LeaveFate(long now)
+    {
+        skipped.Add(target);
+        var other = NextFate() is not null;
+        if (!other && left.Count <= 1)
+        {
+            skipped.Remove(target);
+            return false;
+        }
+
+        StopFight();
+        if (other)
+        {
+            Next(Phase.Pick, now);
+        }
+        else
+        {
+            NextZone(now);
+        }
+
+        return true;
     }
 
     private bool Engage()
