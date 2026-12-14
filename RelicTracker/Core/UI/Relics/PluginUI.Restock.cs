@@ -91,11 +91,11 @@ public sealed partial class PluginUI
             id => line.CollectType == ZodiacLine && SoldForGil(id));
         static string Names(IEnumerable<uint> ids) => string.Join(", ", ids.Select(id => ItemDisplayNames.Resolve(id)));
         var gil = KnightshopperIpc.CurrencyLabel(KnightshopperCurrency.Gil);
-        if (buy.Length > 0 && KnightshopperIpc.IsReady)
+        var buyByHand = buy.Length > 0 && !KnightshopperIpc.IsReady;
+        if (buy.Length > 0 && !buyByHand)
         {
             fetch.Add(KnightshopperAction(Loc.Format(RelicsStrings.RunnerBuy, Names(buy), gil), KnightshopperCurrency.Gil,
                 () => [.. buy.Where(id => !OnCharacter(id)).Select(id => (id, 1u))], () => buy.All(OnCharacter)));
-            buy = [];
         }
 
         List<string> tasks = [];
@@ -104,7 +104,7 @@ public sealed partial class PluginUI
             tasks.Add(Loc.Format(RelicsStrings.RunnerOldRelicStored, Names(elsewhere)));
         }
 
-        if (buy.Length > 0)
+        if (buyByHand)
         {
             tasks.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerManualBuy, Names(buy), gil), "Knightshopper"));
         }
@@ -114,7 +114,7 @@ public sealed partial class PluginUI
             tasks.Add(Loc.Format(RelicsStrings.RunnerOldRelicGone, Names(gone)));
         }
 
-        if (buy.Length + gone.Length > 0)
+        if (buyByHand || gone.Length > 0)
         {
             tasks.Add(RelicsStrings.RunnerOldRelicGoneStops);
         }
