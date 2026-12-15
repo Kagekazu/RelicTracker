@@ -665,6 +665,30 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>Meld {0} into {1}</value>
   </data>
+  <data name="RunnerRepair" xml:space="preserve">
+    <value>Repair your gear</value>
+  </data>
+  <data name="HuntFighterOff" xml:space="preserve">
+    <value>WahTools is set to fight with {0}, but that isn't running. Turn {0} on, or pick another plugin under "Fight with" in WahTools' Hunter options.</value>
+  </data>
+  <data name="HuntSwapsGearset" xml:space="preserve">
+    <value>WahTools swaps to another gearset for a hunt, but the book only counts kills with your Atma weapon equipped. Clear "Fight as" in WahTools' Hunter options.</value>
+  </data>
+  <data name="HuntLeavesAfterwards" xml:space="preserve">
+    <value>Optional: WahTools travels away after every hunt. To save time, have it stay put under "When the hunt is done" in its Hunter options.</value>
+  </data>
+  <data name="RunnerAcceptLeve" xml:space="preserve">
+    <value>Accept the leve "{0}"</value>
+  </data>
+  <data name="LeveNotOffered" xml:space="preserve">
+    <value>"{0}" isn't offered by the levemete right now. Finish another leve there to change the list, then run this again.</value>
+  </data>
+  <data name="LeveNoAllowance" xml:space="preserve">
+    <value>No leve allowances left for "{0}". Run this again once you have one.</value>
+  </data>
+  <data name="LeveJournalFull" xml:space="preserve">
+    <value>Your leve journal is full, so "{0}" can't be accepted. Finish or abandon a leve first.</value>
+  </data>
   <data name="RunnerOldRelicGone" xml:space="preserve">
     <value>The upgrade needs this, but it isn't in your bags or in any storage Reliquary can see: {0}</value>
   </data>

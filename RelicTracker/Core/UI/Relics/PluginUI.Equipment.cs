@@ -4,6 +4,7 @@ using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using Lumina.Excel.Sheets;
+using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
 using RelicTracker.Runner;
@@ -16,6 +17,11 @@ public sealed partial class PluginUI
     private const long GearAttemptMs = 1_000;
     private const ushort MainHand = 0;
     private const ushort OffHand = 1;
+    private const ushort SoulCrystal = 13;
+    private const float RepairedPercent = 99f;
+    private const long RepairMs = 3 * 60_000;
+    private const long RepairAgainMs = 30 * 60_000;
+    private static long repairAgainAt;
     private static readonly InventoryType[] Bags = [InventoryType.Inventory1, InventoryType.Inventory2, InventoryType.Inventory3, InventoryType.Inventory4];
 
     // A gearset whose weapon was upgraded away asks to equip a replacement (Addon 4384/4385/4388); only that prompt is answered.
@@ -89,6 +95,65 @@ public sealed partial class PluginUI
             null,
             () => failure,
             DrivesItself: true);
+    }
+
+    private static unsafe float LowestGearCondition()
+    {
+        var manager = InventoryManager.Instance();
+        var lowest = 100f;
+        for (ushort slot = 0; manager != null && slot < SoulCrystal; slot++)
+        {
+            var item = manager->GetInventorySlot(InventoryType.EquippedItems, slot);
+            if (item != null && item->ItemId != 0)
+            {
+                lowest = Math.Min(lowest, item->Condition / 300f);
+            }
+        }
+
+        return lowest;
+    }
+
+    // A repair that can't be done (no dark matter, no gil) only costs its time once in a while; the duty runs anyway.
+    private static void AddRepair(List<StepAction> actions)
+    {
+        if (Environment.TickCount64 < repairAgainAt || LowestGearCondition() is var lowest && lowest >= RepairedPercent
+            || AutoDutyIpc.RepairPercent(CharacterScope.CurrentContentId) is not { } percent || lowest > percent
+            || actions.Any(action => action.Label == RelicsStrings.RunnerRepair))
+        {
+            return;
+        }
+
+        var started = 0L;
+        var gaveUp = false;
+        static bool repaired() => LowestGearCondition() >= RepairedPercent;
+        actions.Add(new(
+            RelicsStrings.RunnerRepair,
+            () =>
+            {
+                started = Environment.TickCount64;
+                gaveUp = !AutoDutyIpc.Repair();
+                return null;
+            },
+            () =>
+            {
+                if (gaveUp || repaired())
+                {
+                    return !gaveUp && GenericHelpers.IsOccupied();
+                }
+
+                if (Environment.TickCount64 - started < RepairMs)
+                {
+                    return true;
+                }
+
+                gaveUp = true;
+                repairAgainAt = Environment.TickCount64 + RepairAgainMs;
+                AutoDutyIpc.StopRepair();
+                return false;
+            },
+            () => gaveUp || repaired(),
+            AutoDutyIpc.StopRepair,
+            DrivesItself: true));
     }
 
     private static unsafe bool EquipGearset(int gearset)

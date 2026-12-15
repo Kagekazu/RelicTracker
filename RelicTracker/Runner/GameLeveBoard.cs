@@ -1,0 +1,71 @@
+using ECommons;
+using ECommons.UIHelpers.AddonMasterImplementations;
+using FFXIVClientStructs.FFXIV.Client.Game;
+using FFXIVClientStructs.FFXIV.Component.GUI;
+using Callback = ECommons.Automation.Callback;
+
+namespace RelicTracker.Runner;
+
+// GuildLeve window (IDA AddonGuildLeve.OnRefresh 0x1411F4A30, ReceiveEvent 0x1411F55B0): [25] = rows, names from [626] two values
+// per row, callback 13 (row, leve) selects one. [1233] = the selected leve's name, as Battlevest reads it.
+public static unsafe class GameLeveBoard
+{
+    private const int Rows = 25;
+    private const int Names = 626;
+    private const int Selected = 1233;
+    private const int JournalSize = 16;
+
+    public static bool Held(uint leve) => QuestManager.Instance() is var quests && quests != null && quests->GetLeveQuestById((ushort)leve) != null;
+
+    public static int Allowances => QuestManager.Instance() is var quests && quests != null ? quests->NumLeveAllowances : 0;
+
+    public static int JournalRoom => QuestManager.Instance() is var quests && quests != null ? JournalSize - quests->NumAcceptedLeveQuests : 0;
+
+    // The levemete menu reopens a few seconds after accepting; the talk only ends when the player is free again.
+    public static bool Closed => !Ready("GuildLeve", out _) && !Ready("SelectString", out _) && !GenericHelpers.IsOccupied();
+
+    // False when the leve isn't on the list: levemetes offer a rotating choice.
+    public static bool Step(uint leve, string name)
+    {
+        if (!Ready("GuildLeve", out var board) || board->AtkValuesCount <= Selected)
+        {
+            return true;
+        }
+
+        if (Held(leve))
+        {
+            Callback.Fire(board, true, -1);
+            return true;
+        }
+
+        var row = -1;
+        for (var index = 0; index < Math.Min(board->AtkValues[Rows].UInt, 300u); index++)
+        {
+            if (board->AtkValues[Names + (index * 2)].GetValueAsString() == name)
+            {
+                row = index;
+                break;
+            }
+        }
+
+        if (row < 0)
+        {
+            return false;
+        }
+
+        if (board->AtkValues[Selected].GetValueAsString() == name
+            && GenericHelpers.TryGetAddonMaster<AddonMaster.JournalDetail>("JournalDetail", out var detail) && detail.IsAddonReady)
+        {
+            detail.AcceptMap();
+        }
+        else
+        {
+            Callback.Fire(board, true, 13, row, (int)leve);
+        }
+
+        return true;
+    }
+
+    private static bool Ready(string name, out AtkUnitBase* addon) =>
+        GenericHelpers.TryGetAddonByName(name, out addon) && GenericHelpers.IsAddonReady(addon);
+}

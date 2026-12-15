@@ -66,6 +66,7 @@ public sealed partial class PluginUI
             actions.Add(SwitchJobAction(pick.Job, pick.Gearset));
         }
 
+        AddRepair(actions);
         uint? before = null;
         bool Paid() => before is { } start && TomestonesHeld(tomestone) > start;
         actions.Add(new(

@@ -665,6 +665,30 @@
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>將 {0} 鑲嵌到 {1}</value>
   </data>
+  <data name="RunnerRepair" xml:space="preserve">
+    <value>修理裝備</value>
+  </data>
+  <data name="HuntFighterOff" xml:space="preserve">
+    <value>WahTools 設定為使用 {0} 戰鬥，但它沒有執行。請啟用 {0}，或在 WahTools 的 Hunter 選項中的「Fight with」選擇其他插件。</value>
+  </data>
+  <data name="HuntSwapsGearset" xml:space="preserve">
+    <value>WahTools 狩獵時會切換到其他套裝，但書只計算裝備魂晶武器時的擊殺。請在 WahTools 的 Hunter 選項中清空「Fight as」。</value>
+  </data>
+  <data name="HuntLeavesAfterwards" xml:space="preserve">
+    <value>可選：WahTools 每次狩獵後都會離開。為節省時間，可在其 Hunter 選項的「When the hunt is done」設為留在原地。</value>
+  </data>
+  <data name="RunnerAcceptLeve" xml:space="preserve">
+    <value>接受理符「{0}」</value>
+  </data>
+  <data name="LeveNotOffered" xml:space="preserve">
+    <value>「{0}」目前沒有提供。請先在該理符發行人處完成另一個理符以刷新列表，然後再執行一次。</value>
+  </data>
+  <data name="LeveNoAllowance" xml:space="preserve">
+    <value>沒有剩餘的理符限額，無法接受「{0}」。等有限額後再執行一次。</value>
+  </data>
+  <data name="LeveJournalFull" xml:space="preserve">
+    <value>理符任務已滿，無法接受「{0}」。請先完成或放棄一個理符。</value>
+  </data>
   <data name="RunnerOldRelicGone" xml:space="preserve">
     <value>升級需要它，但背包和Reliquary能看到的存放處都沒有：{0}</value>
   </data>

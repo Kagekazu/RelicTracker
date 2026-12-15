@@ -49,6 +49,21 @@ internal static class WahToolsIpc
 
     public static bool IsCatching() => _catching && IsBusy();
 
+    // WahTools' IPC takes no options, so a hunt follows the player's own Hunter settings.
+    public static HunterSettings? Hunter()
+    {
+        try
+        {
+            var settings = Path.Combine(Svc.PluginInterface.ConfigFile.DirectoryName ?? string.Empty, InternalName, "Hunter.json");
+            return File.Exists(settings) ? HunterSettings.Read(File.ReadAllText(settings)) : null;
+        }
+        catch (Exception ex)
+        {
+            Svc.Log.Warning(ex, "[Reliquary] Could not read WahTools' hunt settings.");
+            return null;
+        }
+    }
+
     // Hunts in the current zone when the mob lives there, so travel to the right zone first.
     public static bool TryHunt(uint bnpcName, int amount, out string? error)
     {
@@ -95,4 +110,15 @@ internal static class WahToolsIpc
 
     private static string RefusalText(string refused) =>
         !IsReady ? IntegrationsStrings.WahToolsIsntLoaded : IsBusy() ? IntegrationsStrings.WahToolsIsAlreadyBusy : refused;
+}
+
+// From WahTools 20.0.0.94: Fighter 0 = Wrath Combo, 1 = Boss Mod; FightJob 0 = not set; AfterHunt 0 = stay.
+internal readonly record struct HunterSettings(bool UsesBossMod, bool SwapsGearset, bool LeavesAfterwards)
+{
+    public static HunterSettings Read(string settings)
+    {
+        using var json = JsonDocument.Parse(settings);
+        int Value(string name) => json.RootElement.TryGetProperty(name, out var value) ? value.GetInt32() : 0;
+        return new(Value("Fighter") == 1, Value("FightJob") != 0, Value("AfterHunt") != 0);
+    }
 }

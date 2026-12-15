@@ -20,6 +20,7 @@ public sealed partial class PluginUI
     private const uint SwordRow = 7;
     private const uint BuyQuestionRow = 24;
     private const uint HolyShieldAtma = 7833;
+    private const uint LeveMenuNothing = 8;
 
     private StepAction BooksAction(uint atma, string job)
     {
@@ -29,6 +30,38 @@ public sealed partial class PluginUI
             () => new ProgressLoop(() => Environment.TickCount64, complete, () => BookProgress(atma), () => PlanBookRound(atma, job)),
             complete,
             LoopOutcome);
+    }
+
+    // A hunt that can't fight, or drops the Atma weapon, would only show after the book's dungeons.
+    private bool PlanHuntSettings(List<string> manual)
+    {
+        var huntsLeft = ZodiacProgress.CurrentBook() is not { } book || !catalog.Books.TryGetValue(book.NoteId, out var targets)
+            || targets.Kills.Where((kill, index) => book.KillsBySlot[index] < kill.Count).Any();
+        if (!huntsLeft || !WahToolsIpc.IsReady || WahToolsIpc.Hunter() is not { } hunter)
+        {
+            return true;
+        }
+
+        var ready = true;
+        var (name, plugin) = hunter.UsesBossMod ? ("Boss Mod", "BossMod") : ("Wrath Combo", "WrathCombo");
+        if (!IpcGate.IsLoaded(plugin))
+        {
+            manual.Add(Loc.Format(RelicsStrings.HuntFighterOff, name));
+            ready = false;
+        }
+
+        if (hunter.SwapsGearset)
+        {
+            manual.Add(RelicsStrings.HuntSwapsGearset);
+            ready = false;
+        }
+
+        if (hunter.LeavesAfterwards)
+        {
+            manual.Add(RelicsStrings.HuntLeavesAfterwards);
+        }
+
+        return ready;
     }
 
     private int BookProgress(uint atma)
@@ -94,13 +127,38 @@ public sealed partial class PluginUI
             PlanDuty(dungeon.Content, dungeon.Territory, dungeon.Level, DungeonContentType, () => ZodiacProgress.CurrentBook()?.DungeonDone(bit) != false, actions, manual);
         }
 
+        var allowances = GameLeveBoard.Allowances;
+        var journalRoom = GameLeveBoard.JournalRoom;
         for (var index = 0; index < book.Leves.Count; index++)
         {
             if (!current.LeveDone(index))
             {
                 objectivesLeft = true;
                 var leve = book.Leves[index];
-                manual.Add(Loc.Format(RelicsStrings.ZodiacBookLeve, SheetText<Lumina.Excel.Sheets.Leve>(leve.Leve, row => row.Name), ZoneName(leve.Territory)));
+                var leveName = SheetText<Lumina.Excel.Sheets.Leve>(leve.Leve, row => row.Name);
+                if (!GameLeveBoard.Held(leve.Leve))
+                {
+                    if (allowances <= 0)
+                    {
+                        manual.Add(Loc.Format(RelicsStrings.LeveNoAllowance, leveName));
+                        continue;
+                    }
+
+                    if (journalRoom <= 0)
+                    {
+                        manual.Add(Loc.Format(RelicsStrings.LeveJournalFull, leveName));
+                        continue;
+                    }
+
+                    if (MappingTheRealmIpc.IsReady && TextAdvanceIpc.IsEnabled && AcceptLeveAction(leve.Leve) is { } accept)
+                    {
+                        actions.Add(accept);
+                        allowances--;
+                        journalRoom--;
+                    }
+                }
+
+                manual.Add(Loc.Format(RelicsStrings.ZodiacBookLeve, leveName, ZoneName(leve.Territory)));
             }
         }
 
@@ -212,6 +270,31 @@ public sealed partial class PluginUI
             () => new TalkTrade(new GameTradeWorld(GJusana, MorDhona, skipTalk: true), () => Environment.TickCount64, IsMenuEntry, string.Empty, IsBuyQuestion, held),
             held,
             run => TalkFailureText(run, string.Empty));
+    }
+
+    // The levemete's menu (leve/GuildLeveAssignment): Battlecraft row 1, the three companies 9-11, "Nothing." row 8.
+    private StepAction? AcceptLeveAction(uint leveId)
+    {
+        var leve = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leveId);
+        var levemete = leve?.LevelLevemete.ValueNullable;
+        var menu = Svc.Data.GetExcelSheet<ECommons.ExcelServices.Sheets.QuestDialogueText>(name: "leve/GuildLeveAssignment");
+        uint category = leve?.LeveAssignmentType.RowId switch { 1 => 1, 13 => 9, 14 => 10, 15 => 11, _ => 0 };
+        var categoryText = menu.GetRowOrDefault(category)?.Value;
+        var nothingText = menu.GetRowOrDefault(LeveMenuNothing)?.Value;
+        if (leve is null || levemete is null || category == 0 || categoryText is null || nothingText is null)
+        {
+            return null;
+        }
+
+        var name = leve.Value.Name.ExtractText();
+        bool held() => GameLeveBoard.Held(leveId);
+        bool IsMenuEntry(string entry) => TextMatches(held() ? nothingText.Value : categoryText.Value, entry);
+        return RunAction(
+            Loc.Format(RelicsStrings.RunnerAcceptLeve, name),
+            () => new TalkTrade(new GameTradeWorld(levemete.Value.Object.RowId, levemete.Value.Territory.RowId, skipTalk: true), () => Environment.TickCount64,
+                IsMenuEntry, string.Empty, null, () => held() && GameLeveBoard.Closed, window: () => GameLeveBoard.Step(leveId, name) ? null : name),
+            held,
+            run => run.Failure == TradeFailure.NoShopRow && run.Detail == name ? Loc.Format(RelicsStrings.LeveNotOffered, name) : TalkFailureText(run, string.Empty));
     }
 
     private StepAction BookFatesAction(List<BookFate> fates, Func<bool> done)

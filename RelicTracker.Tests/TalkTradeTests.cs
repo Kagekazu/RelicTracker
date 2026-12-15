@@ -21,6 +21,7 @@ public class TalkTradeTests
         public string[] Relics = [$"{Weapon} and Holy Shield Zenith.", "Nothing."];
         public string Question = $"Have {Weapon} and Holy Shield Zenith enhanced?";
         public bool SkipMainMenu;
+        public bool MenuOpensWindow;
         public List<string> Picked = [];
         public List<bool> Answers = [];
 
@@ -37,7 +38,7 @@ public class TalkTradeTests
             Picked.Add(picked);
             if (picked == Main)
             {
-                ListEntries = Relics;
+                ListEntries = MenuOpensWindow ? null : Relics;
             }
             else
             {
@@ -116,6 +117,23 @@ public class TalkTradeTests
         Run(trade, 30_000);
 
         Assert.Equal((true, failure), (trade.Finished, trade.Failure));
+    }
+
+    [Theory]
+    [InlineData(true, TradeFailure.None)]
+    [InlineData(false, TradeFailure.NoShopRow)]
+    public void AWindowAfterTheMenuIsHandledByTheCaller(bool offered, TradeFailure failure)
+    {
+        var npc = new FakeNpc { MenuOpensWindow = true };
+        var steps = 0;
+        var trade = new TalkTrade(npc, () => now, entry => entry == Main, string.Empty, null, () => steps >= 2,
+            window: () => offered && ++steps > 0 ? null : "Necrologos: Pale Oblation");
+        trade.Start();
+
+        Run(trade, 30_000);
+
+        Assert.Equal((true, failure), (trade.Finished, trade.Failure));
+        Assert.Equal(offered ? null : "Necrologos: Pale Oblation", trade.Detail);
     }
 
     [Fact]

@@ -605,6 +605,11 @@ public sealed partial class PluginUI
         // The books run first, then the Jalzahn trade below; the runner stops before the trade if books are left.
         if (stepName == "Animus" && !ZodiacProgress.BooksComplete(from))
         {
+            if (!PlanHuntSettings(manual))
+            {
+                return;
+            }
+
             turnIn.Add(BooksAction(from, job));
         }
 

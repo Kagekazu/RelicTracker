@@ -666,6 +666,30 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>{0} in {1} einsetzen</value>
   </data>
+  <data name="RunnerRepair" xml:space="preserve">
+    <value>Ausrüstung reparieren</value>
+  </data>
+  <data name="HuntFighterOff" xml:space="preserve">
+    <value>WahTools ist so eingestellt, dass {0} kämpft, aber das läuft nicht. Schalte {0} ein oder wähle in den Hunter-Optionen von WahTools unter „Fight with“ ein anderes Plugin.</value>
+  </data>
+  <data name="HuntSwapsGearset" xml:space="preserve">
+    <value>WahTools wechselt für eine Jagd das Ausrüstungsset, aber das Buch zählt nur Siege mit angelegter Atma-Waffe. Leere „Fight as“ in den Hunter-Optionen von WahTools.</value>
+  </data>
+  <data name="HuntLeavesAfterwards" xml:space="preserve">
+    <value>Optional: WahTools reist nach jeder Jagd weg. Um Zeit zu sparen, lass es unter „When the hunt is done“ in den Hunter-Optionen an Ort und Stelle bleiben.</value>
+  </data>
+  <data name="RunnerAcceptLeve" xml:space="preserve">
+    <value>Freibrief „{0}“ annehmen</value>
+  </data>
+  <data name="LeveNotOffered" xml:space="preserve">
+    <value>„{0}“ wird gerade nicht angeboten. Schließe dort einen anderen Freibrief ab, damit sich die Auswahl ändert, und starte dann erneut.</value>
+  </data>
+  <data name="LeveNoAllowance" xml:space="preserve">
+    <value>Keine Vollmachten mehr übrig für „{0}“. Starte erneut, sobald du wieder eine hast.</value>
+  </data>
+  <data name="LeveJournalFull" xml:space="preserve">
+    <value>Du hast zu viele Freibriefe angenommen, deshalb kann „{0}“ nicht angenommen werden. Schließe zuerst einen ab oder brich einen ab.</value>
+  </data>
   <data name="RunnerOldRelicGone" xml:space="preserve">
     <value>Für die Aufwertung wird das benötigt, es ist aber weder in deinem Inventar noch in einem Lager, das Reliquary sehen kann: {0}</value>
   </data>

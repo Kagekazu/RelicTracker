@@ -52,7 +52,6 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
     private Phase phase = Phase.Zone;
     private IReadOnlyList<uint> order = [];
-    private IReadOnlyList<uint> left = [];
     private long phaseStarted;
     private long quietSince = -1;
     private ushort target;
@@ -80,13 +79,13 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
     public uint CurrentZone { get; private set; }
 
-    public IReadOnlyList<uint> ZonesLeft => left;
+    public IReadOnlyList<uint> ZonesLeft { get; private set; } = [];
 
     public void Start()
     {
         phaseStarted = clockMs();
-        order = left = zones();
-        CurrentZone = left.Contains(world.Territory) ? world.Territory : left.FirstOrDefault();
+        order = ZonesLeft = zones();
+        CurrentZone = ZonesLeft.Contains(world.Territory) ? world.Territory : ZonesLeft.FirstOrDefault();
     }
 
     public static string Overview(IReadOnlyList<(string Name, uint Zone)> drops, IReadOnlyList<uint> left, uint current, string currentName)
@@ -121,8 +120,8 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
         if (lastDoneCheck == long.MinValue || clock - lastDoneCheck >= DoneCheckMs)
         {
             lastDoneCheck = clock;
-            left = zones();
-            isDone = done?.Invoke() ?? left.Count == 0;
+            ZonesLeft = zones();
+            isDone = done?.Invoke() ?? ZonesLeft.Count == 0;
         }
 
         if (isDone)
@@ -151,7 +150,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
         }
 
         var now = clockMs();
-        if (left.Count > 0 && !left.Contains(CurrentZone))
+        if (ZonesLeft.Count > 0 && !ZonesLeft.Contains(CurrentZone))
         {
             if (world.Travelling)
             {
@@ -222,7 +221,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                 }
 
                 quietSince = quietSince < 0 ? now : quietSince;
-                if (left.Count > 1 && now - quietSince > (only is null ? ZoneQuietMs : BookQuietMs))
+                if (ZonesLeft.Count > 1 && now - quietSince > (only is null ? ZoneQuietMs : BookQuietMs))
                 {
                     NextZone(now);
                 }
@@ -265,7 +264,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                     }
 
                     StopFight();
-                    if (only is not null && left.Count > 1 && ++fatesInZone >= BookFatesPerZone)
+                    if (only is not null && ZonesLeft.Count > 1 && ++fatesInZone >= BookFatesPerZone)
                     {
                         NextZone(now);
                         break;
@@ -314,7 +313,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     {
         skipped.Add(target);
         var other = NextFate() is not null;
-        if (!other && left.Count <= 1)
+        if (!other && ZonesLeft.Count <= 1)
         {
             skipped.Remove(target);
             return false;
@@ -390,7 +389,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
     private void NextZone(long now)
     {
-        CurrentZone = order.SkipWhile(zone => zone != CurrentZone).Skip(1).Concat(order).FirstOrDefault(left.Contains, left[0]);
+        CurrentZone = order.SkipWhile(zone => zone != CurrentZone).Skip(1).Concat(order).FirstOrDefault(ZonesLeft.Contains, ZonesLeft[0]);
         quietSince = -1;
         Next(Phase.Zone, now);
     }

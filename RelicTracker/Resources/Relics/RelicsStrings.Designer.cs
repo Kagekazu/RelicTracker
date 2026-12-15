@@ -807,6 +807,48 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string HuntFighterOff {
+            get {
+                return ResourceManager.GetString("HuntFighterOff", resourceCulture);
+            }
+        }
+
+        internal static string HuntSwapsGearset {
+            get {
+                return ResourceManager.GetString("HuntSwapsGearset", resourceCulture);
+            }
+        }
+
+        internal static string HuntLeavesAfterwards {
+            get {
+                return ResourceManager.GetString("HuntLeavesAfterwards", resourceCulture);
+            }
+        }
+
+        internal static string RunnerAcceptLeve {
+            get {
+                return ResourceManager.GetString("RunnerAcceptLeve", resourceCulture);
+            }
+        }
+
+        internal static string LeveNotOffered {
+            get {
+                return ResourceManager.GetString("LeveNotOffered", resourceCulture);
+            }
+        }
+
+        internal static string LeveNoAllowance {
+            get {
+                return ResourceManager.GetString("LeveNoAllowance", resourceCulture);
+            }
+        }
+
+        internal static string LeveJournalFull {
+            get {
+                return ResourceManager.GetString("LeveJournalFull", resourceCulture);
+            }
+        }
+
         internal static string RunnerOldRelicGone {
             get {
                 return ResourceManager.GetString("RunnerOldRelicGone", resourceCulture);
@@ -852,6 +894,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerQuestNotUnlockedBecause {
             get {
                 return ResourceManager.GetString("RunnerQuestNotUnlockedBecause", resourceCulture);
+            }
+        }
+
+        internal static string RunnerRepair {
+            get {
+                return ResourceManager.GetString("RunnerRepair", resourceCulture);
             }
         }
 

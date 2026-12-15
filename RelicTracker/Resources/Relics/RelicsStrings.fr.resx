@@ -669,6 +669,30 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>Sertir {0} sur {1}</value>
   </data>
+  <data name="RunnerRepair" xml:space="preserve">
+    <value>Réparer votre équipement</value>
+  </data>
+  <data name="HuntFighterOff" xml:space="preserve">
+    <value>WahTools est réglé pour combattre avec {0}, mais ce plugin n'est pas actif. Activez {0} ou choisissez un autre plugin sous « Fight with » dans les options Hunter de WahTools.</value>
+  </data>
+  <data name="HuntSwapsGearset" xml:space="preserve">
+    <value>WahTools change de tenue pour une chasse, mais le livre ne compte que les victoires avec votre arme Atma équipée. Videz « Fight as » dans les options Hunter de WahTools.</value>
+  </data>
+  <data name="HuntLeavesAfterwards" xml:space="preserve">
+    <value>Facultatif : WahTools s'en va après chaque chasse. Pour gagner du temps, laissez-le sur place sous « When the hunt is done » dans ses options Hunter.</value>
+  </data>
+  <data name="RunnerAcceptLeve" xml:space="preserve">
+    <value>Accepter le mandat « {0} »</value>
+  </data>
+  <data name="LeveNotOffered" xml:space="preserve">
+    <value>« {0} » n'est pas proposé pour le moment. Terminez un autre mandat auprès de ce PNJ pour changer la liste, puis relancez.</value>
+  </data>
+  <data name="LeveNoAllowance" xml:space="preserve">
+    <value>Plus d'autorisations pour « {0} ». Relancez quand vous en aurez à nouveau.</value>
+  </data>
+  <data name="LeveJournalFull" xml:space="preserve">
+    <value>Vous avez trop de mandats en cours : impossible d'accepter « {0} ». Terminez ou abandonnez d'abord un mandat.</value>
+  </data>
   <data name="RunnerOldRelicGone" xml:space="preserve">
     <value>L'amélioration demande ceci, mais ce n'est ni dans votre inventaire ni dans un rangement visible par Reliquary : {0}</value>
   </data>

@@ -10,7 +10,8 @@ public sealed class TalkTrade(
     string weaponName,
     Func<string, bool>? isExpectedQuestion,
     Func<bool> received,
-    bool confirmUpgrade = false)
+    bool confirmUpgrade = false,
+    Func<string?>? window = null)
     : PhasedRun<TalkTrade.Phase, TradeFailure>(clockMs, RetryMs, TalkTrade.Phase.Done)
 {
     private const long TravelTimeoutMs = 10 * 60_000;
@@ -176,6 +177,11 @@ public sealed class TalkTrade(
                 Fail(pickedMenu ? TradeFailure.NoShopRow : TradeFailure.NoMenuEntry, pickedMenu ? weaponName : null);
                 return;
             }
+        }
+        else if (window is not null && world.ListEntries is null && question is null && Due() && window() is { } missing)
+        {
+            Fail(TradeFailure.NoShopRow, missing);
+            return;
         }
 
         if (elapsed > ConverseTimeoutMs)

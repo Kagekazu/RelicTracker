@@ -669,6 +669,30 @@
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>{1}に{0}を装着</value>
   </data>
+  <data name="RunnerRepair" xml:space="preserve">
+    <value>装備を修理</value>
+  </data>
+  <data name="HuntFighterOff" xml:space="preserve">
+    <value>WahToolsは{0}で戦う設定ですが、{0}が動いていません。{0}を有効にするか、WahToolsのHunter設定の「Fight with」で別のプラグインを選んでください。</value>
+  </data>
+  <data name="HuntSwapsGearset" xml:space="preserve">
+    <value>WahToolsは討伐時に別のギアセットへ切り替えますが、黄道十二文書はアートマウェポンを装備した討伐だけを数えます。WahToolsのHunter設定の「Fight as」を未設定にしてください。</value>
+  </data>
+  <data name="HuntLeavesAfterwards" xml:space="preserve">
+    <value>任意：WahToolsは討伐のたびに移動します。時間を節約するには、Hunter設定の「When the hunt is done」でその場に留まるようにしてください。</value>
+  </data>
+  <data name="RunnerAcceptLeve" xml:space="preserve">
+    <value>リーヴ「{0}」を受注</value>
+  </data>
+  <data name="LeveNotOffered" xml:space="preserve">
+    <value>「{0}」は今は受注できません。そのリーヴ発行人で別のリーヴを達成して受注リストを入れ替えてから、もう一度実行してください。</value>
+  </data>
+  <data name="LeveNoAllowance" xml:space="preserve">
+    <value>「{0}」に使えるリーヴ受注権がありません。受注権が回復したら、もう一度実行してください。</value>
+  </data>
+  <data name="LeveJournalFull" xml:space="preserve">
+    <value>リーヴの受注数が上限のため、「{0}」を受注できません。先にリーヴを達成するか、破棄してください。</value>
+  </data>
   <data name="RunnerOldRelicGone" xml:space="preserve">
     <value>強化に必要ですが、所持品にもReliquaryが確認できる保管場所にも見つかりません：{0}</value>
   </data>

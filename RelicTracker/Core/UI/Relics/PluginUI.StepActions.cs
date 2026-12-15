@@ -136,6 +136,7 @@ public sealed partial class PluginUI
             return false;
         }
 
+        AddRepair(actions);
         actions.Add(new(
             Loc.Format(RelicsStrings.RunnerBookDungeon, name),
             () => AutoDutyIpc.TryRun(territory, mode, unsynced, out var error) ? null : error,
