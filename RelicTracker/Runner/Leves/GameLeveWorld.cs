@@ -25,11 +25,36 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
     private const float ObjectSearch = 60f;
     // GuildLeveDifficulty: [2] = the lowest difficulty; callback (0, difficulty) starts the leve.
     private const int LowestDifficulty = 2;
+    private const uint ProtectionRule = 1;
+    private const byte GuardedThing = 9;
+    private const uint LeveMobNameplate = 71244;
+    private const float MobSearch = 30f;
 
     private readonly (uint Territory, Vector3 Position)? start =
         Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.LevelStart.ValueNullable is { } level
             ? (level.Territory.RowId, new Vector3(level.X, level.Y, level.Z))
             : null;
+
+    // Protection leves name each guarded thing's spot as a Level row (CompanyLeveStruct ToDoParam 0).
+    public IReadOnlyList<Vector3> GuardSpots { get; } =
+        Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.DataId.RowId is { } data
+        && Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(data) is { Rule.RowId: ProtectionRule } company
+            ?
+            [
+                .. company.CompanyLeveStruct
+                    .Select(entry => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Level>().GetRowOrDefault(entry.ToDoParam[0]))
+                    .Where(level => level is { Type: GuardedThing })
+                    .Select(level => new Vector3(level!.Value.X, level.Value.Y, level.Value.Z)),
+            ]
+            : [];
+
+    public Vector3 PlayerPosition => Svc.Objects.LocalPlayer?.Position ?? Vector3.Zero;
+
+    public bool LeveMobsNearby => Svc.Objects.LocalPlayer is { } player && Svc.Objects.Any(obj => obj is IBattleNpc { IsDead: false, IsTargetable: true }
+        && ((GameObject*)obj.Address)->NamePlateIconId == LeveMobNameplate && Vector3.Distance(obj.Position, player.Position) <= MobSearch);
+
+    public string? TravelToSpot(Vector3 spot) =>
+        MappingTheRealmIpc.TryTravelToArea(Svc.ClientState.TerritoryType, spot, StartReach / 2, out var error) ? null : error;
 
     public bool Held => GameLeveBoard.Held(leve);
 

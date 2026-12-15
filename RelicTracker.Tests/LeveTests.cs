@@ -1,3 +1,4 @@
+using System.Numerics;
 using RelicTracker.Runner;
 using RelicTracker.Runner.Leves;
 using Xunit;
@@ -67,6 +68,18 @@ public class LeveRunTests
         {
             Returns++;
             Running = false;
+        }
+
+        public IReadOnlyList<Vector3> GuardSpots { get; set; } = [];
+        public Vector3 PlayerPosition { get; set; }
+        public bool LeveMobsNearby { get; set; }
+        public List<Vector3> SpotTrips = [];
+
+        public string? TravelToSpot(Vector3 spot)
+        {
+            SpotTrips.Add(spot);
+            Travelling = true;
+            return null;
         }
     }
 
@@ -172,6 +185,25 @@ public class LeveRunTests
         Assert.Equal(LeveFailure.Failed, run.Failure);
         Assert.Equal(1, world.Returns);
         Assert.Equal(1, world.Stops);
+    }
+
+    [Fact]
+    public void AProtectionLeveGuardsTheNearestSpotAndMovesOnWhenQuiet()
+    {
+        Vector3 near = new(10, 0, 0), far = new(100, 0, 0);
+        var world = new FakeWorld { AtStart = true, Running = true, GuardSpots = [far, near] };
+        var run = new LeveRun(world, () => now, 3);
+        run.Start();
+        Run(run, 1_000);
+        Assert.Equal([near], world.SpotTrips);
+
+        (world.PlayerPosition, world.Travelling, world.LeveMobsNearby) = (near, false, true);
+        Run(run, 20_000);
+        Assert.Single(world.SpotTrips);
+
+        world.LeveMobsNearby = false;
+        Run(run, 10_000);
+        Assert.Equal([near, far], world.SpotTrips);
     }
 
     [Fact]

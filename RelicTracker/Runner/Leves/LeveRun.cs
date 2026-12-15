@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace RelicTracker.Runner.Leves;
 
 public interface ILeveWorld
@@ -24,6 +26,10 @@ public interface ILeveWorld
     void UseObject();
     bool ReturnOffered { get; }
     void AcceptReturn();
+    IReadOnlyList<Vector3> GuardSpots { get; }
+    Vector3 PlayerPosition { get; }
+    bool LeveMobsNearby { get; }
+    string? TravelToSpot(Vector3 spot);
 }
 
 public enum LeveFailure { None, NotHeld, Travel, Start, Fighting, Died, Failed }
@@ -39,6 +45,8 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries) :
     private const long FightCheckMs = 1_000;
     private const long ReturnTimeoutMs = 3 * 60_000;
     private const long RunTimeoutMs = 30 * 60_000;
+    private const float SpotReach = 8f;
+    private const long SpotQuietMs = 8_000;
 
     private enum Phase { Travel, Start, Run, Return, Done }
 
@@ -50,6 +58,8 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries) :
     private int travelAttempts;
     private bool fighting;
     private bool succeeded;
+    private int spot = -1;
+    private long quietSince = -1;
 
     public bool Finished => phase == Phase.Done;
 
@@ -200,6 +210,12 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries) :
             world.KeepFighting();
         }
 
+        if (world.GuardSpots.Count > 0 && !world.ObjectWaiting)
+        {
+            Guard(now);
+            return;
+        }
+
         // Boss Mod walks to the mobs itself, so the route only runs between fights.
         if (world.InCombat || !world.ObjectWaiting)
         {
@@ -222,6 +238,49 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries) :
         else if (!world.Travelling && Due(ref lastTravel, now, RetryTravelMs) && world.TravelToObject() is { } error)
         {
             Fail(LeveFailure.Travel, error);
+        }
+    }
+
+    // Protection leves: stand by one of the guarded things and move on once nothing attacks it for a while.
+    private void Guard(long now)
+    {
+        var spots = world.GuardSpots;
+        if (world.InCombat || world.LeveMobsNearby)
+        {
+            quietSince = -1;
+            if (world.Travelling)
+            {
+                world.StopTravel();
+            }
+
+            return;
+        }
+
+        if (spot < 0 || spot >= spots.Count)
+        {
+            spot = Enumerable.Range(0, spots.Count).MinBy(index => Vector3.Distance(world.PlayerPosition, spots[index]));
+        }
+
+        if (Vector3.Distance(world.PlayerPosition, spots[spot]) > SpotReach)
+        {
+            quietSince = -1;
+            if (!world.Travelling && Due(ref lastTravel, now, RetryTravelMs) && world.TravelToSpot(spots[spot]) is { } error)
+            {
+                Fail(LeveFailure.Travel, error);
+            }
+
+            return;
+        }
+
+        if (world.Travelling)
+        {
+            world.StopTravel();
+        }
+
+        quietSince = quietSince < 0 ? now : quietSince;
+        if (now - quietSince >= SpotQuietMs)
+        {
+            (spot, quietSince) = ((spot + 1) % spots.Count, -1);
         }
     }
 

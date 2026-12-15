@@ -17,14 +17,12 @@ public static unsafe class GameLeveBoard
 
     // Kinds that come down to killing the leve's marked mobs or clicking its objects (BattleLeveRule / CompanyLeveRule).
     private static readonly uint[] BattleKinds = [1, 10]; // Sweep, Orb
-    private static readonly uint[] CompanyKinds = [5]; // Summon
-    // Leve.DataId of a company leve is its CompanyLeve row less this.
-    private const uint CompanyLeveRows = 0x10000;
+    private static readonly uint[] CompanyKinds = [1, 5]; // Protection, Summon
 
     public static bool CanDo(uint leve) => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve) is { } row
         && (row.LeveAssignmentType.RowId == 1
             ? Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BattleLeve>().GetRowOrDefault(row.DataId.RowId) is { } battle && BattleKinds.Contains(battle.Rule.RowId)
-            : Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(row.DataId.RowId + CompanyLeveRows) is { } company && CompanyKinds.Contains(company.Rule.RowId));
+            : Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(row.DataId.RowId) is { } company && CompanyKinds.Contains(company.Rule.RowId));
 
     public static bool Held(uint leve) => QuestManager.Instance() is var quests && quests != null && quests->GetLeveQuestById((ushort)leve) != null;
 

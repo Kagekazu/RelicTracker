@@ -8,6 +8,7 @@ using Dalamud.Game.Text;
 using ECommons.GameFunctions;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
+using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using GameObject = FFXIVClientStructs.FFXIV.Client.Game.Object.GameObject;
 
@@ -39,6 +40,7 @@ internal static unsafe class LeveRecorder
     private static string _keyItems = string.Empty;
     private static string _director = string.Empty;
     private static string _objects = string.Empty;
+    private static string _leveMarker = string.Empty;
     private static readonly Dictionary<string, long> WindowLoggedAt = [];
 
     public static void Start()
@@ -88,6 +90,7 @@ internal static unsafe class LeveRecorder
 
             LogIfChanged(ref _keyItems, KeyItems(), "key items");
             LogIfChanged(ref _director, leve == null ? "none" : Describe(leve), "director");
+            LogIfChanged(ref _leveMarker, LeveMarker(), "leve marker");
             var player = Svc.Objects.LocalPlayer;
             if (player != null)
             {
@@ -175,6 +178,19 @@ internal static unsafe class LeveRecorder
         }
 
         return null;
+    }
+
+    private static string LeveMarker()
+    {
+        var map = &UIState.Instance()->Map;
+        var marker = &map->ActiveLevequestMarker;
+        var text = new StringBuilder($"objective {marker->ObjectiveId} '{marker->Label}' render {marker->ShouldRender}");
+        foreach (var data in marker->MarkerData)
+        {
+            text.Append(System.Globalization.CultureInfo.InvariantCulture, $" | level {data.LevelId} icon {data.IconId} terr {data.TerritoryTypeId} at {Position(data.Position)} r {data.Radius:F1} type {data.MarkerType} data {data.DataId}");
+        }
+
+        return text.ToString();
     }
 
     private static string Describe(Director* found)
