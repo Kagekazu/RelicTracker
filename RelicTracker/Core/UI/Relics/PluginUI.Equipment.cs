@@ -21,7 +21,7 @@ public sealed partial class PluginUI
     private const float RepairedPercent = 99f;
     private const long RepairMs = 3 * 60_000;
     private const long RepairAgainMs = 30 * 60_000;
-    private static long repairAgainAt;
+    private static long _repairAgainAt;
     private static readonly InventoryType[] Bags = [InventoryType.Inventory1, InventoryType.Inventory2, InventoryType.Inventory3, InventoryType.Inventory4];
 
     // A gearset whose weapon was upgraded away asks to equip a replacement (Addon 4384/4385/4388); only that prompt is answered.
@@ -116,7 +116,7 @@ public sealed partial class PluginUI
     // A repair that can't be done (no dark matter, no gil) only costs its time once in a while; the duty runs anyway.
     private static void AddRepair(List<StepAction> actions)
     {
-        if (Environment.TickCount64 < repairAgainAt || LowestGearCondition() is var lowest && lowest >= RepairedPercent
+        if (Environment.TickCount64 < _repairAgainAt || LowestGearCondition() is var lowest && lowest >= RepairedPercent
             || AutoDutyIpc.RepairPercent(CharacterScope.CurrentContentId) is not { } percent || lowest > percent
             || actions.Any(action => action.Label == RelicsStrings.RunnerRepair))
         {
@@ -125,7 +125,7 @@ public sealed partial class PluginUI
 
         var started = 0L;
         var gaveUp = false;
-        static bool repaired() => LowestGearCondition() >= RepairedPercent;
+        static bool Repaired() => LowestGearCondition() >= RepairedPercent;
         actions.Add(new(
             RelicsStrings.RunnerRepair,
             () =>
@@ -136,7 +136,7 @@ public sealed partial class PluginUI
             },
             () =>
             {
-                if (gaveUp || repaired())
+                if (gaveUp || Repaired())
                 {
                     return !gaveUp && GenericHelpers.IsOccupied();
                 }
@@ -147,11 +147,11 @@ public sealed partial class PluginUI
                 }
 
                 gaveUp = true;
-                repairAgainAt = Environment.TickCount64 + RepairAgainMs;
+                _repairAgainAt = Environment.TickCount64 + RepairAgainMs;
                 AutoDutyIpc.StopRepair();
                 return false;
             },
-            () => gaveUp || repaired(),
+            () => gaveUp || Repaired(),
             AutoDutyIpc.StopRepair,
             DrivesItself: true));
     }
@@ -170,7 +170,7 @@ public sealed partial class PluginUI
         }
 
         var text = dialog.Text;
-        var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Addon>();
+        var sheet = Svc.Data.GetExcelSheet<Addon>();
         if (MissingGearPrompts.Any(row => sheet.GetRowOrDefault(row)?.Text is { } prompt && TextMatches(prompt, text)))
         {
             dialog.Yes();

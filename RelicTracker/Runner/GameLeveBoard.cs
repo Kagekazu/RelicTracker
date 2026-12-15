@@ -15,6 +15,17 @@ public static unsafe class GameLeveBoard
     private const int Selected = 1233;
     private const int JournalSize = 16;
 
+    // Kinds that come down to killing the leve's marked mobs or clicking its objects (BattleLeveRule / CompanyLeveRule).
+    private static readonly uint[] BattleKinds = [1, 10]; // Sweep, Orb
+    private static readonly uint[] CompanyKinds = [5]; // Summon
+    // Leve.DataId of a company leve is its CompanyLeve row less this.
+    private const uint CompanyLeveRows = 0x10000;
+
+    public static bool CanDo(uint leve) => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve) is { } row
+        && (row.LeveAssignmentType.RowId == 1
+            ? Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BattleLeve>().GetRowOrDefault(row.DataId.RowId) is { } battle && BattleKinds.Contains(battle.Rule.RowId)
+            : Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(row.DataId.RowId + CompanyLeveRows) is { } company && CompanyKinds.Contains(company.Rule.RowId));
+
     public static bool Held(uint leve) => QuestManager.Instance() is var quests && quests != null && quests->GetLeveQuestById((ushort)leve) != null;
 
     public static int Allowances => QuestManager.Instance() is var quests && quests != null ? quests->NumLeveAllowances : 0;
@@ -24,7 +35,21 @@ public static unsafe class GameLeveBoard
     // The levemete menu reopens a few seconds after accepting; the talk only ends when the player is free again.
     public static bool Closed => !Ready("GuildLeve", out _) && !Ready("SelectString", out _) && !GenericHelpers.IsOccupied();
 
-    // False when the leve isn't on the list: levemetes offer a rotating choice.
+    public static List<string> Offered()
+    {
+        List<string> names = [];
+        if (Ready("GuildLeve", out var board) && board->AtkValuesCount > Selected)
+        {
+            for (var index = 0; index < Math.Min(board->AtkValues[Rows].UInt, 300u); index++)
+            {
+                names.Add(board->AtkValues[Names + (index * 2)].GetValueAsString());
+            }
+        }
+
+        return names;
+    }
+
+    // False (and the list closed) when the leve isn't on it: levemetes offer a rotating choice.
     public static bool Step(uint leve, string name)
     {
         if (!Ready("GuildLeve", out var board) || board->AtkValuesCount <= Selected)
@@ -50,6 +75,7 @@ public static unsafe class GameLeveBoard
 
         if (row < 0)
         {
+            Callback.Fire(board, true, -1);
             return false;
         }
 

@@ -239,4 +239,10 @@
   <data name="DutyTomestonesPerRun" xml:space="preserve">
     <value>{0}（每次 {1:N0}）</value>
   </data>
+  <data name="LeveRetries" xml:space="preserve">
+    <value>理符失败后的重试次数</value>
+  </data>
+  <data name="LeveRetriesTooltip" xml:space="preserve">
+    <value>Reliquary在理符失败后最多重新开始几次，超过后停止并交给你处理。</value>
+  </data>
 </root>

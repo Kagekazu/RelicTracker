@@ -1,5 +1,3 @@
-using RelicTracker.IPC;
-using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
 
 namespace RelicTracker;
@@ -9,7 +7,7 @@ public sealed partial class PluginUI
     private static string[] ArmorRoleLabels =>
         [RelicsStrings.Fending, RelicsStrings.Maiming, RelicsStrings.Striking, RelicsStrings.Aiming, RelicsStrings.Scouting, RelicsStrings.Healing, RelicsStrings.Casting];
 
-    private void DrawRelicArmorStatusChips(ArmorLine armor, RelicOwnership ownership)
+    private void DrawRelicArmorStatusChips()
     {
         ImGui.Spacing();
         if (!ArmorAutoTracked)

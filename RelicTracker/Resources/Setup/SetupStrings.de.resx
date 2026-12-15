@@ -210,4 +210,10 @@
   <data name="DutyTomestonesPerRun" xml:space="preserve">
     <value>{0} ({1:N0} pro Durchlauf)</value>
   </data>
+  <data name="LeveRetries" xml:space="preserve">
+    <value>Neue Versuche nach gescheitertem Freibrief</value>
+  </data>
+  <data name="LeveRetriesTooltip" xml:space="preserve">
+    <value>Wie oft Reliquary einen gescheiterten Freibrief neu startet, bevor es aufhört und ihn dir überlässt.</value>
+  </data>
 </root>

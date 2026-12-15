@@ -38,7 +38,7 @@ public sealed partial class PluginUI
 
         foreach (var component in entry.Components)
         {
-            if (component.Sources.FirstOrDefault(source => items.Contains(source.Collectable)) is { } source)
+            if (component.Sources.FirstOrDefault(candidate => items.Contains(candidate.Collectable)) is { } source)
             {
                 return (component, source);
             }
@@ -132,9 +132,9 @@ public sealed partial class PluginUI
     private StepAction ItemExchangeAction(ItemExchange trade)
     {
         var shopName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.SpecialShop>().GetRowOrDefault(trade.Shop)?.Name.ToString() ?? string.Empty;
-        bool received() => GetOnCharacterItemCount(trade.Item) >= trade.Need;
+        bool Received() => GetOnCharacterItemCount(trade.Item) >= trade.Need;
 
-        int wanted()
+        int Wanted()
         {
             var left = (trade.Need - (int)GetOnCharacterItemCount(trade.Item) + trade.ReceiveCount - 1) / trade.ReceiveCount;
             return Math.Min(left, (int)GetOnCharacterItemCount(trade.CostItem) / trade.CostCount);
@@ -144,10 +144,10 @@ public sealed partial class PluginUI
         var exchange = RunAction(
             Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(trade.Item)),
             () => new TradeExchange(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64,
-                entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase), trade.Item, received, wanted, IsHarmlessTradeQuestion),
-            received,
+                entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase), trade.Item, Received, Wanted, IsHarmlessTradeQuestion),
+            Received,
             run => TradeFailureText(run.Failure, run.Detail) ?? getCost);
-        return exchange with { Start = () => wanted() <= 0 ? getCost : exchange.Start() };
+        return exchange with { Start = () => Wanted() <= 0 ? getCost : exchange.Start() };
     }
 
     private static string HandInFailureText(CollectableHandIn run) => run.Failure switch

@@ -26,6 +26,7 @@ public sealed partial class PluginUI
         Tooltip(SetupStrings.PhyseosTooltip);
 
         DrawGrindDutySelector();
+        DrawLeveRetries();
         DrawTomestoneSettings();
         DrawClearManualMarks();
         EndPanel();
@@ -56,6 +57,19 @@ public sealed partial class PluginUI
         }
 
         Tooltip(SetupStrings.ZodiacGrindDutyTooltip);
+    }
+
+    private void DrawLeveRetries()
+    {
+        var retries = config.LeveRetries;
+        ImGui.SetNextItemWidth(ImGui.GetFontSize() * 13);
+        if (ImGui.SliderInt(SetupStrings.LeveRetries + "##leve_retries", ref retries, 0, 10))
+        {
+            config.LeveRetries = retries;
+            config.OnSettingChanged();
+        }
+
+        Tooltip(SetupStrings.LeveRetriesTooltip);
     }
 
     private void DrawTomestoneSettings()
@@ -306,7 +320,7 @@ public sealed partial class PluginUI
         {
             ImGui.TextColored(WarningColor, ffxivCollect.StatusMessage);
         }
-        else if (ffxivCollect.LastRefreshUtc is DateTime refreshed
+        else if (ffxivCollect.LastRefreshUtc is { } refreshed
                  && ffxivCollect.Snapshot.CharacterId == config.CollectCharacterId)
         {
             ImGui.TextColored(

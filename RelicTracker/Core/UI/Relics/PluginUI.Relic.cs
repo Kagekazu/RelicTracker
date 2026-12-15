@@ -35,7 +35,7 @@ public sealed partial class PluginUI
 
         if (armor is not null)
         {
-            DrawRelicArmorStatusChips(armor, ownership);
+            DrawRelicArmorStatusChips();
             EndStickyHeader();
             DrawArmorUpgradeDetail(armor, ownership);
             return;

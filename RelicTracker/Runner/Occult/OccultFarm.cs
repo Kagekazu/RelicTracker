@@ -21,7 +21,7 @@ public enum OccultFailure { None, Quest, Entry, Queue, Farm, OtherQueue }
 
 // Farms one Occult Crescent drop: accept the quest that makes it drop, queue at Jeffroy, enter the Horn, let BOCCHI farm until `done`.
 public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn, Func<TalkTrade> entry, Func<bool> done)
-    : PhasedRun<OccultFarm.Phase, OccultFailure>(clockMs, RetryMs, OccultFarm.Phase.Done)
+    : PhasedRun<OccultFarm.Phase, OccultFailure>(clockMs, RetryMs, Phase.Done)
 {
     private const long QuestTimeoutMs = 10 * 60_000;
     private const long QuestStartGraceMs = 10_000;
@@ -72,8 +72,8 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
             }
         }
 
-        var elapsed = now - phaseStarted;
-        switch (phase)
+        var elapsed = now - PhaseStarted;
+        switch (CurrentPhase)
         {
             case Phase.Quest:
                 UpdateQuest(elapsed);
@@ -252,12 +252,12 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
             world.StopFarm();
         }
 
-        if (phase is Phase.Enter or Phase.Queue && world.Territory != horn && world.Queued && commencedAt == long.MinValue)
+        if (CurrentPhase is Phase.Enter or Phase.Queue && world.Territory != horn && world.Queued && commencedAt == long.MinValue)
         {
             world.LeaveQueue();
         }
 
-        phase = Phase.Done;
+        CurrentPhase = Phase.Done;
     }
 
     private void Fail(OccultFailure failure, string? detail)

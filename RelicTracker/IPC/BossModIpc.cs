@@ -8,6 +8,7 @@ internal static class BossModIpc
 {
     private const string InternalName = "BossMod";
     public const string FatePreset = "Reliquary - FATE";
+    public const string LevePreset = "Reliquary - Leve";
 
     [EzIPC("Presets.Create")] private static Func<string, bool, bool> Create { get; set; } = null!;
     [EzIPC("Presets.SetActive")] private static Func<string, bool> SetActive { get; set; } = null!;
@@ -22,6 +23,7 @@ internal static class BossModIpc
     private static bool _wasForceDisabled;
     private static bool _created;
     private static bool _active;
+    private static string _preset = FatePreset;
 
     static BossModIpc() => EzIPC.Init(typeof(BossModIpc), InternalName, SafeWrapper.AnyException);
 
@@ -29,7 +31,11 @@ internal static class BossModIpc
 
     public static bool IsReady => IpcGate.HasFunction("BossMod.Presets.SetActive");
 
-    public static bool TryActivateFatePreset(out string? error)
+    public static bool TryActivateFatePreset(out string? error) => TryActivate(FatePreset, out error);
+
+    public static bool TryActivateLevePreset(out string? error) => TryActivate(LevePreset, out error);
+
+    private static bool TryActivate(string preset, out string? error)
     {
         error = null;
         if (!IsReady)
@@ -38,10 +44,16 @@ internal static class BossModIpc
             return false;
         }
 
+        if (_active && _preset != preset)
+        {
+            DeactivatePreset();
+        }
+
+        _preset = preset;
         if (!_active)
         {
             _wasForceDisabled = GetForceDisabled();
-            _before = _wasForceDisabled ? [] : [.. (GetActiveList() ?? []).Where(name => name != FatePreset)];
+            _before = _wasForceDisabled ? [] : [.. (GetActiveList() ?? []).Where(name => name != _preset)];
         }
 
         _active = Activate();
@@ -55,7 +67,7 @@ internal static class BossModIpc
         return _active;
     }
 
-    public static void DeactivateFatePreset()
+    public static void DeactivatePreset()
     {
         if (!_active)
         {
@@ -63,7 +75,7 @@ internal static class BossModIpc
         }
 
         _active = false;
-        if (GetActiveList()?.Contains(FatePreset) == true)
+        if (GetActiveList()?.Contains(_preset) == true)
         {
             if (_wasForceDisabled)
             {
@@ -72,29 +84,29 @@ internal static class BossModIpc
             else if (!SetActiveList(_before))
             {
                 // One preset deleted meanwhile refuses the whole list, so the others are turned back on one by one.
-                Deactivate(FatePreset);
+                Deactivate(_preset);
                 _before.ForEach(name => ActivateAlso(name));
             }
         }
 
         // Boss Mod saves every preset it is given.
-        Delete(FatePreset);
+        Delete(_preset);
         _created = false;
     }
 
     // Boss Mod can be set to drop its presets whenever combat ends. A player who force-disables it keeps it off.
-    public static void KeepFatePreset()
+    public static void KeepPreset()
     {
         if (_active && GetActiveList() is { Count: 0 })
         {
-            SetActive(FatePreset);
+            SetActive(_preset);
         }
     }
 
     private static bool Activate()
     {
-        var preset = Path.Combine(BundledData.DirectoryPath, "bossmod_fate_preset.json");
-        _created = _created || (File.Exists(preset) && Create(File.ReadAllText(preset), true));
-        return _created && SetActive(FatePreset);
+        var file = Path.Combine(BundledData.DirectoryPath, _preset == LevePreset ? "bossmod_leve_preset.json" : "bossmod_fate_preset.json");
+        _created = _created || (File.Exists(file) && Create(File.ReadAllText(file), true));
+        return _created && SetActive(_preset);
     }
 }

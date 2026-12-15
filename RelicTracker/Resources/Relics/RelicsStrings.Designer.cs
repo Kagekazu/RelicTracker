@@ -1358,5 +1358,47 @@ namespace RelicTracker.Resources.Relics {
                 return ResourceManager.GetString("ZodiacShieldBooks", resourceCulture);
             }
         }
+
+        internal static string RunnerDoLeve {
+            get {
+                return ResourceManager.GetString("RunnerDoLeve", resourceCulture);
+            }
+        }
+
+        internal static string LeveRotating {
+            get {
+                return ResourceManager.GetString("LeveRotating", resourceCulture);
+            }
+        }
+
+        internal static string LeveFailed {
+            get {
+                return ResourceManager.GetString("LeveFailed", resourceCulture);
+            }
+        }
+
+        internal static string LeveDidntStart {
+            get {
+                return ResourceManager.GetString("LeveDidntStart", resourceCulture);
+            }
+        }
+
+        internal static string LeveDied {
+            get {
+                return ResourceManager.GetString("LeveDied", resourceCulture);
+            }
+        }
+
+        internal static string LeveGone {
+            get {
+                return ResourceManager.GetString("LeveGone", resourceCulture);
+            }
+        }
+
+        internal static string LeveNotCounted {
+            get {
+                return ResourceManager.GetString("LeveNotCounted", resourceCulture);
+            }
+        }
     }
 }

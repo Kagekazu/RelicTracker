@@ -9,8 +9,8 @@ namespace RelicTracker.Resources;
 // Display text only: matching, saved keys and IPC keep the English names.
 internal static partial class GameText
 {
-    private static Dictionary<string, uint>? jobRows;
-    private static Dictionary<string, uint>? dutyRows;
+    private static Dictionary<string, uint>? _jobRows;
+    private static Dictionary<string, uint>? _dutyRows;
 
     // Global clients ship en/ja/de/fr sheets; other languages use the client's own.
     private static ClientLanguage? SheetLanguage => Localization.Current.TwoLetterISOLanguageName switch
@@ -52,11 +52,11 @@ internal static partial class GameText
             return englishAbbreviation ?? string.Empty;
         }
 
-        jobRows ??= GameSheets.English<ClassJob>()
+        _jobRows ??= GameSheets.English<ClassJob>()
             .Where(row => !row.Abbreviation.IsEmpty)
             .GroupBy(row => row.Abbreviation.ToString(), StringComparer.Ordinal)
             .ToDictionary(group => group.Key, group => group.First().RowId, StringComparer.Ordinal);
-        if (!jobRows.TryGetValue(englishAbbreviation, out var rowId))
+        if (!_jobRows.TryGetValue(englishAbbreviation, out var rowId))
         {
             return englishAbbreviation;
         }
@@ -83,8 +83,8 @@ internal static partial class GameText
 
     public static string Duty(string englishName)
     {
-        dutyRows ??= BuildDutyRows();
-        if (!dutyRows.TryGetValue(englishName, out var rowId))
+        _dutyRows ??= BuildDutyRows();
+        if (!_dutyRows.TryGetValue(englishName, out var rowId))
         {
             return englishName;
         }

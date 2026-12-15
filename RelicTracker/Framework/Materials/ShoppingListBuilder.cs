@@ -144,7 +144,7 @@ public static class ShoppingListBuilder
 
             if (row.Purchase is { Unit: > 0 } purchase)
             {
-                purchaseByMaterial.TryAdd(material!, purchase);
+                purchaseByMaterial.TryAdd(material, purchase);
             }
 
             // Skip only exact repeats; the same material for another class (Darksteel Ore for both
@@ -160,16 +160,16 @@ public static class ShoppingListBuilder
                 continue;
             }
 
-            if (!tiers.TryGetValue(step!, out var tier))
+            if (!tiers.TryGetValue(step, out var tier))
             {
                 continue;
             }
 
             var slotsNeeding = Enumerable.Range(0, line.Jobs).Where(slot => !ownership.IsStepDoneOrManual(line, slot, tier) && (isTools
-                ? !skippedSlots.Contains(slot) && ToolMaterialAppliesToSlot(row.Jobs, slot, fisherSteps!.Contains(step!))
+                ? !skippedSlots.Contains(slot) && ToolMaterialAppliesToSlot(row.Jobs, slot, fisherSteps!.Contains(step))
                 : !IsJobSpecific(row.Jobs) || (slot < row.Jobs.Count && row.Jobs[slot] == true))).ToList();
             var jobsNeeding = slotsNeeding.Count;
-            var source = sources.TryGetValue(material!, out var mappedSource) ? mappedSource : step!;
+            var source = sources.TryGetValue(material, out var mappedSource) ? mappedSource : step;
 
             // One-time unlocks are needed once, and only until any job has reached the step.
             var need = row.OneTime
@@ -179,7 +179,7 @@ public static class ShoppingListBuilder
             if (isTools && need > 0 && !string.IsNullOrEmpty(craftOf)
                 && productRows.TryGetValue($"{step}|{craftOf}", out var made) && made.PerUnit > 0)
             {
-                need -= Math.Min(need, CraftedCover(step!, craftOf, jobsNeeding, 0) * perUnit / made.PerUnit);
+                need -= Math.Min(need, CraftedCover(step, craftOf, jobsNeeding, 0) * perUnit / made.PerUnit);
             }
 
             if (need == 0)
@@ -187,7 +187,7 @@ public static class ShoppingListBuilder
                 continue;
             }
 
-            var key = (source, material!);
+            var key = (source, material);
             firstRowByKey.TryAdd(key, row);
             if (!stepsByKey.TryGetValue(key, out var keySteps))
             {
@@ -195,23 +195,23 @@ public static class ShoppingListBuilder
                 stepsByKey[key] = keySteps;
             }
 
-            if (!keySteps.Contains(step!, StringComparer.OrdinalIgnoreCase))
+            if (!keySteps.Contains(step, StringComparer.OrdinalIgnoreCase))
             {
-                keySteps.Add(step!);
+                keySteps.Add(step);
             }
 
             if (usedToward is not null && !isTools && !row.OneTime)
             {
-                usedByKey[key] = usedByKey.GetValueOrDefault(key) + (uint)slotsNeeding.Sum(slot => Math.Min(perUnit, usedToward(line, step!, slot, row, perUnit)));
+                usedByKey[key] = usedByKey.GetValueOrDefault(key) + (uint)slotsNeeding.Sum(slot => Math.Min(perUnit, usedToward(line, step, slot, row, perUnit)));
             }
 
             if (accumulated.TryGetValue(key, out var existing))
             {
-                accumulated[key] = (existing.Need + need, Math.Min(existing.Order, tier), jobsNeeding, step!);
+                accumulated[key] = (existing.Need + need, Math.Min(existing.Order, tier), jobsNeeding, step);
             }
             else
             {
-                accumulated[key] = (need, tier, jobsNeeding, step!);
+                accumulated[key] = (need, tier, jobsNeeding, step);
                 keyOrder.Add(key);
             }
         }
@@ -511,7 +511,7 @@ public static class ShoppingListBuilder
             var step = row.Step?.Trim();
             if (!string.IsNullOrWhiteSpace(step) && IsFisherOnly(row.Jobs))
             {
-                steps.Add(step!);
+                steps.Add(step);
             }
         }
 

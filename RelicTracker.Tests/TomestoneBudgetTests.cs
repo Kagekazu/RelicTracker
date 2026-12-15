@@ -5,6 +5,8 @@ namespace RelicTracker.Tests;
 
 public class TomestoneBudgetTests
 {
+    private long now;
+
     [Theory]
     [InlineData(60, 75, 150)]
     [InlineData(40, 150, 100)]
@@ -36,7 +38,6 @@ public class TomestoneBudgetTests
     [InlineData(0u, 10u, "nothing paid")]
     public void TheLoopAlternatesFarmingAndBuyingAndStopsWhenARunPaysNothing(uint paid, uint missingAfter, string? error)
     {
-        long now = 0;
         uint held = 0, missing = 10;
         const uint cost = 300;
         var onFarmJob = false;

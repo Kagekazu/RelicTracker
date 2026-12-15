@@ -15,7 +15,7 @@ public class AuditFixTests
     {
         var line = WeaponLine();
         var atmaIds = Enumerable.Range(100, 12).Select(id => (uint)id).ToList();
-        var sheet = Sheet("ARR", new ExpansionMaterialRow
+        var sheet = Sheet(new ExpansionMaterialRow
         {
             Step = "Relic", Material = "Atma", MaterialIds = atmaIds, PerUnit = 12, Jobs = [true, true], Obtain = "content",
         });
@@ -31,8 +31,7 @@ public class AuditFixTests
     public void CraftedTurnInRemovesItsIngredientsFromTheList()
     {
         var line = ToolLine();
-        var sheet = Sheet("DoHDoL",
-            ToolRow("Rivets", 20, role: "craft"),
+        var sheet = Sheet(ToolRow("Rivets", 20, role: "craft"),
             ToolRow("Iron Sand", 20, craftOf: "Rivets", role: "scrip"),
             ToolRow("Manasilver", 20, craftOf: "Rivets"));
 
@@ -49,8 +48,7 @@ public class AuditFixTests
     [Fact]
     public void QuestRewardCreditIsCappedAtTheJobsStillNeedingIt()
     {
-        var sheet = Sheet("DoHDoL",
-            new ExpansionMaterialRow { Step = "Supra", Material = "Seal", Role = "quest", MaterialIds = [900], PerUnit = 1, Jobs = [] },
+        var sheet = Sheet(new ExpansionMaterialRow { Step = "Supra", Material = "Seal", Role = "quest", MaterialIds = [900], PerUnit = 1, Jobs = [] },
             new ExpansionMaterialRow { Step = "Supra", Material = "Rock", Role = "covers", CraftOf = "Seal", PerUnit = 5, Jobs = [] });
         var index = ShoppingListBuilder.BuildQuestRewardIndex(sheet);
 
@@ -66,7 +64,7 @@ public class AuditFixTests
             Step = "Supra", Material = material, Role = role, CraftOf = craftOf, PerUnit = 2, MaterialIds = id == 0 ? [] : [id],
             Jobs = [.. Enumerable.Range(0, 11).Select(slot => (bool?)(slot == job))],
         };
-        var index = ShoppingListBuilder.BuildQuestRewardIndex(Sheet("DoHDoL", Row("Mining Seal", "quest", 8, id: 900), Row("Demimateria", "covers", 8, "Mining Seal")));
+        var index = ShoppingListBuilder.BuildQuestRewardIndex(Sheet(Row("Mining Seal", "quest", 8, id: 900), Row("Demimateria", "covers", 8, "Mining Seal")));
 
         Assert.Equal(2u, ShoppingListBuilder.QuestCreditFor("Supra", "Demimateria", 1, index, id => id == 900 ? 1u : 0u, toolSlot: 8));
         Assert.Equal(0u, ShoppingListBuilder.QuestCreditFor("Supra", "Demimateria", 1, index, id => id == 900 ? 1u : 0u, toolSlot: 9));
@@ -75,7 +73,7 @@ public class AuditFixTests
     [Fact]
     public void HighQualityPartsOnlyCountTheirHighQualityCopies()
     {
-        var sheet = Sheet("DoHDoL", new ExpansionMaterialRow { Material = "Petrified Orb", MaterialIds = [10100], Hq = true });
+        var sheet = Sheet(new ExpansionMaterialRow { Material = "Petrified Orb", MaterialIds = [10100], Hq = true });
         var owned = ShoppingListBuilder.HqAware(sheet, id => id switch { 10100 => 5u, 10100 + ShoppingListBuilder.HqItemOffset => 2u, 10124 => 7u, _ => 0u });
 
         Assert.Equal(2u, owned(10100));
@@ -118,7 +116,7 @@ public class AuditFixTests
     public void FinishedUnlockQuestDropsItsMaterials()
     {
         var line = WeaponLine();
-        var sheet = Sheet("ARR", new ExpansionMaterialRow
+        var sheet = Sheet(new ExpansionMaterialRow
         {
             Step = "Relic", Material = "Axle", MaterialIds = [0], PerUnit = 30, Jobs = [true, true], OneTime = true, UnlockQuest = 7,
         });
@@ -230,7 +228,7 @@ public class AuditFixTests
         return new() { Step = "Skysteel +1", Material = material, PerUnit = per, Jobs = jobs, CraftOf = craftOf, Role = role, MaterialIds = [0], Obtain = "gather" };
     }
 
-    private static ExpansionSheet Sheet(string id, params ExpansionMaterialRow[] rows) => new() { Materials = [.. rows] };
+    private static ExpansionSheet Sheet(params ExpansionMaterialRow[] rows) => new() { Materials = [.. rows] };
 
     private static RelicCatalog Catalog()
     {

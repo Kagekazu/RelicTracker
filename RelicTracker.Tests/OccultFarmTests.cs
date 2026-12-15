@@ -6,6 +6,7 @@ namespace RelicTracker.Tests;
 
 public class OccultFarmTests
 {
+    private bool have;
     private const uint Village = 1278;
     private const uint SouthHorn = 1252;
     private const string Horn = "the Occult Crescent: South Horn";
@@ -115,10 +116,8 @@ public class OccultFarmTests
         public string? UpgradeFrom { get; set; }
         public bool Talking => false;
         public void SkipTalk() { }
-        public int Upgrades;
         public void ConfirmUpgrade()
         {
-            Upgrades++;
             UpgradeFrom = null;
         }
         public void StopTravel() { }
@@ -203,7 +202,6 @@ public class OccultFarmTests
     [Fact]
     public void StopsBocchiOnceTheDropsAreIn()
     {
-        var have = false;
         var (farm, world, _) = Create(() => have);
         world.Territory = SouthHorn;
         Run(farm, 3);

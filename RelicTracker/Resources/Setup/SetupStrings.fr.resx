@@ -240,4 +240,10 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   <data name="DutyTomestonesPerRun" xml:space="preserve">
     <value>{0} ({1:N0} par passage)</value>
   </data>
+  <data name="LeveRetries" xml:space="preserve">
+    <value>Nouvelles tentatives après un mandat échoué</value>
+  </data>
+  <data name="LeveRetriesTooltip" xml:space="preserve">
+    <value>Combien de fois Reliquary relance un mandat échoué avant de s'arrêter et de vous le laisser.</value>
+  </data>
 </root>

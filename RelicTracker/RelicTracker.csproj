@@ -85,6 +85,9 @@
         <None Include="..\data\bossmod_fate_preset.json" Link="Data\bossmod_fate_preset.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
+        <None Include="..\data\bossmod_leve_preset.json" Link="Data\bossmod_leve_preset.json">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
         <None Include="..\data\extracted\relic_actions.json" Link="Data\relic_actions.json">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>

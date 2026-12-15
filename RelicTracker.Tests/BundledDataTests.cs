@@ -15,10 +15,12 @@ public class BundledDataTests
         return JsonSerializer.Deserialize<T>(File.ReadAllText(path), Options)!;
     }
 
-    [Fact]
-    public void FatePresetHasOneRotationForEveryJob()
+    [Theory]
+    [InlineData("bossmod_fate_preset.json")]
+    [InlineData("bossmod_leve_preset.json")]
+    public void PresetHasOneRotationForEveryJob(string preset)
     {
-        var modules = Load<JsonElement>(Path.Combine("..", "bossmod_fate_preset.json")).GetProperty("Modules").EnumerateObject().Select(module => module.Name).ToArray();
+        var modules = Load<JsonElement>(Path.Combine("..", preset)).GetProperty("Modules").EnumerateObject().Select(module => module.Name).ToArray();
         var jobs = Load<List<RelicLine>>("relic_lines.json").Single(line => line.CollectType == "Phantom Weapons").JobList;
         Assert.All(jobs, job => Assert.Single(modules, module => module.EndsWith(job, StringComparison.Ordinal)));
     }
@@ -38,7 +40,7 @@ public class BundledDataTests
         var quests = Load<Dictionary<string, Dictionary<string, StepQuests>>>("relic_actions.json");
         Assert.Contains(361u, quests["A Relic Reborn"]["Zodiac"].OneTime);
         Assert.Equal(10, quests["A Relic Reborn"]["Relic"].Slots.Count);
-        Assert.Equal([539u], quests["Lucis Tools"]["Mastercraft"].ForSlot(0)!.OneTime);
+        Assert.Equal([539u], quests["Lucis Tools"]["Mastercraft"].ForSlot(0).OneTime);
         Assert.Equal([1423u], quests["Lucis Tools"]["Supra"].Prerequisites);
     }
 

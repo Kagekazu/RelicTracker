@@ -1,6 +1,5 @@
 using System.Numerics;
 using System.Threading;
-using System.Threading.Tasks;
 using ECommons.EzIpcManager;
 using RelicTracker.Resources.Integrations;
 

@@ -1,9 +1,7 @@
-using Dalamud.Interface.Textures;
 using Lumina.Excel.Sheets;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Ultimates;
-using System.Numerics;
 
 namespace RelicTracker;
 

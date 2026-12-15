@@ -20,15 +20,14 @@ public sealed partial class PluginUI
     private const uint SwordRow = 7;
     private const uint BuyQuestionRow = 24;
     private const uint HolyShieldAtma = 7833;
-    private const uint LeveMenuNothing = 8;
 
     private StepAction BooksAction(uint atma, string job)
     {
-        bool complete() => ZodiacProgress.BooksComplete(atma);
+        bool Complete() => ZodiacProgress.BooksComplete(atma);
         return RunAction(
             RelicsStrings.RunnerZodiacBooks,
-            () => new ProgressLoop(() => Environment.TickCount64, complete, () => BookProgress(atma), () => PlanBookRound(atma, job)),
-            complete,
+            () => new ProgressLoop(() => Environment.TickCount64, Complete, () => BookProgress(atma), () => PlanBookRound(atma, job)),
+            Complete,
             LoopOutcome);
     }
 
@@ -127,41 +126,6 @@ public sealed partial class PluginUI
             PlanDuty(dungeon.Content, dungeon.Territory, dungeon.Level, DungeonContentType, () => ZodiacProgress.CurrentBook()?.DungeonDone(bit) != false, actions, manual);
         }
 
-        var allowances = GameLeveBoard.Allowances;
-        var journalRoom = GameLeveBoard.JournalRoom;
-        for (var index = 0; index < book.Leves.Count; index++)
-        {
-            if (!current.LeveDone(index))
-            {
-                objectivesLeft = true;
-                var leve = book.Leves[index];
-                var leveName = SheetText<Lumina.Excel.Sheets.Leve>(leve.Leve, row => row.Name);
-                if (!GameLeveBoard.Held(leve.Leve))
-                {
-                    if (allowances <= 0)
-                    {
-                        manual.Add(Loc.Format(RelicsStrings.LeveNoAllowance, leveName));
-                        continue;
-                    }
-
-                    if (journalRoom <= 0)
-                    {
-                        manual.Add(Loc.Format(RelicsStrings.LeveJournalFull, leveName));
-                        continue;
-                    }
-
-                    if (MappingTheRealmIpc.IsReady && TextAdvanceIpc.IsEnabled && AcceptLeveAction(leve.Leve) is { } accept)
-                    {
-                        actions.Add(accept);
-                        allowances--;
-                        journalRoom--;
-                    }
-                }
-
-                manual.Add(Loc.Format(RelicsStrings.ZodiacBookLeve, leveName, ZoneName(leve.Territory)));
-            }
-        }
-
         for (var index = 0; index < book.Kills.Count; index++)
         {
             var kill = book.Kills[index];
@@ -180,9 +144,9 @@ public sealed partial class PluginUI
                 continue;
             }
 
-            bool killed() => ZodiacProgress.CurrentBook() is not { } now || now.KillsBySlot[slot] >= kill.Count;
+            bool Killed() => ZodiacProgress.CurrentBook() is not { } now || now.KillsBySlot[slot] >= kill.Count;
             var hunted = false;
-            actions.Add(TravelAction(kill.Territories[0], killed));
+            actions.Add(TravelAction(kill.Territories[0], Killed));
             // WahTools counts its own kills; a hunt that ends short of the book's count ends the round, not the loop.
             actions.Add(new(
                 Loc.Format(RelicsStrings.RunnerBookKill, mob, left),
@@ -192,7 +156,7 @@ public sealed partial class PluginUI
                     return WahToolsIpc.TryHunt(kill.BNpcName, left, out var error) ? null : error;
                 },
                 WahToolsIpc.IsHunting,
-                () => killed() || (hunted && !WahToolsIpc.IsHunting()),
+                () => Killed() || (hunted && !WahToolsIpc.IsHunting()),
                 WahToolsIpc.StopOurHunt));
         }
 
@@ -212,6 +176,45 @@ public sealed partial class PluginUI
                     manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, $"{SheetText<Lumina.Excel.Sheets.Fate>(fate.Fate, row => row.Name)} ({ZoneName(fate.Territory)})",
                         !BossModIpc.IsReady ? "Boss Mod" : "MappingTheRealm"));
                 }
+            }
+        }
+
+        var allowances = GameLeveBoard.Allowances;
+        var journalRoom = GameLeveBoard.JournalRoom;
+        for (var index = 0; index < book.Leves.Count; index++)
+        {
+            if (!current.LeveDone(index))
+            {
+                objectivesLeft = true;
+                var leve = book.Leves[index];
+                var leveName = SheetText<Lumina.Excel.Sheets.Leve>(leve.Leve, row => row.Name);
+                var held = GameLeveBoard.Held(leve.Leve);
+                if (!held && allowances <= 0)
+                {
+                    manual.Add(Loc.Format(RelicsStrings.LeveNoAllowance, leveName));
+                    continue;
+                }
+
+                if (!held && journalRoom <= 0)
+                {
+                    manual.Add(Loc.Format(RelicsStrings.LeveJournalFull, leveName));
+                    continue;
+                }
+
+                var bit = index;
+                if (MappingTheRealmIpc.IsReady && TextAdvanceIpc.IsEnabled
+                    && LeveAction(leve.Leve, () => ZodiacProgress.CurrentBook()?.LeveDone(bit) != false, manual) is { } step)
+                {
+                    actions.Add(step);
+                    allowances -= held ? 0 : 1;
+                    journalRoom -= held ? 0 : 1;
+                    if (GameLeveBoard.CanDo(leve.Leve) && BossModIpc.IsReady)
+                    {
+                        continue;
+                    }
+                }
+
+                manual.Add(Loc.Format(RelicsStrings.ZodiacBookLeve, leveName, ZoneName(leve.Territory)));
             }
         }
 
@@ -264,37 +267,12 @@ public sealed partial class PluginUI
         // Only while no book is held: the other yes/no here discards the held book.
         bool IsBuyQuestion(string shown) => ZodiacProgress.CurrentBook() is null && TextMatches(question.Value, shown);
 
-        static bool held() => ZodiacProgress.CurrentBook() is not null;
+        static bool Held() => ZodiacProgress.CurrentBook() is not null;
         return RunAction(
             RelicsStrings.RunnerGetBook,
-            () => new TalkTrade(new GameTradeWorld(GJusana, MorDhona, skipTalk: true), () => Environment.TickCount64, IsMenuEntry, string.Empty, IsBuyQuestion, held),
-            held,
+            () => new TalkTrade(new GameTradeWorld(GJusana, MorDhona, skipTalk: true), () => Environment.TickCount64, IsMenuEntry, string.Empty, IsBuyQuestion, Held),
+            Held,
             run => TalkFailureText(run, string.Empty));
-    }
-
-    // The levemete's menu (leve/GuildLeveAssignment): Battlecraft row 1, the three companies 9-11, "Nothing." row 8.
-    private StepAction? AcceptLeveAction(uint leveId)
-    {
-        var leve = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leveId);
-        var levemete = leve?.LevelLevemete.ValueNullable;
-        var menu = Svc.Data.GetExcelSheet<ECommons.ExcelServices.Sheets.QuestDialogueText>(name: "leve/GuildLeveAssignment");
-        uint category = leve?.LeveAssignmentType.RowId switch { 1 => 1, 13 => 9, 14 => 10, 15 => 11, _ => 0 };
-        var categoryText = menu.GetRowOrDefault(category)?.Value;
-        var nothingText = menu.GetRowOrDefault(LeveMenuNothing)?.Value;
-        if (leve is null || levemete is null || category == 0 || categoryText is null || nothingText is null)
-        {
-            return null;
-        }
-
-        var name = leve.Value.Name.ExtractText();
-        bool held() => GameLeveBoard.Held(leveId);
-        bool IsMenuEntry(string entry) => TextMatches(held() ? nothingText.Value : categoryText.Value, entry);
-        return RunAction(
-            Loc.Format(RelicsStrings.RunnerAcceptLeve, name),
-            () => new TalkTrade(new GameTradeWorld(levemete.Value.Object.RowId, levemete.Value.Territory.RowId, skipTalk: true), () => Environment.TickCount64,
-                IsMenuEntry, string.Empty, null, () => held() && GameLeveBoard.Closed, window: () => GameLeveBoard.Step(leveId, name) ? null : name),
-            held,
-            run => run.Failure == TradeFailure.NoShopRow && run.Detail == name ? Loc.Format(RelicsStrings.LeveNotOffered, name) : TalkFailureText(run, string.Empty));
     }
 
     private StepAction BookFatesAction(List<BookFate> fates, Func<bool> done)

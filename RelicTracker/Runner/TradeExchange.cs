@@ -41,7 +41,7 @@ public enum TradeFailure
 // One exchange at an NPC's shop: walk there, talk, pick the shop, pick the row, check the dialog, hand in.
 public sealed class TradeExchange(
     ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received, Func<int>? amount = null, Func<string, bool>? isHarmless = null)
-    : PhasedRun<TradeExchange.Phase, TradeFailure>(clockMs, RetryMs, TradeExchange.Phase.Done)
+    : PhasedRun<TradeExchange.Phase, TradeFailure>(clockMs, RetryMs, Phase.Done)
 {
     private const int MaxPerExchange = 99;
 
@@ -66,8 +66,8 @@ public sealed class TradeExchange(
             return;
         }
 
-        var elapsed = Now - phaseStarted;
-        switch (phase)
+        var elapsed = Now - PhaseStarted;
+        switch (CurrentPhase)
         {
             case Phase.Travel:
                 if (!travelStarted)
@@ -236,13 +236,13 @@ public sealed class TradeExchange(
 
     public override void Abort()
     {
-        if (phase == Phase.Travel && travelStarted)
+        if (CurrentPhase == Phase.Travel && travelStarted)
         {
             world.StopTravel();
         }
 
         Release();
-        phase = Phase.Done;
+        CurrentPhase = Phase.Done;
     }
 
     private bool Settled()
@@ -287,7 +287,7 @@ public sealed class TradeExchange(
         Release();
         Failure = failure;
         Detail = detail;
-        phase = Phase.Done;
+        CurrentPhase = Phase.Done;
     }
 
     private void Release()

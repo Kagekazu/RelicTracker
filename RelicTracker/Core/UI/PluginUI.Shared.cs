@@ -1,8 +1,6 @@
 using RelicTracker.IPC;
-using RelicTracker.Resources;
 using RelicTracker.Resources.Shared;
 using System.Numerics;
-using System.Reflection;
 
 namespace RelicTracker;
 
@@ -339,7 +337,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        var text = versionLabel ??= "v" + FormatVersion(Svc.PluginInterface.Manifest.AssemblyVersion);
+        var text = _versionLabel ??= "v" + FormatVersion(Svc.PluginInterface.Manifest.AssemblyVersion);
         var textSize = ImGui.CalcTextSize(text);
         var style = ImGui.GetStyle();
         var buttonSize = ImGui.GetFontSize();
@@ -365,7 +363,7 @@ public sealed partial class PluginUI
         drawList.PopClipRect();
     }
 
-    private static string? versionLabel;
+    private static string? _versionLabel;
 
     private static string FormatVersion(Version version) =>
         version.Revision >= 0 ? version.ToString(4) : version.ToString(3);

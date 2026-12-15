@@ -6,6 +6,7 @@ namespace RelicTracker.Tests;
 
 public class FateFarmTests
 {
+    private bool dropped;
     private long now;
 
     private static FateInfo Fate(ushort id, float x, int level = 40, long left = 600, int progress = 0, bool escort = false) =>
@@ -14,11 +15,11 @@ public class FateFarmTests
     private sealed class FakeWorld : IFateWorld
     {
         public uint Territory { get; set; } = 134;
-        public Vector3 PlayerPosition { get; set; }
+        public Vector3 PlayerPosition => Vector3.Zero;
         public int PlayerLevel { get; set; } = 50;
         public bool Dead { get; set; }
         public bool InCombat { get; set; }
-        public bool BoundByDuty { get; set; }
+        public bool BoundByDuty => false;
         public List<FateInfo> FateList = [];
         public IReadOnlyList<FateInfo> Fates => FateList;
         public ushort CurrentFate { get; set; }
@@ -84,7 +85,6 @@ public class FateFarmTests
     public void TravelsFightsAndStopsWhenTheDropIsIn()
     {
         var world = new FakeWorld { Territory = 1, FateList = [Fate(7, 100)] };
-        var dropped = false;
         var farm = new FateFarm(world, () => now, () => [134], () => dropped);
         farm.Start();
 
@@ -200,7 +200,7 @@ public class FateFarmTests
         public IReadOnlyList<FateInfo> Fates => [];
         public ushort CurrentFate => 0;
         public bool Travelling => false;
-        public string? TravelError => "no route";
+        public string TravelError => "no route";
         public List<uint> ZoneTrips = [];
         public string? TravelToZone(uint territory) { ZoneTrips.Add(territory); return null; }
         public string? TravelToFate(uint territory, Vector3 position, float radius) => null;

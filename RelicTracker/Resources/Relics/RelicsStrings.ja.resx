@@ -702,4 +702,25 @@
   <data name="RunnerOldRelicStored" xml:space="preserve">
     <value>強化するには所持品かアーマリーチェストに入っている必要があります。愛蔵品キャビネットなどの保管場所から取り出してください：{0}</value>
   </data>
+  <data name="RunnerDoLeve" xml:space="preserve">
+    <value>リーヴ「{0}」をこなす</value>
+  </data>
+  <data name="LeveRotating" xml:space="preserve">
+    <value>「{1}」を出すため先に「{0}」をこなし中</value>
+  </data>
+  <data name="LeveFailed" xml:space="preserve">
+    <value>「{0}」が{1}回続けて失敗しました。自分でこなすか、もう一度実行してください。</value>
+  </data>
+  <data name="LeveDidntStart" xml:space="preserve">
+    <value>「{0}」をリーヴ一覧から開始できませんでした。</value>
+  </data>
+  <data name="LeveDied" xml:space="preserve">
+    <value>「{0}」の最中に戦闘不能になりました。</value>
+  </data>
+  <data name="LeveGone" xml:space="preserve">
+    <value>「{0}」が受注中のリーヴにありません。</value>
+  </data>
+  <data name="LeveNotCounted" xml:space="preserve">
+    <value>「{0}」は達成して報告しましたが、書に記録されませんでした。</value>
+  </data>
 </root>

@@ -698,4 +698,25 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="RunnerOldRelicStored" xml:space="preserve">
     <value>The upgrade needs this in your bags or Armoury Chest. Take it out of the armoire or wherever it's stored: {0}</value>
   </data>
+  <data name="RunnerDoLeve" xml:space="preserve">
+    <value>Do the leve "{0}"</value>
+  </data>
+  <data name="LeveRotating" xml:space="preserve">
+    <value>Doing "{0}" first so the levemete offers "{1}"</value>
+  </data>
+  <data name="LeveFailed" xml:space="preserve">
+    <value>"{0}" failed {1} times in a row. Do it yourself, or run this again to try again.</value>
+  </data>
+  <data name="LeveDidntStart" xml:space="preserve">
+    <value>"{0}" couldn't be started from the leve journal.</value>
+  </data>
+  <data name="LeveDied" xml:space="preserve">
+    <value>You were knocked out during "{0}".</value>
+  </data>
+  <data name="LeveGone" xml:space="preserve">
+    <value>"{0}" is no longer in your leve journal.</value>
+  </data>
+  <data name="LeveNotCounted" xml:space="preserve">
+    <value>"{0}" is done and handed in, but the book didn't count it.</value>
+  </data>
 </root>

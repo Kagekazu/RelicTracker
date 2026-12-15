@@ -104,7 +104,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     }
 
     public static FateInfo? Pick(IReadOnlyList<FateInfo> fates, Vector3 from, int playerLevel, IReadOnlyCollection<ushort>? only = null) =>
-        fates.Where(fate => !fate.Escort && (only is null || only.Contains(fate.Id)) && fate.Level <= playerLevel && fate.SecondsLeft >= MinSecondsLeft && fate.Progress < MaxProgress)
+        fates.Where(fate => !fate.Escort && (only is null || only.Contains(fate.Id)) && fate.Level <= playerLevel && fate is { SecondsLeft: >= MinSecondsLeft, Progress: < MaxProgress })
             .OrderBy(fate => Vector3.Distance(from, fate.Position))
             .Cast<FateInfo?>()
             .FirstOrDefault();
@@ -176,7 +176,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                     world.StopTravel();
                     Fail(FarmFailure.Travel, null);
                 }
-                else if (!world.Travelling && world.InCombat)
+                else if (world is { Travelling: false, InCombat: true })
                 {
                     FightOff(now);
                 }
@@ -198,7 +198,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
                 break;
             case Phase.Pick:
-                if (world.CurrentFate != 0 && !skipped.Contains(world.CurrentFate) && (only is null || only.Contains(world.CurrentFate)) && world.Fates.Any(fate => fate.Id == world.CurrentFate && !fate.Escort))
+                if (world.CurrentFate != 0 && !skipped.Contains(world.CurrentFate) && (only is null || only.Contains(world.CurrentFate)) && world.Fates.Any(active => active.Id == world.CurrentFate && !active.Escort))
                 {
                     target = world.CurrentFate;
                     Next(Phase.ToFate, now);
@@ -234,7 +234,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                     world.StopTravel();
                     Fight(now);
                 }
-                else if (world.Fates.All(fate => fate.Id != target))
+                else if (world.Fates.All(active => active.Id != target))
                 {
                     world.StopTravel();
                     Next(Phase.Pick, now);
@@ -254,7 +254,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
                 break;
             case Phase.Fight:
-                var running = world.Fates.Any(fate => fate.Id == target);
+                var running = world.Fates.Any(active => active.Id == target);
                 if (!running || world.CurrentFate != target)
                 {
                     // Falling off a ledge leaves the FATE; going back to the same spot falls again.

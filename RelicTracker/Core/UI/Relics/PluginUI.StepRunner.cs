@@ -21,10 +21,10 @@ public sealed partial class PluginUI
 
     public void OnFrameworkUpdate(IFramework framework)
     {
-        YesAlreadyPause.Set(stepRunner.IsRunning || chainLine is not null || leavingBell is { Finished: false });
+        YesAlreadyPause.Set(stepRunner.IsRunning || chainLine is not null || _leavingBell is { Finished: false });
         stepRunner.Update();
         TextAdvanceIpc.Update();
-        leavingBell?.Update();
+        _leavingBell?.Update();
         if (chainLine is not null && !stepRunner.IsRunning)
         {
             ChainTick();
@@ -508,7 +508,7 @@ public sealed partial class PluginUI
                 return;
             }
 
-            bool held() => GetOnCharacterItemCount(itemQuest.Item) > 0;
+            bool Held() => GetOnCharacterItemCount(itemQuest.Item) > 0;
             if (itemQuest.FromSequence > 0)
             {
                 // Handed over already once the upgrade quest is past the step that takes it.
@@ -517,10 +517,10 @@ public sealed partial class PluginUI
                     continue;
                 }
 
-                turnIn.Add(QuestAction(upgrade, RelicsStrings.RunnerDoQuest, () => held() || QuestSequence(upgrade) >= itemQuest.FromSequence));
+                turnIn.Add(QuestAction(upgrade, RelicsStrings.RunnerDoQuest, () => Held() || QuestSequence(upgrade) >= itemQuest.FromSequence));
             }
 
-            turnIn.Add(QuestAction(itemQuest.Quest, RelicsStrings.RunnerDoQuest, held));
+            turnIn.Add(QuestAction(itemQuest.Quest, RelicsStrings.RunnerDoQuest, Held));
         }
 
         if (!QuestionableIpc.HasPath(upgrade))
@@ -546,7 +546,7 @@ public sealed partial class PluginUI
     private bool BuysLucisTool(RelicLine line, string stepName, int slot) =>
         LucisToolShortcut.Applies(line) && slot >= 0 && LucisToolShortcut.IsUnlocked(line, GetOwnership(), slot)
         && (stepName != line.StepName(0)
-            || catalog.QuestsFor(line.CollectType, stepName)?.ForSlot(slot)?.OneTime.All(id => IsQuestDone(id + 65536u)) == true);
+            || catalog.QuestsFor(line.CollectType, stepName)?.ForSlot(slot).OneTime.All(id => IsQuestDone(id + 65536u)) == true);
 
     private void PlanBuyTool(RelicLine line, int slot, int tier, string currencyName, List<StepAction> actions, List<string> manual)
     {

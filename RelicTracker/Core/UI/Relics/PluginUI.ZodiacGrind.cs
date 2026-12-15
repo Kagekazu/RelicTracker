@@ -1,4 +1,3 @@
-using RelicTracker.Framework;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -117,16 +116,16 @@ public sealed partial class PluginUI
             string.Equals(entry, exchange, StringComparison.OrdinalIgnoreCase) || TextMatches(available.Value, entry);
 
         int? before = null;
-        bool bought() => MahatmaProgress(zodiac) > before;
+        bool Bought() => MahatmaProgress(zodiac) > before;
         return RunAction(
             RelicsStrings.ZodiacBuyMahatma,
             () =>
             {
                 before = MahatmaProgress(zodiac);
                 return new TalkTrade(new GameTradeWorld(shop.Npc, shop.Territory, skipTalk: true), () => Environment.TickCount64,
-                    IsMenuEntry, weaponName, shown => TextMatches(question.Value, shown), bought);
+                    IsMenuEntry, weaponName, shown => TextMatches(question.Value, shown), Bought);
             },
-            bought,
+            Bought,
             run => TalkFailureText(run, weaponName));
     }
 

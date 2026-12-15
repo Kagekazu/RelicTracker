@@ -24,7 +24,7 @@ public sealed class Configuration : IPluginConfiguration
 {
     private static readonly CharacterProgress EmptyProgress = new();
 
-    [NonSerialized] private bool _pendingPersist;
+    [NonSerialized] private bool pendingPersist;
 
     [NonSerialized] private IDalamudPluginInterface? pluginInterface;
 
@@ -62,6 +62,8 @@ public sealed class Configuration : IPluginConfiguration
 
     // ContentFinderCondition the Zodiac light / Mahatma grind runs; 0 = the first bundled duty (Aurum Vale).
     public uint ZodiacGrindContent { get; set; }
+
+    public int LeveRetries { get; set; } = 3;
 
     public bool FarmTomestones { get; set; } = true;
 
@@ -127,17 +129,17 @@ public sealed class Configuration : IPluginConfiguration
         }
     }
 
-    public void OnSettingChanged() => _pendingPersist = true;
+    public void OnSettingChanged() => pendingPersist = true;
 
     public void PersistIfDirty()
     {
-        if (!_pendingPersist)
+        if (!pendingPersist)
         {
             return;
         }
 
         WriteToDisk();
-        _pendingPersist = false;
+        pendingPersist = false;
     }
 
     public void MigrateLegacyProgressIfNeeded()

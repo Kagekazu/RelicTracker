@@ -19,13 +19,13 @@ public class MapHuntTests
         public bool MapHeld { get; set; } = true;
         public bool MapActive { get; set; }
         public bool Dead { get; set; }
-        public bool Busy { get; set; }
+        public bool Busy => false;
         public bool InHunt { get; set; }
         public int LeaveChecks;
         public bool Mounted { get; set; }
         public bool Threatened { get; set; }
         public bool Travelling { get; set; }
-        public string? TravelError { get; set; }
+        public string? TravelError => null;
         public bool CofferThere { get; set; }
         public bool CofferInReach { get; set; }
         public string? QuestionText { get; set; }
@@ -85,8 +85,7 @@ public class MapHuntTests
             return null;
         }
 
-        public int Keeps;
-        public void KeepFighting() => Keeps++;
+        public void KeepFighting() { }
 
         public void TargetGuardian()
         {

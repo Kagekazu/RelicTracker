@@ -702,4 +702,25 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="RunnerOldRelicStored" xml:space="preserve">
     <value>L'amélioration demande ceci dans votre inventaire ou votre arsenal. Sortez-le du bahut personnel ou de l'endroit où il est rangé : {0}</value>
   </data>
+  <data name="RunnerDoLeve" xml:space="preserve">
+    <value>Faire le mandat « {0} »</value>
+  </data>
+  <data name="LeveRotating" xml:space="preserve">
+    <value>D'abord « {0} » pour que « {1} » soit proposé</value>
+  </data>
+  <data name="LeveFailed" xml:space="preserve">
+    <value>« {0} » a échoué {1} fois de suite. Faites-le vous-même ou relancez.</value>
+  </data>
+  <data name="LeveDidntStart" xml:space="preserve">
+    <value>Impossible de lancer « {0} » depuis le journal des mandats.</value>
+  </data>
+  <data name="LeveDied" xml:space="preserve">
+    <value>Vous avez été mis K.O. pendant « {0} ».</value>
+  </data>
+  <data name="LeveGone" xml:space="preserve">
+    <value>« {0} » n'est plus dans vos mandats.</value>
+  </data>
+  <data name="LeveNotCounted" xml:space="preserve">
+    <value>« {0} » est terminé et rendu, mais le livre ne l'a pas compté.</value>
+  </data>
 </root>

@@ -68,8 +68,8 @@ public sealed partial class PluginUI
             return (actions, manual);
         }
 
-        var rounds = 0;
-        var bought = 0u;
+        int rounds;
+        uint bought;
         actions.Add(RunAction(
             make,
             () =>

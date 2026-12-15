@@ -117,7 +117,7 @@ internal static class FfxivCollectClient
                 return error.Error;
             }
         }
-        catch
+        catch (JsonException)
         {
         }
 

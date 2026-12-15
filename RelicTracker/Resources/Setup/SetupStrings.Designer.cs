@@ -440,5 +440,17 @@ namespace RelicTracker.Resources.Setup {
                 return ResourceManager.GetString("ZodiacGrindDutyTooltip", resourceCulture);
             }
         }
+
+        internal static string LeveRetries {
+            get {
+                return ResourceManager.GetString("LeveRetries", resourceCulture);
+            }
+        }
+
+        internal static string LeveRetriesTooltip {
+            get {
+                return ResourceManager.GetString("LeveRetriesTooltip", resourceCulture);
+            }
+        }
     }
 }

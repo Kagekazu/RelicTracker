@@ -5,13 +5,14 @@ namespace RelicTracker.Tests;
 
 public class TalkTradeTests
 {
+    private bool done;
     private const string Main = "Relic Weapon Zenith Enhancement";
     private const string Weapon = "Curtana Zenith";
     private long now;
 
     private sealed class FakeNpc : ITradeWorld
     {
-        public bool Travelling { get; set; }
+        public bool Travelling => false;
         public string? TravelError => null;
         public bool ShopOpen => false;
         public uint? DialogItem => null;
@@ -140,7 +141,6 @@ public class TalkTradeTests
     public void PicksTheMenuThenTheRelicAndConfirms()
     {
         var npc = new FakeNpc();
-        var done = false;
         var trade = Talk(npc, () => done);
         trade.Start();
 
@@ -158,7 +158,6 @@ public class TalkTradeTests
     public void TextAdvanceIsKeptUntilTheNpcStopsTalking()
     {
         var npc = new FakeNpc();
-        var done = false;
         var trade = Talk(npc, () => done);
         trade.Start();
         Run(trade, 8_000);
@@ -191,7 +190,6 @@ public class TalkTradeTests
     public void AYesNoLingeringAfterYesIsNotAFreshQuestion()
     {
         var npc = new FakeNpc { LingeringQuestion = true };
-        var done = false;
         var trade = Talk(npc, () => done);
         trade.Start();
 
@@ -238,7 +236,6 @@ public class TalkTradeTests
     public void SkippedMainMenuGoesStraightToTheRelic()
     {
         var npc = new FakeNpc { SkipMainMenu = true };
-        var done = false;
         var trade = Talk(npc, () => done);
         trade.Start();
 
@@ -254,7 +251,6 @@ public class TalkTradeTests
     public void MenuStraightToTheHandInNeedsNoRelicList()
     {
         var npc = new FakeNpc { Relics = [], Question = null! };
-        var done = false;
         var trade = Talk(npc, () => done, confirms: false);
         trade.Start();
 
@@ -311,7 +307,6 @@ public class TalkTradeTests
     public void ConfirmsTheUpgradeWindowOnlyAfterPickingTheWeapon()
     {
         var npc = new FakeNpc { UpgradeAfterRelic = true };
-        var done = false;
         var trade = new TalkTrade(npc, () => now, entry => entry == Main, Weapon, null, () => done, confirmUpgrade: true);
         trade.Start();
 

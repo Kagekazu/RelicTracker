@@ -15,7 +15,7 @@ public sealed partial class PluginUI
     private (string Expansion, string Name) MaterialsSelection()
     {
         bool Exists(string expansion, string name) =>
-            catalog.LinesFor(expansion).Any(line => line.CollectType == name) || catalog.ArmorLinesFor(expansion).Any(armor => armor.LineName == name);
+            catalog.LinesFor(expansion).Any(relic => relic.CollectType == name) || catalog.ArmorLinesFor(expansion).Any(armor => armor.LineName == name);
 
         if (config.TrackerLineFilter.Length > 0 && Exists(config.SelectedExpansionId, config.TrackerLineFilter))
         {
@@ -27,7 +27,7 @@ public sealed partial class PluginUI
             return (config.DetailExpansionId, config.DetailCollectType);
         }
 
-        var first = catalog.LinesFor(config.SelectedExpansionId).Select(line => line.CollectType)
+        var first = catalog.LinesFor(config.SelectedExpansionId).Select(relic => relic.CollectType)
             .Concat(catalog.ArmorLinesFor(config.SelectedExpansionId).Select(armor => armor.LineName)).FirstOrDefault();
         if (first is not null)
         {

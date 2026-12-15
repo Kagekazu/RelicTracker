@@ -5,11 +5,11 @@ public abstract class PhasedRun<TPhase, TFailure>(Func<long> clockMs, long retry
     where TPhase : struct, Enum
     where TFailure : struct, Enum
 {
-    protected TPhase phase;
-    protected long phaseStarted;
-    protected long lastAction = long.MinValue;
+    protected TPhase CurrentPhase;
+    protected long PhaseStarted;
+    protected long LastAction = long.MinValue;
 
-    public bool Finished => EqualityComparer<TPhase>.Default.Equals(phase, done);
+    public bool Finished => EqualityComparer<TPhase>.Default.Equals(CurrentPhase, done);
 
     public TFailure Failure { get; protected set; }
 
@@ -17,7 +17,7 @@ public abstract class PhasedRun<TPhase, TFailure>(Func<long> clockMs, long retry
 
     protected long Now => clockMs();
 
-    public virtual void Start() => phaseStarted = Now;
+    public virtual void Start() => PhaseStarted = Now;
 
     public abstract void Update();
 
@@ -26,19 +26,19 @@ public abstract class PhasedRun<TPhase, TFailure>(Func<long> clockMs, long retry
     protected bool Due()
     {
         var now = Now;
-        if (lastAction != long.MinValue && now - lastAction < retryMs)
+        if (LastAction != long.MinValue && now - LastAction < retryMs)
         {
             return false;
         }
 
-        lastAction = now;
+        LastAction = now;
         return true;
     }
 
     protected virtual void Next(TPhase next)
     {
-        phase = next;
-        phaseStarted = Now;
-        lastAction = long.MinValue;
+        CurrentPhase = next;
+        PhaseStarted = Now;
+        LastAction = long.MinValue;
     }
 }

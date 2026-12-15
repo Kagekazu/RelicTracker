@@ -86,7 +86,7 @@ public class CollectableHandInTests
         public void ConfirmUpgrade() { }
     }
 
-    private (CollectableHandIn HandIn, FakeShop Shop, FakeNpc Npc) Create(int need)
+    private (CollectableHandIn HandIn, FakeShop Shop) Create(int need)
     {
         var shop = new FakeShop();
         var npc = new FakeNpc(shop);
@@ -95,7 +95,7 @@ public class CollectableHandInTests
             [new(100, () => shop.Held[100]), new(200, () => shop.Held[200])],
             () => shop.Components >= need);
         handIn.Start();
-        return (handIn, shop, npc);
+        return (handIn, shop);
     }
 
     private void Run(CollectableHandIn handIn, int frames = 80)
@@ -110,7 +110,7 @@ public class CollectableHandInTests
     [Fact]
     public void TradesUntilEnoughComponentsThenCloses()
     {
-        var (handIn, shop, _) = Create(6);
+        var (handIn, shop) = Create(6);
         Run(handIn);
         Assert.True(handIn.Finished);
         Assert.Equal(HandInFailure.None, handIn.Failure);
@@ -123,7 +123,7 @@ public class CollectableHandInTests
     [Fact]
     public void MovesToTheNextCollectableWhenOneRunsOut()
     {
-        var (handIn, shop, _) = Create(15);
+        var (handIn, shop) = Create(15);
         Run(handIn);
         Assert.Equal(HandInFailure.None, handIn.Failure);
         Assert.Equal(0u, shop.Held[100]);
@@ -134,7 +134,7 @@ public class CollectableHandInTests
     [Fact]
     public void ATradeThatDoesNothingStops()
     {
-        var (handIn, shop, _) = Create(6);
+        var (handIn, shop) = Create(6);
         shop.Stuck = true;
         Run(handIn);
         Assert.Equal(HandInFailure.Stuck, handIn.Failure);
@@ -144,7 +144,7 @@ public class CollectableHandInTests
     [Fact]
     public void NeverAcceptsLosingRewardsOverTheCap()
     {
-        var (handIn, shop, _) = Create(6);
+        var (handIn, shop) = Create(6);
         Run(handIn, 5);
         shop.QuestionText = "You are unable to carry any more. Proceed anyway?";
         Run(handIn, 2);

@@ -699,4 +699,25 @@
   <data name="RunnerOldRelicStored" xml:space="preserve">
     <value>升级时它必须在你的背包或兵装库中。请先从收藏柜或其他存放处取出：{0}</value>
   </data>
+  <data name="RunnerDoLeve" xml:space="preserve">
+    <value>完成理符“{0}”</value>
+  </data>
+  <data name="LeveRotating" xml:space="preserve">
+    <value>先完成“{0}”，让发行人提供“{1}”</value>
+  </data>
+  <data name="LeveFailed" xml:space="preserve">
+    <value>“{0}”连续失败了{1}次。请自己完成，或再运行一次。</value>
+  </data>
+  <data name="LeveDidntStart" xml:space="preserve">
+    <value>无法从理符日志开始“{0}”。</value>
+  </data>
+  <data name="LeveDied" xml:space="preserve">
+    <value>在“{0}”中被击倒了。</value>
+  </data>
+  <data name="LeveGone" xml:space="preserve">
+    <value>“{0}”已不在理符列表中。</value>
+  </data>
+  <data name="LeveNotCounted" xml:space="preserve">
+    <value>“{0}”已完成并交付，但书没有记录。</value>
+  </data>
 </root>

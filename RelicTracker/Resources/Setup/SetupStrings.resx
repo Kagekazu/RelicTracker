@@ -239,4 +239,10 @@
   <data name="DutyTomestonesPerRun" xml:space="preserve">
     <value>{0} ({1:N0} per run)</value>
   </data>
+  <data name="LeveRetries" xml:space="preserve">
+    <value>Leve attempts after a failure</value>
+  </data>
+  <data name="LeveRetriesTooltip" xml:space="preserve">
+    <value>How many more times Reliquary starts a leve that failed before it stops and leaves it to you.</value>
+  </data>
 </root>

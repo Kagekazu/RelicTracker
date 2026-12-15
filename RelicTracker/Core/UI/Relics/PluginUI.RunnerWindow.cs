@@ -126,7 +126,7 @@ public sealed partial class PluginUI
     {
         var parts = stepRunner.Key?.Split('|');
         if (parts is not { Length: >= 2 } || !int.TryParse(parts[^1], out var slot)
-            || catalog.Lines.FirstOrDefault(line => line.CollectType == parts[0]) is not { } line)
+            || catalog.Lines.FirstOrDefault(candidate => candidate.CollectType == parts[0]) is not { } line)
         {
             return;
         }

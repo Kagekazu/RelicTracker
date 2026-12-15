@@ -699,4 +699,25 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="RunnerOldRelicStored" xml:space="preserve">
     <value>Für die Aufwertung muss das in deinem Inventar oder Arsenal sein. Hol es aus dem Kostbarkeitenkabinett oder von dort, wo du es lagerst: {0}</value>
   </data>
+  <data name="RunnerDoLeve" xml:space="preserve">
+    <value>Freibrief „{0}“ erledigen</value>
+  </data>
+  <data name="LeveRotating" xml:space="preserve">
+    <value>Erst „{0}“, damit „{1}“ angeboten wird</value>
+  </data>
+  <data name="LeveFailed" xml:space="preserve">
+    <value>„{0}“ ist {1}-mal hintereinander gescheitert. Erledige ihn selbst oder starte erneut.</value>
+  </data>
+  <data name="LeveDidntStart" xml:space="preserve">
+    <value>„{0}“ ließ sich nicht aus den Freibriefen starten.</value>
+  </data>
+  <data name="LeveDied" xml:space="preserve">
+    <value>Du wurdest während „{0}“ besiegt.</value>
+  </data>
+  <data name="LeveGone" xml:space="preserve">
+    <value>„{0}“ ist nicht mehr bei deinen Freibriefen.</value>
+  </data>
+  <data name="LeveNotCounted" xml:space="preserve">
+    <value>„{0}“ ist erledigt und abgegeben, aber das Buch hat ihn nicht gezählt.</value>
+  </data>
 </root>

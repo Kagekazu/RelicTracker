@@ -134,7 +134,7 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         TextAdvanceIpc.ReleaseHandIn();
         RetainerHelpersPause.Release();
         YesAlreadyPause.Set(false);
-        BossModIpc.DeactivateFatePreset();
+        BossModIpc.DeactivatePreset();
         BocchiIpc.StopOurs();
         AutoDutyIpc.StopOurs();
         IceIpc.StopOurs();

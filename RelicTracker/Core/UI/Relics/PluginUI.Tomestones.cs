@@ -36,7 +36,7 @@ public sealed partial class PluginUI
         foreach (var (job, gearset, itemLevel) in CombatGearsets())
         {
             var level = JobLevel(job);
-            if (open.FirstOrDefault(duty => duty.Level <= level && duty.ItemLevel <= itemLevel && AutoDutyIpc.HasPath(duty.Territory)) is { } duty)
+            if (open.FirstOrDefault(candidate => candidate.Level <= level && candidate.ItemLevel <= itemLevel && AutoDutyIpc.HasPath(candidate.Territory)) is { } duty)
             {
                 return new(duty, job.ToString(), gearset);
             }
@@ -45,7 +45,7 @@ public sealed partial class PluginUI
         return null;
     }
 
-    private static unsafe bool IsDutyUnlocked(uint content) =>
+    private static bool IsDutyUnlocked(uint content) =>
         Svc.Data.GetExcelSheet<ContentFinderCondition>().GetRowOrDefault(content) is { } duty && UIState.IsInstanceContentUnlocked(duty.Content.RowId);
 
     private static IEnumerable<(Job Job, int Id, int ItemLevel)> CombatGearsets()
@@ -116,7 +116,7 @@ public sealed partial class PluginUI
         }
 
         var runs = TomestoneBudget.RunsLeft(held, owed, pick.Duty.Reward);
-        var returnTo = string.Empty;
+        string returnTo;
         (uint Owed, uint Reward, string Duty) last = (owed, pick.Duty.Reward, DutyName(pick.Duty.Content));
         bool Bought() => items.All(item => remaining(item.ItemId) == 0);
         buys.Add(RunAction(

@@ -1,0 +1,267 @@
+namespace RelicTracker.Runner.Leves;
+
+public interface ILeveWorld
+{
+    bool Held { get; }
+    bool Complete { get; }
+    bool Running { get; }
+    bool Dead { get; }
+    bool InCombat { get; }
+    bool Mounted { get; }
+    void Dismount();
+    bool AtStart { get; }
+    string? TravelToStart();
+    bool Travelling { get; }
+    string? TravelError { get; }
+    void StopTravel();
+    void Initiate();
+    string? StartFighting();
+    void KeepFighting();
+    void StopFighting();
+    bool ObjectWaiting { get; }
+    bool ObjectInReach { get; }
+    string? TravelToObject();
+    void UseObject();
+    bool ReturnOffered { get; }
+    void AcceptReturn();
+}
+
+public enum LeveFailure { None, NotHeld, Travel, Start, Fighting, Died, Failed }
+
+// One leve from the journal: go to its area, start it, fight its marked mobs and click its objects, then take the ride back.
+public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries) : IRun
+{
+    private const long TravelTimeoutMs = 10 * 60_000;
+    private const long RetryTravelMs = 5_000;
+    private const int TravelAttempts = 3;
+    private const long StartTimeoutMs = 30_000;
+    private const long ClickMs = 1_000;
+    private const long FightCheckMs = 1_000;
+    private const long ReturnTimeoutMs = 3 * 60_000;
+    private const long RunTimeoutMs = 30 * 60_000;
+
+    private enum Phase { Travel, Start, Run, Return, Done }
+
+    private Phase phase = Phase.Travel;
+    private long phaseStarted;
+    private long lastTravel = long.MinValue;
+    private long lastClick = long.MinValue;
+    private long lastFightCheck = long.MinValue;
+    private int travelAttempts;
+    private bool fighting;
+    private bool succeeded;
+
+    public bool Finished => phase == Phase.Done;
+
+    public LeveFailure Failure { get; private set; }
+
+    public string? Detail { get; private set; }
+
+    public int FailedAttempts { get; private set; }
+
+    public void Start() => phaseStarted = clockMs();
+
+    public void Update()
+    {
+        if (Finished)
+        {
+            return;
+        }
+
+        var now = clockMs();
+        if (world.Dead)
+        {
+            Fail(LeveFailure.Died, null);
+            return;
+        }
+
+        switch (phase)
+        {
+            case Phase.Travel:
+                if (world.Complete)
+                {
+                    succeeded = true;
+                    Next(Phase.Return, now);
+                }
+                else if (world.Running)
+                {
+                    Next(Phase.Run, now);
+                }
+                else if (!world.Held)
+                {
+                    Fail(LeveFailure.NotHeld, null);
+                }
+                else if (world.AtStart && !world.Travelling)
+                {
+                    Next(Phase.Start, now);
+                }
+                else if (now - phaseStarted > TravelTimeoutMs)
+                {
+                    Fail(LeveFailure.Travel, world.TravelError);
+                }
+                else if (!world.Travelling && (lastTravel == long.MinValue || now - lastTravel >= RetryTravelMs))
+                {
+                    if (++travelAttempts > TravelAttempts)
+                    {
+                        Fail(LeveFailure.Travel, world.TravelError);
+                        break;
+                    }
+
+                    lastTravel = now;
+                    if (world.TravelToStart() is { } error)
+                    {
+                        Fail(LeveFailure.Travel, error);
+                    }
+                }
+
+                break;
+            case Phase.Start:
+                if (world.Running)
+                {
+                    Next(Phase.Run, now);
+                }
+                else if (now - phaseStarted > StartTimeoutMs)
+                {
+                    Fail(LeveFailure.Start, null);
+                }
+                else if (Due(ref lastClick, now, ClickMs))
+                {
+                    if (world.Mounted)
+                    {
+                        world.Dismount();
+                    }
+                    else
+                    {
+                        world.Initiate();
+                    }
+                }
+
+                break;
+            case Phase.Run:
+                Run(now);
+                break;
+            // A finished or failed leve keeps its director until the ride back is answered or refused.
+            case Phase.Return:
+                if (!world.Running)
+                {
+                    if (succeeded)
+                    {
+                        phase = Phase.Done;
+                    }
+                    else if (FailedAttempts > retries)
+                    {
+                        Fail(LeveFailure.Failed, null);
+                    }
+                    else
+                    {
+                        Next(Phase.Travel, now);
+                        (travelAttempts, lastTravel) = (0, long.MinValue);
+                    }
+                }
+                else if (now - phaseStarted > ReturnTimeoutMs)
+                {
+                    Fail(LeveFailure.Failed, null);
+                }
+                else if (world.ReturnOffered && Due(ref lastClick, now, ClickMs))
+                {
+                    world.AcceptReturn();
+                }
+
+                break;
+        }
+    }
+
+    public void Abort() => Stop(Phase.Done);
+
+    private void Run(long now)
+    {
+        if (world.Complete || !world.Running || world.ReturnOffered || now - phaseStarted > RunTimeoutMs)
+        {
+            succeeded = world.Complete;
+            FailedAttempts += succeeded ? 0 : 1;
+            Stop(Phase.Return);
+            phaseStarted = now;
+            return;
+        }
+
+        if (!fighting)
+        {
+            if (world.StartFighting() is { } error)
+            {
+                Fail(LeveFailure.Fighting, error);
+                return;
+            }
+
+            fighting = true;
+        }
+
+        if (Due(ref lastFightCheck, now, FightCheckMs))
+        {
+            world.KeepFighting();
+        }
+
+        // Boss Mod walks to the mobs itself, so the route only runs between fights.
+        if (world.InCombat || !world.ObjectWaiting)
+        {
+            if (world.Travelling)
+            {
+                world.StopTravel();
+            }
+        }
+        else if (world.ObjectInReach)
+        {
+            if (world.Travelling)
+            {
+                world.StopTravel();
+            }
+            else if (Due(ref lastClick, now, ClickMs))
+            {
+                world.UseObject();
+            }
+        }
+        else if (!world.Travelling && Due(ref lastTravel, now, RetryTravelMs) && world.TravelToObject() is { } error)
+        {
+            Fail(LeveFailure.Travel, error);
+        }
+    }
+
+    private static bool Due(ref long last, long now, long everyMs)
+    {
+        if (last != long.MinValue && now - last < everyMs)
+        {
+            return false;
+        }
+
+        last = now;
+        return true;
+    }
+
+    private void Next(Phase next, long now)
+    {
+        phase = next;
+        phaseStarted = now;
+    }
+
+    private void Stop(Phase next)
+    {
+        if (fighting)
+        {
+            fighting = false;
+            world.StopFighting();
+        }
+
+        if (world.Travelling)
+        {
+            world.StopTravel();
+        }
+
+        phase = next;
+    }
+
+    private void Fail(LeveFailure failure, string? detail)
+    {
+        Failure = failure;
+        Detail = detail;
+        Stop(Phase.Done);
+    }
+}

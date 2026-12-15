@@ -119,15 +119,15 @@ public sealed class StepQuests
 {
     public List<uint> OneTime { get; set; } = [];
 
-    public List<uint> Repeatable { get; set; } = [];
+    public IReadOnlyList<uint> Repeatable { get; set; } = [];
 
     public List<uint> Prerequisites { get; set; } = [];
 
-    public List<uint> MainScenario { get; set; } = [];
+    public IReadOnlyList<uint> MainScenario { get; set; } = [];
 
-    public List<StepQuests> Slots { get; set; } = [];
+    public IReadOnlyList<StepQuests> Slots { get; set; } = [];
 
-    public List<ItemQuest> ItemQuests { get; set; } = [];
+    public IReadOnlyList<ItemQuest> ItemQuests { get; set; } = [];
 
     public StepQuests ForSlot(int slot) => slot >= 0 && slot < Slots.Count ? Slots[slot] : this;
 }

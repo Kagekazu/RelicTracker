@@ -3,10 +3,8 @@ using System.Text;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Game.Chat;
-using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Game.ClientState.Objects.Types;
 using Dalamud.Game.Text;
-using ECommons;
 using ECommons.GameFunctions;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
@@ -22,6 +20,8 @@ internal static unsafe class LeveRecorder
     private const float ObjectRange = 60f;
     private const long TailMs = 60_000;
     private static readonly string[] Windows = ["GuildLeve", "JournalDetail", "GuildLeveDifficulty", "JournalResult", "SelectYesno", "SelectString", "SelectIconString", "Talk", "Request", "SelectOk"];
+    private const uint DefeatMessage = 557;
+    private static readonly HashSet<string> CombatChat = ["Action", "Damage", "Miss", "Healing", "GainBuff", "LoseBuff", "GainDebuff", "LoseDebuff"];
     private static readonly HashSet<XivChatType> PlayerChat =
     [
         XivChatType.Say, XivChatType.Shout, XivChatType.Yell, XivChatType.TellIncoming, XivChatType.TellOutgoing, XivChatType.Party, XivChatType.CrossParty,
@@ -31,13 +31,14 @@ internal static unsafe class LeveRecorder
         XivChatType.CrossLinkShell5, XivChatType.CrossLinkShell6, XivChatType.CrossLinkShell7, XivChatType.CrossLinkShell8,
     ];
 
-    private static long activeUntil;
-    private static long nextTick;
-    private static long nextObjects;
-    private static string journal = string.Empty;
-    private static string keyItems = string.Empty;
-    private static string director = string.Empty;
-    private static string objects = string.Empty;
+    private static long _activeUntil;
+    private static long _nextTick;
+    private static long _nextObjects;
+    private static string _journal = string.Empty;
+    private static string _bookLeves = string.Empty;
+    private static string _keyItems = string.Empty;
+    private static string _director = string.Empty;
+    private static string _objects = string.Empty;
     private static readonly Dictionary<string, long> WindowLoggedAt = [];
 
     public static void Start()
@@ -57,26 +58,27 @@ internal static unsafe class LeveRecorder
         Svc.AddonLifecycle.UnregisterListener(OnWindow);
     }
 
-    private static bool Active => Environment.TickCount64 < activeUntil;
+    private static bool Active => Environment.TickCount64 < _activeUntil;
 
     private static void Log(string text) => Svc.Log.Information($"{Tag} {text}");
 
     private static void Tick(Dalamud.Plugin.Services.IFramework framework)
     {
         var now = Environment.TickCount64;
-        if (now < nextTick)
+        if (now < _nextTick)
         {
             return;
         }
 
-        nextTick = now + 1_000;
+        _nextTick = now + 1_000;
         try
         {
-            LogIfChanged(ref journal, Journal(), "journal");
+            LogIfChanged(ref _journal, Journal(), "journal");
+            LogIfChanged(ref _bookLeves, ZodiacProgress.CurrentBook() is { } book ? string.Concat(Enumerable.Range(0, 3).Select(index => book.LeveDone(index) ? '1' : '0')) : "none", "book leves");
             var leve = LeveDirector();
             if (leve != null)
             {
-                activeUntil = now + TailMs;
+                _activeUntil = now + TailMs;
             }
 
             if (!Active)
@@ -84,17 +86,17 @@ internal static unsafe class LeveRecorder
                 return;
             }
 
-            LogIfChanged(ref keyItems, KeyItems(), "key items");
-            LogIfChanged(ref director, leve == null ? "none" : Describe(leve), "director");
+            LogIfChanged(ref _keyItems, KeyItems(), "key items");
+            LogIfChanged(ref _director, leve == null ? "none" : Describe(leve), "director");
             var player = Svc.Objects.LocalPlayer;
             if (player != null)
             {
                 Log($"player {Position(player.Position)} target {(player.TargetObject is { } target ? Describe(target, player.Position) : "none")} bound {Svc.Condition[Dalamud.Game.ClientState.Conditions.ConditionFlag.BoundByDuty]}");
                 var nearby = Nearby(player.Position);
-                if (nearby != objects || now >= nextObjects)
+                if (nearby != _objects || now >= _nextObjects)
                 {
-                    objects = nearby;
-                    nextObjects = now + 5_000;
+                    _objects = nearby;
+                    _nextObjects = now + 5_000;
                     Log($"objects{Environment.NewLine}{nearby}");
                 }
             }
@@ -213,7 +215,7 @@ internal static unsafe class LeveRecorder
 
     private static void OnChat(IChatMessage message)
     {
-        if (Active && !PlayerChat.Contains(message.LogKind))
+        if (Active && !PlayerChat.Contains(message.LogKind) && !CombatChat.Contains(message.LogKind.ToString()))
         {
             Log($"chat {message.LogKind}: {message.Message.TextValue}");
         }
@@ -221,7 +223,7 @@ internal static unsafe class LeveRecorder
 
     private static void OnLogMessage(ILogMessage message)
     {
-        if (Active || LeveDirector() != null)
+        if ((Active || LeveDirector() != null) && (message.LogMessageId is < 500 or > 699 || message.LogMessageId == DefeatMessage))
         {
             Log($"logmessage {message.LogMessageId}: {message.FormatLogMessageForDebugging()}");
         }
@@ -242,9 +244,9 @@ internal static unsafe class LeveRecorder
             return;
         }
 
-        if (args.AddonName is "GuildLeve" or "JournalDetail")
+        if (args.AddonName is "GuildLeve" or "JournalDetail" || (args.AddonName == "SelectString" && Svc.Targets.Target?.BaseId is 1002398 or 1002401 or 1004348 or 1007069 or 1007070))
         {
-            activeUntil = Math.Max(activeUntil, now + TailMs);
+            _activeUntil = Math.Max(_activeUntil, now + TailMs);
         }
 
         if (!Active)

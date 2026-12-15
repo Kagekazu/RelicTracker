@@ -7,6 +7,11 @@ public class TradeExchangeTests
 {
     private const uint Tool = 8443;
     private long now;
+    private bool received;
+    private int wanted;
+    private int held;
+    private int affordable;
+    private bool done;
 
     private sealed class FakeWorld : ITradeWorld
     {
@@ -22,7 +27,7 @@ public class TradeExchangeTests
         public bool HasRow = true;
         public uint RowGives = Tool;
         public bool HandInAvailable = true;
-        public int Interacts, MenuPicks, RowPicks, Confirms, Cancels, Takes, Releases, Closes, Stops;
+        public int Interacts, MenuPicks, RowPicks, Confirms, Cancels, Takes, Releases, Closes;
 
         public string? StartTravel()
         {
@@ -105,7 +110,7 @@ public class TradeExchangeTests
         }
 
         public void ConfirmUpgrade() { }
-        public void StopTravel() => Stops++;
+        public void StopTravel() { }
         public int Answers;
 
         public void AnswerYesNo(bool yes)
@@ -115,8 +120,8 @@ public class TradeExchangeTests
         }
     }
 
-    private TradeExchange Trade(FakeWorld world, Func<bool> received, Func<int>? amount = null) =>
-        new(world, () => now, entry => entry == "Supra Tools (DoH)", Tool, received, amount);
+    private TradeExchange Trade(FakeWorld world, Func<bool> finished, Func<int>? amount = null) =>
+        new(world, () => now, entry => entry == "Supra Tools (DoH)", Tool, finished, amount);
 
     private void Run(TradeExchange trade, long ms)
     {
@@ -223,7 +228,6 @@ public class TradeExchangeTests
     public void WalksTalksPicksAndHandsIn()
     {
         var world = new FakeWorld();
-        var received = false;
         var trade = Trade(world, () => received);
         trade.Start();
 
@@ -276,9 +280,8 @@ public class TradeExchangeTests
     [Fact]
     public void RepeatsTheExchangeWhileEachOneMakesProgress()
     {
+        wanted = 250;
         var world = new FakeWorld { AtNpc = true };
-        var wanted = 250;
-        var held = 0;
         var trade = Trade(world, () => held >= 250, () => wanted - held);
         trade.Start();
 
@@ -303,8 +306,8 @@ public class TradeExchangeTests
     [Fact]
     public void StopsQuietlyWhenNoMoreCanBeAfforded()
     {
+        affordable = 3;
         var world = new FakeWorld { AtNpc = true };
-        var affordable = 3;
         var trade = Trade(world, () => false, () => affordable);
         trade.Start();
 
@@ -366,7 +369,6 @@ public class TradeExchangeTests
     public void ShopOpeningWithoutAMenuIsFine()
     {
         var world = new FakeWorld { AtNpc = true, ShopOpen = true };
-        var received = false;
         var trade = Trade(world, () => received);
         trade.Start();
 
@@ -397,7 +399,6 @@ public class TradeExchangeTests
     public void OnlyAHarmlessQuestionIsAnswered(string question, TradeFailure failure, int answers)
     {
         var world = new FakeWorld { AtNpc = true };
-        var done = false;
         var trade = new TradeExchange(world, () => now, entry => entry == "Supra Tools (DoH)", Tool, () => done,
             isHarmless: shown => shown.StartsWith("You cannot", StringComparison.Ordinal));
         trade.Start();

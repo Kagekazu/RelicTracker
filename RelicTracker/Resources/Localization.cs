@@ -16,7 +16,7 @@ internal static class Localization
         ("ko", "한국어", "Korean"),
     ];
 
-    private static Configuration? config;
+    private static Configuration? _config;
 
     internal static CultureInfo Current { get; private set; } = CultureInfo.GetCultureInfo("en");
 
@@ -33,7 +33,7 @@ internal static class Localization
 
     internal static void Init(Configuration configuration)
     {
-        config = configuration;
+        _config = configuration;
         Svc.PluginInterface.LanguageChanged += OnDalamudLanguageChanged;
         Apply();
     }
@@ -42,7 +42,7 @@ internal static class Localization
 
     internal static void Apply()
     {
-        var code = string.IsNullOrEmpty(config?.Language) ? Svc.PluginInterface.UiLanguage : config.Language;
+        var code = string.IsNullOrEmpty(_config?.Language) ? Svc.PluginInterface.UiLanguage : _config.Language;
         Current = ResolveCulture(code);
 
         foreach (var property in CultureProperties.Value)
@@ -62,7 +62,7 @@ internal static class Localization
 
     private static void OnDalamudLanguageChanged(string langCode)
     {
-        if (string.IsNullOrEmpty(config?.Language))
+        if (string.IsNullOrEmpty(_config?.Language))
         {
             Apply();
         }

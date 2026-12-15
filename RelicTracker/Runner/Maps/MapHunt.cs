@@ -35,7 +35,7 @@ public enum MapFailure { None, Died, Decipher, Travel, Dig, Fighting, FightTooLo
 
 // The first opening uses the map up and calls guardians; the second one pays.
 public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
-    : PhasedRun<MapHunt.Phase, MapFailure>(clockMs, RetryMs, MapHunt.Phase.Done)
+    : PhasedRun<MapHunt.Phase, MapFailure>(clockMs, RetryMs, Phase.Done)
 {
     public const long FightTimeoutMs = 10 * 60_000;
     private const long TravelTimeoutMs = 10 * 60_000;
@@ -68,7 +68,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
             return;
         }
 
-        if (world.Reward > rewardBefore && phase != Phase.Leave)
+        if (world.Reward > rewardBefore && CurrentPhase != Phase.Leave)
         {
             Next(Phase.Leave);
         }
@@ -79,20 +79,20 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
             return;
         }
 
-        if (phase != Phase.Travel && Fight())
+        if (CurrentPhase != Phase.Travel && Fight())
         {
             return;
         }
 
         var now = Now;
-        switch (phase)
+        switch (CurrentPhase)
         {
             case Phase.Decipher:
                 if (world.MapActive)
                 {
                     Next(Phase.Travel);
                 }
-                else if (now - phaseStarted > StepTimeoutMs || now - mapGoneSince > MapGoneMs)
+                else if (now - PhaseStarted > StepTimeoutMs || now - mapGoneSince > MapGoneMs)
                 {
                     Fail(MapFailure.Decipher, null);
                 }
@@ -115,7 +115,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
                 {
                     Next(Phase.Coffer);
                 }
-                else if (now - phaseStarted > StepTimeoutMs)
+                else if (now - PhaseStarted > StepTimeoutMs)
                 {
                     Fail(MapFailure.Dig, null);
                 }
@@ -130,7 +130,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
                 break;
             case Phase.Leave:
                 // Travelling on or entering a duty is refused while the hunt still counts as one.
-                if ((!world.InHunt && !world.Busy) || now - phaseStarted > LeaveMs)
+                if ((!world.InHunt && !world.Busy) || now - PhaseStarted > LeaveMs)
                 {
                     Stop();
                 }
@@ -157,7 +157,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
             return;
         }
 
-        if (now - phaseStarted > StepTimeoutMs)
+        if (now - PhaseStarted > StepTimeoutMs)
         {
             Fail(MapFailure.Coffer, null);
             return;
@@ -232,7 +232,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
 
         fightStarted = null;
         world.StopFighting();
-        Next(phase);
+        Next(CurrentPhase);
         return true;
     }
 
@@ -240,7 +240,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
     {
         if (!travelStarted)
         {
-            if (world.Busy && now - phaseStarted < StepTimeoutMs)
+            if (world.Busy && now - PhaseStarted < StepTimeoutMs)
             {
                 return;
             }
@@ -262,7 +262,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
                 Next(Phase.Dig);
             }
         }
-        else if (now - phaseStarted > TravelTimeoutMs)
+        else if (now - PhaseStarted > TravelTimeoutMs)
         {
             Fail(MapFailure.Travel, null);
         }
@@ -301,7 +301,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
             world.StopTravel();
         }
 
-        phase = Phase.Done;
+        CurrentPhase = Phase.Done;
     }
 
     private void Fail(MapFailure failure, string? detail)

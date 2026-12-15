@@ -12,7 +12,7 @@ public sealed class TalkTrade(
     Func<bool> received,
     bool confirmUpgrade = false,
     Func<string?>? window = null)
-    : PhasedRun<TalkTrade.Phase, TradeFailure>(clockMs, RetryMs, TalkTrade.Phase.Done)
+    : PhasedRun<TalkTrade.Phase, TradeFailure>(clockMs, RetryMs, Phase.Done)
 {
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long StepTimeoutMs = 15_000;
@@ -43,8 +43,8 @@ public sealed class TalkTrade(
         }
 
         var now = Now;
-        var elapsed = now - phaseStarted;
-        switch (phase)
+        var elapsed = now - PhaseStarted;
+        switch (CurrentPhase)
         {
             case Phase.Travel:
                 if (!travelStarted)
@@ -192,13 +192,13 @@ public sealed class TalkTrade(
 
     public override void Abort()
     {
-        if (phase == Phase.Travel && travelStarted)
+        if (CurrentPhase == Phase.Travel && travelStarted)
         {
             world.StopTravel();
         }
 
         Release();
-        phase = Phase.Done;
+        CurrentPhase = Phase.Done;
     }
 
     private void Release()
@@ -226,7 +226,7 @@ public sealed class TalkTrade(
     protected override void Next(Phase next)
     {
         base.Next(next);
-        lastPick = phaseStarted;
+        lastPick = PhaseStarted;
     }
 
     private void Fail(TradeFailure failure, string? detail)
@@ -234,6 +234,6 @@ public sealed class TalkTrade(
         Release();
         Failure = failure;
         Detail = detail;
-        phase = Phase.Done;
+        CurrentPhase = Phase.Done;
     }
 }

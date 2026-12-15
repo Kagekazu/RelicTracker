@@ -240,4 +240,10 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   <data name="DutyTomestonesPerRun" xml:space="preserve">
     <value>{0}（1回{1:N0}）</value>
   </data>
+  <data name="LeveRetries" xml:space="preserve">
+    <value>失敗したリーヴの再挑戦回数</value>
+  </data>
+  <data name="LeveRetriesTooltip" xml:space="preserve">
+    <value>失敗したリーヴをReliquaryが何回まで開始し直すか。超えると止まって手動に任せます。</value>
+  </data>
 </root>

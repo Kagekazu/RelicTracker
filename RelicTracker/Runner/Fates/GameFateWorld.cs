@@ -59,7 +59,7 @@ public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
 
     public string? StartFighting() => BossModIpc.TryActivateFatePreset(out var error) ? null : error;
 
-    public void KeepFighting() => BossModIpc.KeepFatePreset();
+    public void KeepFighting() => BossModIpc.KeepPreset();
 
-    public void StopFighting() => BossModIpc.DeactivateFatePreset();
+    public void StopFighting() => BossModIpc.DeactivatePreset();
 }

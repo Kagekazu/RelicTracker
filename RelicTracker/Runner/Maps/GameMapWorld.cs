@@ -93,7 +93,7 @@ public sealed unsafe class GameMapWorld(uint map, uint rank, Func<uint> reward, 
 
     public string? StartFighting() => BossModIpc.TryActivateFatePreset(out var error) ? null : error;
 
-    public void KeepFighting() => BossModIpc.KeepFatePreset();
+    public void KeepFighting() => BossModIpc.KeepPreset();
 
     public void TargetGuardian()
     {
@@ -103,7 +103,7 @@ public sealed unsafe class GameMapWorld(uint map, uint rank, Func<uint> reward, 
         }
     }
 
-    public void StopFighting() => BossModIpc.DeactivateFatePreset();
+    public void StopFighting() => BossModIpc.DeactivatePreset();
 
     // A stopped hunt leaves an opened coffer behind with the map already used up.
     public static bool CofferLeftBehind => ActiveRank == 0 && Bound && Svc.Objects.LocalPlayer is { } player && NearestCoffer(player.Position) is not null;

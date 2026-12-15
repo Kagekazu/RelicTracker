@@ -460,7 +460,7 @@ public sealed partial class PluginUI
 
     private static (int Start, int Count) ArmorGroupRange(ArmorTier tier, int? role)
     {
-        if (role is not int index)
+        if (role is not { } index)
         {
             return (0, tier.Pieces);
         }
@@ -607,7 +607,7 @@ public sealed partial class PluginUI
             int? group = row < 0 ? null : row;
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
-            var label = group is int index ? GameText.Job(groups[index]) : IsJobArmorSet(set) ? RelicsStrings.AllJobs : RelicsStrings.AllRoles;
+            var label = group is { } index ? GameText.Job(groups[index]) : IsJobArmorSet(set) ? RelicsStrings.AllJobs : RelicsStrings.AllRoles;
             ImGui.TextColored(group == armorGroup ? HeaderColor : MutedColor, label);
             var next = FirstIncompleteArmorTier(set, ownership, group);
             for (var tierIndex = 0; tierIndex < set.Tiers.Count; tierIndex++)

@@ -10,7 +10,7 @@ public sealed partial class PluginUI
 {
     private sealed record RestockPlan(List<RetainerRequest> Requests, List<string> Names, List<string> Elsewhere);
 
-    private static RetainerRestock? leavingBell;
+    private static RetainerRestock? _leavingBell;
 
     private static bool IsTakeable(StoredItem stored) => stored.RetainerId != 0 && stored.ContainerType is "RetainerBag" or "RetainerCrystals";
 
@@ -131,7 +131,7 @@ public sealed partial class PluginUI
             Loc.Format(RelicsStrings.RunnerTakeFromRetainers, string.Join(", ", names)),
             () =>
             {
-                leavingBell?.Abort();
+                _leavingBell?.Abort();
                 requests = plan();
                 var stock = MogVaultIpc.Locations(CharacterScope.CurrentContentId, [.. requests.Select(request => request.Item).Distinct()])
                     .Where(IsTakeable).Select(entry => new RetainerStock(entry.RetainerId, entry.ItemId, entry.Hq, entry.Quantity));
@@ -151,7 +151,7 @@ public sealed partial class PluginUI
             Cancel = () =>
             {
                 run?.Leave();
-                leavingBell = run;
+                _leavingBell = run;
             },
         };
     }

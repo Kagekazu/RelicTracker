@@ -20,7 +20,7 @@ public sealed record HandInSource(uint Collectable, Func<uint> Valid);
 // Trade collectables for components at a CollectablesShop until `done`, one source collectable after another.
 // Talking to the NPC (the TalkTrade from `open`) ends once the window is open.
 public sealed class CollectableHandIn(ICollectablesWorld world, Func<long> clockMs, Func<TalkTrade> open, int tab, IReadOnlyList<HandInSource> sources, Func<bool> done)
-    : PhasedRun<CollectableHandIn.Phase, HandInFailure>(clockMs, StepMs, CollectableHandIn.Phase.Done)
+    : PhasedRun<CollectableHandIn.Phase, HandInFailure>(clockMs, StepMs, Phase.Done)
 {
     private const long StepMs = 1_500;
     private const long TradeTimeoutMs = 10_000;
@@ -34,8 +34,8 @@ public sealed class CollectableHandIn(ICollectablesWorld world, Func<long> clock
 
     public override void Start()
     {
-        phase = done() || !sources.Any(entry => entry.Valid() > 0) ? Phase.Done : Phase.Open;
-        phaseStarted = Now;
+        CurrentPhase = done() || !sources.Any(entry => entry.Valid() > 0) ? Phase.Done : Phase.Open;
+        PhaseStarted = Now;
     }
 
     public override void Update()
@@ -46,7 +46,7 @@ public sealed class CollectableHandIn(ICollectablesWorld world, Func<long> clock
         }
 
         var now = Now;
-        if (phase != Phase.Open && world.QuestionText is { } question)
+        if (CurrentPhase != Phase.Open && world.QuestionText is { } question)
         {
             // The only yes/no here warns that rewards over the cap are lost; never accept that.
             world.AnswerYesNo(false);
@@ -54,7 +54,7 @@ public sealed class CollectableHandIn(ICollectablesWorld world, Func<long> clock
             return;
         }
 
-        switch (phase)
+        switch (CurrentPhase)
         {
             case Phase.Open:
                 UpdateOpen();
@@ -124,7 +124,7 @@ public sealed class CollectableHandIn(ICollectablesWorld world, Func<long> clock
             return;
         }
 
-        if (now - phaseStarted < StepMs)
+        if (now - PhaseStarted < StepMs)
         {
             return;
         }
@@ -134,7 +134,7 @@ public sealed class CollectableHandIn(ICollectablesWorld world, Func<long> clock
         if (row.Item == 0)
         {
             // The list fills a moment after a tab change.
-            if (now - phaseStarted > RowWaitMs)
+            if (now - PhaseStarted > RowWaitMs)
             {
                 Fail(HandInFailure.NoRow, null);
             }
@@ -155,25 +155,25 @@ public sealed class CollectableHandIn(ICollectablesWorld world, Func<long> clock
             return;
         }
 
-        if (lastAction == long.MinValue)
+        if (LastAction == long.MinValue)
         {
-            if (now - phaseStarted < StepMs)
+            if (now - PhaseStarted < StepMs)
             {
                 return;
             }
 
             validBeforeTrade = valid;
-            lastAction = now;
+            LastAction = now;
             world.TradeBest();
             return;
         }
 
         if (valid < validBeforeTrade)
         {
-            lastAction = long.MinValue;
-            phaseStarted = now;
+            LastAction = long.MinValue;
+            PhaseStarted = now;
         }
-        else if (now - lastAction > TradeTimeoutMs)
+        else if (now - LastAction > TradeTimeoutMs)
         {
             Fail(HandInFailure.Stuck, null);
         }
@@ -188,7 +188,7 @@ public sealed class CollectableHandIn(ICollectablesWorld world, Func<long> clock
             world.Close();
         }
 
-        phase = Phase.Done;
+        CurrentPhase = Phase.Done;
     }
 
     private void Finish() => Abort();
