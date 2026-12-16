@@ -112,14 +112,43 @@ public sealed partial class PluginUI
         WahToolsIpc.StopOurs,
         WahToolsIpc.ReleaseIfOurs);
 
-    private static StepAction TravelAction(uint territory, Func<bool> skip) => new(
-        Loc.Format(RelicsStrings.RunnerTravelTo, ZoneName(territory)),
-        () => MappingTheRealmIpc.TryTravelToTerritory(territory, out var error) ? null : error,
-        MappingTheRealmIpc.IsTravelling,
-        () => skip() || Svc.ClientState.TerritoryType == territory,
-        MappingTheRealmIpc.StopOurs,
-        null,
-        MappingTheRealmIpc.RouteError);
+    // A teleport is refused in combat (a mob pulled on the way out of a hunt), so the route starts again once the fight is over.
+    private static StepAction TravelAction(uint territory, Func<bool> skip)
+    {
+        var retryAfterCombat = false;
+        bool Arrived() => skip() || Svc.ClientState.TerritoryType == territory;
+        bool Busy()
+        {
+            if (MappingTheRealmIpc.IsTravelling())
+            {
+                return true;
+            }
+
+            if (Arrived())
+            {
+                return false;
+            }
+
+            if (Svc.Condition[ConditionFlag.InCombat])
+            {
+                retryAfterCombat = true;
+                return true;
+            }
+
+            var retry = retryAfterCombat;
+            retryAfterCombat = false;
+            return retry && MappingTheRealmIpc.TryTravelToTerritory(territory, out _);
+        }
+
+        return new(
+            Loc.Format(RelicsStrings.RunnerTravelTo, ZoneName(territory)),
+            () => MappingTheRealmIpc.TryTravelToTerritory(territory, out var error) ? null : error,
+            Busy,
+            Arrived,
+            MappingTheRealmIpc.StopOurs,
+            null,
+            MappingTheRealmIpc.RouteError);
+    }
 
     // Unsynced (Regular, unrestricted party) when well over the dungeon's level; otherwise Duty Support where it exists.
     // ContentFinderCondition.ContentType: trials and raids have no Duty Support, so they only run unsynced.

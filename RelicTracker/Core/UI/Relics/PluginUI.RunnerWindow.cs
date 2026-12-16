@@ -33,7 +33,7 @@ public sealed partial class PluginUI
 
         DrawStepRunnerResult();
         ImGui.Spacing();
-        DrawRunnerOpenRelic();
+        DrawRunnerRestart();
         if (ImGui.Button(RelicsStrings.RunnerDismiss + "##runner_dismiss"))
         {
             StopStepRunner();
@@ -122,11 +122,48 @@ public sealed partial class PluginUI
         ImGui.Spacing();
     }
 
-    private void DrawRunnerOpenRelic()
+    private (RelicLine Line, int Slot)? RunnerRelic()
     {
         var parts = stepRunner.Key?.Split('|');
-        if (parts is not { Length: >= 2 } || !int.TryParse(parts[^1], out var slot)
-            || catalog.Lines.FirstOrDefault(candidate => candidate.CollectType == parts[0]) is not { } line)
+        return parts is { Length: >= 2 } && int.TryParse(parts[^1], out var slot)
+            && catalog.Lines.FirstOrDefault(candidate => candidate.CollectType == parts[0]) is { } line
+                ? (line, slot)
+                : null;
+    }
+
+    // After a run stops, the same relic can be started again from here instead of from the main window.
+    private void DrawRunnerRestart()
+    {
+        if (RunnerRelic() is not var (line, slot) || slot >= line.JobList.Count)
+        {
+            return;
+        }
+
+        var job = line.JobList[slot];
+        var ownership = GetOwnership();
+        var tier = CurrentStepTier(line, slot, ownership);
+        if (tier < VisibleTierCount(line) && line.StepName(tier) is var stepName && StageRunnable(line, stepName, slot))
+        {
+            var (wrongJob, gearset) = JobFor(line, stepName, job);
+            using (ImRaii.Disabled(wrongJob && gearset < 0))
+            {
+                if (ImGui.Button(RelicsStrings.DoThisStep + "##runner_again"))
+                {
+                    chainLine = null;
+                    StartStage(line, stepName, slot, withTurnIn: true, $"{GameText.Name(stepName)} ({GameText.Job(job)})");
+                }
+            }
+
+            ImGui.SameLine();
+        }
+
+        DrawFinishRelicButton(line, job, slot, ownership, sameLine: false);
+        ImGui.SameLine();
+    }
+
+    private void DrawRunnerOpenRelic()
+    {
+        if (RunnerRelic() is not var (line, slot))
         {
             return;
         }
