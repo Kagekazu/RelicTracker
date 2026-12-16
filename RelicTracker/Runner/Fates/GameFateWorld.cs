@@ -2,15 +2,24 @@ using System.Numerics;
 using Dalamud.Game.ClientState.Conditions;
 
 using ECommons;
+using Dalamud.Game.ClientState.Objects.Enums;
+using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
+using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Fate;
 using RelicTracker.IPC;
+using FateState = Dalamud.Game.ClientState.Fates.FateState;
+using GameObject = FFXIVClientStructs.FFXIV.Client.Game.Object.GameObject;
 
 namespace RelicTracker.Runner.Fates;
 
 public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
 {
     private const uint DismountGeneralAction = 23;
+    private const float TalkReach = 3f;
+    private const long AnswerWithinMs = 10_000;
+
+    private long talkedAt = long.MinValue;
 
     public uint Territory => Svc.ClientState.TerritoryType;
 
@@ -28,9 +37,9 @@ public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
 
     public IReadOnlyList<FateInfo> Fates =>
     [
-        .. Svc.Fates.Where(fate => fate.State == Dalamud.Game.ClientState.Fates.FateState.Running).Select(fate => new FateInfo(
+        .. Svc.Fates.Where(fate => fate.State is FateState.Running or FateState.Preparing).Select(fate => new FateInfo(
             fate.FateId, fate.Position, fate.Radius, fate.Level, fate.TimeRemaining, fate.Progress,
-            Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Fate>().GetRowOrDefault(fate.FateId)?.Rule == escortRule)),
+            Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Fate>().GetRowOrDefault(fate.FateId)?.Rule == escortRule, fate.State == FateState.Preparing)),
     ];
 
     public ushort CurrentFate
@@ -56,6 +65,52 @@ public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
     public bool Mounted => Svc.Condition[ConditionFlag.Mounted];
 
     public void Dismount() => ActionManager.Instance()->UseAction(ActionType.GeneralAction, DismountGeneralAction);
+
+    // A FATE waiting for its NPC: walk up, talk, and confirm the yes/no that follows the talk.
+    public string? StartFate(ushort fate)
+    {
+        if (Svc.Objects.LocalPlayer is not { } player
+            || Svc.Objects.FirstOrDefault(obj => obj.ObjectKind == ObjectKind.EventNpc && obj.IsTargetable && ((GameObject*)obj.Address)->FateId == fate) is not { } npc)
+        {
+            return null;
+        }
+
+        if (GenericHelpers.TryGetAddonMaster<AddonMaster.SelectYesno>("SelectYesno", out var question) && question.IsAddonReady)
+        {
+            if (Environment.TickCount64 - talkedAt <= AnswerWithinMs)
+            {
+                Svc.Log.Information($"[Reliquary] Starting FATE {fate} at {npc.Name}: \"{question.Text}\"");
+                question.Yes();
+            }
+
+            return null;
+        }
+
+        if (MappingTheRealmIpc.IsTravelling())
+        {
+            return null;
+        }
+
+        if (Vector3.Distance(npc.Position, player.Position) - npc.HitboxRadius - player.HitboxRadius > TalkReach)
+        {
+            return MappingTheRealmIpc.TryTravelToArea(Territory, npc.Position, TalkReach - 1, out var error) ? null : error;
+        }
+
+        if (Mounted)
+        {
+            Dismount();
+            return null;
+        }
+
+        if (!GenericHelpers.IsOccupied())
+        {
+            Svc.Targets.Target = npc;
+            TargetSystem.Instance()->InteractWithObject((GameObject*)npc.Address, false);
+            talkedAt = Environment.TickCount64;
+        }
+
+        return null;
+    }
 
     public string? StartFighting() => BossModIpc.TryActivateFatePreset(out var error) ? null : error;
 

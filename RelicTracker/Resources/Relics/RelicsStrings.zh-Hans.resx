@@ -345,7 +345,7 @@
     <value>进度</value>
   </data>
   <data name="ZodiacBookProgress" xml:space="preserve">
-    <value>已完成 {0} 本书。当前书：击杀 {1}/{2}，迷宫 {3}/4，危命任务 {4}/3，理符任务 {5}/3。</value>
+    <value>已完成 {0} 本书。当前书：击杀 {1}/{2}，迷宫 {3}/3，危命任务 {4}/3，理符任务 {5}/3。</value>
   </data>
   <data name="ZodiacBooksDone" xml:space="preserve">
     <value>已完成 {0} 本书。目前没有进行中的书。</value>
@@ -719,5 +719,17 @@
   </data>
   <data name="LeveNotCounted" xml:space="preserve">
     <value>“{0}”已完成并交付，但书没有记录。</value>
+  </data>
+  <data name="BookDungeons" xml:space="preserve">
+    <value>迷宫</value>
+  </data>
+  <data name="BookFates" xml:space="preserve">
+    <value>危命任务</value>
+  </data>
+  <data name="BookKills" xml:space="preserve">
+    <value>讨伐</value>
+  </data>
+  <data name="BookLeves" xml:space="preserve">
+    <value>理符</value>
   </data>
 </root>

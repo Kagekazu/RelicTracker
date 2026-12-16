@@ -1,6 +1,7 @@
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
+using RelicTracker.Runner;
 
 namespace RelicTracker;
 
@@ -243,41 +244,53 @@ public sealed partial class PluginUI
 
     private static void DrawBookObjectives(ZodiacBook book, ZodiacProgress.Book progress)
     {
-        using var node = ImRaii.TreeNode(RelicsStrings.ZodiacBookObjectives + "##book_objectives");
+        var label = $"{RelicsStrings.ZodiacBookObjectives}: {SheetText<Lumina.Excel.Sheets.EventItem>(book.EventItem, row => row.Name)}";
+        using var node = ImRaii.TreeNode(label + "##book_objectives", ImGuiTreeNodeFlags.DefaultOpen);
         if (!node)
         {
             return;
         }
 
-        for (var index = 0; index < book.Kills.Count; index++)
+        foreach (var (header, items) in BookObjectives(book, progress))
         {
-            var kill = book.Kills[index];
-            DrawObjective(progress.KillsBySlot[index] >= kill.Count,
-                $"{SheetText<Lumina.Excel.Sheets.BNpcName>(kill.BNpcName, row => row.Singular)} {progress.KillsBySlot[index]}/{kill.Count} ({ZoneName(kill.Territories[0])})");
+            ImGui.TextColored(HeaderColor, $"{HeadingMark} {header}");
+            using var indent = ImRaii.PushIndent();
+            foreach (var (mark, text) in items)
+            {
+                ImGui.TextColored(MarkColor(mark), $"{mark} {text}");
+            }
         }
+    }
 
-        for (var index = 0; index < book.Dungeons.Count; index++)
-        {
-            DrawObjective(progress.DungeonDone(index), SheetText<Lumina.Excel.Sheets.ContentFinderCondition>(book.Dungeons[index].Content, row => row.Name));
-        }
+    private const char Done = '✓';
+    private const char Started = '●';
+    private const char NotStarted = '·';
+    // The game font has no ▸; » is plain Latin-1.
+    private const char HeadingMark = '»';
 
-        for (var index = 0; index < book.Fates.Count; index++)
-        {
-            DrawObjective(progress.FateDone(index),
-                $"{SheetText<Lumina.Excel.Sheets.Fate>(book.Fates[index].Fate, row => row.Name)} ({ZoneName(book.Fates[index].Territory)})");
-        }
+    private static System.Numerics.Vector4 MarkColor(char mark) => mark switch { Done => GoodColor, Started => RelicTheme.Ivory, _ => MutedColor };
 
-        for (var index = 0; index < book.Leves.Count; index++)
-        {
-            DrawObjective(progress.LeveDone(index), SheetText<Lumina.Excel.Sheets.Leve>(book.Leves[index].Leve, row => row.Name));
-        }
+    // Started = some kills counted, or the leve already in the journal.
+    private static List<(string Header, List<(char Mark, string Text)> Items)> BookObjectives(ZodiacBook book, ZodiacProgress.Book progress)
+    {
+        static char Mark(bool done, bool started) => done ? Done : started ? Started : NotStarted;
+        static (string, List<(char, string)>) Group(string name, List<(char Mark, string Text)> items) =>
+            ($"{name} {items.Count(item => item.Mark == Done)}/{items.Count}", items);
+
+        List<(char, string)> dungeons = [.. book.Dungeons.Select((dungeon, index) =>
+            (Mark(progress.DungeonDone(index), false), SheetText<Lumina.Excel.Sheets.ContentFinderCondition>(dungeon.Content, row => row.Name)))];
+        List<(char, string)> fates = [.. book.Fates.Select((fate, index) =>
+            (Mark(progress.FateDone(index), false), $"{SheetText<Lumina.Excel.Sheets.Fate>(fate.Fate, row => row.Name)} ({ZoneName(fate.Territory)})"))];
+        List<(char, string)> kills = [.. book.Kills.Select((kill, index) =>
+            (Mark(progress.KillsBySlot[index] >= kill.Count, progress.KillsBySlot[index] > 0),
+                $"{SheetText<Lumina.Excel.Sheets.BNpcName>(kill.BNpcName, row => row.Singular)} {Math.Min(progress.KillsBySlot[index], kill.Count)}/{kill.Count} ({ZoneName(kill.Territories[0])})"))];
+        List<(char, string)> leves = [.. book.Leves.Select((leve, index) =>
+            (Mark(progress.LeveDone(index), GameLeveBoard.Held(leve.Leve)), $"{SheetText<Lumina.Excel.Sheets.Leve>(leve.Leve, row => row.Name)} ({ZoneName(leve.Territory)})"))];
+        return [Group(RelicsStrings.BookDungeons, dungeons), Group(RelicsStrings.BookFates, fates), Group(RelicsStrings.BookKills, kills), Group(RelicsStrings.BookLeves, leves)];
     }
 
     private static string SheetText<T>(uint row, Func<T, Lumina.Text.ReadOnly.ReadOnlySeString> text) where T : struct, Lumina.Excel.IExcelRow<T> =>
         Svc.Data.GetExcelSheet<T>().GetRowOrDefault(row) is { } value ? text(value).ExtractText() : row.ToString();
-
-    private static void DrawObjective(bool done, string text) =>
-        ImGui.TextColored(done ? GoodColor : MutedColor, $"{(done ? "✓" : "·")} {text}");
 
     private static string ZoneName(uint territory) =>
         SheetText<Lumina.Excel.Sheets.TerritoryType>(territory, row => row.PlaceName.Value.Name);

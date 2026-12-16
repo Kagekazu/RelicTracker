@@ -1400,5 +1400,29 @@ namespace RelicTracker.Resources.Relics {
                 return ResourceManager.GetString("LeveNotCounted", resourceCulture);
             }
         }
+
+        internal static string BookDungeons {
+            get {
+                return ResourceManager.GetString("BookDungeons", resourceCulture);
+            }
+        }
+
+        internal static string BookFates {
+            get {
+                return ResourceManager.GetString("BookFates", resourceCulture);
+            }
+        }
+
+        internal static string BookKills {
+            get {
+                return ResourceManager.GetString("BookKills", resourceCulture);
+            }
+        }
+
+        internal static string BookLeves {
+            get {
+                return ResourceManager.GetString("BookLeves", resourceCulture);
+            }
+        }
     }
 }

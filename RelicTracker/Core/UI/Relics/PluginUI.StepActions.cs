@@ -112,6 +112,8 @@ public sealed partial class PluginUI
         WahToolsIpc.StopOurs,
         WahToolsIpc.ReleaseIfOurs);
 
+    private static void FateLog(string message) => Svc.Log.Information($"[Reliquary] {message}");
+
     // A teleport is refused in combat (a mob pulled on the way out of a hunt), so the route starts again once the fight is over.
     private static StepAction TravelAction(uint territory, Func<bool> skip)
     {
@@ -251,7 +253,7 @@ public sealed partial class PluginUI
 
     private StepAction FarmAction(string what, IReadOnlyList<(string Name, uint Zone)> drops, Func<IReadOnlyList<uint>> zonesLeft) => RunAction(
         Loc.Format(RelicsStrings.RunnerFarmFates, what),
-        () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, zonesLeft),
+        () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, zonesLeft, log: FateLog),
         () => zonesLeft().Count == 0,
         FarmFailureText,
         farm => FateFarm.Overview(drops, farm.ZonesLeft, farm.CurrentZone, ZoneName(farm.CurrentZone)));

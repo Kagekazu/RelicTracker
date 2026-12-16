@@ -28,7 +28,34 @@ public sealed partial class PluginUI
             RelicsStrings.RunnerZodiacBooks,
             () => new ProgressLoop(() => Environment.TickCount64, Complete, () => BookProgress(atma), () => PlanBookRound(atma, job)),
             Complete,
-            LoopOutcome);
+            LoopOutcome,
+            loop => BookStatus(atma, loop));
+    }
+
+    private string? BookStatus(uint atma, ProgressLoop loop)
+    {
+        if (ZodiacProgress.CurrentBook() is not { } book || !catalog.Books.TryGetValue(book.NoteId, out var objectives))
+        {
+            return null;
+        }
+
+        List<string> lines =
+        [
+            $"{SheetText<Lumina.Excel.Sheets.EventItem>(objectives.EventItem, row => row.Name)}: "
+            + Loc.Format(RelicsStrings.ZodiacBookProgress, ZodiacProgress.BooksDone(atma), book.Kills, book.KillsNeeded, book.Dungeons, book.Fates, book.Leves),
+            .. BookObjectives(objectives, book).SelectMany(group => group.Items.Select(item => $"    {item.Mark} {item.Text}").Prepend($"{HeadingMark} {group.Header}")),
+        ];
+        if (loop.CurrentLabel is { } now)
+        {
+            lines.Add($"→ {now}");
+        }
+
+        if (loop.CurrentStatus is { } detail)
+        {
+            lines.Add(detail);
+        }
+
+        return string.Join("\n", lines);
     }
 
     // A hunt that can't fight, or drops the Atma weapon, would only show after the book's dungeons.
@@ -275,15 +302,29 @@ public sealed partial class PluginUI
             run => TalkFailureText(run, string.Empty));
     }
 
+    private const int FillerLevels = 3;
+
     private StepAction BookFatesAction(List<BookFate> fates, Func<bool> done)
     {
-        List<uint> zones = [.. fates.Select(fate => fate.Territory).Distinct()];
+        // Book FATEs that come out of a chain only spawn once other FATEs nearby are done; those are found by level.
+        var levels = fates.ToDictionary(fate => fate.Fate, fate => (int)(Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Fate>().GetRowOrDefault(fate.Fate)?.ClassJobLevel ?? 0));
+        bool Filler(FateInfo fate) => ZonesLeft().Contains(Svc.ClientState.TerritoryType)
+            && fates.Any(wanted => wanted.Territory == Svc.ClientState.TerritoryType && Math.Abs(levels[wanted.Fate] - fate.Level) <= FillerLevels);
+
+        // A FATE done meanwhile takes its zone out of the rotation.
+        List<uint> ZonesLeft() => ZodiacProgress.CurrentBook() is { } now && catalog.Books.TryGetValue(now.NoteId, out var book)
+            ? [.. book.Fates.Where((fate, index) => !now.FateDone(index) && fates.Contains(fate)).Select(fate => fate.Territory).Distinct()]
+            : [];
         ushort[] only = [.. fates.Select(fate => (ushort)fate.Fate)];
         return RunAction(
             RelicsStrings.RunnerBookFates,
-            () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, () => zones, done, only),
+            () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, ZonesLeft, done, only, Filler, FateLog),
             done,
-            FarmFailureText);
+            FarmFailureText,
+            farm => farm.CurrentFate != 0
+                ? $"● {SheetText<Lumina.Excel.Sheets.Fate>(farm.CurrentFate, row => row.Name)} ({ZoneName(farm.CurrentZone)})"
+                : $"· {ZoneName(farm.CurrentZone)}: {string.Join(", ", fates.Where(fate => fate.Territory == farm.CurrentZone).Select(fate => SheetText<Lumina.Excel.Sheets.Fate>(fate.Fate, row => row.Name)))}"
+                  + (farm.MsUntilNextZone is { } wait ? $" ({TimeSpan.FromMilliseconds(wait):m\\:ss})" : string.Empty));
     }
 
     private uint PoeticsHeld() => TomestonesHeld(PoeticsTomestone);

@@ -11,6 +11,8 @@ public sealed class ProgressLoop(Func<long> clockMs, Func<bool> complete, Func<i
 
     public string? CurrentLabel => runner.CurrentLabel;
 
+    public string? CurrentStatus => runner.CurrentStatus;
+
     public string? Error { get; private set; }
 
     public IReadOnlyList<string> Manual => runner.Manual;

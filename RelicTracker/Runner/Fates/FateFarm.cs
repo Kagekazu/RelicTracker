@@ -2,7 +2,7 @@ using System.Numerics;
 
 namespace RelicTracker.Runner.Fates;
 
-public readonly record struct FateInfo(ushort Id, Vector3 Position, float Radius, int Level, long SecondsLeft, int Progress, bool Escort);
+public readonly record struct FateInfo(ushort Id, Vector3 Position, float Radius, int Level, long SecondsLeft, int Progress, bool Escort, bool Waiting = false);
 
 public interface IFateWorld
 {
@@ -22,6 +22,7 @@ public interface IFateWorld
     bool Mounted { get; }
     void Dismount();
     string? StartFighting();
+    string? StartFate(ushort fate);
     void KeepFighting();
     void StopFighting();
 }
@@ -30,7 +31,9 @@ public enum FarmFailure { None, Died, Duty, Travel, Fighting }
 
 // Farms FATEs in the zones that still have something to drop; Reliquary's Boss Mod preset fights.
 // `only`, when given, limits the farm to those FATEs (Trials of the Braves books name exact FATEs).
-public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnlyList<uint>> zones, Func<bool>? done = null, IReadOnlyCollection<ushort>? only = null) : IRun
+// `filler` FATEs are done while none of those is up: chains and spawns in the zone move on meanwhile.
+public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnlyList<uint>> zones, Func<bool>? done = null, IReadOnlyCollection<ushort>? only = null,
+    Func<FateInfo, bool>? filler = null, Action<string>? log = null) : IRun
 {
     public const int MinSecondsLeft = 120;
     public const int MaxProgress = 70;
@@ -47,8 +50,10 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     public const int BookFatesPerZone = 4;
     private const int TravelAttempts = 3;
     private const float Middle = 5f;
+    private const long StartTimeoutMs = 60_000;
+    private const long StartStepMs = 1_000;
 
-    private enum Phase { Zone, Pick, ToFate, Fight, Done }
+    private enum Phase { Zone, Pick, StartFate, ToFate, Fight, Done }
 
     private Phase phase = Phase.Zone;
     private IReadOnlyList<uint> order = [];
@@ -70,6 +75,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private bool isDone;
     private long lastFightCheck;
     private long lastDismount;
+    private long lastStartStep;
 
     public bool Finished => phase == Phase.Done;
 
@@ -78,6 +84,11 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     public string? Detail { get; private set; }
 
     public uint CurrentZone { get; private set; }
+
+    public ushort CurrentFate => phase is Phase.StartFate or Phase.ToFate or Phase.Fight ? target : (ushort)0;
+
+    public long? MsUntilNextZone => phase != Phase.Pick || quietSince < 0 || ZonesLeft.Count <= 1 ? null
+        : Math.Max(0, (only is null ? ZoneQuietMs : BookQuietMs) - (clockMs() - quietSince));
 
     public IReadOnlyList<uint> ZonesLeft { get; private set; } = [];
 
@@ -104,7 +115,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     }
 
     public static FateInfo? Pick(IReadOnlyList<FateInfo> fates, Vector3 from, int playerLevel, IReadOnlyCollection<ushort>? only = null) =>
-        fates.Where(fate => !fate.Escort && (only is null || only.Contains(fate.Id)) && fate.Level <= playerLevel && fate is { SecondsLeft: >= MinSecondsLeft, Progress: < MaxProgress })
+        fates.Where(fate => !fate.Waiting && (!fate.Escort || only?.Contains(fate.Id) == true) && (only is null || only.Contains(fate.Id)) && fate.Level <= playerLevel && fate is { SecondsLeft: >= MinSecondsLeft, Progress: < MaxProgress })
             .OrderBy(fate => Vector3.Distance(from, fate.Position))
             .Cast<FateInfo?>()
             .FirstOrDefault();
@@ -198,16 +209,37 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
                 break;
             case Phase.Pick:
-                if (world.CurrentFate != 0 && !skipped.Contains(world.CurrentFate) && (only is null || only.Contains(world.CurrentFate)) && world.Fates.Any(active => active.Id == world.CurrentFate && !active.Escort))
+                if (world.CurrentFate != 0 && !skipped.Contains(world.CurrentFate) && world.Fates.Any(active => active.Id == world.CurrentFate && Wanted(active))
+                    && !(IsFiller(world.CurrentFate) && NextFate() is not null))
                 {
                     target = world.CurrentFate;
                     Next(Phase.ToFate, now);
                     break;
                 }
 
-                if (NextFate() is { } fate)
+                // Fillers keep the quiet clock running, so the zone still changes on time.
+                if (NextFate() is null && ((WaitingFate() is { } next && IsFiller(next.Id)) || NextFiller() is not null))
                 {
-                    quietSince = -1;
+                    quietSince = quietSince < 0 ? now : quietSince;
+                    if (ZonesLeft.Count > 1 && now - quietSince > BookQuietMs)
+                    {
+                        NextZone(now);
+                        break;
+                    }
+                }
+
+                if (NextFate() is null && WaitingFate() is { } waiting)
+                {
+                    quietSince = IsFiller(waiting.Id) ? quietSince : -1;
+                    target = waiting.Id;
+                    lastStartStep = long.MinValue;
+                    Next(Phase.StartFate, now);
+                    break;
+                }
+
+                if ((NextFate() ?? NextFiller()) is { } fate)
+                {
+                    quietSince = IsFiller(fate.Id) ? quietSince : -1;
                     target = fate.Id;
                     var inside = fate.Radius / 2;
                     if (world.TravelToFate(CurrentZone, fate.Position, fate.Id == middleBlocked ? inside : Math.Min(Middle, inside)) is { } error)
@@ -224,6 +256,31 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                 if (ZonesLeft.Count > 1 && now - quietSince > (only is null ? ZoneQuietMs : BookQuietMs))
                 {
                     NextZone(now);
+                }
+
+                break;
+            case Phase.StartFate:
+                if (world.Fates.FirstOrDefault(active => active.Id == target) is not { Id: not 0 } started)
+                {
+                    Next(Phase.Pick, now);
+                }
+                else if (!started.Waiting)
+                {
+                    Next(Phase.Pick, now);
+                }
+                else if (now - phaseStarted > StartTimeoutMs)
+                {
+                    skipped.Add(target);
+                    Next(Phase.Pick, now);
+                }
+                else if (lastStartStep == long.MinValue || now - lastStartStep >= StartStepMs)
+                {
+                    lastStartStep = now;
+                    if (world.StartFate(target) is not null)
+                    {
+                        skipped.Add(target);
+                        Next(Phase.Pick, now);
+                    }
                 }
 
                 break;
@@ -272,6 +329,11 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
                     Next(Phase.Pick, now);
                 }
+                else if (IsFiller(target) && NextFate() is not null)
+                {
+                    StopFight();
+                    Next(Phase.Pick, now);
+                }
                 else if (!IsStuck(now) || !LeaveFate(now))
                 {
                     KeepFighting(now);
@@ -298,6 +360,22 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
     private FateInfo? NextFate() => Pick([.. world.Fates.Where(fate => !skipped.Contains(fate.Id))], world.PlayerPosition, world.PlayerLevel, only);
 
+    private FateInfo? NextFiller() => filler is null ? null
+        : Pick([.. world.Fates.Where(fate => !skipped.Contains(fate.Id) && (only is null || !only.Contains(fate.Id)) && filler(fate))], world.PlayerPosition, world.PlayerLevel);
+
+    // A FATE that waits for someone to talk to its NPC; book FATEs first, then fillers.
+    private FateInfo? WaitingFate() =>
+        world.Fates.Where(fate => fate.Waiting && !skipped.Contains(fate.Id) && fate.Level <= world.PlayerLevel && Wanted(fate))
+            .OrderBy(fate => IsFiller(fate.Id))
+            .ThenBy(fate => Vector3.Distance(world.PlayerPosition, fate.Position))
+            .Cast<FateInfo?>()
+            .FirstOrDefault();
+
+    private bool IsFiller(ushort fate) => only is not null && !only.Contains(fate);
+
+    private bool Wanted(FateInfo fate) =>
+        only is null ? !fate.Escort : only.Contains(fate.Id) || (!fate.Escort && filler?.Invoke(fate) == true);
+
     private bool IsStuck(long now)
     {
         var current = world.Fates.First(fate => fate.Id == target).Progress;
@@ -306,7 +384,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
             (progress, progressedAt) = (current, now);
         }
 
-        return only is null && (now - progressedAt > StalledMs || (now - foughtSince > LongFateMs && current < MaxProgress));
+        return (only is null || IsFiller(target)) && (now - progressedAt > StalledMs || (now - foughtSince > LongFateMs && current < MaxProgress));
     }
 
     private bool LeaveFate(long now)
@@ -396,6 +474,11 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
     private void Next(Phase next, long now)
     {
+        if (next != phase)
+        {
+            log?.Invoke($"FATE farm: {phase} -> {next}, FATE {target}, zone {CurrentZone}, current {world.CurrentFate}, in combat {world.InCombat}");
+        }
+
         phase = next;
         phaseStarted = now;
     }

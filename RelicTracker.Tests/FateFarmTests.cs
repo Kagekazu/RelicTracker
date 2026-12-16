@@ -9,8 +9,8 @@ public class FateFarmTests
     private bool dropped;
     private long now;
 
-    private static FateInfo Fate(ushort id, float x, int level = 40, long left = 600, int progress = 0, bool escort = false) =>
-        new(id, new(x, 0, 0), 20, level, left, progress, escort);
+    private static FateInfo Fate(ushort id, float x, int level = 40, long left = 600, int progress = 0, bool escort = false, bool waiting = false) =>
+        new(id, new(x, 0, 0), 20, level, left, progress, escort, waiting);
 
     private sealed class FakeWorld : IFateWorld
     {
@@ -53,6 +53,13 @@ public class FateFarmTests
         public int Keeps;
         public void KeepFighting() => Keeps++;
         public void StopFighting() => Stops++;
+        public List<ushort> FateStarts = [];
+
+        public string? StartFate(ushort fate)
+        {
+            FateStarts.Add(fate);
+            return null;
+        }
     }
 
     private void Run(FateFarm farm, long ms)
@@ -79,6 +86,53 @@ public class FateFarmTests
         Assert.Equal((ushort)6, FateFarm.Pick(fates, Vector3.Zero, 50)?.Id);
         Assert.Null(FateFarm.Pick([Fate(1, 10, escort: true)], Vector3.Zero, 50));
         Assert.Equal((ushort)5, FateFarm.Pick(fates, Vector3.Zero, 50, [5])?.Id);
+        Assert.Equal((ushort)1, FateFarm.Pick(fates, Vector3.Zero, 50, [1])?.Id);
+    }
+
+    [Fact]
+    public void AFillerIsDoneWhileWaitingAndGivesWayToABookFate()
+    {
+        var world = new FakeWorld { Territory = 134, FateList = [Fate(9, 50)] };
+        var farm = new FateFarm(world, () => now, () => [134], () => false, [7], fate => fate.Id == 9);
+        farm.Start();
+        Run(farm, 500);
+        Assert.Equal([new Vector3(50, 0, 0)], world.FateTrips);
+
+        (world.CurrentFate, world.Travelling) = (9, false);
+        Run(farm, 500);
+        Assert.Equal(1, world.Starts);
+
+        world.FateList = [Fate(9, 50), Fate(7, 100)];
+        Run(farm, 1_000);
+        Assert.Equal(1, world.Stops);
+        Assert.Equal(new Vector3(100, 0, 0), world.FateTrips[^1]);
+    }
+
+    [Fact]
+    public void AFateWaitingForItsNpcIsStartedThenJoined()
+    {
+        var world = new FakeWorld { Territory = 134, FateList = [Fate(7, 100, waiting: true)] };
+        var farm = new FateFarm(world, () => now, () => [134], () => false, [7]);
+        farm.Start();
+        Run(farm, 3_000);
+        Assert.True(world.FateStarts.Count >= 2);
+        Assert.Empty(world.FateTrips);
+
+        world.FateList = [Fate(7, 100)];
+        Run(farm, 1_000);
+        Assert.Equal([new Vector3(100, 0, 0)], world.FateTrips);
+    }
+
+    [Fact]
+    public void AFateThatNeverStartsIsSkipped()
+    {
+        var world = new FakeWorld { Territory = 134, FateList = [Fate(7, 100, waiting: true)] };
+        var farm = new FateFarm(world, () => now, () => [134], () => false, [7]);
+        farm.Start();
+        Run(farm, 70_000);
+        var tries = world.FateStarts.Count;
+        Run(farm, 10_000);
+        Assert.Equal(tries, world.FateStarts.Count);
     }
 
     [Fact]
@@ -208,6 +262,7 @@ public class FateFarmTests
         public bool Mounted => false;
         public void Dismount() { }
         public string? StartFighting() => null;
+        public string? StartFate(ushort fate) => null;
         public void KeepFighting() { }
         public void StopFighting() { }
     }

@@ -348,7 +348,7 @@
     <value>진행도</value>
   </data>
   <data name="ZodiacBookProgress" xml:space="preserve">
-    <value>완료한 책: {0}. 현재 책: 처치 {1}/{2}, 던전 {3}/4, 돌발 임무 {4}/3, 길드 의뢰 {5}/3.</value>
+    <value>완료한 책: {0}. 현재 책: 처치 {1}/{2}, 던전 {3}/3, 돌발 임무 {4}/3, 길드 의뢰 {5}/3.</value>
   </data>
   <data name="ZodiacBooksDone" xml:space="preserve">
     <value>완료한 책: {0}. 진행 중인 책이 없습니다.</value>
@@ -722,5 +722,17 @@
   </data>
   <data name="LeveNotCounted" xml:space="preserve">
     <value>'{0}' 의뢰를 완료하고 보고했지만 책에 기록되지 않았습니다.</value>
+  </data>
+  <data name="BookDungeons" xml:space="preserve">
+    <value>던전</value>
+  </data>
+  <data name="BookFates" xml:space="preserve">
+    <value>돌발 임무</value>
+  </data>
+  <data name="BookKills" xml:space="preserve">
+    <value>토벌</value>
+  </data>
+  <data name="BookLeves" xml:space="preserve">
+    <value>의뢰</value>
   </data>
 </root>

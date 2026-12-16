@@ -114,7 +114,10 @@ public sealed partial class PluginUI
             DrawWrapped(index < stepRunner.Done || running || failed ? RelicTheme.Ivory : MutedColor, labels[index]);
             if (running && stepRunner.CurrentStatus is { } status)
             {
-                DrawWrapped(MutedColor, status);
+                foreach (var line in status.Split('\n'))
+                {
+                    DrawWrapped(line.TrimStart() is var text && text.Length > 0 ? text[0] switch { HeadingMark or '→' => HeaderColor, var first => MarkColor(first) } : MutedColor, line);
+                }
             }
         }
 

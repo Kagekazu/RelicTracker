@@ -348,7 +348,7 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
     <value>Progression</value>
   </data>
   <data name="ZodiacBookProgress" xml:space="preserve">
-    <value>Livres terminés : {0}. Livre en cours : {1}/{2} ennemis vaincus, {3}/4 donjons, {4}/3 ALEA, {5}/3 mandats.</value>
+    <value>Livres terminés : {0}. Livre en cours : {1}/{2} ennemis vaincus, {3}/3 donjons, {4}/3 ALEA, {5}/3 mandats.</value>
   </data>
   <data name="ZodiacBooksDone" xml:space="preserve">
     <value>Livres terminés : {0}. Aucun livre en cours.</value>
@@ -722,5 +722,17 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   </data>
   <data name="LeveNotCounted" xml:space="preserve">
     <value>« {0} » est terminé et rendu, mais le livre ne l'a pas compté.</value>
+  </data>
+  <data name="BookDungeons" xml:space="preserve">
+    <value>Donjons</value>
+  </data>
+  <data name="BookFates" xml:space="preserve">
+    <value>ALÉA</value>
+  </data>
+  <data name="BookKills" xml:space="preserve">
+    <value>Monstres</value>
+  </data>
+  <data name="BookLeves" xml:space="preserve">
+    <value>Mandats</value>
   </data>
 </root>

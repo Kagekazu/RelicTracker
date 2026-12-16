@@ -345,7 +345,7 @@
     <value>Fortschritt</value>
   </data>
   <data name="ZodiacBookProgress" xml:space="preserve">
-    <value>Abgeschlossene Tafeln: {0}. Aktuelle Tafel: {1}/{2} besiegte Gegner, {3}/4 Dungeons, {4}/3 FATEs, {5}/3 Freibriefe.</value>
+    <value>Abgeschlossene Tafeln: {0}. Aktuelle Tafel: {1}/{2} besiegte Gegner, {3}/3 Dungeons, {4}/3 FATEs, {5}/3 Freibriefe.</value>
   </data>
   <data name="ZodiacBooksDone" xml:space="preserve">
     <value>Abgeschlossene Tafeln: {0}. Keine Tafel in Arbeit.</value>
@@ -719,5 +719,17 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   </data>
   <data name="LeveNotCounted" xml:space="preserve">
     <value>„{0}“ ist erledigt und abgegeben, aber das Buch hat ihn nicht gezählt.</value>
+  </data>
+  <data name="BookDungeons" xml:space="preserve">
+    <value>Dungeons</value>
+  </data>
+  <data name="BookFates" xml:space="preserve">
+    <value>FATEs</value>
+  </data>
+  <data name="BookKills" xml:space="preserve">
+    <value>Gegner</value>
+  </data>
+  <data name="BookLeves" xml:space="preserve">
+    <value>Freibriefe</value>
   </data>
 </root>
