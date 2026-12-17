@@ -13,6 +13,7 @@ public sealed partial class PluginUI
     private const uint LeveMenuNothing = 8;
     private const uint LeveMenuReward = 13;
     private const uint HomePointWarning = 608;
+    private static readonly uint[] SealCapWarnings = [4605, 4607]; // seals, seals and tomestones
     private const int LeveRotations = 3;
 
     private StepAction? LeveAction(uint leveId, Func<bool> counted, List<string> manual)
@@ -144,7 +145,7 @@ public sealed partial class PluginUI
         }
 
         public IRun Collect(uint leve) =>
-            Talk(leve, () => !Held(leve), entry => MenuIs(Held(leve) ? LeveMenuReward : LeveMenuNothing, entry), CompleteReward)!;
+            Talk(leve, () => !Held(leve), entry => MenuIs(Held(leve) ? LeveMenuReward : LeveMenuNothing, entry), CompleteReward, IsSealCapWarning)!;
 
         private static string? CompleteReward()
         {
@@ -188,10 +189,14 @@ public sealed partial class PluginUI
             Svc.Data.GetExcelSheet<ECommons.ExcelServices.Sheets.QuestDialogueText>(name: "leve/GuildLeveAssignment").GetRowOrDefault(row) is { } text
             && TextMatches(text.Value, entry);
 
-        private static TalkTrade? Talk(uint leve, Func<bool> leaving, Func<string, bool> isMenuEntry, Func<string?>? window = null) =>
+        // The hand-in asks before reward seals or tomestones over the cap are lost; the leve still has to be handed in.
+        private static bool IsSealCapWarning(string question) =>
+            SealCapWarnings.Any(row => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Addon>().GetRowOrDefault(row)?.Text is { } text && TextMatches(text, question));
+
+        private static TalkTrade? Talk(uint leve, Func<bool> leaving, Func<string, bool> isMenuEntry, Func<string?>? window = null, Func<string, bool>? question = null) =>
             Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.LevelLevemete.ValueNullable is { } levemete
                 ? new TalkTrade(new GameTradeWorld(levemete.Object.RowId, levemete.Territory.RowId, skipTalk: true), () => Environment.TickCount64,
-                    isMenuEntry, string.Empty, null, () => leaving() && GameLeveBoard.Closed, window: window)
+                    isMenuEntry, string.Empty, question, () => leaving() && GameLeveBoard.Closed, window: window)
                 : null;
     }
 }

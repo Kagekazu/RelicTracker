@@ -15,6 +15,8 @@ public sealed partial class PluginUI
     private const string JeffroyScript = "custom/009/CtsMkdEntrance_00929";
     private const int UnsyncedLevelMargin = 20;
     private const int DungeonContentType = 2;
+    private const int TravelRetries = 2;
+    private const long TravelRetryMs = 3_000;
     private const int TrialContentType = 4;
     private const int RaidContentType = 5;
 
@@ -114,15 +116,17 @@ public sealed partial class PluginUI
 
     private static void FateLog(string message) => Svc.Log.Information($"[Reliquary] {message}");
 
-    // A teleport is refused in combat (a mob pulled on the way out of a hunt), so the route starts again once the fight is over.
+    // A teleport the game refuses (combat, mounting, a FATE just ending) is tried again after the fight or a few seconds later.
     private static StepAction TravelAction(uint territory, Func<bool> skip)
     {
-        var retryAfterCombat = false;
+        var retries = 0;
+        long retryAt = 0;
         bool Arrived() => skip() || Svc.ClientState.TerritoryType == territory;
         bool Busy()
         {
             if (MappingTheRealmIpc.IsTravelling())
             {
+                retryAt = 0;
                 return true;
             }
 
@@ -133,13 +137,28 @@ public sealed partial class PluginUI
 
             if (Svc.Condition[ConditionFlag.InCombat])
             {
-                retryAfterCombat = true;
+                retryAt = 0;
                 return true;
             }
 
-            var retry = retryAfterCombat;
-            retryAfterCombat = false;
-            return retry && MappingTheRealmIpc.TryTravelToTerritory(territory, out _);
+            if (retries >= TravelRetries)
+            {
+                return false;
+            }
+
+            var now = Environment.TickCount64;
+            if (retryAt == 0)
+            {
+                retryAt = now + TravelRetryMs;
+            }
+            else if (now >= retryAt)
+            {
+                retries++;
+                retryAt = 0;
+                MappingTheRealmIpc.TryTravelToTerritory(territory, out _);
+            }
+
+            return true;
         }
 
         return new(
