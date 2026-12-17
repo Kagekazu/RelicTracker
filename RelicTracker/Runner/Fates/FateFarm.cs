@@ -33,7 +33,7 @@ public enum FarmFailure { None, Died, Duty, Travel, Fighting }
 // `only`, when given, limits the farm to those FATEs (Trials of the Braves books name exact FATEs).
 // `filler` FATEs are done while none of those is up: chains and spawns in the zone move on meanwhile.
 public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnlyList<uint>> zones, Func<bool>? done = null, IReadOnlyCollection<ushort>? only = null,
-    Func<FateInfo, bool>? filler = null, Action<string>? log = null) : IRun
+    Func<FateInfo, bool>? filler = null, Action<string>? log = null, long? checkMs = null) : IRun
 {
     public const int MinSecondsLeft = 120;
     public const int MaxProgress = 70;
@@ -73,6 +73,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private long lastTravel = long.MinValue;
     private long lastDoneCheck = long.MinValue;
     private bool isDone;
+    private bool checkOver;
     private long lastFightCheck;
     private long lastDismount;
     private long lastStartStep;
@@ -87,8 +88,12 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
     public ushort CurrentFate => phase is Phase.StartFate or Phase.ToFate or Phase.Fight ? target : (ushort)0;
 
-    public long? MsUntilNextZone => phase != Phase.Pick || quietSince < 0 || ZonesLeft.Count <= 1 ? null
-        : Math.Max(0, (only is null ? ZoneQuietMs : BookQuietMs) - (clockMs() - quietSince));
+    public long? MsUntilNextZone => phase != Phase.Pick || quietSince < 0 || !CanLeave ? null
+        : Math.Max(0, QuietMs - (clockMs() - quietSince));
+
+    private long QuietMs => checkMs ?? (only is null ? ZoneQuietMs : BookQuietMs);
+
+    private bool CanLeave => checkMs is not null || ZonesLeft.Count > 1;
 
     public IReadOnlyList<uint> ZonesLeft { get; private set; } = [];
 
@@ -98,6 +103,10 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
         order = ZonesLeft = zones();
         CurrentZone = ZonesLeft.Contains(world.Territory) ? world.Territory : ZonesLeft.FirstOrDefault();
     }
+
+    public static ushort Up(IFateWorld world, IReadOnlyCollection<ushort> only) =>
+        Pick(world.Fates, world.PlayerPosition, world.PlayerLevel, only)?.Id
+        ?? world.Fates.FirstOrDefault(fate => fate.Waiting && only.Contains(fate.Id) && fate.Level <= world.PlayerLevel).Id;
 
     public static string Overview(IReadOnlyList<(string Name, uint Zone)> drops, IReadOnlyList<uint> left, uint current, string currentName)
     {
@@ -135,7 +144,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
             isDone = done?.Invoke() ?? ZonesLeft.Count == 0;
         }
 
-        if (isDone)
+        if (isDone || checkOver)
         {
             // What follows (gear changes, travel) is refused in combat.
             if (!world.InCombat || world.Dead)
@@ -218,7 +227,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                 }
 
                 // Fillers keep the quiet clock running, so the zone still changes on time.
-                if (NextFate() is null && ((WaitingFate() is { } next && IsFiller(next.Id)) || NextFiller() is not null))
+                if (checkMs is null && NextFate() is null && ((WaitingFate() is { } next && IsFiller(next.Id)) || NextFiller() is not null))
                 {
                     quietSince = quietSince < 0 ? now : quietSince;
                     if (ZonesLeft.Count > 1 && now - quietSince > BookQuietMs)
@@ -253,7 +262,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                 }
 
                 quietSince = quietSince < 0 ? now : quietSince;
-                if (ZonesLeft.Count > 1 && now - quietSince > (only is null ? ZoneQuietMs : BookQuietMs))
+                if (CanLeave && now - quietSince > QuietMs)
                 {
                     NextZone(now);
                 }
@@ -321,7 +330,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                     }
 
                     StopFight();
-                    if (only is not null && ZonesLeft.Count > 1 && ++fatesInZone >= BookFatesPerZone)
+                    if ((only is not null && CanLeave && ++fatesInZone >= BookFatesPerZone) || (checkMs is not null && IsFiller(target) && NextFate() is null))
                     {
                         NextZone(now);
                         break;
@@ -391,7 +400,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     {
         skipped.Add(target);
         var other = NextFate() is not null;
-        if (!other && ZonesLeft.Count <= 1)
+        if (!other && !CanLeave)
         {
             skipped.Remove(target);
             return false;
@@ -467,6 +476,13 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
     private void NextZone(long now)
     {
+        if (checkMs is not null)
+        {
+            checkOver = true;
+            StopFight();
+            return;
+        }
+
         CurrentZone = order.SkipWhile(zone => zone != CurrentZone).Skip(1).Concat(order).FirstOrDefault(ZonesLeft.Contains, ZonesLeft[0]);
         quietSince = -1;
         Next(Phase.Zone, now);

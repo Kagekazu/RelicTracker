@@ -1,4 +1,5 @@
 using System.Numerics;
+using RelicTracker.Runner;
 using RelicTracker.Runner.Fates;
 using Xunit;
 
@@ -457,5 +458,173 @@ public class FateFarmTests
         left.Clear();
         Run(farm, 2_000);
         Assert.Equal((true, FarmFailure.None), (farm.Finished, farm.Failure));
+    }
+
+    [Fact]
+    public void ACheckEndsAfterItsQuietTimeWithoutLeavingTheZone()
+    {
+        var world = new FakeWorld { Territory = 134 };
+        var farm = new FateFarm(world, () => now, () => [134], () => false, [7], checkMs: BookFateChecks.LookMs);
+        farm.Start();
+        Run(farm, BookFateChecks.LookMs - 1_000);
+        Assert.False(farm.Finished);
+
+        Run(farm, 2_000);
+        Assert.Equal((true, FarmFailure.None), (farm.Finished, farm.Failure));
+        Assert.Empty(world.ZoneTrips);
+    }
+
+    [Fact]
+    public void ACheckFinishesABookFatePastItsQuietTime()
+    {
+        var world = new FakeWorld { Territory = 134, FateList = [Fate(7, 10)], CurrentFate = 7 };
+        var farm = new FateFarm(world, () => now, () => [134], () => false, [7], checkMs: BookFateChecks.LookMs);
+        farm.Start();
+        Run(farm, BookFateChecks.LookMs * 2);
+        Assert.False(farm.Finished);
+
+        (world.FateList, world.CurrentFate) = ([], 0);
+        Run(farm, BookFateChecks.LookMs + 1_000);
+        Assert.True(farm.Finished);
+    }
+
+    [Fact]
+    public void ACheckEndsAfterOneFiller()
+    {
+        var world = new FakeWorld { Territory = 134, FateList = [Fate(9, 50)], CurrentFate = 9 };
+        var farm = new FateFarm(world, () => now, () => [134], () => false, [7], fate => fate.Id is 9 or 10, checkMs: BookFateChecks.LookMs);
+        farm.Start();
+        Run(farm, 100_000);
+        world.FateList = [Fate(9, 50, progress: 30)];
+        Run(farm, 100_000);
+        Assert.False(farm.Finished);
+
+        (world.FateList, world.CurrentFate) = ([Fate(10, 60)], 0);
+        Run(farm, 1_000);
+        Assert.Equal((true, FarmFailure.None), (farm.Finished, farm.Failure));
+        Assert.Empty(world.FateTrips);
+    }
+
+    [Fact]
+    public void ChecksAreDueEveryTenMinutesAndTakeZonesInTurn()
+    {
+        var checks = new BookFateChecks();
+        Assert.True(checks.Due(0));
+        Assert.Equal(134u, checks.Next([134, 135, 136], 134));
+
+        checks.Checked(0, 134);
+        Assert.False(checks.Due(BookFateChecks.EveryMs - 1));
+        Assert.True(checks.Due(BookFateChecks.EveryMs));
+        Assert.Equal(135u, checks.Next([134, 135, 136], 134));
+        Assert.Equal(136u, checks.Next([134, 135, 136], 136));
+        Assert.Equal(134u, checks.Next([134], 134));
+
+        checks.Checked(0, 136);
+        Assert.Equal(134u, checks.Next([134, 135, 136], 200));
+        Assert.Equal(134u, checks.Next([134, 135], 200));
+    }
+
+    [Fact]
+    public void AHuntStepsAsideForABookFateAndHuntsOnAfterwards()
+    {
+        var world = new FakeWorld { Territory = 134 };
+        var (hunts, stops, hunting, killed) = (0, 0, false, false);
+        var hunt = new FateBreakHunt(
+            () => now,
+            () => { hunts++; hunting = true; return null; },
+            () => hunting,
+            () => { stops++; hunting = false; },
+            () => killed,
+            () => FateFarm.Up(world, [7]),
+            fate => new FateFarm(world, () => now, () => [134], () => false, [fate], checkMs: 0));
+        hunt.Start();
+        Run(hunt, 2_000);
+        Assert.Equal((1, 0), (hunts, stops));
+
+        world.FateList = [Fate(7, 10)];
+        world.CurrentFate = 7;
+        Run(hunt, 2_000);
+        Assert.Equal(1, stops);
+        Assert.NotNull(hunt.Farm);
+
+        (world.FateList, world.CurrentFate) = ([], 0);
+        Run(hunt, 2_000);
+        Assert.Null(hunt.Farm);
+        Assert.Equal(2, hunts);
+
+        (hunting, killed) = (false, true);
+        Run(hunt, 2_000);
+        Assert.True(hunt.Finished);
+    }
+
+    [Fact]
+    public void AHuntStepsAsideOnlyOncePerFateAndReportsARefusal()
+    {
+        var world = new FakeWorld { Territory = 134, FateList = [Fate(7, 10, waiting: true)] };
+        var stops = 0;
+        var hunt = new FateBreakHunt(
+            () => now,
+            () => null,
+            () => true,
+            () => stops++,
+            () => false,
+            () => FateFarm.Up(world, [7]),
+            fate => new FateFarm(world, () => now, () => [134], () => false, [fate], checkMs: 0));
+        hunt.Start();
+        Run(hunt, 70_000);
+        Run(hunt, 5_000);
+        Assert.Equal(1, stops);
+        Assert.Null(hunt.Farm);
+
+        var refused = new FateBreakHunt(() => now, () => "refused", () => false, () => { }, () => false, () => 0, _ => null!);
+        refused.Start();
+        Assert.Equal((true, false, "refused"), (refused.Finished, refused.Succeeded, refused.Error));
+    }
+
+    [Fact]
+    public void ASkippedCheckKeepsTheClockAndALongCheckStillSucceeds()
+    {
+        var checks = new BookFateChecks();
+        checks.Checked(0, 134);
+        var world = new FakeWorld { Territory = 134 };
+        StepAction Check() => checks.CheckAction("check", () => now, () => [134, 135], () => world.Territory, () => false,
+            zone => new FateFarm(world, () => now, () => [zone], () => false, [7], checkMs: BookFateChecks.LookMs), _ => "failed", _ => null);
+
+        now = 5 * 60_000;
+        var runner = new StepRunner(() => now);
+        runner.Start("round", [Check()], []);
+        RunSteps(runner, 1_000);
+        Assert.Null(runner.FailedAction);
+        Assert.True(checks.Due(BookFateChecks.EveryMs));
+        Assert.Equal(135u, checks.Next([134, 135], 134));
+
+        now = BookFateChecks.EveryMs;
+        world.Territory = 135;
+        (world.FateList, world.CurrentFate) = ([Fate(7, 10)], 7);
+        runner.Start("round", [Check()], []);
+        RunSteps(runner, BookFateChecks.EveryMs + 60_000);
+        Assert.True(runner.IsRunning);
+
+        (world.FateList, world.CurrentFate) = ([], 0);
+        RunSteps(runner, BookFateChecks.LookMs + 10_000);
+        Assert.False(runner.IsRunning);
+        Assert.Null(runner.FailedAction);
+        Assert.False(checks.Due(now));
+    }
+
+    private void RunSteps(StepRunner runner, long ms)
+    {
+        for (long end = now + ms; now < end && runner.IsRunning; now += 100)
+        {
+            runner.Update();
+        }
+    }
+
+    private void Run(FateBreakHunt hunt, long ms)
+    {
+        for (long end = now + ms; now < end && !hunt.Finished; now += 100)
+        {
+            hunt.Update();
+        }
     }
 }
