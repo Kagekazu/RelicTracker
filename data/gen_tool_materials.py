@@ -205,17 +205,19 @@ craft_step("Lodestar", 20, [
     "Connoisseur's Leather Jacket", "Connoisseur's Fat Cat Sofa", "Connoisseur's Tincture of Vitality", "Connoisseur's Chili Crab",
 ])
 # Splendorous Miner/Botanist: one collectable each per step (count = collectables gathered; best
-# case via Aetherial Reduction for Vrandtic/Lodestar). Hidden "shard/crystal" pairs -> notes.
+# case via Aetherial Reduction for Vrandtic/Lodestar). The hidden items per job and count come from
+# the QuestClassJobReward sheet (RequiredItem[2] / RequiredAmount[2], category 17 MIN, 18 BTN).
 SPL_GATH={
- "Augmented":("Connoisseur's Prismstone","Connoisseur's Wattle Petribark",60),
- "Crystalline":("Connoisseur's Red Malachite","Connoisseur's Levin Mint",70),
- "Chora-Zoi's":("Connoisseur's Soiled Femur","Connoisseur's Miracle Apple",70),
- "Brilliant":("Connoisseur's Aurum Regis Ore","Connoisseur's Cloves",70),
- "Vrandtic":("Connoisseur's Asphaltum","Connoisseur's Gianthive Chip",74),
- "Lodestar":("Connoisseur's Raw Onyx","Connoisseur's Glimshroom",74),
+ "Augmented":("Connoisseur's Prismstone","Connoisseur's Wattle Petribark",60,"Splendorous Water Shard","Splendorous Earth Shard",180),
+ "Crystalline":("Connoisseur's Red Malachite","Connoisseur's Levin Mint",70,"Adaptive Fire Crystal","Adaptive Lightning Crystal",210),
+ "Chora-Zoi's":("Connoisseur's Soiled Femur","Connoisseur's Miracle Apple",70,"Custom Ice Crystal","Custom Wind Crystal",210),
+ "Brilliant":("Connoisseur's Aurum Regis Ore","Connoisseur's Cloves",70,"Brilliant Lightning Cluster","Brilliant Earth Cluster",210),
+ "Vrandtic":("Connoisseur's Asphaltum","Connoisseur's Gianthive Chip",74,"Inspirational Wind Cluster","Inspirational Fire Cluster",220),
+ "Lodestar":("Connoisseur's Raw Onyx","Connoisseur's Glimshroom",74,"Nightforged Ice Cluster","Nightforged Water Cluster",220),
 }
-for st,(mi,bo,cnt) in SPL_GATH.items():
+for st,(mi,bo,cnt,mi_hidden,bo_hidden,hidden) in SPL_GATH.items():
     add(st,mi,cnt,SLOT["MIN"]); add(st,bo,cnt,SLOT["BTN"])
+    add(st,mi_hidden,hidden,SLOT["MIN"]); add(st,bo_hidden,hidden,SLOT["BTN"])
 # Splendorous Fisher: two fish per step (count = caught of each, best case). Vrandtic and Lodestar
 # take one component type that either fish gives, so only the better fish is listed.
 SPL_FISH={

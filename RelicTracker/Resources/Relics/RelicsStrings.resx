@@ -340,6 +340,15 @@
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>The hand-in didn't finish. Check the hand-in window: the items may be missing, high quality may be needed, or the old item may still be equipped.</value>
   </data>
+  <data name="AnimaDensity" xml:space="preserve">
+    <value>Density: {0:N0}/{1:N0}</value>
+  </data>
+  <data name="AnimaGrowth" xml:space="preserve">
+    <value>Growth: {0}/{1} ({2} treated sand not yet allocated)</value>
+  </data>
+  <data name="AnimaFillDensity" xml:space="preserve">
+    <value>Raise the anima's density to {1:N0} with the weapon equipped (now {0:N0}): FATEs, dungeons, trials and raids all count.</value>
+  </data>
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>Progress</value>
   </data>

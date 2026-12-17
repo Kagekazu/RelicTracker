@@ -344,6 +344,15 @@
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>納品が完了しませんでした。納品ウィンドウを確認してください。アイテムが足りない、HQが必要、または古いアイテムを装備したままの可能性があります。</value>
   </data>
+  <data name="AnimaDensity" xml:space="preserve">
+    <value>密度: {0:N0}/{1:N0}</value>
+  </data>
+  <data name="AnimaGrowth" xml:space="preserve">
+    <value>成長: {0}/{1}（未割り振りの加工済みクリスタルサンド{2}個）</value>
+  </data>
+  <data name="AnimaFillDensity" xml:space="preserve">
+    <value>武器を装備してアニマの密度を{1:N0}まで上げてください（現在{0:N0}）。F.A.T.E.、ダンジョン、討伐戦、レイドが対象です。</value>
+  </data>
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>進行状況</value>
   </data>

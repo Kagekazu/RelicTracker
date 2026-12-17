@@ -340,6 +340,15 @@
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>繳交未完成。請檢查繳交視窗：可能缺少物品、需要高品質物品，或舊物品仍在裝備中。</value>
   </data>
+  <data name="AnimaDensity" xml:space="preserve">
+    <value>密度：{0:N0}/{1:N0}</value>
+  </data>
+  <data name="AnimaGrowth" xml:space="preserve">
+    <value>成長：{0}/{1}（還有 {2} 個處理過的水晶沙未分配）</value>
+  </data>
+  <data name="AnimaFillDensity" xml:space="preserve">
+    <value>裝備武器，將魂武的密度提升到 {1:N0}（目前 {0:N0}）：危命任務、迷宮、討伐殲滅戰和大型任務都算。</value>
+  </data>
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>進度</value>
   </data>

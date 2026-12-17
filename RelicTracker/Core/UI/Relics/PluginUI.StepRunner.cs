@@ -529,6 +529,14 @@ public sealed partial class PluginUI
             return;
         }
 
+        // Questionable can't raise density: past the soulstone hand-over the runner stops until it is full.
+        if (line.CollectType == "Anima Weapons" && stepName == "Complete" && quests.ItemQuests is [{ } soulstone, ..]
+            && QuestSequence(upgrade) > soulstone.FromSequence + 1 && AnimaProgress.Density() is < AnimaProgress.FullDensity and var density)
+        {
+            manual.Add(Loc.Format(RelicsStrings.AnimaFillDensity, density, AnimaProgress.FullDensity));
+            return;
+        }
+
         var tier = line.Steps.IndexOf(stepName);
         if (tier > 0 && slot < line.JobList.Count)
         {

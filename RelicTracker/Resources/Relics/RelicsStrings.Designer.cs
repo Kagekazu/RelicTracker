@@ -1299,6 +1299,24 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string AnimaDensity {
+            get {
+                return ResourceManager.GetString("AnimaDensity", resourceCulture);
+            }
+        }
+
+        internal static string AnimaFillDensity {
+            get {
+                return ResourceManager.GetString("AnimaFillDensity", resourceCulture);
+            }
+        }
+
+        internal static string AnimaGrowth {
+            get {
+                return ResourceManager.GetString("AnimaGrowth", resourceCulture);
+            }
+        }
+
         internal static string ZodiacLight {
             get {
                 return ResourceManager.GetString("ZodiacLight", resourceCulture);

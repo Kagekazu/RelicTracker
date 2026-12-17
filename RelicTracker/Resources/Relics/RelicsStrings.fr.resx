@@ -344,6 +344,15 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>La remise n'a pas abouti. Vérifiez la fenêtre de remise : des objets manquent peut-être, une haute qualité est peut-être requise, ou l'ancien objet est encore équipé.</value>
   </data>
+  <data name="AnimaDensity" xml:space="preserve">
+    <value>Densité : {0:N0}/{1:N0}</value>
+  </data>
+  <data name="AnimaGrowth" xml:space="preserve">
+    <value>Croissance : {0}/{1} ({2} sable traité pas encore réparti)</value>
+  </data>
+  <data name="AnimaFillDensity" xml:space="preserve">
+    <value>Augmentez la densité de l'anima jusqu'à {1:N0} avec l'arme équipée (actuellement {0:N0}) : ALEA, donjons, défis et raids comptent.</value>
+  </data>
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>Progression</value>
   </data>

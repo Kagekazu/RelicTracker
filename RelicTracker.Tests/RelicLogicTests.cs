@@ -18,6 +18,15 @@ public class RelicLogicTests
         Assert.Equal((mahatma, resonance, complete), ZodiacProgress.DecodeMahatma(value));
     }
 
+    [Fact]
+    public void AnimaGrowthDecodesLikeTheGame()
+    {
+        Assert.Equal((0, 12), AnimaProgress.DecodeGrowth([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 0]));
+        Assert.Equal((96, 20), AnimaProgress.DecodeGrowth([40, 30, 26, 0, 0, 0, 0, 0, 0, 0, 20, 1]));
+        Assert.Equal((180, 0), AnimaProgress.DecodeGrowth([60, 40, 28, 0, 0, 30, 22, 0, 0, 0, 0, 1]));
+        Assert.Null(AnimaProgress.DecodeGrowth([40, 30, 26, 0, 0, 0, 0, 0, 0, 0, 20, 0]));
+    }
+
     private static readonly string[] LucisJobs = ["CRP", "BSM", "ARM", "GSM", "LTW", "WVR", "ALC", "CUL", "MIN", "BTN", "FSH"];
 
     [Fact]

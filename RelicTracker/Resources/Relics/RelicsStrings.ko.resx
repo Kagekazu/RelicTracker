@@ -344,6 +344,15 @@
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>납품이 완료되지 않았습니다. 납품 창을 확인하세요. 아이템이 없거나, HQ가 필요하거나, 이전 아이템을 아직 장비하고 있을 수 있습니다.</value>
   </data>
+  <data name="AnimaDensity" xml:space="preserve">
+    <value>밀도: {0:N0}/{1:N0}</value>
+  </data>
+  <data name="AnimaGrowth" xml:space="preserve">
+    <value>성장: {0}/{1} (아직 분배하지 않은 처리된 크리스탈 모래 {2}개)</value>
+  </data>
+  <data name="AnimaFillDensity" xml:space="preserve">
+    <value>무기를 장비한 채 아니마의 밀도를 {1:N0}까지 올리세요(현재 {0:N0}). 돌발 임무, 던전, 토벌전, 레이드가 모두 포함됩니다.</value>
+  </data>
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>진행도</value>
   </data>

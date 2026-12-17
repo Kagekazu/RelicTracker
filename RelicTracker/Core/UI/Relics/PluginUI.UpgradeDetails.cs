@@ -207,6 +207,12 @@ public sealed partial class PluginUI
 
     private void DrawZodiacProgress(RelicLine weapon, string stepName, int slot)
     {
+        if (weapon.CollectType == "Anima Weapons")
+        {
+            DrawAnimaProgress(weapon, stepName, slot);
+            return;
+        }
+
         if (weapon.CollectType != "A Relic Reborn")
         {
             return;
@@ -239,6 +245,35 @@ public sealed partial class PluginUI
             DrawBookObjectives(objectives, current);
         }
 
+        ImGui.Spacing();
+    }
+
+    private void DrawAnimaProgress(RelicLine weapon, string stepName, int slot)
+    {
+        var tier = weapon.Steps.IndexOf(stepName);
+        if (tier <= 0 || GetOnCharacterItemCount(weapon.RelicId(slot, tier - 1)) == 0)
+        {
+            return;
+        }
+
+        string? text = stepName switch
+        {
+            "Complete" => catalog.QuestsFor(weapon.CollectType, stepName) is { Repeatable: [var upgrade, ..] }
+                          && IsQuestAccepted(upgrade + 65536u) && AnimaProgress.Density() is { } density
+                ? Loc.Format(RelicsStrings.AnimaDensity, Math.Min(density, AnimaProgress.FullDensity), AnimaProgress.FullDensity)
+                : null,
+            "Reconditioned" => AnimaProgress.Growth() is { } growth
+                ? Loc.Format(RelicsStrings.AnimaGrowth, growth.Allocated, AnimaProgress.GrowthCap, growth.Treated)
+                : null,
+            _ => null,
+        };
+        if (text is null)
+        {
+            return;
+        }
+
+        ImGui.TextColored(HeaderColor, RelicsStrings.ZodiacProgressHeader);
+        ImGui.TextWrapped(text);
         ImGui.Spacing();
     }
 

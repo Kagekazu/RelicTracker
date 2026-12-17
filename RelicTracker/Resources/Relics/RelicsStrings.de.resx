@@ -341,6 +341,15 @@
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>Die Abgabe wurde nicht abgeschlossen. Prüfe das Abgabefenster: Vielleicht fehlen Gegenstände, es wird hohe Qualität benötigt oder der alte Gegenstand ist noch ausgerüstet.</value>
   </data>
+  <data name="AnimaDensity" xml:space="preserve">
+    <value>Dichte: {0:N0}/{1:N0}</value>
+  </data>
+  <data name="AnimaGrowth" xml:space="preserve">
+    <value>Wachstum: {0}/{1} ({2} behandelter Kristallsand noch nicht verteilt)</value>
+  </data>
+  <data name="AnimaFillDensity" xml:space="preserve">
+    <value>Erhöhe die Dichte der Anima mit angelegter Waffe auf {1:N0} (aktuell {0:N0}): FATEs, Dungeons, Prüfungen und Raids zählen.</value>
+  </data>
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>Fortschritt</value>
   </data>

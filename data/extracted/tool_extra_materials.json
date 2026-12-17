@@ -13725,6 +13725,50 @@
       "obtain": "gather"
     },
     {
+      "step": "Augmented",
+      "material": "Splendorous Water Shard",
+      "perUnit": 180,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "materialIds": [
+        38791
+      ],
+      "obtain": "gather"
+    },
+    {
+      "step": "Augmented",
+      "material": "Splendorous Earth Shard",
+      "perUnit": 180,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "materialIds": [
+        38789
+      ],
+      "obtain": "gather"
+    },
+    {
       "step": "Crystalline",
       "material": "Connoisseur's Red Malachite",
       "perUnit": 70,
@@ -13765,6 +13809,50 @@
       ],
       "materialIds": [
         38794
+      ],
+      "obtain": "gather"
+    },
+    {
+      "step": "Crystalline",
+      "material": "Adaptive Fire Crystal",
+      "perUnit": 210,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "materialIds": [
+        38797
+      ],
+      "obtain": "gather"
+    },
+    {
+      "step": "Crystalline",
+      "material": "Adaptive Lightning Crystal",
+      "perUnit": 210,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "materialIds": [
+        38795
       ],
       "obtain": "gather"
     },
@@ -13813,6 +13901,50 @@
       "obtain": "gather"
     },
     {
+      "step": "Chora-Zoi's",
+      "material": "Custom Ice Crystal",
+      "perUnit": 210,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "materialIds": [
+        39806
+      ],
+      "obtain": "gather"
+    },
+    {
+      "step": "Chora-Zoi's",
+      "material": "Custom Wind Crystal",
+      "perUnit": 210,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "materialIds": [
+        39808
+      ],
+      "obtain": "gather"
+    },
+    {
       "step": "Brilliant",
       "material": "Connoisseur's Aurum Regis Ore",
       "perUnit": 70,
@@ -13853,6 +13985,50 @@
       ],
       "materialIds": [
         39813
+      ],
+      "obtain": "gather"
+    },
+    {
+      "step": "Brilliant",
+      "material": "Brilliant Lightning Cluster",
+      "perUnit": 210,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "materialIds": [
+        39812
+      ],
+      "obtain": "gather"
+    },
+    {
+      "step": "Brilliant",
+      "material": "Brilliant Earth Cluster",
+      "perUnit": 210,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "materialIds": [
+        39814
       ],
       "obtain": "gather"
     },
@@ -13901,6 +14077,50 @@
       "obtain": "gather"
     },
     {
+      "step": "Vrandtic",
+      "material": "Inspirational Wind Cluster",
+      "perUnit": 220,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "materialIds": [
+        41287
+      ],
+      "obtain": "gather"
+    },
+    {
+      "step": "Vrandtic",
+      "material": "Inspirational Fire Cluster",
+      "perUnit": 220,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "materialIds": [
+        41289
+      ],
+      "obtain": "gather"
+    },
+    {
       "step": "Lodestar",
       "material": "Connoisseur's Raw Onyx",
       "perUnit": 74,
@@ -13941,6 +14161,50 @@
       ],
       "materialIds": [
         41292
+      ],
+      "obtain": "gather"
+    },
+    {
+      "step": "Lodestar",
+      "material": "Nightforged Ice Cluster",
+      "perUnit": 220,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "materialIds": [
+        41291
+      ],
+      "obtain": "gather"
+    },
+    {
+      "step": "Lodestar",
+      "material": "Nightforged Water Cluster",
+      "perUnit": 220,
+      "jobs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "materialIds": [
+        41293
       ],
       "obtain": "gather"
     },
