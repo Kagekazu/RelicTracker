@@ -79,6 +79,7 @@ public sealed partial class PluginUI
             var name = SheetText<Lumina.Excel.Sheets.Leve>(leve, row => row.Name);
             var category = Category(leve);
             var notOffered = false;
+            var seen = false;
             uint filler = 0;
             var fillerName = string.Empty;
             offered.Remove(leve);
@@ -86,12 +87,16 @@ public sealed partial class PluginUI
             {
                 if (filler != 0)
                 {
-                    GameLeveBoard.Step(filler, fillerName);
+                    if (Held(filler) || GameLeveBoard.Offered().Contains(fillerName))
+                    {
+                        GameLeveBoard.Step(filler, fillerName);
+                    }
+
                     return null;
                 }
 
                 var names = GameLeveBoard.Offered();
-                if (names.Count > 0 && !names.Contains(name) && !notOffered)
+                if (GameLeveBoard.NotOffered(names, name, ref seen) && !notOffered)
                 {
                     notOffered = true;
                     offered[leve] = names;
@@ -101,6 +106,11 @@ public sealed partial class PluginUI
                         GameLeveBoard.Step(filler, fillerName);
                         return null;
                     }
+                }
+
+                if (seen && !names.Contains(name) && !Held(leve))
+                {
+                    return null;
                 }
 
                 GameLeveBoard.Step(leve, name);

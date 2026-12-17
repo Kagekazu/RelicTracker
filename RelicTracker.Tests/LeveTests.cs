@@ -359,6 +359,18 @@ public class LeveQuestTests
     }
 
     [Fact]
+    public void ALeveThatLeftTheListAfterBeingAcceptedStillCountsAsOffered()
+    {
+        var seen = false;
+        Assert.False(GameLeveBoard.NotOffered(["Level 45 ()", "Amateur Hour", "The Awry Salvages"], "The Awry Salvages", ref seen));
+        Assert.False(GameLeveBoard.NotOffered(["Level 45 ()", "Amateur Hour"], "The Awry Salvages", ref seen));
+
+        var never = false;
+        Assert.False(GameLeveBoard.NotOffered([], "The Awry Salvages", ref never));
+        Assert.True(GameLeveBoard.NotOffered(["Level 45 ()", "Amateur Hour"], "The Awry Salvages", ref never));
+    }
+
+    [Fact]
     public void ALeveReliquaryCantDoIsOnlyAccepted()
     {
         var steps = new FakeSteps { OnList = [Target], Doable = [] };

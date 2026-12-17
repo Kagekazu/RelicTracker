@@ -10,8 +10,8 @@ public class FateFarmTests
     private bool dropped;
     private long now;
 
-    private static FateInfo Fate(ushort id, float x, int level = 40, long left = 600, int progress = 0, bool escort = false, bool waiting = false) =>
-        new(id, new(x, 0, 0), 20, level, left, progress, escort, waiting);
+    private static FateInfo Fate(ushort id, float x, int level = 40, long left = 600, int progress = 0, bool escort = false, bool waiting = false, bool boss = false) =>
+        new(id, new(x, 0, 0), 20, level, left, progress, escort, waiting, boss);
 
     private sealed class FakeWorld : IFateWorld
     {
@@ -91,6 +91,14 @@ public class FateFarmTests
     }
 
     [Fact]
+    public void BossFatesAreOnlyDoneWhenTheBookAsksForThem()
+    {
+        List<FateInfo> fates = [Fate(1, 10, boss: true), Fate(2, 30)];
+        Assert.Equal((ushort)2, FateFarm.Pick(fates, Vector3.Zero, 50)?.Id);
+        Assert.Equal((ushort)1, FateFarm.Pick(fates, Vector3.Zero, 50, [1])?.Id);
+    }
+
+    [Fact]
     public void AFillerIsDoneWhileWaitingAndGivesWayToABookFate()
     {
         var world = new FakeWorld { Territory = 134, FateList = [Fate(9, 50)] };
@@ -130,7 +138,7 @@ public class FateFarmTests
         var world = new FakeWorld { Territory = 134, FateList = [Fate(7, 100, waiting: true)] };
         var farm = new FateFarm(world, () => now, () => [134], () => false, [7]);
         farm.Start();
-        Run(farm, 70_000);
+        Run(farm, 130_000);
         var tries = world.FateStarts.Count;
         Run(farm, 10_000);
         Assert.Equal(tries, world.FateStarts.Count);
@@ -571,7 +579,7 @@ public class FateFarmTests
             () => FateFarm.Up(world, [7]),
             fate => new FateFarm(world, () => now, () => [134], () => false, [fate], checkMs: 0));
         hunt.Start();
-        Run(hunt, 70_000);
+        Run(hunt, 130_000);
         Run(hunt, 5_000);
         Assert.Equal(1, stops);
         Assert.Null(hunt.Farm);

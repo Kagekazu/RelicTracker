@@ -2,7 +2,10 @@ using System.Numerics;
 
 namespace RelicTracker.Runner.Fates;
 
-public readonly record struct FateInfo(ushort Id, Vector3 Position, float Radius, int Level, long SecondsLeft, int Progress, bool Escort, bool Waiting = false);
+public readonly record struct FateInfo(ushort Id, Vector3 Position, float Radius, int Level, long SecondsLeft, int Progress, bool Escort, bool Waiting = false, bool Boss = false)
+{
+    public bool Avoid => Escort || Boss;
+}
 
 public interface IFateWorld
 {
@@ -50,7 +53,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     public const int BookFatesPerZone = 4;
     private const int TravelAttempts = 3;
     private const float Middle = 5f;
-    private const long StartTimeoutMs = 60_000;
+    private const long StartTimeoutMs = 2 * 60_000;
     private const long StartStepMs = 1_000;
 
     private enum Phase { Zone, Pick, StartFate, ToFate, Fight, Done }
@@ -124,7 +127,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     }
 
     public static FateInfo? Pick(IReadOnlyList<FateInfo> fates, Vector3 from, int playerLevel, IReadOnlyCollection<ushort>? only = null) =>
-        fates.Where(fate => !fate.Waiting && (!fate.Escort || only?.Contains(fate.Id) == true) && (only is null || only.Contains(fate.Id)) && fate.Level <= playerLevel && fate is { SecondsLeft: >= MinSecondsLeft, Progress: < MaxProgress })
+        fates.Where(fate => !fate.Waiting && (!fate.Avoid || only?.Contains(fate.Id) == true) && (only is null || only.Contains(fate.Id)) && fate.Level <= playerLevel && fate is { SecondsLeft: >= MinSecondsLeft, Progress: < MaxProgress })
             .OrderBy(fate => Vector3.Distance(from, fate.Position))
             .Cast<FateInfo?>()
             .FirstOrDefault();
@@ -383,7 +386,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private bool IsFiller(ushort fate) => only is not null && !only.Contains(fate);
 
     private bool Wanted(FateInfo fate) =>
-        only is null ? !fate.Escort : only.Contains(fate.Id) || (!fate.Escort && filler?.Invoke(fate) == true);
+        only is null ? !fate.Avoid : only.Contains(fate.Id) || (!fate.Avoid && filler?.Invoke(fate) == true);
 
     private bool IsStuck(long now)
     {

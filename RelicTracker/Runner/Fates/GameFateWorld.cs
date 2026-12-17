@@ -15,6 +15,9 @@ namespace RelicTracker.Runner.Fates;
 
 public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
 {
+    private const uint BossIcon = 60722;
+    private readonly HashSet<ushort> noStartNpcLogged = [];
+
     private const uint DismountGeneralAction = 23;
     private const float TalkReach = 3f;
     private const long AnswerWithinMs = 10_000;
@@ -39,7 +42,8 @@ public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
     [
         .. Svc.Fates.Where(fate => fate.State is FateState.Running or FateState.Preparing).Select(fate => new FateInfo(
             fate.FateId, fate.Position, fate.Radius, fate.Level, fate.TimeRemaining, fate.Progress,
-            Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Fate>().GetRowOrDefault(fate.FateId)?.Rule == escortRule, fate.State == FateState.Preparing)),
+            Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Fate>().GetRowOrDefault(fate.FateId)?.Rule == escortRule, fate.State == FateState.Preparing,
+            Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Fate>().GetRowOrDefault(fate.FateId)?.Icon == BossIcon)),
     ];
 
     public ushort CurrentFate
@@ -69,9 +73,33 @@ public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
     // A FATE waiting for its NPC: walk up, talk, and confirm the yes/no that follows the talk.
     public string? StartFate(ushort fate)
     {
-        if (Svc.Objects.LocalPlayer is not { } player
-            || Svc.Objects.FirstOrDefault(obj => obj.ObjectKind == ObjectKind.EventNpc && obj.IsTargetable && ((GameObject*)obj.Address)->FateId == fate) is not { } npc)
+        if (Svc.Objects.LocalPlayer is not { } player)
         {
+            return null;
+        }
+
+        // The NPC only loads near the FATE, so a far-away FATE is walked to first.
+        var motivation = Svc.Fates.FirstOrDefault(active => active.FateId == fate) is { } context ? ((FateContext*)context.Address)->MotivationNpc : 0u;
+        if (Svc.Objects.FirstOrDefault(obj => obj.IsTargetable && (motivation != 0 && (obj.BaseId == motivation || obj.EntityId == motivation)
+                || (obj.ObjectKind == ObjectKind.EventNpc && ((GameObject*)obj.Address)->FateId == fate))) is not { } npc)
+        {
+            if (MappingTheRealmIpc.IsTravelling() || Svc.Fates.FirstOrDefault(active => active.FateId == fate) is not { } waiting)
+            {
+                return null;
+            }
+
+            if (Vector3.Distance(player.Position, waiting.Position) > waiting.Radius / 2)
+            {
+                return MappingTheRealmIpc.TryTravelToArea(Territory, waiting.Position, waiting.Radius / 2, out var error) ? null : error;
+            }
+
+            if (noStartNpcLogged.Add(fate))
+            {
+                var nearby = Svc.Objects.Where(obj => obj.ObjectKind is ObjectKind.EventNpc or ObjectKind.BattleNpc && Vector3.Distance(obj.Position, player.Position) < 40)
+                    .Select(obj => $"{obj.Name} kind {obj.ObjectKind} base {obj.BaseId} entity 0x{obj.EntityId:X} fate {((GameObject*)obj.Address)->FateId} targetable {obj.IsTargetable}");
+                Svc.Log.Information($"[Reliquary] FATE {fate}: no start NPC found (motivation 0x{motivation:X}); nearby: {string.Join(" | ", nearby)}");
+            }
+
             return null;
         }
 

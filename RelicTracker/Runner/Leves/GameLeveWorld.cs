@@ -7,6 +7,7 @@ using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
+using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using RelicTracker.IPC;
@@ -26,6 +27,7 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
     // GuildLeveDifficulty: [2] = the lowest difficulty; callback (0, difficulty) starts the leve.
     private const int LowestDifficulty = 2;
     private const uint ProtectionRule = 1;
+    private const uint PenetrationRule = 3;
     private const byte GuardedThing = 9;
     private const uint LeveMobNameplate = 71244;
     private const float MobSearch = 30f;
@@ -36,9 +38,8 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
             : null;
 
     // Protection leves name each guarded thing's spot as a Level row (CompanyLeveStruct ToDoParam 0).
-    public IReadOnlyList<Vector3> GuardSpots { get; } =
-        Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.DataId.RowId is { } data
-        && Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(data) is { Rule.RowId: ProtectionRule } company
+    private IReadOnlyList<Vector3> ProtectionSpots { get; } =
+        CompanyRule(leve) == ProtectionRule && Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(CompanyData(leve)) is { } company
             ?
             [
                 .. company.CompanyLeveStruct
@@ -47,6 +48,30 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
                     .Select(level => new Vector3(level!.Value.X, level.Value.Y, level.Value.Z)),
             ]
             : [];
+
+    private readonly bool penetration = CompanyRule(leve) == PenetrationRule;
+
+    public IReadOnlyList<Vector3> GuardSpots => penetration ? MarkerSpots() : ProtectionSpots;
+
+    private static IReadOnlyList<Vector3> MarkerSpots()
+    {
+        var territory = Svc.ClientState.TerritoryType;
+        List<Vector3> spots = [];
+        foreach (var data in UIState.Instance()->Map.ActiveLevequestMarker.MarkerData)
+        {
+            if (data.TerritoryTypeId == territory)
+            {
+                spots.Add(data.Position);
+            }
+        }
+
+        return spots;
+    }
+
+    private static uint CompanyData(uint leve) => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.DataId.RowId ?? 0;
+
+    private static uint CompanyRule(uint leve) =>
+        Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(CompanyData(leve))?.Rule.RowId ?? 0;
 
     public Vector3 PlayerPosition => Svc.Objects.LocalPlayer?.Position ?? Vector3.Zero;
 
