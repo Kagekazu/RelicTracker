@@ -353,6 +353,12 @@
   <data name="AnimaFillDensity" xml:space="preserve">
     <value>武器を装備してアニマの密度を{1:N0}まで上げてください（現在{0:N0}）。F.A.T.E.、ダンジョン、討伐戦、レイドが対象です。</value>
   </data>
+  <data name="PhantomAether" xml:space="preserve">
+    <value>エーテル: 緑 {0:N0}/{1:N0}、青 {2:N0}/{1:N0}、赤 {3:N0}/{1:N0}、黄 {4:N0}/{1:N0}</value>
+  </data>
+  <data name="PhantomFillAetherwells" xml:space="preserve">
+    <value>先にエーテルウェルを満たしてください。コンテンツルーレットの「ハイレベリング」（緑）、「アライアンスレイド」（青）、「討伐・討滅戦」（赤）、「ノーマルレイド」（黄）が対象です。クエストを破棄するとエーテルは失われます。</value>
+  </data>
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>進行状況</value>
   </data>

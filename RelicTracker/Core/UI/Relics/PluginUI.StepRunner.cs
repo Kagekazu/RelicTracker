@@ -495,6 +495,14 @@ public sealed partial class PluginUI
             return;
         }
 
+        // Questionable can't run the roulettes that fill the aetherwells.
+        if (line.CollectType == "Phantom Weapons" && stepName == "Umbrae" && IsQuestAccepted(PhantomProgress.AetherQuest)
+            && (PhantomProgress.Aether() is not { } aether || aether.Any(value => value < PhantomProgress.FullAether)))
+        {
+            manual.Add(RelicsStrings.PhantomFillAetherwells);
+            return;
+        }
+
         if (!PlanPrerequisites(quests, [upgrade], materialQuests, unlock, handIns, manual))
         {
             return;

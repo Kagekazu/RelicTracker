@@ -350,6 +350,12 @@
   <data name="AnimaFillDensity" xml:space="preserve">
     <value>Erhöhe die Dichte der Anima mit angelegter Waffe auf {1:N0} (aktuell {0:N0}): FATEs, Dungeons, Prüfungen und Raids zählen.</value>
   </data>
+  <data name="PhantomAether" xml:space="preserve">
+    <value>Äther: grün {0:N0}/{1:N0}, blau {2:N0}/{1:N0}, rot {3:N0}/{1:N0}, gelb {4:N0}/{1:N0}</value>
+  </data>
+  <data name="PhantomFillAetherwells" xml:space="preserve">
+    <value>Fülle zuerst die Ätherbrunnen mit den Zufallsinhalten Hohe Stufen (grün), Allianz-Raid (blau), Prüfung (rot) und Normaler Raid (gelb). Brich den Auftrag nicht ab, sonst geht der Äther verloren.</value>
+  </data>
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>Fortschritt</value>
   </data>

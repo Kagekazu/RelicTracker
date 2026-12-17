@@ -18,6 +18,18 @@ public class RelicLogicTests
         Assert.Equal((mahatma, resonance, complete), ZodiacProgress.DecodeMahatma(value));
     }
 
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(1, 0)]
+    [InlineData(2, 100)]
+    [InlineData(3, 300)]
+    [InlineData(4, 600)]
+    [InlineData(255, 1200)]
+    public void CrystalPasteHandedInFollowsTheQuestSequence(int sequence, int delivered)
+    {
+        Assert.Equal(delivered, PhantomProgress.PasteDelivered(sequence));
+    }
+
     [Fact]
     public void AnimaGrowthDecodesLikeTheGame()
     {

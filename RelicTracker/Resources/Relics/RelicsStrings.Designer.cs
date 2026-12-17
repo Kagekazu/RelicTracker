@@ -1317,6 +1317,18 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string PhantomAether {
+            get {
+                return ResourceManager.GetString("PhantomAether", resourceCulture);
+            }
+        }
+
+        internal static string PhantomFillAetherwells {
+            get {
+                return ResourceManager.GetString("PhantomFillAetherwells", resourceCulture);
+            }
+        }
+
         internal static string ZodiacLight {
             get {
                 return ResourceManager.GetString("ZodiacLight", resourceCulture);

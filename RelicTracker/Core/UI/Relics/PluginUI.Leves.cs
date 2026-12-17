@@ -74,25 +74,41 @@ public sealed partial class PluginUI
 
         public bool CanTalk(uint leve) => Category(leve) != 0 && Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.LevelLevemete.ValueNullable is not null;
 
-        public IRun Accept(uint leve)
+        public IRun Accept(uint leve, bool takeFiller)
         {
             var name = SheetText<Lumina.Excel.Sheets.Leve>(leve, row => row.Name);
             var category = Category(leve);
             var notOffered = false;
+            uint filler = 0;
+            var fillerName = string.Empty;
             offered.Remove(leve);
             string? PickLeve()
             {
+                if (filler != 0)
+                {
+                    GameLeveBoard.Step(filler, fillerName);
+                    return null;
+                }
+
                 var names = GameLeveBoard.Offered();
-                if (!GameLeveBoard.Step(leve, name) && !notOffered)
+                if (names.Count > 0 && !names.Contains(name) && !notOffered)
                 {
                     notOffered = true;
                     offered[leve] = names;
+                    if (takeFiller && Offered(leve).FirstOrDefault(other => other != leve && CanDo(other) && !Held(other)) is var other and not 0)
+                    {
+                        (filler, fillerName) = (other, SheetText<Lumina.Excel.Sheets.Leve>(other, row => row.Name));
+                        GameLeveBoard.Step(filler, fillerName);
+                        return null;
+                    }
                 }
 
+                GameLeveBoard.Step(leve, name);
                 return null;
             }
 
-            return Talk(leve, () => Held(leve) || notOffered, entry => Held(leve) || notOffered ? MenuIs(LeveMenuNothing, entry) : MenuIs(category, entry), PickLeve)!;
+            bool Leaving() => Held(leve) || (notOffered && (filler == 0 || Held(filler)));
+            return Talk(leve, Leaving, entry => Leaving() ? MenuIs(LeveMenuNothing, entry) : MenuIs(category, entry), PickLeve)!;
         }
 
         public IReadOnlyList<uint> Offered(uint leve)
@@ -118,7 +134,13 @@ public sealed partial class PluginUI
         }
 
         public IRun Collect(uint leve) =>
-            Talk(leve, () => !Held(leve), entry => MenuIs(Held(leve) ? LeveMenuReward : LeveMenuNothing, entry))!;
+            Talk(leve, () => !Held(leve), entry => MenuIs(Held(leve) ? LeveMenuReward : LeveMenuNothing, entry), CompleteReward)!;
+
+        private static string? CompleteReward()
+        {
+            GameLeveBoard.CompleteReward();
+            return null;
+        }
 
         public string? Why(IRun run)
         {

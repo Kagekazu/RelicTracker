@@ -265,11 +265,15 @@ public class LeveQuestTests
         public bool CanDo(uint leve) => Doable.Contains(leve);
         public IReadOnlyList<uint> Offered(uint leve) => OnList;
 
-        public IRun Accept(uint leve) => Step($"accept {leve}", () =>
+        public IRun Accept(uint leve, bool takeFiller) => Step($"accept {leve}", () =>
         {
             if (OnList.Contains(leve))
             {
                 Journal.Add(leve);
+            }
+            else if (takeFiller && OnList.FirstOrDefault(other => CanDo(other) && !Held(other)) is var filler and not 0)
+            {
+                Journal.Add(filler);
             }
         });
 
@@ -331,7 +335,7 @@ public class LeveQuestTests
         Assert.Equal(LeveQuestFailure.None, quest.Failure);
         Assert.Equal(Summon, quest.Filler);
         Assert.Equal(
-            [$"accept {Target}", $"accept {Summon}", $"run {Summon}", $"collect {Summon}", $"accept {Target}", $"run {Target}", $"collect {Target}"],
+            [$"accept {Target}", $"run {Summon}", $"collect {Summon}", $"accept {Target}", $"run {Target}", $"collect {Target}"],
             steps.Calls);
     }
 

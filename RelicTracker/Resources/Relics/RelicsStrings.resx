@@ -349,6 +349,12 @@
   <data name="AnimaFillDensity" xml:space="preserve">
     <value>Raise the anima's density to {1:N0} with the weapon equipped (now {0:N0}): FATEs, dungeons, trials and raids all count.</value>
   </data>
+  <data name="PhantomAether" xml:space="preserve">
+    <value>Aether: green {0:N0}/{1:N0}, blue {2:N0}/{1:N0}, red {3:N0}/{1:N0}, yellow {4:N0}/{1:N0}</value>
+  </data>
+  <data name="PhantomFillAetherwells" xml:space="preserve">
+    <value>Fill the aetherwells first: run the High-level Dungeon (green), Alliance Raid (blue), Trial (red) and Normal Raid (yellow) roulettes. Don't abandon the quest, or the aether is lost.</value>
+  </data>
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>Progress</value>
   </data>

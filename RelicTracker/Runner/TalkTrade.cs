@@ -20,12 +20,14 @@ public sealed class TalkTrade(
     private const long ConverseTimeoutMs = 90_000;
     private const long RetryMs = 3_000;
     private const long UnknownListMs = 1_500;
-    private const long QuietMs = 1_000;
+    private const long QuietMs = 500;
+    private const long WindowMs = 500;
     private const long FinishTimeoutMs = 10_000;
 
     public enum Phase { Travel, Talk, Converse, Finish, Done }
 
     private long lastPick;
+    private long lastWindow = long.MinValue;
     private bool travelStarted;
     private long? arrivedAt;
     private bool holdsTalk;
@@ -178,10 +180,14 @@ public sealed class TalkTrade(
                 return;
             }
         }
-        else if (window is not null && world.ListEntries is null && question is null && Due() && window() is { } missing)
+        else if (window is not null && world.ListEntries is null && question is null && (lastWindow == long.MinValue || now - lastWindow >= WindowMs))
         {
-            Fail(TradeFailure.NoShopRow, missing);
-            return;
+            lastWindow = now;
+            if (window() is { } missing)
+            {
+                Fail(TradeFailure.NoShopRow, missing);
+                return;
+            }
         }
 
         if (elapsed > ConverseTimeoutMs)

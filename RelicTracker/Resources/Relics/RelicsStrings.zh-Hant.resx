@@ -349,6 +349,12 @@
   <data name="AnimaFillDensity" xml:space="preserve">
     <value>裝備武器，將魂武的密度提升到 {1:N0}（目前 {0:N0}）：危命任務、迷宮、討伐殲滅戰和大型任務都算。</value>
   </data>
+  <data name="PhantomAether" xml:space="preserve">
+    <value>以太：綠 {0:N0}/{1:N0}，藍 {2:N0}/{1:N0}，紅 {3:N0}/{1:N0}，黃 {4:N0}/{1:N0}</value>
+  </data>
+  <data name="PhantomFillAetherwells" xml:space="preserve">
+    <value>請先裝滿以太井：隨機任務中的高等級迷宮（綠）、聯盟團隊任務（藍）、討伐殲滅戰（紅）和一般團隊任務（黃）。放棄任務會失去已累積的以太。</value>
+  </data>
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>進度</value>
   </data>

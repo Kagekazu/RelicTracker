@@ -41,7 +41,7 @@ public sealed class RetainerRestock(IRetainerWorld world, Func<long> clockMs, IR
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long StepTimeoutMs = 15_000;
     private const long BellRetryMs = 3_000;
-    private const long RetryMs = 750;
+    private const long RetryMs = 500;
     private const long ArrivalMs = 3_000;
 
     private enum Phase { Travel, Bell, List, Items, Leave, Exit, Done }

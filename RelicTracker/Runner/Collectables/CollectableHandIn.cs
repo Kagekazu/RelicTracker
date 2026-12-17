@@ -20,9 +20,10 @@ public sealed record HandInSource(uint Collectable, Func<uint> Valid);
 // Trade collectables for components at a CollectablesShop until `done`, one source collectable after another.
 // Talking to the NPC (the TalkTrade from `open`) ends once the window is open.
 public sealed class CollectableHandIn(ICollectablesWorld world, Func<long> clockMs, Func<TalkTrade> open, int tab, IReadOnlyList<HandInSource> sources, Func<bool> done)
-    : PhasedRun<CollectableHandIn.Phase, HandInFailure>(clockMs, StepMs, Phase.Done)
+    : PhasedRun<CollectableHandIn.Phase, HandInFailure>(clockMs, RetryMs, Phase.Done)
 {
-    private const long StepMs = 1_500;
+    private const long StepMs = 500;
+    private const long RetryMs = 1_500;
     private const long TradeTimeoutMs = 10_000;
     private const long RowWaitMs = 6_000;
 

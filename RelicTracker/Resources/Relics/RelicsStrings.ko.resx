@@ -353,6 +353,12 @@
   <data name="AnimaFillDensity" xml:space="preserve">
     <value>무기를 장비한 채 아니마의 밀도를 {1:N0}까지 올리세요(현재 {0:N0}). 돌발 임무, 던전, 토벌전, 레이드가 모두 포함됩니다.</value>
   </data>
+  <data name="PhantomAether" xml:space="preserve">
+    <value>에테르: 초록 {0:N0}/{1:N0}, 파랑 {2:N0}/{1:N0}, 빨강 {3:N0}/{1:N0}, 노랑 {4:N0}/{1:N0}</value>
+  </data>
+  <data name="PhantomFillAetherwells" xml:space="preserve">
+    <value>먼저 에테르 우물을 채우세요: 무작위 임무 고레벨 던전(초록), 연합 레이드(파랑), 토벌전(빨강), 일반 레이드(노랑). 퀘스트를 포기하면 에테르가 사라집니다.</value>
+  </data>
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>진행도</value>
   </data>

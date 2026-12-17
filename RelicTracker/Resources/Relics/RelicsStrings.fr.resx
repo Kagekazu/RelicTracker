@@ -353,6 +353,12 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
   <data name="AnimaFillDensity" xml:space="preserve">
     <value>Augmentez la densité de l'anima jusqu'à {1:N0} avec l'arme équipée (actuellement {0:N0}) : ALEA, donjons, défis et raids comptent.</value>
   </data>
+  <data name="PhantomAether" xml:space="preserve">
+    <value>Éther : vert {0:N0}/{1:N0}, bleu {2:N0}/{1:N0}, rouge {3:N0}/{1:N0}, jaune {4:N0}/{1:N0}</value>
+  </data>
+  <data name="PhantomFillAetherwells" xml:space="preserve">
+    <value>Remplissez d'abord les puits d'éther avec les missions aléatoires donjons avancés (vert), raids en alliance (bleu), défis (rouge) et raids normaux (jaune). N'abandonnez pas la quête, sinon l'éther est perdu.</value>
+  </data>
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>Progression</value>
   </data>

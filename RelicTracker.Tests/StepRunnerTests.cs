@@ -89,6 +89,23 @@ public class StepRunnerTests
     }
 
     [Fact]
+    public void ActionDoneWhenItGoesIdleMovesOnWithoutSettling()
+    {
+        var runner = new StepRunner(() => now);
+        FakeJob gather = new(), craft = new();
+        runner.Start("k", [Action("gather", gather), Action("craft", craft)], []);
+
+        Run(runner, 100);
+        gather.Busy = true;
+        Run(runner, 1_000);
+        gather.Busy = false;
+        gather.Done = true;
+        Run(runner, 300);
+
+        Assert.Equal(1, craft.Starts);
+    }
+
+    [Fact]
     public void ActionThatGoesIdleUnfinishedStopsTheChain()
     {
         var runner = new StepRunner(() => now);

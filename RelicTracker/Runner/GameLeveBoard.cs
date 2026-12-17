@@ -50,7 +50,7 @@ public static unsafe class GameLeveBoard
     // False (and the list closed) when the leve isn't on it: levemetes offer a rotating choice.
     public static bool Step(uint leve, string name)
     {
-        if (!Ready("GuildLeve", out var board) || board->AtkValuesCount <= Selected)
+        if (!Ready("GuildLeve", out var board) || board->AtkValuesCount <= Selected || board->AtkValues[Rows].UInt == 0)
         {
             return true;
         }
@@ -88,6 +88,15 @@ public static unsafe class GameLeveBoard
         }
 
         return true;
+    }
+
+    // The leve reward window (Complete / Decline) shown after "Collect Reward."
+    public static void CompleteReward()
+    {
+        if (GenericHelpers.TryGetAddonMaster<AddonMaster.JournalResult>("JournalResult", out var result) && result.IsAddonReady)
+        {
+            result.Complete();
+        }
     }
 
     private static bool Ready(string name, out AtkUnitBase* addon) =>

@@ -97,6 +97,13 @@ public sealed partial class PluginUI
             }
         }
 
+        if (stepName == "Umbrae" && IsQuestAccepted(PhantomProgress.AetherQuest) && PhantomProgress.Aether() is { } aether)
+        {
+            ImGui.Spacing();
+            ImGui.TextColored(HeaderColor, RelicsStrings.ZodiacProgressHeader);
+            ImGui.TextWrapped(Loc.Format(RelicsStrings.PhantomAether, aether[0], PhantomProgress.FullAether, aether[1], aether[2], aether[3]));
+        }
+
         ImGui.Spacing();
         ImGui.TextColored(HeaderColor, RelicsStrings.GetMaterials);
         DrawUpgradeItemTasks(upgradeItems, inventoryReady);

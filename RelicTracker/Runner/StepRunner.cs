@@ -161,6 +161,11 @@ public sealed class StepRunner(Func<long> clockMs)
         if (idleSince < 0)
         {
             idleSince = now;
+            if (current.IsDone())
+            {
+                Complete();
+            }
+
             return;
         }
 

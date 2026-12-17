@@ -5,7 +5,7 @@ public interface ILeveSteps
     bool Held(uint leve);
     bool CanDo(uint leve);
     bool CanAccept { get; }
-    IRun Accept(uint leve);
+    IRun Accept(uint leve, bool takeFiller);
     IReadOnlyList<uint> Offered(uint leve);
     IRun Run(uint leve);
     IRun Collect(uint leve);
@@ -70,7 +70,7 @@ public sealed class LeveQuest(ILeveSteps steps, uint target, int rotations) : IR
         }
         else
         {
-            Go(steps.Accept(leve), () => Accepted(leve));
+            Go(steps.Accept(leve, leve == target && rotated < rotations), () => Accepted(leve));
         }
     }
 
@@ -83,7 +83,7 @@ public sealed class LeveQuest(ILeveSteps steps, uint target, int rotations) : IR
         }
 
         var filler = leve == target && ++rotated <= rotations
-            ? steps.Offered(leve).FirstOrDefault(other => other != target && steps.CanDo(other) && !steps.Held(other))
+            ? steps.Offered(leve).Where(other => other != target && steps.CanDo(other)).OrderByDescending(steps.Held).FirstOrDefault()
             : 0;
         if (filler == 0)
         {
