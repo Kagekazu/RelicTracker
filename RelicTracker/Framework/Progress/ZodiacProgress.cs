@@ -61,6 +61,13 @@ public static unsafe class ZodiacProgress
         return new(note.RelicNoteId, note.RelicId, kills, needed, Bits(objectives, 0, 4), Bits(objectives, 4, 3), Bits(objectives, 7, 3), bySlot, objectives);
     }
 
+    // Every kill and objective of the held book is done (the game already counts it on the weapon).
+    public static bool Finished(Book progress, ZodiacBook book) =>
+        progress.Kills >= progress.KillsNeeded
+        && Enumerable.Range(0, book.Dungeons.Count).All(progress.DungeonDone)
+        && Enumerable.Range(0, book.Fates.Count).All(progress.FateDone)
+        && Enumerable.Range(0, book.Leves.Count).All(progress.LeveDone);
+
     // Relic sheet row of an Atma weapon; UIState.RelicNote.RelicId names the weapon a held book belongs to.
     public static uint RelicRow(uint atmaWeapon) =>
         GameSheets.English<Lumina.Excel.Sheets.Relic>().FirstOrDefault(relic => relic.ItemAtma.RowId == atmaWeapon).RowId;

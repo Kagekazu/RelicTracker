@@ -96,14 +96,16 @@ public sealed partial class PluginUI
     private int BookProgress(uint atma)
     {
         var progress = ZodiacProgress.BooksDone(atma) * 100;
-        if (ZodiacProgress.CurrentBook() is { } book)
+        // A finished book is already counted in BooksDone, so it counts as no book held until it is traded in.
+        var book = ZodiacProgress.CurrentBook() is { } held && !(catalog.Books.TryGetValue(held.NoteId, out var data) && ZodiacProgress.Finished(held, data)) ? held : (ZodiacProgress.Book?)null;
+        if (book is { } open)
         {
             // +1 for holding it: buying a book is progress too.
-            progress += 1 + book.Kills + System.Numerics.BitOperations.PopCount(book.Objectives);
+            progress += 1 + open.Kills + System.Numerics.BitOperations.PopCount(open.Objectives);
         }
 
         // Tomestones farmed for the next book are progress too, but never more than buying it.
-        return (progress * 1_000) + (ZodiacProgress.CurrentBook() is null ? (int)Math.Min(PoeticsHeld(), PoeticsPerBook) : 0);
+        return (progress * 1_000) + (book is null ? (int)Math.Min(PoeticsHeld(), PoeticsPerBook) : 0);
     }
 
     private (List<StepAction> Actions, List<string> Manual) PlanBookRound(uint atma, string job, BookFateChecks checks)
@@ -275,30 +277,17 @@ public sealed partial class PluginUI
             }
         }
 
-        // Normally the book completes by itself; if it stays held, opening it from Key Items makes the game finish it.
-        if (!objectivesLeft)
+        // A finished book stays in Key Items until G'jusana trades it for the next one.
+        if (!objectivesLeft && !(PoeticsHeld() < PoeticsPerBook && PlanTomestoneRun(PoeticsTomestone, actions))
+            && BuyBookAction(atma, manual, current.NoteId) is { } next)
         {
-            var openBook = Loc.Format(RelicsStrings.ZodiacOpenFinishedBook, bookName);
-            bool Finished() => ZodiacProgress.CurrentBook()?.NoteId != current.NoteId;
-            actions.Add(new StepAction(
-                openBook,
-                () =>
-                {
-                    OpenKeyItem(book.EventItem);
-                    return null;
-                },
-                () => false,
-                Finished,
-                () => { },
-                WhyUnfinished: () => openBook));
+            actions.Add(next);
         }
 
         return (actions, manual);
     }
 
-    private static unsafe void OpenKeyItem(uint item) => FFXIVClientStructs.FFXIV.Client.UI.Agent.AgentInventoryContext.Instance()->UseItem(item);
-
-    private StepAction? BuyBookAction(uint atma, List<string> manual)
+    private StepAction? BuyBookAction(uint atma, List<string> manual, uint finishedNote = 0)
     {
         var paladin = atma == CurtanaAtma;
         var books = ZodiacProgress.Groups(atma) ?? [];
@@ -335,10 +324,10 @@ public sealed partial class PluginUI
             || TextMatches(categoryText.Value, entry)
             || (swordText is { } sword && TextMatches(sword, entry));
 
-        // Only while no book is held: the other yes/no here discards the held book.
-        bool IsBuyQuestion(string shown) => ZodiacProgress.CurrentBook() is null && TextMatches(question.Value, shown);
+        // Only while no book or the finished one is held: the other yes/no here discards the held book.
+        bool IsBuyQuestion(string shown) => (ZodiacProgress.CurrentBook() is not { } held || held.NoteId == finishedNote) && TextMatches(question.Value, shown);
 
-        static bool Held() => ZodiacProgress.CurrentBook() is not null;
+        bool Held() => ZodiacProgress.CurrentBook() is { } held && held.NoteId != finishedNote;
         return RunAction(
             RelicsStrings.RunnerGetBook,
             () => new TalkTrade(new GameTradeWorld(GJusana, MorDhona, skipTalk: true), () => Environment.TickCount64, IsMenuEntry, string.Empty, IsBuyQuestion, Held),
