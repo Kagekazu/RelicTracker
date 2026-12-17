@@ -16,6 +16,7 @@ namespace RelicTracker.Runner.Fates;
 public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
 {
     private const uint BossIcon = 60722;
+    private const uint NoNpc = 0xE0000000;
     private readonly HashSet<ushort> noStartNpcLogged = [];
 
     private const uint DismountGeneralAction = 23;
@@ -80,7 +81,8 @@ public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
 
         // The NPC only loads near the FATE, so a far-away FATE is walked to first.
         var motivation = Svc.Fates.FirstOrDefault(active => active.FateId == fate) is { } context ? ((FateContext*)context.Address)->MotivationNpc : 0u;
-        if (Svc.Objects.FirstOrDefault(obj => obj.IsTargetable && (motivation != 0 && (obj.BaseId == motivation || obj.EntityId == motivation)
+        // The start NPC is the BattleNpc whose entity id is the FATE's MotivationNpc (as Automaton's FATE tool finds it).
+        if (Svc.Objects.FirstOrDefault(obj => obj.IsTargetable && ((motivation is not (0 or NoNpc) && obj.EntityId == motivation && obj.ObjectKind == ObjectKind.BattleNpc)
                 || (obj.ObjectKind == ObjectKind.EventNpc && ((GameObject*)obj.Address)->FateId == fate))) is not { } npc)
         {
             if (MappingTheRealmIpc.IsTravelling() || Svc.Fates.FirstOrDefault(active => active.FateId == fate) is not { } waiting)
@@ -100,6 +102,13 @@ public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
                 Svc.Log.Information($"[Reliquary] FATE {fate}: no start NPC found (motivation 0x{motivation:X}); nearby: {string.Join(" | ", nearby)}");
             }
 
+            return null;
+        }
+
+        if (GenericHelpers.TryGetAddonMaster<AddonMaster.Talk>("Talk", out var talk) && talk.IsAddonReady)
+        {
+            talk.Click();
+            talkedAt = Environment.TickCount64;
             return null;
         }
 

@@ -278,11 +278,25 @@ public sealed partial class PluginUI
         // Normally the book completes by itself; if it stays held, opening it from Key Items makes the game finish it.
         if (!objectivesLeft)
         {
-            manual.Add(Loc.Format(RelicsStrings.ZodiacOpenFinishedBook, bookName));
+            var openBook = Loc.Format(RelicsStrings.ZodiacOpenFinishedBook, bookName);
+            bool Finished() => ZodiacProgress.CurrentBook()?.NoteId != current.NoteId;
+            actions.Add(new StepAction(
+                openBook,
+                () =>
+                {
+                    OpenKeyItem(book.EventItem);
+                    return null;
+                },
+                () => false,
+                Finished,
+                () => { },
+                WhyUnfinished: () => openBook));
         }
 
         return (actions, manual);
     }
+
+    private static unsafe void OpenKeyItem(uint item) => FFXIVClientStructs.FFXIV.Client.UI.Agent.AgentInventoryContext.Instance()->UseItem(item);
 
     private StepAction? BuyBookAction(uint atma, List<string> manual)
     {
