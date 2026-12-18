@@ -1,3 +1,4 @@
+using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -46,29 +47,26 @@ public sealed partial class PluginUI
             ? config.DetailJob
             : jobList.ElementAtOrDefault(DefaultJobSlot(weapon, ownership)) ?? string.Empty;
 
-        DrawFinishRelicButton(weapon, job, jobList.IndexOf(job), ownership, DrawRelicWeaponStatusChips());
+        DrawRelicWeaponStatusChip();
+        DrawFinishRelicButton(weapon, job, jobList.IndexOf(job), ownership, rightAligned: true);
         EndStickyHeader();
 
         var slotIndex = jobList.IndexOf(job);
         DrawWeaponUpgradeDetail(weapon, jobList, job, slotIndex, ownership);
     }
 
-    private bool DrawRelicWeaponStatusChips()
+    private void DrawRelicWeaponStatusChip()
     {
-        ImGui.Spacing();
-        var chip = false;
         if (!MogVaultIpc.IsReady && !CollectActive)
         {
+            ImGui.SameLine();
             DrawStatusChip(RelicsStrings.SavedProgress, StatusChipKind.Muted);
-            chip = true;
         }
         else if (CollectActive && ffxivCollect.IsLoading)
         {
+            ImGui.SameLine();
             DrawStatusChip(RelicsStrings.Syncing, StatusChipKind.Warn);
-            chip = true;
         }
-
-        return chip;
     }
 
     private static string QuestDetailsStep(RelicLine line, string stepName) =>
@@ -106,24 +104,38 @@ public sealed partial class PluginUI
     private static string[] ChecklistLines(string? checklist) =>
         checklist?.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) ?? [];
 
-    private static void DrawRelicChecklist(IEnumerable<string> checklist)
+    private static void DrawRelicChecklist(IReadOnlyCollection<string> checklist, string? turnIn = null)
     {
-        using var lines = checklist.GetEnumerator();
-        if (!lines.MoveNext())
+        if (checklist.Count == 0 && turnIn is null)
         {
             return;
         }
 
-        ImGui.TextColored(HeaderColor, RelicsStrings.WhatToDo);
-        do
+        using var card = Widgets.Card(checklist.Count > 0 ? RelicsStrings.WhatToDo : RelicsStrings.TurnIn);
+        foreach (var line in checklist)
         {
-            ImGui.Bullet();
-            ImGui.SameLine();
-            ImGui.TextWrapped(lines.Current);
+            DrawBullet(line);
         }
-        while (lines.MoveNext());
 
-        ImGui.Spacing();
+        if (turnIn is null)
+        {
+            return;
+        }
+
+        if (checklist.Count > 0)
+        {
+            ImGui.Spacing();
+            ImGui.TextColored(HeaderColor, RelicsStrings.TurnIn);
+        }
+
+        ImGui.TextWrapped(turnIn);
+    }
+
+    private static void DrawBullet(string text)
+    {
+        ImGui.Bullet();
+        ImGui.SameLine();
+        ImGui.TextWrapped(text);
     }
 
     private void DrawArtisanCraftButton(RelicLine line, string stepName, int slotIndex)
@@ -364,7 +376,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.PushTextWrapPos(0f);
+        using var card = Widgets.Card();
         if (LucisToolShortcut.IsUnlocked(line, ownership, slotIndex))
         {
             ImGui.TextColored(
@@ -385,9 +397,6 @@ public sealed partial class PluginUI
                     ? Loc.Format(RelicsStrings.TipOnceLucisToolIsDoneSalvagerSellsOtherCategoryLucisToolsForGilEach, LucisCategoryLabel(category), LucisToolShortcut.SalvagerGil)
                     : Loc.Format(RelicsStrings.MaterialsCountsJobToolAsFirstCategoryLucisThenBuyThisToolForGil, GameText.Job(jobs[first]), LucisCategoryLabel(category), LucisToolShortcut.SalvagerGil));
         }
-
-        ImGui.PopTextWrapPos();
-        ImGui.Spacing();
     }
 
     private bool IsStepUnlockedOnAnyJob(RelicLine line, string stepName)

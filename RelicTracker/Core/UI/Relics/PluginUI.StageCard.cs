@@ -1,3 +1,4 @@
+using Genesis;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
 
@@ -36,12 +37,9 @@ public sealed partial class PluginUI
     private void DrawStageCard(RelicLine line, string job, int slot, int tier, int current, int tierCount, RelicOwnership ownership)
     {
         var stepName = line.StepName(tier);
-        BeginPanel("stage_card");
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextColored(HeaderColor, Loc.Format(RelicsStrings.StageOfJob, tier + 1, tierCount, GameText.Name(stepName), GameText.Job(job)));
+        using var card = Widgets.Card(Loc.Format(RelicsStrings.StageOfJob, tier + 1, tierCount, GameText.Name(stepName), GameText.Job(job)));
         if (ownership.IsStepDoneOrManual(line, slot, tier))
         {
-            ImGui.SameLine();
             DrawStatusChip(RelicsStrings.StageFinished, StatusChipKind.Ok);
         }
         else if (tier > current)
@@ -62,11 +60,9 @@ public sealed partial class PluginUI
                 DrawWrapped(MutedColor, RelicsStrings.StageNotAutomated);
             }
         }
-
-        EndPanel();
     }
 
-    private void DrawFinishRelicButton(RelicLine line, string job, int slot, RelicOwnership ownership, bool sameLine)
+    private void DrawFinishRelicButton(RelicLine line, string job, int slot, RelicOwnership ownership, bool rightAligned)
     {
         var current = slot < 0 ? int.MaxValue : CurrentStepTier(line, slot, ownership);
         if (current >= VisibleTierCount(line) || !StageRunnable(line, line.StepName(current), slot) || WaitsForFirstLucis(line, slot))
@@ -75,14 +71,25 @@ public sealed partial class PluginUI
         }
 
         var (wrongJob, gearset) = JobFor(line, line.StepName(current), job);
-        if (sameLine)
+        var label = Loc.Format(RelicsStrings.FinishThisRelicFor, GameText.Job(job));
+        if (rightAligned)
         {
+            var width = ImGui.CalcTextSize(label).X + (ImGui.GetStyle().FramePadding.X * 2f);
+            var left = ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - width;
             ImGui.SameLine();
+            if (ImGui.GetCursorPosX() <= left)
+            {
+                ImGui.SetCursorPosX(left);
+            }
+            else
+            {
+                ImGui.NewLine();
+            }
         }
 
         using (ImRaii.Disabled(stepRunner.IsRunning || (wrongJob && gearset < 0)))
         {
-            if (ImGui.Button(Loc.Format(RelicsStrings.FinishThisRelicFor, GameText.Job(job)) + "##runner_chain"))
+            if (ImGui.Button(label + "##runner_chain"))
             {
                 chainLine = line;
                 chainSlot = slot;
@@ -132,21 +139,16 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - PanelPadX);
         ImGui.TextColored(WarningColor, RelicsStrings.RunnerStillYours);
         for (var index = 0; index < tasks.Length; index++)
         {
-            ImGui.Bullet();
-            ImGui.SameLine();
-            ImGui.TextWrapped(tasks[index]);
+            DrawBullet(tasks[index]);
             if (HelperNeededBy(tasks[index]) is { } helper
-                && ImGui.SmallButton(Loc.Format(RelicsStrings.SetUpHelper, helper) + "##setup_helper" + index))
+                && ImGui.Button(Loc.Format(RelicsStrings.SetUpHelper, helper) + "##setup_helper" + index))
             {
                 OpenHelpers();
             }
         }
-
-        ImGui.PopTextWrapPos();
     }
 
     private static string? StageHint(StagePlan plan) =>

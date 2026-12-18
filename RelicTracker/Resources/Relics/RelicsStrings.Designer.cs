@@ -1437,12 +1437,6 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string ZodiacBookProgress {
-            get {
-                return ResourceManager.GetString("ZodiacBookProgress", resourceCulture);
-            }
-        }
-
         internal static string ZodiacBooksDone {
             get {
                 return ResourceManager.GetString("ZodiacBooksDone", resourceCulture);

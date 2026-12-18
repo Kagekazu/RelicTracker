@@ -364,9 +364,6 @@
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>Progress</value>
   </data>
-  <data name="ZodiacBookProgress" xml:space="preserve">
-    <value>Books finished: {0}. Current book: {1}/{2} kills, {3}/3 dungeons, {4}/3 FATEs, {5}/3 leves.</value>
-  </data>
   <data name="ZodiacBooksDone" xml:space="preserve">
     <value>Books finished: {0}. No book in progress.</value>
   </data>

@@ -1,5 +1,6 @@
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
+using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -123,7 +124,7 @@ public sealed partial class PluginUI
         var (wrongJob, gearset) = JobFor(line, stepName, job);
         using (ImRaii.Disabled(stepRunner.IsRunning || (wrongJob && gearset < 0)))
         {
-            if (ImGui.Button(RelicsStrings.DoThisStep + "##runner_start"))
+            if (Widgets.PrimaryButton(RelicsStrings.DoThisStep + "##runner_start"))
             {
                 chainLine = null;
                 StartStage(line, stepName, slot, withTurnIn: true, $"{GameText.Name(stepName)} ({GameText.Job(job)})");

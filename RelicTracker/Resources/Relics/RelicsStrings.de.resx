@@ -365,9 +365,6 @@
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>Fortschritt</value>
   </data>
-  <data name="ZodiacBookProgress" xml:space="preserve">
-    <value>Abgeschlossene Tafeln: {0}. Aktuelle Tafel: {1}/{2} besiegte Gegner, {3}/3 Dungeons, {4}/3 FATEs, {5}/3 Freibriefe.</value>
-  </data>
   <data name="ZodiacBooksDone" xml:space="preserve">
     <value>Abgeschlossene Tafeln: {0}. Keine Tafel in Arbeit.</value>
   </data>

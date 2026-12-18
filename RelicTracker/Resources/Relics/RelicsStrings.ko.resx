@@ -368,9 +368,6 @@
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>진행도</value>
   </data>
-  <data name="ZodiacBookProgress" xml:space="preserve">
-    <value>완료한 책: {0}. 현재 책: 처치 {1}/{2}, 던전 {3}/3, 돌발 임무 {4}/3, 길드 의뢰 {5}/3.</value>
-  </data>
   <data name="ZodiacBooksDone" xml:space="preserve">
     <value>완료한 책: {0}. 진행 중인 책이 없습니다.</value>
   </data>

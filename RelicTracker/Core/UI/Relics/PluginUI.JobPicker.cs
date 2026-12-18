@@ -32,14 +32,11 @@ public sealed partial class PluginUI
             var name = GameText.Job(jobs[row]);
             var label = next >= tiers ? $"{name} ✓" : next == 0 ? name : $"{name} {next + 1}/{tiers}";
             WrapSameLine(row > 0, ImGui.CalcTextSize(label).X + ImGui.GetStyle().FramePadding.X * 2, right);
-            using (ImRaii.PushColor(ImGuiCol.Button, Theme.Colors.ControlActive, row == slot))
-            using (ImRaii.PushColor(ImGuiCol.Text, row == slot ? Theme.Colors.Accent.Bright : next >= tiers ? GoodColor : next == 0 ? MutedColor : Theme.Colors.Text))
+            var color = row == slot ? Theme.Colors.Accent.Bright : next >= tiers ? GoodColor : next == 0 ? MutedColor : Theme.Colors.Text;
+            if (Widgets.ChoiceButton(label + "##job_chip" + row, row == slot, color))
             {
-                if (ImGui.Button(label + "##job_chip" + row))
-                {
-                    SelectJob(line, jobs[row]);
-                    selected = Math.Min(next, tiers - 1);
-                }
+                SelectJob(line, jobs[row]);
+                selected = Math.Min(next, tiers - 1);
             }
 
             if (ImGui.IsItemHovered())
@@ -60,13 +57,13 @@ public sealed partial class PluginUI
             var done = ownership.IsStepDoneOrManual(line, slot, tier);
             var label = done ? $"✓ {GameText.Name(line.StepName(tier))}" : tier == current ? $"● {GameText.Name(line.StepName(tier))}" : GameText.Name(line.StepName(tier));
             var width = ImGui.CalcTextSize(label).X;
-            if (tier > 0)
+            var arrow = ImGui.CalcTextSize("›").X + ImGui.GetStyle().ItemSpacing.X;
+            if (WrapSameLine(tier > 0, arrow + width, right))
             {
-                WrapSameLine(true, ImGui.CalcTextSize("›").X, right);
                 ImGui.TextColored(MutedColor, "›");
+                ImGui.SameLine();
             }
 
-            WrapSameLine(tier > 0, width, right);
             using (ImRaii.PushColor(ImGuiCol.Text, done ? GoodColor : tier == current ? WarningColor : MutedColor))
             {
                 if (ImGui.Selectable(label + "##stage" + tier, tier == selected, ImGuiSelectableFlags.None, new(width, 0)))
@@ -98,11 +95,14 @@ public sealed partial class PluginUI
         return selected;
     }
 
-    private static void WrapSameLine(bool sameLine, float width, float right)
+    private static bool WrapSameLine(bool sameLine, float width, float right)
     {
-        if (sameLine && ImGui.GetItemRectMax().X + ImGui.GetStyle().ItemSpacing.X + width <= right)
+        var fits = sameLine && ImGui.GetItemRectMax().X + ImGui.GetStyle().ItemSpacing.X + width <= right;
+        if (fits)
         {
             ImGui.SameLine();
         }
+
+        return fits;
     }
 }

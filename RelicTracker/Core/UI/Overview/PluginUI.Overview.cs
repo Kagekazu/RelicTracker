@@ -1,5 +1,7 @@
 using Dalamud.Interface.Textures;
+using Dalamud.Interface.Utility;
 using Lumina.Excel.Sheets;
+using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Overview;
@@ -20,6 +22,7 @@ public sealed partial class PluginUI
         }
 
         var listWidth = Math.Min(ImGui.GetFontSize() * 17f, ImGui.GetContentRegionAvail().X * 0.38f);
+        using (ImRaii.PushColor(ImGuiCol.ChildBg, Theme.Colors.Track with { W = Theme.Colors.Track.W * 0.5f }))
         using (var list = ImRaii.Child("##relic_list", new(listWidth, -1), true))
         {
             if (list)
@@ -76,7 +79,6 @@ public sealed partial class PluginUI
     private static void DrawGroupHeader(string title)
     {
         ImGui.Spacing();
-        ImGui.Separator();
         ImGui.TextColored(HeaderColor, title);
     }
 
@@ -130,48 +132,48 @@ public sealed partial class PluginUI
         string expansion, string name, string kind, uint itemId, int done, int total, float progress, string? sub)
     {
         using var id = ImRaii.PushId($"{expansion}/{name}/{kind}");
-        var lineHeight = ImGui.GetTextLineHeight();
-        var height = sub is null ? ImGui.GetFrameHeight() : lineHeight * 2 + ImGui.GetStyle().ItemSpacing.Y;
+        var scale = ImGuiHelpers.GlobalScale;
+        var padding = 8f * scale;
+        var icon = 28f * scale;
+        var bar = 4f * scale;
         var selected = config.DetailCollectType == name && config.DetailExpansionId == expansion;
         var finished = done == total && total > 0;
         var count = finished ? $"{done}/{total} ✓" : $"{done}/{total}";
-        var icon = ImGui.GetFrameHeight();
-        var start = ImGui.GetCursorPos();
-        var spacing = ImGui.GetStyle().ItemSpacing.X;
-        var end = start.X + ImGui.GetContentRegionAvail().X;
-        var right = end - ImGui.CalcTextSize(count).X;
-        var left = start.X + icon + spacing;
         var title = GameText.Name(name);
-        var shownTitle = Fit(title, right - spacing - left);
-        var shownSub = sub is null ? null : Fit(sub, end - left);
-        if (ImGui.Selectable("##Open", selected, ImGuiSelectableFlags.None, new Vector2(0, height)))
+        var start = ImGui.GetCursorPos();
+        var left = start.X + padding + icon + padding;
+        var end = start.X + ImGui.GetContentRegionAvail().X - padding;
+        var right = end - ImGui.CalcTextSize(count).X;
+        var titleWidth = Math.Max(icon, right - padding - left);
+        var titleHeight = ImGui.CalcTextSize(title, false, titleWidth).Y;
+        var subHeight = sub is null ? 0f : ImGui.CalcTextSize(sub, false, end - left).Y;
+        var content = Math.Max(icon, titleHeight + subHeight);
+        if (Widgets.ListRow("##Open", content + (padding * 2f) + bar, selected))
         {
             OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, expansion, name));
         }
 
-        if (ImGui.IsItemHovered())
-        {
-            var tooltip = Loc.Format(OverviewStrings.ProgressCountAndKind, done, total, kind);
-            ImGui.SetTooltip(shownTitle == title && shownSub == sub ? tooltip : $"{title}\n{(sub is null ? tooltip : $"{sub}\n{tooltip}")}");
-        }
-
+        Tooltip(Loc.Format(OverviewStrings.ProgressCountAndKind, done, total, kind));
         var after = ImGui.GetCursorPos();
-        var textTop = start.Y + (sub is null ? (height - lineHeight) / 2 : 0);
-        ImGui.SetCursorPos(start);
+        ImGui.SetCursorPos(start + new Vector2(padding));
         DrawSeriesIcon(itemId, icon);
-        ImGui.SetCursorPos(new Vector2(left, textTop));
-        ImGui.TextUnformatted(shownTitle);
-        if (shownSub is not null)
+        ImGui.SetCursorPos(new Vector2(left, start.Y + padding + (sub is null ? (content - titleHeight) / 2f : 0f)));
+        ImGui.PushTextWrapPos(left + titleWidth);
+        ImGui.TextUnformatted(title);
+        ImGui.PopTextWrapPos();
+        if (sub is not null)
         {
-            ImGui.SetCursorPosX(left);
-            ImGui.TextColored(MutedColor, shownSub);
+            ImGui.SetCursorPos(new Vector2(left, start.Y + padding + titleHeight));
+            ImGui.PushTextWrapPos(end);
+            ImGui.TextColored(MutedColor, sub);
+            ImGui.PopTextWrapPos();
         }
 
-        ImGui.SetCursorPos(new Vector2(right, textTop));
+        ImGui.SetCursorPos(new Vector2(right, start.Y + padding + (sub is null ? (content - ImGui.GetTextLineHeight()) / 2f : 0f)));
         ImGui.TextColored(finished ? GoodColor : MutedColor, count);
+        ImGui.SetCursorPos(new Vector2(start.X + padding, start.Y + padding + content + (padding / 2f)));
+        Widgets.Bar(progress, end - start.X - padding, progress >= 1f ? GoodColor : ProgressColor);
         ImGui.SetCursorPos(after);
-        using var fill = ImRaii.PushColor(ImGuiCol.PlotHistogram, progress >= 1f ? GoodColor : ProgressColor);
-        ImGui.ProgressBar(Math.Clamp(progress, 0f, 1f), new Vector2(-1, lineHeight * 0.2f), string.Empty);
     }
 
     private static void DrawSeriesIcon(uint itemId, float size, float alpha = 1f)

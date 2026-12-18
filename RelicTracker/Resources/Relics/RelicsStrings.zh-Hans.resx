@@ -365,9 +365,6 @@
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>进度</value>
   </data>
-  <data name="ZodiacBookProgress" xml:space="preserve">
-    <value>已完成 {0} 本书。当前书：击杀 {1}/{2}，迷宫 {3}/3，危命任务 {4}/3，理符任务 {5}/3。</value>
-  </data>
   <data name="ZodiacBooksDone" xml:space="preserve">
     <value>已完成 {0} 本书。目前没有进行中的书。</value>
   </data>

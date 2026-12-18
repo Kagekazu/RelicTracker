@@ -85,8 +85,7 @@ public sealed partial class PluginUI
 
         if (!IsStepUnlockedOnAnyJob(weapon, stepName))
         {
-            ImGui.Spacing();
-            ImGui.TextColored(HeaderColor, RelicsStrings.UnlockOnce);
+            using var card = Widgets.Card(RelicsStrings.UnlockOnce);
             foreach (var objective in checklist.Where(line => line.StartsWith("Once: ", StringComparison.Ordinal)))
             {
                 ImGui.TextWrapped(Sentence(objective[6..]));
@@ -100,17 +99,17 @@ public sealed partial class PluginUI
 
         if (stepName == "Umbrae" && IsQuestAccepted(PhantomProgress.AetherQuest) && PhantomProgress.Aether() is { } aether)
         {
-            ImGui.Spacing();
-            ImGui.TextColored(HeaderColor, RelicsStrings.ZodiacProgressHeader);
+            using var card = Widgets.Card(RelicsStrings.ZodiacProgressHeader);
             ImGui.TextWrapped(Loc.Format(RelicsStrings.PhantomAether, aether[0], PhantomProgress.FullAether, aether[1], aether[2], aether[3]));
         }
 
-        ImGui.Spacing();
-        ImGui.TextColored(HeaderColor, RelicsStrings.GetMaterials);
-        DrawUpgradeItemTasks(upgradeItems, inventoryReady);
+        if (upgradeItems.Length > 0)
+        {
+            using var card = Widgets.Card(RelicsStrings.GetMaterials);
+            DrawUpgradeItemTasks(upgradeItems, inventoryReady);
+        }
 
-        ImGui.Spacing();
-        ImGui.TextColored(HeaderColor, RelicsStrings.TurnIn);
+        using var turnIn = Widgets.Card(RelicsStrings.TurnIn);
         var arcanite = upgradeItems.FirstOrDefault(item => GameSheets.English<Lumina.Excel.Sheets.Item>().GetRowOrDefault(item.ItemId)?.Name.ToString()
                            .Contains("Arcanite", StringComparison.OrdinalIgnoreCase) == true).Name
                        ?? RelicsStrings.Arcanite;
@@ -147,7 +146,7 @@ public sealed partial class PluginUI
         bool unlockHasCrafts = showUnlock && unlockItems.Any(item => item.Obtain == "craft");
         if (showUnlock)
         {
-            ImGui.TextColored(HeaderColor, RelicsStrings.UnlockOnce);
+            using var card = Widgets.Card(RelicsStrings.UnlockOnce);
             foreach (var objective in checklist.Where(line => line.StartsWith("Once: ", StringComparison.Ordinal)))
             {
                 ImGui.TextWrapped(Sentence(objective[6..]));
@@ -182,7 +181,6 @@ public sealed partial class PluginUI
                 || lastObjective.StartsWith("Deliver ", StringComparison.Ordinal)
                 || lastObjective.StartsWith("Turn ", StringComparison.Ordinal)
                 || lastObjective.StartsWith("Trade ", StringComparison.Ordinal));
-        DrawRelicChecklist(endsWithTurnIn ? objectives[..^1] : objectives);
         DrawLucisSalvagerHint(weapon, slot);
 
         if (data.Expansions.TryGetValue(weapon.Expansion, out var sheet))
@@ -197,20 +195,20 @@ public sealed partial class PluginUI
         bool craftBesideItem = zodiacStart && upgradeItems.Any(item => item.Obtain == "craft");
         if (upgradeItems.Length > 0)
         {
-            ImGui.TextColored(HeaderColor, RelicsStrings.GetMaterials);
+            using var card = Widgets.Card(RelicsStrings.GetMaterials);
             DrawUpgradeItemTasks(upgradeItems, inventoryReady,
                 craftBesideItem ? () => DrawArtisanCraftButton(weapon, stepName, slot) : null);
+            if (!unlockHasCrafts && !craftBesideItem)
+            {
+                DrawArtisanCraftButton(weapon, stepName, slot);
+            }
         }
-        if (!unlockHasCrafts && !craftBesideItem)
+        else if (!unlockHasCrafts)
         {
             DrawArtisanCraftButton(weapon, stepName, slot);
         }
-        if (endsWithTurnIn)
-        {
-            ImGui.Spacing();
-            ImGui.TextColored(HeaderColor, RelicsStrings.TurnIn);
-            ImGui.TextWrapped(objectives[^1]);
-        }
+
+        DrawRelicChecklist(endsWithTurnIn ? objectives[..^1] : objectives, endsWithTurnIn ? objectives[^1] : null);
     }
 
     private void DrawZodiacProgress(RelicLine weapon, string stepName, int slot)
@@ -229,9 +227,7 @@ public sealed partial class PluginUI
         uint From(string step) => weapon.RelicId(slot, weapon.Steps.IndexOf(step));
         string? text = stepName switch
         {
-            "Animus" => ZodiacProgress.CurrentBook() is { } book
-                ? Loc.Format(RelicsStrings.ZodiacBookProgress, BooksFinished(From("Atma")), book.Kills, book.KillsNeeded, book.Dungeons, book.Fates, book.Leves)
-                : Loc.Format(RelicsStrings.ZodiacBooksDone, BooksFinished(From("Atma"))),
+            "Animus" => Loc.Format(ZodiacProgress.CurrentBook() is null ? RelicsStrings.ZodiacBooksDone : RelicsStrings.ZodiacBooksFinished, BooksFinished(From("Atma"))),
             "Nexus" => ZodiacProgress.Light(From("Novus")) is { } light
                 ? Loc.Format(RelicsStrings.ZodiacLight, light, ZodiacProgress.FullLight)
                 : RelicsStrings.ZodiacNovusNotSoulglazed,
@@ -246,14 +242,12 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.TextColored(HeaderColor, RelicsStrings.ZodiacProgressHeader);
+        using var card = Widgets.Card(RelicsStrings.ZodiacProgressHeader);
         ImGui.TextWrapped(text);
         if (stepName == "Animus" && ZodiacProgress.CurrentBook() is { } current && catalog.Books.TryGetValue(current.NoteId, out var objectives))
         {
             DrawBookObjectives(objectives, current);
         }
-
-        ImGui.Spacing();
     }
 
     private void DrawAnimaProgress(RelicLine weapon, string stepName, int slot)
@@ -280,31 +274,44 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.TextColored(HeaderColor, RelicsStrings.ZodiacProgressHeader);
+        using var card = Widgets.Card(RelicsStrings.ZodiacProgressHeader);
         ImGui.TextWrapped(text);
-        ImGui.Spacing();
     }
 
     private static void DrawBookObjectives(ZodiacBook book, ZodiacProgress.Book progress)
     {
-        var label = $"{RelicsStrings.ZodiacBookObjectives}: {SheetText<Lumina.Excel.Sheets.EventItem>(book.EventItem, row => row.Name)}";
-        using var node = ImRaii.TreeNode(label + "##book_objectives", ImGuiTreeNodeFlags.DefaultOpen);
-        if (!node)
-        {
-            return;
-        }
+        DrawWrapped(MutedColor, $"{RelicsStrings.ZodiacBookObjectives}: {SheetText<Lumina.Excel.Sheets.EventItem>(book.EventItem, row => row.Name)}");
+        ImGui.Spacing();
+        var groups = BookObjectives(book, progress);
+        Widgets.Columns(230f,
+            () => DrawBookGroups(groups.Where((_, index) => index != BookKillsGroup)),
+            () => DrawBookGroups([groups[BookKillsGroup]]));
+    }
 
-        foreach (var (header, items) in BookObjectives(book, progress))
+    private static void DrawBookGroups(IEnumerable<(string Header, List<(char Mark, string Text)> Items)> groups)
+    {
+        foreach (var (header, items) in groups)
         {
-            ImGui.TextColored(HeaderColor, $"{HeadingMark} {header}");
-            using var indent = ImRaii.PushIndent();
+            var fraction = (float)items.Count(item => item.Mark == Done) / Math.Max(1, items.Count);
+            ImGui.TextUnformatted(header);
+            Widgets.Bar(fraction, Widgets.Available, fraction >= 1f ? GoodColor : ProgressColor);
             foreach (var (mark, text) in items)
             {
-                ImGui.TextColored(MarkColor(mark), $"{mark} {text}");
+                DrawMarked(mark, text);
             }
+
+            ImGui.Spacing();
         }
     }
 
+    private static void DrawMarked(char mark, string text)
+    {
+        ImGui.TextColored(MarkColor(mark), mark.ToString());
+        ImGui.SameLine(0f, ImGui.GetFontSize() * 0.3f);
+        DrawWrapped(MarkColor(mark), text);
+    }
+
+    private const int BookKillsGroup = 2;
     private const char Done = '✓';
     private const char Started = '●';
     private const char NotStarted = '·';
@@ -346,34 +353,36 @@ public sealed partial class PluginUI
             bool ready = item.Resolved && inventoryReady && remaining == 0;
             string state = !item.Resolved ? Loc.Format(RelicsStrings.CountNeeded, item.Need)
                 : ready ? RelicsStrings.Ready : remaining == 0 ? RelicsStrings.InBags : Loc.Format(RelicsStrings.CountLeft, remaining);
-            float indent = ImGui.GetFontSize() * item.Depth;
-            if (indent > 0)
-            {
-                ImGui.Indent(indent);
-            }
             using var id = ImRaii.PushId(item.Name);
+            using var indent = ImRaii.PushIndent(ImGui.GetFontSize() * item.Depth, false, item.Depth > 0);
             string source = item.IsCraftProduct ? RelicsStrings.TurnInSource : item.IsPrecraft ? RelicsStrings.Precraft : item.IsScrip ? RelicsStrings.Scrips : item.Where ?? string.Empty;
-            ImGui.Separator();
-            DrawSeriesIcon(item.ItemId, ImGui.GetFrameHeight());
-            ImGui.SameLine();
-            ImGui.AlignTextToFramePadding();
-            ImGui.TextColored(ready ? GoodColor : ShortColor, state);
-            ImGui.SameLine();
-            ImGui.TextUnformatted(item.Name);
             var counts = item.Resolved
                 ? Loc.Format(RelicsStrings.NeedHave, item.Need, item.OwnedInventory)
                 : Loc.Format(RelicsStrings.NeedInventoryCountUnavailable, item.Need);
             var credit = item.OwnedQuestCredit > 0 ? Loc.Format(RelicsStrings.CoveredByQuestRewards, item.OwnedQuestCredit) : null;
-            DrawWrapped(MutedColor, string.Join(" · ", new[] { counts, source, credit }.Where(part => !string.IsNullOrEmpty(part))));
+            var details = string.Join(" · ", new[] { counts, source, credit }.Where(part => !string.IsNullOrEmpty(part)));
+
+            var icon = ImGui.GetFrameHeight() * 1.3f;
+            var start = ImGui.GetCursorPos();
+            var chipLeft = start.X + Widgets.Available - Widgets.ChipWidth(state);
+            DrawSeriesIcon(item.ItemId, icon);
+            ImGui.SetCursorPos(start with { X = chipLeft });
+            Widgets.Chip(state, ready ? GoodColor : ShortColor);
+            ImGui.SetCursorPos(start with { X = start.X + icon + ImGui.GetStyle().ItemSpacing.X });
+            ImGui.BeginGroup();
+            ImGui.PushTextWrapPos(chipLeft - ImGui.GetStyle().ItemSpacing.X);
+            ImGui.TextUnformatted(item.Name);
+            DrawWrapped(MutedColor, details);
+            ImGui.PopTextWrapPos();
             if (item.Obtain == "craft" && drawCraft is not null)
             {
                 drawCraft();
                 drawCraft = null;
             }
-            if (indent > 0)
-            {
-                ImGui.Unindent(indent);
-            }
+
+            ImGui.EndGroup();
+            ImGui.SetCursorPos(start with { Y = Math.Max(ImGui.GetCursorPosY(), start.Y + icon + ImGui.GetStyle().ItemSpacing.Y) });
+            ImGui.Dummy(System.Numerics.Vector2.Zero);
         }
     }
 

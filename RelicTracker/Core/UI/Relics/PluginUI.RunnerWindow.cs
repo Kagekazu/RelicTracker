@@ -152,9 +152,9 @@ public sealed partial class PluginUI
             if (config.ShowRunnerTargets)
             {
                 using var indent = ImRaii.PushIndent();
-                foreach (var target in group.Targets)
+                foreach (var target in group.Targets.Where(target => target.Length > 1))
                 {
-                    DrawWrapped(MarkColor(target.FirstOrDefault()), target);
+                    DrawMarked(target[0], target[1..].TrimStart());
                 }
             }
         }
@@ -207,7 +207,7 @@ public sealed partial class PluginUI
             ImGui.SameLine();
         }
 
-        DrawFinishRelicButton(line, job, slot, ownership, sameLine: false);
+        DrawFinishRelicButton(line, job, slot, ownership, rightAligned: false);
         ImGui.SameLine();
     }
 

@@ -368,9 +368,6 @@
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>進行状況</value>
   </data>
-  <data name="ZodiacBookProgress" xml:space="preserve">
-    <value>達成した文書: {0}。現在の文書: 討伐 {1}/{2}、ダンジョン {3}/3、FATE {4}/3、リーヴ {5}/3。</value>
-  </data>
   <data name="ZodiacBooksDone" xml:space="preserve">
     <value>達成した文書: {0}。進行中の文書はありません。</value>
   </data>

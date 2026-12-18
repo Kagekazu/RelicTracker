@@ -14,10 +14,6 @@ public sealed partial class PluginUI
         Muted,
     }
 
-    private static readonly Vector4 ChipOkBg = new(0.18f, 0.38f, 0.24f, 0.95f);
-    private static readonly Vector4 ChipWarnBg = new(0.42f, 0.32f, 0.10f, 0.95f);
-    private static readonly Vector4 ChipMutedBg = new(0.22f, 0.22f, 0.25f, 0.95f);
-
     private const float PanelPadX = 12f;
     private const float PanelPadY = 10f;
 
@@ -146,31 +142,12 @@ public sealed partial class PluginUI
         ImGui.Dummy(new Vector2(0, 8));
     }
 
-    private void DrawStatusChip(string label, StatusChipKind kind)
+    private static void DrawStatusChip(string label, StatusChipKind kind) => Widgets.Chip(label, kind switch
     {
-        Vector4 bg = kind switch
-        {
-            StatusChipKind.Ok => ChipOkBg,
-            StatusChipKind.Warn => ChipWarnBg,
-            _ => ChipMutedBg
-        };
-        Vector4 fg = kind switch
-        {
-            StatusChipKind.Ok => GoodColor,
-            StatusChipKind.Warn => WarningColor,
-            _ => MutedColor
-        };
-
-        ImGui.PushStyleColor(ImGuiCol.Button, bg);
-        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, bg);
-        ImGui.PushStyleColor(ImGuiCol.ButtonActive, bg);
-        ImGui.PushStyleColor(ImGuiCol.Text, fg);
-        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 11f);
-        ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, new Vector2(10f, 3f));
-        ImGui.SmallButton(label);
-        ImGui.PopStyleVar(2);
-        ImGui.PopStyleColor(4);
-    }
+        StatusChipKind.Ok => GoodColor,
+        StatusChipKind.Warn => WarningColor,
+        _ => MutedColor,
+    });
 
     private void TriggerProgressRecheck()
     {

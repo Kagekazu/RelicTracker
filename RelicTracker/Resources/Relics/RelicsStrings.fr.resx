@@ -368,9 +368,6 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
   <data name="ZodiacProgressHeader" xml:space="preserve">
     <value>Progression</value>
   </data>
-  <data name="ZodiacBookProgress" xml:space="preserve">
-    <value>Livres terminés : {0}. Livre en cours : {1}/{2} ennemis vaincus, {3}/3 donjons, {4}/3 ALEA, {5}/3 mandats.</value>
-  </data>
   <data name="ZodiacBooksDone" xml:space="preserve">
     <value>Livres terminés : {0}. Aucun livre en cours.</value>
   </data>
