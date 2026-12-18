@@ -6,51 +6,29 @@
 
 **All the relics, a lot less grind.**
 
-Pick a relic, press a button, and let your plugins do the boring parts.
-
 </div>
 
-## Why you'll like it
+See what every relic weapon, tool and armor set still needs, on all your jobs. For weapons and tools, press **Do this step** and your helper plugins do the quests, shopping, crafting, farming and trading.
 
-- **Know where you are.** Every relic weapon, tool and armor set, on every job: what's done, what's next and what it still needs.
-- **Do this step.** One button does the quests, shopping, gathering, crafting, farming and trading for your weapon or tool's current stage.
-- **Finish this relic.** Does stage after stage, and stops when it needs you.
-- **No surprises.** You see what's left for you before you start, and **Stop** works at any time.
-- **All your stuff counts.** Materials on your retainers count too, and Reliquary fetches them when a step needs them.
-
-It covers relic weapons from Zodiac to Phantom, relic tools from Lucis to Cosmic, and the Eureka, Bozja and Occult Crescent armor.
+You always see what's left for you first, and **Stop** works at any time.
 
 ## Install
 
-1. Open `/xlsettings` → **Experimental** → Custom Plugin Repositories.
-2. Paste this, tick it, and press **Save**:
+1. Add this in `/xlsettings` → **Experimental** → Custom Plugin Repositories, then save:
 
    ```text
    https://puni.sh/api/repository/kage
    ```
 
-3. Open `/xlplugins` and install **Reliquary** and **MogVault** (it counts everything you own).
-4. Type `/reliquary` and pick your first relic.
+2. Install **Reliquary** and **MogVault** (it counts everything you own) from `/xlplugins`.
+3. Type `/reliquary`, pick a relic and a job, and press **Do this step**.
 
-**Coming from RelicTracker?** It's the same plugin with a new name. It updates like before and keeps your progress, and `/relictracker` and `/rtracker` still work.
+**Coming from RelicTracker?** Same plugin, new name. Your progress is kept.
 
-## Your first relic
+## More
 
-1. On the **Collection** tab, pick a relic, then a job.
-2. Check what the stage still needs, and what's left for you.
-3. Press **Do this step** and watch it go. A small window shows what it's doing.
-
-Want to look around first?
-
-- **Overview** - every stage of every weapon and tool, for all your jobs at once.
-- **Materials** - your full shopping list, with buttons to buy, craft or gather it all.
-- **Helpers** - which plugins Reliquary can use, and how to fix one that isn't ready.
-
-You can also right-click a relic or material in your inventory to jump straight to it.
-
-## Who does what
-
-Reliquary does a lot, but not everything. This is how the work is split:
+<details>
+<summary><b>What it does, and what's left for you</b></summary>
 
 | Relic | Reliquary does | You do |
 |---|---|---|
@@ -67,13 +45,14 @@ Reliquary does a lot, but not everything. This is how the work is split:
 | Cosmic tools | Travel, missions and upgrades | Keeping a gearset ready for each class |
 | Armor | Shows what each piece costs | Farming and trading |
 
-Your job needs to be high enough for the step.
+Short on tomestones? Reliquary farms them with AutoDuty and Duty Support. You can turn this off in the settings.
 
-**Short on tomestones?** Reliquary farms them with AutoDuty and Duty Support, then buys what the step needs. You can pick the duty or turn this off in the settings (the gear button).
+</details>
 
-## Helper plugins
+<details>
+<summary><b>Helper plugins</b></summary>
 
-Reliquary is the boss, and these do the work. You don't need any of them just to track your progress, and the **Helpers** tab shows which ones your relics use.
+You don't need these just to track your progress. The **Helpers** tab shows which ones your relics use. Keep them up to date.
 
 | Plugin | What it does for you |
 |---|---|
@@ -89,9 +68,10 @@ Reliquary is the boss, and these do the work. You don't need any of them just to
 | BOCCHI | Farms drops in Occult Crescent |
 | Ice's Cosmic Exploration | Runs Cosmic Exploration missions and tool upgrades |
 
-Keep them up to date: some steps only work with the newest versions.
+</details>
 
-## Something not working?
+<details>
+<summary><b>Something not working?</b></summary>
 
 **A step stopped.** The small window says why. Fix that, then press **Do this step** again: it carries on from what you already have.
 
@@ -105,8 +85,6 @@ Keep them up to date: some steps only work with the newest versions.
 
 **The Materials tab is empty.** Install and enable MogVault, then wait for it to finish loading.
 
-Still stuck? [Open an issue](https://github.com/Kagekazu/RelicTracker/issues).
+</details>
 
-## Support
-
-Reliquary saved you a few evenings? You can [buy me a coffee on Ko-fi](https://ko-fi.com/kagekazu).
+[Report a problem](https://github.com/Kagekazu/RelicTracker/issues) · [Buy me a coffee](https://ko-fi.com/kagekazu)
