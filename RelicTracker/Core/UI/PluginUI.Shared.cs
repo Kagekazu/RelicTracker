@@ -1,3 +1,4 @@
+using Dalamud.Interface.Utility;
 using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources.Shared;
@@ -14,12 +15,7 @@ public sealed partial class PluginUI
         Muted,
     }
 
-    private const float PanelPadX = 12f;
-    private const float PanelPadY = 10f;
-
     private static readonly TimeSpan CollectRefreshInterval = TimeSpan.FromMinutes(10);
-
-    private readonly Stack<float> panelStack = new();
 
     private bool CollectIdLinked => config.CollectCharacterId != 0;
 
@@ -36,10 +32,7 @@ public sealed partial class PluginUI
 
     private void DrawMogVaultBlocker()
     {
-        BeginPanel("mogvault_required");
-        ImGui.TextColored(HeaderColor, SharedStrings.MogVaultIsRequired);
-        ImGui.Spacing();
-
+        using var card = Widgets.Card(SharedStrings.MogVaultIsRequired);
         if (!MogVaultIpc.IsInstalled)
         {
             ImGui.TextWrapped(SharedStrings.MaterialsPageUsesMogVault);
@@ -58,7 +51,6 @@ public sealed partial class PluginUI
 
         ImGui.Spacing();
         ImGui.TextColored(MutedColor, SharedStrings.MaterialsListAppearsWhenMogVaultReady);
-        EndPanel();
     }
 
     private void RefreshCollectIfStale() =>
@@ -83,22 +75,6 @@ public sealed partial class PluginUI
         }
     }
 
-    private static string Fit(string text, float width)
-    {
-        if (ImGui.CalcTextSize(text).X <= width)
-        {
-            return text;
-        }
-
-        var length = text.Length - 1;
-        while (length > 0 && ImGui.CalcTextSize(text[..length] + "...").X > width)
-        {
-            length--;
-        }
-
-        return text[..Math.Max(length, 0)].TrimEnd() + "...";
-    }
-
     private void EndStickyHeader()
     {
         ImGui.Dummy(new Vector2(0, 2));
@@ -106,40 +82,90 @@ public sealed partial class PluginUI
         ImGui.Dummy(new Vector2(0, 6));
     }
 
-    private void BeginPanel(string id)
+    // Puts the next button beside the last item, or on a new line when its translated label doesn't fit.
+    private static void NextButton(string label) =>
+        WrapSameLine(true, ImGui.CalcTextSize(label).X + (ImGui.GetStyle().FramePadding.X * 2f), ImGui.GetCursorScreenPos().X + Widgets.Available);
+
+    private static void DrawListPane(string id, Action draw)
     {
-        ImGui.PushID(id);
-        float width = ImGui.GetContentRegionAvail().X;
-        panelStack.Push(width);
+        var width = Math.Min(ImGui.GetFontSize() * 17f, ImGui.GetContentRegionAvail().X * 0.38f);
+        using (ImRaii.PushColor(ImGuiCol.ChildBg, Theme.Colors.Track with { W = Theme.Colors.Track.W * 0.5f }))
+        using (var list = ImRaii.Child(id, new(width, -1), true))
+        {
+            if (list)
+            {
+                draw();
+            }
+        }
 
-        ImDrawListPtr drawList = ImGui.GetWindowDrawList();
-        drawList.ChannelsSplit(2);
-        drawList.ChannelsSetCurrent(1);
-
-        ImGui.BeginGroup();
-        ImGui.Dummy(new Vector2(width, PanelPadY));
-        ImGui.Indent(PanelPadX);
+        ImGui.SameLine();
     }
 
-    private void EndPanel()
+    private static bool DrawListEntry(uint itemId, string title, string? sub, string count, Vector4 countColor, bool selected, float? progress = null)
     {
-        float width = panelStack.Pop();
-        ImGui.Unindent(PanelPadX);
-        ImGui.Dummy(new Vector2(width, PanelPadY));
+        var scale = ImGuiHelpers.GlobalScale;
+        var padding = 8f * scale;
+        var icon = 28f * scale;
+        var start = ImGui.GetCursorPos();
+        var left = start.X + padding + icon + padding;
+        var end = start.X + ImGui.GetContentRegionAvail().X - padding;
+        var right = end - ImGui.CalcTextSize(count).X;
+        var titleWidth = Math.Max(icon, right - padding - left);
+        var titleHeight = ImGui.CalcTextSize(title, false, titleWidth).Y;
+        var subHeight = sub is null ? 0f : ImGui.CalcTextSize(sub, false, end - left).Y;
+        var content = Math.Max(icon, titleHeight + subHeight);
+        var clicked = Widgets.ListRow("##Open", content + (padding * 2f) + (progress is null ? 0f : 4f * scale), selected);
+        var after = ImGui.GetCursorPos();
+
+        ImGui.SetCursorPos(start + new Vector2(padding));
+        DrawSeriesIcon(itemId, icon);
+        ImGui.SetCursorPos(new Vector2(left, start.Y + padding + (sub is null ? (content - titleHeight) / 2f : 0f)));
+        ImGui.PushTextWrapPos(left + titleWidth);
+        ImGui.TextUnformatted(title);
+        ImGui.PopTextWrapPos();
+        if (sub is not null)
+        {
+            ImGui.SetCursorPos(new Vector2(left, start.Y + padding + titleHeight));
+            ImGui.PushTextWrapPos(end);
+            ImGui.TextColored(MutedColor, sub);
+            ImGui.PopTextWrapPos();
+        }
+
+        ImGui.SetCursorPos(new Vector2(right, start.Y + padding + (sub is null ? (content - ImGui.GetTextLineHeight()) / 2f : 0f)));
+        ImGui.TextColored(countColor, count);
+        if (progress is { } fraction)
+        {
+            ImGui.SetCursorPos(new Vector2(start.X + padding, start.Y + padding + content + (padding / 2f)));
+            Widgets.Bar(fraction, end - start.X - padding, fraction >= 1f ? GoodColor : ProgressColor);
+        }
+
+        ImGui.SetCursorPos(after);
+        return clicked;
+    }
+
+    private static void DrawItemRow(uint itemId, string name, string state, bool ready, string details, Action? extra = null)
+    {
+        var icon = ImGui.GetFrameHeight() * 1.3f;
+        var spacing = ImGui.GetStyle().ItemSpacing;
+        var start = ImGui.GetCursorPos();
+        var chipLeft = start.X + Widgets.Available - Widgets.ChipWidth(state);
+        DrawSeriesIcon(itemId, icon);
+        ImGui.SetCursorPos(start with { X = chipLeft });
+        Widgets.Chip(state, ready ? GoodColor : ShortColor);
+        ImGui.SetCursorPos(start with { X = start.X + icon + spacing.X });
+        ImGui.BeginGroup();
+        ImGui.PushTextWrapPos(chipLeft - spacing.X);
+        ImGui.TextUnformatted(name);
+        if (details.Length > 0)
+        {
+            DrawWrapped(MutedColor, details);
+        }
+
+        ImGui.PopTextWrapPos();
+        extra?.Invoke();
         ImGui.EndGroup();
-
-        Vector2 min = ImGui.GetItemRectMin();
-        Vector2 max = ImGui.GetItemRectMax();
-        max.X = min.X + width;
-
-        ImDrawListPtr drawList = ImGui.GetWindowDrawList();
-        drawList.ChannelsSetCurrent(0);
-        drawList.AddRectFilled(min, max, ImGui.ColorConvertFloat4ToU32(Theme.Colors.Panel), 5f);
-        drawList.AddRect(min, max, ImGui.ColorConvertFloat4ToU32(Theme.Colors.PanelBorder), 5f);
-        drawList.ChannelsMerge();
-
-        ImGui.PopID();
-        ImGui.Dummy(new Vector2(0, 8));
+        ImGui.SetCursorPos(start with { Y = Math.Max(ImGui.GetCursorPosY(), start.Y + icon + spacing.Y) });
+        ImGui.Dummy(Vector2.Zero);
     }
 
     private static void DrawStatusChip(string label, StatusChipKind kind) => Widgets.Chip(label, kind switch
@@ -247,12 +273,14 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.TextColored(message.IsError ? BadColor : GoodColor, message.Text);
-        ImGui.SameLine();
+        var shown = message;
         if (ImGui.SmallButton($"x##{id}"))
         {
             message = null;
         }
+
+        ImGui.SameLine();
+        DrawWrapped(shown.IsError ? BadColor : GoodColor, shown.Text);
     }
 
     private uint PrimaryItemId(ShoppingMaterialRow row) =>

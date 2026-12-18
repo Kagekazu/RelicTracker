@@ -362,27 +362,12 @@ public sealed partial class PluginUI
             var credit = item.OwnedQuestCredit > 0 ? Loc.Format(RelicsStrings.CoveredByQuestRewards, item.OwnedQuestCredit) : null;
             var details = string.Join(" · ", new[] { counts, source, credit }.Where(part => !string.IsNullOrEmpty(part)));
 
-            var icon = ImGui.GetFrameHeight() * 1.3f;
-            var start = ImGui.GetCursorPos();
-            var chipLeft = start.X + Widgets.Available - Widgets.ChipWidth(state);
-            DrawSeriesIcon(item.ItemId, icon);
-            ImGui.SetCursorPos(start with { X = chipLeft });
-            Widgets.Chip(state, ready ? GoodColor : ShortColor);
-            ImGui.SetCursorPos(start with { X = start.X + icon + ImGui.GetStyle().ItemSpacing.X });
-            ImGui.BeginGroup();
-            ImGui.PushTextWrapPos(chipLeft - ImGui.GetStyle().ItemSpacing.X);
-            ImGui.TextUnformatted(item.Name);
-            DrawWrapped(MutedColor, details);
-            ImGui.PopTextWrapPos();
-            if (item.Obtain == "craft" && drawCraft is not null)
+            var craft = item.Obtain == "craft" ? drawCraft : null;
+            DrawItemRow(item.ItemId, item.Name, state, ready, details, craft);
+            if (craft is not null)
             {
-                drawCraft();
                 drawCraft = null;
             }
-
-            ImGui.EndGroup();
-            ImGui.SetCursorPos(start with { Y = Math.Max(ImGui.GetCursorPosY(), start.Y + icon + ImGui.GetStyle().ItemSpacing.Y) });
-            ImGui.Dummy(System.Numerics.Vector2.Zero);
         }
     }
 
@@ -468,8 +453,7 @@ public sealed partial class PluginUI
         ArmorLine armor, ArmorSet set, ArmorTier tier, RelicOwnership ownership, IReadOnlyList<string> groups)
     {
         var (start, count) = ArmorGroupRange(tier, armorGroup);
-        string heading = showOwnedArmorPieces ? RelicsStrings.Pieces : RelicsStrings.MissingPieces;
-        ImGui.TextColored(HeaderColor, heading);
+        using var card = Widgets.Card(showOwnedArmorPieces ? RelicsStrings.Pieces : RelicsStrings.MissingPieces);
         var exchangeTier = set.Name == ArmorCostCalculator.PhantomVisionSet && tier.Label is "+1" or "+2"
             ? armor.Sets.FirstOrDefault(candidate => candidate.Name == ArmorCostCalculator.ArcanautsSet)?
                 .Tiers.FirstOrDefault(candidate => candidate.Label == tier.Label)
@@ -491,7 +475,6 @@ public sealed partial class PluginUI
                 if (previousRole >= 0)
                 {
                     ImGui.Spacing();
-                    ImGui.Separator();
                 }
 
                 ImGui.TextColored(ProgressColor, role < groups.Count ? GameText.Job(groups[role]) : Loc.Format(RelicsStrings.SetNumber, role + 1));
@@ -503,18 +486,11 @@ public sealed partial class PluginUI
             string name = ItemDisplayNames.Resolve(itemId, $"Piece {index % ArmorCostCalculator.PiecesPerSet + 1}");
             string cost = ArmorPieceCostLabel(armor, tier, index);
             using var id = ImRaii.PushId(index);
-            using var detail = DrawMaterialTask(itemId, name, owned ? RelicsStrings.Owned : RelicsStrings.Missing, owned ? string.Empty : cost, owned);
-            if (!detail || owned || exchangeTier is null || index >= exchangeTier.PieceIds.Count)
-            {
-                continue;
-            }
-
-            uint exchangeId = exchangeTier.PieceIds[index];
-            if (exchangeId != 0)
-            {
-                string exchange = ItemDisplayNames.Resolve(exchangeId, RelicsStrings.TheMatchingArcanautsPiece);
-                ImGui.TextWrapped(Loc.Format(RelicsStrings.OrExchangeItemAtTheNorthHornArmorer, exchange));
-            }
+            uint exchangeId = !owned && index < (exchangeTier?.PieceIds.Count ?? 0) ? exchangeTier!.PieceIds[index] : 0;
+            string exchange = exchangeId == 0 ? string.Empty
+                : Loc.Format(RelicsStrings.OrExchangeItemAtTheNorthHornArmorer, ItemDisplayNames.Resolve(exchangeId, RelicsStrings.TheMatchingArcanautsPiece));
+            DrawItemRow(itemId, name, owned ? RelicsStrings.Owned : RelicsStrings.Missing, owned,
+                owned ? string.Empty : string.Join("\n", new[] { cost, exchange }.Where(part => part.Length > 0)));
         }
 
         if (!drewPiece)

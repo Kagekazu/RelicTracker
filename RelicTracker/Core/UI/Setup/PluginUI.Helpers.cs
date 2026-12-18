@@ -118,7 +118,7 @@ public sealed partial class PluginUI
                 {
                     ImGui.TableNextRow();
                     ImGui.TableNextColumn();
-                    ImGui.TextColored(HeaderColor, HelperGroupName(group));
+                    DrawWrapped(HeaderColor, HelperGroupName(group));
                     foreach (var helper in helpers.Where(helper => helper.Group == group))
                     {
                         DrawHelperRow(helper);

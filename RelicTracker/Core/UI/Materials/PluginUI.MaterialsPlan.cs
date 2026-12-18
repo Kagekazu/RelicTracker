@@ -73,28 +73,14 @@ public sealed partial class PluginUI
     private void DrawMaterialsEntry(string expansion, string name, uint itemId, int shortCount, (string Expansion, string Name) selection)
     {
         using var id = ImRaii.PushId($"{expansion}/{name}");
-        var size = ImGui.GetFrameHeight();
-        DrawSeriesIcon(itemId, size);
-        ImGui.SameLine();
         var label = shortCount == 0 ? "✓" : Loc.Format(MaterialsStrings.CountShort, shortCount);
-        var right = ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize(label).X;
-        var title = GameText.Name(name);
-        var shownTitle = Fit(title, right - ImGui.GetStyle().ItemSpacing.X - ImGui.GetCursorPosX());
-        if (ImGui.Selectable(shownTitle + "##materials_entry", selection == (expansion, name), ImGuiSelectableFlags.None, new(0, size)))
+        if (DrawListEntry(itemId, GameText.Name(name), null, label, shortCount == 0 ? GoodColor : ShortColor, selection == (expansion, name)))
         {
             config.SelectedExpansionId = expansion;
             config.TrackerLineFilter = name;
             config.OnSettingChanged();
             materialFilter = string.Empty;
         }
-
-        if (shownTitle != title)
-        {
-            Tooltip(title);
-        }
-
-        ImGui.SameLine(right);
-        ImGui.TextColored(shortCount == 0 ? GoodColor : ShortColor, label);
     }
 
     private void DrawMaterialsPage((string Expansion, string Name) selection)
@@ -115,10 +101,10 @@ public sealed partial class PluginUI
         ImGui.TextColored(HeaderColor, GameText.Name(name));
         ImGui.SameLine();
         ImGui.TextColored(MutedColor, GameText.Expansion(expansion));
-        float controlWidth = Math.Min(208, (ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2);
-        ImGui.SetNextItemWidth(controlWidth);
+        ImGui.SetNextItemWidth(Math.Min(ImGui.GetFontSize() * 12f, ImGui.GetContentRegionAvail().X));
         ImGui.InputTextWithHint("##MaterialSearch", MaterialsStrings.FindAMaterial, ref materialFilter, 128);
-        ImGui.SameLine();
+        WrapSameLine(true, ImGui.GetFrameHeight() + ImGui.GetStyle().ItemInnerSpacing.X + ImGui.CalcTextSize(MaterialsStrings.IncludeReadyItems).X,
+            ImGui.GetCursorScreenPos().X + ImGui.GetContentRegionAvail().X);
         bool showOwned = !config.HideCompleteMaterials;
         if (ImGui.Checkbox(MaterialsStrings.IncludeReadyItems + "##include_ready_items", ref showOwned))
         {
@@ -181,19 +167,21 @@ public sealed partial class PluginUI
             return;
         }
 
-        using var tabs = ImRaii.TabBar("##material_groups");
-        if (!tabs)
+        List<(string Title, int Count, Action Draw)> sections = [];
+        void AddGroup(MaterialGroup group, IReadOnlyList<ShoppingMaterialRow> rows)
         {
-            return;
+            if (rows.Count > 0)
+            {
+                sections.Add((GroupTitle(group), ShortCount(rows), () => DrawMaterialGroup(group, rows, line)));
+            }
         }
 
-        DrawMaterialTab(MaterialGroup.Buy, MaterialsStrings.BuyAndTrade, buy, line);
-        DrawMaterialTab(MaterialGroup.Craft, MaterialsStrings.Craft, craft, line);
-        DrawMaterialTab(MaterialGroup.Gather, MaterialsStrings.GatherAndFish, gather, line);
+        AddGroup(MaterialGroup.Buy, buy);
+        AddGroup(MaterialGroup.Craft, craft);
+        AddGroup(MaterialGroup.Gather, gather);
         if (content.Length > 0 || rewards.Length > 0)
         {
-            using var tab = ImRaii.TabItem(TabLabel(MaterialsStrings.CollectFromContent, ShortCount(content)));
-            if (tab)
+            sections.Add((GroupTitle(MaterialGroup.Duties), ShortCount(content), () =>
             {
                 DrawMaterialGroup(MaterialGroup.Duties, content, line);
                 if (rewards.Length > 0)
@@ -201,54 +189,61 @@ public sealed partial class PluginUI
                     DrawQuestRewardsSubsection($"{line.Expansion}|PlanRewards", rewards);
                 }
             }
+            ));
         }
 
         if (pendingUnlocks.Length > 0)
         {
-            using var tab = ImRaii.TabItem(TabLabel(MaterialsStrings.OneTimeUnlocks, ShortCount(unlocks)));
-            if (tab)
-            {
-                DrawUnlockTasks(line, pendingUnlocks, unlocks);
-            }
+            sections.Add((MaterialsStrings.OneTimeUnlocks, ShortCount(unlocks), () => DrawUnlockTasks(line, pendingUnlocks, unlocks)));
         }
 
         if (stages.Count > 0)
         {
-            using var tab = ImRaii.TabItem(TabLabel(MaterialsStrings.StagesLeft, stages.Count));
-            if (tab)
-            {
-                DrawStagesLeft(line, stages);
-            }
+            sections.Add((MaterialsStrings.StagesLeft, stages.Count, () => DrawStagesLeft(line, stages)));
         }
+
+        DrawSections(sections);
     }
 
-    private static string TabLabel(string title, int count) => count > 0 ? $"{title} ({count})###{title}" : $"{title}###{title}";
+    private string materialSection = string.Empty;
 
-    private static int ShortCount(IEnumerable<ShoppingMaterialRow> rows) => rows.Count(row => row.Resolved && row.Short > 0);
-
-    private void DrawMaterialTab(MaterialGroup group, string title, IReadOnlyList<ShoppingMaterialRow> rows, RelicLine line)
+    // Buttons instead of tabs: ImGui shortens tab names that don't fit, and the German ones never did.
+    private void DrawSections(IReadOnlyList<(string Title, int Count, Action Draw)> sections)
     {
-        if (rows.Count == 0)
+        if (sections.Count == 0)
         {
             return;
         }
 
-        using var tab = ImRaii.TabItem(TabLabel(title, ShortCount(rows)));
-        if (tab)
+        var current = sections.FirstOrDefault(section => section.Title == materialSection, sections[0]);
+        foreach (var (title, count, _) in sections)
         {
-            DrawMaterialGroup(group, rows, line);
+            var label = count > 0 ? $"{title} ({count})" : title;
+            if (title != sections[0].Title)
+            {
+                NextButton(label);
+            }
+
+            var selected = title == current.Title;
+            if (Widgets.ChoiceButton($"{label}###section_{title}", selected, selected ? Theme.Colors.Accent.Bright : Theme.Colors.Text))
+            {
+                materialSection = title;
+            }
         }
+
+        ImGui.Spacing();
+        current.Draw();
     }
 
-    private void DrawGroupSummary(int shortCount)
-    {
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextColored(shortCount > 0 ? ShortColor : GoodColor, shortCount > 0 ? Loc.Format(MaterialsStrings.CountShort, shortCount) : "✓");
-    }
+    private static int ShortCount(IEnumerable<ShoppingMaterialRow> rows) => rows.Count(row => row.Resolved && row.Short > 0);
+
+    private static void DrawGroupSummary(int shortCount) =>
+        Widgets.Chip(shortCount > 0 ? Loc.Format(MaterialsStrings.CountShort, shortCount) : "✓", shortCount > 0 ? ShortColor : GoodColor);
 
     private void DrawMaterialGroup(MaterialGroup group, IReadOnlyList<ShoppingMaterialRow> rows, RelicLine line)
     {
         using var id = ImRaii.PushId(group.ToString());
+        using var card = Widgets.Card();
         DrawGroupSummary(ShortCount(rows));
         DrawGroupActions(group, rows, line, GroupTitle(group));
         foreach (var row in rows.OrderBy(row => row.Resolved && row.Short == 0))
@@ -339,16 +334,15 @@ public sealed partial class PluginUI
         }
 
         DrawRunButton(MaterialsStrings.BuyAll, runTitle, () => [.. groups.Select(pair => BuyAction(pair.Key, pair.Value))]);
-        ImGui.SameLine();
         DrawKnightshopperSaveAllButton(groups, listScope, listPurpose);
     }
 
     private void DrawRunButton(string label, string runTitle, Func<List<StepAction>> actions)
     {
-        ImGui.SameLine();
+        NextButton(label);
         using (ImRaii.Disabled(stepRunner.IsRunning))
         {
-            if (ImGui.SmallButton(label + "##run_" + label))
+            if (Widgets.PrimaryButton(label + "##run_" + label))
             {
                 var planned = actions();
                 if (planned.Count > 0)
@@ -368,8 +362,9 @@ public sealed partial class PluginUI
 
     private void DrawSetUpButton(string helper)
     {
-        ImGui.SameLine();
-        if (ImGui.SmallButton(Loc.Format(RelicsStrings.SetUpHelper, helper) + "##setup_" + helper))
+        var label = Loc.Format(RelicsStrings.SetUpHelper, helper);
+        NextButton(label);
+        if (ImGui.Button(label + "##setup_" + helper))
         {
             OpenHelpers();
         }
@@ -437,14 +432,6 @@ public sealed partial class PluginUI
 
         var ready = row.Resolved && row.Short == 0;
         var state = row.Resolved ? ready ? MaterialsStrings.Ready : Loc.Format(MaterialsStrings.CountLeft, row.Short) : Loc.Format(MaterialsStrings.CountNeeded, row.Need);
-        using var id = ImRaii.PushId(row.Material);
-        ImGui.Separator();
-        DrawSeriesIcon(PrimaryItemId(row), ImGui.GetFrameHeight());
-        ImGui.SameLine();
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextColored(ready ? GoodColor : ShortColor, state);
-        ImGui.SameLine();
-        ImGui.TextUnformatted(row.DisplayMaterial);
         string?[] parts =
         [
             row.Resolved ? Loc.Format(RelicsStrings.NeedHave, row.Need, row.OwnedInventory) : MaterialsStrings.InventoryCouldNotBeMatchedForThisItem,
@@ -453,23 +440,26 @@ public sealed partial class PluginUI
             showBuySource && row.Purchase is { Unit: > 0 } ? PurchaseSummary(row) : null,
             row.ForSteps.Count > 0 ? Loc.Format(MaterialsStrings.NeededForSteps, string.Join(", ", row.ForSteps.Select(GameText.Name))) : null,
         ];
-        DrawWrapped(MutedColor, string.Join(" · ", parts.Where(part => !string.IsNullOrWhiteSpace(part))));
+        DrawItemRow(PrimaryItemId(row), row.DisplayMaterial, state, ready, string.Join(" · ", parts.Where(part => !string.IsNullOrWhiteSpace(part))));
     }
 
     private void DrawUnlockTasks(RelicLine line, IReadOnlyList<string> pendingUnlocks, IReadOnlyList<ShoppingMaterialRow> rows)
     {
         using var id = ImRaii.PushId("unlocks");
-        DrawGroupSummary(ShortCount(rows));
-        DrawBuyActions(rows.Where(HasBuyOrTradeOption).ToArray(), line.CollectType,
-            $"{GameText.Name(line.CollectType)}: {MaterialsStrings.OneTimeUnlocks}", "one-time unlocks");
-        DrawGroupActions(MaterialGroup.Craft, rows.Where(row => row.Obtain == "craft" || row.Craftable).ToArray(), line, MaterialsStrings.OneTimeUnlocks);
-        DrawGroupActions(MaterialGroup.Gather, rows.Where(row => row.Obtain is "gather" or "fish").ToArray(), line, MaterialsStrings.OneTimeUnlocks);
-        DrawWrapped(MutedColor, MaterialsStrings.CompleteEachUnlockOnceToUpgradeAllJobs);
+        using (Widgets.Card())
+        {
+            DrawGroupSummary(ShortCount(rows));
+            DrawBuyActions(rows.Where(HasBuyOrTradeOption).ToArray(), line.CollectType,
+                $"{GameText.Name(line.CollectType)}: {MaterialsStrings.OneTimeUnlocks}", "one-time unlocks");
+            DrawGroupActions(MaterialGroup.Craft, rows.Where(row => row.Obtain == "craft" || row.Craftable).ToArray(), line, MaterialsStrings.OneTimeUnlocks);
+            DrawGroupActions(MaterialGroup.Gather, rows.Where(row => row.Obtain is "gather" or "fish").ToArray(), line, MaterialsStrings.OneTimeUnlocks);
+            DrawWrapped(MutedColor, MaterialsStrings.CompleteEachUnlockOnceToUpgradeAllJobs);
+        }
+
         foreach (var step in pendingUnlocks)
         {
             using var stepId = ImRaii.PushId(step);
-            ImGui.Spacing();
-            ImGui.TextColored(Theme.Colors.Accent.Bright, GameText.Name(step));
+            using var card = Widgets.Card(GameText.Name(step));
             foreach (var instruction in UnlockInstructions(line.CollectType, step))
             {
                 DrawWrapped(Theme.Colors.Text, instruction);
@@ -499,13 +489,13 @@ public sealed partial class PluginUI
     private void DrawStagesLeft(RelicLine line, IReadOnlyList<(string Step, int Tier, int JobsLeft)> stages)
     {
         using var id = ImRaii.PushId("stages_left");
+        using var card = Widgets.Card();
         foreach (var (step, tier, jobsLeft) in stages)
         {
-            ImGui.Separator();
             ImGui.AlignTextToFramePadding();
             ImGui.TextUnformatted(Loc.Format(MaterialsStrings.ActivityJobsLeft, GameText.Name(step), JobCount(jobsLeft)));
-            ImGui.SameLine();
-            if (ImGui.SmallButton(MaterialsStrings.OpenStage + "##open_" + tier))
+            NextButton(MaterialsStrings.OpenStage);
+            if (ImGui.Button(MaterialsStrings.OpenStage + "##open_" + tier))
             {
                 OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, line.Expansion, line.CollectType));
                 inspectedRelic = (line.CollectType, config.DetailJob, CharacterScope.CurrentContentId);
@@ -598,37 +588,28 @@ public sealed partial class PluginUI
                 any = true;
                 int have = ownership.OwnedPieceCount(tier.CollectType, tier.Pieces);
                 using var tierId = ImRaii.PushId(tier.CollectType);
+                using var card = Widgets.Card();
                 ImGui.AlignTextToFramePadding();
                 ImGui.TextColored(Theme.Colors.Accent.Bright, Loc.Format(MaterialsStrings.TierPieceCount, GameText.Name(tier.Label), have, tier.Pieces));
                 if (purchases.Count > 0)
                 {
                     DrawRunButton(MaterialsStrings.BuyAll, $"{GameText.Name(armor.LineName)}: {GameText.Name(set.Name)} {GameText.Name(tier.Label)}",
                         () => [BuyAction(KnightshopperCurrency.OccultCrescent, purchases)]);
-                    ImGui.SameLine();
                     DrawPhantomArmorShoppingButton(armor, set, tier, purchases);
                 }
 
                 foreach (var row in visibleCosts)
                 {
-                    using var id = ImRaii.PushId(row.Cost.Currency);
-                    ImGui.Separator();
-                    DrawSeriesIcon(row.Cost.CurrencyId, ImGui.GetFrameHeight());
-                    ImGui.SameLine();
-                    ImGui.AlignTextToFramePadding();
-                    ImGui.TextColored(row.Remaining == 0 ? GoodColor : ShortColor,
-                        row.Remaining == 0 ? MaterialsStrings.Ready : Loc.Format(MaterialsStrings.CountLeft, row.Remaining));
-                    ImGui.SameLine();
-                    ImGui.TextUnformatted(row.Currency);
                     string?[] parts =
                     [
                         ArmorCostPerPiece(row.Cost),
                         Loc.Format(MaterialsStrings.TotalCostInventoryCoveredByOwnedPieces, row.Cost.AllTotal, row.Inventory, row.Credit),
                         string.IsNullOrWhiteSpace(row.Cost.Note) ? null : DataText.Get("armor_notes", row.Cost.Note, row.Cost.CollectType, row.Cost.Currency),
                     ];
-                    DrawWrapped(MutedColor, string.Join(" · ", parts.Where(part => !string.IsNullOrWhiteSpace(part))));
+                    DrawItemRow(row.Cost.CurrencyId, row.Currency,
+                        row.Remaining == 0 ? MaterialsStrings.Ready : Loc.Format(MaterialsStrings.CountLeft, row.Remaining), row.Remaining == 0,
+                        string.Join(" · ", parts.Where(part => !string.IsNullOrWhiteSpace(part))));
                 }
-
-                ImGui.Spacing();
             }
         }
 
@@ -649,21 +630,5 @@ public sealed partial class PluginUI
         return prices[1] != prices[0]
             ? Loc.Format(MaterialsStrings.BodyOrLegsAndOtherPieces, prices[1], prices[0])
             : Loc.Format(MaterialsStrings.CountPerPiece, prices[0]);
-    }
-
-    private static ImRaii.TreeNodeDisposable DrawMaterialTask(uint itemId, string name, string state, string source, bool ready)
-    {
-        ImGui.Separator();
-        DrawSeriesIcon(itemId, ImGui.GetFrameHeight());
-        ImGui.SameLine();
-        ImGui.TextColored(ready ? GoodColor : ShortColor, state);
-        ImGui.SameLine();
-        var detail = ImRaii.TreeNode($"{name}###details", ImGuiTreeNodeFlags.SpanAvailWidth);
-        if (!string.IsNullOrWhiteSpace(source))
-        {
-            using var muted = ImRaii.PushColor(ImGuiCol.Text, MutedColor);
-            ImGui.TextWrapped(source);
-        }
-        return detail;
     }
 }

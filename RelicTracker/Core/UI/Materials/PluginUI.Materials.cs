@@ -20,16 +20,7 @@ public sealed partial class PluginUI
         trackerTabVisible = true;
         RefreshCollectIfStale();
         var selection = MaterialsSelection();
-        var listWidth = Math.Min(ImGui.GetFontSize() * 17f, ImGui.GetContentRegionAvail().X * 0.38f);
-        using (var list = ImRaii.Child("##material_scopes", new(listWidth, -1), true))
-        {
-            if (list)
-            {
-                DrawMaterialsList(selection);
-            }
-        }
-
-        ImGui.SameLine();
+        DrawListPane("##material_scopes", () => DrawMaterialsList(selection));
         using var detail = ImRaii.Child("##material_detail", new(0, -1), false);
         if (detail)
         {

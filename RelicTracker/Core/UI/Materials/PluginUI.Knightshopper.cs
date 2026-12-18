@@ -1,3 +1,4 @@
+using Genesis;
 using RelicTracker.IPC;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using RelicTracker.Resources;
@@ -21,10 +22,11 @@ public sealed partial class PluginUI
     private void DrawKnightshopperSaveAllButton(
         Dictionary<KnightshopperCurrency, List<KnightshopperPurchase>> groups, string scope, string? listPurpose, string? label = null)
     {
+        NextButton(label ?? MaterialsStrings.SaveShoppingList);
         var name = listPurpose is null ? $"Reliquary materials - {scope}" : $"Reliquary materials - {scope} - {listPurpose}";
         using (ImRaii.Disabled(knightshopperSync is not null))
         {
-            if (ImGui.SmallButton((label ?? MaterialsStrings.SaveShoppingList) + "##ks_save_all"))
+            if (ImGui.Button((label ?? MaterialsStrings.SaveShoppingList) + "##ks_save_all"))
             {
                 ulong character = CharacterScope.CurrentContentId;
                 var lists = groups.Select(pair => (pair.Key, WithStorage(KnightshopperTargets(pair.Value)))).ToArray();
@@ -150,13 +152,13 @@ public sealed partial class PluginUI
 
         var currencyLabel = KnightshopperIpc.ActiveCurrency is { } currency ? KnightshopperIpc.CurrencyLabel(currency) : MaterialsStrings.Items;
         var item = status.CurrentItemId != 0 ? ItemDisplayNames.Label([status.CurrentItemId], string.Empty) : string.Empty;
+        using var card = Widgets.Card();
         ImGui.TextColored(
             WarningColor,
             Loc.Format(MaterialsStrings.KnightshopperBuyingWithCurrency, currencyLabel, Math.Min(status.CurrentIndex + 1, status.TotalItems), status.TotalItems, item).TrimEnd());
-        ImGui.SameLine();
         using (ImRaii.Disabled(status.State == KnightshopperPurchaseState.CancellationRequested))
         {
-            if (ImGui.SmallButton(MaterialsStrings.Cancel + "##ks_cancel"))
+            if (ImGui.Button(MaterialsStrings.Cancel + "##ks_cancel"))
             {
                 KnightshopperIpc.CancelActive();
             }

@@ -254,9 +254,7 @@ public sealed partial class PluginUI
 
     private void DrawCollectSettings()
     {
-        BeginPanel("settings_collect");
-        ImGui.TextColored(HeaderColor, SetupStrings.FfxivCollect);
-        ImGui.SameLine();
+        using var card = Widgets.Card(SetupStrings.FfxivCollect);
         if (config.CollectCharacterId != 0)
         {
             DrawStatusChip(ffxivCollect.IsLoading ? SetupStrings.Syncing : SetupStrings.Linked, ffxivCollect.IsLoading ? StatusChipKind.Warn : StatusChipKind.Ok);
@@ -273,7 +271,6 @@ public sealed partial class PluginUI
 
         ImGui.Spacing();
         DrawCollectSection();
-        EndPanel();
     }
 
     private void DrawCollectSection()
@@ -288,10 +285,10 @@ public sealed partial class PluginUI
 
         RefreshCollectIfStale();
 
-        ImGui.SetNextItemWidth(180);
+        ImGui.SetNextItemWidth(ImGui.GetFontSize() * 10f);
         ImGui.InputTextWithHint("##collectCharacterId", SetupStrings.CharacterId, ref collectCharacterIdInput, 32);
 
-        ImGui.SameLine();
+        NextButton(SetupStrings.SaveId);
         bool loggedIn = CharacterScope.CurrentContentId != 0;
         using (ImRaii.Disabled(!loggedIn))
         {
@@ -320,7 +317,7 @@ public sealed partial class PluginUI
             ImGui.SetTooltip(SetupStrings.LogInFirstFfxivCollectLinkPerCharacter);
         }
 
-        ImGui.SameLine();
+        NextButton(SetupStrings.Recheck);
         using (ImRaii.Disabled(config.CollectCharacterId == 0 && !MogVaultIpc.IsReady))
         {
             if (ImGui.Button(SetupStrings.Recheck + "##recheck"))
@@ -331,7 +328,7 @@ public sealed partial class PluginUI
 
         if (config.CollectCharacterId > 0)
         {
-            ImGui.SameLine();
+            NextButton(SetupStrings.OpenProfile);
             if (ImGui.Button(SetupStrings.OpenProfile + "##open_profile"))
             {
                 ShellStart($"https://ffxivcollect.com/characters/{config.CollectCharacterId}");

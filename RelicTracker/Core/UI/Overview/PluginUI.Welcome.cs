@@ -20,8 +20,7 @@ public sealed partial class PluginUI
         }
 
         ImGui.Spacing();
-        BeginPanel("welcome_checks");
-        ImGui.TextColored(HeaderColor, OverviewStrings.WelcomeBeforeYouStart);
+        using var card = Widgets.Card(OverviewStrings.WelcomeBeforeYouStart);
         DrawWrapped(MogVaultIpc.IsReady ? GoodColor : WarningColor,
             MogVaultIpc.IsReady ? OverviewStrings.WelcomeMogVaultReady : OverviewStrings.WelcomeMogVaultMissing);
         var helpers = GetHelpers();
@@ -35,7 +34,5 @@ public sealed partial class PluginUI
         {
             DrawWrapped(MutedColor, OverviewStrings.WelcomeCollect);
         }
-
-        EndPanel();
     }
 }

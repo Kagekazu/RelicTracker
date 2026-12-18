@@ -18,7 +18,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        using (var weapons = ImRaii.TabItem(OverviewStrings.Weapons + "###overview_weapons"))
+        using (var weapons = Widgets.Tab(OverviewStrings.Weapons + "###overview_weapons"))
         {
             if (weapons)
             {
@@ -26,7 +26,7 @@ public sealed partial class PluginUI
             }
         }
 
-        using (var tools = ImRaii.TabItem(OverviewStrings.Tools + "###overview_tools"))
+        using (var tools = Widgets.Tab(OverviewStrings.Tools + "###overview_tools"))
         {
             if (tools)
             {
@@ -34,7 +34,7 @@ public sealed partial class PluginUI
             }
         }
 
-        using var ultimates = ImRaii.TabItem(UltimatesStrings.UltimateWeapons + "###overview_ultimates");
+        using var ultimates = Widgets.Tab(UltimatesStrings.UltimateWeapons + "###overview_ultimates");
         if (ultimates)
         {
             DrawUltimatesTab();
@@ -51,7 +51,7 @@ public sealed partial class PluginUI
             overviewJobs[tools] = jobs = UltimateJobRows(lines);
         }
 
-        ImGui.TextColored(MutedColor, OverviewStrings.OverviewGridHint);
+        DrawWrapped(MutedColor, OverviewStrings.OverviewGridHint);
 
         var iconSize = ImGui.GetTextLineHeightWithSpacing() * 1.4f;
         using var table = ImRaii.Table("##overview_grid", jobs.Length + 1,

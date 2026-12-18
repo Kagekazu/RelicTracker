@@ -1,3 +1,4 @@
+using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Materials;
@@ -43,47 +44,35 @@ public sealed partial class PluginUI
 
         var ownership = GetOwnership();
         var jobs = line.JobList;
-        var drewLabel = false;
-        foreach (var category in LucisToolShortcut.CategoryNames)
+        var categories = LucisToolShortcut.CategoryNames
+            .Select(category => (Category: category, Unfinished: LucisToolShortcut.UnfinishedSlots(line, ownership, category)))
+            .Where(entry => entry.Unfinished.Count >= 2 && !LucisToolShortcut.IsCategoryUnlocked(line, ownership, entry.Category))
+            .ToArray();
+        if (categories.Length == 0)
         {
-            var unfinished = LucisToolShortcut.UnfinishedSlots(line, ownership, category);
-            if (unfinished.Count < 2 || LucisToolShortcut.IsCategoryUnlocked(line, ownership, category))
-            {
-                continue;
-            }
+            return;
+        }
 
-            if (!drewLabel)
-            {
-                ImGui.TextColored(HeaderColor, MaterialsStrings.FirstLucisTool);
-                if (ImGui.IsItemHovered())
-                {
-                    ImGui.SetTooltip(
-                        (GatherChillIpc.IsInstalled ? MaterialsStrings.OnlyJobLucisToProviders : MaterialsStrings.OnlyJobLucisToKnightshopper)
-                        + Loc.Format(MaterialsStrings.OnceLucisToolSalvagerSellsOthers, LucisToolShortcut.SalvagerGil));
-                }
-
-                drewLabel = true;
-            }
-
+        var help = (GatherChillIpc.IsInstalled ? MaterialsStrings.OnlyJobLucisToProviders : MaterialsStrings.OnlyJobLucisToKnightshopper)
+            + Loc.Format(MaterialsStrings.OnceLucisToolSalvagerSellsOthers, LucisToolShortcut.SalvagerGil);
+        using var card = Widgets.Card(MaterialsStrings.FirstLucisTool);
+        foreach (var (category, unfinished) in categories)
+        {
             var first = LucisToolShortcut.FirstSlot(line, ownership, category, config.LucisFirstJob.GetValueOrDefault(category));
-            ImGui.SameLine();
-            ImGui.TextUnformatted(category == "crafter" ? MaterialsStrings.Crafter : MaterialsStrings.Gatherer);
-            ImGui.SameLine();
-            ImGui.SetNextItemWidth(80);
-            if (ImGui.BeginCombo($"##lucis_first_{category}", first >= 0 && first < jobs.Count ? GameText.Job(jobs[first]) : "-"))
-            {
-                foreach (var slot in unfinished.Where(slot => slot < jobs.Count))
+            Widgets.ComboRow(category == "crafter" ? MaterialsStrings.Crafter : MaterialsStrings.Gatherer,
+                first >= 0 && first < jobs.Count ? GameText.Job(jobs[first]) : "-",
+                () =>
                 {
-                    if (ImGui.Selectable(GameText.Job(jobs[slot]) + "##" + jobs[slot], slot == first))
+                    foreach (var slot in unfinished.Where(slot => slot < jobs.Count))
                     {
-                        config.LucisFirstJob[category] = jobs[slot];
-                        config.OnSettingChanged();
-                        InvalidateShoppingCache();
+                        if (ImGui.Selectable(GameText.Job(jobs[slot]) + "##" + jobs[slot], slot == first))
+                        {
+                            config.LucisFirstJob[category] = jobs[slot];
+                            config.OnSettingChanged();
+                            InvalidateShoppingCache();
+                        }
                     }
-                }
-
-                ImGui.EndCombo();
-            }
+                }, help);
         }
     }
 
