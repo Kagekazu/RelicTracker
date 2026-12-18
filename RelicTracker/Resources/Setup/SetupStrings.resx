@@ -47,9 +47,6 @@
   <data name="Automatic" xml:space="preserve">
     <value>Automatic</value>
   </data>
-  <data name="SetDalamudLanguageToX" xml:space="preserve">
-    <value>Set Dalamud's own language to {0} (or use Automatic) to show these characters.</value>
-  </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
     <value>Counts your relics and materials in your bags, retainers, dresser and armoire.</value>
   </data>

@@ -47,9 +47,6 @@
   <data name="Automatic" xml:space="preserve">
     <value>自動</value>
   </data>
-  <data name="SetDalamudLanguageToX" xml:space="preserve">
-    <value>これらの文字を表示するには、Dalamud自体の言語を{0}に設定してください（または「自動」を使用）。</value>
-  </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
     <value>所持品、リテイナー、ミラージュドレッサー、愛蔵品キャビネットのレリックと素材を数えます。</value>
   </data>

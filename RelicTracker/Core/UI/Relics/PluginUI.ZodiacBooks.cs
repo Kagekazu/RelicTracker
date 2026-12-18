@@ -224,7 +224,7 @@ public sealed partial class PluginUI
 
         var allowances = GameLeveBoard.Allowances;
         var journalRoom = GameLeveBoard.JournalRoom;
-        for (var index = 0; index < book.Leves.Count; index++)
+        foreach (var index in Enumerable.Range(0, book.Leves.Count).OrderByDescending(index => GameLeveBoard.CanDo(book.Leves[index].Leve)))
         {
             if (!current.LeveDone(index))
             {

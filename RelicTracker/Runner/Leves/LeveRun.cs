@@ -210,6 +210,16 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries) :
             world.KeepFighting();
         }
 
+        if (world.Mounted && !world.Travelling)
+        {
+            if (Due(ref lastClick, now, ClickMs))
+            {
+                world.Dismount();
+            }
+
+            return;
+        }
+
         if (world.GuardSpots.Count > 0 && !world.ObjectWaiting)
         {
             Guard(now);

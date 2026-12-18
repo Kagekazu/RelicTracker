@@ -207,6 +207,23 @@ public class LeveRunTests
     }
 
     [Fact]
+    public void ARideToALeveAreaEndsOnFootWhenMobsAreNearby()
+    {
+        var world = new FakeWorld { AtStart = true, Running = true, GuardSpots = [new(100, 0, 0)] };
+        var run = new LeveRun(world, () => now, 3);
+        run.Start();
+        Run(run, 1_000);
+        world.Mounted = true;
+        Run(run, 2_000);
+        Assert.True(world.Mounted);
+
+        world.LeveMobsNearby = true;
+        Run(run, 2_000);
+        Assert.False(world.Travelling);
+        Assert.False(world.Mounted);
+    }
+
+    [Fact]
     public void ALeveNoLongerInTheJournalStops()
     {
         var world = new FakeWorld { Held = false };

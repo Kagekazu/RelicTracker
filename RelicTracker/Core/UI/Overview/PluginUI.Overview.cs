@@ -137,7 +137,13 @@ public sealed partial class PluginUI
         var count = finished ? $"{done}/{total} ✓" : $"{done}/{total}";
         var icon = ImGui.GetFrameHeight();
         var start = ImGui.GetCursorPos();
-        var right = start.X + ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize(count).X;
+        var spacing = ImGui.GetStyle().ItemSpacing.X;
+        var end = start.X + ImGui.GetContentRegionAvail().X;
+        var right = end - ImGui.CalcTextSize(count).X;
+        var left = start.X + icon + spacing;
+        var title = GameText.Name(name);
+        var shownTitle = Fit(title, right - spacing - left);
+        var shownSub = sub is null ? null : Fit(sub, end - left);
         if (ImGui.Selectable("##Open", selected, ImGuiSelectableFlags.None, new Vector2(0, height)))
         {
             OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, expansion, name));
@@ -145,19 +151,20 @@ public sealed partial class PluginUI
 
         if (ImGui.IsItemHovered())
         {
-            ImGui.SetTooltip(Loc.Format(OverviewStrings.ProgressCountAndKind, done, total, kind));
+            var tooltip = Loc.Format(OverviewStrings.ProgressCountAndKind, done, total, kind);
+            ImGui.SetTooltip(shownTitle == title && shownSub == sub ? tooltip : $"{title}\n{(sub is null ? tooltip : $"{sub}\n{tooltip}")}");
         }
 
         var after = ImGui.GetCursorPos();
         var textTop = start.Y + (sub is null ? (height - lineHeight) / 2 : 0);
         ImGui.SetCursorPos(start);
         DrawSeriesIcon(itemId, icon);
-        ImGui.SetCursorPos(new Vector2(start.X + icon + ImGui.GetStyle().ItemSpacing.X, textTop));
-        ImGui.TextUnformatted(GameText.Name(name));
-        if (sub is not null)
+        ImGui.SetCursorPos(new Vector2(left, textTop));
+        ImGui.TextUnformatted(shownTitle);
+        if (shownSub is not null)
         {
-            ImGui.SetCursorPosX(start.X + icon + ImGui.GetStyle().ItemSpacing.X);
-            ImGui.TextColored(MutedColor, sub);
+            ImGui.SetCursorPosX(left);
+            ImGui.TextColored(MutedColor, shownSub);
         }
 
         ImGui.SetCursorPos(new Vector2(right, textTop));

@@ -387,12 +387,6 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
-        internal static string SetDalamudLanguageToX {
-            get {
-                return ResourceManager.GetString("SetDalamudLanguageToX", resourceCulture);
-            }
-        }
-
         internal static string Shopping {
             get {
                 return ResourceManager.GetString("Shopping", resourceCulture);

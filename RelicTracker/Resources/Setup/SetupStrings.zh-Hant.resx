@@ -18,9 +18,6 @@
   <data name="Automatic" xml:space="preserve">
     <value>自動</value>
   </data>
-  <data name="SetDalamudLanguageToX" xml:space="preserve">
-    <value>將 Dalamud 的語言設為 {0}（或選擇「自動」）即可顯示這些字元。</value>
-  </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
     <value>統計你在背包、雇員、投影台和收藏櫃中的遺物與素材。</value>
   </data>

@@ -77,12 +77,19 @@ public sealed partial class PluginUI
         ImGui.SameLine();
         var label = shortCount == 0 ? "✓" : Loc.Format(MaterialsStrings.CountShort, shortCount);
         var right = ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - ImGui.CalcTextSize(label).X;
-        if (ImGui.Selectable(GameText.Name(name) + "##materials_entry", selection == (expansion, name), ImGuiSelectableFlags.None, new(0, size)))
+        var title = GameText.Name(name);
+        var shownTitle = Fit(title, right - ImGui.GetStyle().ItemSpacing.X - ImGui.GetCursorPosX());
+        if (ImGui.Selectable(shownTitle + "##materials_entry", selection == (expansion, name), ImGuiSelectableFlags.None, new(0, size)))
         {
             config.SelectedExpansionId = expansion;
             config.TrackerLineFilter = name;
             config.OnSettingChanged();
             materialFilter = string.Empty;
+        }
+
+        if (shownTitle != title)
+        {
+            Tooltip(title);
         }
 
         ImGui.SameLine(right);

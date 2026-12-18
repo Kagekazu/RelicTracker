@@ -32,6 +32,12 @@ public sealed partial class PluginUI
         EndPanel();
     }
 
+    private static void SettingLabel(string label)
+    {
+        ImGui.TextWrapped(label);
+        ImGui.SetNextItemWidth(Math.Min(ImGui.GetFontSize() * 24, ImGui.GetContentRegionAvail().X - PanelPadX));
+    }
+
     private void DrawGrindDutySelector()
     {
         if (catalog.Grind is not { Duties.Count: > 0 } grind)
@@ -40,8 +46,8 @@ public sealed partial class PluginUI
         }
 
         var current = grind.Duties.FirstOrDefault(duty => duty.Content == config.ZodiacGrindContent) ?? grind.Duties[0];
-        ImGui.SetNextItemWidth(ImGui.GetFontSize() * 13);
-        using (var combo = ImRaii.Combo(SetupStrings.ZodiacGrindDuty + "##grind_duty", DutyName(current.Content)))
+        SettingLabel(SetupStrings.ZodiacGrindDuty);
+        using (var combo = ImRaii.Combo("##grind_duty", DutyName(current.Content)))
         {
             if (combo)
             {
@@ -62,8 +68,8 @@ public sealed partial class PluginUI
     private void DrawLeveRetries()
     {
         var retries = config.LeveRetries;
-        ImGui.SetNextItemWidth(ImGui.GetFontSize() * 13);
-        if (ImGui.SliderInt(SetupStrings.LeveRetries + "##leve_retries", ref retries, 0, 10))
+        SettingLabel(SetupStrings.LeveRetries);
+        if (ImGui.SliderInt("##leve_retries", ref retries, 0, 10))
         {
             config.LeveRetries = retries;
             config.OnSettingChanged();
@@ -91,8 +97,8 @@ public sealed partial class PluginUI
         foreach (var (tomestone, duties) in farming.Duties)
         {
             var chosen = duties.FirstOrDefault(duty => duty.Content == config.TomestoneDuties.GetValueOrDefault(tomestone));
-            ImGui.SetNextItemWidth(ImGui.GetFontSize() * 13);
-            using var combo = ImRaii.Combo(TomestoneName(tomestone) + "##tomestone_duty" + tomestone, chosen is null ? SetupStrings.BestDutyYouCanEnter : DutyName(chosen.Content));
+            SettingLabel(TomestoneName(tomestone));
+            using var combo = ImRaii.Combo("##tomestone_duty" + tomestone, chosen is null ? SetupStrings.BestDutyYouCanEnter : DutyName(chosen.Content));
             if (!combo)
             {
                 continue;
@@ -115,14 +121,14 @@ public sealed partial class PluginUI
         }
     }
 
-    private static string DutyName(uint content) => SheetText<Lumina.Excel.Sheets.ContentFinderCondition>(content, row => row.Name);
+    private static string DutyName(uint content) => GameText.Sheet<Lumina.Excel.Sheets.ContentFinderCondition>().GetRowOrDefault(content)?.Name.ExtractText() ?? content.ToString();
 
     private void DrawLanguageSelector()
     {
         var languages = Localization.SupportedLanguages;
         var current = Array.FindIndex(languages, language => language.Code == config.Language);
-        ImGui.SetNextItemWidth(ImGui.GetFontSize() * 13);
-        using (var combo = ImRaii.Combo(SetupStrings.Language + "##language", current < 0 ? SetupStrings.Automatic : LanguageLabel(languages[current])))
+        SettingLabel(SetupStrings.Language);
+        using (var combo = ImRaii.Combo("##language", current < 0 ? SetupStrings.Automatic : LanguageLabel(languages[current])))
         {
             if (combo)
             {
@@ -134,15 +140,9 @@ public sealed partial class PluginUI
                 foreach (var language in languages)
                 {
                     // Dalamud only loads Korean / Chinese glyphs when Dalamud itself uses that language; without them the whole window is boxes.
-                    var drawable = CanDrawLanguage(language.Code);
-                    if (ImGui.Selectable(LanguageLabel(language), language.Code == config.Language, drawable ? ImGuiSelectableFlags.None : ImGuiSelectableFlags.Disabled))
+                    if (CanDrawLanguage(language.Code) && ImGui.Selectable(LanguageLabel(language), language.Code == config.Language))
                     {
                         SetLanguage(language.Code);
-                    }
-
-                    if (!drawable && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                    {
-                        ImGui.SetTooltip(Loc.Format(SetupStrings.SetDalamudLanguageToX, language.EnglishName));
                     }
                 }
             }

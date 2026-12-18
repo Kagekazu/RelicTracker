@@ -27,7 +27,10 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
     // GuildLeveDifficulty: [2] = the lowest difficulty; callback (0, difficulty) starts the leve.
     private const int LowestDifficulty = 2;
     private const uint ProtectionRule = 1;
+    private const uint InterceptionRule = 2;
     private const uint PenetrationRule = 3;
+    private const uint BattleRoundRule = 8;
+    private const uint BattleHuntRule = 11;
     private const byte GuardedThing = 9;
     private const uint LeveMobNameplate = 71244;
     private const float MobSearch = 30f;
@@ -39,7 +42,7 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
 
     // Protection leves name each guarded thing's spot as a Level row (CompanyLeveStruct ToDoParam 0).
     private IReadOnlyList<Vector3> ProtectionSpots { get; } =
-        CompanyRule(leve) == ProtectionRule && Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(CompanyData(leve)) is { } company
+        CompanyRule(leve) == ProtectionRule && Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(LeveData(leve)) is { } company
             ?
             [
                 .. company.CompanyLeveStruct
@@ -49,9 +52,39 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
             ]
             : [];
 
-    private readonly bool penetration = CompanyRule(leve) == PenetrationRule;
+    private readonly bool followsMarkers = CompanyRule(leve) is InterceptionRule or PenetrationRule || BattleRule(leve) is BattleRoundRule or BattleHuntRule;
 
-    public IReadOnlyList<Vector3> GuardSpots => penetration ? MarkerSpots() : ProtectionSpots;
+    private readonly bool intercepts = CompanyRule(leve) == InterceptionRule;
+    private readonly bool baits = BattleRule(leve) == BattleHuntRule;
+
+    public IReadOnlyList<Vector3> GuardSpots => !followsMarkers ? ProtectionSpots : intercepts && GoalsMet() ? [] : MarkerSpots();
+
+    private bool GoalsMet()
+    {
+        var director = Director();
+        if (director == null)
+        {
+            return false;
+        }
+
+        var goals = 0;
+        foreach (ref var todo in director->DirectorTodos)
+        {
+            if (todo.Type != TodoType.FractionBar || todo.NeededCount <= 0)
+            {
+                continue;
+            }
+
+            if (todo.CurrentCount < todo.NeededCount)
+            {
+                return false;
+            }
+
+            goals++;
+        }
+
+        return goals > 0;
+    }
 
     private static IReadOnlyList<Vector3> MarkerSpots()
     {
@@ -68,10 +101,13 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
         return spots;
     }
 
-    private static uint CompanyData(uint leve) => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.DataId.RowId ?? 0;
+    private static uint LeveData(uint leve) => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.DataId.RowId ?? 0;
 
     private static uint CompanyRule(uint leve) =>
-        Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(CompanyData(leve))?.Rule.RowId ?? 0;
+        Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(LeveData(leve))?.Rule.RowId ?? 0;
+
+    private static uint BattleRule(uint leve) =>
+        Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BattleLeve>().GetRowOrDefault(LeveData(leve))?.Rule.RowId ?? 0;
 
     public Vector3 PlayerPosition => Svc.Objects.LocalPlayer?.Position ?? Vector3.Zero;
 
@@ -141,7 +177,9 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
 
     public void StopFighting() => BossModIpc.DeactivatePreset();
 
-    public bool ObjectWaiting => LeveObject() is not null;
+    private uint Bait() => Director() is var director && director != null ? director->EventItemId : 0;
+
+    public bool ObjectWaiting => LeveObject() is not null && (!baits || (Bait() != 0 && !LeveMobsNearby));
 
     public bool ObjectInReach => LeveObject() is { } target && Svc.Objects.LocalPlayer is { } player
         && Vector3.Distance(target.Position, player.Position) - target.HitboxRadius - player.HitboxRadius <= ObjectReach;
@@ -154,7 +192,14 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
         if (LeveObject() is { } target)
         {
             Svc.Targets.Target = target;
-            TargetSystem.Instance()->InteractWithObject((GameObject*)target.Address, false);
+            if (!baits)
+            {
+                TargetSystem.Instance()->InteractWithObject((GameObject*)target.Address, false);
+            }
+            else if (Svc.Objects.LocalPlayer is { IsCasting: false })
+            {
+                AgentInventoryContext.Instance()->UseItem(Bait());
+            }
         }
     }
 

@@ -88,6 +88,22 @@ public sealed partial class PluginUI
         }
     }
 
+    private static string Fit(string text, float width)
+    {
+        if (ImGui.CalcTextSize(text).X <= width)
+        {
+            return text;
+        }
+
+        var length = text.Length - 1;
+        while (length > 0 && ImGui.CalcTextSize(text[..length] + "...").X > width)
+        {
+            length--;
+        }
+
+        return text[..Math.Max(length, 0)].TrimEnd() + "...";
+    }
+
     private void EndStickyHeader()
     {
         ImGui.Dummy(new Vector2(0, 2));

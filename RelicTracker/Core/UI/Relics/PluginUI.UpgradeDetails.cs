@@ -320,7 +320,7 @@ public sealed partial class PluginUI
             ($"{name} {items.Count(item => item.Mark == Done)}/{items.Count}", items);
 
         List<(char, string)> dungeons = [.. book.Dungeons.Select((dungeon, index) =>
-            (Mark(progress.DungeonDone(index), false), SheetText<Lumina.Excel.Sheets.ContentFinderCondition>(dungeon.Content, row => row.Name)))];
+            (Mark(progress.DungeonDone(index), false), DutyName(dungeon.Content)))];
         List<(char, string)> fates = [.. book.Fates.Select((fate, index) =>
             (Mark(progress.FateDone(index), false), $"{SheetText<Lumina.Excel.Sheets.Fate>(fate.Fate, row => row.Name)} ({ZoneName(fate.Territory)})"))];
         List<(char, string)> kills = [.. book.Kills.Select((kill, index) =>

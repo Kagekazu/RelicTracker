@@ -16,8 +16,8 @@ public static unsafe class GameLeveBoard
     private const int JournalSize = 16;
 
     // Kinds that come down to killing the leve's marked mobs or clicking its objects (BattleLeveRule / CompanyLeveRule).
-    private static readonly uint[] BattleKinds = [1, 10]; // Sweep, Orb
-    private static readonly uint[] CompanyKinds = [1, 3, 5]; // Protection, Penetration, Summon
+    private static readonly uint[] BattleKinds = [1, 8, 10, 11]; // Sweep, Round, Orb, Hunt
+    private static readonly uint[] CompanyKinds = [1, 2, 3, 5]; // Protection, Interception, Penetration, Summon
 
     public static bool CanDo(uint leve) => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve) is { } row
         && (row.LeveAssignmentType.RowId == 1

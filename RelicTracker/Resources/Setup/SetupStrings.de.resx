@@ -18,9 +18,6 @@
   <data name="Automatic" xml:space="preserve">
     <value>Automatisch</value>
   </data>
-  <data name="SetDalamudLanguageToX" xml:space="preserve">
-    <value>Stelle die Sprache von Dalamud auf {0} (oder auf „Automatisch“), damit diese Zeichen angezeigt werden.</value>
-  </data>
   <data name="MogVaultCountsRelicsAndMaterials" xml:space="preserve">
     <value>Zählt deine Relikte und Materialien in Taschen, bei Gehilfen, in der Kommode und im Kostbarkeitenkabinett.</value>
   </data>
@@ -82,7 +79,7 @@
     <value>Finde deine Charakter-ID in der URL auf ffxivcollect.com, wenn du dein öffentliches Profil aufrufst, z. B. ffxivcollect.com/characters/123456. Die Verknüpfung wird nur für diesen Charakter gespeichert. Leere das Feld und drücke auf „ID speichern“, um die Verknüpfung aufzuheben.</value>
   </data>
   <data name="CraftsRelicWeaponTurnIns" xml:space="preserve">
-    <value>Stellt die Gegenstände her, die ein Schritt abgibt.</value>
+    <value>Stellt die Gegenstände her, die für einen Schritt benötigt werden.</value>
   </data>
   <data name="UpdateArtisanForRelicLists" xml:space="preserve">
     <value>Aktualisiere Artisan in /xlplugins, um Reliktherstellungslisten zu verwenden.</value>
@@ -127,13 +124,13 @@
     <value>Erledigt die Reliktaufträge und alle früheren Aufträge, die sie brauchen.</value>
   </data>
   <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
-    <value>Bringt dich zu den NPCs, Gebieten und FATEs, die ein Schritt braucht.</value>
+    <value>Bringt dich zu den NPCs, Gebieten und FATEs, die für einen Schritt benötigt werden.</value>
   </data>
   <data name="TextAdvanceFillsHandIns" xml:space="preserve">
     <value>Klickt durch NPC-Dialoge und füllt Abgabefenster aus.</value>
   </data>
   <data name="WahToolsCatchesFish" xml:space="preserve">
-    <value>Fängt die Fische, die ein Schritt braucht, und jagt die Monster der Zodiak-Tafeln.</value>
+    <value>Fängt die Fische, die für einen Schritt benötigt werden, und jagt die Monster der Zodiak-Tafeln.</value>
   </data>
   <data name="BossModFightsFates" xml:space="preserve">
     <value>Kämpft in FATEs, während Atma und Strahlende Kristalle gefarmt werden.</value>

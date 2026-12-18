@@ -60,8 +60,12 @@ public sealed partial class PluginUI
             return;
         }
 
+        var stageWidth = lines.SelectMany(line => Enumerable.Range(0, VisibleTierCount(line)).Select(line.StepName).Append(line.CollectType))
+            .Select(name => ImGui.CalcTextSize(GameText.Name(name)).X)
+            .Append(ImGui.GetFontSize() * 9f)
+            .Max();
         ImGui.TableSetupScrollFreeze(1, 1);
-        ImGui.TableSetupColumn(OverviewStrings.OverviewStage, ImGuiTableColumnFlags.WidthFixed, ImGui.GetFontSize() * 9f);
+        ImGui.TableSetupColumn(OverviewStrings.OverviewStage, ImGuiTableColumnFlags.WidthFixed, stageWidth);
         foreach (var job in jobs)
         {
             ImGui.TableSetupColumn(GameText.Job(job), ImGuiTableColumnFlags.WidthFixed, Math.Max(iconSize, ImGui.CalcTextSize("WWW").X));

@@ -204,7 +204,7 @@ internal static unsafe class LeveRecorder
         text.Append($" title '{found->Title}' objective '{found->Objective}' relief '{found->ReliefText}' start {found->DirectorStartTimestamp} end {found->DirectorEndTimestamp}");
         foreach (ref var todo in found->DirectorTodos)
         {
-            text.Append($" | todo '{todo.Text}' type {todo.Type} done {todo.Complete}");
+            text.Append($" | todo '{todo.Text}' type {todo.Type} {todo.CurrentCount}/{todo.NeededCount} enabled {todo.Enabled} done {todo.Complete}");
         }
 
         return text.ToString();

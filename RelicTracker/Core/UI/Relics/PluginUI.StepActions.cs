@@ -175,7 +175,7 @@ public sealed partial class PluginUI
     // ContentFinderCondition.ContentType: trials and raids have no Duty Support, so they only run unsynced.
     private static bool PlanDuty(uint content, uint territory, int level, int contentType, Func<bool> done, List<StepAction> actions, List<string> manual)
     {
-        var name = SheetText<Lumina.Excel.Sheets.ContentFinderCondition>(content, row => row.Name);
+        var name = DutyName(content);
         var unsynced = (Svc.Objects.LocalPlayer?.Level ?? 0) >= level + UnsyncedLevelMargin;
         var support = !unsynced && contentType == DungeonContentType
                       && Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DawnContent>().Any(row => row.Content.RowId == content);
