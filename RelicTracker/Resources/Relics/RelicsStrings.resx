@@ -776,4 +776,7 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="ZodiacBooksFinished" xml:space="preserve">
     <value>Books finished: {0}</value>
   </data>
+  <data name="RunnerHideTargets" xml:space="preserve">
+    <value>Hide targets</value>
+  </data>
 </root>

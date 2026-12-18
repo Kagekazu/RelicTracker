@@ -776,4 +776,7 @@
   <data name="ZodiacBooksFinished" xml:space="preserve">
     <value>已完成 {0} 本書</value>
   </data>
+  <data name="RunnerHideTargets" xml:space="preserve">
+    <value>隱藏目標</value>
+  </data>
 </root>

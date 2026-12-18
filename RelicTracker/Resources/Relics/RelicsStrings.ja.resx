@@ -780,4 +780,7 @@
   <data name="ZodiacBooksFinished" xml:space="preserve">
     <value>達成した文書: {0}</value>
   </data>
+  <data name="RunnerHideTargets" xml:space="preserve">
+    <value>対象を隠す</value>
+  </data>
 </root>

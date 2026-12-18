@@ -142,7 +142,7 @@ public sealed partial class PluginUI
 
         foreach (var line in status.Detail.Concat(status.Intro))
         {
-            DrawWrapped(MutedColor, line);
+            DrawWrapped(MarkColor(line.TrimStart().FirstOrDefault()), line);
         }
 
         foreach (var group in status.Groups)
@@ -165,7 +165,8 @@ public sealed partial class PluginUI
         }
 
         ImGui.SetNextItemOpen(config.ShowRunnerTargets);
-        if (ImGui.TreeNodeEx(RelicsStrings.RunnerShowTargets + "##runner_targets", ImGuiTreeNodeFlags.NoTreePushOnOpen) != config.ShowRunnerTargets)
+        var label = config.ShowRunnerTargets ? RelicsStrings.RunnerHideTargets : RelicsStrings.RunnerShowTargets;
+        if (ImGui.TreeNodeEx(label + "###runner_targets", ImGuiTreeNodeFlags.NoTreePushOnOpen) != config.ShowRunnerTargets)
         {
             config.ShowRunnerTargets = !config.ShowRunnerTargets;
             config.OnSettingChanged();

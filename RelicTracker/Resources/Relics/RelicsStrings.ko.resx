@@ -780,4 +780,7 @@
   <data name="ZodiacBooksFinished" xml:space="preserve">
     <value>완료한 책: {0}</value>
   </data>
+  <data name="RunnerHideTargets" xml:space="preserve">
+    <value>대상 숨기기</value>
+  </data>
 </root>

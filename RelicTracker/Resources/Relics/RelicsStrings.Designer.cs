@@ -915,6 +915,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerHideTargets {
+            get {
+                return ResourceManager.GetString("RunnerHideTargets", resourceCulture);
+            }
+        }
+
         internal static string RunnerIdle {
             get {
                 return ResourceManager.GetString("RunnerIdle", resourceCulture);

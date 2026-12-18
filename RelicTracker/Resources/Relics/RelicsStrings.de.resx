@@ -777,4 +777,7 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="ZodiacBooksFinished" xml:space="preserve">
     <value>Abgeschlossene Tafeln: {0}</value>
   </data>
+  <data name="RunnerHideTargets" xml:space="preserve">
+    <value>Ziele ausblenden</value>
+  </data>
 </root>

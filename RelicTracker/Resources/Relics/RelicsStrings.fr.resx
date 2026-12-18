@@ -780,4 +780,7 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="ZodiacBooksFinished" xml:space="preserve">
     <value>Livres terminés : {0}</value>
   </data>
+  <data name="RunnerHideTargets" xml:space="preserve">
+    <value>Masquer les cibles</value>
+  </data>
 </root>
