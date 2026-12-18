@@ -17,13 +17,17 @@ public static unsafe class GameLeveBoard
     private const int StartedFlag = 0x20;
 
     // Kinds that come down to killing the leve's marked mobs or clicking its objects (BattleLeveRule / CompanyLeveRule).
-    private static readonly uint[] BattleKinds = [1, 8, 10, 11]; // Sweep, Round, Orb, Hunt
+    private static readonly uint[] BattleKinds = [1, 8, 9, 10, 11]; // Sweep, Round, Guide, Orb, Hunt
+    private const uint GuideKind = 9;
     private static readonly uint[] CompanyKinds = [1, 2, 3, 5]; // Protection, Interception, Penetration, Summon
 
     public static bool CanDo(uint leve) => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve) is { } row
         && (row.LeveAssignmentType.RowId == 1
             ? Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BattleLeve>().GetRowOrDefault(row.DataId.RowId) is { } battle && BattleKinds.Contains(battle.Rule.RowId)
             : Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(row.DataId.RowId) is { } company && CompanyKinds.Contains(company.Rule.RowId));
+
+    public static bool Guides(uint leve) => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve) is { LeveAssignmentType.RowId: 1 } row
+        && Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BattleLeve>().GetRowOrDefault(row.DataId.RowId)?.Rule.RowId == GuideKind;
 
     public static bool Held(uint leve) => QuestManager.Instance() is var quests && quests != null && quests->GetLeveQuestById((ushort)leve) != null;
 

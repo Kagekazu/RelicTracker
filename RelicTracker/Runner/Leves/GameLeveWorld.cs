@@ -3,6 +3,7 @@ using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Game.ClientState.Objects.Types;
 using ECommons;
+using ECommons.GameFunctions;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
@@ -28,6 +29,9 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
     private const uint ProtectionRule = 1;
     private const uint InterceptionRule = 2;
     private const uint BattleHuntRule = 11;
+    private const uint BattleGuideRule = 9;
+    private const ushort BeckonEmote = 8;
+    private const byte GuidingSequence = 2; // before it the marker is still the start area
     private const byte GuardedThing = 9;
     private const uint LeveMobNameplate = 71244;
     private const float MobSearch = 30f;
@@ -51,8 +55,38 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
 
     private readonly bool intercepts = CompanyRule(leve) == InterceptionRule;
     private readonly bool baits = BattleRule(leve) == BattleHuntRule;
+    private readonly bool guides = BattleRule(leve) == BattleGuideRule;
 
-    public IReadOnlyList<Vector3> GuardSpots => ProtectionSpots.Count > 0 ? ProtectionSpots : intercepts && GoalsMet() ? [] : MarkerSpots();
+    public IReadOnlyList<Vector3> GuardSpots => ProtectionSpots.Count > 0 ? ProtectionSpots : guides || (intercepts && GoalsMet()) ? [] : MarkerSpots();
+
+    public Vector3? Follower => Guided()?.Position;
+
+    public Vector3? GuideGoal => Director() is var director && director != null && director->Sequence >= GuidingSequence && MarkerSpots() is [var goal, ..] ? goal : null;
+
+    public string? WalkTo(Vector3 spot) =>
+        MappingTheRealmIpc.TryWalkTo(Svc.ClientState.TerritoryType, spot, 1f, out var error) ? null : error;
+
+    public void Beckon()
+    {
+        if (Guided() is { } follower && AgentEmote.Instance() is var agent && agent != null && agent->CanUseEmote(BeckonEmote))
+        {
+            Svc.Targets.Target = follower;
+            agent->ExecuteEmote(BeckonEmote, addToHistory: false, liveUpdateHistory: false);
+        }
+    }
+
+    private IBattleNpc? Guided()
+    {
+        var director = guides ? Director() : null;
+        if (director == null)
+        {
+            return null;
+        }
+
+        var id = director->Info.EventId;
+        return Svc.Objects.OfType<IBattleNpc>().FirstOrDefault(npc => npc is { IsDead: false, IsTargetable: true } && !npc.IsHostile()
+            && ((GameObject*)npc.Address)->EventId.Id == id.Id);
+    }
 
     private bool GoalsMet()
     {
@@ -106,7 +140,7 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
 
     public Vector3 PlayerPosition => Svc.Objects.LocalPlayer?.Position ?? Vector3.Zero;
 
-    public bool LeveMobsNearby => Svc.Objects.LocalPlayer is { } player && Svc.Objects.Any(obj => obj is IBattleNpc { IsDead: false, IsTargetable: true }
+    public bool LeveMobsNearby => Svc.Objects.LocalPlayer is { } player && Svc.Objects.Any(obj => obj is IBattleNpc { IsDead: false, IsTargetable: true } npc && (!guides || npc.IsHostile())
         && ((GameObject*)obj.Address)->NamePlateIconId == LeveMobNameplate && Vector3.Distance(obj.Position, player.Position) <= MobSearch);
 
     public string? TravelToSpot(Vector3 spot) =>

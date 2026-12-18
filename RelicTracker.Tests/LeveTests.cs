@@ -74,6 +74,18 @@ public class LeveRunTests
         public Vector3 PlayerPosition { get; set; }
         public bool LeveMobsNearby { get; set; }
         public List<Vector3> SpotTrips = [];
+        public Vector3? Follower { get; set; }
+        public Vector3? GuideGoal { get; set; }
+        public int Walks, Beckons;
+
+        public string? WalkTo(Vector3 spot)
+        {
+            Walks++;
+            Travelling = true;
+            return null;
+        }
+
+        public void Beckon() => Beckons++;
 
         public string? TravelToSpot(Vector3 spot)
         {
@@ -204,6 +216,17 @@ public class LeveRunTests
         world.LeveMobsNearby = false;
         Run(run, 10_000);
         Assert.Equal([near, far], world.SpotTrips);
+    }
+
+    [Fact]
+    public void ALeveWithAFollowerGuidesItInsteadOfWalkingToTheAreas()
+    {
+        var world = new FakeWorld { AtStart = true, Running = true, GuardSpots = [new(100, 0, 0)], Follower = Vector3.Zero, GuideGoal = new(100, 0, 0), PlayerPosition = new(18, 0, 0) };
+        var run = new LeveRun(world, () => now, 3);
+        run.Start();
+        Run(run, 10_000);
+        Assert.Empty(world.SpotTrips);
+        Assert.InRange(world.Beckons, 1, 4);
     }
 
     [Fact]

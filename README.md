@@ -32,7 +32,7 @@ You always see what's left for you first, and **Stop** works at any time.
 
 | Relic | Reliquary does | You do |
 |---|---|---|
-| Zodiac weapons | Quests and trades, Atma, Animus books with their hunts, dungeons, FATEs and leves, Alexandrite maps, the Novus scroll and its infusions, Nexus light, Zodiac crafts, Mahatma | Melding the first weapon, one book leve (Someone's in the Doghouse), Paladin's Holy Shield books, buying Novus materia, recreating extra Zodiac weapons |
+ | Zodiac weapons | Quests and trades, Atma, Animus books with their hunts, dungeons, FATEs and leves, Alexandrite maps, the Novus scroll and its infusions, Nexus light, Zodiac crafts, Mahatma | Melding the first weapon, Paladin's Holy Shield books, buying Novus materia, recreating extra Zodiac weapons |
 | Anima weapons | Quests with their dungeons and trials, Luminous crystals, filling the weapon with aether, tomestone and Grand Company items | Earning Grand Company seals, Crystal Sand |
 | Eureka weapons | Trades with Gerolt | Everything you farm inside Eureka |
 | Resistance weapons | Quests, Thavnairian Scalepowder | Everything you farm inside Bozja |

@@ -2,20 +2,17 @@ using System.Numerics;
 
 namespace RelicTracker.Runner.Leves;
 
-public interface ILeveWorld
+public interface ILeveWorld : IGuideWorld
 {
     bool Held { get; }
     bool Complete { get; }
     bool Running { get; }
     bool Dead { get; }
-    bool InCombat { get; }
     bool Mounted { get; }
     void Dismount();
     bool AtStart { get; }
     string? TravelToStart();
-    bool Travelling { get; }
     string? TravelError { get; }
-    void StopTravel();
     void Initiate();
     string? StartFighting();
     void KeepFighting();
@@ -27,8 +24,6 @@ public interface ILeveWorld
     bool ReturnOffered { get; }
     void AcceptReturn();
     IReadOnlyList<Vector3> GuardSpots { get; }
-    Vector3 PlayerPosition { get; }
-    bool LeveMobsNearby { get; }
     string? TravelToSpot(Vector3 spot);
 }
 
@@ -62,6 +57,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
     private bool succeeded;
     private int spot = -1;
     private long quietSince = -1;
+    private LeveGuide? guide;
 
     public bool Finished => phase == Phase.Done;
 
@@ -130,6 +126,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
             case Phase.Start:
                 if (world.Running)
                 {
+                    guide = null;
                     Next(Phase.Run, now);
                 }
                 else if (now - phaseStarted > StartTimeoutMs)
@@ -223,6 +220,17 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
             if (Due(ref lastClick, now, ClickMs))
             {
                 world.Dismount();
+            }
+
+            return;
+        }
+
+        if (world.Follower is not null)
+        {
+            guide ??= new(world, log);
+            if (guide.Update(now) is { } blocked)
+            {
+                Fail(LeveFailure.Travel, blocked);
             }
 
             return;

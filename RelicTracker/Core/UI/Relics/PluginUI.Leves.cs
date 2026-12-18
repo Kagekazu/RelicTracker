@@ -129,7 +129,7 @@ public sealed partial class PluginUI
             return
             [
                 .. Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>()
-                    .Where(row => Levemete(row.RowId) == levemete && names.Contains(row.Name.ExtractText()))
+                    .Where(row => Levemete(row.RowId) == levemete && names.Contains(row.Name.ExtractText()) && !GameLeveBoard.Guides(row.RowId))
                     .Select(row => row.RowId),
             ];
         }

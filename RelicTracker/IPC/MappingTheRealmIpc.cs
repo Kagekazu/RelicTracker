@@ -37,6 +37,9 @@ internal static class MappingTheRealmIpc
     public static bool TryTravelToArea(uint territoryId, Vector3 center, float radius, out string? error) =>
         TryRoute(() => PathToArea(territoryId, center, radius, false, null), out error);
 
+    public static bool TryWalkTo(uint territoryId, Vector3 center, float radius, out string? error) =>
+        TryRoute(() => PathToArea(territoryId, center, radius, false, new() { UseMount = false, UseFlight = false, UseAetherytes = false, UseAethernet = false, UseWarps = false, UseChocoboPorter = false }), out error);
+
     public static bool TryTravelToTerritory(uint territoryId, out string? error) =>
         TryRoute(() => PathToTerritory(territoryId, null), out error);
 
