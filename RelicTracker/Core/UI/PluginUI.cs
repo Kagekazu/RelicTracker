@@ -15,7 +15,7 @@ public sealed partial class PluginUI : ThemedWindow
     private const string WindowId = "Reliquary";
 
     private static Vector4 HeaderColor => Theme.Colors.Accent.Heading;
-    private static readonly Vector4 MutedColor = new(0.65f, 0.65f, 0.65f, 1f);
+    private static Vector4 MutedColor => Theme.Colors.Muted;
     private static readonly Vector4 WarningColor = new(0.95f, 0.75f, 0.35f, 1f);
     private static readonly Vector4 GoodColor = new(0.45f, 0.9f, 0.55f, 1f);
     private static readonly Vector4 BadColor = new(0.95f, 0.45f, 0.45f, 1f);
