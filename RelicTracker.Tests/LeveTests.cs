@@ -224,6 +224,16 @@ public class LeveRunTests
     }
 
     [Fact]
+    public void ALeveThatStandsStillKeepsLoggingWhy()
+    {
+        List<string> log = [];
+        var run = new LeveRun(new FakeWorld { AtStart = true, Running = true }, () => now, 3, log.Add);
+        run.Start();
+        Run(run, 25_000);
+        Assert.Equal(3, log.Count(line => line.StartsWith("combat False")));
+    }
+
+    [Fact]
     public void ALeveNoLongerInTheJournalStops()
     {
         var world = new FakeWorld { Held = false };

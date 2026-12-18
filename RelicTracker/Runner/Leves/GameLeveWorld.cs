@@ -23,13 +23,10 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
     private const byte Completed = 255;
     private const float StartReach = 10f;
     private const float ObjectReach = 2f;
-    private const float ObjectSearch = 60f;
     // GuildLeveDifficulty: [2] = the lowest difficulty; callback (0, difficulty) starts the leve.
     private const int LowestDifficulty = 2;
     private const uint ProtectionRule = 1;
     private const uint InterceptionRule = 2;
-    private const uint PenetrationRule = 3;
-    private const uint BattleRoundRule = 8;
     private const uint BattleHuntRule = 11;
     private const byte GuardedThing = 9;
     private const uint LeveMobNameplate = 71244;
@@ -52,12 +49,10 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
             ]
             : [];
 
-    private readonly bool followsMarkers = CompanyRule(leve) is InterceptionRule or PenetrationRule || BattleRule(leve) is BattleRoundRule or BattleHuntRule;
-
     private readonly bool intercepts = CompanyRule(leve) == InterceptionRule;
     private readonly bool baits = BattleRule(leve) == BattleHuntRule;
 
-    public IReadOnlyList<Vector3> GuardSpots => !followsMarkers ? ProtectionSpots : intercepts && GoalsMet() ? [] : MarkerSpots();
+    public IReadOnlyList<Vector3> GuardSpots => ProtectionSpots.Count > 0 ? ProtectionSpots : intercepts && GoalsMet() ? [] : MarkerSpots();
 
     private bool GoalsMet()
     {
@@ -243,7 +238,7 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
 
         var id = director->Info.EventId;
         return Svc.Objects.Where(obj => obj.ObjectKind == ObjectKind.EventObj && obj.IsTargetable
-                && ((GameObject*)obj.Address)->EventId.Id == id.Id && Vector3.Distance(obj.Position, player.Position) <= ObjectSearch)
+                && ((GameObject*)obj.Address)->EventId.Id == id.Id)
             .MinBy(obj => Vector3.Distance(obj.Position, player.Position));
     }
 

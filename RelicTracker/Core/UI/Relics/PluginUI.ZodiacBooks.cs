@@ -355,14 +355,14 @@ public sealed partial class PluginUI
                 () => Svc.ClientState.TerritoryType,
                 done,
                 zone => new FateFarm(world, () => Environment.TickCount64, () => BookFateZones(fates).Contains(zone) ? [zone] : [],
-                    () => done() || !BookFateZones(fates).Contains(zone), only, Filler, FateLog, BookFateChecks.LookMs),
+                    () => done() || !BookFateZones(fates).Contains(zone), only, Filler, RunnerLog, BookFateChecks.LookMs),
                 FarmFailureText,
                 farm => BookFateStatus(fates, farm));
         }
 
         return RunAction(
             RelicsStrings.RunnerBookFates,
-            () => new FateFarm(world, () => Environment.TickCount64, () => BookFateZones(fates), done, only, Filler, FateLog),
+            () => new FateFarm(world, () => Environment.TickCount64, () => BookFateZones(fates), done, only, Filler, RunnerLog),
             done,
             FarmFailureText,
             farm => BookFateStatus(fates, farm));
@@ -396,7 +396,7 @@ public sealed partial class PluginUI
                 WahToolsIpc.StopOurHunt,
                 Killed,
                 () => fates.Count > 0 && !fatesDone() ? FateFarm.Up(world, [.. OpenBookFates(fates).Select(fate => (ushort)fate.Fate)]) : (ushort)0,
-                fate => new FateFarm(world, () => Environment.TickCount64, () => [Svc.ClientState.TerritoryType], fatesDone, [fate], null, FateLog, 0)),
+                fate => new FateFarm(world, () => Environment.TickCount64, () => [Svc.ClientState.TerritoryType], fatesDone, [fate], null, RunnerLog, 0)),
             // WahTools counts its own kills; a hunt that ends short of the book's count ends the round, not the loop.
             () => Killed() || hunt?.Succeeded == true,
             run => run.Error ?? (run.FailedFarm is { } farm ? FarmFailureText(farm) : null),

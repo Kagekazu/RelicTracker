@@ -114,7 +114,7 @@ public sealed partial class PluginUI
         WahToolsIpc.StopOurs,
         WahToolsIpc.ReleaseIfOurs);
 
-    private static void FateLog(string message) => Svc.Log.Information($"[Reliquary] {message}");
+    private static void RunnerLog(string message) => Svc.Log.Information($"[Reliquary] {message}");
 
     // A teleport the game refuses (combat, mounting, a FATE just ending) is tried again after the fight or a few seconds later.
     private static StepAction TravelAction(uint territory, Func<bool> skip)
@@ -272,7 +272,7 @@ public sealed partial class PluginUI
 
     private StepAction FarmAction(string what, IReadOnlyList<(string Name, uint Zone)> drops, Func<IReadOnlyList<uint>> zonesLeft) => RunAction(
         Loc.Format(RelicsStrings.RunnerFarmFates, what),
-        () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, zonesLeft, log: FateLog),
+        () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, zonesLeft, log: RunnerLog),
         () => zonesLeft().Count == 0,
         FarmFailureText,
         farm => FateFarm.Overview(drops, farm.ZonesLeft, farm.CurrentZone, ZoneName(farm.CurrentZone)));

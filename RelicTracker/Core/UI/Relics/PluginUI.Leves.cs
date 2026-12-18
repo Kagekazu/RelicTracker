@@ -139,7 +139,8 @@ public sealed partial class PluginUI
             var returnQuestions = Svc.Data.GetExcelSheet<ECommons.ExcelServices.Sheets.QuestDialogueText>(name: "leve/LeveDirector");
             var warning = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Addon>().GetRowOrDefault(HomePointWarning)?.Text;
             bool IsReturn(string question) => returnQuestions.Take(2).Any(row => TextMatches(row.Value, question));
-            var run = new LeveRun(new GameLeveWorld(leve, question => warning is { } text && TextMatches(text, question), IsReturn), () => Environment.TickCount64, ui.config.LeveRetries);
+            var run = new LeveRun(new GameLeveWorld(leve, question => warning is { } text && TextMatches(text, question), IsReturn), () => Environment.TickCount64, ui.config.LeveRetries,
+                message => RunnerLog($"Leve {leve}: {message}"));
             runs[run] = leve;
             return run;
         }

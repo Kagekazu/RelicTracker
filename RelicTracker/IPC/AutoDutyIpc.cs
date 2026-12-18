@@ -42,6 +42,7 @@ internal static class AutoDutyIpc
             ["Meta.Unsynced"] = unsynced ? "true" : "false",
             ["Meta.LoopTimes"] = "1",
             ["DutyConfig.AutoExitDuty"] = "true",
+            ["DutyConfig.LootTreasure"] = "false",
         };
         if (!PushConfigOverrides(overrides))
         {

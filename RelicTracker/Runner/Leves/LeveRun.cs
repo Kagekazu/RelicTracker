@@ -35,7 +35,7 @@ public interface ILeveWorld
 public enum LeveFailure { None, NotHeld, Travel, Start, Fighting, Died, Failed }
 
 // One leve from the journal: go to its area, start it, fight its marked mobs and click its objects, then take the ride back.
-public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries) : IRun
+public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, Action<string>? log = null) : IRun
 {
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long RetryTravelMs = 5_000;
@@ -47,6 +47,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries) :
     private const long RunTimeoutMs = 30 * 60_000;
     private const float SpotReach = 8f;
     private const long SpotQuietMs = 8_000;
+    private const long LogMs = 10_000;
 
     private enum Phase { Travel, Start, Run, Return, Done }
 
@@ -55,6 +56,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries) :
     private long lastTravel = long.MinValue;
     private long lastClick = long.MinValue;
     private long lastFightCheck = long.MinValue;
+    private long lastLog = long.MinValue;
     private int travelAttempts;
     private bool fighting;
     private bool succeeded;
@@ -189,6 +191,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries) :
         {
             succeeded = world.Complete;
             FailedAttempts += succeeded ? 0 : 1;
+            log?.Invoke($"ended, succeeded {succeeded}, failed attempts {FailedAttempts}");
             Stop(Phase.Return);
             phaseStarted = now;
             return;
@@ -203,6 +206,11 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries) :
             }
 
             fighting = true;
+        }
+
+        if (log is not null && Due(ref lastLog, now, LogMs))
+        {
+            log($"combat {world.InCombat}, mounted {world.Mounted}, travelling {world.Travelling}, object {world.ObjectWaiting}, areas {world.GuardSpots.Count}, leve mobs nearby {world.LeveMobsNearby}, at {world.PlayerPosition}");
         }
 
         if (Due(ref lastFightCheck, now, FightCheckMs))
@@ -307,6 +315,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries) :
 
     private void Next(Phase next, long now)
     {
+        log?.Invoke($"{phase} -> {next}");
         phase = next;
         phaseStarted = now;
     }
@@ -331,6 +340,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries) :
     {
         Failure = failure;
         Detail = detail;
+        log?.Invoke($"stopped in {phase}: {failure} {detail}");
         Stop(Phase.Done);
     }
 }
