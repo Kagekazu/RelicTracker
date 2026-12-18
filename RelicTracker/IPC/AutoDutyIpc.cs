@@ -15,7 +15,6 @@ internal static class AutoDutyIpc
     [EzIPC] private static Func<object, bool> PushConfigOverrides { get; set; } = null!;
     [EzIPC] private static Func<bool> PopConfigOverrides { get; set; } = null!;
     private static bool _ours;
-    private static (DateTime Written, ulong Character, int? Percent) _repair;
 
     static AutoDutyIpc() => EzIPC.Init(typeof(AutoDutyIpc), InternalName, SafeWrapper.AnyException);
 
@@ -43,6 +42,8 @@ internal static class AutoDutyIpc
             ["Meta.LoopTimes"] = "1",
             ["DutyConfig.AutoExitDuty"] = "true",
             ["DutyConfig.LootTreasure"] = "false",
+            // Milliseconds; leaving right after the last boss loses a Trials of the Braves book's credit for it.
+            ["DutyConfig.WaitBeforeLeaving"] = "10000",
         };
         if (!PushConfigOverrides(overrides))
         {
@@ -78,36 +79,6 @@ internal static class AutoDutyIpc
         }
     }
 
-    // Our runs skip the player's own actions, repairs included. Null when they don't have AutoDuty repair.
-    public static int? RepairPercent(ulong character)
-    {
-        try
-        {
-            var settings = new FileInfo(Path.Combine(Svc.PluginInterface.ConfigFile.DirectoryName ?? string.Empty, InternalName, "AutoDutyConfigV2.json"));
-            if (!IsReady || !settings.Exists)
-            {
-                return null;
-            }
-
-            if (_repair.Written != settings.LastWriteTimeUtc || _repair.Character != character)
-            {
-                _repair = (settings.LastWriteTimeUtc, character, AutoDutySettings.RepairPercent(File.ReadAllText(settings.FullName), character));
-            }
-
-            return _repair.Percent;
-        }
-        catch (Exception ex)
-        {
-            Svc.Log.Warning(ex, "[Reliquary] Could not read AutoDuty's repair setting.");
-            return null;
-        }
-    }
-
-    // Repairs the way the player set it up in AutoDuty: by themselves or at an NPC.
-    public static bool Repair() => Svc.Commands.ProcessCommand("/autoduty repair");
-
-    public static void StopRepair() => Stop();
-
     // An empty answer would read as still running.
     private static bool IsActive()
     {
@@ -120,23 +91,5 @@ internal static class AutoDutyIpc
             Svc.Log.Debug(ex, "[Reliquary] AutoDuty.IsStopped failed.");
             return false;
         }
-    }
-}
-
-internal static class AutoDutySettings
-{
-    public static int? RepairPercent(string settings, ulong character)
-    {
-        using var json = JsonDocument.Parse(settings);
-        var profiles = json.RootElement.GetProperty("profileData").EnumerateArray().ToArray();
-        var standard = json.RootElement.GetProperty("DefaultConfigName").GetString();
-        var mine = profiles.Where(profile => profile.GetProperty("CIDs").EnumerateArray().Any(id => id.GetUInt64() == character))
-            .Concat(profiles.Where(profile => profile.GetProperty("Name").GetString() == standard)).Take(1);
-        return mine.SelectMany(profile => new[] { "Pre", "Between" }.Select(part => profile.GetProperty("Config").GetProperty("Loop").GetProperty(part)))
-            .Where(part => part.GetProperty("Enabled").GetBoolean())
-            .SelectMany(part => part.GetProperty("Actions").EnumerateArray())
-            .Where(action => action.GetProperty("$type").GetString()!.Contains(".RepairLoopActionConfig,", StringComparison.Ordinal) && action.GetProperty("Enabled").GetBoolean())
-            .Select(action => (int?)action.GetProperty("AutoRepairPct").GetInt32())
-            .FirstOrDefault();
     }
 }

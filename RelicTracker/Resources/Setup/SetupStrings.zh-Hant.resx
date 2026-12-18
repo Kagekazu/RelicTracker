@@ -213,4 +213,28 @@
   <data name="LeveRetriesTooltip" xml:space="preserve">
     <value>Reliquary在理符失敗後最多重新開始幾次，超過後停止並交給你處理。</value>
   </data>
+  <data name="NovusStats" xml:space="preserve">
+    <value>Novus 卷軸屬性</value>
+  </data>
+  <data name="NovusStatsCheapest" xml:space="preserve">
+    <value>魔晶石最少</value>
+  </data>
+  <data name="NovusStatsTooltip" xml:space="preserve">
+    <value>「執行此步驟」為 Novus 卷軸注入的屬性。「魔晶石最少」會先用你已有的，其餘分配到五種屬性。失敗時魔晶石會消失。</value>
+  </data>
+  <data name="RepairPercent" xml:space="preserve">
+    <value>裝備耐久降到此值時修理</value>
+  </data>
+  <data name="RepairNever" xml:space="preserve">
+    <value>從不</value>
+  </data>
+  <data name="RepairPercentTooltip" xml:space="preserve">
+    <value>Reliquary會在步驟和危命任務之間檢查裝備，並用你自己的暗物質修理。無法自行修理時，會前往修理NPC並支付金幣。</value>
+  </data>
+  <data name="DiscardJunk" xml:space="preserve">
+    <value>丟棄執行時撿到的雜物</value>
+  </data>
+  <data name="DiscardJunkTooltip" xml:space="preserve">
+    <value>背包空位不超過5格時，Reliquary會丟棄戰鬥中獲得的製作素材，此操作無法復原。裝備、古武所需的素材以及開始時已有的物品都不會動。想保留某種素材，請在背包裡至少留一個。</value>
+  </data>
 </root>

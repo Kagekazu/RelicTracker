@@ -1,3 +1,4 @@
+using Dalamud.Game.ClientState.Conditions;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -36,6 +37,8 @@ public sealed partial class PluginUI
             loop => BookStatus(atma, loop));
     }
 
+    private static string BooksFinished(uint atma) => $"{ZodiacProgress.BooksDone(atma)}/{ZodiacProgress.Groups(atma)?.Sum() ?? 0}";
+
     private string? BookStatus(uint atma, ProgressLoop loop)
     {
         if (ZodiacProgress.CurrentBook() is not { } book || !catalog.Books.TryGetValue(book.NoteId, out var objectives))
@@ -46,7 +49,7 @@ public sealed partial class PluginUI
         List<string> lines =
         [
             $"{SheetText<Lumina.Excel.Sheets.EventItem>(objectives.EventItem, row => row.Name)}: "
-            + Loc.Format(RelicsStrings.ZodiacBookProgress, ZodiacProgress.BooksDone(atma), book.Kills, book.KillsNeeded, book.Dungeons, book.Fates, book.Leves),
+            + Loc.Format(RelicsStrings.ZodiacBookProgress, BooksFinished(atma), book.Kills, book.KillsNeeded, book.Dungeons, book.Fates, book.Leves),
             .. BookObjectives(objectives, book).SelectMany(group => group.Items.Select(item => $"    {item.Mark} {item.Text}").Prepend($"{HeadingMark} {group.Header}")),
         ];
         if (loop.CurrentLabel is { } now)
@@ -143,6 +146,17 @@ public sealed partial class PluginUI
             return (actions, manual);
         }
 
+        // A started leve counts as a duty, which refuses the FATE checks and travel the round begins with.
+        var started = Svc.Condition[ConditionFlag.BoundByDuty]
+            ? book.Leves.FindIndex(leve => GameLeveBoard.Started(leve.Leve) && GameLeveBoard.CanDo(leve.Leve))
+            : -1;
+        if (started >= 0 && !current.LeveDone(started) && MappingTheRealmIpc.IsReady && TextAdvanceIpc.IsEnabled && BossModIpc.IsReady
+            && LeveAction(book.Leves[started].Leve, () => ZodiacProgress.CurrentBook()?.LeveDone(started) != false, manual) is { } resume)
+        {
+            actions.Add(resume);
+            return (actions, manual);
+        }
+
         var bookName = SheetText<Lumina.Excel.Sheets.EventItem>(book.EventItem, row => row.Name);
         var objectivesLeft = false;
         List<BookFate> fates = [.. book.Fates.Where((_, index) => !current.FateDone(index))];
@@ -212,6 +226,7 @@ public sealed partial class PluginUI
                 AddFateCheck();
             }
 
+            AddRepair(actions);
             actions.Add(TravelAction(zone, () => ZodiacProgress.CurrentBook() is not { } now || now.KillsBySlot[slot] >= kill.Count));
             actions.Add(BookHuntAction(kill, zone, slot, fatesRun ? fates : [], FatesDone, checks));
             otherWork = true;
@@ -249,6 +264,7 @@ public sealed partial class PluginUI
                     && LeveAction(leve.Leve, () => ZodiacProgress.CurrentBook()?.LeveDone(bit) != false, manual) is { } step)
                 {
                     AddFateCheck();
+                    AddRepair(actions);
                     actions.Add(step);
                     allowances -= held ? 0 : 1;
                     journalRoom -= held ? 0 : 1;
@@ -345,7 +361,7 @@ public sealed partial class PluginUI
             && fates.Any(wanted => wanted.Territory == Svc.ClientState.TerritoryType && Math.Abs(levels[wanted.Fate] - fate.Level) <= FillerLevels);
 
         ushort[] only = [.. fates.Select(fate => (ushort)fate.Fate)];
-        var world = new GameFateWorld(catalog.Farming!.EscortRule);
+        var world = new GameFateWorld(catalog.Farming!.EscortRule, Gear);
         if (checks is not null)
         {
             return checks.CheckAction(
@@ -385,7 +401,7 @@ public sealed partial class PluginUI
         var mob = SheetText<Lumina.Excel.Sheets.BNpcName>(kill.BNpcName, row => row.Singular);
         bool Killed() => ZodiacProgress.CurrentBook() is not { } now || now.KillsBySlot[slot] >= kill.Count;
         int Left() => ZodiacProgress.CurrentBook() is { } now ? kill.Count - now.KillsBySlot[slot] : 0;
-        var world = new GameFateWorld(catalog.Farming!.EscortRule);
+        var world = new GameFateWorld(catalog.Farming!.EscortRule, Gear);
         FateBreakHunt? hunt = null;
         var action = RunAction(
             Loc.Format(RelicsStrings.RunnerBookKill, mob, Left()),

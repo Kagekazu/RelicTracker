@@ -350,6 +350,12 @@
   <data name="AnimaFillDensity" xml:space="preserve">
     <value>Erhöhe die Dichte der Anima mit angelegter Waffe auf {1:N0} (aktuell {0:N0}): FATEs, Dungeons, Prüfungen und Raids zählen.</value>
   </data>
+  <data name="RunnerGrindDensity" xml:space="preserve">
+    <value>Animadichte durch Inhalte erhöhen</value>
+  </data>
+  <data name="QuestionableDutiesOff" xml:space="preserve">
+    <value>Der Auftrag „{0}“ enthält Inhalte. Aktiviere in den Inhalts-Einstellungen von Questionable „Run duties with AutoDuty“ und „Run content unsynced where safe“.</value>
+  </data>
   <data name="PhantomAether" xml:space="preserve">
     <value>Äther: grün {0:N0}/{1:N0}, blau {2:N0}/{1:N0}, rot {3:N0}/{1:N0}, gelb {4:N0}/{1:N0}</value>
   </data>
@@ -675,14 +681,23 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="RunnerPlanFailed" xml:space="preserve">
     <value>Beim Planen dieser Stufe ist etwas schiefgelaufen. Details stehen in /xllog.</value>
   </data>
-  <data name="ZodiacFillScroll" xml:space="preserve">
-    <value>{0} besorgen und füllen: {1:N0} von {2:N0} Materia eingesetzt</value>
-  </data>
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>{0} in {1} einsetzen</value>
   </data>
   <data name="RunnerRepair" xml:space="preserve">
     <value>Ausrüstung reparieren</value>
+  </data>
+  <data name="BagsDiscarded" xml:space="preserve">
+    <value>Ramsch weggeworfen: {0}</value>
+  </data>
+  <data name="BagsLow" xml:space="preserve">
+    <value>Dein Inventar ist fast voll. Freie Plätze: {0}.</value>
+  </data>
+  <data name="BagsLowTurnOn" xml:space="preserve">
+    <value>Dein Inventar ist fast voll. Freie Plätze: {0}. Reliquary kann unterwegs aufgesammelten Ramsch wegwerfen: Schalte das in den Einstellungen ein.</value>
+  </data>
+  <data name="BagsFullStopped" xml:space="preserve">
+    <value>Dein Inventar ist voll, Reliktgegenstände gingen verloren. Schaffe etwas Platz und starte diesen Schritt erneut.</value>
   </data>
   <data name="HuntFighterOff" xml:space="preserve">
     <value>WahTools ist so eingestellt, dass {0} kämpft, aber das läuft nicht. Schalte {0} ein oder wähle in den Hunter-Optionen von WahTools unter „Fight with“ ein anderes Plugin.</value>
@@ -746,5 +761,17 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   </data>
   <data name="BookLeves" xml:space="preserve">
     <value>Freibriefe</value>
+  </data>
+  <data name="RunnerInfuseScroll" xml:space="preserve">
+    <value>{0} mit Materia füllen</value>
+  </data>
+  <data name="NovusMateriaMissing" xml:space="preserve">
+    <value>Diese Materia besorgen, im Schnitt noch nötig: {0}</value>
+  </data>
+  <data name="NovusStatsTooFew" xml:space="preserve">
+    <value>Die gewählten Novus-Werte reichen nicht, um die Sphärentafel zu füllen. Wähle in der Einrichtung mehr aus.</value>
+  </data>
+  <data name="NovusInfusionStopped" xml:space="preserve">
+    <value>Das Füllen hat nicht geklappt. Setze eine Materia selbst ein und versuche es dann erneut.</value>
   </data>
 </root>

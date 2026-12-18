@@ -22,7 +22,14 @@ public sealed partial class PluginUI
     public void OnFrameworkUpdate(IFramework framework)
     {
         YesAlreadyPause.Set(stepRunner.IsRunning || chainLine is not null || _leavingBell is { Finished: false });
+        var wasRunning = stepRunner.IsRunning;
+        JunkCleanup.Update(wasRunning || chainLine is not null);
         stepRunner.Update();
+        if (wasRunning && stepRunner.FailedAction is { } failed)
+        {
+            RunnerLog($"Step failed: {failed}: {stepRunner.Error}");
+        }
+
         TextAdvanceIpc.Update();
         _leavingBell?.Update();
         if (chainLine is not null && !stepRunner.IsRunning)
@@ -300,14 +307,14 @@ public sealed partial class PluginUI
 
             (string Name, uint Zone)[] all = [.. GetStepItems(line, stepName, slot).Where(item => catalog.Farming!.Items.ContainsKey(item.ItemId))
                 .Select(item => (item.Name, catalog.Farming!.Items[item.ItemId].Zones[0]))];
-            farms.Add(FarmAction(all.Length == 1 ? all[0].Name : GameText.Name(stepName), all, ZonesLeft));
+            farms.Add(NeedsBagSpace(FarmAction(all.Length == 1 ? all[0].Name : GameText.Name(stepName), all, ZonesLeft)));
         }
 
         foreach (var ((horn, quest), drops) in occultDrops)
         {
             uint[] ids = [.. drops.Select(drop => drop.Id)];
-            farms.Add(OccultAction(horn, quest, ids, string.Join(", ", drops.Select(drop => drop.Name)),
-                () => ids.All(id => StepItemRemaining(line, stepName, slot, id) == 0)));
+            farms.Add(NeedsBagSpace(OccultAction(horn, quest, ids, string.Join(", ", drops.Select(drop => drop.Name)),
+                () => ids.All(id => StepItemRemaining(line, stepName, slot, id) == 0))));
         }
 
         foreach (var (currency, items) in purchases)
@@ -450,6 +457,18 @@ public sealed partial class PluginUI
         return ([.. fetchOld, .. unlock, .. buys, .. gathers, .. fish, .. farms, .. restock, .. crafts, .. jobBack, .. handIns, .. turnIn], manual);
     }
 
+    // Quest texts: the weapon is worn to accept these quests and for the duties, and only comes off for the hand-in (sequence 255).
+    private static readonly Dictionary<string, (byte WornUntil, byte DutiesUntil)> AnimaQuests = new(StringComparer.Ordinal)
+    {
+        ["Awoken"] = (255, 13),
+        ["Anima"] = (1, 0),
+        ["Sharpened"] = (1, 0),
+        ["Complete"] = (1, 2),
+        ["Lux"] = (255, 5),
+    };
+
+    private static readonly GrindDuty AnimaDensityDuty = new(190, 584, 60, RaidContentType); // Alexander - The Eyes of the Creator (Savage)
+
     private uint UpgradeQuest(StepQuests quests) =>
         quests.OneTime.FirstOrDefault(id => !IsQuestDone(id + 65536u)) is var oneTime and not 0 ? oneTime : quests.Repeatable.FirstOrDefault();
 
@@ -508,6 +527,23 @@ public sealed partial class PluginUI
             return;
         }
 
+        var tier = line.Steps.IndexOf(stepName);
+        var job = slot < line.JobList.Count ? line.JobList[slot] : string.Empty;
+        if (line.CollectType == "Anima Weapons" && tier > 0 && AnimaQuests.TryGetValue(stepName, out var anima) && QuestionableIpc.HasPath(upgrade))
+        {
+            if (QuestSequence(upgrade) < anima.DutiesUntil && !QuestionableIpc.RunsDuties())
+            {
+                manual.Add(Loc.Format(RelicsStrings.QuestionableDutiesOff, QuestName(upgrade)));
+                return;
+            }
+
+            if (QuestSequence(upgrade) < anima.WornUntil)
+            {
+                AddWear(line.RelicId(slot, tier - 1), job, turnIn);
+                turnIn.Add(QuestAction(upgrade, RelicsStrings.RunnerDoQuest, () => QuestSequence(upgrade) >= anima.WornUntil, true));
+            }
+        }
+
         foreach (var itemQuest in quests.ItemQuests.Where(entry => GetOnCharacterItemCount(entry.Item) == 0))
         {
             if (!QuestionableIpc.HasPath(itemQuest.Quest))
@@ -525,7 +561,7 @@ public sealed partial class PluginUI
                     continue;
                 }
 
-                turnIn.Add(QuestAction(upgrade, RelicsStrings.RunnerDoQuest, () => Held() || QuestSequence(upgrade) >= itemQuest.FromSequence));
+                turnIn.Add(QuestAction(upgrade, RelicsStrings.RunnerDoQuest, () => Held() || QuestSequence(upgrade) >= itemQuest.FromSequence, true));
             }
 
             turnIn.Add(QuestAction(itemQuest.Quest, RelicsStrings.RunnerDoQuest, Held));
@@ -537,16 +573,32 @@ public sealed partial class PluginUI
             return;
         }
 
-        // Questionable can't raise density: past the soulstone hand-over the runner stops until it is full.
-        if (line.CollectType == "Anima Weapons" && stepName == "Complete" && quests.ItemQuests is [{ } soulstone, ..]
-            && QuestSequence(upgrade) > soulstone.FromSequence + 1 && AnimaProgress.Density() is < AnimaProgress.FullDensity and var density)
+        // Questionable waits forever on the density, so it only goes on once that is full.
+        if (line.CollectType == "Anima Weapons" && stepName == "Complete" && quests.ItemQuests is [{ } soulstone, ..])
         {
-            manual.Add(Loc.Format(RelicsStrings.AnimaFillDensity, density, AnimaProgress.FullDensity));
-            return;
+            bool Transferring() => QuestSequence(upgrade) > soulstone.FromSequence;
+            bool DensityFull() => Transferring() && AnimaProgress.Density() is null or >= AnimaProgress.FullDensity;
+            if (!DensityFull())
+            {
+                turnIn.Add(QuestAction(upgrade, RelicsStrings.RunnerDoQuest, Transferring, true));
+                if (!IsDutyUnlocked(AnimaDensityDuty.Content) || !AutoDutyIpc.HasPath(AnimaDensityDuty.Territory))
+                {
+                    manual.Add(Loc.Format(RelicsStrings.AnimaFillDensity, Transferring() ? AnimaProgress.Density() ?? 0 : 0, AnimaProgress.FullDensity));
+                    return;
+                }
+
+                var weapon = line.RelicId(slot, tier - 1);
+                AddWear(weapon, job, turnIn);
+                turnIn.Add(GrindAction(RelicsStrings.RunnerGrindDensity, weapon, job, () => AnimaProgress.Density() ?? 0, DensityFull, (_, _) => true, duty: AnimaDensityDuty));
+            }
         }
 
-        var tier = line.Steps.IndexOf(stepName);
-        if (tier > 0 && slot < line.JobList.Count)
+        if (tier > 0 && stepName == "Zodiac")
+        {
+            // His Dark Materia is only accepted and continued with the Nexus weapon equipped.
+            AddWear(line.RelicId(slot, tier - 1), job, turnIn);
+        }
+        else if (tier > 0 && slot < line.JobList.Count)
         {
             AddSwapOut(line.RelicId(slot, tier - 1), line.JobList[slot], turnIn);
         }
@@ -631,9 +683,8 @@ public sealed partial class PluginUI
             return;
         }
 
-        if (stepName == "Novus" && ZodiacProgress.Scroll(NovusOf(line, slot)) is var scroll && scroll.Infused < scroll.Limit)
+        if (stepName == "Novus" && !PlanScrolls(line, slot, turnIn, manual))
         {
-            manual.Add(Loc.Format(RelicsStrings.ZodiacFillScroll, ItemDisplayNames.Resolve(scroll.Item), scroll.Infused, scroll.Limit));
             return;
         }
 

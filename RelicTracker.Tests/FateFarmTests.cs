@@ -54,6 +54,9 @@ public class FateFarmTests
         public int Keeps;
         public void KeepFighting() => Keeps++;
         public void StopFighting() => Stops++;
+        public int RepairTicks, RepairStops;
+        public bool Repairing() => RepairTicks > 0 && RepairTicks-- > 0;
+        public void StopRepair() => RepairStops++;
         public List<ushort> FateStarts = [];
 
         public string? StartFate(ushort fate)
@@ -274,6 +277,44 @@ public class FateFarmTests
         public string? StartFate(ushort fate) => null;
         public void KeepFighting() { }
         public void StopFighting() { }
+        public bool Repairing() => false;
+        public void StopRepair() { }
+    }
+
+    [Fact]
+    public void WornGearIsRepairedBetweenFatesButNotInsideOne()
+    {
+        var now = 0L;
+        var world = new FakeWorld { FateList = [Fate(7, 100)], RepairTicks = 3 };
+        var farm = new FateFarm(world, () => now, () => [134]);
+        farm.Start();
+        for (var tick = 0; tick < 4; tick++, now += 100)
+        {
+            farm.Update();
+            Assert.Empty(world.FateTrips);
+        }
+
+        for (var tick = 0; tick < 4; tick++, now += 100)
+        {
+            farm.Update();
+        }
+
+        Assert.Single(world.FateTrips);
+
+        world = new() { FateList = [Fate(7, 100)], CurrentFate = 7, RepairTicks = 3 };
+        farm = new(world, () => now, () => [134]);
+        farm.Start();
+        farm.Update();
+        farm.Update();
+        Assert.Equal(3, world.RepairTicks);
+
+        world = new() { RepairTicks = 3 };
+        farm = new(world, () => now, () => [134]);
+        farm.Start();
+        farm.Update();
+        farm.Update();
+        farm.Abort();
+        Assert.Equal(1, world.RepairStops);
     }
 
     [Fact]

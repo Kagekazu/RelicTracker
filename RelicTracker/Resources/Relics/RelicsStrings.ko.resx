@@ -353,6 +353,12 @@
   <data name="AnimaFillDensity" xml:space="preserve">
     <value>무기를 장비한 채 아니마의 밀도를 {1:N0}까지 올리세요(현재 {0:N0}). 돌발 임무, 던전, 토벌전, 레이드가 모두 포함됩니다.</value>
   </data>
+  <data name="RunnerGrindDensity" xml:space="preserve">
+    <value>임무를 반복해 아니마 밀도 올리기</value>
+  </data>
+  <data name="QuestionableDutiesOff" xml:space="preserve">
+    <value>'{0}' 퀘스트에는 임무가 있습니다. Questionable의 임무 설정에서 'Run duties with AutoDuty'와 'Run content unsynced where safe'를 켜세요.</value>
+  </data>
   <data name="PhantomAether" xml:space="preserve">
     <value>에테르: 초록 {0:N0}/{1:N0}, 파랑 {2:N0}/{1:N0}, 빨강 {3:N0}/{1:N0}, 노랑 {4:N0}/{1:N0}</value>
   </data>
@@ -678,14 +684,23 @@
   <data name="RunnerPlanFailed" xml:space="preserve">
     <value>이 단계를 계획하는 중 문제가 발생했습니다. 자세한 내용은 /xllog를 확인하세요.</value>
   </data>
-  <data name="ZodiacFillScroll" xml:space="preserve">
-    <value>{0} 획득 후 마테리아 주입: {1:N0} / {2:N0}</value>
-  </data>
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>{1}에 {0} 장착</value>
   </data>
   <data name="RunnerRepair" xml:space="preserve">
     <value>장비 수리</value>
+  </data>
+  <data name="BagsDiscarded" xml:space="preserve">
+    <value>잡동사니를 버렸습니다: {0}</value>
+  </data>
+  <data name="BagsLow" xml:space="preserve">
+    <value>소지품이 거의 가득 찼습니다. 빈 칸: {0}</value>
+  </data>
+  <data name="BagsLowTurnOn" xml:space="preserve">
+    <value>소지품이 거의 가득 찼습니다. 빈 칸: {0}. Reliquary가 실행 중에 주운 잡동사니를 버릴 수 있습니다. 설정에서 켜세요.</value>
+  </data>
+  <data name="BagsFullStopped" xml:space="preserve">
+    <value>소지품이 가득 차서 유물 무기용 아이템을 놓치게 됩니다. 빈 칸을 만든 뒤 이 단계를 다시 시작하세요.</value>
   </data>
   <data name="HuntFighterOff" xml:space="preserve">
     <value>WahTools가 {0}(으)로 싸우도록 설정되어 있지만 실행 중이 아닙니다. {0}을(를) 켜거나 WahTools의 Hunter 설정에 있는 'Fight with'에서 다른 플러그인을 선택하세요.</value>
@@ -749,5 +764,17 @@
   </data>
   <data name="BookLeves" xml:space="preserve">
     <value>의뢰</value>
+  </data>
+  <data name="RunnerInfuseScroll" xml:space="preserve">
+    <value>{0}에 마테리아 주입</value>
+  </data>
+  <data name="NovusMateriaMissing" xml:space="preserve">
+    <value>마테리아 획득 (평균적으로 더 필요한 수량): {0}</value>
+  </data>
+  <data name="NovusStatsTooFew" xml:space="preserve">
+    <value>선택한 노부스 능력치만으로는 두루마리를 채울 수 없습니다. 설정에서 더 선택하세요.</value>
+  </data>
+  <data name="NovusInfusionStopped" xml:space="preserve">
+    <value>주입하지 못했습니다. 마테리아를 하나 직접 주입한 뒤 다시 시도하세요.</value>
   </data>
 </root>

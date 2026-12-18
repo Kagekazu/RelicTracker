@@ -353,6 +353,12 @@
   <data name="AnimaFillDensity" xml:space="preserve">
     <value>武器を装備してアニマの密度を{1:N0}まで上げてください（現在{0:N0}）。F.A.T.E.、ダンジョン、討伐戦、レイドが対象です。</value>
   </data>
+  <data name="RunnerGrindDensity" xml:space="preserve">
+    <value>コンテンツを周回してアニマの密度を上げる</value>
+  </data>
+  <data name="QuestionableDutiesOff" xml:space="preserve">
+    <value>クエスト「{0}」にはコンテンツがあります。Questionableのコンテンツ設定で「Run duties with AutoDuty」と「Run content unsynced where safe」をオンにしてください。</value>
+  </data>
   <data name="PhantomAether" xml:space="preserve">
     <value>エーテル: 緑 {0:N0}/{1:N0}、青 {2:N0}/{1:N0}、赤 {3:N0}/{1:N0}、黄 {4:N0}/{1:N0}</value>
   </data>
@@ -678,14 +684,23 @@
   <data name="RunnerPlanFailed" xml:space="preserve">
     <value>この段階の計画中に問題が発生しました。詳細は /xllog を確認してください。</value>
   </data>
-  <data name="ZodiacFillScroll" xml:space="preserve">
-    <value>{0}を入手してマテリアを装着：{1:N0} / {2:N0}</value>
-  </data>
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>{1}に{0}を装着</value>
   </data>
   <data name="RunnerRepair" xml:space="preserve">
     <value>装備を修理</value>
+  </data>
+  <data name="BagsDiscarded" xml:space="preserve">
+    <value>不要品を捨てました：{0}</value>
+  </data>
+  <data name="BagsLow" xml:space="preserve">
+    <value>所持品がもうすぐいっぱいです。空き枠：{0}</value>
+  </data>
+  <data name="BagsLowTurnOn" xml:space="preserve">
+    <value>所持品がもうすぐいっぱいです。空き枠：{0}。Reliquaryは実行中に拾った不要品を捨てられます。設定で有効にしてください。</value>
+  </data>
+  <data name="BagsFullStopped" xml:space="preserve">
+    <value>所持品がいっぱいのため、レリック用アイテムを取り逃してしまいます。空きを作ってから、この手順をもう一度始めてください。</value>
   </data>
   <data name="HuntFighterOff" xml:space="preserve">
     <value>WahToolsは{0}で戦う設定ですが、{0}が動いていません。{0}を有効にするか、WahToolsのHunter設定の「Fight with」で別のプラグインを選んでください。</value>
@@ -749,5 +764,17 @@
   </data>
   <data name="BookLeves" xml:space="preserve">
     <value>リーヴ</value>
+  </data>
+  <data name="RunnerInfuseScroll" xml:space="preserve">
+    <value>{0}にマテリアを転写</value>
+  </data>
+  <data name="NovusMateriaMissing" xml:space="preserve">
+    <value>マテリアを入手（平均で必要な残り数）：{0}</value>
+  </data>
+  <data name="NovusStatsTooFew" xml:space="preserve">
+    <value>選んだノウスのステータスだけではスクロールを満たせません。セットアップで追加してください。</value>
+  </data>
+  <data name="NovusInfusionStopped" xml:space="preserve">
+    <value>転写できませんでした。一度自分でマテリアを転写してから、もう一度試してください。</value>
   </data>
 </root>

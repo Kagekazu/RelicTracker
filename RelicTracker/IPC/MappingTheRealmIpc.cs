@@ -17,7 +17,12 @@ internal static class MappingTheRealmIpc
     [EzIPC] private static Func<uint, MovementOptions?, Task?> PathToTerritory { get; set; } = null!;
     [EzIPC] private static Func<uint[], MovementOptions?, Task?> PathToNearestEobj { get; set; } = null!;
     [EzIPC] private static Action Stop { get; set; } = null!;
+    private const long StopWaitMs = 5_000;
     private static Task? _route;
+    private static Task? _stopped;
+    private static long _stoppedAt;
+    private static Func<Task?>? _next;
+    private static string? _nextError;
 
     static MappingTheRealmIpc() => EzIPC.Init(typeof(MappingTheRealmIpc), InternalName, SafeWrapper.AnyException);
 
@@ -47,6 +52,27 @@ internal static class MappingTheRealmIpc
             return false;
         }
 
+        // MappingTheRealm refuses a route while another is running or still stopping, so a new one replaces ours and waits for it.
+        if (IsTravelling())
+        {
+            StopOurs();
+        }
+
+        _nextError = null;
+        if (Stopping)
+        {
+            _next = start;
+            return true;
+        }
+
+        return Begin(start, out error);
+    }
+
+    private static bool Stopping => _stopped is { IsCompleted: false } && Environment.TickCount64 - _stoppedAt < StopWaitMs;
+
+    private static bool Begin(Func<Task?> start, out string? error)
+    {
+        error = null;
         if (start() is not { } route)
         {
             error = IntegrationsStrings.MappingTheRealmDidntStartTheRoute;
@@ -59,9 +85,23 @@ internal static class MappingTheRealmIpc
     }
 
     // A route's task can finish when movement is handed over, so a finished task still waits for IsPathing.
-    public static bool IsTravelling() => _route is { IsCompletedSuccessfully: true } ? IsPathing() : _route is { IsCompleted: false };
+    public static bool IsTravelling()
+    {
+        if (_next is { } next)
+        {
+            if (Stopping)
+            {
+                return true;
+            }
 
-    public static string? RouteError() => _route switch
+            _next = null;
+            Begin(next, out _nextError);
+        }
+
+        return _route is { IsCompletedSuccessfully: true } ? IsPathing() : _route is { IsCompleted: false };
+    }
+
+    public static string? RouteError() => _nextError ?? _route switch
     {
         { IsFaulted: true } route => route.Exception?.GetBaseException().Message,
         { IsCanceled: true } => IntegrationsStrings.MappingTheRealmRouteStopped,
@@ -70,8 +110,10 @@ internal static class MappingTheRealmIpc
 
     public static void StopOurs()
     {
+        _next = null;
         if (_route != null)
         {
+            (_stopped, _stoppedAt) = (_route, Environment.TickCount64);
             _route = null;
             Stop();
         }

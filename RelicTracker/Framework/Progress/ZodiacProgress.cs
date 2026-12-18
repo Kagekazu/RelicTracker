@@ -176,6 +176,28 @@ public static unsafe class ZodiacProgress
         return total;
     }
 
+    // Infusions per Relic3Materia row (from row 1); null when the scroll isn't held.
+    public static int[]? ScrollStats(uint scroll)
+    {
+        var item = Find(scroll);
+        if (item == null)
+        {
+            return null;
+        }
+
+        var infused = new int[ScrollMateria.Value.Length - 1];
+        for (var slot = 0; slot < 5; slot++)
+        {
+            var stat = Array.FindIndex(ScrollMateria.Value, stat => item->Materia[slot] != 0 && stat.Contains(item->Materia[slot]));
+            if (stat > 0)
+            {
+                infused[stat - 1] = ScrollPoints(item->Materia[slot], item->MateriaGrades[slot], ScrollMateria.Value);
+            }
+        }
+
+        return infused;
+    }
+
     private static readonly Lazy<ushort[][]> ScrollMateria = new(() =>
         [.. GameSheets.English<Lumina.Excel.Sheets.Relic3Materia>().Select(row => new[] { row.Unknown1, row.Unknown2, row.Unknown3, row.Unknown4, row.Unknown5 })]);
 

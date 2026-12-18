@@ -28,6 +28,8 @@ public interface IFateWorld
     string? StartFate(ushort fate);
     void KeepFighting();
     void StopFighting();
+    bool Repairing();
+    void StopRepair();
 }
 
 public enum FarmFailure { None, Died, Duty, Travel, Fighting }
@@ -71,6 +73,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private long progressedAt;
     private int exits;
     private bool fighting;
+    private bool repairing;
     private int fatesInZone;
     private int travelAttempts;
     private long lastTravel = long.MinValue;
@@ -221,6 +224,20 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
                 break;
             case Phase.Pick:
+                if ((repairing || world.CurrentFate == 0) && world.Repairing())
+                {
+                    repairing = true;
+                    break;
+                }
+
+                // A repair NPC can be in another zone.
+                if (repairing)
+                {
+                    repairing = false;
+                    Next(Phase.Zone, now);
+                    break;
+                }
+
                 if (world.CurrentFate != 0 && !skipped.Contains(world.CurrentFate) && world.Fates.Any(active => active.Id == world.CurrentFate && Wanted(active))
                     && !(IsFiller(world.CurrentFate) && NextFate() is not null))
                 {
@@ -505,6 +522,12 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private void Stop(Phase next)
     {
         StopFight();
+        if (repairing)
+        {
+            repairing = false;
+            world.StopRepair();
+        }
+
         if (world.Travelling)
         {
             world.StopTravel();

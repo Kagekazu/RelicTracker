@@ -13,7 +13,7 @@ using GameObject = FFXIVClientStructs.FFXIV.Client.Game.Object.GameObject;
 
 namespace RelicTracker.Runner.Fates;
 
-public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
+public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFateWorld
 {
     private const uint BossIcon = 60722;
     private const uint NoNpc = 0xE0000000;
@@ -24,6 +24,10 @@ public sealed unsafe class GameFateWorld(int escortRule) : IFateWorld
     private const long AnswerWithinMs = 10_000;
 
     private long talkedAt = long.MinValue;
+
+    public bool Repairing() => gear.Update();
+
+    public void StopRepair() => gear.Cancel();
 
     public uint Territory => Svc.ClientState.TerritoryType;
 

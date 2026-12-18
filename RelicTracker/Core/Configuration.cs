@@ -63,7 +63,15 @@ public sealed class Configuration : IPluginConfiguration
     // ContentFinderCondition the Zodiac light / Mahatma grind runs; 0 = the first bundled duty (Aurum Vale).
     public uint ZodiacGrindContent { get; set; }
 
+    // BaseParam rows Novus scrolls may be filled with; empty = whichever take the fewest materia.
+    public HashSet<uint> NovusStats { get; set; } = [];
+
     public int LeveRetries { get; set; } = 3;
+
+    // 0 = never.
+    public int RepairPercent { get; set; } = 50;
+
+    public bool DiscardJunk { get; set; }
 
     public bool FarmTomestones { get; set; } = true;
 

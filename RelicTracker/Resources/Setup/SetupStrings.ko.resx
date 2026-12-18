@@ -243,4 +243,28 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   <data name="LeveRetriesTooltip" xml:space="preserve">
     <value>실패한 의뢰를 Reliquary가 몇 번까지 다시 시작할지 정합니다. 넘으면 멈추고 직접 하도록 남깁니다.</value>
   </data>
+  <data name="NovusStats" xml:space="preserve">
+    <value>노부스 두루마리 능력치</value>
+  </data>
+  <data name="NovusStatsCheapest" xml:space="preserve">
+    <value>마테리아 최소</value>
+  </data>
+  <data name="NovusStatsTooltip" xml:space="preserve">
+    <value>'이 단계 실행'이 노부스 두루마리에 채울 능력치입니다. '마테리아 최소'는 가진 것부터 쓰고 나머지를 다섯 능력치에 나눕니다. 실패하면 마테리아가 사라집니다.</value>
+  </data>
+  <data name="RepairPercent" xml:space="preserve">
+    <value>장비를 수리할 내구도</value>
+  </data>
+  <data name="RepairNever" xml:space="preserve">
+    <value>수리 안 함</value>
+  </data>
+  <data name="RepairPercentTooltip" xml:space="preserve">
+    <value>Reliquary가 단계와 돌발 임무 사이에 장비를 확인하고 가진 암흑물질로 수리합니다. 불가능하면 수리 NPC에게 가서 길을 지불합니다.</value>
+  </data>
+  <data name="DiscardJunk" xml:space="preserve">
+    <value>실행 중에 주운 잡동사니 버리기</value>
+  </data>
+  <data name="DiscardJunkTooltip" xml:space="preserve">
+    <value>소지품의 빈 칸이 5칸 이하가 되면 Reliquary가 전투에서 얻은 제작 재료를 버립니다. 되돌릴 수 없습니다. 장비, 유물 무기에 필요한 재료, 시작할 때 이미 가지고 있던 아이템은 건드리지 않습니다. 남기고 싶은 재료는 하나 이상 가지고 있으세요.</value>
+  </data>
 </root>

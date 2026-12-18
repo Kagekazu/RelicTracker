@@ -14,21 +14,26 @@ public sealed partial class PluginUI
     private const uint BuyMahatmaRow = 6;
 
     private StepAction GrindAction(
-        string label, uint weapon, string job, Func<int> progress, Func<bool> complete, Func<List<StepAction>, List<string>, bool> ready, uint offHand = 0)
+        string label, uint weapon, string job, Func<int> progress, Func<bool> complete, Func<List<StepAction>, List<string>, bool> ready, uint offHand = 0, GrindDuty? duty = null)
     {
         return RunAction(
             label,
-            () => new ProgressLoop(() => Environment.TickCount64, complete, progress, () => PlanGrindRound(weapon, job, ready, offHand)),
+            () => new ProgressLoop(() => Environment.TickCount64, complete, progress, () => PlanGrindRound(weapon, job, ready, offHand, duty ?? ZodiacDuty())),
             complete,
             LoopOutcome);
     }
 
+    private GrindDuty? ZodiacDuty() => catalog.Grind is { Duties.Count: > 0 } grind
+        ? grind.Duties.FirstOrDefault(entry => entry.Content == config.ZodiacGrindContent) ?? grind.Duties[0]
+        : null;
+
     // `ready` plans or lists anything that has to happen before a run counts (buying the next Mahatma) and says whether to run.
-    private (List<StepAction> Actions, List<string> Manual) PlanGrindRound(uint weapon, string job, Func<List<StepAction>, List<string>, bool> ready, uint offHand)
+    private (List<StepAction> Actions, List<string> Manual) PlanGrindRound(
+        uint weapon, string job, Func<List<StepAction>, List<string>, bool> ready, uint offHand, GrindDuty? duty)
     {
         List<StepAction> actions = [];
         List<string> manual = [];
-        if (!ready(actions, manual) || !PlanJobAndWeapon(job, weapon, actions, manual) || catalog.Grind is not { Duties.Count: > 0 } grind)
+        if (!ready(actions, manual) || !PlanJobAndWeapon(job, weapon, actions, manual) || duty is null)
         {
             return (actions, manual);
         }
@@ -38,7 +43,6 @@ public sealed partial class PluginUI
             actions.Add(EquipOffHandAction(offHand));
         }
 
-        var duty = grind.Duties.FirstOrDefault(entry => entry.Content == config.ZodiacGrindContent) ?? grind.Duties[0];
         var ran = false;
         if (PlanDuty(duty.Content, duty.Territory, duty.Level, duty.ContentType, () => ran && !AutoDutyIpc.IsRunningOurs(), actions, manual) && actions[^1] is { } run)
         {

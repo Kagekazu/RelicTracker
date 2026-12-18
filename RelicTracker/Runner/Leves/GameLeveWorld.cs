@@ -168,7 +168,16 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
 
     public string? StartFighting() => BossModIpc.TryActivateLevePreset(out var error) ? null : error;
 
-    public void KeepFighting() => BossModIpc.KeepPreset();
+    public void KeepFighting()
+    {
+        // Boss Mod won't pick a mob while the object clicked last is still the target.
+        if (InCombat && Svc.Targets.Target is { ObjectKind: ObjectKind.EventObj })
+        {
+            Svc.Targets.Target = null;
+        }
+
+        BossModIpc.KeepPreset();
+    }
 
     public void StopFighting() => BossModIpc.DeactivatePreset();
 

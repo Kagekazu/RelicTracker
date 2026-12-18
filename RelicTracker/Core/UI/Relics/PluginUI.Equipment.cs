@@ -18,10 +18,12 @@ public sealed partial class PluginUI
     private const ushort MainHand = 0;
     private const ushort OffHand = 1;
     private const ushort SoulCrystal = 13;
-    private const float RepairedPercent = 99f;
-    private const long RepairMs = 3 * 60_000;
-    private const long RepairAgainMs = 30 * 60_000;
-    private static long _repairAgainAt;
+    private const uint ShieldCategory = 11;
+    private static readonly uint[] RepairQuestions =
+    [
+        861, // "Repair all displayed items for ... gil?"
+        863, // "Repair as many of the displayed items as possible using the following materials?"
+    ];
     private static readonly InventoryType[] Bags = [InventoryType.Inventory1, InventoryType.Inventory2, InventoryType.Inventory3, InventoryType.Inventory4];
 
     // A gearset whose weapon was upgraded away asks to equip a replacement (Addon 4384/4385/4388); only that prompt is answered.
@@ -97,64 +99,19 @@ public sealed partial class PluginUI
             DrivesItself: true);
     }
 
-    private static unsafe float LowestGearCondition()
-    {
-        var manager = InventoryManager.Instance();
-        var lowest = 100f;
-        for (ushort slot = 0; manager != null && slot < SoulCrystal; slot++)
-        {
-            var item = manager->GetInventorySlot(InventoryType.EquippedItems, slot);
-            if (item != null && item->ItemId != 0)
-            {
-                lowest = Math.Min(lowest, item->Condition / 300f);
-            }
-        }
+    private GearRepair Gear => field ??= new(
+        new GameGearWorld(shown => RepairQuestions.Any(row => GameText.Sheet<Addon>().GetRowOrDefault(row)?.Text is { } question && TextMatches(question, shown))),
+        () => Environment.TickCount64,
+        () => config.RepairPercent);
 
-        return lowest;
-    }
-
-    // A repair that can't be done (no dark matter, no gil) only costs its time once in a while; the duty runs anyway.
-    private static void AddRepair(List<StepAction> actions)
-    {
-        if (Environment.TickCount64 < _repairAgainAt || LowestGearCondition() is var lowest && lowest >= RepairedPercent
-            || AutoDutyIpc.RepairPercent(CharacterScope.CurrentContentId) is not { } percent || lowest > percent
-            || actions.Any(action => action.Label == RelicsStrings.RunnerRepair))
-        {
-            return;
-        }
-
-        var started = 0L;
-        var gaveUp = false;
-        static bool Repaired() => LowestGearCondition() >= RepairedPercent;
-        actions.Add(new(
-            RelicsStrings.RunnerRepair,
-            () =>
-            {
-                started = Environment.TickCount64;
-                gaveUp = !AutoDutyIpc.Repair();
-                return null;
-            },
-            () =>
-            {
-                if (gaveUp || Repaired())
-                {
-                    return !gaveUp && GenericHelpers.IsOccupied();
-                }
-
-                if (Environment.TickCount64 - started < RepairMs)
-                {
-                    return true;
-                }
-
-                gaveUp = true;
-                _repairAgainAt = Environment.TickCount64 + RepairAgainMs;
-                AutoDutyIpc.StopRepair();
-                return false;
-            },
-            () => gaveUp || Repaired(),
-            AutoDutyIpc.StopRepair,
-            DrivesItself: true));
-    }
+    // Rounds are planned long before their later steps run, so the gear is checked when the step comes up.
+    private void AddRepair(List<StepAction> actions) => actions.Add(new(
+        RelicsStrings.RunnerRepair,
+        () => null,
+        Gear.Update,
+        () => !Gear.Needed,
+        Gear.Cancel,
+        DrivesItself: true));
 
     private static unsafe bool EquipGearset(int gearset)
     {
@@ -204,6 +161,21 @@ public sealed partial class PluginUI
     private static StepAction EquipRelicAction(uint weapon) => EquipAction(weapon, InventoryType.ArmoryMainHand, MainHand);
 
     private static StepAction EquipOffHandAction(uint shield) => EquipAction(shield, InventoryType.ArmoryOffHand, OffHand);
+
+    // A Paladin's relic counts with its shield.
+    private static void AddWear(uint weapon, string job, List<StepAction> actions)
+    {
+        actions.Add(EquipRelicAction(weapon));
+        if (string.Equals(job, "PLD", StringComparison.OrdinalIgnoreCase))
+        {
+            var shield = GameText.Sheet<ItemUICategory>().GetRowOrDefault(ShieldCategory)?.Name.ExtractText() ?? string.Empty;
+            actions.Add(RetryAction(
+                Loc.Format(RelicsStrings.RunnerEquip, shield),
+                () => Equip([InventoryType.ArmoryOffHand, .. Bags], OffHand, held => IsShieldOf(weapon, held)),
+                () => IsShieldOf(weapon, Equipped(OffHand)),
+                Loc.Format(RelicsStrings.RunnerRelicMissing, shield)));
+        }
+    }
 
     private static StepAction EquipAction(uint item, InventoryType armoury, ushort slot) => RetryAction(
         Loc.Format(RelicsStrings.RunnerEquip, ItemDisplayNames.Resolve(item)),

@@ -308,6 +308,7 @@ arr_add("Zodiac", "Brass Kettle", 1)          # 100,000 gil
 for craft in ["Perfect Firewood","Perfect Pestle","Perfect Mortar","Furnace Ring",
               "Perfect Vellum","Perfect Cloth","Perfect Pounce","Tailor-made Eel Pie"]:
     arr_add("Zodiac", craft, 1)               # HQ Master Recipe I crafts (desynth ingredients)
+    arr_rows[-1]["hq"] = True
 # Sub-quest rewards (repeatable before Nexus) - owning one credits its turn-in materials.
 zodiac_reward("Book of Skylight",
     "Bombard Core", "Sacred Spring Water", "Bronze Lake Crystal", "Furnace Ring", "Perfect Firewood")

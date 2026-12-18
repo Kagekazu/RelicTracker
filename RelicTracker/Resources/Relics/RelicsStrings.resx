@@ -349,6 +349,12 @@
   <data name="AnimaFillDensity" xml:space="preserve">
     <value>Raise the anima's density to {1:N0} with the weapon equipped (now {0:N0}): FATEs, dungeons, trials and raids all count.</value>
   </data>
+  <data name="RunnerGrindDensity" xml:space="preserve">
+    <value>Raise the anima's density by running duties</value>
+  </data>
+  <data name="QuestionableDutiesOff" xml:space="preserve">
+    <value>The quest "{0}" has duties. In Questionable's duty settings, turn on "Run duties with AutoDuty" and "Run content unsynced where safe".</value>
+  </data>
   <data name="PhantomAether" xml:space="preserve">
     <value>Aether: green {0:N0}/{1:N0}, blue {2:N0}/{1:N0}, red {3:N0}/{1:N0}, yellow {4:N0}/{1:N0}</value>
   </data>
@@ -674,14 +680,23 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="RunnerPlanFailed" xml:space="preserve">
     <value>Something went wrong while planning this stage. Details are in /xllog.</value>
   </data>
-  <data name="ZodiacFillScroll" xml:space="preserve">
-    <value>Get and fill {0}: {1:N0} of {2:N0} materia infused</value>
-  </data>
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>Meld {0} into {1}</value>
   </data>
   <data name="RunnerRepair" xml:space="preserve">
     <value>Repair your gear</value>
+  </data>
+  <data name="BagsDiscarded" xml:space="preserve">
+    <value>Discarded junk: {0}</value>
+  </data>
+  <data name="BagsLow" xml:space="preserve">
+    <value>Your bags are nearly full. Free slots: {0}.</value>
+  </data>
+  <data name="BagsLowTurnOn" xml:space="preserve">
+    <value>Your bags are nearly full. Free slots: {0}. Reliquary can discard the junk it picks up while running: turn that on in Setup.</value>
+  </data>
+  <data name="BagsFullStopped" xml:space="preserve">
+    <value>Your bags are full, so relic items would be lost. Make some room and start this step again.</value>
   </data>
   <data name="HuntFighterOff" xml:space="preserve">
     <value>WahTools is set to fight with {0}, but that isn't running. Turn {0} on, or pick another plugin under "Fight with" in WahTools' Hunter options.</value>
@@ -745,5 +760,17 @@ If a stage needs something only you can do, it prepares the later stages (their 
   </data>
   <data name="BookLeves" xml:space="preserve">
     <value>Leves</value>
+  </data>
+  <data name="RunnerInfuseScroll" xml:space="preserve">
+    <value>Infuse {0}</value>
+  </data>
+  <data name="NovusMateriaMissing" xml:space="preserve">
+    <value>Get this materia, on average still needed: {0}</value>
+  </data>
+  <data name="NovusStatsTooFew" xml:space="preserve">
+    <value>The Novus stats you picked can't fill the scroll. Pick more of them in Setup.</value>
+  </data>
+  <data name="NovusInfusionStopped" xml:space="preserve">
+    <value>The infusion didn't go through. Infuse one materia yourself, then try again.</value>
   </data>
 </root>

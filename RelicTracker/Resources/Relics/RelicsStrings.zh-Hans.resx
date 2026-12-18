@@ -350,6 +350,12 @@
   <data name="AnimaFillDensity" xml:space="preserve">
     <value>装备武器，将魂武的密度提升到{1:N0}（当前{0:N0}）：危命任务、迷宫、讨伐战和大型任务都算。</value>
   </data>
+  <data name="RunnerGrindDensity" xml:space="preserve">
+    <value>反复完成任务以提升魂武密度</value>
+  </data>
+  <data name="QuestionableDutiesOff" xml:space="preserve">
+    <value>任务“{0}”包含副本。请在 Questionable 的副本设置中开启“Run duties with AutoDuty”和“Run content unsynced where safe”。</value>
+  </data>
   <data name="PhantomAether" xml:space="preserve">
     <value>以太：绿 {0:N0}/{1:N0}，蓝 {2:N0}/{1:N0}，红 {3:N0}/{1:N0}，黄 {4:N0}/{1:N0}</value>
   </data>
@@ -675,14 +681,23 @@
   <data name="RunnerPlanFailed" xml:space="preserve">
     <value>规划此阶段时出错。详情见 /xllog。</value>
   </data>
-  <data name="ZodiacFillScroll" xml:space="preserve">
-    <value>获取并填满{0}：已注入魔晶石 {1:N0} / {2:N0}</value>
-  </data>
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>将 {0} 镶嵌到 {1}</value>
   </data>
   <data name="RunnerRepair" xml:space="preserve">
     <value>修理装备</value>
+  </data>
+  <data name="BagsDiscarded" xml:space="preserve">
+    <value>已丢弃杂物：{0}</value>
+  </data>
+  <data name="BagsLow" xml:space="preserve">
+    <value>背包快满了。剩余空位：{0}</value>
+  </data>
+  <data name="BagsLowTurnOn" xml:space="preserve">
+    <value>背包快满了。剩余空位：{0}。Reliquary可以丢弃运行时捡到的杂物，请在设置中开启。</value>
+  </data>
+  <data name="BagsFullStopped" xml:space="preserve">
+    <value>背包已满，会错过古武所需的物品。请腾出空位后重新开始此步骤。</value>
   </data>
   <data name="HuntFighterOff" xml:space="preserve">
     <value>WahTools 设置为使用 {0} 战斗，但它没有运行。请启用 {0}，或在 WahTools 的 Hunter 选项中的“Fight with”里选择其他插件。</value>
@@ -746,5 +761,17 @@
   </data>
   <data name="BookLeves" xml:space="preserve">
     <value>理符</value>
+  </data>
+  <data name="RunnerInfuseScroll" xml:space="preserve">
+    <value>为{0}注入魔晶石</value>
+  </data>
+  <data name="NovusMateriaMissing" xml:space="preserve">
+    <value>获取以下魔晶石（平均还需数量）：{0}</value>
+  </data>
+  <data name="NovusStatsTooFew" xml:space="preserve">
+    <value>所选的 Novus 属性无法填满卷轴。请在设置中多选几项。</value>
+  </data>
+  <data name="NovusInfusionStopped" xml:space="preserve">
+    <value>注入未成功。请先自己注入一颗魔晶石，然后重试。</value>
   </data>
 </root>

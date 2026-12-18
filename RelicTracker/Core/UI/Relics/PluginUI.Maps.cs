@@ -69,7 +69,7 @@ public sealed partial class PluginUI
             {
                 if (PoeticsHeld() >= MapPoetics)
                 {
-                    actions.Add(BuyMapAction());
+                    actions.Add(StartsWithBagSpace(BuyMapAction()));
                 }
                 else if (!PlanTomestoneRun(PoeticsTomestone, actions))
                 {
@@ -89,7 +89,8 @@ public sealed partial class PluginUI
                 actions.Add(SwitchJobAction(job, gearset));
             }
 
-            actions.Add(HuntAction());
+            AddRepair(actions);
+            actions.Add(StartsWithBagSpace(HuntAction()));
             return (actions, []);
         }
     }

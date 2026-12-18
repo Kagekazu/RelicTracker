@@ -55,7 +55,7 @@ public sealed partial class PluginUI
 
     // Whether a quest can be accepted is checked when it starts: the quests before it unlock it.
     // Taking TextAdvance's external control here would lock Questionable out of it and stall the quest.
-    private static StepAction QuestAction(uint questId, string label, Func<bool> isDone)
+    private static StepAction QuestAction(uint questId, string label, Func<bool> isDone, bool stopWhenDone = false)
     {
         var name = QuestName(questId);
         return new(
@@ -71,7 +71,21 @@ public sealed partial class PluginUI
 
                 return QuestionableIpc.TryStart(questId, out var error) ? null : error;
             },
-            QuestionableIpc.IsRunning,
+            () =>
+            {
+                if (!QuestionableIpc.IsRunning())
+                {
+                    return false;
+                }
+
+                if (!stopWhenDone || !isDone() || ECommons.GenericHelpers.IsOccupied())
+                {
+                    return true;
+                }
+
+                QuestionableIpc.StopOurs();
+                return false;
+            },
             isDone,
             QuestionableIpc.StopOurs,
             QuestionableIpc.Finished,
@@ -173,7 +187,7 @@ public sealed partial class PluginUI
 
     // Unsynced (Regular, unrestricted party) when well over the dungeon's level; otherwise Duty Support where it exists.
     // ContentFinderCondition.ContentType: trials and raids have no Duty Support, so they only run unsynced.
-    private static bool PlanDuty(uint content, uint territory, int level, int contentType, Func<bool> done, List<StepAction> actions, List<string> manual)
+    private bool PlanDuty(uint content, uint territory, int level, int contentType, Func<bool> done, List<StepAction> actions, List<string> manual)
     {
         var name = DutyName(content);
         var unsynced = (Svc.Objects.LocalPlayer?.Level ?? 0) >= level + UnsyncedLevelMargin;
@@ -190,7 +204,7 @@ public sealed partial class PluginUI
         actions.Add(new(
             Loc.Format(RelicsStrings.RunnerBookDungeon, name),
             () => AutoDutyIpc.TryRun(territory, mode, unsynced, out var error) ? null : error,
-            DutyBusy(() => false),
+            DutyBusy(() => false, unsynced ? new(() => Environment.TickCount64, LeavingDuty, InDutyQueue, () => QueueUnsynced(content)) : null),
             done,
             AutoDutyIpc.StopOurs));
         return true;
@@ -198,8 +212,24 @@ public sealed partial class PluginUI
 
     private static bool LeavingDuty() => Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BetweenAreas];
 
+    private static bool InDutyQueue() => Svc.Condition[ConditionFlag.InDutyQueue] || Svc.Condition[ConditionFlag.WaitingForDutyFinder];
+
+    // AutoDuty can loop on selecting a duty (0.0.0.405: names with a dash); it still accepts the pop and runs the duty from there.
+    private static unsafe void QueueUnsynced(uint content)
+    {
+        var finder = FFXIVClientStructs.FFXIV.Client.Game.UI.ContentsFinder.Instance();
+        if (finder == null || Svc.Condition[ConditionFlag.InCombat] || ECommons.GenericHelpers.IsOccupied())
+        {
+            return;
+        }
+
+        RunnerLog($"AutoDuty hasn't queued duty {content}, queueing it");
+        finder->IsUnrestrictedParty = true;
+        finder->QueueInfo.QueueDuties(&content, 1);
+    }
+
     // AutoDuty reports stopped before the player is out; job changes and the next duty are refused until then.
-    private static Func<bool> DutyBusy(Func<bool> stillWaiting)
+    private static Func<bool> DutyBusy(Func<bool> stillWaiting, QueueBackup? queue = null)
     {
         long? stoppedAt = null;
         return () =>
@@ -207,6 +237,7 @@ public sealed partial class PluginUI
             if (AutoDutyIpc.IsRunningOurs())
             {
                 stoppedAt = null;
+                queue?.Update();
                 return true;
             }
 
@@ -272,7 +303,7 @@ public sealed partial class PluginUI
 
     private StepAction FarmAction(string what, IReadOnlyList<(string Name, uint Zone)> drops, Func<IReadOnlyList<uint>> zonesLeft) => RunAction(
         Loc.Format(RelicsStrings.RunnerFarmFates, what),
-        () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule), () => Environment.TickCount64, zonesLeft, log: RunnerLog),
+        () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule, Gear), () => Environment.TickCount64, zonesLeft, log: RunnerLog),
         () => zonesLeft().Count == 0,
         FarmFailureText,
         farm => FateFarm.Overview(drops, farm.ZonesLeft, farm.CurrentZone, ZoneName(farm.CurrentZone)));

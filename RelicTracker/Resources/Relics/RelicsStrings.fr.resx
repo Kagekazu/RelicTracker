@@ -353,6 +353,12 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
   <data name="AnimaFillDensity" xml:space="preserve">
     <value>Augmentez la densité de l'anima jusqu'à {1:N0} avec l'arme équipée (actuellement {0:N0}) : ALEA, donjons, défis et raids comptent.</value>
   </data>
+  <data name="RunnerGrindDensity" xml:space="preserve">
+    <value>Augmenter la densité de l'anima en faisant des missions</value>
+  </data>
+  <data name="QuestionableDutiesOff" xml:space="preserve">
+    <value>La quête « {0} » comporte des missions. Dans les réglages des missions de Questionable, activez « Run duties with AutoDuty » et « Run content unsynced where safe ».</value>
+  </data>
   <data name="PhantomAether" xml:space="preserve">
     <value>Éther : vert {0:N0}/{1:N0}, bleu {2:N0}/{1:N0}, rouge {3:N0}/{1:N0}, jaune {4:N0}/{1:N0}</value>
   </data>
@@ -678,14 +684,23 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="RunnerPlanFailed" xml:space="preserve">
     <value>Un problème est survenu lors de la planification de ce stade. Détails dans /xllog.</value>
   </data>
-  <data name="ZodiacFillScroll" xml:space="preserve">
-    <value>Obtenir et remplir {0} : {1:N0} matérias infusées sur {2:N0}</value>
-  </data>
   <data name="RunnerMeldMateria" xml:space="preserve">
     <value>Sertir {0} sur {1}</value>
   </data>
   <data name="RunnerRepair" xml:space="preserve">
     <value>Réparer votre équipement</value>
+  </data>
+  <data name="BagsDiscarded" xml:space="preserve">
+    <value>Objets inutiles jetés : {0}</value>
+  </data>
+  <data name="BagsLow" xml:space="preserve">
+    <value>Votre inventaire est presque plein. Emplacements libres : {0}.</value>
+  </data>
+  <data name="BagsLowTurnOn" xml:space="preserve">
+    <value>Votre inventaire est presque plein. Emplacements libres : {0}. Reliquary peut jeter les objets inutiles ramassés en route : activez cette option dans les réglages.</value>
+  </data>
+  <data name="BagsFullStopped" xml:space="preserve">
+    <value>Votre inventaire est plein, des objets de relique seraient perdus. Libérez de la place et relancez cette étape.</value>
   </data>
   <data name="HuntFighterOff" xml:space="preserve">
     <value>WahTools est réglé pour combattre avec {0}, mais ce plugin n'est pas actif. Activez {0} ou choisissez un autre plugin sous « Fight with » dans les options Hunter de WahTools.</value>
@@ -749,5 +764,17 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   </data>
   <data name="BookLeves" xml:space="preserve">
     <value>Mandats</value>
+  </data>
+  <data name="RunnerInfuseScroll" xml:space="preserve">
+    <value>Infuser {0}</value>
+  </data>
+  <data name="NovusMateriaMissing" xml:space="preserve">
+    <value>Obtenez ces matérias, encore nécessaires en moyenne : {0}</value>
+  </data>
+  <data name="NovusStatsTooFew" xml:space="preserve">
+    <value>Les attributs Novus choisis ne suffisent pas à remplir le parchemin. Choisissez-en plus dans la configuration.</value>
+  </data>
+  <data name="NovusInfusionStopped" xml:space="preserve">
+    <value>L'infusion n'a pas abouti. Infusez une matéria vous-même, puis réessayez.</value>
   </data>
 </root>

@@ -125,6 +125,41 @@ public class HelperConnectionTests
     }
 
     [Fact]
+    public void ANewTripWaitsUntilTheStoppedOneHasEnded()
+    {
+        List<(uint Zone, TaskCompletionSource Done)> trips = [];
+        var stops = 0;
+        Offer("MappingTheRealm.ApiVersion", () => 8);
+        Offer("MappingTheRealm.IsPathing", () => false);
+        Offer("MappingTheRealm.Stop", new Action(() => stops++));
+        Offer("MappingTheRealm.PathToTerritory", (uint zone, MappingTheRealmIpc.MovementOptions? _) =>
+        {
+            TaskCompletionSource done = new();
+            var busy = trips.Any(trip => !trip.Done.Task.IsCompleted);
+            trips.Add((zone, done));
+            return busy ? Task.FromException(new InvalidOperationException("already executing a route")) : done.Task;
+        });
+
+        Assert.True(MappingTheRealmIpc.TryTravelToTerritory(1, out _));
+        Assert.True(MappingTheRealmIpc.TryTravelToTerritory(2, out _));
+        Assert.True(MappingTheRealmIpc.IsTravelling());
+        Assert.Equal((1, 1), (trips.Count, stops));
+
+        trips[0].Done.SetCanceled();
+        Assert.True(MappingTheRealmIpc.IsTravelling());
+        Assert.Null(MappingTheRealmIpc.RouteError());
+        Assert.Equal([1u, 2u], trips.Select(trip => trip.Zone));
+
+        MappingTheRealmIpc.StopOurs();
+        Assert.False(MappingTheRealmIpc.IsTravelling());
+        Assert.True(MappingTheRealmIpc.TryTravelToTerritory(3, out _));
+        MappingTheRealmIpc.StopOurs();
+        trips[1].Done.SetCanceled();
+        Assert.False(MappingTheRealmIpc.IsTravelling());
+        Assert.Equal(2, trips.Count);
+    }
+
+    [Fact]
     public void AStartThatThrowsIsNeverTakenForStarted()
     {
         Offer("Knightshopper.ApiVersion", () => 4);
@@ -209,4 +244,12 @@ public class HelperConnectionTests
         Assert.Equal(KnightshopperPurchaseState.Running, KnightshopperIpc.GetStatus(started)!.Value.State);
         KnightshopperIpc.ClearActive();
     }
+
+    [Theory]
+    [InlineData(true, true, true)]
+    [InlineData(false, true, false)]
+    [InlineData(true, false, false)]
+    public void QuestionableRunsRelicDutiesOnlyWithBothOptionsOn(bool autoDuty, bool unsynced, bool expected) =>
+        Assert.Equal(expected, QuestionableSettings.RunsDuties(
+            $$"""{ "Duties": { "RunInstancedContentWithAutoDuty": {{(autoDuty ? "true" : "false")}}, "RunUnsynced": {{(unsynced ? "true" : "false")}} } }"""));
 }

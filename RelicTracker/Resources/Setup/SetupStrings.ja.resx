@@ -243,4 +243,28 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   <data name="LeveRetriesTooltip" xml:space="preserve">
     <value>失敗したリーヴをReliquaryが何回まで開始し直すか。超えると止まって手動に任せます。</value>
   </data>
+  <data name="NovusStats" xml:space="preserve">
+    <value>ノウスのスクロールのステータス</value>
+  </data>
+  <data name="NovusStatsCheapest" xml:space="preserve">
+    <value>マテリア最少</value>
+  </data>
+  <data name="NovusStatsTooltip" xml:space="preserve">
+    <value>「この段階を実行」がノウスのスフィアスクロールに転写するステータスです。「マテリア最少」は手持ちを優先し、残りを5種類に分けます。失敗したマテリアは失われます。</value>
+  </data>
+  <data name="RepairPercent" xml:space="preserve">
+    <value>装備を修理する耐久度</value>
+  </data>
+  <data name="RepairNever" xml:space="preserve">
+    <value>修理しない</value>
+  </data>
+  <data name="RepairPercentTooltip" xml:space="preserve">
+    <value>Reliquaryは手順やF.A.T.E.の合間に装備を確認し、手持ちのダークマターで修理します。できない場合は修理NPCへ向かい、ギルを支払います。</value>
+  </data>
+  <data name="DiscardJunk" xml:space="preserve">
+    <value>実行中に拾った不要品を捨てる</value>
+  </data>
+  <data name="DiscardJunkTooltip" xml:space="preserve">
+    <value>所持品の空きが5枠以下になると、Reliquaryは戦闘で手に入れた製作素材を捨てます。元には戻せません。装備、レリックに必要な素材、開始時に持っていたアイテムには触れません。残したい素材は、1個以上持っておいてください。</value>
+  </data>
 </root>

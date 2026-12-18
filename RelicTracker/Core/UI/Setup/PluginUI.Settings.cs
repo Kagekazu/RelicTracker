@@ -26,7 +26,10 @@ public sealed partial class PluginUI
         Tooltip(SetupStrings.PhyseosTooltip);
 
         DrawGrindDutySelector();
+        DrawNovusStats();
         DrawLeveRetries();
+        DrawRepairPercent();
+        DrawDiscardJunk();
         DrawTomestoneSettings();
         DrawClearManualMarks();
         EndPanel();
@@ -65,6 +68,37 @@ public sealed partial class PluginUI
         Tooltip(SetupStrings.ZodiacGrindDutyTooltip);
     }
 
+    private void DrawNovusStats()
+    {
+        SettingLabel(SetupStrings.NovusStats);
+        using (var combo = ImRaii.Combo("##novus_stats", config.NovusStats.Count == 0 ? SetupStrings.NovusStatsCheapest : string.Join(", ", config.NovusStats.Select(StatName))))
+        {
+            if (combo)
+            {
+                if (ImGui.Selectable(SetupStrings.NovusStatsCheapest, config.NovusStats.Count == 0))
+                {
+                    config.NovusStats.Clear();
+                    config.OnSettingChanged();
+                }
+
+                foreach (var stat in NovusStatChoices())
+                {
+                    if (ImGui.Selectable(StatName(stat) + "##" + stat, config.NovusStats.Contains(stat), ImGuiSelectableFlags.DontClosePopups))
+                    {
+                        if (!config.NovusStats.Remove(stat))
+                        {
+                            config.NovusStats.Add(stat);
+                        }
+
+                        config.OnSettingChanged();
+                    }
+                }
+            }
+        }
+
+        Tooltip(SetupStrings.NovusStatsTooltip);
+    }
+
     private void DrawLeveRetries()
     {
         var retries = config.LeveRetries;
@@ -76,6 +110,31 @@ public sealed partial class PluginUI
         }
 
         Tooltip(SetupStrings.LeveRetriesTooltip);
+    }
+
+    private void DrawRepairPercent()
+    {
+        var percent = config.RepairPercent;
+        SettingLabel(SetupStrings.RepairPercent);
+        if (ImGui.SliderInt("##repair_percent", ref percent, 0, 99, percent == 0 ? SetupStrings.RepairNever : "%d%%", ImGuiSliderFlags.AlwaysClamp))
+        {
+            config.RepairPercent = percent;
+            config.OnSettingChanged();
+        }
+
+        Tooltip(SetupStrings.RepairPercentTooltip);
+    }
+
+    private void DrawDiscardJunk()
+    {
+        var discard = config.DiscardJunk;
+        if (ImGui.Checkbox(SetupStrings.DiscardJunk + "##discard_junk", ref discard))
+        {
+            config.DiscardJunk = discard;
+            config.OnSettingChanged();
+        }
+
+        Tooltip(SetupStrings.DiscardJunkTooltip);
     }
 
     private void DrawTomestoneSettings()

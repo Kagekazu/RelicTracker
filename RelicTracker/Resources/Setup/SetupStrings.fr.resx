@@ -243,4 +243,28 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   <data name="LeveRetriesTooltip" xml:space="preserve">
     <value>Combien de fois Reliquary relance un mandat échoué avant de s'arrêter et de vous le laisser.</value>
   </data>
+  <data name="NovusStats" xml:space="preserve">
+    <value>Attributs du parchemin Novus</value>
+  </data>
+  <data name="NovusStatsCheapest" xml:space="preserve">
+    <value>Le moins de matérias</value>
+  </data>
+  <data name="NovusStatsTooltip" xml:space="preserve">
+    <value>Attributs utilisés par « Faire cette étape » pour remplir le parchemin stellaire Novus. « Le moins de matérias » utilise d'abord les vôtres et répartit le reste sur cinq attributs. Un échec détruit la matéria.</value>
+  </data>
+  <data name="RepairPercent" xml:space="preserve">
+    <value>Réparer l'équipement à ou sous</value>
+  </data>
+  <data name="RepairNever" xml:space="preserve">
+    <value>Jamais</value>
+  </data>
+  <data name="RepairPercentTooltip" xml:space="preserve">
+    <value>Reliquary vérifie votre équipement entre les étapes et les ALÉA et le répare avec votre matière sombre. Si ce n'est pas possible, il se rend chez un PNJ réparateur et paie les gils.</value>
+  </data>
+  <data name="DiscardJunk" xml:space="preserve">
+    <value>Jeter les objets inutiles ramassés en route</value>
+  </data>
+  <data name="DiscardJunkTooltip" xml:space="preserve">
+    <value>Quand il reste 5 emplacements libres ou moins, Reliquary jette les matériaux d'artisanat obtenus pendant ses combats. C'est irréversible. Il ne touche jamais à l'équipement, aux matériaux utiles aux reliques ni aux objets que vous aviez déjà au démarrage. Pour protéger un matériau, gardez-en au moins un dans votre inventaire.</value>
+  </data>
 </root>

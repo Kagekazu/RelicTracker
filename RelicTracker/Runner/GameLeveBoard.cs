@@ -14,6 +14,7 @@ public static unsafe class GameLeveBoard
     private const int Names = 626;
     private const int Selected = 1233;
     private const int JournalSize = 16;
+    private const int StartedFlag = 0x20;
 
     // Kinds that come down to killing the leve's marked mobs or clicking its objects (BattleLeveRule / CompanyLeveRule).
     private static readonly uint[] BattleKinds = [1, 8, 10, 11]; // Sweep, Round, Orb, Hunt
@@ -25,6 +26,9 @@ public static unsafe class GameLeveBoard
             : Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(row.DataId.RowId) is { } company && CompanyKinds.Contains(company.Rule.RowId));
 
     public static bool Held(uint leve) => QuestManager.Instance() is var quests && quests != null && quests->GetLeveQuestById((ushort)leve) != null;
+
+    public static bool Started(uint leve) => QuestManager.Instance() is var quests && quests != null
+        && quests->GetLeveQuestById((ushort)leve) is var work && work != null && (work->Flags & StartedFlag) != 0;
 
     public static int Allowances => QuestManager.Instance() is var quests && quests != null ? quests->NumLeveAllowances : 0;
 

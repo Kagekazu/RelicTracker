@@ -229,8 +229,8 @@ public sealed partial class PluginUI
         string? text = stepName switch
         {
             "Animus" => ZodiacProgress.CurrentBook() is { } book
-                ? Loc.Format(RelicsStrings.ZodiacBookProgress, ZodiacProgress.BooksDone(From("Atma")), book.Kills, book.KillsNeeded, book.Dungeons, book.Fates, book.Leves)
-                : Loc.Format(RelicsStrings.ZodiacBooksDone, ZodiacProgress.BooksDone(From("Atma"))),
+                ? Loc.Format(RelicsStrings.ZodiacBookProgress, BooksFinished(From("Atma")), book.Kills, book.KillsNeeded, book.Dungeons, book.Fates, book.Leves)
+                : Loc.Format(RelicsStrings.ZodiacBooksDone, BooksFinished(From("Atma"))),
             "Nexus" => ZodiacProgress.Light(From("Novus")) is { } light
                 ? Loc.Format(RelicsStrings.ZodiacLight, light, ZodiacProgress.FullLight)
                 : RelicsStrings.ZodiacNovusNotSoulglazed,

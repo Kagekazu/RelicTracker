@@ -213,4 +213,28 @@
   <data name="LeveRetriesTooltip" xml:space="preserve">
     <value>Wie oft Reliquary einen gescheiterten Freibrief neu startet, bevor es aufhört und ihn dir überlässt.</value>
   </data>
+  <data name="NovusStats" xml:space="preserve">
+    <value>Werte der Novus-Sphärentafel</value>
+  </data>
+  <data name="NovusStatsCheapest" xml:space="preserve">
+    <value>Wenigste Materia</value>
+  </data>
+  <data name="NovusStatsTooltip" xml:space="preserve">
+    <value>Mit welchen Werten „Diesen Schritt erledigen“ die Novus-Sphärentafel füllt. „Wenigste Materia“ nutzt zuerst, was du hast, und verteilt den Rest auf fünf Werte. Fehlschläge zerstören die Materia.</value>
+  </data>
+  <data name="RepairPercent" xml:space="preserve">
+    <value>Ausrüstung reparieren ab</value>
+  </data>
+  <data name="RepairNever" xml:space="preserve">
+    <value>Nie</value>
+  </data>
+  <data name="RepairPercentTooltip" xml:space="preserve">
+    <value>Reliquary prüft deine Ausrüstung zwischen Schritten und FATEs und repariert sie mit deiner eigenen Dunkelmaterie. Geht das nicht, reist es zu einem Reparatur-NPC und zahlt die Gil.</value>
+  </data>
+  <data name="DiscardJunk" xml:space="preserve">
+    <value>Unterwegs aufgesammelten Ramsch wegwerfen</value>
+  </data>
+  <data name="DiscardJunkTooltip" xml:space="preserve">
+    <value>Sind höchstens 5 Inventarplätze frei, wirft Reliquary die Handwerksmaterialien aus seinen Kämpfen weg. Das lässt sich nicht rückgängig machen. Ausrüstung, Materialien für Relikte und alles, was du beim Start schon hattest, bleiben. Um ein Material zu schützen, behalte mindestens eins im Inventar.</value>
+  </data>
 </root>

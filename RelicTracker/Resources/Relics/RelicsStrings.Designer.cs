@@ -903,6 +903,30 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string BagsDiscarded {
+            get {
+                return ResourceManager.GetString("BagsDiscarded", resourceCulture);
+            }
+        }
+
+        internal static string BagsLow {
+            get {
+                return ResourceManager.GetString("BagsLow", resourceCulture);
+            }
+        }
+
+        internal static string BagsLowTurnOn {
+            get {
+                return ResourceManager.GetString("BagsLowTurnOn", resourceCulture);
+            }
+        }
+
+        internal static string BagsFullStopped {
+            get {
+                return ResourceManager.GetString("BagsFullStopped", resourceCulture);
+            }
+        }
+
         internal static string RunnerRelicMissing {
             get {
                 return ResourceManager.GetString("RunnerRelicMissing", resourceCulture);
@@ -1293,12 +1317,6 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string ZodiacFillScroll {
-            get {
-                return ResourceManager.GetString("ZodiacFillScroll", resourceCulture);
-            }
-        }
-
         internal static string AnimaDensity {
             get {
                 return ResourceManager.GetString("AnimaDensity", resourceCulture);
@@ -1308,6 +1326,18 @@ namespace RelicTracker.Resources.Relics {
         internal static string AnimaFillDensity {
             get {
                 return ResourceManager.GetString("AnimaFillDensity", resourceCulture);
+            }
+        }
+
+        internal static string RunnerGrindDensity {
+            get {
+                return ResourceManager.GetString("RunnerGrindDensity", resourceCulture);
+            }
+        }
+
+        internal static string QuestionableDutiesOff {
+            get {
+                return ResourceManager.GetString("QuestionableDutiesOff", resourceCulture);
             }
         }
 
@@ -1452,6 +1482,30 @@ namespace RelicTracker.Resources.Relics {
         internal static string BookLeves {
             get {
                 return ResourceManager.GetString("BookLeves", resourceCulture);
+            }
+        }
+
+        internal static string RunnerInfuseScroll {
+            get {
+                return ResourceManager.GetString("RunnerInfuseScroll", resourceCulture);
+            }
+        }
+
+        internal static string NovusMateriaMissing {
+            get {
+                return ResourceManager.GetString("NovusMateriaMissing", resourceCulture);
+            }
+        }
+
+        internal static string NovusStatsTooFew {
+            get {
+                return ResourceManager.GetString("NovusStatsTooFew", resourceCulture);
+            }
+        }
+
+        internal static string NovusInfusionStopped {
+            get {
+                return ResourceManager.GetString("NovusInfusionStopped", resourceCulture);
             }
         }
     }

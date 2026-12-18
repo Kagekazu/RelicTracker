@@ -446,5 +446,53 @@ namespace RelicTracker.Resources.Setup {
                 return ResourceManager.GetString("LeveRetriesTooltip", resourceCulture);
             }
         }
+
+        internal static string NovusStats {
+            get {
+                return ResourceManager.GetString("NovusStats", resourceCulture);
+            }
+        }
+
+        internal static string NovusStatsCheapest {
+            get {
+                return ResourceManager.GetString("NovusStatsCheapest", resourceCulture);
+            }
+        }
+
+        internal static string NovusStatsTooltip {
+            get {
+                return ResourceManager.GetString("NovusStatsTooltip", resourceCulture);
+            }
+        }
+
+        internal static string RepairPercent {
+            get {
+                return ResourceManager.GetString("RepairPercent", resourceCulture);
+            }
+        }
+
+        internal static string RepairNever {
+            get {
+                return ResourceManager.GetString("RepairNever", resourceCulture);
+            }
+        }
+
+        internal static string RepairPercentTooltip {
+            get {
+                return ResourceManager.GetString("RepairPercentTooltip", resourceCulture);
+            }
+        }
+
+        internal static string DiscardJunk {
+            get {
+                return ResourceManager.GetString("DiscardJunk", resourceCulture);
+            }
+        }
+
+        internal static string DiscardJunkTooltip {
+            get {
+                return ResourceManager.GetString("DiscardJunkTooltip", resourceCulture);
+            }
+        }
     }
 }
