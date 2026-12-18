@@ -1,3 +1,4 @@
+using Genesis;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
 
@@ -31,8 +32,8 @@ public sealed partial class PluginUI
             var name = GameText.Job(jobs[row]);
             var label = next >= tiers ? $"{name} ✓" : next == 0 ? name : $"{name} {next + 1}/{tiers}";
             WrapSameLine(row > 0, ImGui.CalcTextSize(label).X + ImGui.GetStyle().FramePadding.X * 2, right);
-            using (ImRaii.PushColor(ImGuiCol.Button, RelicTheme.ControlActive, row == slot))
-            using (ImRaii.PushColor(ImGuiCol.Text, row == slot ? RelicTheme.GoldBright : next >= tiers ? GoodColor : next == 0 ? MutedColor : RelicTheme.Ivory))
+            using (ImRaii.PushColor(ImGuiCol.Button, Theme.Colors.ControlActive, row == slot))
+            using (ImRaii.PushColor(ImGuiCol.Text, row == slot ? Theme.Colors.Accent.Bright : next >= tiers ? GoodColor : next == 0 ? MutedColor : Theme.Colors.Text))
             {
                 if (ImGui.Button(label + "##job_chip" + row))
                 {

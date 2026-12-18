@@ -60,6 +60,10 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool ShowJobStageTable { get; set; }
 
+    public bool ShowRunnerTargets { get; set; }
+
+    public bool UseDalamudTheme { get; set; }
+
     // ContentFinderCondition the Zodiac light / Mahatma grind runs; 0 = the first bundled duty (Aurum Vale).
     public uint ZodiacGrindContent { get; set; }
 

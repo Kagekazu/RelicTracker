@@ -111,9 +111,21 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
-        internal static string Display {
+        internal static string DiscardJunk {
             get {
-                return ResourceManager.GetString("Display", resourceCulture);
+                return ResourceManager.GetString("DiscardJunk", resourceCulture);
+            }
+        }
+
+        internal static string DiscardJunkTooltip {
+            get {
+                return ResourceManager.GetString("DiscardJunkTooltip", resourceCulture);
+            }
+        }
+
+        internal static string DiscardJunkWarning {
+            get {
+                return ResourceManager.GetString("DiscardJunkWarning", resourceCulture);
             }
         }
 
@@ -285,6 +297,18 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string LeveRetries {
+            get {
+                return ResourceManager.GetString("LeveRetries", resourceCulture);
+            }
+        }
+
+        internal static string LeveRetriesTooltip {
+            get {
+                return ResourceManager.GetString("LeveRetriesTooltip", resourceCulture);
+            }
+        }
+
         internal static string Linked {
             get {
                 return ResourceManager.GetString("Linked", resourceCulture);
@@ -333,6 +357,24 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string NovusStats {
+            get {
+                return ResourceManager.GetString("NovusStats", resourceCulture);
+            }
+        }
+
+        internal static string NovusStatsCheapest {
+            get {
+                return ResourceManager.GetString("NovusStatsCheapest", resourceCulture);
+            }
+        }
+
+        internal static string NovusStatsTooltip {
+            get {
+                return ResourceManager.GetString("NovusStatsTooltip", resourceCulture);
+            }
+        }
+
         internal static string Off {
             get {
                 return ResourceManager.GetString("Off", resourceCulture);
@@ -375,6 +417,24 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string RepairNever {
+            get {
+                return ResourceManager.GetString("RepairNever", resourceCulture);
+            }
+        }
+
+        internal static string RepairPercent {
+            get {
+                return ResourceManager.GetString("RepairPercent", resourceCulture);
+            }
+        }
+
+        internal static string RepairPercentTooltip {
+            get {
+                return ResourceManager.GetString("RepairPercentTooltip", resourceCulture);
+            }
+        }
+
         internal static string SaveId {
             get {
                 return ResourceManager.GetString("SaveId", resourceCulture);
@@ -384,6 +444,18 @@ namespace RelicTracker.Resources.Setup {
         internal static string SaveKnightshopperListOrBuyMaterials {
             get {
                 return ResourceManager.GetString("SaveKnightshopperListOrBuyMaterials", resourceCulture);
+            }
+        }
+
+        internal static string SectionGeneral {
+            get {
+                return ResourceManager.GetString("SectionGeneral", resourceCulture);
+            }
+        }
+
+        internal static string SectionRunning {
+            get {
+                return ResourceManager.GetString("SectionRunning", resourceCulture);
             }
         }
 
@@ -411,6 +483,18 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string UseDalamudTheme {
+            get {
+                return ResourceManager.GetString("UseDalamudTheme", resourceCulture);
+            }
+        }
+
+        internal static string UseDalamudThemeTooltip {
+            get {
+                return ResourceManager.GetString("UseDalamudThemeTooltip", resourceCulture);
+            }
+        }
+
         internal static string WahToolsCatchesFish {
             get {
                 return ResourceManager.GetString("WahToolsCatchesFish", resourceCulture);
@@ -432,66 +516,6 @@ namespace RelicTracker.Resources.Setup {
         internal static string ZodiacGrindDutyTooltip {
             get {
                 return ResourceManager.GetString("ZodiacGrindDutyTooltip", resourceCulture);
-            }
-        }
-
-        internal static string LeveRetries {
-            get {
-                return ResourceManager.GetString("LeveRetries", resourceCulture);
-            }
-        }
-
-        internal static string LeveRetriesTooltip {
-            get {
-                return ResourceManager.GetString("LeveRetriesTooltip", resourceCulture);
-            }
-        }
-
-        internal static string NovusStats {
-            get {
-                return ResourceManager.GetString("NovusStats", resourceCulture);
-            }
-        }
-
-        internal static string NovusStatsCheapest {
-            get {
-                return ResourceManager.GetString("NovusStatsCheapest", resourceCulture);
-            }
-        }
-
-        internal static string NovusStatsTooltip {
-            get {
-                return ResourceManager.GetString("NovusStatsTooltip", resourceCulture);
-            }
-        }
-
-        internal static string RepairPercent {
-            get {
-                return ResourceManager.GetString("RepairPercent", resourceCulture);
-            }
-        }
-
-        internal static string RepairNever {
-            get {
-                return ResourceManager.GetString("RepairNever", resourceCulture);
-            }
-        }
-
-        internal static string RepairPercentTooltip {
-            get {
-                return ResourceManager.GetString("RepairPercentTooltip", resourceCulture);
-            }
-        }
-
-        internal static string DiscardJunk {
-            get {
-                return ResourceManager.GetString("DiscardJunk", resourceCulture);
-            }
-        }
-
-        internal static string DiscardJunkTooltip {
-            get {
-                return ResourceManager.GetString("DiscardJunkTooltip", resourceCulture);
             }
         }
     }

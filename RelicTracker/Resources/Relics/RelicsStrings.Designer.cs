@@ -69,6 +69,24 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string AnimaDensity {
+            get {
+                return ResourceManager.GetString("AnimaDensity", resourceCulture);
+            }
+        }
+
+        internal static string AnimaFillDensity {
+            get {
+                return ResourceManager.GetString("AnimaFillDensity", resourceCulture);
+            }
+        }
+
+        internal static string AnimaGrowth {
+            get {
+                return ResourceManager.GetString("AnimaGrowth", resourceCulture);
+            }
+        }
+
         internal static string Arcanite {
             get {
                 return ResourceManager.GetString("Arcanite", resourceCulture);
@@ -96,6 +114,54 @@ namespace RelicTracker.Resources.Relics {
         internal static string ArtisanToolTooltip {
             get {
                 return ResourceManager.GetString("ArtisanToolTooltip", resourceCulture);
+            }
+        }
+
+        internal static string BagsDiscarded {
+            get {
+                return ResourceManager.GetString("BagsDiscarded", resourceCulture);
+            }
+        }
+
+        internal static string BagsFullStopped {
+            get {
+                return ResourceManager.GetString("BagsFullStopped", resourceCulture);
+            }
+        }
+
+        internal static string BagsLow {
+            get {
+                return ResourceManager.GetString("BagsLow", resourceCulture);
+            }
+        }
+
+        internal static string BagsLowTurnOn {
+            get {
+                return ResourceManager.GetString("BagsLowTurnOn", resourceCulture);
+            }
+        }
+
+        internal static string BookDungeons {
+            get {
+                return ResourceManager.GetString("BookDungeons", resourceCulture);
+            }
+        }
+
+        internal static string BookFates {
+            get {
+                return ResourceManager.GetString("BookFates", resourceCulture);
+            }
+        }
+
+        internal static string BookKills {
+            get {
+                return ResourceManager.GetString("BookKills", resourceCulture);
+            }
+        }
+
+        internal static string BookLeves {
+            get {
+                return ResourceManager.GetString("BookLeves", resourceCulture);
             }
         }
 
@@ -321,6 +387,24 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string HuntFighterOff {
+            get {
+                return ResourceManager.GetString("HuntFighterOff", resourceCulture);
+            }
+        }
+
+        internal static string HuntLeavesAfterwards {
+            get {
+                return ResourceManager.GetString("HuntLeavesAfterwards", resourceCulture);
+            }
+        }
+
+        internal static string HuntSwapsGearset {
+            get {
+                return ResourceManager.GetString("HuntSwapsGearset", resourceCulture);
+            }
+        }
+
         internal static string InBags {
             get {
                 return ResourceManager.GetString("InBags", resourceCulture);
@@ -336,6 +420,60 @@ namespace RelicTracker.Resources.Relics {
         internal static string JobOpensCurrentStage {
             get {
                 return ResourceManager.GetString("JobOpensCurrentStage", resourceCulture);
+            }
+        }
+
+        internal static string LeveDidntStart {
+            get {
+                return ResourceManager.GetString("LeveDidntStart", resourceCulture);
+            }
+        }
+
+        internal static string LeveDied {
+            get {
+                return ResourceManager.GetString("LeveDied", resourceCulture);
+            }
+        }
+
+        internal static string LeveFailed {
+            get {
+                return ResourceManager.GetString("LeveFailed", resourceCulture);
+            }
+        }
+
+        internal static string LeveGone {
+            get {
+                return ResourceManager.GetString("LeveGone", resourceCulture);
+            }
+        }
+
+        internal static string LeveJournalFull {
+            get {
+                return ResourceManager.GetString("LeveJournalFull", resourceCulture);
+            }
+        }
+
+        internal static string LeveNoAllowance {
+            get {
+                return ResourceManager.GetString("LeveNoAllowance", resourceCulture);
+            }
+        }
+
+        internal static string LeveNotCounted {
+            get {
+                return ResourceManager.GetString("LeveNotCounted", resourceCulture);
+            }
+        }
+
+        internal static string LeveNotOffered {
+            get {
+                return ResourceManager.GetString("LeveNotOffered", resourceCulture);
+            }
+        }
+
+        internal static string LeveRotating {
+            get {
+                return ResourceManager.GetString("LeveRotating", resourceCulture);
             }
         }
 
@@ -435,6 +573,24 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string NovusInfusionStopped {
+            get {
+                return ResourceManager.GetString("NovusInfusionStopped", resourceCulture);
+            }
+        }
+
+        internal static string NovusMateriaMissing {
+            get {
+                return ResourceManager.GetString("NovusMateriaMissing", resourceCulture);
+            }
+        }
+
+        internal static string NovusStatsTooFew {
+            get {
+                return ResourceManager.GetString("NovusStatsTooFew", resourceCulture);
+            }
+        }
+
         internal static string OccultAlreadyQueued {
             get {
                 return ResourceManager.GetString("OccultAlreadyQueued", resourceCulture);
@@ -489,6 +645,18 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string PhantomAether {
+            get {
+                return ResourceManager.GetString("PhantomAether", resourceCulture);
+            }
+        }
+
+        internal static string PhantomFillAetherwells {
+            get {
+                return ResourceManager.GetString("PhantomFillAetherwells", resourceCulture);
+            }
+        }
+
         internal static string Pieces {
             get {
                 return ResourceManager.GetString("Pieces", resourceCulture);
@@ -510,6 +678,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string QuestDetails {
             get {
                 return ResourceManager.GetString("QuestDetails", resourceCulture);
+            }
+        }
+
+        internal static string QuestionableDutiesOff {
+            get {
+                return ResourceManager.GetString("QuestionableDutiesOff", resourceCulture);
             }
         }
 
@@ -546,6 +720,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RestockWindowStuck {
             get {
                 return ResourceManager.GetString("RestockWindowStuck", resourceCulture);
+            }
+        }
+
+        internal static string RunnerAcceptLeve {
+            get {
+                return ResourceManager.GetString("RunnerAcceptLeve", resourceCulture);
             }
         }
 
@@ -627,6 +807,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerDoLeve {
+            get {
+                return ResourceManager.GetString("RunnerDoLeve", resourceCulture);
+            }
+        }
+
         internal static string RunnerDone {
             get {
                 return ResourceManager.GetString("RunnerDone", resourceCulture);
@@ -705,6 +891,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerGrindDensity {
+            get {
+                return ResourceManager.GetString("RunnerGrindDensity", resourceCulture);
+            }
+        }
+
         internal static string RunnerGrindLight {
             get {
                 return ResourceManager.GetString("RunnerGrindLight", resourceCulture);
@@ -726,6 +918,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerIdle {
             get {
                 return ResourceManager.GetString("RunnerIdle", resourceCulture);
+            }
+        }
+
+        internal static string RunnerInfuseScroll {
+            get {
+                return ResourceManager.GetString("RunnerInfuseScroll", resourceCulture);
             }
         }
 
@@ -807,48 +1005,6 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string HuntFighterOff {
-            get {
-                return ResourceManager.GetString("HuntFighterOff", resourceCulture);
-            }
-        }
-
-        internal static string HuntSwapsGearset {
-            get {
-                return ResourceManager.GetString("HuntSwapsGearset", resourceCulture);
-            }
-        }
-
-        internal static string HuntLeavesAfterwards {
-            get {
-                return ResourceManager.GetString("HuntLeavesAfterwards", resourceCulture);
-            }
-        }
-
-        internal static string RunnerAcceptLeve {
-            get {
-                return ResourceManager.GetString("RunnerAcceptLeve", resourceCulture);
-            }
-        }
-
-        internal static string LeveNotOffered {
-            get {
-                return ResourceManager.GetString("LeveNotOffered", resourceCulture);
-            }
-        }
-
-        internal static string LeveNoAllowance {
-            get {
-                return ResourceManager.GetString("LeveNoAllowance", resourceCulture);
-            }
-        }
-
-        internal static string LeveJournalFull {
-            get {
-                return ResourceManager.GetString("LeveJournalFull", resourceCulture);
-            }
-        }
-
         internal static string RunnerOldRelicGone {
             get {
                 return ResourceManager.GetString("RunnerOldRelicGone", resourceCulture);
@@ -897,45 +1053,27 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string RunnerRepair {
-            get {
-                return ResourceManager.GetString("RunnerRepair", resourceCulture);
-            }
-        }
-
-        internal static string BagsDiscarded {
-            get {
-                return ResourceManager.GetString("BagsDiscarded", resourceCulture);
-            }
-        }
-
-        internal static string BagsLow {
-            get {
-                return ResourceManager.GetString("BagsLow", resourceCulture);
-            }
-        }
-
-        internal static string BagsLowTurnOn {
-            get {
-                return ResourceManager.GetString("BagsLowTurnOn", resourceCulture);
-            }
-        }
-
-        internal static string BagsFullStopped {
-            get {
-                return ResourceManager.GetString("BagsFullStopped", resourceCulture);
-            }
-        }
-
         internal static string RunnerRelicMissing {
             get {
                 return ResourceManager.GetString("RunnerRelicMissing", resourceCulture);
             }
         }
 
+        internal static string RunnerRepair {
+            get {
+                return ResourceManager.GetString("RunnerRepair", resourceCulture);
+            }
+        }
+
         internal static string RunnerRunningThisStage {
             get {
                 return ResourceManager.GetString("RunnerRunningThisStage", resourceCulture);
+            }
+        }
+
+        internal static string RunnerShowTargets {
+            get {
+                return ResourceManager.GetString("RunnerShowTargets", resourceCulture);
             }
         }
 
@@ -1311,51 +1449,15 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string ZodiacBooksFinished {
+            get {
+                return ResourceManager.GetString("ZodiacBooksFinished", resourceCulture);
+            }
+        }
+
         internal static string ZodiacBuyMahatma {
             get {
                 return ResourceManager.GetString("ZodiacBuyMahatma", resourceCulture);
-            }
-        }
-
-        internal static string AnimaDensity {
-            get {
-                return ResourceManager.GetString("AnimaDensity", resourceCulture);
-            }
-        }
-
-        internal static string AnimaFillDensity {
-            get {
-                return ResourceManager.GetString("AnimaFillDensity", resourceCulture);
-            }
-        }
-
-        internal static string RunnerGrindDensity {
-            get {
-                return ResourceManager.GetString("RunnerGrindDensity", resourceCulture);
-            }
-        }
-
-        internal static string QuestionableDutiesOff {
-            get {
-                return ResourceManager.GetString("QuestionableDutiesOff", resourceCulture);
-            }
-        }
-
-        internal static string AnimaGrowth {
-            get {
-                return ResourceManager.GetString("AnimaGrowth", resourceCulture);
-            }
-        }
-
-        internal static string PhantomAether {
-            get {
-                return ResourceManager.GetString("PhantomAether", resourceCulture);
-            }
-        }
-
-        internal static string PhantomFillAetherwells {
-            get {
-                return ResourceManager.GetString("PhantomFillAetherwells", resourceCulture);
             }
         }
 
@@ -1416,96 +1518,6 @@ namespace RelicTracker.Resources.Relics {
         internal static string ZodiacShieldBooks {
             get {
                 return ResourceManager.GetString("ZodiacShieldBooks", resourceCulture);
-            }
-        }
-
-        internal static string RunnerDoLeve {
-            get {
-                return ResourceManager.GetString("RunnerDoLeve", resourceCulture);
-            }
-        }
-
-        internal static string LeveRotating {
-            get {
-                return ResourceManager.GetString("LeveRotating", resourceCulture);
-            }
-        }
-
-        internal static string LeveFailed {
-            get {
-                return ResourceManager.GetString("LeveFailed", resourceCulture);
-            }
-        }
-
-        internal static string LeveDidntStart {
-            get {
-                return ResourceManager.GetString("LeveDidntStart", resourceCulture);
-            }
-        }
-
-        internal static string LeveDied {
-            get {
-                return ResourceManager.GetString("LeveDied", resourceCulture);
-            }
-        }
-
-        internal static string LeveGone {
-            get {
-                return ResourceManager.GetString("LeveGone", resourceCulture);
-            }
-        }
-
-        internal static string LeveNotCounted {
-            get {
-                return ResourceManager.GetString("LeveNotCounted", resourceCulture);
-            }
-        }
-
-        internal static string BookDungeons {
-            get {
-                return ResourceManager.GetString("BookDungeons", resourceCulture);
-            }
-        }
-
-        internal static string BookFates {
-            get {
-                return ResourceManager.GetString("BookFates", resourceCulture);
-            }
-        }
-
-        internal static string BookKills {
-            get {
-                return ResourceManager.GetString("BookKills", resourceCulture);
-            }
-        }
-
-        internal static string BookLeves {
-            get {
-                return ResourceManager.GetString("BookLeves", resourceCulture);
-            }
-        }
-
-        internal static string RunnerInfuseScroll {
-            get {
-                return ResourceManager.GetString("RunnerInfuseScroll", resourceCulture);
-            }
-        }
-
-        internal static string NovusMateriaMissing {
-            get {
-                return ResourceManager.GetString("NovusMateriaMissing", resourceCulture);
-            }
-        }
-
-        internal static string NovusStatsTooFew {
-            get {
-                return ResourceManager.GetString("NovusStatsTooFew", resourceCulture);
-            }
-        }
-
-        internal static string NovusInfusionStopped {
-            get {
-                return ResourceManager.GetString("NovusInfusionStopped", resourceCulture);
             }
         }
     }

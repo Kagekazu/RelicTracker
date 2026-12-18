@@ -777,4 +777,10 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="NovusInfusionStopped" xml:space="preserve">
     <value>L'infusion n'a pas abouti. Infusez une matéria vous-même, puis réessayez.</value>
   </data>
+  <data name="RunnerShowTargets" xml:space="preserve">
+    <value>Afficher toutes les cibles</value>
+  </data>
+  <data name="ZodiacBooksFinished" xml:space="preserve">
+    <value>Livres terminés : {0}</value>
+  </data>
 </root>

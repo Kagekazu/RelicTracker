@@ -777,4 +777,10 @@
   <data name="NovusInfusionStopped" xml:space="preserve">
     <value>転写できませんでした。一度自分でマテリアを転写してから、もう一度試してください。</value>
   </data>
+  <data name="RunnerShowTargets" xml:space="preserve">
+    <value>すべての対象を表示</value>
+  </data>
+  <data name="ZodiacBooksFinished" xml:space="preserve">
+    <value>達成した文書: {0}</value>
+  </data>
 </root>

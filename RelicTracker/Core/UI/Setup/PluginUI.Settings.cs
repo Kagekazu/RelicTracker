@@ -1,3 +1,4 @@
+using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Setup;
@@ -12,33 +13,41 @@ public sealed partial class PluginUI
 
     private void DrawDisplaySettings()
     {
-        BeginPanel("settings_display");
-        ImGui.TextColored(HeaderColor, SetupStrings.Display);
-        ImGui.Spacing();
-        DrawLanguageSelector();
-        var hidePhyseos = config.HidePhyseosRelics;
-        if (ImGui.Checkbox(SetupStrings.HidePhyseosEurekaWeapons + "##hide_physeos", ref hidePhyseos))
+        using (Widgets.Card(SetupStrings.SectionGeneral))
         {
-            config.HidePhyseosRelics = hidePhyseos;
-            config.OnSettingChanged();
+            DrawLanguageSelector();
+            var hidePhyseos = config.HidePhyseosRelics;
+            if (Widgets.SwitchRow(SetupStrings.HidePhyseosEurekaWeapons, ref hidePhyseos, SetupStrings.PhyseosTooltip))
+            {
+                config.HidePhyseosRelics = hidePhyseos;
+                config.OnSettingChanged();
+            }
+
+            var dalamudTheme = config.UseDalamudTheme;
+            if (Widgets.SwitchRow(SetupStrings.UseDalamudTheme, ref dalamudTheme, SetupStrings.UseDalamudThemeTooltip))
+            {
+                Theme.UseDalamudTheme = config.UseDalamudTheme = dalamudTheme;
+                config.OnSettingChanged();
+            }
+
+            DrawClearManualMarks();
         }
 
-        Tooltip(SetupStrings.PhyseosTooltip);
+        using (Widgets.Card(SetupStrings.SectionRunning))
+        {
+            DrawRunSettings();
+        }
 
-        DrawGrindDutySelector();
-        DrawNovusStats();
-        DrawLeveRetries();
-        DrawRepairPercent();
-        DrawDiscardJunk();
-        DrawTomestoneSettings();
-        DrawClearManualMarks();
-        EndPanel();
-    }
+        using (Widgets.Card(GameText.Name("Zodiac")))
+        {
+            DrawGrindDutySelector();
+            DrawNovusStats();
+        }
 
-    private static void SettingLabel(string label)
-    {
-        ImGui.TextWrapped(label);
-        ImGui.SetNextItemWidth(Math.Min(ImGui.GetFontSize() * 24, ImGui.GetContentRegionAvail().X - PanelPadX));
+        using (Widgets.Card(GameText.Name("Tomestones")))
+        {
+            DrawTomestoneSettings();
+        }
     }
 
     private void DrawGrindDutySelector()
@@ -49,104 +58,77 @@ public sealed partial class PluginUI
         }
 
         var current = grind.Duties.FirstOrDefault(duty => duty.Content == config.ZodiacGrindContent) ?? grind.Duties[0];
-        SettingLabel(SetupStrings.ZodiacGrindDuty);
-        using (var combo = ImRaii.Combo("##grind_duty", DutyName(current.Content)))
+        Widgets.ComboRow(SetupStrings.ZodiacGrindDuty, DutyName(current.Content), () =>
         {
-            if (combo)
+            foreach (var duty in grind.Duties)
             {
-                foreach (var duty in grind.Duties)
+                if (ImGui.Selectable(DutyName(duty.Content) + "##" + duty.Content, duty == current))
                 {
-                    if (ImGui.Selectable(DutyName(duty.Content) + "##" + duty.Content, duty == current))
-                    {
-                        config.ZodiacGrindContent = duty.Content;
-                        config.OnSettingChanged();
-                    }
+                    config.ZodiacGrindContent = duty.Content;
+                    config.OnSettingChanged();
                 }
             }
-        }
-
-        Tooltip(SetupStrings.ZodiacGrindDutyTooltip);
+        }, SetupStrings.ZodiacGrindDutyTooltip);
     }
 
     private void DrawNovusStats()
     {
-        SettingLabel(SetupStrings.NovusStats);
-        using (var combo = ImRaii.Combo("##novus_stats", config.NovusStats.Count == 0 ? SetupStrings.NovusStatsCheapest : string.Join(", ", config.NovusStats.Select(StatName))))
+        var picked = config.NovusStats.Count == 0 ? SetupStrings.NovusStatsCheapest : string.Join(", ", config.NovusStats.Select(StatName));
+        Widgets.ComboRow(SetupStrings.NovusStats, picked, () =>
         {
-            if (combo)
+            if (ImGui.Selectable(SetupStrings.NovusStatsCheapest, config.NovusStats.Count == 0))
             {
-                if (ImGui.Selectable(SetupStrings.NovusStatsCheapest, config.NovusStats.Count == 0))
+                config.NovusStats.Clear();
+                config.OnSettingChanged();
+            }
+
+            foreach (var stat in NovusStatChoices())
+            {
+                if (ImGui.Selectable(StatName(stat) + "##" + stat, config.NovusStats.Contains(stat), ImGuiSelectableFlags.DontClosePopups))
                 {
-                    config.NovusStats.Clear();
+                    if (!config.NovusStats.Remove(stat))
+                    {
+                        config.NovusStats.Add(stat);
+                    }
+
                     config.OnSettingChanged();
                 }
-
-                foreach (var stat in NovusStatChoices())
-                {
-                    if (ImGui.Selectable(StatName(stat) + "##" + stat, config.NovusStats.Contains(stat), ImGuiSelectableFlags.DontClosePopups))
-                    {
-                        if (!config.NovusStats.Remove(stat))
-                        {
-                            config.NovusStats.Add(stat);
-                        }
-
-                        config.OnSettingChanged();
-                    }
-                }
             }
-        }
-
-        Tooltip(SetupStrings.NovusStatsTooltip);
+        }, SetupStrings.NovusStatsTooltip);
     }
 
-    private void DrawLeveRetries()
+    private void DrawRunSettings()
     {
         var retries = config.LeveRetries;
-        SettingLabel(SetupStrings.LeveRetries);
-        if (ImGui.SliderInt("##leve_retries", ref retries, 0, 10))
+        if (Widgets.NumberRow(SetupStrings.LeveRetries, ref retries, 0, 10, help: SetupStrings.LeveRetriesTooltip))
         {
             config.LeveRetries = retries;
             config.OnSettingChanged();
         }
 
-        Tooltip(SetupStrings.LeveRetriesTooltip);
-    }
-
-    private void DrawRepairPercent()
-    {
         var percent = config.RepairPercent;
-        SettingLabel(SetupStrings.RepairPercent);
-        if (ImGui.SliderInt("##repair_percent", ref percent, 0, 99, percent == 0 ? SetupStrings.RepairNever : "%d%%", ImGuiSliderFlags.AlwaysClamp))
+        if (Widgets.NumberRow(SetupStrings.RepairPercent, ref percent, 0, 99, 5, percent == 0 ? SetupStrings.RepairNever : "%d%%", SetupStrings.RepairPercentTooltip))
         {
             config.RepairPercent = percent;
             config.OnSettingChanged();
         }
 
-        Tooltip(SetupStrings.RepairPercentTooltip);
-    }
-
-    private void DrawDiscardJunk()
-    {
         var discard = config.DiscardJunk;
-        if (ImGui.Checkbox(SetupStrings.DiscardJunk + "##discard_junk", ref discard))
+        if (Widgets.SwitchRow(SetupStrings.DiscardJunk, ref discard, SetupStrings.DiscardJunkTooltip, SetupStrings.DiscardJunkWarning))
         {
             config.DiscardJunk = discard;
             config.OnSettingChanged();
         }
-
-        Tooltip(SetupStrings.DiscardJunkTooltip);
     }
 
     private void DrawTomestoneSettings()
     {
         var farm = config.FarmTomestones;
-        if (ImGui.Checkbox(SetupStrings.FarmTomestones + "##farm_tomestones", ref farm))
+        if (Widgets.SwitchRow(SetupStrings.FarmTomestones, ref farm, SetupStrings.FarmTomestonesTooltip))
         {
             config.FarmTomestones = farm;
             config.OnSettingChanged();
         }
-
-        Tooltip(SetupStrings.FarmTomestonesTooltip);
 
         if (!farm || catalog.Tomestones is not { } farming)
         {
@@ -156,27 +138,23 @@ public sealed partial class PluginUI
         foreach (var (tomestone, duties) in farming.Duties)
         {
             var chosen = duties.FirstOrDefault(duty => duty.Content == config.TomestoneDuties.GetValueOrDefault(tomestone));
-            SettingLabel(TomestoneName(tomestone));
-            using var combo = ImRaii.Combo("##tomestone_duty" + tomestone, chosen is null ? SetupStrings.BestDutyYouCanEnter : DutyName(chosen.Content));
-            if (!combo)
+            Widgets.ComboRow(TomestoneName(tomestone), chosen is null ? SetupStrings.BestDutyYouCanEnter : DutyName(chosen.Content), () =>
             {
-                continue;
-            }
-
-            if (ImGui.Selectable(SetupStrings.BestDutyYouCanEnter, chosen is null))
-            {
-                config.TomestoneDuties.Remove(tomestone);
-                config.OnSettingChanged();
-            }
-
-            foreach (var duty in duties)
-            {
-                if (ImGui.Selectable(Loc.Format(SetupStrings.DutyTomestonesPerRun, DutyName(duty.Content), duty.Reward) + "##" + duty.Content, duty == chosen))
+                if (ImGui.Selectable(SetupStrings.BestDutyYouCanEnter, chosen is null))
                 {
-                    config.TomestoneDuties[tomestone] = duty.Content;
+                    config.TomestoneDuties.Remove(tomestone);
                     config.OnSettingChanged();
                 }
-            }
+
+                foreach (var duty in duties)
+                {
+                    if (ImGui.Selectable(Loc.Format(SetupStrings.DutyTomestonesPerRun, DutyName(duty.Content), duty.Reward) + "##" + duty.Content, duty == chosen))
+                    {
+                        config.TomestoneDuties[tomestone] = duty.Content;
+                        config.OnSettingChanged();
+                    }
+                }
+            });
         }
     }
 
@@ -186,26 +164,22 @@ public sealed partial class PluginUI
     {
         var languages = Localization.SupportedLanguages;
         var current = Array.FindIndex(languages, language => language.Code == config.Language);
-        SettingLabel(SetupStrings.Language);
-        using (var combo = ImRaii.Combo("##language", current < 0 ? SetupStrings.Automatic : LanguageLabel(languages[current])))
+        Widgets.ComboRow(SetupStrings.Language, current < 0 ? SetupStrings.Automatic : LanguageLabel(languages[current]), () =>
         {
-            if (combo)
+            if (ImGui.Selectable(SetupStrings.Automatic, current < 0))
             {
-                if (ImGui.Selectable(SetupStrings.Automatic, current < 0))
-                {
-                    SetLanguage(string.Empty);
-                }
+                SetLanguage(string.Empty);
+            }
 
-                foreach (var language in languages)
+            foreach (var language in languages)
+            {
+                // Dalamud only loads Korean / Chinese glyphs when Dalamud itself uses that language; without them the whole window is boxes.
+                if (CanDrawLanguage(language.Code) && ImGui.Selectable(LanguageLabel(language), language.Code == config.Language))
                 {
-                    // Dalamud only loads Korean / Chinese glyphs when Dalamud itself uses that language; without them the whole window is boxes.
-                    if (CanDrawLanguage(language.Code) && ImGui.Selectable(LanguageLabel(language), language.Code == config.Language))
-                    {
-                        SetLanguage(language.Code);
-                    }
+                    SetLanguage(language.Code);
                 }
             }
-        }
+        });
     }
 
     private static string LanguageLabel((string Code, string Name, string EnglishName) language) =>
@@ -275,7 +249,7 @@ public sealed partial class PluginUI
             }
         }
 
-        Tooltip(SetupStrings.ManualMarksTooltip, ImGuiHoveredFlags.AllowWhenDisabled);
+        DrawWrapped(MutedColor, SetupStrings.ManualMarksTooltip);
     }
 
     private void DrawCollectSettings()

@@ -774,4 +774,10 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="NovusInfusionStopped" xml:space="preserve">
     <value>Das Füllen hat nicht geklappt. Setze eine Materia selbst ein und versuche es dann erneut.</value>
   </data>
+  <data name="RunnerShowTargets" xml:space="preserve">
+    <value>Alle Ziele anzeigen</value>
+  </data>
+  <data name="ZodiacBooksFinished" xml:space="preserve">
+    <value>Abgeschlossene Tafeln: {0}</value>
+  </data>
 </root>

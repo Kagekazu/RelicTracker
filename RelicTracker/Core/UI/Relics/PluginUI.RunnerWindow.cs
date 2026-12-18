@@ -1,5 +1,7 @@
+using Genesis;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
+using RelicTracker.Runner;
 
 namespace RelicTracker;
 
@@ -18,7 +20,7 @@ public sealed partial class PluginUI
         if (stepRunner.IsRunning)
         {
             DrawStepRunnerManual();
-            if (ImGui.Button(RelicsStrings.RunnerStop + "##runner_stop"))
+            if (Widgets.DangerButton(RelicsStrings.RunnerStop + "##runner_stop"))
             {
                 chainLine = null;
                 stepRunner.Stop();
@@ -52,7 +54,7 @@ public sealed partial class PluginUI
 
     private void DrawStepRunnerResult()
     {
-        ImGui.PushTextWrapPos(0f);
+        ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + RunnerWidth);
         if (stepRunner.FailedAction is { } failed)
         {
             ImGui.TextColored(BadColor, stepRunner.Error is { } error
@@ -79,50 +81,95 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.TextColored(HeaderColor, RelicsStrings.RunnerStillYours);
+        ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + RunnerWidth);
+        ImGui.TextColored(WarningColor, RelicsStrings.RunnerStillYours);
         foreach (var line in stepRunner.Manual)
         {
-            ImGui.BulletText(line);
+            ImGui.Bullet();
+            ImGui.SameLine();
+            ImGui.TextUnformatted(line);
         }
+
+        ImGui.PopTextWrapPos();
     }
+
+    // A fixed width: the window sizes itself to its content, so content sized to the window would never settle.
+    private static float RunnerWidth => ImGui.GetFontSize() * 25;
 
     private void DrawRunnerActions()
     {
         var labels = stepRunner.Labels;
-        if (labels.Count == 0)
-        {
-            return;
-        }
-
-        ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + ImGui.GetFontSize() * 26);
         for (var index = 0; index < labels.Count; index++)
         {
             var running = index == stepRunner.Done && stepRunner.IsRunning;
             var failed = index == stepRunner.Done && stepRunner.FailedAction is not null;
-            var (mark, color) = index < stepRunner.Done ? ("✓", GoodColor)
-                : running ? ("●", HeaderColor)
-                : failed ? ("×", BadColor)
-                : ("·", MutedColor);
-            ImGui.TextColored(color, mark);
-            ImGui.SameLine();
+            var (mark, color) = index < stepRunner.Done ? (Done, GoodColor)
+                : running ? (Started, HeaderColor)
+                : failed ? ('×', BadColor)
+                : (NotStarted, MutedColor);
+            var left = ImGui.GetCursorPosX();
+            var elapsed = running ? TimeSpan.FromMilliseconds(stepRunner.CurrentElapsedMs).ToString(@"m\:ss") : string.Empty;
+            var elapsedLeft = left + RunnerWidth - ImGui.CalcTextSize(elapsed).X;
             if (running)
             {
-                ImGui.TextColored(MutedColor, TimeSpan.FromMilliseconds(stepRunner.CurrentElapsedMs).ToString(@"m\:ss"));
-                ImGui.SameLine();
+                ImGui.SetCursorPosX(elapsedLeft);
+                ImGui.TextColored(MutedColor, elapsed);
+                ImGui.SameLine(left);
             }
 
-            DrawWrapped(index < stepRunner.Done || running || failed ? RelicTheme.Ivory : MutedColor, labels[index]);
+            ImGui.TextColored(color, mark.ToString());
+            ImGui.SameLine();
+            ImGui.PushTextWrapPos(elapsedLeft - ImGui.GetStyle().ItemSpacing.X);
+            DrawWrapped(index < stepRunner.Done || running || failed ? Theme.Colors.Text : MutedColor, labels[index]);
+            ImGui.PopTextWrapPos();
             if (running && stepRunner.CurrentStatus is { } status)
             {
-                foreach (var line in status.Split('\n'))
+                ImGui.PushTextWrapPos(left + RunnerWidth);
+                DrawRunnerStatus(StatusSplit.Of(status));
+                ImGui.PopTextWrapPos();
+            }
+        }
+
+        ImGui.Spacing();
+    }
+
+    private void DrawRunnerStatus(StatusSplit status)
+    {
+        if (status.Now is { } now)
+        {
+            Widgets.Highlight($"{StatusSplit.Arrow} {now}", RunnerWidth);
+        }
+
+        foreach (var line in status.Detail.Concat(status.Intro))
+        {
+            DrawWrapped(MutedColor, line);
+        }
+
+        foreach (var group in status.Groups)
+        {
+            ImGui.TextUnformatted(group.Title);
+            Widgets.Bar(group.Fraction, RunnerWidth, group.Fraction >= 1f ? GoodColor : ProgressColor);
+            if (config.ShowRunnerTargets)
+            {
+                using var indent = ImRaii.PushIndent();
+                foreach (var target in group.Targets)
                 {
-                    DrawWrapped(line.TrimStart() is var text && text.Length > 0 ? text[0] switch { HeadingMark or '→' => HeaderColor, var first => MarkColor(first) } : MutedColor, line);
+                    DrawWrapped(MarkColor(target.FirstOrDefault()), target);
                 }
             }
         }
 
-        ImGui.PopTextWrapPos();
-        ImGui.Spacing();
+        if (status.Groups.Count == 0)
+        {
+            return;
+        }
+
+        ImGui.SetNextItemOpen(config.ShowRunnerTargets);
+        if (ImGui.TreeNodeEx(RelicsStrings.RunnerShowTargets + "##runner_targets", ImGuiTreeNodeFlags.NoTreePushOnOpen) != config.ShowRunnerTargets)
+        {
+            config.ShowRunnerTargets = !config.ShowRunnerTargets;
+            config.OnSettingChanged();
+        }
     }
 
     private (RelicLine Line, int Slot)? RunnerRelic()
@@ -150,7 +197,7 @@ public sealed partial class PluginUI
             var (wrongJob, gearset) = JobFor(line, stepName, job);
             using (ImRaii.Disabled(wrongJob && gearset < 0))
             {
-                if (ImGui.Button(RelicsStrings.DoThisStep + "##runner_again"))
+                if (Widgets.PrimaryButton(RelicsStrings.DoThisStep + "##runner_again"))
                 {
                     chainLine = null;
                     StartStage(line, stepName, slot, withTurnIn: true, $"{GameText.Name(stepName)} ({GameText.Job(job)})");

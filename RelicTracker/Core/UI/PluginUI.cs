@@ -1,5 +1,6 @@
 using Dalamud.Interface;
 using Dalamud.Interface.Windowing;
+using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Overview;
@@ -9,11 +10,11 @@ using System.Numerics;
 using static ECommons.GenericHelpers;
 namespace RelicTracker;
 
-public sealed partial class PluginUI : Window
+public sealed partial class PluginUI : ThemedWindow
 {
     private const string WindowId = "Reliquary";
 
-    private static readonly Vector4 HeaderColor = new(0.85f, 0.72f, 0.35f, 1f);
+    private static Vector4 HeaderColor => Theme.Colors.Accent.Heading;
     private static readonly Vector4 MutedColor = new(0.65f, 0.65f, 0.65f, 1f);
     private static readonly Vector4 WarningColor = new(0.95f, 0.75f, 0.35f, 1f);
     private static readonly Vector4 GoodColor = new(0.45f, 0.9f, 0.55f, 1f);
@@ -45,6 +46,7 @@ public sealed partial class PluginUI : Window
         this.catalog = catalog;
         this.ffxivCollect = ffxivCollect;
         RunnerWindow = new(this);
+        Theme.UseDalamudTheme = config.UseDalamudTheme;
 
         SizeCondition = ImGuiCond.FirstUseEver;
         Size = new Vector2(880, 640);
@@ -68,10 +70,6 @@ public sealed partial class PluginUI : Window
         });
     }
 
-    public override void PreDraw() => RelicTheme.Push();
-
-    public override void PostDraw() => RelicTheme.Pop();
-
     public override void OnClose()
     {
         page = Page.Collection;
@@ -81,7 +79,7 @@ public sealed partial class PluginUI : Window
         base.OnClose();
     }
 
-    public override void Draw()
+    protected override void DrawContent()
     {
         FlushInventoryCountInvalidation();
         trackerTabVisible = false;
@@ -150,6 +148,8 @@ public sealed partial class PluginUI : Window
         {
             return;
         }
+
+        Widgets.TabUnderline();
 
         if (!forced && group != destination)
         {

@@ -773,4 +773,10 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="NovusInfusionStopped" xml:space="preserve">
     <value>The infusion didn't go through. Infuse one materia yourself, then try again.</value>
   </data>
+  <data name="RunnerShowTargets" xml:space="preserve">
+    <value>Show every target</value>
+  </data>
+  <data name="ZodiacBooksFinished" xml:space="preserve">
+    <value>Books finished: {0}</value>
+  </data>
 </root>

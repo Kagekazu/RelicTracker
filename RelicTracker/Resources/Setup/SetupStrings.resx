@@ -53,9 +53,6 @@
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>Wait for {0} to finish loading, or update it in /xlplugins.</value>
   </data>
-  <data name="Display" xml:space="preserve">
-    <value>Display</value>
-  </data>
   <data name="HidePhyseosEurekaWeapons" xml:space="preserve">
     <value>Hide Physeos (Eureka Weapons)</value>
   </data>
@@ -265,5 +262,20 @@
   </data>
   <data name="DiscardJunkTooltip" xml:space="preserve">
     <value>When 5 or fewer bag slots are free, Reliquary discards the crafting materials its fights brought in. This can't be undone. It never touches gear, materials that relics need, or items you already had when you pressed start. To protect a material, keep at least one in your bags.</value>
+  </data>
+  <data name="SectionGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="SectionRunning" xml:space="preserve">
+    <value>While a step runs</value>
+  </data>
+  <data name="UseDalamudTheme" xml:space="preserve">
+    <value>Use Dalamud theme</value>
+  </data>
+  <data name="UseDalamudThemeTooltip" xml:space="preserve">
+    <value>Shows Reliquary in the colors of your own Dalamud theme instead of its navy and gold.</value>
+  </data>
+  <data name="DiscardJunkWarning" xml:space="preserve">
+    <value>This can't be undone.</value>
   </data>
 </root>

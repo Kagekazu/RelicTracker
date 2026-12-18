@@ -24,9 +24,6 @@
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>Warte, bis {0} vollständig geladen ist, oder aktualisiere es in /xlplugins.</value>
   </data>
-  <data name="Display" xml:space="preserve">
-    <value>Anzeige</value>
-  </data>
   <data name="HidePhyseosEurekaWeapons" xml:space="preserve">
     <value>Physeos ausblenden (Eureka-Waffen)</value>
   </data>
@@ -236,5 +233,20 @@
   </data>
   <data name="DiscardJunkTooltip" xml:space="preserve">
     <value>Sind höchstens 5 Inventarplätze frei, wirft Reliquary die Handwerksmaterialien aus seinen Kämpfen weg. Das lässt sich nicht rückgängig machen. Ausrüstung, Materialien für Relikte und alles, was du beim Start schon hattest, bleiben. Um ein Material zu schützen, behalte mindestens eins im Inventar.</value>
+  </data>
+  <data name="SectionGeneral" xml:space="preserve">
+    <value>Allgemein</value>
+  </data>
+  <data name="SectionRunning" xml:space="preserve">
+    <value>Während ein Schritt läuft</value>
+  </data>
+  <data name="UseDalamudTheme" xml:space="preserve">
+    <value>Dalamud-Design verwenden</value>
+  </data>
+  <data name="UseDalamudThemeTooltip" xml:space="preserve">
+    <value>Zeigt Reliquary in den Farben deines eigenen Dalamud-Designs statt in Dunkelblau und Gold.</value>
+  </data>
+  <data name="DiscardJunkWarning" xml:space="preserve">
+    <value>Das lässt sich nicht rückgängig machen.</value>
   </data>
 </root>

@@ -48,13 +48,12 @@ public sealed partial class PluginUI
 
         List<string> lines =
         [
-            $"{SheetText<Lumina.Excel.Sheets.EventItem>(objectives.EventItem, row => row.Name)}: "
-            + Loc.Format(RelicsStrings.ZodiacBookProgress, BooksFinished(atma), book.Kills, book.KillsNeeded, book.Dungeons, book.Fates, book.Leves),
+            $"{SheetText<Lumina.Excel.Sheets.EventItem>(objectives.EventItem, row => row.Name)} · {Loc.Format(RelicsStrings.ZodiacBooksFinished, BooksFinished(atma))}",
             .. BookObjectives(objectives, book).SelectMany(group => group.Items.Select(item => $"    {item.Mark} {item.Text}").Prepend($"{HeadingMark} {group.Header}")),
         ];
         if (loop.CurrentLabel is { } now)
         {
-            lines.Add($"→ {now}");
+            lines.Add($"{StatusSplit.Arrow} {now}");
         }
 
         if (loop.CurrentStatus is { } detail)

@@ -1,3 +1,4 @@
+using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources.Shared;
 using System.Numerics;
@@ -13,8 +14,6 @@ public sealed partial class PluginUI
         Muted,
     }
 
-    private static readonly Vector4 PanelBg = RelicTheme.PanelBg;
-    private static readonly Vector4 PanelBorder = RelicTheme.PanelBorder;
     private static readonly Vector4 ChipOkBg = new(0.18f, 0.38f, 0.24f, 0.95f);
     private static readonly Vector4 ChipWarnBg = new(0.42f, 0.32f, 0.10f, 0.95f);
     private static readonly Vector4 ChipMutedBg = new(0.22f, 0.22f, 0.25f, 0.95f);
@@ -139,8 +138,8 @@ public sealed partial class PluginUI
 
         ImDrawListPtr drawList = ImGui.GetWindowDrawList();
         drawList.ChannelsSetCurrent(0);
-        drawList.AddRectFilled(min, max, ImGui.ColorConvertFloat4ToU32(PanelBg), 5f);
-        drawList.AddRect(min, max, ImGui.ColorConvertFloat4ToU32(PanelBorder), 5f);
+        drawList.AddRectFilled(min, max, ImGui.ColorConvertFloat4ToU32(Theme.Colors.Panel), 5f);
+        drawList.AddRect(min, max, ImGui.ColorConvertFloat4ToU32(Theme.Colors.PanelBorder), 5f);
         drawList.ChannelsMerge();
 
         ImGui.PopID();

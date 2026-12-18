@@ -24,9 +24,6 @@
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>請等候 {0} 載入完成，或在 /xlplugins 更新。</value>
   </data>
-  <data name="Display" xml:space="preserve">
-    <value>顯示</value>
-  </data>
   <data name="HidePhyseosEurekaWeapons" xml:space="preserve">
     <value>隱藏 Physeos（優雷卡武器）</value>
   </data>
@@ -236,5 +233,20 @@
   </data>
   <data name="DiscardJunkTooltip" xml:space="preserve">
     <value>背包空位不超過5格時，Reliquary會丟棄戰鬥中獲得的製作素材，此操作無法復原。裝備、古武所需的素材以及開始時已有的物品都不會動。想保留某種素材，請在背包裡至少留一個。</value>
+  </data>
+  <data name="SectionGeneral" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="SectionRunning" xml:space="preserve">
+    <value>步驟執行時</value>
+  </data>
+  <data name="UseDalamudTheme" xml:space="preserve">
+    <value>使用 Dalamud 主題</value>
+  </data>
+  <data name="UseDalamudThemeTooltip" xml:space="preserve">
+    <value>以你自己的 Dalamud 主題顏色顯示 Reliquary，而不是深藍配金色。</value>
+  </data>
+  <data name="DiscardJunkWarning" xml:space="preserve">
+    <value>此操作無法復原。</value>
   </data>
 </root>

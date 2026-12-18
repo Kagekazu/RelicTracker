@@ -1,3 +1,4 @@
+using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Overview;
@@ -11,11 +12,11 @@ public sealed partial class PluginUI
     {
         ImGui.TextColored(HeaderColor, OverviewStrings.WelcomeTitle);
         ImGui.Spacing();
-        DrawWrapped(RelicTheme.Ivory, OverviewStrings.WelcomeIntro);
+        DrawWrapped(Theme.Colors.Text, OverviewStrings.WelcomeIntro);
         ImGui.Spacing();
         foreach (var step in new[] { OverviewStrings.WelcomeStepPick, OverviewStrings.WelcomeStepRead, OverviewStrings.WelcomeStepRun })
         {
-            DrawWrapped(RelicTheme.GoldBright, step);
+            DrawWrapped(Theme.Colors.Accent.Bright, step);
         }
 
         ImGui.Spacing();
@@ -24,7 +25,7 @@ public sealed partial class PluginUI
         DrawWrapped(MogVaultIpc.IsReady ? GoodColor : WarningColor,
             MogVaultIpc.IsReady ? OverviewStrings.WelcomeMogVaultReady : OverviewStrings.WelcomeMogVaultMissing);
         var helpers = GetHelpers();
-        DrawWrapped(RelicTheme.Ivory, Loc.Format(OverviewStrings.WelcomeHelpers, helpers.Count(helper => helper.Ready), helpers.Count));
+        DrawWrapped(Theme.Colors.Text, Loc.Format(OverviewStrings.WelcomeHelpers, helpers.Count(helper => helper.Ready), helpers.Count));
         if (ImGui.Button(OverviewStrings.OpenHelpers + "##welcome_helpers"))
         {
             OpenHelpers();

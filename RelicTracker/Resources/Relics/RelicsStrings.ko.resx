@@ -777,4 +777,10 @@
   <data name="NovusInfusionStopped" xml:space="preserve">
     <value>주입하지 못했습니다. 마테리아를 하나 직접 주입한 뒤 다시 시도하세요.</value>
   </data>
+  <data name="RunnerShowTargets" xml:space="preserve">
+    <value>모든 대상 표시</value>
+  </data>
+  <data name="ZodiacBooksFinished" xml:space="preserve">
+    <value>완료한 책: {0}</value>
+  </data>
 </root>

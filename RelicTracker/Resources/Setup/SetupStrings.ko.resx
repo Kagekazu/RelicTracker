@@ -53,9 +53,6 @@
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>{0} 로드가 끝날 때까지 기다리거나 /xlplugins에서 업데이트하세요.</value>
   </data>
-  <data name="Display" xml:space="preserve">
-    <value>표시</value>
-  </data>
   <data name="HidePhyseosEurekaWeapons" xml:space="preserve">
     <value>피세오스 숨기기(에우레카 무기)</value>
   </data>
@@ -266,5 +263,20 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   </data>
   <data name="DiscardJunkTooltip" xml:space="preserve">
     <value>소지품의 빈 칸이 5칸 이하가 되면 Reliquary가 전투에서 얻은 제작 재료를 버립니다. 되돌릴 수 없습니다. 장비, 유물 무기에 필요한 재료, 시작할 때 이미 가지고 있던 아이템은 건드리지 않습니다. 남기고 싶은 재료는 하나 이상 가지고 있으세요.</value>
+  </data>
+  <data name="SectionGeneral" xml:space="preserve">
+    <value>일반</value>
+  </data>
+  <data name="SectionRunning" xml:space="preserve">
+    <value>단계 실행 중</value>
+  </data>
+  <data name="UseDalamudTheme" xml:space="preserve">
+    <value>Dalamud 테마 사용</value>
+  </data>
+  <data name="UseDalamudThemeTooltip" xml:space="preserve">
+    <value>Reliquary를 남색과 금색 대신 사용 중인 Dalamud 테마의 색으로 표시합니다.</value>
+  </data>
+  <data name="DiscardJunkWarning" xml:space="preserve">
+    <value>되돌릴 수 없습니다.</value>
   </data>
 </root>

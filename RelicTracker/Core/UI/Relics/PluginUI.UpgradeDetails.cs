@@ -1,3 +1,4 @@
+using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -308,9 +309,9 @@ public sealed partial class PluginUI
     private const char Started = '●';
     private const char NotStarted = '·';
     // The game font has no ▸; » is plain Latin-1.
-    private const char HeadingMark = '»';
+    private const char HeadingMark = StatusSplit.Heading;
 
-    private static System.Numerics.Vector4 MarkColor(char mark) => mark switch { Done => GoodColor, Started => RelicTheme.Ivory, _ => MutedColor };
+    private static System.Numerics.Vector4 MarkColor(char mark) => mark switch { Done => GoodColor, Started => Theme.Colors.Text, _ => MutedColor };
 
     // Started = some kills counted, or the leve already in the journal.
     private static List<(string Header, List<(char Mark, string Text)> Items)> BookObjectives(ZodiacBook book, ZodiacProgress.Book progress)

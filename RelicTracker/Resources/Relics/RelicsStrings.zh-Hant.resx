@@ -773,4 +773,10 @@
   <data name="NovusInfusionStopped" xml:space="preserve">
     <value>注入未成功。請先自己注入一顆魔晶石，然後重試。</value>
   </data>
+  <data name="RunnerShowTargets" xml:space="preserve">
+    <value>顯示所有目標</value>
+  </data>
+  <data name="ZodiacBooksFinished" xml:space="preserve">
+    <value>已完成 {0} 本書</value>
+  </data>
 </root>

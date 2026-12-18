@@ -1,3 +1,4 @@
+using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Materials;
@@ -468,10 +469,10 @@ public sealed partial class PluginUI
         {
             using var stepId = ImRaii.PushId(step);
             ImGui.Spacing();
-            ImGui.TextColored(RelicTheme.GoldBright, GameText.Name(step));
+            ImGui.TextColored(Theme.Colors.Accent.Bright, GameText.Name(step));
             foreach (var instruction in UnlockInstructions(line.CollectType, step))
             {
-                DrawWrapped(RelicTheme.Ivory, instruction);
+                DrawWrapped(Theme.Colors.Text, instruction);
             }
 
             foreach (var row in rows.Where(row => row.ForSteps.Contains(step)).OrderBy(row => row.Resolved && row.Short == 0))
@@ -598,7 +599,7 @@ public sealed partial class PluginUI
                 int have = ownership.OwnedPieceCount(tier.CollectType, tier.Pieces);
                 using var tierId = ImRaii.PushId(tier.CollectType);
                 ImGui.AlignTextToFramePadding();
-                ImGui.TextColored(RelicTheme.GoldBright, Loc.Format(MaterialsStrings.TierPieceCount, GameText.Name(tier.Label), have, tier.Pieces));
+                ImGui.TextColored(Theme.Colors.Accent.Bright, Loc.Format(MaterialsStrings.TierPieceCount, GameText.Name(tier.Label), have, tier.Pieces));
                 if (purchases.Count > 0)
                 {
                     DrawRunButton(MaterialsStrings.BuyAll, $"{GameText.Name(armor.LineName)}: {GameText.Name(set.Name)} {GameText.Name(tier.Label)}",

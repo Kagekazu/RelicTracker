@@ -53,9 +53,6 @@
   <data name="WaitForPluginToFinishLoadingOrUpdate" xml:space="preserve">
     <value>Attendez que {0} ait fini de charger, ou mettez-le à jour dans /xlplugins.</value>
   </data>
-  <data name="Display" xml:space="preserve">
-    <value>Affichage</value>
-  </data>
   <data name="HidePhyseosEurekaWeapons" xml:space="preserve">
     <value>Masquer le stade personnalisé (armes d'Eurêka)</value>
   </data>
@@ -266,5 +263,20 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   </data>
   <data name="DiscardJunkTooltip" xml:space="preserve">
     <value>Quand il reste 5 emplacements libres ou moins, Reliquary jette les matériaux d'artisanat obtenus pendant ses combats. C'est irréversible. Il ne touche jamais à l'équipement, aux matériaux utiles aux reliques ni aux objets que vous aviez déjà au démarrage. Pour protéger un matériau, gardez-en au moins un dans votre inventaire.</value>
+  </data>
+  <data name="SectionGeneral" xml:space="preserve">
+    <value>Général</value>
+  </data>
+  <data name="SectionRunning" xml:space="preserve">
+    <value>Pendant l'exécution d'une étape</value>
+  </data>
+  <data name="UseDalamudTheme" xml:space="preserve">
+    <value>Utiliser le thème de Dalamud</value>
+  </data>
+  <data name="UseDalamudThemeTooltip" xml:space="preserve">
+    <value>Affiche Reliquary avec les couleurs de votre thème Dalamud au lieu du bleu nuit et de l'or.</value>
+  </data>
+  <data name="DiscardJunkWarning" xml:space="preserve">
+    <value>C'est irréversible.</value>
   </data>
 </root>
