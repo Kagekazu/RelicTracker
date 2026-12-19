@@ -25,6 +25,7 @@ public class LeveRunTests
         public bool ObjectInReach { get; set; }
         public bool ReturnOffered { get; set; }
         public int Initiates, Fights, Stops, Uses, Returns, StartTrips, ObjectTrips;
+        public bool StartUnreachable;
         public Action? OnInitiate;
 
         public void Dismount() => Mounted = false;
@@ -32,7 +33,7 @@ public class LeveRunTests
         public string? TravelToStart()
         {
             StartTrips++;
-            AtStart = true;
+            (AtStart, TravelError) = (!StartUnreachable, StartUnreachable ? "no route" : null);
             return null;
         }
 
@@ -154,6 +155,22 @@ public class LeveRunTests
         Assert.Equal(LeveFailure.Failed, run.Failure);
         Assert.Equal(retries + 1, world.Initiates);
         Assert.Equal(retries + 1, run.FailedAttempts);
+    }
+
+    [Fact]
+    public void AStartThatCantBeReachedIsOnlyTriedAgainAfterAFight()
+    {
+        var world = new FakeWorld { StartUnreachable = true };
+        var run = new LeveRun(world, () => now, 3);
+        run.Start();
+        run.Update();
+        world.InCombat = true;
+        Run(run, 5_000);
+        Assert.Equal((false, 1), (run.Finished, world.StartTrips));
+
+        world.InCombat = false;
+        Run(run, 30_000);
+        Assert.Equal((LeveFailure.Travel, "no route", 2), (run.Failure, run.Detail, world.StartTrips));
     }
 
     [Fact]

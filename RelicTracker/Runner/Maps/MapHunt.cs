@@ -241,11 +241,6 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
     {
         if (!travelStarted)
         {
-            if (world.Busy && now - PhaseStarted < StepTimeoutMs)
-            {
-                return;
-            }
-
             travelStarted = true;
             if (world.TravelToSpot() is { } error)
             {

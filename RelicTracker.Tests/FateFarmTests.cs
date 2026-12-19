@@ -244,7 +244,7 @@ public class FateFarmTests
     }
 
     [Fact]
-    public void AZoneThatCantBeReachedFailsAfterAFewTries()
+    public void AZoneThatCantBeReachedFailsWithoutAnotherTry()
     {
         var world = new StuckWorld { Territory = 1 };
         var farm = new FateFarm(world, () => now, () => [134], () => false);
@@ -252,8 +252,23 @@ public class FateFarmTests
 
         Run(farm, 60_000);
 
-        Assert.Equal(FarmFailure.Travel, farm.Failure);
-        Assert.Equal(3, world.ZoneTrips.Count);
+        Assert.Equal((FarmFailure.Travel, "no route", 1), (farm.Failure, farm.Detail, world.ZoneTrips.Count));
+    }
+
+    [Fact]
+    public void AZoneTripAFightCutShortStartsOverAfterwards()
+    {
+        var world = new StuckWorld { Territory = 1 };
+        var farm = new FateFarm(world, () => now, () => [134], () => false);
+        farm.Start();
+        farm.Update();
+        world.InCombat = true;
+        Run(farm, 5_000);
+        Assert.Equal((false, 1), (farm.Finished, world.ZoneTrips.Count));
+
+        world.InCombat = false;
+        farm.Update();
+        Assert.Equal((false, 2), (farm.Finished, world.ZoneTrips.Count));
     }
 
     [Fact]
@@ -290,7 +305,7 @@ public class FateFarmTests
         public Vector3 PlayerPosition => Vector3.Zero;
         public int PlayerLevel => 50;
         public bool Dead => false;
-        public bool InCombat => false;
+        public bool InCombat { get; set; }
         public bool BoundByDuty => false;
         public IReadOnlyList<FateInfo> Fates => [];
         public ushort CurrentFate => 0;

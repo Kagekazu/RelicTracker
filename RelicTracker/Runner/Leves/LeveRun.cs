@@ -35,7 +35,6 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
 {
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long RetryTravelMs = 5_000;
-    private const int TravelAttempts = 3;
     private const long StartTimeoutMs = 30_000;
     private const long ClickMs = 1_000;
     private const long FightCheckMs = 1_000;
@@ -53,7 +52,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
     private long lastClick = long.MinValue;
     private long lastFightCheck = long.MinValue;
     private long lastLog = long.MinValue;
-    private int travelAttempts;
+    private bool travelStarted;
     private bool fighting;
     private bool paused;
     private bool succeeded;
@@ -113,15 +112,19 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
                 {
                     Fail(LeveFailure.Travel, world.TravelError);
                 }
-                else if (!world.Travelling && (lastTravel == long.MinValue || now - lastTravel >= RetryTravelMs))
+                else if (world is { Travelling: false, InCombat: true })
                 {
-                    if (++travelAttempts > TravelAttempts)
+                    travelStarted = false;
+                }
+                else if (!world.Travelling)
+                {
+                    if (travelStarted)
                     {
                         Fail(LeveFailure.Travel, world.TravelError);
                         break;
                     }
 
-                    lastTravel = now;
+                    travelStarted = true;
                     if (world.TravelToStart() is { } error)
                     {
                         Fail(LeveFailure.Travel, error);
@@ -170,7 +173,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
                     else
                     {
                         Next(Phase.Travel, now);
-                        (travelAttempts, lastTravel) = (0, long.MinValue);
+                        travelStarted = false;
                     }
                 }
                 else if (now - phaseStarted > ReturnTimeoutMs)

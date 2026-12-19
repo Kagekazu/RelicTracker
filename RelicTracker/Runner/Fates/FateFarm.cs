@@ -43,14 +43,12 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private const long ZoneQuietMs = 60_000;
     private const long BookQuietMs = 5 * 60_000;
     private const long TravelTimeoutMs = 10 * 60_000;
-    private const long RetryTravelMs = 5_000;
     private const long DoneCheckMs = 1_000;
     private const long StalledMs = 2 * 60_000;
     private const long LongFateMs = 5 * 60_000;
     private const int MaxExits = 3;
     private const long DismountMs = 1_000;
     public const int BookFatesPerZone = 4;
-    private const int TravelAttempts = 3;
     private const float Middle = 5f;
     private const long StartTimeoutMs = 2 * 60_000;
     private const long StartStepMs = 1_000;
@@ -72,8 +70,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private bool fighting;
     private bool repairing;
     private int fatesInZone;
-    private int travelAttempts;
-    private long lastTravel = long.MinValue;
+    private bool travelStarted;
     private long lastDoneCheck = long.MinValue;
     private bool isDone;
     private bool checkOver;
@@ -178,7 +175,6 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
             if (world.Travelling)
             {
                 world.StopTravel();
-                lastTravel = long.MinValue;
             }
 
             NextZone(now);
@@ -189,7 +185,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
             case Phase.Zone:
                 if (world.Territory == CurrentZone && !world.Travelling)
                 {
-                    travelAttempts = 0;
+                    travelStarted = false;
                     fatesInZone = 0;
                     Next(Phase.Pick, now);
                 }
@@ -204,18 +200,19 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                 }
                 else if (world is { Travelling: false, InCombat: true })
                 {
+                    travelStarted = false;
                     FightOff(now);
                 }
-                else if (!world.Travelling && (lastTravel == long.MinValue || now - lastTravel >= RetryTravelMs))
+                else if (!world.Travelling)
                 {
                     StopFight();
-                    if (++travelAttempts > TravelAttempts)
+                    if (travelStarted)
                     {
                         Fail(FarmFailure.Travel, world.TravelError);
                         break;
                     }
 
-                    lastTravel = now;
+                    travelStarted = true;
                     if (world.TravelToZone(CurrentZone) is { } error)
                     {
                         Fail(FarmFailure.Travel, error);
@@ -523,6 +520,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
         CurrentZone = order.SkipWhile(zone => zone != CurrentZone).Skip(1).Concat(order).FirstOrDefault(ZonesLeft.Contains, ZonesLeft[0]);
         quietSince = -1;
+        travelStarted = false;
         Next(Phase.Zone, now);
     }
 

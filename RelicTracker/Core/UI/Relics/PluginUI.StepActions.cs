@@ -15,8 +15,6 @@ public sealed partial class PluginUI
     private const string JeffroyScript = "custom/009/CtsMkdEntrance_00929";
     private const int UnsyncedLevelMargin = 20;
     private const int DungeonContentType = 2;
-    private const int TravelRetries = 2;
-    private const long TravelRetryMs = 3_000;
     private const int TrialContentType = 4;
     private const int RaidContentType = 5;
 
@@ -128,17 +126,15 @@ public sealed partial class PluginUI
 
     private static void RunnerLog(string message) => Svc.Log.Information($"[Reliquary] {message}");
 
-    // A teleport the game refuses (combat, mounting, a FATE just ending) is tried again after the fight or a few seconds later.
+    // MappingTheRealm fails a teleport in combat and doesn't try it again, so the trip starts over after the fight.
     private static StepAction TravelAction(uint territory, Func<bool> skip)
     {
-        var retries = 0;
-        long retryAt = 0;
+        var fought = false;
         bool Arrived() => skip() || Svc.ClientState.TerritoryType == territory;
         bool Busy()
         {
             if (MappingTheRealmIpc.IsTravelling())
             {
-                retryAt = 0;
                 return true;
             }
 
@@ -149,28 +145,16 @@ public sealed partial class PluginUI
 
             if (Svc.Condition[ConditionFlag.InCombat])
             {
-                retryAt = 0;
-                return true;
+                return fought = true;
             }
 
-            if (retries >= TravelRetries)
+            if (!fought)
             {
                 return false;
             }
 
-            var now = Environment.TickCount64;
-            if (retryAt == 0)
-            {
-                retryAt = now + TravelRetryMs;
-            }
-            else if (now >= retryAt)
-            {
-                retries++;
-                retryAt = 0;
-                MappingTheRealmIpc.TryTravelToTerritory(territory, out _);
-            }
-
-            return true;
+            fought = false;
+            return MappingTheRealmIpc.TryTravelToTerritory(territory, out _);
         }
 
         return new(
@@ -180,7 +164,8 @@ public sealed partial class PluginUI
             Arrived,
             MappingTheRealmIpc.StopOurs,
             null,
-            MappingTheRealmIpc.RouteError);
+            MappingTheRealmIpc.RouteError,
+            DrivesItself: true);
     }
 
     // ContentFinderCondition.ContentType: trials and raids have no Duty Support, so they only run unsynced.
