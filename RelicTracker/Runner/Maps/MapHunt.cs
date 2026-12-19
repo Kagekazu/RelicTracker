@@ -57,6 +57,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
 
     public override void Start()
     {
+        world.StopTravel();
         rewardBefore = world.Reward;
         Next(!world.MapActive && world.CofferThere ? Phase.Coffer : Phase.Decipher);
     }
@@ -170,7 +171,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
 
         if (!world.CofferInReach)
         {
-            if (Due() && world.TravelToCoffer() is { } error)
+            if ((world.TravelError ?? (Due() ? world.TravelToCoffer() : null)) is { } error)
             {
                 Fail(MapFailure.Travel, error);
             }

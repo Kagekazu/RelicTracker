@@ -49,7 +49,8 @@ public class FateFarmTests
         public bool Mounted { get; set; }
         public int Dismounts;
         public void Dismount() => Dismounts++;
-        public string? TravelError => null;
+        public string? TravelError { get; set; }
+        public bool TravelStopped { get; set; }
         public string? StartFighting() { Starts++; return null; }
         public int Keeps;
         public void KeepFighting() => Keeps++;
@@ -255,6 +256,34 @@ public class FateFarmTests
         Assert.Equal(3, world.ZoneTrips.Count);
     }
 
+    [Fact]
+    public void ARouteThePlayerStopsIsNotStartedAgain()
+    {
+        var world = new StuckWorld { Territory = 1, TravelStopped = true };
+        var farm = new FateFarm(world, () => now, () => [134], () => false);
+        farm.Start();
+        Run(farm, 60_000);
+        Assert.Equal((FarmFailure.Travel, "no route", 0), (farm.Failure, farm.Detail, world.ZoneTrips.Count));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AFateThatCantBeReachedIsSkippedButABookFateStopsWithTheReason(bool book)
+    {
+        var world = new FakeWorld { FateList = [Fate(7, 100)] };
+        var farm = new FateFarm(world, () => now, () => [134], () => false, book ? [7] : null);
+        farm.Start();
+        Run(farm, 500);
+        (world.Travelling, world.TravelError) = (false, "no route");
+        Run(farm, 6_000);
+        world.Travelling = false;
+        Run(farm, 30_000);
+
+        Assert.Equal([5f, 10f], world.Radii);
+        Assert.Equal((book, book ? FarmFailure.Travel : FarmFailure.None, book ? "no route" : null), (farm.Finished, farm.Failure, farm.Detail));
+    }
+
     private sealed class StuckWorld : IFateWorld
     {
         public uint Territory { get; set; }
@@ -267,6 +296,7 @@ public class FateFarmTests
         public ushort CurrentFate => 0;
         public bool Travelling => false;
         public string TravelError => "no route";
+        public bool TravelStopped { get; init; }
         public List<uint> ZoneTrips = [];
         public string? TravelToZone(uint territory) { ZoneTrips.Add(territory); return null; }
         public string? TravelToFate(uint territory, Vector3 position, float radius) => null;

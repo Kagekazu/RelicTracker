@@ -69,6 +69,8 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
 
     public string? TravelError => MappingTheRealmIpc.RouteError();
 
+    public bool TravelStopped => MappingTheRealmIpc.RouteStopped;
+
     public void StopTravel() => MappingTheRealmIpc.StopOurs();
 
     public bool Mounted => Svc.Condition[ConditionFlag.Mounted];
@@ -80,6 +82,11 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
         if (Svc.Objects.LocalPlayer is not { } player)
         {
             return null;
+        }
+
+        if (!InCombat && TravelError is { } failed)
+        {
+            return failed;
         }
 
         // The NPC only loads near the FATE, so a far-away FATE is walked to first.

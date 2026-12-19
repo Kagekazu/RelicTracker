@@ -19,7 +19,8 @@ public class LeveRunTests
         public bool Mounted { get; set; }
         public bool AtStart { get; set; }
         public bool Travelling { get; set; }
-        public string? TravelError => null;
+        public string? TravelError { get; set; }
+        public bool TravelStopped => false;
         public bool ObjectWaiting { get; set; }
         public bool ObjectInReach { get; set; }
         public bool ReturnOffered { get; set; }
@@ -35,7 +36,7 @@ public class LeveRunTests
             return null;
         }
 
-        public void StopTravel() => Travelling = false;
+        public void StopTravel() => (Travelling, TravelError) = (false, null);
 
         public void Initiate()
         {
@@ -53,6 +54,8 @@ public class LeveRunTests
         {
         }
 
+        public bool Paused;
+        public void PauseFighting(bool pause) => Paused = pause;
         public void StopFighting() => Stops++;
 
         public string? TravelToObject()
@@ -170,6 +173,34 @@ public class LeveRunTests
         Run(run, 2_000);
         Assert.False(world.Travelling);
         Assert.True(world.Uses > 0);
+    }
+
+    [Fact]
+    public void BossModRestsWhileWalking()
+    {
+        var world = new FakeWorld { AtStart = true, Running = true, ObjectWaiting = true };
+        var run = new LeveRun(world, () => now, 3);
+        run.Start();
+        Run(run, 1_000);
+        Assert.Equal((true, true), (world.Travelling, world.Paused));
+
+        world.InCombat = true;
+        Run(run, 1_000);
+        Assert.Equal((false, false, 1, 0), (world.Travelling, world.Paused, world.Fights, world.Stops));
+    }
+
+    [Fact]
+    public void AnObjectThatCantBeReachedStopsWithTheReason()
+    {
+        var world = new FakeWorld { TravelError = "old trip", AtStart = true, Running = true, ObjectWaiting = true };
+        var run = new LeveRun(world, () => now, 3);
+        run.Start();
+        Run(run, 1_000);
+        Assert.Equal((false, 1), (run.Finished, world.ObjectTrips));
+
+        (world.Travelling, world.TravelError) = (false, "no route");
+        Run(run, 1_000);
+        Assert.Equal((LeveFailure.Travel, "no route", 1), (run.Failure, run.Detail, world.ObjectTrips));
     }
 
     [Fact]

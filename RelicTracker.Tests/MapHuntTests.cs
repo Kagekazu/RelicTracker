@@ -24,7 +24,8 @@ public class MapHuntTests
         public bool Mounted { get; set; }
         public bool Threatened { get; set; }
         public bool Travelling { get; set; }
-        public string? TravelError => null;
+        public string? TravelError { get; private set; }
+        public bool CofferUnreachable;
         public bool CofferThere { get; set; }
         public bool CofferInReach { get; set; }
         public string? QuestionText { get; set; }
@@ -51,7 +52,7 @@ public class MapHuntTests
 
         public string? TravelToCoffer()
         {
-            CofferInReach = true;
+            (CofferInReach, TravelError) = (!CofferUnreachable, CofferUnreachable ? "no route" : null);
             return null;
         }
 
@@ -123,6 +124,14 @@ public class MapHuntTests
         Assert.Equal((5u, 1, 1, 2, 1), (world.Reward, world.Deciphers, world.Digs, world.Opens, world.Yeses));
         Assert.Equal((1, 1), (world.Fights, world.FightStops));
         Assert.False(world.InHunt);
+    }
+
+    [Fact]
+    public void ACofferThatCantBeReachedStopsWithTheReason()
+    {
+        var world = new FakeWorld { MapHeld = false, MapActive = true, CofferThere = true, CofferUnreachable = true };
+        var hunt = Run(world, 10_000);
+        Assert.Equal((MapFailure.Travel, "no route", 0), (hunt.Failure, hunt.Detail, world.Opens));
     }
 
     [Fact]

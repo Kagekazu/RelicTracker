@@ -11,6 +11,7 @@ internal static class MappingTheRealmIpc
 
     [EzIPC] private static Func<int> ApiVersion { get; set; } = null!;
     [EzIPC] private static Func<uint, uint, float, MovementOptions?, Task?> PathToInteractableById { get; set; } = null!;
+    [EzIPC] private static Func<uint, Vector3, uint, float, MovementOptions?, Task?> PathToInteractable { get; set; } = null!;
     [EzIPC] private static Func<uint, Vector3, float, bool, MovementOptions?, Task?> PathToArea { get; set; } = null!;
     [EzIPC] private static Func<uint, MovementOptions?, Task?> PathToTerritory { get; set; } = null!;
     [EzIPC] private static Func<uint[], MovementOptions?, Task?> PathToNearestEobj { get; set; } = null!;
@@ -30,6 +31,9 @@ internal static class MappingTheRealmIpc
 
     public static bool TryTravelTo(uint territoryId, uint dataId, out string? error) =>
         TryRoute(() => PathToInteractableById(territoryId, dataId, 0f, null), out error);
+
+    public static bool TryTravelToObject(uint territoryId, Vector3 position, uint dataId, float range, out string? error) =>
+        TryRoute(() => PathToInteractable(territoryId, position, dataId, range, null), out error);
 
     public static bool TryTravelToArea(uint territoryId, Vector3 center, float radius, out string? error) =>
         TryRoute(() => PathToArea(territoryId, center, radius, false, null), out error);
@@ -107,13 +111,15 @@ internal static class MappingTheRealmIpc
         _ => null,
     };
 
+    public static bool RouteStopped => _route is { IsCanceled: true };
+
     public static void StopOurs()
     {
-        _next = null;
-        if (_route != null)
+        var route = _route;
+        (_next, _nextError, _route) = (null, null, null);
+        if (route is { IsCompleted: false })
         {
-            (_stopped, _stoppedAt) = (_route, Environment.TickCount64);
-            _route = null;
+            (_stopped, _stoppedAt) = (route, Environment.TickCount64);
             Stop();
         }
     }
@@ -121,6 +127,10 @@ internal static class MappingTheRealmIpc
     // From MappingTheRealm's docs/MovementOptions.cs (via Questionable); null leaves its own settings.
     internal sealed record MovementOptions
     {
+        public string? Profile { get; init; }
+        public bool? PreferCheapest { get; init; }
+        public bool? PreferFastest { get; init; }
+        public int? MinimumPaidTravelSavingsSeconds { get; init; }
         public bool? UseMount { get; init; }
         public bool? UseMountRoulette { get; init; }
         public uint? MountId { get; init; }

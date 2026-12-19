@@ -21,6 +21,7 @@ public interface IFateWorld
     string? TravelToFate(uint territory, Vector3 position, float radius);
     bool Travelling { get; }
     string? TravelError { get; }
+    bool TravelStopped { get; }
     void StopTravel();
     bool Mounted { get; }
     void Dismount();
@@ -43,7 +44,6 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private const long BookQuietMs = 5 * 60_000;
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long RetryTravelMs = 5_000;
-    private const long StopTravelMs = 1_000;
     private const long DoneCheckMs = 1_000;
     private const long StalledMs = 2 * 60_000;
     private const long LongFateMs = 5 * 60_000;
@@ -102,6 +102,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
     public void Start()
     {
+        world.StopTravel();
         phaseStarted = clockMs();
         order = ZonesLeft = zones();
         CurrentZone = ZonesLeft.Contains(world.Territory) ? world.Territory : ZonesLeft.FirstOrDefault();
@@ -176,9 +177,8 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
         {
             if (world.Travelling)
             {
-                // MappingTheRealm refuses a new route until the stopped one has ended.
                 world.StopTravel();
-                lastTravel = now - RetryTravelMs + StopTravelMs;
+                lastTravel = long.MinValue;
             }
 
             NextZone(now);
@@ -192,6 +192,10 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                     travelAttempts = 0;
                     fatesInZone = 0;
                     Next(Phase.Pick, now);
+                }
+                else if (world.TravelStopped)
+                {
+                    Fail(FarmFailure.Travel, world.TravelError);
                 }
                 else if (now - phaseStarted > TravelTimeoutMs)
                 {
@@ -257,6 +261,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                     quietSince = IsFiller(waiting.Id) ? quietSince : -1;
                     target = waiting.Id;
                     lastStartStep = long.MinValue;
+                    world.StopTravel();
                     Next(Phase.StartFate, now);
                     break;
                 }
@@ -291,6 +296,10 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                 else if (!started.Waiting)
                 {
                     Next(Phase.Pick, now);
+                }
+                else if (world.TravelStopped)
+                {
+                    Fail(FarmFailure.Travel, world.TravelError);
                 }
                 else if (now - phaseStarted > StartTimeoutMs)
                 {
@@ -327,8 +336,23 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                         Dismount(now);
                     }
                 }
+                else if (world.TravelStopped)
+                {
+                    Fail(FarmFailure.Travel, world.TravelError);
+                }
                 else if (!world.Travelling && now - phaseStarted > 5_000)
                 {
+                    if (middleBlocked == target && !world.InCombat && world.TravelError is { } unreachable)
+                    {
+                        if (only?.Contains(target) == true)
+                        {
+                            Fail(FarmFailure.Travel, unreachable);
+                            break;
+                        }
+
+                        skipped.Add(target);
+                    }
+
                     middleBlocked = target;
                     Next(Phase.Pick, now);
                 }

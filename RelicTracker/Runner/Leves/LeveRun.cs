@@ -13,9 +13,11 @@ public interface ILeveWorld : IGuideWorld
     bool AtStart { get; }
     string? TravelToStart();
     string? TravelError { get; }
+    bool TravelStopped { get; }
     void Initiate();
     string? StartFighting();
     void KeepFighting();
+    void PauseFighting(bool pause);
     void StopFighting();
     bool ObjectWaiting { get; }
     bool ObjectInReach { get; }
@@ -53,6 +55,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
     private long lastLog = long.MinValue;
     private int travelAttempts;
     private bool fighting;
+    private bool paused;
     private bool succeeded;
     private int spot = -1;
     private long quietSince = -1;
@@ -66,7 +69,11 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
 
     public int FailedAttempts { get; private set; }
 
-    public void Start() => phaseStarted = clockMs();
+    public void Start()
+    {
+        world.StopTravel();
+        phaseStarted = clockMs();
+    }
 
     public void Update()
     {
@@ -102,7 +109,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
                 {
                     Next(Phase.Start, now);
                 }
-                else if (now - phaseStarted > TravelTimeoutMs)
+                else if (world.TravelStopped || now - phaseStarted > TravelTimeoutMs)
                 {
                     Fail(LeveFailure.Travel, world.TravelError);
                 }
@@ -193,6 +200,17 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
             return;
         }
 
+        if (world.TravelError is { } lost)
+        {
+            if (!world.InCombat)
+            {
+                Fail(LeveFailure.Travel, lost);
+                return;
+            }
+
+            world.StopTravel();
+        }
+
         if (!fighting)
         {
             if (world.StartFighting() is { } error)
@@ -201,7 +219,14 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
                 return;
             }
 
-            fighting = true;
+            (fighting, paused) = (true, false);
+        }
+
+        // Boss Mod can't tell that MappingTheRealm is walking and would steer against it.
+        if (world.Travelling != paused)
+        {
+            paused = !paused;
+            world.PauseFighting(paused);
         }
 
         if (log is not null && Due(ref lastLog, now, LogMs))
@@ -209,7 +234,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
             log($"combat {world.InCombat}, mounted {world.Mounted}, travelling {world.Travelling}, object {world.ObjectWaiting}, areas {world.GuardSpots.Count}, leve mobs nearby {world.LeveMobsNearby}, at {world.PlayerPosition}");
         }
 
-        if (Due(ref lastFightCheck, now, FightCheckMs))
+        if (!paused && Due(ref lastFightCheck, now, FightCheckMs))
         {
             world.KeepFighting();
         }
@@ -322,6 +347,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
     private void Next(Phase next, long now)
     {
         log?.Invoke($"{phase} -> {next}");
+        world.StopTravel();
         phase = next;
         phaseStarted = now;
     }

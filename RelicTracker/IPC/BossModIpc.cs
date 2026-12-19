@@ -23,6 +23,7 @@ internal static class BossModIpc
     private static bool _wasForceDisabled;
     private static bool _created;
     private static bool _active;
+    private static bool _paused;
     private static string _preset = FatePreset;
 
     static BossModIpc() => EzIPC.Init(typeof(BossModIpc), InternalName, SafeWrapper.AnyException);
@@ -50,6 +51,7 @@ internal static class BossModIpc
         }
 
         _preset = preset;
+        _paused = false;
         if (!_active)
         {
             _wasForceDisabled = GetForceDisabled();
@@ -75,7 +77,9 @@ internal static class BossModIpc
         }
 
         _active = false;
-        if (GetActiveList()?.Contains(_preset) == true)
+        var paused = _paused;
+        _paused = false;
+        if (GetActiveList() is { } list && (list.Contains(_preset) || (paused && list.Count == 0)))
         {
             if (_wasForceDisabled)
             {
@@ -91,6 +95,19 @@ internal static class BossModIpc
 
         Delete(_preset);
         _created = false;
+    }
+
+    public static void PausePreset(bool pause)
+    {
+        if (pause)
+        {
+            _paused = _active && Deactivate(_preset);
+        }
+        else if (_paused)
+        {
+            _paused = false;
+            SetActive(_preset);
+        }
     }
 
     // Boss Mod can be set to drop its presets whenever combat ends. A player who force-disables it keeps it off.

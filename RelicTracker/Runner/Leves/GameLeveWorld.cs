@@ -170,6 +170,8 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
 
     public string? TravelError => MappingTheRealmIpc.RouteError();
 
+    public bool TravelStopped => MappingTheRealmIpc.RouteStopped;
+
     public void StopTravel() => MappingTheRealmIpc.StopOurs();
 
     public void Initiate()
@@ -212,6 +214,8 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
         BossModIpc.KeepPreset();
     }
 
+    public void PauseFighting(bool pause) => BossModIpc.PausePreset(pause);
+
     public void StopFighting() => BossModIpc.DeactivatePreset();
 
     private uint Bait() => Director() is var director && director != null ? director->EventItemId : 0;
@@ -222,7 +226,8 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
         && Vector3.Distance(target.Position, player.Position) - target.HitboxRadius - player.HitboxRadius <= ObjectReach;
 
     public string? TravelToObject() =>
-        LeveObject() is { } target && !MappingTheRealmIpc.TryTravelToArea(Svc.ClientState.TerritoryType, target.Position, ObjectReach / 2, out var error) ? error : null;
+        LeveObject() is { } target && Svc.Objects.LocalPlayer is { } player && !MappingTheRealmIpc.TryTravelToObject(Svc.ClientState.TerritoryType, target.Position, target.BaseId,
+            (ObjectReach / 2) + target.HitboxRadius + player.HitboxRadius, out var error) ? error : null;
 
     public void UseObject()
     {

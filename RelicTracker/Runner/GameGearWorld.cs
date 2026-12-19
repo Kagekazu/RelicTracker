@@ -98,13 +98,9 @@ public sealed unsafe class GameGearWorld(Func<string, bool> isRepairQuestion) : 
 
     public bool Travelling => trip?.Travelling == true;
 
-    public void StopTrip()
-    {
-        if (Travelling)
-        {
-            trip?.StopTravel();
-        }
-    }
+    public bool TripFailed => trip?.TravelError is not null;
+
+    public void StopTrip() => trip?.StopTravel();
 
     private static AtkUnitBase* Window() =>
         GenericHelpers.TryGetAddonByName<AtkUnitBase>("Repair", out var window) && GenericHelpers.IsAddonReady(window) ? window : null;

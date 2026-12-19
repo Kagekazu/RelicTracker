@@ -142,7 +142,7 @@ public sealed partial class PluginUI
                 return true;
             }
 
-            if (Arrived())
+            if (Arrived() || MappingTheRealmIpc.RouteStopped)
             {
                 return false;
             }

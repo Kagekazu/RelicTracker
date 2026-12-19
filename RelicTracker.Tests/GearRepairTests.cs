@@ -41,6 +41,8 @@ public class GearRepairTests
 
         public bool Travelling => travelTicks > 0 && travelTicks-- > 0;
 
+        public bool TripFailed { get; init; }
+
         public void StopTrip() => TripStops++;
     }
 
@@ -93,6 +95,16 @@ public class GearRepairTests
         Assert.False(repair.Needed);
         now += 30 * 60_000;
         Assert.True(repair.Needed);
+    }
+
+    [Fact]
+    public void AFailedTripIsGivenUpAtOnce()
+    {
+        var gear = new FakeGear { CanSelfRepair = false, TripFailed = true };
+        var repair = Repair(gear);
+        Finish(repair);
+        Assert.Equal((1, 1, false), (gear.Trips, gear.TripStops, repair.Needed));
+        Assert.InRange(now, 20_000, 25_000);
     }
 
     [Fact]

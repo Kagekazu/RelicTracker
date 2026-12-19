@@ -26,6 +26,11 @@ public class HelperConnectionTests
                 return gate;
             }
 
+            if (method.Name == "get_AssemblyLocation")
+            {
+                return new FileInfo(typeof(BossModIpc).Assembly.Location);
+            }
+
             return method.ReturnType.IsValueType && method.ReturnType != typeof(void) ? Activator.CreateInstance(method.ReturnType) : null;
         }
     }
@@ -166,6 +171,40 @@ public class HelperConnectionTests
         trips[1].Done.SetCanceled();
         Assert.False(MappingTheRealmIpc.IsTravelling());
         Assert.Equal(2, trips.Count);
+
+        Assert.True(MappingTheRealmIpc.TryTravelToTerritory(4, out _));
+        trips[2].Done.SetResult();
+        stops = 0;
+        MappingTheRealmIpc.StopOurs();
+        Assert.Equal(0, stops);
+
+        Assert.True(MappingTheRealmIpc.TryTravelToTerritory(5, out _));
+        trips[3].Done.SetCanceled();
+        Assert.True(MappingTheRealmIpc.RouteStopped);
+        MappingTheRealmIpc.StopOurs();
+        Assert.Equal((false, null), (MappingTheRealmIpc.RouteStopped, MappingTheRealmIpc.RouteError()));
+    }
+
+    [Fact]
+    public void PausingBossModKeepsThePlayersPresetsOffUntilTheEnd()
+    {
+        List<string> active = ["Mine"];
+        Offer("BossMod.Presets.Create", (string _, bool _) => true);
+        Offer("BossMod.Presets.Delete", (string _) => true);
+        Offer("BossMod.Presets.GetForceDisabled", () => false);
+        Offer("BossMod.Presets.GetActiveList", () => active.ToList());
+        Offer("BossMod.Presets.SetActive", (string name) => { active = [name]; return true; });
+        Offer("BossMod.Presets.SetActiveList", (List<string> names) => { active = names; return true; });
+        Offer("BossMod.Presets.Deactivate", (string name) => active.Remove(name));
+
+        Assert.True(BossModIpc.TryActivateLevePreset(out _));
+        BossModIpc.PausePreset(true);
+        Assert.Empty(active);
+        BossModIpc.PausePreset(false);
+        Assert.Equal([BossModIpc.LevePreset], active);
+        BossModIpc.PausePreset(true);
+        BossModIpc.DeactivatePreset();
+        Assert.Equal(["Mine"], active);
     }
 
     [Fact]

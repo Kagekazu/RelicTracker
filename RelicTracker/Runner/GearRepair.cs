@@ -11,6 +11,7 @@ public interface IGearWorld
     void CloseWindow();
     bool StartTrip();
     bool Travelling { get; }
+    bool TripFailed { get; }
     void StopTrip();
 }
 
@@ -51,7 +52,7 @@ public sealed class GearRepair(IGearWorld world, Func<long> clockMs, Func<int> p
             return false;
         }
 
-        if (elapsed <= (atNpc ? NpcMs : SelfMs))
+        if (elapsed <= (atNpc ? NpcMs : SelfMs) && !(atNpc && world.TripFailed))
         {
             if (!world.Busy && !(atNpc && world.Travelling) && now - lastStep >= StepMs)
             {
