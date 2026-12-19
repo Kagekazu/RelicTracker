@@ -70,9 +70,6 @@ public sealed partial class PluginUI : ThemedWindow
 
     public override void OnClose()
     {
-        page = Page.Collection;
-        inspectedTier = null;
-        armorSelection = null;
         config.PersistIfDirty();
         base.OnClose();
     }
