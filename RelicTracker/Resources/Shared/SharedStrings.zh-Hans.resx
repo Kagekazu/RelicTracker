@@ -42,7 +42,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="KoFiTooltip" xml:space="preserve">
-    <value>Ko-fi（毕竟收集遗器可是很费功夫的）</value>
+    <value>Ko-fi（Reliquary 唯一无法自动完成的步骤）</value>
   </data>
   <data name="CloseSetup" xml:space="preserve">
     <value>关闭设置</value>

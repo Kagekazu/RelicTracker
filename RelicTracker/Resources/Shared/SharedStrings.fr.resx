@@ -42,7 +42,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
     <data name="KoFiTooltip" xml:space="preserve">
-    <value>Ko-fi (les reliques, ça donne soif)</value>
+    <value>Ko-fi (la seule étape que Reliquary ne peut pas automatiser)</value>
   </data>
   <data name="CloseSetup" xml:space="preserve">
     <value>Fermer la configuration</value>

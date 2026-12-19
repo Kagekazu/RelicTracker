@@ -42,7 +42,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="KoFiTooltip" xml:space="preserve">
-    <value>Ko-fi（レリック集めは喉が渇くので）</value>
+    <value>Ko-fi（Reliquaryが唯一自動化できないステップ）</value>
   </data>
   <data name="CloseSetup" xml:space="preserve">
     <value>セットアップを閉じる</value>

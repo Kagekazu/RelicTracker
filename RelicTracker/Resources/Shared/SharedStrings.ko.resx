@@ -42,7 +42,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
     <data name="KoFiTooltip" xml:space="preserve">
-    <value>Ko-fi (유물에는 많은 노력이 필요합니다)</value>
+    <value>Ko-fi (Reliquary가 자동화할 수 없는 유일한 단계)</value>
   </data>
   <data name="CloseSetup" xml:space="preserve">
     <value>설정 닫기</value>

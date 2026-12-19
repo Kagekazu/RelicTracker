@@ -125,12 +125,23 @@ public class HelperConnectionTests
     }
 
     [Fact]
+    public void TheOldMappingTheRealmIsTooOldDespiteItsHigherVersion()
+    {
+        Offer("MappingTheRealm.ApiVersion", () => 10);
+        Assert.False(MappingTheRealmIpc.IsReady);
+
+        Offer("MappingTheRealm.ApiVersion", () => 1);
+        Offer("MappingTheRealm.IsPathingForCaller", () => false);
+        Assert.True(MappingTheRealmIpc.IsReady);
+    }
+
+    [Fact]
     public void ANewTripWaitsUntilTheStoppedOneHasEnded()
     {
         List<(uint Zone, TaskCompletionSource Done)> trips = [];
         var stops = 0;
-        Offer("MappingTheRealm.ApiVersion", () => 8);
-        Offer("MappingTheRealm.IsPathing", () => false);
+        Offer("MappingTheRealm.ApiVersion", () => 1);
+        Offer("MappingTheRealm.IsPathingForCaller", () => false);
         Offer("MappingTheRealm.Stop", new Action(() => stops++));
         Offer("MappingTheRealm.PathToTerritory", (uint zone, MappingTheRealmIpc.MovementOptions? _) =>
         {

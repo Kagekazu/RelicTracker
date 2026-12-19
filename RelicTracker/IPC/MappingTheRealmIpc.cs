@@ -8,10 +8,8 @@ namespace RelicTracker.IPC;
 internal static class MappingTheRealmIpc
 {
     private const string InternalName = "MappingTheRealm";
-    private const int MinApiVersion = 8;
 
     [EzIPC] private static Func<int> ApiVersion { get; set; } = null!;
-    [EzIPC] private static Func<bool> IsPathing { get; set; } = null!;
     [EzIPC] private static Func<uint, uint, float, MovementOptions?, Task?> PathToInteractableById { get; set; } = null!;
     [EzIPC] private static Func<uint, Vector3, float, bool, MovementOptions?, Task?> PathToArea { get; set; } = null!;
     [EzIPC] private static Func<uint, MovementOptions?, Task?> PathToTerritory { get; set; } = null!;
@@ -28,9 +26,8 @@ internal static class MappingTheRealmIpc
 
     public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
-    public static bool IsReady => ApiVersion() >= MinApiVersion;
+    public static bool IsReady => ApiVersion() > 0 && IpcGate.HasFunction("MappingTheRealm.IsPathingForCaller");
 
-    // Range 0 stops at the game's interaction range.
     public static bool TryTravelTo(uint territoryId, uint dataId, out string? error) =>
         TryRoute(() => PathToInteractableById(territoryId, dataId, 0f, null), out error);
 
@@ -87,7 +84,6 @@ internal static class MappingTheRealmIpc
         return true;
     }
 
-    // A route's task can finish when movement is handed over, so a finished task still waits for IsPathing.
     public static bool IsTravelling()
     {
         if (_next is { } next)
@@ -101,7 +97,7 @@ internal static class MappingTheRealmIpc
             Begin(next, out _nextError);
         }
 
-        return _route is { IsCompletedSuccessfully: true } ? IsPathing() : _route is { IsCompleted: false };
+        return _route is { IsCompleted: false };
     }
 
     public static string? RouteError() => _nextError ?? _route switch
