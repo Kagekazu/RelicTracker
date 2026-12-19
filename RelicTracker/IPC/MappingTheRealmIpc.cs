@@ -23,7 +23,6 @@ internal static class MappingTheRealmIpc
     private static long _stoppedAt;
     private static Func<Task?>? _next;
     private static string? _nextError;
-    private static bool _visiting;
 
     static MappingTheRealmIpc() => EzIPC.Init(typeof(MappingTheRealmIpc), InternalName, SafeWrapper.AnyException);
 
@@ -33,10 +32,10 @@ internal static class MappingTheRealmIpc
 
     public static bool CanVisitWorlds => IsReady && IpcGate.HasFunction("MappingTheRealm.VisitWorld");
 
-    public static bool VisitingWorld => _visiting && IsTravelling();
+    public static bool VisitingWorld { get => field && IsTravelling(); private set; }
 
     public static bool TryVisitWorld(uint worldId, out string? error) =>
-        _visiting = TryRoute(() => VisitWorld(worldId), out error);
+        VisitingWorld = TryRoute(() => VisitWorld(worldId), out error);
 
     public static bool TryTravelTo(uint territoryId, uint dataId, out string? error) =>
         TryRoute(() => PathToInteractableById(territoryId, dataId, 0f, null), out error);
@@ -59,7 +58,7 @@ internal static class MappingTheRealmIpc
     private static bool TryRoute(Func<Task?> start, out string? error)
     {
         error = null;
-        _visiting = false;
+        VisitingWorld = false;
         if (!IsReady)
         {
             error = ApiVersion() > 0 ? IntegrationsStrings.MappingTheRealmIsTooOld : IntegrationsStrings.MappingTheRealmIsntLoaded;
