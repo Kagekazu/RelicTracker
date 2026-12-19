@@ -221,6 +221,12 @@
   <data name="HelperGroupCombatDuties" xml:space="preserve">
     <value>Combat and duties</value>
   </data>
+  <data name="HopWorldsForFates" xml:space="preserve">
+    <value>Look for book FATEs on other worlds</value>
+  </data>
+  <data name="HopWorldsForFatesTooltip" xml:space="preserve">
+    <value>When a book only has FATEs left and none is up after 5 quiet minutes per zone, Reliquary visits other worlds to look for them: your data center first, then the rest of your region. It goes back to the world it started on once the FATEs are done. Every visit costs teleport gil, and if you stop it on the way, you stay on that world.</value>
+  </data>
   <data name="FarmTomestones" xml:space="preserve">
     <value>Farm tomestones when you are short</value>
   </data>

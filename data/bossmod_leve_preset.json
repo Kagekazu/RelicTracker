@@ -263,6 +263,12 @@
         "Track": "Zodiac",
         "Option": "Enabled"
       }
+    ],
+    "BossMod.Autorotation.MiscAI.FateUtils": [
+      {
+        "Track": "Sync",
+        "Option": "Disable"
+      }
     ]
   }
 }

@@ -62,8 +62,8 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
 
     public string? TravelToZone(uint territory) => MappingTheRealmIpc.TryTravelToTerritory(territory, out var error) ? null : error;
 
-    public string? TravelToFate(uint territory, Vector3 position, float radius) =>
-        MappingTheRealmIpc.TryTravelToArea(territory, position, radius, out var error) ? null : error;
+    public string? TravelToFate(uint territory, Vector3 position, float radius, bool includeHeight) =>
+        MappingTheRealmIpc.TryTravelToArea(territory, position, radius, out var error, includeHeight) ? null : error;
 
     public bool Travelling => MappingTheRealmIpc.IsTravelling();
 

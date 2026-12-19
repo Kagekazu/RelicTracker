@@ -221,6 +221,12 @@
   <data name="HelperGroupCombatDuties" xml:space="preserve">
     <value>战斗与任务</value>
   </data>
+  <data name="HopWorldsForFates" xml:space="preserve">
+    <value>去其他服务器寻找书中的危命任务</value>
+  </data>
+  <data name="HopWorldsForFatesTooltip" xml:space="preserve">
+    <value>当书中只剩危命任务，并且每个区域等待5分钟后仍未出现时，Reliquary会前往其他服务器寻找：先是你所在的大区，然后是同一地区的其余服务器。危命任务完成后会返回出发时的服务器。每次前往都会花费传送的金币；如果中途停止，你会留在当时的服务器。</value>
+  </data>
   <data name="FarmTomestones" xml:space="preserve">
     <value>神典石不足时自动刷取</value>
   </data>

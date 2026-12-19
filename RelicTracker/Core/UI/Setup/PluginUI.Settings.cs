@@ -40,6 +40,7 @@ public sealed partial class PluginUI
 
         using (Widgets.Card(GameText.Name("Zodiac")))
         {
+            DrawWorldHopping();
             DrawGrindDutySelector();
             DrawNovusStats();
         }
@@ -47,6 +48,16 @@ public sealed partial class PluginUI
         using (Widgets.Card(GameText.Name("Tomestones")))
         {
             DrawTomestoneSettings();
+        }
+    }
+
+    private void DrawWorldHopping()
+    {
+        var hop = config.HopWorldsForFates;
+        if (Widgets.SwitchRow(SetupStrings.HopWorldsForFates, ref hop, SetupStrings.HopWorldsForFatesTooltip))
+        {
+            config.HopWorldsForFates = hop;
+            config.OnSettingChanged();
         }
     }
 

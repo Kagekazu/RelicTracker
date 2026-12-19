@@ -1,3 +1,4 @@
+using RelicTracker.Framework;
 using RelicTracker.Runner;
 using Xunit;
 
@@ -73,6 +74,18 @@ public class TomestoneBudgetTests
         Assert.Equal(missingAfter, missing);
         Assert.Equal(error, loop.Error);
         Assert.Equal(error is not null, onFarmJob);
+    }
+
+    [Theory]
+    [InlineData(0, false, 38)]
+    [InlineData(0, true, 16)]
+    [InlineData(38, true, 38)]
+    [InlineData(15, true, 15)]
+    public void ThePraetoriumWinsATieOnlyWhenItsCutscenesAreSkipped(uint chosen, bool skips, uint first)
+    {
+        TomestoneDuty[] duties = [new(38, 1110, 60, 142, 150), new(16, 1044, 50, 42, 150), new(15, 1043, 50, 42, 100)];
+        Assert.Equal(first, TomestoneBudget.InOrder(duties, chosen, skips).First().Content);
+        Assert.Equal(200u, TomestoneBudget.InOrder([.. duties, new(1, 1, 50, 42, 200)], 0, skips).First().Reward);
     }
 
     [Fact]

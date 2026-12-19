@@ -30,6 +30,8 @@ public class MapHuntTests
         public bool CofferInReach { get; set; }
         public string? QuestionText { get; set; }
 
+        public bool DigRefused;
+
         public void Dismount() => Mounted = false;
 
         public void Decipher()
@@ -38,10 +40,11 @@ public class MapHuntTests
             (MapHeld, MapActive) = (false, !SlowToActivate);
         }
 
-        public void Dig()
+        public bool Dig()
         {
             Digs++;
-            CofferThere = true;
+            CofferThere = !DigRefused;
+            return !DigRefused;
         }
 
         public string? TravelToSpot()
@@ -124,6 +127,18 @@ public class MapHuntTests
         Assert.Equal((5u, 1, 1, 2, 1), (world.Reward, world.Deciphers, world.Digs, world.Opens, world.Yeses));
         Assert.Equal((1, 1), (world.Fights, world.FightStops));
         Assert.False(world.InHunt);
+    }
+
+    [Fact]
+    public void EachStepFollowsTheOneBeforeWithoutItsRetryWait()
+    {
+        var world = new FakeWorld { MapHeld = false, MapActive = true };
+        Run(world, 3_000);
+        Assert.Equal((1, 1, 1, 1), (world.Digs, world.Opens, world.Yeses, world.Fights));
+
+        world = new() { MapHeld = false, MapActive = true, DigRefused = true };
+        Run(world, 3_000);
+        Assert.InRange(world.Digs, 4, 6);
     }
 
     [Fact]

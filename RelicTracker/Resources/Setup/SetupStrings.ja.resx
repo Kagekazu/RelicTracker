@@ -222,6 +222,12 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   <data name="HelperGroupCombatDuties" xml:space="preserve">
     <value>戦闘とコンテンツ</value>
   </data>
+  <data name="HopWorldsForFates" xml:space="preserve">
+    <value>文書のFATEを他のワールドで探す</value>
+  </data>
+  <data name="HopWorldsForFatesTooltip" xml:space="preserve">
+    <value>文書の残りがFATEだけになり、各エリアで5分待っても発生しないとき、Reliquaryは他のワールドへ移動して探します。まず自分のデータセンター、次に同じリージョンの残りのワールドです。FATEが終わると開始時のワールドに戻ります。移動のたびにテレポ代のギルがかかり、途中で停止するとそのワールドに残ります。</value>
+  </data>
   <data name="FarmTomestones" xml:space="preserve">
     <value>トームストーンが足りないときに集める</value>
   </data>

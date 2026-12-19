@@ -31,7 +31,7 @@ public sealed partial class PluginUI
         }
 
         var chosen = config.TomestoneDuties.GetValueOrDefault(tomestone);
-        TomestoneDuty[] open = [.. duties.Where(duty => IsDutyUnlocked(duty.Content)).OrderByDescending(duty => duty.Content == chosen)];
+        TomestoneDuty[] open = [.. TomestoneBudget.InOrder(duties.Where(duty => IsDutyUnlocked(duty.Content)), chosen, SkippyIpc.PraetoriumSkipped)];
         foreach (var (job, gearset, itemLevel) in CombatGearsets())
         {
             var level = JobLevel(job);

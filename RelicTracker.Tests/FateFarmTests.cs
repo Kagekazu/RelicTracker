@@ -37,10 +37,13 @@ public class FateFarmTests
             return null;
         }
 
-        public string? TravelToFate(uint territory, Vector3 position, float radius)
+        public List<bool> Heights = [];
+
+        public string? TravelToFate(uint territory, Vector3 position, float radius, bool includeHeight)
         {
             FateTrips.Add(position);
             Radii.Add(radius);
+            Heights.Add(includeHeight);
             Travelling = true;
             return null;
         }
@@ -182,6 +185,7 @@ public class FateFarmTests
         Run(farm, 6_000);
 
         Assert.Equal([5f, 10f], world.Radii);
+        Assert.Equal([false, true], world.Heights);
     }
 
     [Fact]
@@ -314,7 +318,7 @@ public class FateFarmTests
         public bool TravelStopped { get; init; }
         public List<uint> ZoneTrips = [];
         public string? TravelToZone(uint territory) { ZoneTrips.Add(territory); return null; }
-        public string? TravelToFate(uint territory, Vector3 position, float radius) => null;
+        public string? TravelToFate(uint territory, Vector3 position, float radius, bool includeHeight) => null;
         public void StopTravel() { }
         public bool Mounted => false;
         public void Dismount() { }
@@ -704,6 +708,146 @@ public class FateFarmTests
         Assert.False(runner.IsRunning);
         Assert.Null(runner.FailedAction);
         Assert.False(checks.Due(now));
+    }
+
+    private sealed class FakeTravel : IWorldTravel
+    {
+        public uint World { get; set; } = 1;
+        public uint Territory => 134;
+        public List<uint> Visits = [];
+        public HashSet<uint> Closed = [];
+        public bool Refusing;
+        public bool Travelling { get; set; }
+        public bool TravelStopped { get; set; }
+        public string? TravelError { get; set; }
+        public int Stops;
+
+        public string? Visit(uint world)
+        {
+            Visits.Add(world);
+            if (Refusing)
+            {
+                return "no visits";
+            }
+
+            World = Closed.Contains(world) || Travelling || TravelStopped ? World : world;
+            return null;
+        }
+
+        public void StopTravel() => Stops++;
+    }
+
+    private FateWorldTour Tour(FakeTravel travel, FakeWorld world, uint[] others, List<(uint World, uint Zone, bool Home)> looks, Func<bool>? done = null)
+    {
+        done ??= () => false;
+        var tour = new FateWorldTour(travel, () => now, others, () => [135, 134], done,
+            (zone, home) =>
+            {
+                looks.Add((travel.World, zone, home));
+                return new FateFarm(world, () => now, () => [zone], done, [7], checkMs: 10_000);
+            },
+            () =>
+            {
+                looks.Add((travel.World, 0, true));
+                return new FateFarm(world, () => now, () => [134, 135], done, [7]);
+            });
+        tour.Start();
+        return tour;
+    }
+
+    private void Run(FateWorldTour tour, long ms)
+    {
+        for (long end = now + ms; now < end && !tour.Finished; now += 100)
+        {
+            tour.Update();
+        }
+    }
+
+    [Fact]
+    public void EveryZoneIsLookedAtBeforeEachHopAndTheStartingWorldComesLast()
+    {
+        var travel = new FakeTravel { Closed = [3] };
+        List<(uint World, uint Zone, bool Home)> looks = [];
+        Run(Tour(travel, new(), [2, 3, 4], looks), 120_000);
+
+        Assert.Equal([(1u, 134u, true), (1u, 135u, true), (2u, 134u, false), (2u, 135u, false), (4u, 134u, false), (4u, 135u, false), (1u, 134u, true)], looks.Take(7));
+        Assert.Equal([2u, 3u, 4u, 1u], travel.Visits.Take(4));
+        Assert.DoesNotContain(3u, travel.Visits.Skip(4));
+    }
+
+    [Fact]
+    public void TheTourGoesHomeOnceTheFatesAreDone()
+    {
+        var travel = new FakeTravel();
+        var tour = Tour(travel, new(), [2, 3], [], () => dropped);
+        Run(tour, 30_000);
+        Assert.Equal(2u, travel.World);
+
+        dropped = true;
+        Run(tour, 10_000);
+        Assert.Equal((true, 1u, null, null), (tour.Finished, travel.World, tour.Error, tour.FailedFarm));
+    }
+
+    [Fact]
+    public void AHomeThatRefusesDoesntHoldTheRunUp()
+    {
+        var travel = new FakeTravel { Closed = [1] };
+        var tour = Tour(travel, new(), [2], [], () => dropped);
+        Run(tour, 30_000);
+        dropped = true;
+        Run(tour, 60_000);
+        Assert.Equal((true, 2u), (tour.Finished, travel.World));
+        Assert.Equal([2u, 1u, 1u, 1u], travel.Visits);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void WithoutVisitsTheFarmStaysOnItsWorld(bool refusing)
+    {
+        var travel = new FakeTravel { Refusing = refusing, Closed = [2, 3, 4, 5, 6] };
+        List<(uint World, uint Zone, bool Home)> looks = [];
+        var tour = Tour(travel, new(), [2, 3, 4, 5, 6], looks);
+        Run(tour, 20 * 60_000);
+
+        Assert.Equal([2u, 3u, 4u], travel.Visits);
+        Assert.Equal([(1u, 134u, true), (1u, 135u, true), (1u, 0u, true)], looks);
+        Assert.False(tour.Finished);
+    }
+
+    [Fact]
+    public void ATransferIsWaitedOutAndStoppingItEndsTheStep()
+    {
+        var travel = new FakeTravel { Travelling = true };
+        var tour = Tour(travel, new(), [2], []);
+        Run(tour, 25 * 60_000);
+        Assert.Equal((false, 2u, 1), (tour.Finished, tour.Visiting, travel.Visits.Count));
+
+        travel.World = 0;
+        travel.Travelling = false;
+        Run(tour, 1_000);
+        Assert.Equal((false, 2u), (tour.Finished, tour.Visiting));
+
+        (travel.World, travel.TravelStopped, travel.TravelError) = (1, true, "stopped");
+        Run(tour, 1_000);
+        Assert.Equal((true, "stopped"), (tour.Finished, tour.Error));
+
+        travel = new() { Travelling = true };
+        tour = Tour(travel, new(), [2], []);
+        Run(tour, 30_000);
+        tour.Abort();
+        Assert.Equal((true, 1), (tour.Finished, travel.Stops));
+    }
+
+    [Fact]
+    public void AFailedFarmEndsTheTour()
+    {
+        var world = new FakeWorld();
+        var tour = Tour(new(), world, [2], []);
+        Run(tour, 1_000);
+        world.Dead = true;
+        Run(tour, 1_000);
+        Assert.Equal((true, FarmFailure.Died), (tour.Finished, tour.FailedFarm!.Failure));
     }
 
     private void RunSteps(StepRunner runner, long ms)

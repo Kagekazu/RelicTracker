@@ -3,6 +3,12 @@ namespace RelicTracker.Runner;
 public static class TomestoneBudget
 {
     public const uint Cap = 2_000;
+    private const uint Praetorium = 1044;
+
+    public static IEnumerable<TomestoneDuty> InOrder(IEnumerable<TomestoneDuty> duties, uint chosen, bool skipsCutscenes) =>
+        duties.OrderByDescending(duty => duty.Content == chosen)
+            .ThenByDescending(duty => duty.Reward)
+            .ThenByDescending(duty => skipsCutscenes && duty.Territory == Praetorium);
 
     public static bool ShouldFarm(uint held, uint owed, uint reward) => held < owed && held + reward <= Cap;
 

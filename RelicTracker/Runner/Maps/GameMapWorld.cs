@@ -56,7 +56,7 @@ public sealed unsafe class GameMapWorld(uint map, uint rank, Func<uint> reward, 
         }
     }
 
-    public void Dig() => ActionManager.Instance()->UseAction(ActionType.GeneralAction, DigGeneralAction);
+    public bool Dig() => ActionManager.Instance()->UseAction(ActionType.GeneralAction, DigGeneralAction);
 
     public string? TravelToSpot() =>
         Spot() is not { } target ? RelicsStrings.MapNoSpot
@@ -91,7 +91,8 @@ public sealed unsafe class GameMapWorld(uint map, uint rank, Func<uint> reward, 
 
     public void AnswerYes() => Dialog()?.Yes();
 
-    public string? StartFighting() => BossModIpc.TryActivateFatePreset(out var error) ? null : error;
+    // The FATE preset level-syncs to a FATE around the coffer, which is deadly against the guardians.
+    public string? StartFighting() => BossModIpc.TryActivateLevePreset(out var error) ? null : error;
 
     public void KeepFighting() => BossModIpc.KeepPreset();
 

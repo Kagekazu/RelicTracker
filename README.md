@@ -52,6 +52,7 @@ Along the way, Reliquary also:
 - repairs your gear, with your own dark matter or at a repair NPC
 - skips the treasure chests in dungeons, so they don't fill your bags
 - discards the crafting materials its fights bring in when your bags are nearly full, if you turn that on
+- looks for the last FATEs of an Animus book on other worlds, if you turn that on
 
 In **Setup** you can turn off the tomestone farming, turn on discarding junk, choose when to repair, and pick the stats for your Novus weapon and the duty for Nexus light and Mahatma.
 
@@ -71,7 +72,7 @@ You don't need these just to track your progress. The **Helpers** tab shows whic
 | Gather & Chill | Gathers materials (not released yet) |
 | WahTools | Catches fish and hunts the monsters in Animus books |
 | Questionable | Does the relic quests, their duties and the quests before them |
-| MappingTheRealm | Travels to NPCs, zones, FATEs and retainer bells |
+| MappingTheRealm | Travels to NPCs, zones, FATEs, retainer bells and other worlds |
 | TextAdvance | Clicks through talk and fills in hand-ins |
 | Boss Mod | Fights in FATEs and leves, and at treasure coffers |
 | AutoDuty | Runs the duties for books, quests, light, aether and tomestones |

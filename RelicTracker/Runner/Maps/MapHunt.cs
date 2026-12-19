@@ -13,7 +13,7 @@ public interface IMapWorld
     bool Threatened { get; }
     void Dismount();
     void Decipher();
-    void Dig();
+    bool Dig();
     string? TravelToSpot();
     string? TravelToCoffer();
     bool Travelling { get; }
@@ -41,6 +41,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long StepTimeoutMs = 60_000;
     private const long RetryMs = 4_000;
+    private const long RefusedMs = 500;
     private const long CalmMs = 2_000;
     private const long LeaveMs = 30_000;
     private const long FightCheckMs = 1_000;
@@ -54,6 +55,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
     private long lastFightCheck;
     private uint rewardBefore;
     private bool travelStarted;
+    private readonly Dictionary<string, long> nextTry = [];
 
     public override void Start()
     {
@@ -102,7 +104,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
                     // The map leaves the bags a moment before the hunt counts as active.
                     mapGoneSince ??= now;
                 }
-                else if (!world.InHunt && OnFoot() && Due())
+                else if (!world.InHunt && OnFoot() && Due(nameof(world.Decipher)))
                 {
                     world.Decipher();
                 }
@@ -120,9 +122,9 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
                 {
                     Fail(MapFailure.Dig, null);
                 }
-                else if (OnFoot() && Due())
+                else if (OnFoot() && Due(nameof(world.Dig)) && !world.Dig())
                 {
-                    world.Dig();
+                    nextTry[nameof(world.Dig)] = now + RefusedMs;
                 }
 
                 break;
@@ -150,7 +152,7 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
             {
                 Fail(MapFailure.Question, question);
             }
-            else if (Due())
+            else if (Due(nameof(world.AnswerYes)))
             {
                 world.AnswerYes();
             }
@@ -171,12 +173,12 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
 
         if (!world.CofferInReach)
         {
-            if ((world.TravelError ?? (Due() ? world.TravelToCoffer() : null)) is { } error)
+            if ((world.TravelError ?? (Due(nameof(world.TravelToCoffer)) ? world.TravelToCoffer() : null)) is { } error)
             {
                 Fail(MapFailure.Travel, error);
             }
         }
-        else if (OnFoot() && Due())
+        else if (OnFoot() && Due(nameof(world.OpenCoffer)))
         {
             world.OpenCoffer();
         }
@@ -276,12 +278,29 @@ public sealed class MapHunt(IMapWorld world, Func<long> clockMs)
             return true;
         }
 
-        if (Due())
+        if (Due(nameof(world.Dismount)))
         {
             world.Dismount();
         }
 
         return false;
+    }
+
+    private bool Due(string action)
+    {
+        if (nextTry.TryGetValue(action, out var next) && Now < next)
+        {
+            return false;
+        }
+
+        nextTry[action] = Now + RetryMs;
+        return true;
+    }
+
+    protected override void Next(Phase next)
+    {
+        base.Next(next);
+        nextTry.Clear();
     }
 
     private void Stop()

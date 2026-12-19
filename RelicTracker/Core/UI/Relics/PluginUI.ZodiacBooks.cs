@@ -369,9 +369,24 @@ public sealed partial class PluginUI
                 farm => BookFateStatus(fates, farm));
         }
 
+        FateFarm Stay() => new(world, () => Environment.TickCount64, () => BookFateZones(fates), done, only, Filler, RunnerLog);
+        if (config.HopWorldsForFates && MappingTheRealmIpc.CanVisitWorlds)
+        {
+            return RunAction(
+                RelicsStrings.RunnerBookFates,
+                () => new FateWorldTour(new GameWorldTravel(), () => Environment.TickCount64, GameWorldTravel.OtherWorlds(), () => BookFateZones(fates), done,
+                    (zone, home) => new FateFarm(world, () => Environment.TickCount64, () => BookFateZones(fates).Contains(zone) ? [zone] : [],
+                        () => done() || !BookFateZones(fates).Contains(zone), only, home ? Filler : null, RunnerLog, home ? FateFarm.BookQuietMs : BookFateChecks.LookMs),
+                    Stay, RunnerLog),
+                done,
+                tour => tour.Error ?? (tour.FailedFarm is { } farm ? FarmFailureText(farm) : null),
+                tour => tour.Visiting != 0 ? Loc.Format(RelicsStrings.RunnerTravelTo, SheetText<Lumina.Excel.Sheets.World>(tour.Visiting, row => row.Name))
+                    : tour.Farm is { } farm ? BookFateStatus(fates, farm) : null);
+        }
+
         return RunAction(
             RelicsStrings.RunnerBookFates,
-            () => new FateFarm(world, () => Environment.TickCount64, () => BookFateZones(fates), done, only, Filler, RunnerLog),
+            Stay,
             done,
             FarmFailureText,
             farm => BookFateStatus(fates, farm));

@@ -19,9 +19,21 @@ public sealed partial class PluginUI
     private readonly List<string> chainManual = [];
     private const long SaveIntervalMs = 60_000;
     private long lastSave;
+    private ulong runningCharacter;
 
     public void OnFrameworkUpdate(IFramework framework)
     {
+        if (!Svc.ClientState.IsLoggedIn && !MappingTheRealmIpc.VisitingWorld)
+        {
+            StopStepRunner();
+        }
+
+        if (CharacterScope.CurrentContentId is not 0 and var character && character != runningCharacter)
+        {
+            StopStepRunner();
+            runningCharacter = character;
+        }
+
         YesAlreadyPause.Set(stepRunner.IsRunning || chainLine is not null || _leavingBell is { Finished: false });
         var wasRunning = stepRunner.IsRunning;
         JunkCleanup.Update(wasRunning || chainLine is not null);

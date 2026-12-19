@@ -222,6 +222,12 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   <data name="HelperGroupCombatDuties" xml:space="preserve">
     <value>Combat et missions</value>
   </data>
+  <data name="HopWorldsForFates" xml:space="preserve">
+    <value>Chercher les ALEA du livre sur d'autres Mondes</value>
+  </data>
+  <data name="HopWorldsForFatesTooltip" xml:space="preserve">
+    <value>Quand il ne reste que des ALEA dans un livre et qu'aucun n'apparaît après 5 minutes calmes par zone, Reliquary visite d'autres Mondes pour les chercher : d'abord votre centre de données, puis le reste de votre région. Une fois les ALEA terminés, il revient sur le Monde de départ. Chaque visite coûte des gils en téléportation, et si vous l'arrêtez en route, vous restez sur le Monde où vous êtes.</value>
+  </data>
   <data name="FarmTomestones" xml:space="preserve">
     <value>Farmer les mémoquartz manquants</value>
   </data>

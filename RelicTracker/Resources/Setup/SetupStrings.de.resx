@@ -192,6 +192,12 @@
   <data name="HelperGroupCombatDuties" xml:space="preserve">
     <value>Kampf und Inhalte</value>
   </data>
+  <data name="HopWorldsForFates" xml:space="preserve">
+    <value>FATEs der Tafel auf anderen Welten suchen</value>
+  </data>
+  <data name="HopWorldsForFatesTooltip" xml:space="preserve">
+    <value>Wenn einer Tafel nur noch FATEs fehlen und nach 5 ruhigen Minuten pro Gebiet keiner davon läuft, besucht Reliquary andere Welten, um sie zu suchen: zuerst dein Datenzentrum, dann den Rest deiner Region. Sind die FATEs erledigt, kehrt es auf die Welt zurück, auf der es angefangen hat. Jeder Besuch kostet Gil für Teleports. Hältst du es unterwegs an, bleibst du auf der jeweiligen Welt.</value>
+  </data>
   <data name="FarmTomestones" xml:space="preserve">
     <value>Fehlende Allagische Steine farmen</value>
   </data>

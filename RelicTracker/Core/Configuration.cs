@@ -76,6 +76,8 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool FarmTomestones { get; set; } = true;
 
+    public bool HopWorldsForFates { get; set; }
+
     public Dictionary<uint, uint> TomestoneDuties { get; set; } = new();
 
     public string Language { get; set; } = string.Empty;

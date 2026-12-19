@@ -58,7 +58,12 @@ public sealed partial class PluginUI
     public void OnCharacterLoggedOut(int type, int code)
     {
         config.PersistIfDirty();
-        StopStepRunner();
+        // A data center visit may log out and in again on the way.
+        if (!MappingTheRealmIpc.VisitingWorld)
+        {
+            StopStepRunner();
+        }
+
         collectInputInitialized = false;
         InvalidateOwnershipCache();
     }

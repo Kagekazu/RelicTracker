@@ -109,7 +109,7 @@ public class HelperConnectionTests
             .Select(type => (Type: type, Calls: type.GetProperties(BindingFlags.Static | BindingFlags.NonPublic)
                 .Where(property => property.GetCustomAttribute<EzIPCAttribute>() is not null).ToList()))
             .Where(entry => entry.Calls.Count > 0).ToList();
-        Assert.Equal(12, connections.Count);
+        Assert.Equal(13, connections.Count);
         foreach (var (type, calls) in connections)
         {
             RuntimeHelpers.RunClassConstructor(type.TypeHandle);
@@ -222,6 +222,20 @@ public class HelperConnectionTests
 
         Array.ForEach(loaded, Load);
         Assert.Equal(ready, BossModIpc.IsReady);
+    }
+
+    [Theory]
+    [InlineData(true, true, false, true)]
+    [InlineData(false, true, false, false)]
+    [InlineData(true, false, false, false)]
+    [InlineData(true, true, true, false)]
+    public void SkippyOnlyCountsWhenItSkipsThePraetorium(bool enabled, bool roulette, bool exempt, bool skipped)
+    {
+        Assert.False(SkippyIpc.PraetoriumSkipped);
+
+        Load("Skippy");
+        Offer("Skippy.GetConfig", () => new Dictionary<string, bool> { ["IsEnabled"] = enabled, ["SkipMSQRoulette"] = roulette, ["ExemptPrae"] = exempt });
+        Assert.Equal(skipped, SkippyIpc.PraetoriumSkipped);
     }
 
     [Fact]

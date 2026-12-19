@@ -18,7 +18,7 @@ public interface IFateWorld
     IReadOnlyList<FateInfo> Fates { get; }
     ushort CurrentFate { get; }
     string? TravelToZone(uint territory);
-    string? TravelToFate(uint territory, Vector3 position, float radius);
+    string? TravelToFate(uint territory, Vector3 position, float radius, bool includeHeight);
     bool Travelling { get; }
     string? TravelError { get; }
     bool TravelStopped { get; }
@@ -41,7 +41,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     public const int MinSecondsLeft = 120;
     public const int MaxProgress = 70;
     private const long ZoneQuietMs = 60_000;
-    private const long BookQuietMs = 5 * 60_000;
+    public const long BookQuietMs = 5 * 60_000;
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long DoneCheckMs = 1_000;
     private const long StalledMs = 2 * 60_000;
@@ -268,7 +268,9 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                     quietSince = IsFiller(fate.Id) ? quietSince : -1;
                     target = fate.Id;
                     var inside = fate.Radius / 2;
-                    if (world.TravelToFate(CurrentZone, fate.Position, fate.Id == middleBlocked ? inside : Math.Min(Middle, inside)) is { } error)
+                    var again = fate.Id == middleBlocked;
+                    // Without the height, a route ends at once on a ledge above the FATE, again and again.
+                    if (world.TravelToFate(CurrentZone, fate.Position, again ? inside : Math.Min(Middle, inside), again) is { } error)
                     {
                         Fail(FarmFailure.Travel, error);
                         break;

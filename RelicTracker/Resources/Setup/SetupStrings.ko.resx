@@ -222,6 +222,12 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   <data name="HelperGroupCombatDuties" xml:space="preserve">
     <value>전투와 임무</value>
   </data>
+  <data name="HopWorldsForFates" xml:space="preserve">
+    <value>다른 서버에서 책의 돌발 임무 찾기</value>
+  </data>
+  <data name="HopWorldsForFatesTooltip" xml:space="preserve">
+    <value>책에 돌발 임무만 남았고 지역마다 5분을 기다려도 나타나지 않으면 Reliquary가 다른 서버를 방문해 찾습니다. 먼저 같은 데이터 센터, 그다음 같은 지역의 나머지 서버를 확인합니다. 돌발 임무가 끝나면 시작한 서버로 돌아갑니다. 방문할 때마다 텔레포 길이 들며, 도중에 중지하면 그 서버에 남습니다.</value>
+  </data>
   <data name="FarmTomestones" xml:space="preserve">
     <value>석판이 부족하면 모으기</value>
   </data>
