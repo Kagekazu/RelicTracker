@@ -50,8 +50,6 @@ public sealed partial class PluginUI
     private ItemExchange? ItemExchangeFor(RelicLine line, string stepName, int slot, IReadOnlyList<uint> items) =>
         ExchangeSlotFor(line, stepName, slot, out _)?.ItemExchanges.FirstOrDefault(trade => items.Contains(trade.CostItem));
 
-    // Gathered extras (hidden shards) go to Gather & Chill; the hand-in at the exchange runs before the upgrade quest.
-    // Returns whether anything here is left for the player, so the quest isn't started without its items.
     private bool PlanExchange(RelicLine line, string stepName, int slot, List<StepAction> gathers, List<StepAction> turnIn, List<string> manual)
     {
         if (ExchangeSlotFor(line, stepName, slot, out var exchange) is not { } entry)

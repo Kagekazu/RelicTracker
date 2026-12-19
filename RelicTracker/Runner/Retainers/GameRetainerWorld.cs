@@ -157,7 +157,6 @@ public sealed unsafe class GameRetainerWorld : IRetainerWorld
         return total;
     }
 
-    // High quality first; the normal stacks follow once those are gone.
     public uint OpenStack(uint item, bool hq)
     {
         if (FindStack(item, true) is not { } found)

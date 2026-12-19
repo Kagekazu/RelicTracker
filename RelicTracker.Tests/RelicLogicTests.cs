@@ -61,7 +61,6 @@ public class RelicLogicTests
     }
 
     [Theory]
-    // jobs flags: 8 crafters, MIN, BTN, FSH
     [InlineData("blanket", 10, false, true)]
     [InlineData("blanket", 10, true, false)]
     [InlineData("blanket", 3, true, true)]

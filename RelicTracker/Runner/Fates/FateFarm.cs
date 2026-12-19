@@ -34,9 +34,6 @@ public interface IFateWorld
 
 public enum FarmFailure { None, Died, Duty, Travel, Fighting }
 
-// Farms FATEs in the zones that still have something to drop; Reliquary's Boss Mod preset fights.
-// `only`, when given, limits the farm to those FATEs (Trials of the Braves books name exact FATEs).
-// `filler` FATEs are done while none of those is up: chains and spawns in the zone move on meanwhile.
 public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnlyList<uint>> zones, Func<bool>? done = null, IReadOnlyCollection<ushort>? only = null,
     Func<FateInfo, bool>? filler = null, Action<string>? log = null, long? checkMs = null) : IRun
 {
@@ -152,7 +149,6 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
         if (isDone || checkOver)
         {
-            // What follows (gear changes, travel) is refused in combat.
             if (!world.InCombat || world.Dead)
             {
                 Stop(Phase.Done);
@@ -230,7 +226,6 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                     break;
                 }
 
-                // A repair NPC can be in another zone.
                 if (repairing)
                 {
                     repairing = false;
@@ -392,7 +387,6 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private FateInfo? NextFiller() => filler is null ? null
         : Pick([.. world.Fates.Where(fate => !skipped.Contains(fate.Id) && (only is null || !only.Contains(fate.Id)) && filler(fate))], world.PlayerPosition, world.PlayerLevel);
 
-    // A FATE that waits for someone to talk to its NPC; book FATEs first, then fillers.
     private FateInfo? WaitingFate() =>
         world.Fates.Where(fate => fate.Waiting && !skipped.Contains(fate.Id) && fate.Level <= world.PlayerLevel && Wanted(fate))
             .OrderBy(fate => IsFiller(fate.Id))

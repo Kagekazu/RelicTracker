@@ -7,7 +7,6 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    // Shown until a relic is picked for the first time.
     private void DrawWelcome()
     {
         ImGui.TextColored(HeaderColor, OverviewStrings.WelcomeTitle);

@@ -145,9 +145,6 @@ public sealed partial class PluginUI
             return;
         }
 
-        // Tool lines: one list per crafter class. Weapon lines: the job's own list if the step has
-        // one (the Zodiac base weapons), else one list per step across all classes; a one-time
-        // step's list goes away once any job is past that step.
         var isTools = ExpansionNames.IsTools(line.Expansion);
         if ((isTools && slotIndex > 7)
             || (!isTools && StepCraftsAreOneTime(line, stepName) && IsStepUnlockedOnAnyJob(line, stepName)))
@@ -181,7 +178,6 @@ public sealed partial class PluginUI
         }
     }
 
-    // The Phantom gate crafts: every crafted material of the step is a one-time item.
     private bool StepCraftsAreOneTime(RelicLine line, string stepName) =>
         data.Expansions.TryGetValue(line.Expansion, out var sheet)
         && sheet.Materials
@@ -222,7 +218,6 @@ public sealed partial class PluginUI
         MaterialCount Count(ExpansionMaterialRow row, uint need)
         {
             var ids = row.MaterialIds;
-            // Collectables traded for components: only ones good enough count, and components already held cover some.
             if (ExchangeSourceFor(line, stepName, slotIndex, ids) is var (component, source))
             {
                 need = (uint)((component.Need + source.PerCollectable - 1) / source.PerCollectable);
@@ -249,7 +244,6 @@ public sealed partial class PluginUI
     private static uint[] NovusOf(RelicLine line, int slot) =>
         line.RelicId(slot, line.Steps.IndexOf("Novus")) is var novus && slot < line.JobList.Count && line.JobList[slot] == "PLD" ? [novus, HolyShieldNovus] : [novus];
 
-    // Materials a job has used up already (melded, infused or handed in), which no bag shows any more.
     private uint UsedToward(RelicLine line, string stepName, int slot, ExpansionMaterialRow row, uint need)
     {
         var item = row.MaterialIds.FirstOrDefault();
@@ -277,7 +271,6 @@ public sealed partial class PluginUI
     private uint ZodiacBaseWeapon(int slot) => data.Expansions["ARR"].Materials
         .FirstOrDefault(row => row is { Step: "Relic", Obtain: "craft" } && slot < row.Jobs.Count && row.Jobs[slot] == true)?.MaterialIds.FirstOrDefault() ?? 0;
 
-    // Gerolt only takes the weapon with both materia melded.
     private string? ZodiacMelding(RelicLine line, string stepName, int slot)
     {
         if (line.CollectType != "A Relic Reborn" || stepName != "Relic" || QuestSequence(ZodiacQuest(line, slot)) >= ZodiacWeaponTakenAt)
@@ -331,7 +324,6 @@ public sealed partial class PluginUI
         var start = note.IndexOf(wanted, StringComparison.Ordinal);
         if (start < 0 && wanted == "[[Fisher]]")
         {
-            // Some tool notes only split crafters and gatherers; the Fisher follows the gatherer advice there.
             wanted = "[[Gatherers]]";
             start = note.IndexOf(wanted, StringComparison.Ordinal);
         }

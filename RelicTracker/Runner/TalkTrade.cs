@@ -1,8 +1,5 @@
 namespace RelicTracker.Runner;
 
-// An NPC's scripted upgrade: walk there and talk, then answer each window as it appears: the menu entry,
-// the relic, the expected yes/no. Any other question stops the run without answering it.
-// TextAdvance is held throughout to click through the talk and fill the hand-in window.
 public sealed class TalkTrade(
     ITradeWorld world,
     Func<long> clockMs,
@@ -124,8 +121,7 @@ public sealed class TalkTrade(
             return;
         }
 
-        // Novus and Zeta show the new weapon's stats instead of a yes/no. The first window names our weapon;
-        // a Paladin's second one is the shield's.
+        // Novus and Zeta show the new weapon's stats instead of a yes/no; a Paladin's second window is the shield's.
         if (confirmUpgrade && pickedWeapon && world.UpgradeFrom is { } from
             && (upgradesConfirmed > 0 || from.Contains(weaponName, StringComparison.OrdinalIgnoreCase)))
         {

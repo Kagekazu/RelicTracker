@@ -31,7 +31,6 @@ public static class ArmorCostCalculator
         return credit;
     }
 
-    // Tiers share currencies, so what one tier takes from the bags is gone for the next; `bags` carries that along.
     public static (uint Inventory, uint Remaining) TakeFromBags(uint currency, uint owed, Dictionary<uint, uint> bags, Func<uint, uint> ownedLookup)
     {
         var inventory = bags.TryGetValue(currency, out var left) ? left : ownedLookup(currency);
@@ -84,7 +83,6 @@ public static class ArmorCostCalculator
                    && OwnedAtOrAbove(vision, minTierIndex: 0, pieceIndex, ownedLookup);
         }
 
-        // Dodokkuli's shop trades an Arcanaut's +1 or +2 piece straight for the same Phantom Vision piece.
         if (string.Equals(costSet.Name, PhantomVisionSet, StringComparison.OrdinalIgnoreCase))
         {
             return costTierIndex is >= 0 and <= 2 && FindSet(line, ArcanautsSet) is { } arcanauts

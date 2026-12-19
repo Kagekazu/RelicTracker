@@ -25,7 +25,6 @@ public sealed unsafe class GameScrollWorld(Func<string, bool> isRiskQuestion, Fu
 
     public void OpenWindow(uint scroll) => AgentInventoryContext.Instance()->UseItem(scroll);
 
-    // The window greys out materia of the wrong grade and stats that are full.
     public bool Select(int entry)
     {
         var window = Window();

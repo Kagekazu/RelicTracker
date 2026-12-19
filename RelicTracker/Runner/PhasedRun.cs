@@ -1,6 +1,5 @@
 namespace RelicTracker.Runner;
 
-// A run that goes through phases and repeats an action that didn't take until the phase moves on.
 public abstract class PhasedRun<TPhase, TFailure>(Func<long> clockMs, long retryMs, TPhase done) : IRun
     where TPhase : struct, Enum
     where TFailure : struct, Enum

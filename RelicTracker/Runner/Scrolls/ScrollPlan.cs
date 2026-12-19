@@ -1,6 +1,5 @@
 namespace RelicTracker.Runner.Scrolls;
 
-// One stat a Sphere Scroll takes: its materia I-IV, and per infusion (index = how many it has) the success chance and the grade it needs.
 public sealed record ScrollStat(uint Param, IReadOnlyList<uint> Materia, IReadOnlyList<int> Chance, IReadOnlyList<int> Grade)
 {
     public int Cap => Chance.Count;
@@ -11,7 +10,6 @@ public static class ScrollPlan
     private const int MaxStats = 5;
     private const double BuyWeight = 1_000;
 
-    // How far to take each stat: the fewest materia to buy, then the fewest used. Null when the allowed stats can't fill the scroll.
     public static int[]? Targets(IReadOnlyList<ScrollStat> stats, IReadOnlyList<int> infused, int limit, Func<uint, bool> allowed, Func<uint, int> held)
     {
         Dictionary<(int Used, int Total), (double Cost, int[] Targets)> best = new() { [(0, 0)] = (0, []) };
@@ -41,7 +39,6 @@ public static class ScrollPlan
         return best.Where(entry => entry.Key.Total == limit).OrderBy(entry => entry.Value.Cost).Select(entry => entry.Value.Targets).FirstOrDefault();
     }
 
-    // Materia the targets still take on average; failed infusions lose theirs.
     public static Dictionary<uint, int> Needs(IReadOnlyList<ScrollStat> stats, IReadOnlyList<int> infused, IReadOnlyList<int> targets)
     {
         Dictionary<uint, int> needs = [];

@@ -5,7 +5,6 @@ namespace RelicTracker.Tests;
 
 public class ScrollInfusionTests
 {
-    // Relic3Rate column and Relic3RatePattern of a two-handed weapon: 11 infusions per grade, 44 at most.
     private static readonly int[] Grade = [100, 100, 100, 100, 100, 100, 96, 90, 82, 72, 60];
 
     private static ScrollStat Stat(uint param, int cap = 44) => new(param, [param * 10, (param * 10) + 1, (param * 10) + 2, (param * 10) + 3],

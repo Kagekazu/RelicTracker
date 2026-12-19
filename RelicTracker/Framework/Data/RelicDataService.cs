@@ -26,22 +26,18 @@ public sealed class ExpansionMaterialRow
 
     public string? CraftOf { get; set; }
 
-    // craft, gather, fish, buy, trade, or content
     public string? Obtain { get; set; }
 
-    // Currency for buy, token for trades, or a zone hint.
     public string? ObtainVia { get; set; }
 
     public string? BuyAlternative { get; set; }
 
     public uint BuyAlternativeQuest { get; set; }
 
-    // Needed once, before the first weapon of the step - not per job.
     public bool OneTime { get; set; }
 
     public uint UnlockQuest { get; set; }
 
-    // Has a recipe although it's usually obtained another way (bought Anima crafts).
     public bool Craftable { get; set; }
 
     public bool Hq { get; set; }

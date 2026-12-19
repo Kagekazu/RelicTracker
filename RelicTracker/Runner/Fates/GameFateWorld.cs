@@ -75,7 +75,6 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
 
     public void Dismount() => ActionManager.Instance()->UseAction(ActionType.GeneralAction, DismountGeneralAction);
 
-    // A FATE waiting for its NPC: walk up, talk, and confirm the yes/no that follows the talk.
     public string? StartFate(ushort fate)
     {
         if (Svc.Objects.LocalPlayer is not { } player)

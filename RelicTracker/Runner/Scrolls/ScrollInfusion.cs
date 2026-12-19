@@ -20,7 +20,6 @@ public interface IScrollWorld
 
 public enum InfusionFailure { None, Busy, NoWindow, NotOffered, Question, NotInfused }
 
-// Infuses a Sphere Scroll one materia at a time through its own window; `next` reads the scroll and the bags again for every one.
 public sealed class ScrollInfusion(IScrollWorld world, Func<long> clockMs, Func<ScrollStep?> next, Action<string>? log = null)
     : PhasedRun<ScrollInfusion.Phase, InfusionFailure>(clockMs, RetryMs, Phase.Done)
 {

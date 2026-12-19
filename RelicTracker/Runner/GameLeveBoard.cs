@@ -6,8 +6,7 @@ using Callback = ECommons.Automation.Callback;
 
 namespace RelicTracker.Runner;
 
-// GuildLeve window (IDA AddonGuildLeve.OnRefresh 0x1411F4A30, ReceiveEvent 0x1411F55B0): [25] = rows, names from [626] two values
-// per row, callback 13 (row, leve) selects one. [1233] = the selected leve's name, as Battlevest reads it.
+// GuildLeve window (IDA 0x1411F4A30, 0x1411F55B0): [25] rows, names from [626] two per row, callback 13 (row, leve) selects, [1233] selected name (from Battlevest).
 public static unsafe class GameLeveBoard
 {
     private const int Rows = 25;
@@ -16,7 +15,6 @@ public static unsafe class GameLeveBoard
     private const int JournalSize = 16;
     private const int StartedFlag = 0x20;
 
-    // Kinds that come down to killing the leve's marked mobs or clicking its objects (BattleLeveRule / CompanyLeveRule).
     private static readonly uint[] BattleKinds = [1, 8, 9, 10, 11]; // Sweep, Round, Guide, Orb, Hunt
     private const uint GuideKind = 9;
     private static readonly uint[] CompanyKinds = [1, 2, 3, 5]; // Protection, Interception, Penetration, Summon
@@ -55,7 +53,6 @@ public static unsafe class GameLeveBoard
         return names;
     }
 
-    // False (and the list closed) when the leve isn't on it: levemetes offer a rotating choice.
     public static bool Step(uint leve, string name)
     {
         if (!Ready("GuildLeve", out var board) || board->AtkValuesCount <= Selected || board->AtkValues[Rows].UInt == 0)
@@ -105,7 +102,6 @@ public static unsafe class GameLeveBoard
         return names.Count > 0 && !seen;
     }
 
-    // The leve reward window (Complete / Decline) shown after "Collect Reward."
     public static void CompleteReward()
     {
         if (GenericHelpers.TryGetAddonMaster<AddonMaster.JournalResult>("JournalResult", out var result) && result.IsAddonReady)

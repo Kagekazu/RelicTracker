@@ -50,10 +50,8 @@ public sealed partial class PluginUI
     private static string LoopOutcome(ProgressLoop loop) =>
         loop.Error ?? (loop.Manual.Count > 0 ? string.Join("\n", loop.Manual) : RelicsStrings.RunnerNoProgress);
 
-    // Walking to an NPC and talking to it.
     private static string? MissingForTalk() => !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : !TextAdvanceIpc.IsEnabled ? "TextAdvance" : null;
 
-    // Whether a quest can be accepted is checked when it starts: the quests before it unlock it.
     // Taking TextAdvance's external control here would lock Questionable out of it and stall the quest.
     private static StepAction QuestAction(uint questId, string label, Func<bool> isDone, bool stopWhenDone = false)
     {
@@ -185,7 +183,6 @@ public sealed partial class PluginUI
             MappingTheRealmIpc.RouteError);
     }
 
-    // Unsynced (Regular, unrestricted party) when well over the dungeon's level; otherwise Duty Support where it exists.
     // ContentFinderCondition.ContentType: trials and raids have no Duty Support, so they only run unsynced.
     private bool PlanDuty(uint content, uint territory, int level, int contentType, Func<bool> done, List<StepAction> actions, List<string> manual)
     {
@@ -269,7 +266,6 @@ public sealed partial class PluginUI
         _ => TradeFailureText(run.Failure, run.Detail),
     };
 
-    // The runner polls IsBusy every frame, so it also drives the trade.
     private StepAction TradeAction(StepTrade trade, ShopExchange exchange, Func<bool> isDone)
     {
         var shopName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.SpecialShop>().GetRowOrDefault(exchange.Shop)?.Name.ToString() ?? string.Empty;
@@ -317,7 +313,6 @@ public sealed partial class PluginUI
         _ => null,
     };
 
-    // The Horns are queued for at Jeffroy in the Phantom Village: his menu names the content, then a Yes./No. menu confirms.
     private StepAction OccultAction(uint horn, uint quest, uint[] items, string itemNames, Func<bool> isDone)
     {
         var occult = catalog.Farming!.Occult.Values.First(entry => entry.Territory == horn && entry.Quest == quest);

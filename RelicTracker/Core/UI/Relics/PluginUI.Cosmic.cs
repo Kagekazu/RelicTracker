@@ -6,16 +6,13 @@ using RelicTracker.Runner;
 
 namespace RelicTracker;
 
-// Cosmic tools: ICE runs the class's relic missions and the Researchingway turn-in up to the tier's tool stage.
-// Stages, zones and cap quests from the game (WKSResearchModule, WKSCosmoToolDataAmount, quest-gated caps).
 public sealed partial class PluginUI
 {
     private const string CosmicLine = "Cosmic Tools";
     private const uint CosmicHomecoming = 70789;
     private const uint FirstCrafterOrGatherer = 8;
     private const uint LastCrafterOrGatherer = 18;
-    // Per tier (Cosmic, Stellar, Hyper, Stars): the tool's stage, the zone whose missions give its newest research type,
-    // and the quest that raises the stage cap to it (the first tier needs none).
+    // Per tier: Cosmic, Stellar, Hyper, Stars.
     private static readonly int[] CosmicStages = [9, 14, 17, 20];
     private static readonly uint[] CosmicZones = [1237, 1291, 1310, 1319];
     private static readonly uint[] CosmicCapQuests = [0, 70945, 70984, 71019];
@@ -38,7 +35,6 @@ public sealed partial class PluginUI
         var job = line.JobList[slot];
         bool StepDone() => StepDoneNow(line, slot, tier);
 
-        // The first prototype comes from A Cosmic Homecoming; each cap quest opens the next tier.
         var quest = tier == 0 ? CosmicHomecoming : CosmicCapQuests[tier];
         if (!QuestManager.IsQuestComplete(quest))
         {

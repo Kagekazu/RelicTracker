@@ -16,7 +16,6 @@ public class GearRepairTests
         public int Steps, StepsOnTheWay, Trips, TripStops;
         private int travelTicks;
 
-        // Opens the window, then repairs.
         public void RepairStep(bool atNpc)
         {
             Steps++;

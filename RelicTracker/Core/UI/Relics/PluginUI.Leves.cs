@@ -6,7 +6,6 @@ using RelicTracker.Runner.Leves;
 
 namespace RelicTracker;
 
-// Book leves: Reliquary takes each one at its levemete and, for the kinds it can fight, does and hands it in.
 public sealed partial class PluginUI
 {
     // leve/GuildLeveAssignment: Battlecraft row 1, the three companies 9-11, "Nothing." row 8, "Collect Reward." row 13.
@@ -174,7 +173,6 @@ public sealed partial class PluginUI
             _ => run.Detail,
         };
 
-        // Levemete menu row for the leve's kind: Battlecraft, or the Maelstrom / Twin Adder / Immortal Flames leves.
         private static uint Category(uint leve) => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.LeveAssignmentType.RowId switch
         {
             1 => 1,

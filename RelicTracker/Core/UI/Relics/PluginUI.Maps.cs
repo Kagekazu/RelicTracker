@@ -15,7 +15,6 @@ public sealed partial class PluginUI
     private const uint Auriana = 1008119;
     private const uint MapExchangeTalk = 721068;
     private const string MapScript = "custom/001/CmnDefRelicWeapon030GetTreasureMap_00172";
-    // The script's question and its Yes line; the coffer's own question is an Addon row.
     private const uint MapQuestionRow = 1;
     private const uint MapYesRow = 2;
     private const uint CofferQuestionAddon = 8105;
@@ -48,7 +47,6 @@ public sealed partial class PluginUI
             () =>
             {
                 rounds = 0;
-                // Every action checks its own gain, so a round that finishes is progress.
                 return new ProgressLoop(() => Environment.TickCount64, done, () => rounds, PlanRound);
             },
             done,

@@ -3,7 +3,6 @@ using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.IPC;
 
-// Stop only ends a farm Reliquary started; BOCCHI also ignores it for the player's own runs.
 internal static class BocchiIpc
 {
     private const string InternalName = "BOCCHI";
@@ -20,7 +19,6 @@ internal static class BocchiIpc
 
     public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
-    // A BOCCHI without this API (older, or a newer breaking one) counts as missing.
     public static bool IsReady => Version() == ApiVersion;
 
     public static bool CanFarmHere() => IsReady && FarmReady();

@@ -29,7 +29,6 @@ public interface ILeveWorld : IGuideWorld
 
 public enum LeveFailure { None, NotHeld, Travel, Start, Fighting, Died, Failed }
 
-// One leve from the journal: go to its area, start it, fight its marked mobs and click its objects, then take the ride back.
 public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, Action<string>? log = null) : IRun
 {
     private const long TravelTimeoutMs = 10 * 60_000;
@@ -267,7 +266,6 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
         }
     }
 
-    // Protection leves: stand by one of the guarded things and move on once nothing attacks it for a while.
     private void Guard(long now)
     {
         var spots = world.GuardSpots;

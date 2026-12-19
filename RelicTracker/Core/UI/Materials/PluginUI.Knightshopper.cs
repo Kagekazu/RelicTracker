@@ -121,7 +121,6 @@ public sealed partial class PluginUI
         long now = Environment.TickCount64;
         if (knightshopperStatus is null || now - knightshopperStatusTick >= KnightshopperStatusPollMs)
         {
-            // One failed poll keeps the last status, so a running purchase keeps its progress and Cancel.
             knightshopperStatus = KnightshopperIpc.GetActiveStatus() ?? (KnightshopperIpc.IsReady ? knightshopperStatus : null);
             knightshopperStatusTick = now;
         }
@@ -226,7 +225,6 @@ public sealed partial class PluginUI
     private static bool IsQuestDone(uint questId) =>
         questId != 0 && CharacterScope.CurrentContentId != 0 && QuestManager.IsQuestComplete(questId);
 
-    // The provider takes bag inventory targets; the shortfall already accounts for other sources.
     private static (uint ItemId, uint Quantity)[] KnightshopperTargets(IReadOnlyList<KnightshopperPurchase> items) =>
         [.. items.Select(item => (item.ItemId, GetOnCharacterItemCount(item.ItemId) + item.Short))];
 
@@ -293,7 +291,6 @@ public sealed partial class PluginUI
         foreach (var cost in costs)
         {
             uint itemId = cost.CurrencyId;
-            // These materials have direct offers for Knightshopper's supported Occult Crescent currencies.
             if (itemId is not (47864 or 47865 or 51978)
                 || cost.CollectType != tier.CollectType)
             {

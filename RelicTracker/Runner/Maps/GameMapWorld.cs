@@ -105,7 +105,6 @@ public sealed unsafe class GameMapWorld(uint map, uint rank, Func<uint> reward, 
 
     public void StopFighting() => BossModIpc.DeactivatePreset();
 
-    // A stopped hunt leaves an opened coffer behind with the map already used up.
     public static bool CofferLeftBehind => ActiveRank == 0 && Bound && Svc.Objects.LocalPlayer is { } player && NearestCoffer(player.Position) is not null;
 
     private static bool Bound => Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BoundByDuty56] || HuntEvent != 0;

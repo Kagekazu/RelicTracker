@@ -14,7 +14,6 @@ public sealed unsafe class GameGearWorld(Func<string, bool> isRepairQuestion) : 
     private const uint DismountGeneralAction = 23;
     private const int GearSlots = 13;
 
-    // Each opens the repair window when talked to; by Grand Company, Ul'dah's for players without one.
     private static (uint Npc, uint Territory) Mender => PlayerState.Instance()->GrandCompany switch
     {
         1 => (1003251, 128), // Leofrun, Limsa Lominsa Upper Decks

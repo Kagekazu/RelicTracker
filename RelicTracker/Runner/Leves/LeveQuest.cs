@@ -14,8 +14,6 @@ public interface ILeveSteps
 
 public enum LeveQuestFailure { None, NotOffered, NoAllowance, Step }
 
-// Gets one leve into the journal and, when Reliquary can do its kind, done and handed in. A levemete only offers
-// some of its leves at a time; doing and handing in another one of them changes the offer.
 public sealed class LeveQuest(ILeveSteps steps, uint target, int rotations) : IRun
 {
     private IRun? current;

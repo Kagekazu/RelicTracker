@@ -24,8 +24,7 @@ public sealed partial class PluginUI
     private long lastInventoryCountsInvalidateTick;
     private long lastStepDoneScan;
 
-    // Fires constantly in Eureka and other loot-heavy zones. Don't wipe relic ownership here: that rebuild walks
-    // every relic via MogVault and hitched frames. Ownership still rolls on the 10s stamp.
+    // Fires constantly in loot-heavy zones; rebuilding relic ownership here hitched frames.
     public void OnInventoryChanged(IReadOnlyCollection<InventoryEventArgs> _) =>
         inventoryCountsDirty = true;
 
@@ -143,7 +142,6 @@ public sealed partial class PluginUI
                 ? ffxivCollect.Snapshot
                 : FfxivCollectSnapshot.Empty;
             CharacterProgress progress = config.CurrentCharacterProgress();
-            // Without MogVault this only sees what is on the character.
             Func<uint, uint> ownedLookup = CreateOwnedLookup();
             HashSet<string> inventoryDone = RelicStatusService.BuildStepDoneKeys(catalog, ownedLookup);
             HashSet<string> inventoryArmorDone = RelicStatusService.BuildArmorPieceDoneKeys(catalog, ownedLookup);
@@ -292,8 +290,7 @@ public sealed partial class PluginUI
         return (uint)Math.Max(0, nq) + (uint)Math.Max(0, hq) + CollectableCount(itemId, 1);
     }
 
-    // Without a minimum collectability the game's count skips collectables; they are counted under item + 500000
-    // (GetItemCountInContainer 0x140877040, CollectablesShop held count 0x140F435E0).
+    // Without a minimum collectability the game's count skips collectables; they are counted under item + 500000.
     private static unsafe uint CollectableCount(uint itemId, int minCollectability)
     {
         var inventory = InventoryManager.Instance();

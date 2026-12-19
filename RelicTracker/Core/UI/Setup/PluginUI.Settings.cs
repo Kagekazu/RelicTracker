@@ -225,7 +225,6 @@ public sealed partial class PluginUI
         return true;
     }
 
-    // Version 1 let players tick steps by hand. Those marks still count, and this is the only way to remove them.
     private void DrawClearManualMarks()
     {
         CharacterProgress progress = config.CurrentCharacterProgress();

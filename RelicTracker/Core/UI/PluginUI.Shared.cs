@@ -22,7 +22,6 @@ public sealed partial class PluginUI
     private static string Sentence(string text) =>
         text.Length == 0 ? text : string.Concat(char.ToUpperInvariant(text[0]).ToString(), text[1..]);
 
-    // Drops a short leading label such as "Per weapon: " (or its translation, incl. a full-width colon).
     private static string WithoutLabel(string line) =>
         line.IndexOfAny([':', '：']) is var colon and > 0 and < 25 ? line[(colon + 1)..].TrimStart() : line;
 
@@ -82,7 +81,6 @@ public sealed partial class PluginUI
         ImGui.Dummy(new Vector2(0, 6));
     }
 
-    // Puts the next button beside the last item, or on a new line when its translated label doesn't fit.
     private static void NextButton(string label) =>
         WrapSameLine(true, ImGui.CalcTextSize(label).X + (ImGui.GetStyle().FramePadding.X * 2f), ImGui.GetCursorScreenPos().X + Widgets.Available);
 
@@ -287,7 +285,6 @@ public sealed partial class PluginUI
         data.MaterialIdsByName.TryGetValue(row.Material, out var ids) && ids.Count > 0 ? ids[0] : 0;
     private static readonly Vector4 TipColor = new(0.55f, 0.8f, 0.95f, 1f);
 
-    // Note markup, per line: "1. " and "- " lists, "Tip:" lines, a short line ending in ':' as a heading, blank = spacing.
     private void DrawNote(string note)
     {
         const float listIndent = 8f;

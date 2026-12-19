@@ -4,7 +4,6 @@ using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.IPC;
 
-// Ice's Cosmic Exploration: a relic run takes one class to one tool stage, Researchingway turn-in included.
 internal static class IceIpc
 {
     private const string InternalName = "ICE";
@@ -20,7 +19,6 @@ internal static class IceIpc
 
     public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
-    // An ICE without the relic-run calls (older, or a newer breaking one) counts as missing.
     public static bool IsReady => Version() == ApiVersion;
 
     public static bool TryStartRelicRun(uint job, int targetStage, uint battleJob, out string? error)
@@ -30,7 +28,6 @@ internal static class IceIpc
         return _ours;
     }
 
-    // "Idle", "Running", "Done" or "Stopped: reason".
     public static string? Status() => IsReady ? RelicRunStatus() : null;
 
     public static bool IsRunningOurs()
@@ -43,7 +40,6 @@ internal static class IceIpc
         return _ours;
     }
 
-    // ICE's StopRelicRun only ends a relic run, never the player's own ICE run.
     public static void StopOurs()
     {
         if (_ours)

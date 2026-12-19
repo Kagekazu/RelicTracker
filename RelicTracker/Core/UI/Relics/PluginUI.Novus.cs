@@ -7,7 +7,6 @@ using RelicTracker.Runner.Scrolls;
 
 namespace RelicTracker;
 
-// Novus: Hubairtin makes the Sphere Scroll from ink, and materia is infused into it through the scroll's own window.
 public sealed partial class PluginUI
 {
     private const uint Hubairtin = 1009151;
@@ -27,7 +26,6 @@ public sealed partial class PluginUI
     private int[]? ScrollTargets(SphereScroll scroll) => ScrollPlan.Targets(
         scroll.Stats, InfusedInto(scroll), scroll.Limit, stat => config.NovusStats.Count == 0 || config.NovusStats.Contains(stat), HeldCount);
 
-    // Whether the turn-in can follow: every scroll is in the bags and the materia to fill it should be enough.
     private bool PlanScrolls(RelicLine line, int slot, List<StepAction> turnIn, List<string> manual)
     {
         List<SphereScroll> scrolls = [.. NovusOf(line, slot).Select(novus => SphereScrolls.Of(Svc.Data.Excel, novus)).OfType<SphereScroll>()];
@@ -147,7 +145,6 @@ public sealed partial class PluginUI
 
     private static string StatName(uint stat) => GameText.Sheet<BaseParam>().GetRowOrDefault(stat)?.Name.ExtractText() ?? string.Empty;
 
-    // The stats are the same for every scroll.
     private static IEnumerable<uint> NovusStatChoices() =>
         Svc.Data.GetExcelSheet<Relic3Materia>().Where(row => row.RowId != 0).Select(row => Svc.Data.GetExcelSheet<Materia>().GetRow(row.Unknown0).BaseParam.RowId);
 }

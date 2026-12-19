@@ -12,7 +12,6 @@ public sealed partial class PluginUI
 {
     private enum MaterialGroup { Buy, Craft, Gather, Duties }
 
-    // The relic Materials shows: the one picked here, else the one open on Collection, else the first.
     private (string Expansion, string Name) MaterialsSelection()
     {
         bool Exists(string expansion, string name) =>
@@ -153,7 +152,6 @@ public sealed partial class PluginUI
             .Where(reward => Matches(reward.DisplayMaterial, query) || Matches(reward.Material, query)
                 || Matches(reward.CatalogStep, query)).ToArray();
 
-        // Quest objectives still matter after all the items for an unlock are in the player's bags.
         var pendingUnlocks = Enumerable.Range(0, status.TierCount)
             .Where(tier => status.ReachedPerStep[tier] == 0)
             .Select(line.StepName)
@@ -410,7 +408,6 @@ public sealed partial class PluginUI
             : GatherAction(itemId, amount, what, done);
     }
 
-    // Done once every row's item reaches the count it was short of when the run was planned.
     private Func<bool> HaveAll(IEnumerable<ShoppingMaterialRow> rows)
     {
         (uint ItemId, uint Target)[] targets = [.. rows.Select(row => (PrimaryItemId(row), row.OwnedInventory + row.Short)).Where(target => target.Item1 != 0)];

@@ -104,7 +104,6 @@ public sealed partial class PluginUI
         () => Environment.TickCount64,
         () => config.RepairPercent);
 
-    // Rounds are planned long before their later steps run, so the gear is checked when the step comes up.
     private void AddRepair(List<StepAction> actions) => actions.Add(new(
         RelicsStrings.RunnerRepair,
         () => null,
@@ -162,7 +161,6 @@ public sealed partial class PluginUI
 
     private static StepAction EquipOffHandAction(uint shield) => EquipAction(shield, InventoryType.ArmoryOffHand, OffHand);
 
-    // A Paladin's relic counts with its shield.
     private static void AddWear(uint weapon, string job, List<StepAction> actions)
     {
         actions.Add(EquipRelicAction(weapon));
@@ -199,7 +197,6 @@ public sealed partial class PluginUI
         }
     }
 
-    // A relic's sword and shield share their item level.
     private static bool IsShieldOf(uint sword, uint shield)
     {
         var items = Svc.Data.GetExcelSheet<Item>();

@@ -5,7 +5,6 @@ namespace RelicTracker.Tests;
 
 public class ComponentChainTests
 {
-    // Bags, crafting and trading reduced to counts; `reward` is what each component trades for, every `failEvery`th craft is wasted.
     private static (uint Bought, int Rounds, uint Final) Run(uint reward, uint failEvery = uint.MaxValue)
     {
         uint[] materials = new uint[4];

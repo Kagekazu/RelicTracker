@@ -17,7 +17,6 @@ internal static class TextAdvanceIpc
 
     public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
-    // Fills and hands over the game's hand-in window; only while this plugin holds it.
     public static bool TryTakeHandIn(bool skipTalk = false)
     {
         if (IsPaused())
@@ -39,7 +38,6 @@ internal static class TextAdvanceIpc
         return _holding;
     }
 
-    // Knightshopper and Lifestream pause TextAdvance while they work.
     public static bool IsPaused() => Paused();
 
     // A failed release keeps the hold and tries again; a TextAdvance that is gone holds nothing.

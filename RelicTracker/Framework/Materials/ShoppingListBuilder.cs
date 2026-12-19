@@ -35,7 +35,6 @@ public sealed record ShoppingMaterialRow
 
     public bool Craftable { get; init; }
 
-    // Step can be a farming zone, so this holds the relic steps.
     public IReadOnlyList<string> ForSteps { get; init; } = [];
 
     public string ObtainLabel => MaterialObtain.Label(Obtain, ObtainVia);
@@ -78,8 +77,6 @@ public static class ShoppingListBuilder
         QuestRewardIndex questRewards = BuildQuestRewardIndex(sheet);
         ownedLookup = HqAware(sheet, ownedLookup);
 
-        // Lucis Tools: only the first job per category farms materials; the rest buy their tool
-        // from a Calamity Salvager once that first Lucis tool exists.
         var skippedSlots = LucisToolShortcut.SkippedSlots(line, ownership, lucisFirstJobs);
 
         Dictionary<(string Source, string Material), (uint Need, int Order, int JobsNeeding, string CatalogStep)> accumulated = [];
@@ -90,12 +87,8 @@ public static class ShoppingListBuilder
         Dictionary<(string Source, string Material), List<string>> stepsByKey = [];
         Dictionary<(string Source, string Material), uint> usedByKey = [];
 
-        // Steps that carry their own Fisher-only section (e.g. Skybuilders', Lodestar). In those
-        // the blanket/crafter rows are crafter-side only; in a step with no Fisher section (e.g.
-        // Dragonsung, Cosmic) the shared rows apply to every job, the Fisher included.
         var fisherSteps = isTools ? StepsWithFisherSection(sheet) : null;
 
-        // Tool steps are a recipe tree (turn-in <- precraft <- raw, linked by craftOf).
         Dictionary<string, ExpansionMaterialRow> productRows = new(StringComparer.OrdinalIgnoreCase);
         if (isTools)
         {
@@ -108,7 +101,6 @@ public static class ShoppingListBuilder
             }
         }
 
-        // How many of a product are already covered by owning it, or by owning what it is crafted into.
         uint CraftedCover(string step, string product, int jobs, int depth)
         {
             if (depth > 4 || !productRows.TryGetValue($"{step}|{product}", out var productRow) || productRow.PerUnit == 0)
@@ -147,8 +139,7 @@ public static class ShoppingListBuilder
                 purchaseByMaterial.TryAdd(material, purchase);
             }
 
-            // Skip only exact repeats; the same material for another class (Darksteel Ore for both
-            // BSM and ARM) or under another precraft is a separate need and sums below.
+            // The same material for another class or under another precraft is a separate need, so only exact repeats are skipped.
             if (isTools && !seenStepMaterial.Add($"{step}|{material}|{row.CraftOf}|{string.Join(",", row.Jobs)}"))
             {
                 continue;
@@ -171,7 +162,6 @@ public static class ShoppingListBuilder
             var jobsNeeding = slotsNeeding.Count;
             var source = sources.TryGetValue(material, out var mappedSource) ? mappedSource : step;
 
-            // One-time unlocks are needed once, and only until any job has reached the step.
             var need = row.OneTime
                 ? (jobsNeeding > 0 && status.ReachedPerStep[tier] == 0 && isQuestDone?.Invoke(row.UnlockQuest) != true ? perUnit : 0)
                 : perUnit * (uint)jobsNeeding;
@@ -319,7 +309,6 @@ public static class ShoppingListBuilder
         return total;
     }
 
-    // Weapon-line rows apply to every job unless they flag only some (the Zodiac base weapons).
     public static bool IsJobSpecific(IReadOnlyList<bool?> jobs) => jobs.Any(flag => flag != true);
 
     public static bool IsQuestRewardRow(ExpansionMaterialRow row) =>
@@ -337,7 +326,6 @@ public static class ShoppingListBuilder
         public Dictionary<string, List<string>> ProductsByStep { get; } =
             new(StringComparer.OrdinalIgnoreCase);
 
-        // On tool lines the job flags pick the job slot.
         public Dictionary<string, IReadOnlyList<bool?>> ProductJobs { get; } =
             new(StringComparer.OrdinalIgnoreCase);
     }
@@ -552,14 +540,9 @@ public static class ShoppingListBuilder
 
         if (slotIndex == FisherSlot)
         {
-            // Rows that flag the Fisher always apply (its own parts, or shared rows such as the
-            // Lucis demimateria). Unflagged blanket rows only apply when the step has no Fisher
-            // section; with one, they are crafter-side.
             return fisherFlagged || (!stepHasFisherSection && !crafterFlagged);
         }
 
-        // Crafters / miner / botanist never pick up the Fisher-only parts. Honour explicit
-        // crafter/gatherer columns; a blanket row (none set) covers them all.
         if (fisherOnly)
         {
             return false;

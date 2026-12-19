@@ -42,14 +42,12 @@ internal static class WahToolsIpc
         return started;
     }
 
-    // "Idle", "fishing|finishing <progress>", then "done|partial|failed|stopped <progress>".
     public static bool IsBusy() =>
         Busy() || (CatchStatus() is { } status
             && (status.StartsWith("fishing", StringComparison.OrdinalIgnoreCase) || status.StartsWith("finishing", StringComparison.OrdinalIgnoreCase)));
 
     public static bool IsCatching() => _catching && IsBusy();
 
-    // WahTools' IPC takes no options, so a hunt follows the player's own Hunter settings.
     public static HunterSettings? Hunter()
     {
         try

@@ -2,7 +2,6 @@ namespace RelicTracker.Runner;
 
 public enum ChainStep { Done, HandIn, Craft, Buy }
 
-// Resplendent: material A to C are each crafted into a collectable component, which trades for one or two of the next material.
 public static class ComponentChain
 {
     public readonly record struct Tier(uint Material, uint Components, uint PerCraft);
@@ -27,14 +26,11 @@ public static class ComponentChain
             }
         }
 
-        // Later components take as many materials as the best reward gives, so one bought material can make one best reward.
         return (ChainStep.Buy, 0, (need - final + bestReward - 1) / bestReward);
     }
 
-    // A small top-up batch can come out empty by bad luck; a full one means gear or settings are the problem.
     public static bool BatchFailed(uint crafts, uint tradable) => tradable == 0 && crafts >= 5;
 
-    // How many of each component are still to be made when every trade gives the best reward.
     public static uint[] CraftsLeft(IReadOnlyList<Tier> tiers, uint final, uint need, uint bestReward)
     {
         var crafts = new uint[tiers.Count];
@@ -50,6 +46,5 @@ public static class ComponentChain
         return crafts;
     }
 
-    // What the first material costs when every trade gives the lowest reward: buying more than this means crafts are failing.
     public static uint MostNeeded(IReadOnlyList<Tier> tiers, uint need) => tiers.Aggregate(need, (total, tier) => total * tier.PerCraft);
 }

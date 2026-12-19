@@ -9,7 +9,6 @@ public sealed record StepAction(
     Action? Finished = null,
     Func<string?>? WhyUnfinished = null,
     Func<string?>? Status = null,
-    // Its IsBusy is our own loop, true from the start, so there is no plugin to wait for.
     bool DrivesItself = false);
 
 public sealed class StepRunner(Func<long> clockMs)

@@ -4,7 +4,6 @@ using Xunit;
 
 namespace RelicTracker.Tests;
 
-// The plugin reads these through these records; a shape change would leave buttons silently missing in game.
 public class BundledDataTests
 {
     private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true };

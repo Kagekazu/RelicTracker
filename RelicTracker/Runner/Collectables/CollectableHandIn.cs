@@ -3,7 +3,6 @@ namespace RelicTracker.Runner.Collectables;
 public interface ICollectablesWorld
 {
     bool ShopOpen { get; }
-    // The window's item rows: collectable item id and the agent index callback 12 takes.
     IReadOnlyList<(uint Item, uint AgentIndex)> Rows { get; }
     void SelectTab(int tab);
     void SelectRow(uint agentIndex);
@@ -17,8 +16,6 @@ public enum HandInFailure { None, Open, NoRow, Stuck, Question }
 
 public sealed record HandInSource(uint Collectable, Func<uint> Valid);
 
-// Trade collectables for components at a CollectablesShop until `done`, one source collectable after another.
-// Talking to the NPC (the TalkTrade from `open`) ends once the window is open.
 public sealed class CollectableHandIn(ICollectablesWorld world, Func<long> clockMs, Func<TalkTrade> open, int tab, IReadOnlyList<HandInSource> sources, Func<bool> done)
     : PhasedRun<CollectableHandIn.Phase, HandInFailure>(clockMs, RetryMs, Phase.Done)
 {
@@ -134,7 +131,6 @@ public sealed class CollectableHandIn(ICollectablesWorld world, Func<long> clock
         var row = world.Rows.FirstOrDefault(entry => entry.Item == collectable);
         if (row.Item == 0)
         {
-            // The list fills a moment after a tab change.
             if (now - PhaseStarted > RowWaitMs)
             {
                 Fail(HandInFailure.NoRow, null);

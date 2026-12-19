@@ -20,7 +20,6 @@ public sealed partial class PluginUI
         inspectedTier = null;
     }
 
-    // Job chips, the optional job x stage table, then the picked job's stages; returns the stage to show.
     private int DrawJobPicker(RelicLine line, IReadOnlyList<string> jobs, int slot, int selected, RelicOwnership ownership)
     {
         var tiers = VisibleTierCount(line);

@@ -33,7 +33,6 @@ internal static class GatherChillIpc
 
     public static bool IsBusy() => IsReady && Busy();
 
-    // Cached until Gather & Chill goes away; routes rarely change.
     public static bool CanGather(uint itemId)
     {
         if (!IsReady)

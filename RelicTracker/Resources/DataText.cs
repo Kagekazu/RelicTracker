@@ -3,7 +3,6 @@ using System.Text.Json.Nodes;
 
 namespace RelicTracker.Resources;
 
-// Translated note files sit next to the English ones as <file>.<culture>.json with the same keys.
 internal static class DataText
 {
     private static readonly Dictionary<string, JsonNode?> Files = new(StringComparer.Ordinal);

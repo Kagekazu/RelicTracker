@@ -12,7 +12,6 @@ public sealed partial class PluginUI
 
     private enum HelperGroup { Counting, BuyingCrafting, GatheringFishing, QuestsTravel, CombatDuties }
 
-    // Lines = the relics Reliquary uses the helper for; null = every relic.
     private sealed record Helper(
         string Name, HelperGroup Group, string UsedFor, string? Setup, bool Installed, bool Enabled, bool Ready, string? BusyLabel, string[]? Lines)
     {

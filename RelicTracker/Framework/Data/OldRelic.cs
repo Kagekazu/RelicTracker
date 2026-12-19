@@ -5,7 +5,6 @@ namespace RelicTracker.Framework;
 
 public static class OldRelic
 {
-    // The equipment a shop or quest takes together with `old`: itself and a Paladin's shield. Empty when the sheets don't say.
     public static uint[] Taken(ExcelModule excel, uint old, uint shop, uint quest)
     {
         IEnumerable<uint[]> costs = [];

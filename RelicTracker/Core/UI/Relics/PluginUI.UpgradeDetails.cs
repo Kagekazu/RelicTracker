@@ -320,7 +320,6 @@ public sealed partial class PluginUI
 
     private static System.Numerics.Vector4 MarkColor(char mark) => mark switch { Done => GoodColor, Started => Theme.Colors.Text, _ => MutedColor };
 
-    // Started = some kills counted, or the leve already in the journal.
     private static List<(string Header, List<(char Mark, string Text)> Items)> BookObjectives(ZodiacBook book, ZodiacProgress.Book progress)
     {
         static char Mark(bool done, bool started) => done ? Done : started ? Started : NotStarted;
@@ -554,7 +553,6 @@ public sealed partial class PluginUI
         return groups;
     }
 
-    // One row per job, one column per stage; clicking a cell opens that job's stage.
     private int DrawJobStageTable(RelicLine line, IReadOnlyList<string> jobs, int slot, int selected, RelicOwnership ownership)
     {
         var tiers = VisibleTierCount(line);
@@ -622,7 +620,6 @@ public sealed partial class PluginUI
         return selected;
     }
 
-    // One row per job or role (plus "all"), one column per tier; clicking a cell opens that group's tier.
     private int DrawArmorGroupTierTable(ArmorSet set, string[] groups, int selected, RelicOwnership ownership)
     {
         var rowHeight = ImGui.GetFrameHeight();

@@ -21,7 +21,6 @@ public sealed partial class PluginUI
     private (ArmorLine Line, ulong Character)? armorSelection;
     private int armorSetIndex;
 
-    // Set by a right-click on an armour piece: open its set, tier and role instead of the defaults.
     private (string Set, int Tier, int Piece)? pendingArmorFocus;
     private int? inspectedArmorTier;
 

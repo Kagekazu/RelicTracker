@@ -50,7 +50,6 @@ public sealed class RelicOwnership
         || manualArmor.Contains(ProgressKeys.ArmorPiece(collectType, pieceIndex))
         || (ownedOrders.TryGetValue(collectType, out var orders) && orders.Contains(pieceIndex + 1));
 
-    // A later tier on FFXIV Collect means every earlier tier of that job was done too.
     public bool IsCollectStepDone(RelicLine line, int slotIndex, int tier)
     {
         if (line.Jobs <= 0 || slotIndex < 0 || tier < 0 || !ownedOrders.TryGetValue(line.CollectType, out var orders))
@@ -99,7 +98,6 @@ public sealed class RelicOwnership
 
 public static class RelicStatusService
 {
-    // The current job while it still has stages to do, else the unfinished job furthest along, else the current or first job.
     public static int DefaultJobSlot(int currentSlot, IReadOnlyList<int> nextTierPerSlot, int tierCount)
     {
         if (currentSlot >= 0 && currentSlot < nextTierPerSlot.Count && nextTierPerSlot[currentSlot] < tierCount)

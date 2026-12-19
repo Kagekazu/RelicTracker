@@ -38,7 +38,6 @@ public enum TradeFailure
     HandInTimedOut,
 }
 
-// One exchange at an NPC's shop: walk there, talk, pick the shop, pick the row, check the dialog, hand in.
 public sealed class TradeExchange(
     ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received, Func<int>? amount = null, Func<string, bool>? isHarmless = null)
     : PhasedRun<TradeExchange.Phase, TradeFailure>(clockMs, RetryMs, Phase.Done)
@@ -97,7 +96,6 @@ public sealed class TradeExchange(
 
                 break;
             case Phase.Talk:
-                // The game skips the menu when the NPC has only one thing to offer.
                 if (world.ShopOpen)
                 {
                     Next(Phase.Shop);

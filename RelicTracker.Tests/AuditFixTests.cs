@@ -20,7 +20,6 @@ public class AuditFixTests
             Step = "Relic", Material = "Atma", MaterialIds = atmaIds, PerUnit = 12, Jobs = [true, true], Obtain = "content",
         });
 
-        // 24 of one Atma covers only that Atma's share (2 jobs need 1 each), not the whole 24.
         var row = Assert.Single(Build(sheet, line, id => id == 100 ? 24u : 0u));
         Assert.Equal(24u, row.Need);
         Assert.Equal(2u, row.OwnedInventory);
@@ -178,7 +177,6 @@ public class AuditFixTests
     public void ALaterTierOnFfxivCollectCompletesEarlierTiers()
     {
         var line = new RelicLine { CollectType = "Test Weapons", Jobs = 2, TierCount = 3, JobList = ["PLD", "WAR"] };
-        // Order = tier * jobs + slot + 1, so WAR (slot 1) at tier 2 is order 6.
         var ownership = new RelicOwnership(new FfxivCollectSnapshot { Owned = [new() { Order = 6, Type = new() { Name = "Test Weapons" } }] });
 
         Assert.True(ownership.IsCollectStepDone(line, 1, 0));
@@ -223,8 +221,7 @@ public class AuditFixTests
     private static ExpansionMaterialRow ToolRow(string material, uint per, string? craftOf = null, string? role = null)
     {
         var jobs = new List<bool?>(new bool?[11]) { [1] = true };
-        // Item ID 0 keeps the display-name lookup off the game's item sheet. All three rows share it,
-        // so the owned count is the product's; only the needs are asserted.
+        // Item ID 0 keeps the display-name lookup off the game's item sheet.
         return new() { Step = "Skysteel +1", Material = material, PerUnit = per, Jobs = jobs, CraftOf = craftOf, Role = role, MaterialIds = [0], Obtain = "gather" };
     }
 

@@ -14,7 +14,6 @@ public sealed record StepMaterial(ExpansionMaterialRow Row, string Name, Materia
     public bool IsScrip => Depth == 1 && StepMaterials.HasRole(Row, "scrip");
 }
 
-// What one job still needs for a step: each turn-in craft, what it is made from, then everything else.
 public static class StepMaterials
 {
     public static List<StepMaterial> Build(
@@ -53,12 +52,10 @@ public static class StepMaterials
 
         return result;
 
-        // Tool rows flag the job slots; weapon rows apply to every job unless they're job-specific.
         bool AppliesTo(ExpansionMaterialRow row) => isTools
             ? ShoppingListBuilder.ToolMaterialAppliesToSlot(row.Jobs, slot, hasFisherSection)
             : !ShoppingListBuilder.IsJobSpecific(row.Jobs) || (slot < row.Jobs.Count && row.Jobs[slot] == true);
 
-        // Ingredients only for what is still to be made; those bought or gathered whole come before the ones crafted first.
         void AddParts(string product, uint made, uint left, int depth)
         {
             if (left == 0)
@@ -80,7 +77,6 @@ public static class StepMaterials
             uint Share(ExpansionMaterialRow row) => (uint)((((ulong)row.PerUnit * left) + made - 1) / made);
         }
 
-        // Two crafts can use the same material; it is one row, because both draw on the same bags.
         uint Add(ExpansionMaterialRow row, string name, uint need, int depth)
         {
             var index = depth == 0 ? -1 : result.FindIndex(entry => entry.Depth > 0 && string.Equals(entry.Name, name, StringComparison.OrdinalIgnoreCase));

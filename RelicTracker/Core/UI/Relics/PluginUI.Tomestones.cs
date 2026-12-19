@@ -23,7 +23,6 @@ public sealed partial class PluginUI
 
     private string TomestoneName(uint tomestone) => ItemDisplayNames.Resolve(TomestoneItem(tomestone));
 
-    // The best-geared job that can enter a paying duty, with the chosen duty or else the best-paying one it can enter.
     private TomestonePick? PickTomestoneRun(uint tomestone)
     {
         if (!config.FarmTomestones || !AutoDutyIpc.IsReady || catalog.Tomestones?.Duties.GetValueOrDefault(tomestone) is not { } duties)
@@ -170,7 +169,6 @@ public sealed partial class PluginUI
 
     private TomestonePrice? TomestonePriceOf(uint itemId) => catalog.Tomestones?.Prices.GetValueOrDefault(itemId);
 
-    // This tab covers every job, so it only spends what is held; null leaves the list as it is when there is nothing to cut it to.
     private List<KnightshopperPurchase>? AffordableTomestones(IReadOnlyList<KnightshopperPurchase> items)
     {
         List<KnightshopperPurchase> result = [];

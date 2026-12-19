@@ -1,6 +1,5 @@
 namespace RelicTracker.Runner;
 
-// Sheet text with macros (item names, numbers) against what the game shows once it fills them in.
 public static class ScriptMatch
 {
     public static bool Matches(IReadOnlyList<(string Text, bool IsText)> pieces, string shown)

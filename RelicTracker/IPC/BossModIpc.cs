@@ -89,7 +89,6 @@ internal static class BossModIpc
             }
         }
 
-        // Boss Mod saves every preset it is given.
         Delete(_preset);
         _created = false;
     }

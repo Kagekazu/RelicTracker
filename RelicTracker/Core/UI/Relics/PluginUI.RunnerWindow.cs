@@ -43,7 +43,6 @@ public sealed partial class PluginUI
         }
     }
 
-    // Closing the window while a run is going only hides it; the tab bar's marker brings it back.
     public void OnRunnerWindowClosed()
     {
         if (!stepRunner.IsRunning && chainLine is null)
@@ -182,7 +181,6 @@ public sealed partial class PluginUI
                 : null;
     }
 
-    // After a run stops, the same relic can be started again from here instead of from the main window.
     private void DrawRunnerRestart()
     {
         if (RunnerRelic() is not var (line, slot) || slot >= line.JobList.Count)

@@ -35,7 +35,6 @@ public static class ArmorShopResolver
                 var materials = prices(tier.PieceIds[slot]);
                 if (tier.CollectType == "Augmented Law's Order")
                 {
-                    // Show the plating players farm, not the token it is traded for.
                     materials = materials.SelectMany(token => prices(token.Id));
                 }
 

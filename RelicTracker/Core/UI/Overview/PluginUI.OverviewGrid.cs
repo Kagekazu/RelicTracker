@@ -41,7 +41,6 @@ public sealed partial class PluginUI
         }
     }
 
-    // Every stage of every weapon (or tool) line against every job; bright icons are done.
     private void DrawOverviewGrid(bool tools)
     {
         var ownership = GetOwnership();

@@ -51,8 +51,7 @@ internal static class ArtisanIpc
 
     public static bool SupportsRelicToolLists => IpcGate.HasFunction("Artisan.GetRelicToolListId");
 
-    // Artisan's weapon lists are per job only on the Zodiac Relic step. Elsewhere a job slot can collide with a tool
-    // list (slot 8 is SCH's Relic list, and "Augmented" is also a Splendorous tool step).
+    // Elsewhere a job slot can collide with one of Artisan's tool lists (slot 8 is SCH's Relic list).
     public static bool IsPerJobStep(string stepName) => string.Equals(stepName, "Relic", StringComparison.OrdinalIgnoreCase);
 
     public static bool TryGetRelicToolListId(string stepName, int craftSlot, out int listId)

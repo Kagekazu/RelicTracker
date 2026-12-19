@@ -7,7 +7,6 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    // Inventory is counted once per material, not summed per row.
     private static List<ShoppingMaterialRow> MergeByMaterial(IReadOnlyList<ShoppingMaterialRow> rows)
     {
         List<ShoppingMaterialRow> merged = [];
@@ -94,8 +93,6 @@ public sealed partial class PluginUI
         {
             foreach (var reward in ShoppingListBuilder.GetQuestRewards(line.StepName(tier), questRewards, ownedLookup))
             {
-                // On tool lines a reward belongs to specific jobs (a Talan seal per gatherer); keep it
-                // only while one of those jobs still needs the step and isn't buying its Lucis tool.
                 if (isTools
                     && questRewards.ProductJobs.TryGetValue(reward.Material, out var jobs)
                     && !Enumerable.Range(0, line.Jobs).Any(slot =>

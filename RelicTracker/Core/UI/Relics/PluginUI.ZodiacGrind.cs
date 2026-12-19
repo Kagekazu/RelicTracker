@@ -5,7 +5,6 @@ using RelicTracker.Runner;
 
 namespace RelicTracker;
 
-// Nexus light and Zeta Mahatma: run the chosen duty with the weapon equipped, one run per round, while the value rises.
 public sealed partial class PluginUI
 {
     private const uint PoeticsPerMahatma = 50;
@@ -27,7 +26,6 @@ public sealed partial class PluginUI
         ? grind.Duties.FirstOrDefault(entry => entry.Content == config.ZodiacGrindContent) ?? grind.Duties[0]
         : null;
 
-    // `ready` plans or lists anything that has to happen before a run counts (buying the next Mahatma) and says whether to run.
     private (List<StepAction> Actions, List<string> Manual) PlanGrindRound(
         uint weapon, string job, Func<List<StepAction>, List<string>, bool> ready, uint offHand, GrindDuty? duty)
     {
@@ -59,7 +57,6 @@ public sealed partial class PluginUI
         return (actions, manual);
     }
 
-    // A run only awakens a Mahatma that isn't full yet; a full one (or none) means buying the next from Remon first.
     private Func<List<StepAction>, List<string>, bool> MahatmaReady(uint zodiac, string job) => (actions, manual) =>
     {
         if (!ZodiacProgress.NeedsMahatma(ZodiacProgress.MahatmaValue(zodiac)))
@@ -135,6 +132,5 @@ public sealed partial class PluginUI
 
     private static int LightProgress(uint novus) => ZodiacProgress.Light(novus) ?? 0;
 
-    // Rises with the first purchase (the relic flag), every resonance point and every later Mahatma (value jumps to the next 500).
     private static int MahatmaProgress(uint zodiac) => ZodiacProgress.MahatmaValue(zodiac) is { } value ? value + 1 : 0;
 }

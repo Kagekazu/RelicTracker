@@ -12,7 +12,6 @@ internal static partial class GameText
     private static Dictionary<string, uint>? _jobRows;
     private static Dictionary<string, uint>? _dutyRows;
 
-    // Global clients ship en/ja/de/fr sheets; other languages use the client's own.
     private static ClientLanguage? SheetLanguage => Localization.Current.TwoLetterISOLanguageName switch
     {
         "en" => ClientLanguage.English,

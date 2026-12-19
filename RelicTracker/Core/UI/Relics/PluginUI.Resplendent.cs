@@ -10,7 +10,6 @@ public sealed partial class PluginUI
 {
     private static readonly string[] ResplendentLists = ["Resplendent A", "Resplendent B", "Resplendent C"];
 
-    // Gatherers and the fisher earn their tool with an achievement.
     private ResplendentSlot? ResplendentFor(RelicLine line, int slot) =>
         line.CollectType == ResplendentLine && catalog.Resplendent is { } chain && slot >= 0 && slot < chain.Slots.Count ? chain.Slots[slot] : null;
 
@@ -76,7 +75,6 @@ public sealed partial class PluginUI
             {
                 rounds = 0;
                 bought = 0;
-                // Every action checks its own gain, so a round that finishes is progress.
                 return new ProgressLoop(() => Environment.TickCount64, () => Finals() >= entry.Need, () => rounds, PlanRound);
             },
             () => Finals() >= entry.Need,

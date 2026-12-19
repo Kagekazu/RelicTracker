@@ -3,8 +3,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.UI;
 
 namespace RelicTracker.Framework;
 
-// Storage from IDA: books in UIState.RelicNote and the Atma weapon's materia slots (0x140C346D0),
-// light and Mahatma in a soulglazed weapon's spiritbond value (0x140B9C180, 0x140B9E5E0).
+// IDA: Atma weapon materia slots 0x140C346D0; light and Mahatma in a soulglazed weapon's spiritbond 0x140B9C180, 0x140B9E5E0.
 public static unsafe class ZodiacProgress
 {
     public const int FullLight = 2000;
@@ -61,18 +60,15 @@ public static unsafe class ZodiacProgress
         return new(note.RelicNoteId, note.RelicId, kills, needed, Bits(objectives, 0, 4), Bits(objectives, 4, 3), Bits(objectives, 7, 3), bySlot, objectives);
     }
 
-    // Every kill and objective of the held book is done (the game already counts it on the weapon).
     public static bool Finished(Book progress, ZodiacBook book) =>
         progress.Kills >= progress.KillsNeeded
         && Enumerable.Range(0, book.Dungeons.Count).All(progress.DungeonDone)
         && Enumerable.Range(0, book.Fates.Count).All(progress.FateDone)
         && Enumerable.Range(0, book.Leves.Count).All(progress.LeveDone);
 
-    // Relic sheet row of an Atma weapon; UIState.RelicNote.RelicId names the weapon a held book belongs to.
     public static uint RelicRow(uint atmaWeapon) =>
         GameSheets.English<Lumina.Excel.Sheets.Relic>().FirstOrDefault(relic => relic.ItemAtma.RowId == atmaWeapon).RowId;
 
-    // Books in each category (Fire, Fall, Wind, Earth) for this Atma, from its Relic row.
     public static int[]? Groups(uint atmaWeapon)
     {
         var row = GameSheets.English<Lumina.Excel.Sheets.Relic>().FirstOrDefault(relic => relic.ItemAtma.RowId == atmaWeapon);
@@ -93,7 +89,6 @@ public static unsafe class ZodiacProgress
 
     public static int BooksDone(uint atmaWeapon) => Enumerable.Range(0, 4).Sum(category => BooksInCategory(atmaWeapon, category));
 
-    // Books finished in one category (Fire, Fall, Wind, Earth): that materia slot's grade + 1 (0x140C346D0).
     public static int BooksInCategory(uint atmaWeapon, int category)
     {
         var item = Find(atmaWeapon);
@@ -111,7 +106,6 @@ public static unsafe class ZodiacProgress
         return Soulglazed(zodiacWeapon) is { } value ? DecodeMahatma(value) : null;
     }
 
-    // Raw Mahatma value on the Zodiac weapon; null until the first Mahatma sets the relic flag.
     public static int? MahatmaValue(uint zodiacWeapon) => Soulglazed(zodiacWeapon);
 
     // Remon's rule (MagiciteShop pc 106-191): the next Mahatma is sold when none is attached or the attached one is full.
@@ -159,7 +153,6 @@ public static unsafe class ZodiacProgress
         return null;
     }
 
-    // The Sphere Scrolls that make this Novus weapon (a Paladin's sword and shield each have one) and how far they are filled.
     public static (uint Item, bool Held, int Infused, int Limit) Scroll(IReadOnlyCollection<uint> novus)
     {
         (uint Item, bool Held, int Infused, int Limit) total = default;
@@ -176,7 +169,6 @@ public static unsafe class ZodiacProgress
         return total;
     }
 
-    // Infusions per Relic3Materia row (from row 1); null when the scroll isn't held.
     public static int[]? ScrollStats(uint scroll)
     {
         var item = Find(scroll);

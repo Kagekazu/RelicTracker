@@ -436,7 +436,6 @@ dt_once("Eclipticum", 1, "Monarch Whetstone", "Ascendant Twine", "Ancestral Allo
 # North Horn FATEs give 3 dispellers, CEs 10.
 dt_once("Eclipticum", 100, *[f"Phantom Dispeller {d}" for d in ["α", "β", "γ"]])
 
-# RelicDataService loads each expansion's rows wholesale.
 data={
  "DoHDoL":rows,
  "ARR":arr_rows,

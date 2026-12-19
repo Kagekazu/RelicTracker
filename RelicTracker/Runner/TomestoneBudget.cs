@@ -4,7 +4,6 @@ public static class TomestoneBudget
 {
     public const uint Cap = 2_000;
 
-    // Past the cap a run's tomestones are lost, so buying comes first once the next one wouldn't fit.
     public static bool ShouldFarm(uint held, uint owed, uint reward) => held < owed && held + reward <= Cap;
 
     public static uint RunsLeft(uint held, uint owed, uint reward) => held >= owed || reward == 0 ? 0 : (owed - held + reward - 1) / reward;

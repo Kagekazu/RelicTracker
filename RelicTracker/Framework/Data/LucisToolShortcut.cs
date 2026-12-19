@@ -1,7 +1,5 @@
 namespace RelicTracker.Framework;
 
-// Once one crafter and one gatherer tool reach Lucis, a Calamity Salvager sells every other Lucis tool in
-// that category for 1,000 gil, so per category only the first job needs the Supra/Lucis materials.
 public static class LucisToolShortcut
 {
     public const string CollectType = "Lucis Tools";

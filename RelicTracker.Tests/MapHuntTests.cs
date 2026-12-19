@@ -7,7 +7,6 @@ public class MapHuntTests
 {
     private long now;
 
-    // As in the game: the confirmed first opening uses the map up and starts the hunt's duty, which ends a while after the reward.
     private sealed class FakeWorld : IMapWorld
     {
         public int Deciphers, Digs, Opens, Yeses, Fights, FightStops, FightFrames;

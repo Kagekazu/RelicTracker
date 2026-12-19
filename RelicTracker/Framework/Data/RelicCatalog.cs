@@ -27,7 +27,6 @@ public sealed class RelicLine
     public string StepName(int tierIndex) =>
         tierIndex >= 0 && tierIndex < Steps.Count ? Steps[tierIndex] : Resources.Loc.Format(Resources.Relics.RelicsStrings.StepNumber, tierIndex + 1);
 
-    // Baldesion Arsenal upgrade: same as Eureka outside Eureka zones, and not a new relic for achievements.
     [JsonIgnore]
     public bool EndsWithOptionalPhyseos =>
         TierCount > 0
@@ -169,7 +168,6 @@ public sealed record GrindDuty(uint Content, uint Territory, int Level, int Cont
 
 public sealed record MahatmaShop(uint Npc, uint Territory, uint CustomTalk, string Script);
 
-// Nexus light / Zeta Mahatma: the duties that fill them, and Remon who sells Mahatma.
 public sealed record ZodiacGrind(List<GrindDuty> Duties, MahatmaShop Mahatma);
 
 public sealed record TomestonePrice(uint Tomestone, uint Cost);
@@ -190,15 +188,12 @@ public sealed record ExchangeComponent(uint Item, int Need, List<ComponentSource
 
 public sealed record GatheredItem(uint Item, int Need);
 
-// A component bought with plain items at an item-exchange shop (SpecialShop), e.g. 10 gathered items for 1.
 public sealed record ItemExchange(uint Item, int Need, uint Shop, uint CostItem, int CostCount, int ReceiveCount, uint Npc, uint Territory);
 
 public sealed record ExchangeSlot(List<ExchangeComponent> Components, List<ItemExchange> ItemExchanges, List<GatheredItem> Gathered);
 
-// One step's CollectablesShop (NPC and shop) and one slot per job.
 public sealed record ExchangeStep(uint Npc, uint Territory, uint Shop, List<ExchangeSlot> Slots);
 
-// Upgrade components traded for collectables at a CollectablesShop, per step.
 public sealed record CollectableExchange(Dictionary<string, ExchangeStep> Steps);
 
 public sealed record FateFarming(

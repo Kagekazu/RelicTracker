@@ -14,8 +14,6 @@ public interface IGearWorld
     void StopTrip();
 }
 
-// Repairs worn gear once it falls to the chosen percent: by the player's own hand first, then at a repair NPC.
-// A repair that can't be done only costs its time once in a while; the run goes on without it.
 public sealed class GearRepair(IGearWorld world, Func<long> clockMs, Func<int> percent)
 {
     private const float Repaired = 99f;
@@ -32,7 +30,6 @@ public sealed class GearRepair(IGearWorld world, Func<long> clockMs, Func<int> p
     public bool Needed => started is not null
                           || (percent() > 0 && clockMs() >= againAt && !world.InCombat && world.LowestCondition <= percent());
 
-    // True while a repair is needed or under way.
     public bool Update()
     {
         if (!Needed)

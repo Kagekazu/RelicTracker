@@ -47,7 +47,6 @@ public class StepPlanTests
         Assert.DoesNotContain(Build("DoHDoL", "Augmented", 0, name => name == product.Name ? product.Count.Need : 0), item => item.Row.CraftOf == product.Name);
     }
 
-    // With nothing owned, every stage of every job asks for exactly what its rows add up to.
     [Fact]
     public void EveryStageNeedsTheSumOfItsRows()
     {

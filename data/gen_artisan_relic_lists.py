@@ -48,8 +48,6 @@ for tier in "ABC":
     for cls, name in zip(C, CLASS_NAME):
         entries.append((f"Resplendent {tier}", cls, f"Resplendent {name}'s Component {tier}", RESPLENDENT_PER_TIER))
 
-# Artisan definitions use recipe IDs: (item, crafter class) -> recipe, from the game's Recipe sheet
-# (cached by obtain_lookup in extracted/_sheets).
 recipes_by_item = {}
 with open(Path(__file__).with_name("extracted") / "_sheets" / "Recipe.csv", encoding="utf-8-sig") as handle:
     reader = csv.reader(handle)
@@ -99,9 +97,6 @@ lines.extend(
     ]
 )
 
-# Weapon steps, read from the generated material data. Crafts every job needs become one list per
-# step across all crafter classes (Artisan's AllClassesSlot); crafts only one job needs (the
-# Zodiac base weapons) become one list per relic job.
 WEAPON_STEP_ENUM = {
     ("ARR", "Relic"): "Relic",
     ("ARR", "Zodiac"): "Zodiac",

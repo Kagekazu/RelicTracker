@@ -17,7 +17,6 @@ public sealed partial class PluginUI
         return question => (!namesWeapon || question.Contains(weaponName, StringComparison.OrdinalIgnoreCase)) && TextMatches(text, question);
     }
 
-    // A script menu entry in the client language; NotOptions are plain lines that would also match (the DoW/DoM variants).
     private static Func<string, bool> ScriptOption(ScriptMenu menu)
     {
         var option = ScriptLine(menu.Script, menu.Option);
@@ -59,7 +58,6 @@ public sealed partial class PluginUI
         }
     }
 
-    // Compares on-screen text with a sheet string whose macros (item names, numbers) are filled in by the game.
     private static bool TextMatches(Lumina.Text.ReadOnly.ReadOnlySeString template, string shown)
     {
         List<(string Text, bool IsText)> pieces = [];

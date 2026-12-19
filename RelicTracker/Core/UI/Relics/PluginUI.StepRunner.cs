@@ -38,7 +38,6 @@ public sealed partial class PluginUI
             ChainTick();
         }
 
-        // A long run can end in a crash, so progress isn't only saved when the window closes.
         if (Environment.TickCount64 - lastSave >= SaveIntervalMs)
         {
             lastSave = Environment.TickCount64;
@@ -52,7 +51,6 @@ public sealed partial class PluginUI
         stepRunner.Clear();
     }
 
-    // Runs after each stage run ends: the next stage, the preparation of later stages, or the end.
     private void ChainTick()
     {
         if (chainLine is not { } line)
@@ -148,7 +146,6 @@ public sealed partial class PluginUI
         }
     }
 
-    // Upgrade quests and job-bound trades work on the job the player is on.
     private (bool WrongJob, int Gearset) JobFor(RelicLine line, string stepName, string? job)
     {
         var wrongJob = IsJobBound(line, stepName, line.JobList.IndexOf(job ?? string.Empty)) && !IsOnJob(job);
@@ -343,7 +340,6 @@ public sealed partial class PluginUI
             uint[] productIds = [.. products.Select(item => item.ItemId)];
             if ((!isTools || slot <= 7) && ArtisanIpc.TryGetRelicToolListId(stepName, craftSlot, out _))
             {
-                // What the stage lists itself has its own action or manual entry; this is only what the recipes need on top.
                 Dictionary<uint, int> listed = [];
                 foreach (var item in GetStepItems(line, stepName, slot).Where(item => item.ItemId != 0 && item.Depth > 0))
                 {
@@ -396,7 +392,6 @@ public sealed partial class PluginUI
         }
 
         var trade = catalog.TradeFor(line.CollectType, stepName);
-        // Phantom: a stage's one-time quest gives its first weapon; later jobs trade at the NPC.
         var byQuest = quests is not null && (trade is null || quests.OneTime.Any(id => !IsQuestDone(id + 65536u)));
         List<StepAction> fetchOld = [];
         var oldRelicStored = withTurnIn && !PlanOldRelic(line, slot, line.Steps.IndexOf(stepName), byQuest ? UpgradeQuest(quests!) : 0, byQuest ? null : trade, fetchOld, manual);
@@ -447,7 +442,6 @@ public sealed partial class PluginUI
             }
         }
 
-        // Gathering and crafting change the job the player started on.
         List<StepAction> jobBack = [];
         if (handIns.Count + turnIn.Count > 0 && gathers.Count + fish.Count + crafts.Count > 0 && slot < line.JobList.Count
             && IsJobBound(line, stepName, slot) && GearsetFor(line.JobList[slot]) is var set and >= 0)
@@ -473,7 +467,6 @@ public sealed partial class PluginUI
     private uint UpgradeQuest(StepQuests quests) =>
         quests.OneTime.FirstOrDefault(id => !IsQuestDone(id + 65536u)) is var oneTime and not 0 ? oneTime : quests.Repeatable.FirstOrDefault();
 
-    // Earlier quests come first; the one-time quest makes the first weapon of a step, later jobs use the repeatable ones, in order.
     private void PlanUpgradeQuests(
         RelicLine line, string stepName, int slot, StepQuests quests, IReadOnlySet<uint> materialQuests,
         List<StepAction> unlock, List<StepAction> handIns, List<StepAction> turnIn, List<string> manual)
@@ -488,7 +481,6 @@ public sealed partial class PluginUI
                 return;
             }
 
-            // After the first class's coffer, the other classes' base tools are bought.
             if (toolLine is not null && line.Steps.IndexOf(stepName) == 0)
             {
                 PlanBuyTool(line, slot, 0, toolLine.BaseToolCurrency, turnIn, manual);
@@ -515,7 +507,6 @@ public sealed partial class PluginUI
             return;
         }
 
-        // Questionable can't run the roulettes that fill the aetherwells.
         if (line.CollectType == "Phantom Weapons" && stepName == "Umbrae" && IsQuestAccepted(PhantomProgress.AetherQuest)
             && (PhantomProgress.Aether() is not { } aether || aether.Any(value => value < PhantomProgress.FullAether)))
         {
@@ -556,7 +547,6 @@ public sealed partial class PluginUI
             bool Held() => GetOnCharacterItemCount(itemQuest.Item) > 0;
             if (itemQuest.FromSequence > 0)
             {
-                // Handed over already once the upgrade quest is past the step that takes it.
                 if (QuestSequence(upgrade) > itemQuest.FromSequence)
                 {
                     continue;
@@ -665,7 +655,6 @@ public sealed partial class PluginUI
         turnIn.Add(TradeAction(trade, new(entry.Shop, entry.Item), () => StepDoneNow(line, slot, tier)));
     }
 
-    // Zodiac at Jalzahn: Nexus soulglazes the Novus first and needs full light; Zeta needs all twelve Mahatma.
     private void PlanTalk(RelicLine line, string stepName, int slot, StepTrade trade, List<StepTalk> talks, List<StepAction> turnIn, List<string> manual)
     {
         var tier = line.Steps.IndexOf(stepName);
@@ -690,7 +679,6 @@ public sealed partial class PluginUI
         }
 
         var talk = talks[^1];
-        // Nexus: soulglaze the Novus, then fill its light; the runner stops before the trade if light is short.
         // A Paladin's Holy Shield Novus carries its own light, so it is soulglazed and worn too.
         if (talks.Count > 1)
         {
@@ -722,7 +710,6 @@ public sealed partial class PluginUI
         turnIn.Add(TalkAction(trade, talk, from, () => StepDoneNow(line, slot, tier)));
     }
 
-    // From the first quest that takes this step's materials on, prerequisites wait until the materials are in.
     private bool PlanPrerequisites(
         StepQuests quests, IReadOnlyCollection<uint> skip, IReadOnlySet<uint> materialQuests, List<StepAction> unlock, List<StepAction> handIns, List<string> manual)
     {
@@ -758,14 +745,12 @@ public sealed partial class PluginUI
         return true;
     }
 
-    // Questionable is only needed to accept the quest the drops depend on.
     private static string? OccultPluginMissing(OccultFarmItem occult) =>
         !BocchiIpc.IsReady ? "BOCCHI"
         : MissingForTalk() is { } missing ? missing
         : !QuestionableIpc.IsReady && !QuestManager.IsQuestComplete(occult.Quest) && !IsQuestAccepted(occult.Quest) ? "Questionable"
         : null;
 
-    // Earlier quests still to do are planned first and unlock it; otherwise it must be accepted or ready to accept.
     private bool OccultQuestReachable(uint quest, StepQuests? quests)
     {
         var questId = quest - 65536u;

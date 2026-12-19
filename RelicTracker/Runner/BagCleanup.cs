@@ -39,7 +39,6 @@ public sealed class BagCleanup(IBagWorld world, Func<long> clockMs, Func<bool> e
     private bool junkLeft;
     private int free = int.MaxValue;
 
-    // No room for a drop, and nothing here that would make some.
     public bool Full => free == 0 && !junkLeft;
 
     public void Update(bool running)

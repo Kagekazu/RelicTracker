@@ -15,10 +15,8 @@ SHEET_URL = "https://raw.githubusercontent.com/xivapi/ffxiv-datamining/master/cs
 SHEETS = ["Recipe", "GatheringItem", "FishParameter", "SpearfishingItem", "GilShopItem",
           "GCScripShopItem", "SpecialShop", "TomestonesItem"]
 
-# Obtain kinds, in the order a row picks its primary one when several apply.
 KINDS = ["fish", "gather", "buy", "craft", "trade", "content"]
 
-# Currencies a vendor run can spend (mirrors Knightshopper's currency list).
 CURRENCY_ITEMS = {
     1: "Gil",
     20: "GC seals", 21: "GC seals", 22: "GC seals",

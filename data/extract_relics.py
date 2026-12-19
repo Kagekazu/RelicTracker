@@ -31,8 +31,6 @@ ITEM_CSV = ROOT / "extracted" / "_item.csv"
 SHEETS = ROOT / "extracted" / "_sheets"
 API_URL = "https://ffxivcollect.com/api/relics?limit=3000"
 
-# Map each FFXIV Collect relic type to the plugin's expansion tab.
-# Tools all live under the DoHDoL tab regardless of release expansion.
 TYPE_TO_EXPANSION = {
     "A Relic Reborn": "ARR",
     "Anima Weapons": "HW",
@@ -47,7 +45,6 @@ TYPE_TO_EXPANSION = {
     "Cosmic Tools": "DoHDoL",
 }
 
-# Authored step names per tier, validated against the API tier counts.
 STEP_NAMES = {
     "A Relic Reborn": ["Relic", "Zenith", "Atma", "Animus", "Novus", "Nexus", "Zodiac", "Zeta"],
     "Anima Weapons": ["Animated", "Awoken", "Anima", "Hyperconductive", "Reconditioned", "Sharpened", "Complete", "Lux"],
@@ -108,7 +105,6 @@ ARMOR_LINES = [
     ]),
 ]
 
-# Column labels for the Ultimates page; every FFXIV Collect ultimate type needs one.
 ULTIMATE_SHORT_NAMES = {
     "The Unending Coil of Bahamut": "UCoB",
     "The Weapon's Refrain": "UwU",
@@ -119,7 +115,6 @@ ULTIMATE_SHORT_NAMES = {
     "Dancing Mad": "DMU",
 }
 
-# Display order of expansions in the catalog.
 EXPANSION_ORDER = ["ARR", "HW", "SB", "ShB", "EW", "DT", "DoHDoL"]
 
 

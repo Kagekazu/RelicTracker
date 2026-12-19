@@ -44,7 +44,6 @@ public sealed partial class PluginUI
     private static Job CraftJob(RelicLine line, int slot) =>
         ExpansionNames.IsTools(line.Expansion) && slot is >= 0 and <= 7 ? (Job)((uint)Job.CRP + (uint)slot) : (Job)Svc.PlayerState.ClassJob.RowId;
 
-    // `coming` is what the stage's own buy, gather and restock actions still bring in.
     private static List<CraftPlan.Material> CraftMaterials(IEnumerable<(uint ItemId, int Missing)> targets, Job preferred, Func<uint, int>? coming = null)
     {
         (uint ItemId, int Missing)[] craftable = [.. targets.Where(target => target.Missing > 0 && CraftRecipes(target.ItemId).Count > 0)];
@@ -73,7 +72,6 @@ public sealed partial class PluginUI
         GetStepItems(line, stepName, slot).Where(item => item.Obtain == "craft" && item.Depth == 0 && item.ItemId != 0)
             .Select(item => (item.ItemId, (int)Math.Max(item.Need, item.Owned) - (int)item.Owned));
 
-    // One run of a weapon stage's list makes one set across all classes.
     private IEnumerable<(uint ItemId, int Missing)> CraftSet(RelicLine line, string stepName) =>
         data.Expansions.TryGetValue(line.Expansion, out var sheet)
             ? sheet.Materials
@@ -82,7 +80,6 @@ public sealed partial class PluginUI
                 .Select(row => (row.MaterialIds[0], (int)row.PerUnit - (int)BagCount(row.MaterialIds[0], row.Hq)))
             : [];
 
-    // Artisan's list decides how much it makes, so the action is done once the list has run.
     private static StepAction ArtisanListAction(string label, string step, int craftSlot)
     {
         var started = false;
@@ -100,7 +97,6 @@ public sealed partial class PluginUI
             () => ArtisanIpc.IsListHalted() ? Resources.Integrations.IntegrationsStrings.ArtisanPausedTheList : null);
     }
 
-    // Artisan's list skips what it has no materials for, so they are brought in first.
     private static StepAction WithCraftPrep(StepAction list, Func<IEnumerable<(uint ItemId, int Missing)>> targets, Job preferred)
     {
         var runner = new StepRunner(() => Environment.TickCount64);

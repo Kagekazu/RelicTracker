@@ -3,7 +3,6 @@ using RelicTracker.Resources.Integrations;
 
 namespace RelicTracker.IPC;
 
-// One run of one dungeon through temporary overrides, so the player's AutoDuty settings stay as they were.
 internal static class AutoDutyIpc
 {
     private const string InternalName = "AutoDuty";

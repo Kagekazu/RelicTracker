@@ -7,7 +7,6 @@ using RelicTracker.Runner.Fates;
 
 namespace RelicTracker;
 
-// Trials of the Braves (Animus): G'jusana sells the books, the Atma must be equipped to buy one and for its targets.
 public sealed partial class PluginUI
 {
     private const uint GJusana = 1006976;
@@ -102,11 +101,9 @@ public sealed partial class PluginUI
         var book = ZodiacProgress.CurrentBook() is { } held && !(catalog.Books.TryGetValue(held.NoteId, out var data) && ZodiacProgress.Finished(held, data)) ? held : (ZodiacProgress.Book?)null;
         if (book is { } open)
         {
-            // +1 for holding it: buying a book is progress too.
             progress += 1 + open.Kills + System.Numerics.BitOperations.PopCount(open.Objectives);
         }
 
-        // Tomestones farmed for the next book are progress too, but never more than buying it.
         return (progress * 1_000) + (book is null ? (int)Math.Min(PoeticsHeld(), PoeticsPerBook) : 0);
     }
 
@@ -190,7 +187,6 @@ public sealed partial class PluginUI
             AddFateCheck();
             if (fatesRun)
             {
-                // The game puts the player back where they queued, so the next FATE check needs no teleport.
                 // shortcut: the zone is picked when the round is planned, so it can be one whose FATE was done meanwhile; fine while the travel is skipped in any FATE zone.
                 actions.Add(TravelAction(checks.Next(fateZones, Svc.ClientState.TerritoryType),
                     () => FatesDone() || BookFateZones(fates).Contains(Svc.ClientState.TerritoryType)));
@@ -219,7 +215,6 @@ public sealed partial class PluginUI
                 continue;
             }
 
-            // A hunt in a FATE zone watches for its FATEs, so it counts as a check.
             if (!fateZones.Contains(zone))
             {
                 AddFateCheck();
@@ -292,7 +287,6 @@ public sealed partial class PluginUI
             }
         }
 
-        // A finished book stays in Key Items until G'jusana trades it for the next one.
         if (!objectivesLeft && !(PoeticsHeld() < PoeticsPerBook && PlanTomestoneRun(PoeticsTomestone, actions))
             && BuyBookAction(atma, manual, current.NoteId) is { } next)
         {
@@ -388,7 +382,6 @@ public sealed partial class PluginUI
         : $"· {ZoneName(farm.CurrentZone)}: {string.Join(", ", fates.Where(fate => fate.Territory == farm.CurrentZone).Select(fate => SheetText<Lumina.Excel.Sheets.Fate>(fate.Fate, row => row.Name)))}"
           + (farm.MsUntilNextZone is { } wait ? $" ({TimeSpan.FromMilliseconds(wait):m\\:ss})" : string.Empty);
 
-    // A FATE done meanwhile drops out, and its zone with it.
     private List<BookFate> OpenBookFates(List<BookFate> fates) => ZodiacProgress.CurrentBook() is { } now && catalog.Books.TryGetValue(now.NoteId, out var book)
         ? [.. book.Fates.Where((fate, index) => !now.FateDone(index) && fates.Contains(fate))]
         : [];

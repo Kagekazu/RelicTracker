@@ -143,7 +143,6 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         ECommonsMain.Dispose();
     }
 
-    // Some calls run every frame, so the same failure is logged once a minute.
     private static void LogIpcError(Exception ex)
     {
         var now = Environment.TickCount64;

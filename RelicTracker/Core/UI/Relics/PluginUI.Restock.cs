@@ -17,7 +17,6 @@ public sealed partial class PluginUI
     // Without collectable copies, as the retainer run counts them.
     private static uint BagCount(uint itemId, bool hq) => hq ? GetOnCharacterHqCount(itemId) : GetOnCharacterItemCount(itemId) - CollectableCount(itemId, 1);
 
-    // Counted as owned, but crafts and turn-ins only see the bags.
     private RestockPlan PlanRestock(RelicLine line, string stepName, int slot)
     {
         List<(StepItem Item, uint ItemId, uint Target)> wanted = [];

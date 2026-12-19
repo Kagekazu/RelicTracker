@@ -19,7 +19,6 @@ public interface IOccultWorld
 
 public enum OccultFailure { None, Quest, Entry, Queue, Farm, OtherQueue }
 
-// Farms one Occult Crescent drop: accept the quest that makes it drop, queue at Jeffroy, enter the Horn, let BOCCHI farm until `done`.
 public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn, Func<TalkTrade> entry, Func<bool> done)
     : PhasedRun<OccultFarm.Phase, OccultFailure>(clockMs, RetryMs, Phase.Done)
 {
@@ -197,7 +196,6 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
 
     private void UpdateFarm(long now, long elapsed)
     {
-        // The instance can close or the player can be dropped out; queue back in rather than give up.
         if (world.Territory != horn)
         {
             if (farmStartedAt != long.MinValue)

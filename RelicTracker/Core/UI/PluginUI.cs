@@ -20,8 +20,6 @@ public sealed partial class PluginUI : ThemedWindow
     private static readonly Vector4 GoodColor = new(0.45f, 0.9f, 0.55f, 1f);
     private static readonly Vector4 BadColor = new(0.95f, 0.45f, 0.45f, 1f);
 
-    // Progress fill (green once complete) and "still short" amounts: calm colours for normal state,
-    // so yellow/red keep meaning a real problem.
     private static readonly Vector4 ProgressColor = new(0.38f, 0.66f, 0.88f, 1f);
     private static readonly Vector4 ShortColor = new(0.9f, 0.68f, 0.45f, 1f);
     private readonly RelicCatalog catalog;
@@ -116,7 +114,6 @@ public sealed partial class PluginUI : ThemedWindow
             AllowPinning || AllowClickthrough);
     }
 
-    // `page` is the source of truth; a page change from code (context menu, links) selects its tab.
     private void DrawTabs()
     {
         var group = page == Page.Upgrade ? Page.Collection : page;

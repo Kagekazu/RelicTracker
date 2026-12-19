@@ -14,7 +14,6 @@ public class HelperConnectionTests
     private static readonly Assembly Dalamud = typeof(IDalamudPluginInterface).Assembly;
     private static readonly Dictionary<string, object> Channels = [];
 
-    // Stands in for Dalamud's service container, but hands out its real call channels.
     public class FakeDalamud : DispatchProxy
     {
         protected override object? Invoke(MethodInfo? method, object?[]? args)
@@ -93,7 +92,6 @@ public class HelperConnectionTests
     [InlineData("{\"Version\":1}", false)]
     public void KnightshoppersStorageSettingIsRead(string settings, bool counts) => Assert.Equal(counts, KnightshopperIpc.CountsStorage(settings));
 
-    // Need 10 with 4 on a retainer: 6 to buy, and Knightshopper already sees the 4.
     [Theory]
     [InlineData(6, 4, 0, 10)]
     [InlineData(9, 7, 3, 13)]

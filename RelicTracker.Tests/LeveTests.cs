@@ -308,7 +308,6 @@ public class LeveQuestTests
         public bool CanAccept { get; set; } = true;
         public List<string> Calls = [];
         public string? FailAt;
-        // Doing and handing in a leve swaps this many leves on the list for the target.
         public int RotationsUntilOffered = 1;
 
         public bool Held(uint leve) => Journal.Contains(leve);

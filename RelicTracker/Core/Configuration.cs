@@ -64,30 +64,24 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool UseDalamudTheme { get; set; }
 
-    // ContentFinderCondition the Zodiac light / Mahatma grind runs; 0 = the first bundled duty (Aurum Vale).
     public uint ZodiacGrindContent { get; set; }
 
-    // BaseParam rows Novus scrolls may be filled with; empty = whichever take the fewest materia.
     public HashSet<uint> NovusStats { get; set; } = [];
 
     public int LeveRetries { get; set; } = 3;
 
-    // 0 = never.
     public int RepairPercent { get; set; } = 50;
 
     public bool DiscardJunk { get; set; }
 
     public bool FarmTomestones { get; set; } = true;
 
-    // Tomestone (Tomestones sheet row) to the ContentFinderCondition that farms it; missing = the best one you can enter.
     public Dictionary<uint, uint> TomestoneDuties { get; set; } = new();
 
-    // Empty follows Dalamud's language.
     public string Language { get; set; } = string.Empty;
 
     public string TrackerLineFilter { get; set; } = string.Empty;
 
-    // Per category ("crafter"/"gatherer"): job abbreviation that makes the first Lucis tool. Missing = furthest along.
     public Dictionary<string, string> LucisFirstJob { get; set; } = new(StringComparer.Ordinal);
 
     public Dictionary<string, bool> ExpandedMaterialSections { get; set; } = new(StringComparer.Ordinal);
@@ -123,7 +117,6 @@ public sealed class Configuration : IPluginConfiguration
         return progress;
     }
 
-    // Only ever grows: what was seen done once stays done. Logged out there is no progress of anyone's to add to.
     public void SaveInventorySnapshot(IEnumerable<string> stepKeys, IEnumerable<string> armorPieceKeys)
     {
         if (CharacterScope.CurrentContentId == 0)
@@ -204,7 +197,6 @@ public sealed class Configuration : IPluginConfiguration
         WriteToDisk();
     }
 
-    // Versions before 7 saved Cosmic stages as done one tool stage early; the game's own research data fills them in again.
     public void ForgetCosmicStages()
     {
         foreach (CharacterProgress progress in ProgressByCharacter.Values)

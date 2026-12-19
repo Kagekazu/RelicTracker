@@ -61,7 +61,6 @@ ITEM_QUESTS = {("A Relic Reborn", "Zodiac"): [357, 358, 359, 360],
                ("Anima Weapons", "Complete"): [2397]}  # Some Assembly Required, for the Newborn Soulstone
 # The step's own quest must first reach this sequence (2396 asks for the soulstone at 4, from its script and path).
 ITEM_QUEST_SEQUENCES = {2397: 4}
-# Steps finished at an NPC's exchange shop rather than through a quest.
 TRADE_NPCS = {
     ("Lucis Tools", "Supra"): 1006972,  # Talan
     ("Lucis Tools", "Lucis"): 1006972,  # Talan
@@ -109,7 +108,6 @@ SHIELD_TRADES = {("A Relic Reborn", "Zenith"): (6266, 2306)}
 # job shops 1769820-1769834 as nested handlers; its "(<job>)" entry opens the current job's shop.
 EUREKA_GEROLT = 1025047
 SCRIPT_SHOPS = {EUREKA_GEROLT: ({*range(1769820, 1769835)}, 721346, "A1_000_001", ["A1_000_003", "A1_100_003"])}
-# Steps that only work on the page's own job.
 JOB_BOUND_STEPS = {("Eureka Weapons", step) for step in ("Base", "Base +1", "Base +2", "Anemos")}
 # NPCs the Level sheet doesn't place. Denys: quest 3849's path puts him 26 y from its issuer's Level row in 418.
 # The Zenith furnace has no Level row either; it stands beside Gerolt, whose Level row is in 154.
@@ -332,7 +330,6 @@ ATMA_ZONES = {
     "Fish": "Lower La Noscea", "Bull": "Eastern Thanalan", "Scales": "Central Thanalan", "Twins": "Western Thanalan",
     "Scorpion": "Southern Thanalan", "Archer": "North Shroud", "Goat": "East Shroud", "Maiden": "Central Shroud",
 }
-# From the step notes.
 LUMINOUS_ZONES = {
     "Wind": "The Sea of Clouds", "Fire": "Azys Lla", "Lightning": "The Churning Mists",
     "Ice": "Coerthas Western Highlands", "Earth": "The Dravanian Forelands", "Water": "The Dravanian Hinterlands",
@@ -468,7 +465,6 @@ def build_books():
     return books
 
 
-# Nexus light / Zeta Mahatma: duties that fill them fast (step notes), Aurum Vale first as the default.
 GRIND_CONTENT = [5, 1, 110, 63, 67]
 REMON = 1011791
 MAHATMA_TALK = 721147
@@ -550,13 +546,11 @@ def build_tomestones():
 
 
 # Collectables traded for upgrade components at a CollectablesShop (Splendorous: Quinnana's Trade Goods Exchange).
-# Per step (None = every step): the NPC and the CollectablesShop.
 COLLECTABLE_EXCHANGES = {
     "Splendorous Tools": {None: (1045069, 3866631)},  # Quinnana
     "Skysteel Tools": {"Augmented Dragonsung": (1032900, 3866625), "Skysung": (1032900, 3866625),  # Denys
                        "Skybuilders'": (1035014, 3866628)},  # Spanner
 }
-# Item exchanges (SpecialShop) that turn plain gathered items into components, and the NPC who opens them.
 ITEM_EXCHANGE_NPCS = {1770303: 1032900, 1770332: 1035014}  # Denys gobbiegoo; Spanner (PreHandler 3539057) parts
 
 
@@ -673,7 +667,6 @@ def build_exchanges(actions):
                     raise SystemExit(f"{collect_type} / {step}: QuestClassJobReward {row}.{slot} isn't slot {slot}'s class")
                 if int(reward["RewardItem[0]"]) != line["relicIds"][tier * line["jobs"] + slot]:
                     raise SystemExit(f"{collect_type} / {step} slot {slot}: the quest doesn't give that class's tool")
-                # Which collectable (at which collectability) trades for which component, in this class's shop rows.
                 sources = {}
                 shop_row = shops[str(shop)][f"ShopItems[{slot}]"]
                 for entry in shop_items:

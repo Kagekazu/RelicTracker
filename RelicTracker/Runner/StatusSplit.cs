@@ -1,6 +1,5 @@
 namespace RelicTracker.Runner;
 
-// A run's status is plain text: "» name 2/3" starts a group, indented lines are its targets, "→" is what is happening now.
 public sealed record StatusSplit(IReadOnlyList<string> Intro, IReadOnlyList<StatusSplit.Group> Groups, string? Now, IReadOnlyList<string> Detail)
 {
     public const char Heading = '»';

@@ -172,7 +172,6 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
 
     public void StopTravel() => MappingTheRealmIpc.StopOurs();
 
-    // Each call takes the next window: journal page, Initiate, the home point warning, then the lowest difficulty.
     public void Initiate()
     {
         if (Question() is { } question)
@@ -270,7 +269,6 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
         return null;
     }
 
-    // Necrologos pages and the like: objects the leve's own director answers when clicked.
     private IGameObject? LeveObject()
     {
         var director = Director();
