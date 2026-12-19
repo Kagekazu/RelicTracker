@@ -13,6 +13,7 @@ public class HelperConnectionTests
 {
     private static readonly Assembly Dalamud = typeof(IDalamudPluginInterface).Assembly;
     private static readonly Dictionary<string, object> Channels = [];
+    private static readonly List<IExposedPlugin> Plugins = [];
 
     public class FakeDalamud : DispatchProxy
     {
@@ -31,8 +32,25 @@ public class HelperConnectionTests
                 return new FileInfo(typeof(BossModIpc).Assembly.Location);
             }
 
+            if (method.Name == "get_InstalledPlugins")
+            {
+                return Plugins;
+            }
+
             return method.ReturnType.IsValueType && method.ReturnType != typeof(void) ? Activator.CreateInstance(method.ReturnType) : null;
         }
+    }
+
+    public class FakePlugin : DispatchProxy
+    {
+        public string InternalName = "";
+
+        protected override object? Invoke(MethodInfo? method, object?[]? args) => method!.Name switch
+        {
+            "get_InternalName" => InternalName,
+            "get_IsLoaded" => true,
+            _ => throw new NotSupportedException(method.Name),
+        };
     }
 
     static HelperConnectionTests()
@@ -65,8 +83,16 @@ public class HelperConnectionTests
     private static void Offer(string name, Delegate call) =>
         Member(Channel(name), call.Method.ReturnType == typeof(void) ? "Action" : "Func").SetValue(Channel(name), call);
 
+    private static void Load(string internalName)
+    {
+        var plugin = DispatchProxy.Create<IExposedPlugin, FakePlugin>();
+        ((FakePlugin)(object)plugin).InternalName = internalName;
+        Plugins.Add(plugin);
+    }
+
     private static void Unload()
     {
+        Plugins.Clear();
         foreach (var channel in Channels.Values)
         {
             Member(channel, "Func").SetValue(channel, null);
@@ -185,9 +211,23 @@ public class HelperConnectionTests
         Assert.Equal((false, null), (MappingTheRealmIpc.RouteStopped, MappingTheRealmIpc.RouteError()));
     }
 
+    [Theory]
+    [InlineData(true, "BossMod")]
+    [InlineData(false, "BossModReborn")]
+    [InlineData(false, "BossMod", "BossModReborn")]
+    public void BossModRebornIsNeverTakenForBossMod(bool ready, params string[] loaded)
+    {
+        Offer("BossMod.Presets.SetActive", (string _) => true);
+        Assert.False(BossModIpc.IsReady);
+
+        Array.ForEach(loaded, Load);
+        Assert.Equal(ready, BossModIpc.IsReady);
+    }
+
     [Fact]
     public void PausingBossModKeepsThePlayersPresetsOffUntilTheEnd()
     {
+        Load("BossMod");
         List<string> active = ["Mine"];
         Offer("BossMod.Presets.Create", (string _, bool _) => true);
         Offer("BossMod.Presets.Delete", (string _) => true);

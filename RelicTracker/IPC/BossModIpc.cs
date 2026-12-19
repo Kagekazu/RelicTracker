@@ -30,7 +30,8 @@ internal static class BossModIpc
 
     public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
-    public static bool IsReady => IpcGate.HasFunction("BossMod.Presets.SetActive");
+    // Boss Mod Reborn answers the same IPC names, so with it loaded the calls could reach Reborn.
+    public static bool IsReady => IsEnabled && !IpcGate.IsLoaded("BossModReborn") && IpcGate.HasFunction("BossMod.Presets.SetActive");
 
     public static bool TryActivateFatePreset(out string? error) => TryActivate(FatePreset, out error);
 
