@@ -111,15 +111,16 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
     public static string Overview(IReadOnlyList<(string Name, uint Zone)> drops, IReadOnlyList<uint> left, uint current, string currentName)
     {
-        string Names(Func<uint, bool> which) => string.Join(", ", drops.Where(drop => which(drop.Zone)).Select(drop => drop.Name));
-        var now = left.Contains(current) ? Names(zone => zone == current) : string.Empty;
-        var later = Names(zone => zone != current && left.Contains(zone));
-        var have = Names(zone => !left.Contains(zone));
+        var zones = drops.GroupBy(drop => drop.Name, drop => drop.Zone).ToList();
+        string Names(Func<IEnumerable<uint>, bool> which) => string.Join(", ", zones.Where(drop => which(drop)).Select(drop => drop.Key));
+        var now = left.Contains(current) ? Names(drop => drop.Contains(current)) : string.Empty;
+        var later = Names(drop => !(left.Contains(current) && drop.Contains(current)) && drop.Any(left.Contains));
+        var have = Names(drop => !drop.Any(left.Contains));
         string[] lines =
         [
             now.Length > 0 ? $"● {now} - {currentName}" : string.Empty,
             later.Length > 0 ? $"· {later}" : string.Empty,
-            have.Length > 0 ? $"✓ {have} ({drops.Count(drop => !left.Contains(drop.Zone))} / {drops.Count})" : string.Empty,
+            have.Length > 0 ? $"✓ {have} ({zones.Count(drop => !drop.Any(left.Contains))} / {zones.Count})" : string.Empty,
         ];
         return string.Join("\n", lines.Where(line => line.Length > 0));
     }

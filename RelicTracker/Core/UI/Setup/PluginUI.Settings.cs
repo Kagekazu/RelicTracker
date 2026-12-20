@@ -42,8 +42,21 @@ public sealed partial class PluginUI
         using (Widgets.Card(GameText.Name("Zodiac")))
         {
             DrawWorldHopping();
+            var withBooks = config.ZodiacWithBooks;
+            if (Widgets.SwitchRow(SetupStrings.ZodiacWithBooks, ref withBooks, SetupStrings.ZodiacWithBooksTooltip))
+            {
+                config.ZodiacWithBooks = withBooks;
+                config.OnSettingChanged();
+            }
+
             DrawGrindDutySelector();
             DrawNovusStats();
+            var agedGil = config.AgedPartsGil;
+            if (Widgets.NumberRow(SetupStrings.AgedPartsGil, ref agedGil, 0, 3_000_000, 30_000, agedGil == 0 ? SetupStrings.RepairNever : "%d", SetupStrings.AgedPartsGilTooltip))
+            {
+                config.AgedPartsGil = agedGil;
+                config.OnSettingChanged();
+            }
         }
 
         using (Widgets.Card(GameText.Name("Tomestones")))

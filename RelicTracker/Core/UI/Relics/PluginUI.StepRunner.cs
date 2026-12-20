@@ -225,8 +225,13 @@ public sealed partial class PluginUI
         List<StepAction> farms = [];
         Dictionary<(uint Horn, uint Quest), List<(uint Id, string Name)>> occultDrops = [];
         List<(uint Id, string Name, List<uint> Zones)> fateDrops = [];
-        HashSet<uint> materialQuests = [];
+        var stepItems = GetStepItems(line, stepName, slot).ToList();
+        HashSet<uint> materialQuests = [.. stepItems.Where(item => item.Need > item.Owned && !item.IsPrecraft && item.UnlockQuest > 65536u).Select(item => item.UnlockQuest - 65536u)];
         var quests = catalog.QuestsFor(line.CollectType, stepName)?.ForSlot(slot);
+        HashSet<uint> dropQuests = [];
+        var relicJob = slot < line.JobList.Count ? line.JobList[slot] : null;
+        List<StepAction> dutyDrops = [];
+        Dictionary<(uint Horn, uint Quest), List<uint>> alsoDropHere = [];
         // Farming that needs this stage's starting weapon equipped can't run ahead of the stage.
         var farmStep = catalog.FarmFor(line.CollectType, stepName) is { } farm && (withTurnIn || !farm.EquipPrevious) ? farm : null;
         List<StepAction> crafts = [];
@@ -234,17 +239,32 @@ public sealed partial class PluginUI
         Dictionary<KnightshopperCurrency, List<StepItem>> purchases = [];
         List<StepItem> products = [];
 
-        foreach (var item in GetStepItems(line, stepName, slot))
+        void AddPurchase(KnightshopperCurrency currency, StepItem item)
+        {
+            if (!purchases.TryGetValue(currency, out var list))
+            {
+                purchases[currency] = list = [];
+            }
+
+            list.Add(item);
+        }
+
+        uint Missing(uint id) => stepName == "Reconditioned" && SandCost.Any(cost => cost.Item == id)
+            ? SandCostMissing(id, StepItemRemaining(line, stepName, slot, CrystalSand)) : StepItemRemaining(line, stepName, slot, id);
+
+        // 0: needs no quest. Null: its quest can't be accepted yet, and farming without it would never end.
+        uint? DropQuest(StepItem item)
+        {
+            var quest = item.UnlockQuest > 65536u ? item.UnlockQuest - 65536u : farmStep?.AcceptFirst == true && quests is not null ? UpgradeQuest(quests) : 0;
+            return quest == 0 || IsQuestAccepted(quest + 65536u) || (withTurnIn && DropQuestReachable(quest, quests, materialQuests)) ? quest : null;
+        }
+
+        foreach (var item in stepItems)
         {
             var remaining = item.Need > item.Owned ? item.Need - item.Owned : 0;
             if (remaining == 0 || item.IsPrecraft)
             {
                 continue;
-            }
-
-            if (item.UnlockQuest > 65536u)
-            {
-                materialQuests.Add(item.UnlockQuest - 65536u);
             }
 
             var what = $"{remaining:N0} × {item.Name}";
@@ -253,6 +273,11 @@ public sealed partial class PluginUI
             {
                 case "craft" when item.Depth == 0:
                     products.Add(item);
+                    break;
+                case "gather" when ReducedComponent(line, stepName, slot, itemId) is { } component:
+                    var parts = component.Need - (int)GetOnCharacterItemCount(component.Item);
+                    gathers.Add(GatherAction(component.Item, (uint)parts, $"{parts:N0} × {ItemDisplayNames.Resolve(component.Item)}",
+                        () => GetOnCharacterItemCount(component.Item) >= component.Need));
                     break;
                 case "gather" when item.Resolved && GatherChillIpc.IsReady && GatherChillIpc.CanGather(itemId):
                     gathers.Add(GatherAction(itemId, remaining, what, () => StepItemRemaining(line, stepName, slot, itemId) == 0));
@@ -266,6 +291,28 @@ public sealed partial class PluginUI
                 case "content" when itemId == Alexandrite && slot < line.JobList.Count:
                     PlanAlexandrite(item, line.JobList[slot], () => StepItemRemaining(line, stepName, slot, itemId) == 0, farms, manual);
                     break;
+                case "content" when farmStep is not null && PickDropDuty(itemId, relicJob) is not null && DropQuest(item) is { } dutyQuest:
+                    dropQuests.Add(dutyQuest);
+                    var elsewhere = catalog.Farming!.Occult.TryGetValue(itemId, out var fallback) && OccultPluginMissing(fallback) is null;
+                    dutyDrops.Add(DropDutyAction(itemId, item.Name, relicJob, () => StepItemRemaining(line, stepName, slot, itemId), elsewhere));
+                    if (elsewhere)
+                    {
+                        occultDrops.TryAdd((fallback!.Territory, fallback.Quest), []);
+                        occultDrops[(fallback.Territory, fallback.Quest)].Add((itemId, item.Name));
+                    }
+
+                    break;
+                case "content" when farmStep is not null && catalog.Farming!.Items.TryGetValue(itemId, out var fateItem)
+                                   && BossModIpc.IsReady && MappingTheRealmIpc.IsReady && DropQuest(item) is { } fateQuest:
+                    dropQuests.Add(fateQuest);
+                    fateDrops.Add((itemId, item.Name, fateItem.Zones));
+                    if (catalog.Farming!.Occult.TryGetValue(itemId, out var here))
+                    {
+                        alsoDropHere.TryAdd((here.Territory, here.Quest), []);
+                        alsoDropHere[(here.Territory, here.Quest)].Add(itemId);
+                    }
+
+                    break;
                 case "content" when catalog.Farming!.Occult.TryGetValue(itemId, out var occult) && OccultPluginMissing(occult) is null
                                    && OccultQuestReachable(occult.Quest, withTurnIn ? quests : null):
                     if (!occultDrops.TryGetValue((occult.Territory, occult.Quest), out var drops))
@@ -275,17 +322,15 @@ public sealed partial class PluginUI
 
                     drops.Add((itemId, item.Name));
                     break;
-                case "content" when farmStep is not null && catalog.Farming!.Items.TryGetValue(itemId, out var farmItem)
-                                   && BossModIpc.IsReady && MappingTheRealmIpc.IsReady:
-                    fateDrops.Add((itemId, item.Name, farmItem.Zones));
-                    break;
                 case "buy" when item.Resolved && KnightshopperIpc.IsReady && KnightshopperIpc.TryParseCurrency(item.ObtainVia, out var currency):
-                    if (!purchases.TryGetValue(currency, out var list))
+                    AddPurchase(currency, item);
+                    break;
+                case "trade" when itemId == CrystalSand && withTurnIn && CanTradeSand:
+                    foreach (var cost in SandPurchases(remaining))
                     {
-                        purchases[currency] = list = [];
+                        AddPurchase(KnightshopperCurrency.Tomestone, cost);
                     }
 
-                    list.Add(item);
                     break;
                 default:
                     var plugin = item.Obtain switch
@@ -294,7 +339,9 @@ public sealed partial class PluginUI
                         "fish" when !WahToolsIpc.IsReady => "WahTools",
                         "content" when catalog.Farming!.Occult.TryGetValue(itemId, out var occult) => OccultPluginMissing(occult)
                             ?? Loc.Format(RelicsStrings.RunnerQuestNotUnlocked, QuestName(occult.Quest - 65536u)),
-                        "content" when farmStep is not null && catalog.Farming!.Items.ContainsKey(itemId) => !BossModIpc.IsReady ? "Boss Mod" : "MappingTheRealm",
+                        "content" when farmStep is not null && catalog.Farming!.Items.ContainsKey(itemId) =>
+                            !BossModIpc.IsReady ? "Boss Mod" : !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : !QuestionableIpc.IsReady ? "Questionable" : null,
+                        "content" when farmStep is not null && catalog.Farming!.Duties.ContainsKey(itemId) && !AutoDutyIpc.IsReady => "AutoDuty",
                         "buy" when !KnightshopperIpc.IsReady && KnightshopperIpc.TryParseCurrency(item.ObtainVia, out _) => "Knightshopper",
                         _ => null,
                     };
@@ -304,6 +351,16 @@ public sealed partial class PluginUI
                     manual.Add(plugin is null ? task : Loc.Format(RelicsStrings.RunnerNeedsPlugin, task, plugin));
                     break;
             }
+        }
+
+        dropQuests.Remove(0);
+        farms.AddRange(dropQuests.Select(quest => AcceptQuestAction(quest, !materialQuests.Contains(quest))));
+        farms.AddRange(dutyDrops.Select(NeedsBagSpace));
+        foreach (var ((horn, quest), drops) in occultDrops)
+        {
+            uint[] ids = [.. drops.Select(drop => drop.Id)];
+            farms.Add(NeedsBagSpace(OccultAction(horn, quest, [.. ids, .. alsoDropHere.GetValueOrDefault((horn, quest)) ?? []], string.Join(", ", drops.Select(drop => drop.Name)),
+                () => ids.All(id => StepItemRemaining(line, stepName, slot, id) == 0))));
         }
 
         if (fateDrops.Count > 0)
@@ -316,22 +373,15 @@ public sealed partial class PluginUI
             }
 
             (string Name, uint Zone)[] all = [.. GetStepItems(line, stepName, slot).Where(item => catalog.Farming!.Items.ContainsKey(item.ItemId))
-                .Select(item => (item.Name, catalog.Farming!.Items[item.ItemId].Zones[0]))];
-            farms.Add(NeedsBagSpace(FarmAction(all.Length == 1 ? all[0].Name : GameText.Name(stepName), all, ZonesLeft)));
-        }
-
-        foreach (var ((horn, quest), drops) in occultDrops)
-        {
-            uint[] ids = [.. drops.Select(drop => drop.Id)];
-            farms.Add(NeedsBagSpace(OccultAction(horn, quest, ids, string.Join(", ", drops.Select(drop => drop.Name)),
-                () => ids.All(id => StepItemRemaining(line, stepName, slot, id) == 0))));
+                .SelectMany(item => catalog.Farming!.Items[item.ItemId].Zones.Select(zone => (item.Name, zone)))];
+            farms.Add(NeedsBagSpace(FarmAction(fateDrops.Count == 1 ? fateDrops[0].Name : GameText.Name(stepName), all, ZonesLeft)));
         }
 
         foreach (var (currency, items) in purchases)
         {
             if (currency == KnightshopperCurrency.Tomestone)
             {
-                PlanTomestonePurchase(items, id => StepItemRemaining(line, stepName, slot, id), buys, manual);
+                PlanTomestonePurchase(items, Missing, buys, manual);
                 continue;
             }
 
@@ -385,9 +435,17 @@ public sealed partial class PluginUI
         List<StepAction> restock = [];
         AddRestock(() => PlanRestock(Wanted(line, stepName, slot, GetStepItems(line, stepName, slot))), restock, manual);
 
-        if (ZodiacMelding(line, stepName, slot) is { } melding)
+        List<StepAction> melds = [];
+        if (ZodiacMelding(line, stepName, slot) is var (weapon, materia))
         {
-            manual.Add(melding);
+            if (!CanMeld(weapon))
+            {
+                manual.Add(Loc.Format(RelicsStrings.RunnerMeldMateria, $"{materia.Need:N0} × {materia.Name}", ItemDisplayNames.Resolve(weapon)));
+            }
+            else if (manual.Count == 0)
+            {
+                melds.Add(MeldAction(weapon, materia.ItemId, (int)materia.Need));
+            }
         }
 
         var trade = catalog.TradeFor(line.CollectType, stepName);
@@ -442,13 +500,13 @@ public sealed partial class PluginUI
         }
 
         List<StepAction> jobBack = [];
-        if (handIns.Count + turnIn.Count > 0 && gathers.Count + fish.Count + crafts.Count > 0 && slot < line.JobList.Count
+        if (handIns.Count + turnIn.Count > 0 && gathers.Count + fish.Count + crafts.Count + dutyDrops.Count > 0 && slot < line.JobList.Count
             && IsJobBound(line, stepName, slot) && GearsetFor(line.JobList[slot]) is var set and >= 0)
         {
             jobBack.Add(SwitchJobAction(line.JobList[slot], set));
         }
 
-        return ([.. fetchOld, .. unlock, .. buys, .. gathers, .. fish, .. farms, .. restock, .. crafts, .. jobBack, .. handIns, .. turnIn], manual);
+        return ([.. fetchOld, .. unlock, .. buys, .. gathers, .. fish, .. farms, .. restock, .. crafts, .. melds, .. jobBack, .. handIns, .. turnIn], manual);
     }
 
     // The weapon is worn to accept these quests and for the duties; it only comes off for the hand-in (sequence 255).
@@ -582,6 +640,23 @@ public sealed partial class PluginUI
                 turnIn.Add(GrindAction(RelicsStrings.RunnerGrindDensity, weapon, job, () => AnimaProgress.Density() ?? 0, DensityFull, (_, _) => true,
                     () => Loc.Format(RelicsStrings.AnimaDensity, Math.Min(AnimaProgress.Density() ?? 0, AnimaProgress.FullDensity), AnimaProgress.FullDensity), duty: AnimaDensityDuty));
             }
+        }
+
+        if (line.CollectType == "Anima Weapons" && stepName == "Reconditioned" && QuestSequence(upgrade) < byte.MaxValue)
+        {
+            PlanAnimaGrowth(line, stepName, slot, turnIn, manual);
+            return;
+        }
+
+        if (line.CollectType == "Anima Weapons" && stepName == "Animated")
+        {
+            if (MissingForTalk() is { } missing)
+            {
+                manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(Nodules[0])), missing));
+                return;
+            }
+
+            PlanNodules(upgrade, turnIn);
         }
 
         if (tier > 0 && stepName == "Zodiac")
@@ -722,7 +797,7 @@ public sealed partial class PluginUI
             return false;
         }
 
-        foreach (var questId in quests.Prerequisites.Where(id => !skip.Contains(id) && !IsQuestDone(id + 65536u)))
+        foreach (var questId in OpenPrerequisites(quests).Where(id => !skip.Contains(id)))
         {
             if (!QuestionableIpc.IsReady)
             {
@@ -757,8 +832,19 @@ public sealed partial class PluginUI
     {
         var questId = quest - 65536u;
         return IsQuestAccepted(quest) || QuestionableIpc.CanStart(questId)
-               || quests?.Prerequisites.TakeWhile(id => id != questId).Any(id => !IsQuestDone(id + 65536u)) == true;
+               || (quests is not null && OpenPrerequisites(quests).TakeWhile(id => id != questId).Any());
     }
+
+    // A class quest chain has one route for characters who started as that class and one for everyone else; only one can be done.
+    private static List<uint> OpenPrerequisites(StepQuests quests) => QuestRoute.StillNeeded(
+        quests.Prerequisites, quests.OneTime.Concat(quests.Repeatable), QuestLinks, id => IsQuestDone(id + 65536u), QuestionableIpc.CanStart);
+
+    private static (IReadOnlyList<uint> Before, bool AnyOne) QuestLinks(uint questId) =>
+        Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Quest>().GetRowOrDefault(questId + 65536u) is { } quest
+            ? ([.. quest.PreviousQuest.Where(before => before.RowId != 0).Select(before => before.RowId - 65536u)], quest.PreviousQuestJoin == AnyPreviousQuest)
+            : ([], false);
+
+    private const byte AnyPreviousQuest = 2;
 
     private static unsafe bool IsQuestAccepted(uint quest) =>
         QuestManager.Instance() is var manager && manager != null && manager->IsQuestAccepted(quest);

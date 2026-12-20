@@ -20,13 +20,17 @@ public sealed class CraftPlanTests
         Func<Job, int>? level = null,
         Dictionary<uint, int>? retainers = null,
         uint[]? vendor = null,
-        uint[]? gatherable = null) => new(
+        uint[]? gatherable = null,
+        uint[]? fish = null,
+        uint[]? desynth = null) => new(
         id => owned?.GetValueOrDefault(id) ?? 0,
         id => Book.TryGetValue(id, out var r) ? r : [],
         level ?? (_ => 100),
         id => retainers?.GetValueOrDefault(id) ?? 0,
         id => vendor?.Contains(id) ?? false,
-        id => gatherable?.Contains(id) ?? false);
+        id => gatherable?.Contains(id) ?? false,
+        id => fish?.Contains(id) ?? false,
+        id => desynth?.Contains(id) ?? false);
 
     private static Material Only(Result plan, uint itemId) => Assert.Single(plan.Materials, x => x.ItemId == itemId);
 
@@ -38,6 +42,13 @@ public sealed class CraftPlanTests
         Assert.Equal(ESource.Vendor, Only(plan, 6).Source);
         Assert.Equal(ESource.Gathering, Only(plan, 4).Source);
         Assert.Equal(3, plan.Materials.Count);
+    }
+
+    [Fact]
+    public void FishAndDesynthesis_AreTheLastResort()
+    {
+        var plan = Make([(1, 1)], Job.CRP, With(gatherable: [5], fish: [5, 6], desynth: [4, 5, 6]));
+        Assert.Equal((ESource.Gathering, ESource.Fishing, ESource.Desynthesis), (Only(plan, 5).Source, Only(plan, 6).Source, Only(plan, 4).Source));
     }
 
     [Fact]

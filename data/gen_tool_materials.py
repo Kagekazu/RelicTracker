@@ -327,6 +327,13 @@ def hw_add(step, material, per):
 # Animated: 1 of each of the 6 Luminous Crystals (FATE drops -> Astral/Umbral Nodule turn-in).
 for c in ["Wind","Fire","Lightning","Ice","Earth","Water"]:
     hw_add("Animated", f"Luminous {c} Crystal", 1)
+# Syndony's shop 1769635: a held nodule covers the crystals it was traded for.
+for nodule, crystals in (("Astral Nodule", ["Wind", "Fire", "Lightning"]), ("Umbral Nodule", ["Ice", "Earth", "Water"])):
+    hw_add("Animated", nodule, 0)
+    hw_rows[-1]["role"] = "quest"
+    for c in crystals:
+        hw_add("Animated", f"Luminous {c} Crystal", 1)
+        hw_rows[-1].update(role="covers", craftOf=nodule)
 # Awoken: 10 dungeons in order -> note only.
 # Anima: 40 unidentifiable + 16 crafted items.
 for u in ["Bone","Shell","Ore","Seeds"]:

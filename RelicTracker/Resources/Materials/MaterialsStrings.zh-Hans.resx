@@ -128,9 +128,6 @@
   <data name="CountPerPiece" xml:space="preserve">
     <value>每件需 {0:N0}</value>
   </data>
-  <data name="CraftStepWithArtisan" xml:space="preserve">
-    <value>使用 Artisan 制作 {0}</value>
-  </data>
   <data name="FirstLucisTool" xml:space="preserve">
     <value>首件卢克斯工具</value>
   </data>
@@ -279,5 +276,11 @@
   </data>
   <data name="TakeFromRetainers" xml:space="preserve">
     <value>从雇员处取出</value>
+  </data>
+  <data name="CraftMissingTitle" xml:space="preserve">
+    <value>以下材料无法自动获取。点击名称即可复制，以便在市场布告板搜索：</value>
+  </data>
+  <data name="AgedPartsHint" xml:space="preserve">
+    <value>通过分解获得。在设置中填写“每次用于陈旧部件的金币”，Reliquary 就会为你获取。</value>
   </data>
 </root>

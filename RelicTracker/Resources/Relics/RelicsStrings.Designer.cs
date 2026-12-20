@@ -45,6 +45,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string AgedPartsLimit {
+            get {
+                return ResourceManager.GetString("AgedPartsLimit", resourceCulture);
+            }
+        }
+
         internal static string Aiming {
             get {
                 return ResourceManager.GetString("Aiming", resourceCulture);
@@ -84,6 +90,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string AnimaFillDensity {
             get {
                 return ResourceManager.GetString("AnimaFillDensity", resourceCulture);
+            }
+        }
+
+        internal static string AnimaFosterGrowth {
+            get {
+                return ResourceManager.GetString("AnimaFosterGrowth", resourceCulture);
             }
         }
 
@@ -273,15 +285,33 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string CraftStillNeeds {
+            get {
+                return ResourceManager.GetString("CraftStillNeeds", resourceCulture);
+            }
+        }
+
         internal static string CraftWithArtisan {
             get {
                 return ResourceManager.GetString("CraftWithArtisan", resourceCulture);
             }
         }
 
+        internal static string DesynthFailed {
+            get {
+                return ResourceManager.GetString("DesynthFailed", resourceCulture);
+            }
+        }
+
         internal static string DoThisStep {
             get {
                 return ResourceManager.GetString("DoThisStep", resourceCulture);
+            }
+        }
+
+        internal static string DutiesGaveNothing {
+            get {
+                return ResourceManager.GetString("DutiesGaveNothing", resourceCulture);
             }
         }
 
@@ -534,6 +564,18 @@ namespace RelicTracker.Resources.Relics {
         internal static string MaterialsCountsJobToolAsFirstCategoryLucisThenBuyThisToolForGil {
             get {
                 return ResourceManager.GetString("MaterialsCountsJobToolAsFirstCategoryLucisThenBuyThisToolForGil", resourceCulture);
+            }
+        }
+
+        internal static string MeldFailed {
+            get {
+                return ResourceManager.GetString("MeldFailed", resourceCulture);
+            }
+        }
+
+        internal static string MeldNotCertain {
+            get {
+                return ResourceManager.GetString("MeldNotCertain", resourceCulture);
             }
         }
 
@@ -795,6 +837,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerDesynth {
+            get {
+                return ResourceManager.GetString("RunnerDesynth", resourceCulture);
+            }
+        }
+
         internal static string RunnerDigMap {
             get {
                 return ResourceManager.GetString("RunnerDigMap", resourceCulture);
@@ -810,6 +858,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerDismiss {
             get {
                 return ResourceManager.GetString("RunnerDismiss", resourceCulture);
+            }
+        }
+
+        internal static string RunnerDismount {
+            get {
+                return ResourceManager.GetString("RunnerDismount", resourceCulture);
             }
         }
 
@@ -834,6 +888,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerEquip {
             get {
                 return ResourceManager.GetString("RunnerEquip", resourceCulture);
+            }
+        }
+
+        internal static string RunnerFarmDuties {
+            get {
+                return ResourceManager.GetString("RunnerFarmDuties", resourceCulture);
             }
         }
 
@@ -1194,6 +1254,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerZodiacBooks {
             get {
                 return ResourceManager.GetString("RunnerZodiacBooks", resourceCulture);
+            }
+        }
+
+        internal static string SandNotOffered {
+            get {
+                return ResourceManager.GetString("SandNotOffered", resourceCulture);
             }
         }
 

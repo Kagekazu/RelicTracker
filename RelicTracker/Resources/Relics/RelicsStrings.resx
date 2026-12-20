@@ -782,4 +782,37 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="JobNotStarted" xml:space="preserve">
     <value>Not started</value>
   </data>
+  <data name="RunnerFarmDuties" xml:space="preserve">
+    <value>Run duties for {0}</value>
+  </data>
+  <data name="DutiesGaveNothing" xml:space="preserve">
+    <value>The duties gave no {0}. They may not count when run with NPCs, so get the rest another way.</value>
+  </data>
+  <data name="SandNotOffered" xml:space="preserve">
+    <value>Ulan didn't offer the ink and mist trade, or there is none left to trade.</value>
+  </data>
+  <data name="AnimaFosterGrowth" xml:space="preserve">
+    <value>The sand and umbrite are ready. Talk to Ulan with the weapon equipped, choose "Foster the anima's growth" and pick your stats. Then press Do this step again.</value>
+  </data>
+  <data name="RunnerDesynth" xml:space="preserve">
+    <value>Desynthesize for {0}</value>
+  </data>
+  <data name="AgedPartsLimit" xml:space="preserve">
+    <value>Spent the {0:N0} gil set for aged parts. Still missing: {1}.</value>
+  </data>
+  <data name="DesynthFailed" xml:space="preserve">
+    <value>The game didn't desynthesize the item. Try one by hand, then try again.</value>
+  </data>
+  <data name="MeldFailed" xml:space="preserve">
+    <value>The materia couldn't be melded. Meld it yourself, then try again.</value>
+  </data>
+  <data name="MeldNotCertain" xml:space="preserve">
+    <value>This meld isn't certain to succeed, so it was left alone.</value>
+  </data>
+  <data name="CraftStillNeeds" xml:space="preserve">
+    <value>Got what's possible. Still needed, for example from the market board: {0}.</value>
+  </data>
+  <data name="RunnerDismount" xml:space="preserve">
+    <value>Dismount</value>
+  </data>
 </root>

@@ -255,4 +255,16 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   <data name="DiscardJunkWarning" xml:space="preserve">
     <value>元には戻せません。</value>
   </data>
+  <data name="ZodiacWithBooks" xml:space="preserve">
+    <value>アニムスの書と一緒にゾディアックのクエストを進める</value>
+  </data>
+  <data name="ZodiacWithBooksTooltip" xml:space="preserve">
+    <value>2本目の武器から有効です。4つのゾディアッククエストは、書で行くダンジョンのうち10か所のアイテムを使うため、同じダンジョンを2回回らずに済みます。書の順番を調整し、クエストが最初に求めるものを購入します：武器ごとに300,000ギル、40,000軍票、詩学400（どれも後で必要になります）。</value>
+  </data>
+  <data name="AgedPartsGil" xml:space="preserve">
+    <value>1回あたりの古びた部品の予算（ギル）</value>
+  </data>
+  <data name="AgedPartsGilTooltip" xml:space="preserve">
+    <value>ゾディアックの製作には、分解でしか手に入らない8種類の部品が必要です。Reliquaryは古びたアイテムを1個3,000ギルで購入し、部品がそろうかこの金額を使い切るまで分解します。1部品あたり平均約6回かかるため、武器1本で約130,000ギルです。0にすると購入しません。</value>
+  </data>
 </root>

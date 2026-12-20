@@ -786,4 +786,37 @@
   <data name="JobNotStarted" xml:space="preserve">
     <value>시작 안 함</value>
   </data>
+  <data name="RunnerFarmDuties" xml:space="preserve">
+    <value>{0} 임무 진행</value>
+  </data>
+  <data name="DutiesGaveNothing" xml:space="preserve">
+    <value>임무에서 {0}을(를) 얻지 못했습니다. NPC와 함께하면 인정되지 않을 수 있으니 나머지는 다른 방법으로 구하세요.</value>
+  </data>
+  <data name="SandNotOffered" xml:space="preserve">
+    <value>울란이 잉크와 안개 교환을 제시하지 않았거나 교환할 재료가 없습니다.</value>
+  </data>
+  <data name="AnimaFosterGrowth" xml:space="preserve">
+    <value>모래와 엄브라이트가 준비되었습니다. 무기를 착용하고 울란에게 말을 걸어 아니마를 성장시키고 능력치를 고르세요. 그다음 '이 단계 실행'을 다시 누르세요.</value>
+  </data>
+  <data name="RunnerDesynth" xml:space="preserve">
+    <value>{0}을(를) 위해 분해</value>
+  </data>
+  <data name="AgedPartsLimit" xml:space="preserve">
+    <value>낡은 부품용으로 설정한 {0:N0}길을 모두 사용했습니다. 아직 부족한 것: {1}.</value>
+  </data>
+  <data name="DesynthFailed" xml:space="preserve">
+    <value>게임이 아이템을 분해하지 않았습니다. 직접 하나 분해한 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="MeldFailed" xml:space="preserve">
+    <value>마테리아를 장착하지 못했습니다. 직접 장착한 뒤 다시 시도하세요.</value>
+  </data>
+  <data name="MeldNotCertain" xml:space="preserve">
+    <value>이 장착은 성공이 확실하지 않아 진행하지 않았습니다.</value>
+  </data>
+  <data name="CraftStillNeeds" xml:space="preserve">
+    <value>구할 수 있는 것은 모두 구했습니다. 시장 게시판 등에서 아직 필요한 것: {0}.</value>
+  </data>
+  <data name="RunnerDismount" xml:space="preserve">
+    <value>탈것에서 내리기</value>
+  </data>
 </root>

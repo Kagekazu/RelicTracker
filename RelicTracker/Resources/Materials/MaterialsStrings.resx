@@ -128,9 +128,6 @@
   <data name="CountPerPiece" xml:space="preserve">
     <value>{0:N0} per piece</value>
   </data>
-  <data name="CraftStepWithArtisan" xml:space="preserve">
-    <value>Craft {0} with Artisan</value>
-  </data>
   <data name="FirstLucisTool" xml:space="preserve">
     <value>First Lucis tool</value>
   </data>
@@ -279,5 +276,11 @@
   </data>
   <data name="TakeFromRetainers" xml:space="preserve">
     <value>Take from retainers</value>
+  </data>
+  <data name="CraftMissingTitle" xml:space="preserve">
+    <value>These can't be fetched automatically. Click a name to copy it for the market board:</value>
+  </data>
+  <data name="AgedPartsHint" xml:space="preserve">
+    <value>Comes from desynthesis. Set "Gil for aged parts per run" in Setup and Reliquary gets these for you.</value>
   </data>
 </root>

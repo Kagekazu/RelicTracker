@@ -45,6 +45,18 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string AgedPartsGil {
+            get {
+                return ResourceManager.GetString("AgedPartsGil", resourceCulture);
+            }
+        }
+
+        internal static string AgedPartsGilTooltip {
+            get {
+                return ResourceManager.GetString("AgedPartsGilTooltip", resourceCulture);
+            }
+        }
+
         internal static string AutoDutyRunsBookDungeons {
             get {
                 return ResourceManager.GetString("AutoDutyRunsBookDungeons", resourceCulture);
@@ -468,6 +480,18 @@ namespace RelicTracker.Resources.Setup {
         internal static string ZodiacGrindDutyTooltip {
             get {
                 return ResourceManager.GetString("ZodiacGrindDutyTooltip", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacWithBooks {
+            get {
+                return ResourceManager.GetString("ZodiacWithBooks", resourceCulture);
+            }
+        }
+
+        internal static string ZodiacWithBooksTooltip {
+            get {
+                return ResourceManager.GetString("ZodiacWithBooksTooltip", resourceCulture);
             }
         }
     }

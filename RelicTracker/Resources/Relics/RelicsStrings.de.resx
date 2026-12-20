@@ -783,4 +783,37 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="JobNotStarted" xml:space="preserve">
     <value>Nicht begonnen</value>
   </data>
+  <data name="RunnerFarmDuties" xml:space="preserve">
+    <value>Inhalte für {0} absolvieren</value>
+  </data>
+  <data name="DutiesGaveNothing" xml:space="preserve">
+    <value>Die Inhalte haben kein {0} gebracht. Mit NPCs zählen sie vielleicht nicht, besorge den Rest also anders.</value>
+  </data>
+  <data name="SandNotOffered" xml:space="preserve">
+    <value>Ulan hat den Tausch von Tinte und Nebel nicht angeboten, oder es ist nichts mehr zum Tauschen da.</value>
+  </data>
+  <data name="AnimaFosterGrowth" xml:space="preserve">
+    <value>Sand und Umbrit sind bereit. Sprich mit angelegter Waffe mit Ulan, lass die Anima wachsen und wähle deine Werte. Drücke danach noch einmal „Diesen Schritt erledigen“.</value>
+  </data>
+  <data name="RunnerDesynth" xml:space="preserve">
+    <value>Für {0} verwerten</value>
+  </data>
+  <data name="AgedPartsLimit" xml:space="preserve">
+    <value>Die für gealterte Teile festgelegten {0:N0} Gil sind ausgegeben. Es fehlt noch: {1}.</value>
+  </data>
+  <data name="DesynthFailed" xml:space="preserve">
+    <value>Das Spiel hat den Gegenstand nicht verwertet. Verwerte einen von Hand und versuche es dann noch einmal.</value>
+  </data>
+  <data name="MeldFailed" xml:space="preserve">
+    <value>Die Materia konnte nicht eingesetzt werden. Setze sie selbst ein und versuche es dann noch einmal.</value>
+  </data>
+  <data name="MeldNotCertain" xml:space="preserve">
+    <value>Dieses Einsetzen gelingt nicht sicher, deshalb wurde es nicht ausgeführt.</value>
+  </data>
+  <data name="CraftStillNeeds" xml:space="preserve">
+    <value>Alles Mögliche ist besorgt. Es fehlt noch, zum Beispiel vom Marktbrett: {0}.</value>
+  </data>
+  <data name="RunnerDismount" xml:space="preserve">
+    <value>Absteigen</value>
+  </data>
 </root>

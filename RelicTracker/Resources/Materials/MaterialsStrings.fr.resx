@@ -128,9 +128,6 @@
   <data name="CountPerPiece" xml:space="preserve">
     <value>{0:N0} par pièce</value>
   </data>
-  <data name="CraftStepWithArtisan" xml:space="preserve">
-    <value>Fabriquer {0} avec Artisan</value>
-  </data>
   <data name="FirstLucisTool" xml:space="preserve">
     <value>Premier outil lucis</value>
   </data>
@@ -279,5 +276,11 @@
   </data>
   <data name="TakeFromRetainers" xml:space="preserve">
     <value>Récupérer chez les servants</value>
+  </data>
+  <data name="CraftMissingTitle" xml:space="preserve">
+    <value>Impossible à obtenir automatiquement. Cliquez sur un nom pour le copier et le chercher au tableau des ventes :</value>
+  </data>
+  <data name="AgedPartsHint" xml:space="preserve">
+    <value>S'obtient par recyclage. Réglez « Gils pour les pièces anciennes par passage » dans la configuration et Reliquary s'en charge.</value>
   </data>
 </root>

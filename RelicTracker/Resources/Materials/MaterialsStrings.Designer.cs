@@ -51,6 +51,12 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
+        internal static string AgedPartsHint {
+            get {
+                return ResourceManager.GetString("AgedPartsHint", resourceCulture);
+            }
+        }
+
         internal static string AlsoShowMaterialsYouAlreadyHaveEnoughOf {
             get {
                 return ResourceManager.GetString("AlsoShowMaterialsYouAlreadyHaveEnoughOf", resourceCulture);
@@ -195,9 +201,9 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
-        internal static string CraftStepWithArtisan {
+        internal static string CraftMissingTitle {
             get {
-                return ResourceManager.GetString("CraftStepWithArtisan", resourceCulture);
+                return ResourceManager.GetString("CraftMissingTitle", resourceCulture);
             }
         }
 

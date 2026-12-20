@@ -32,12 +32,12 @@ You always see what's left for you first, and **Stop** works at any time.
 
 | Relic | Reliquary does | You do |
 |---|---|---|
-| Zodiac weapons | Quests and trades, Atma, Animus books with their hunts, dungeons, FATEs and leves, Alexandrite maps, the Novus scroll and its infusions, Nexus light, Zodiac crafts, Mahatma | Melding the first weapon, Paladin's Holy Shield books, buying the Novus materia on the market board, recreating extra Zodiac weapons |
-| Anima weapons | Quests with their dungeons and trials, Luminous crystals, filling the weapon with aether, tomestone and Grand Company items | Earning Grand Company seals, Crystal Sand |
+| Zodiac weapons | Quests and trades, Atma, Animus books with their hunts, dungeons, FATEs and leves, Alexandrite maps, the Novus scroll and its infusions, Nexus light, Zodiac crafts with their desynthesized parts, melding the first weapon, Mahatma | Paladin's Holy Shield books, buying the Novus materia on the market board, recreating extra Zodiac weapons |
+| Anima weapons | Quests with their dungeons and trials, Luminous crystals, filling the weapon with aether, tomestone and Grand Company items, Crystal Sand | Earning Grand Company seals, growing the anima with Ulan |
 | Eureka weapons | Trades with Gerolt | Everything you farm inside Eureka |
-| Resistance weapons | Quests, Thavnairian Scalepowder | Everything you farm inside Bozja |
+| Resistance weapons | Quests, Thavnairian Scalepowder, the memories that drop from FATEs or level 60 and 70 dungeons | Everything you farm inside Bozja |
 | Manderville weapons | Quests, materials, turn-ins | Choosing stats on the last two |
-| Phantom weapons | Quests, crafts, trades, Occult Crescent drops | The roulettes one quest asks for |
+| Phantom weapons | Quests, crafts, trades, Occult Crescent drops, Crystal Paste from The Merchant's Tale | The roulettes one quest asks for |
 | Lucis tools | Class quests, materials, trades | Levelling to 50, melding for some class quests |
 | Skysteel tools | Materials, collectables, trades, quests | Diadem materials, collectable fish |
 | Resplendent tools | Crafter tools, start to finish | Gatherer and fisher achievements |
@@ -59,6 +59,7 @@ The **Materials** tab adds up what all your jobs still need:
 
 - **Buy all** buys what shops and NPCs sell
 - **Take from retainers** gets what your current stages need
+- **Craft all** gets the crafting materials it can and crafts everything you're short on, then lists what's left for the market board
 - for Novus it lists the materia to buy, with spares for failed infusions
 - click an item's name to copy it, so you can paste it into the market board
 
@@ -67,7 +68,9 @@ In **Setup** (the gear) you can also:
 - pick the duty for tomestones, and the one for Nexus light and Mahatma. By default Reliquary chooses that one by your job's level
 - pick the stats for your Novus weapon. By default it uses as few as possible, which is usually cheapest
 - choose when to repair, and how often to retry a failed levequest
+- set how much gil the aged parts for the Zodiac crafts may cost
 - turn off tomestone farming, or turn on discarding junk and looking for FATEs on other worlds
+- do the Zodiac quests along with the Animus books, which saves up to 10 dungeon runs from your second weapon on
 - use your own Dalamud theme
 
 It tracks ultimate weapons too, and comes in English, German, French, Japanese, Korean and Chinese.

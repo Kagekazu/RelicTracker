@@ -255,4 +255,16 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   <data name="DiscardJunkWarning" xml:space="preserve">
     <value>C'est irréversible.</value>
   </data>
+  <data name="ZodiacWithBooks" xml:space="preserve">
+    <value>Faire les quêtes du Zodiaque en même temps que les livres Animus</value>
+  </data>
+  <data name="ZodiacWithBooksTooltip" xml:space="preserve">
+    <value>À partir de votre deuxième arme. Les quatre quêtes du Zodiaque demandent des objets de 10 des donjons visités pour les livres, ce qui évite de les refaire. L'ordre des livres est adapté et les premiers objets demandés sont achetés : 300 000 gils, 40 000 sceaux de compagnie et 400 mémoquartz poétiques par arme, nécessaires plus tard de toute façon.</value>
+  </data>
+  <data name="AgedPartsGil" xml:space="preserve">
+    <value>Gils pour les pièces anciennes par passage</value>
+  </data>
+  <data name="AgedPartsGilTooltip" xml:space="preserve">
+    <value>Les objets du Zodiaque demandent 8 pièces anciennes qui ne viennent que du recyclage. Reliquary achète les objets anciens à 3 000 gils pièce et les recycle jusqu'à obtenir les pièces ou dépenser cette somme. Une pièce demande environ 6 essais en moyenne, soit environ 130 000 gils par arme. À 0, rien n'est acheté.</value>
+  </data>
 </root>

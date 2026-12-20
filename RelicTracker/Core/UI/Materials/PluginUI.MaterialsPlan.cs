@@ -281,14 +281,12 @@ public sealed partial class PluginUI
                     break;
                 }
 
-                var steps = rows.Where(row => row.Short > 0).SelectMany(row => row.ForSteps).Distinct(StringComparer.OrdinalIgnoreCase)
-                    .Where(step => !ArtisanIpc.IsPerJobStep(step) && ArtisanIpc.TryGetRelicToolListId(step, ArtisanIpc.AllClassesSlot, out _))
-                    .ToArray();
-                if (steps.Length > 0)
+                (uint Item, bool Hq, int Short)[] wanted = [.. rows.Where(row => row.Resolved && row.Short > 0 && PrimaryItemId(row) != 0)
+                    .Select(row => (PrimaryItemId(row), row.DisplayMaterial.EndsWith(ShoppingListBuilder.HqMark, StringComparison.Ordinal), (int)row.Short))];
+                if (wanted.Length > 0)
                 {
-                    DrawRunButton(MaterialsStrings.CraftAll, $"{scope}: {title}", () => [.. steps.Select(step => WithCraftPrep(
-                        ArtisanListAction(Loc.Format(MaterialsStrings.CraftStepWithArtisan, GameText.Name(step)), step, ArtisanIpc.AllClassesSlot),
-                        () => CraftSet(line, step), (ECommons.ExcelServices.Job)Svc.PlayerState.ClassJob.RowId))]);
+                    DrawRunButton(MaterialsStrings.CraftAll, $"{scope}: {title}", () => [CraftAllAction(MaterialsStrings.CraftAll, wanted)]);
+                    DrawMissingForCraft([.. wanted.Select(item => (item.Item, item.Short))]);
                 }
 
                 break;
@@ -334,6 +332,35 @@ public sealed partial class PluginUI
 
         DrawRunButton(MaterialsStrings.BuyAll, runTitle, () => [.. groups.Select(pair => BuyAction(pair.Key, pair.Value))]);
         DrawKnightshopperSaveAllButton(groups, listScope, listPurpose);
+    }
+
+    private const long CraftMissingRefreshMs = 5_000;
+    private long craftMissingAt = long.MinValue;
+    private string craftMissingKey = string.Empty;
+    private List<Runner.Crafting.CraftPlan.Material> craftMissing = [];
+
+    private void DrawMissingForCraft((uint Item, int Short)[] wanted)
+    {
+        var key = string.Join(",", wanted);
+        if (key != craftMissingKey || Environment.TickCount64 - craftMissingAt > CraftMissingRefreshMs)
+        {
+            (craftMissingKey, craftMissingAt) = (key, Environment.TickCount64);
+            craftMissing = [.. CraftMaterials(wanted, (ECommons.ExcelServices.Job)Svc.PlayerState.ClassJob.RowId).Where(material => material.Source == Runner.Crafting.CraftPlan.ESource.Missing)];
+        }
+
+        if (craftMissing.Count == 0)
+        {
+            return;
+        }
+
+        DrawWrapped(MutedColor, MaterialsStrings.CraftMissingTitle);
+        foreach (var material in craftMissing)
+        {
+            DrawItemRow(material.ItemId, ItemDisplayNames.Resolve(material.ItemId), Loc.Format(MaterialsStrings.CountNeeded, material.Amount), false,
+                Runner.Crafting.AgedParts.Sources.ContainsKey(material.ItemId) && config.AgedPartsGil < Runner.Crafting.AgedParts.Price ? MaterialsStrings.AgedPartsHint : string.Empty);
+        }
+
+        ImGui.Separator();
     }
 
     private void DrawRunButton(string label, string runTitle, Func<List<StepAction>> actions, bool sameLine = true)

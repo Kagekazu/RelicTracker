@@ -124,7 +124,7 @@ public static unsafe class ZodiacProgress
         return item != null && (item->Flags & InventoryItem.ItemFlags.Relic) != 0 ? item->SpiritbondOrCollectability : null;
     }
 
-    private static InventoryItem* Find(uint itemId)
+    internal static InventoryItem* Find(uint itemId)
     {
         var manager = InventoryManager.Instance();
         if (manager == null || itemId == 0)

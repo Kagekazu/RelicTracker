@@ -128,9 +128,6 @@
   <data name="CountPerPiece" xml:space="preserve">
     <value>1部位につき {0:N0}</value>
   </data>
-  <data name="CraftStepWithArtisan" xml:space="preserve">
-    <value>Artisanで{0}を製作</value>
-  </data>
   <data name="FirstLucisTool" xml:space="preserve">
     <value>最初のルキスツール</value>
   </data>
@@ -279,5 +276,11 @@
   </data>
   <data name="TakeFromRetainers" xml:space="preserve">
     <value>リテイナーから取り出す</value>
+  </data>
+  <data name="CraftMissingTitle" xml:space="preserve">
+    <value>これらは自動で入手できません。名前をクリックするとコピーされ、マーケットボードで検索できます：</value>
+  </data>
+  <data name="AgedPartsHint" xml:space="preserve">
+    <value>分解で手に入ります。セットアップで「1回あたりの古びた部品の予算（ギル）」を設定すると、Reliquaryが集めます。</value>
   </data>
 </root>

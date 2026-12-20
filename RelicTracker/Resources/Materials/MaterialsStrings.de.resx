@@ -128,9 +128,6 @@
   <data name="CountPerPiece" xml:space="preserve">
     <value>{0:N0} pro Teil</value>
   </data>
-  <data name="CraftStepWithArtisan" xml:space="preserve">
-    <value>{0} mit Artisan herstellen</value>
-  </data>
   <data name="FirstLucisTool" xml:space="preserve">
     <value>Erstes Lucis-Werkzeug</value>
   </data>
@@ -279,5 +276,11 @@
   </data>
   <data name="TakeFromRetainers" xml:space="preserve">
     <value>Von Gehilfen holen</value>
+  </data>
+  <data name="CraftMissingTitle" xml:space="preserve">
+    <value>Diese lassen sich nicht automatisch besorgen. Klicke auf einen Namen, um ihn für das Marktbrett zu kopieren:</value>
+  </data>
+  <data name="AgedPartsHint" xml:space="preserve">
+    <value>Entsteht durch Verwertung. Lege in der Einrichtung „Gil für gealterte Teile pro Durchlauf“ fest, dann besorgt Reliquary sie für dich.</value>
   </data>
 </root>

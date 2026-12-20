@@ -13,13 +13,17 @@ public static class CraftPlan
         Func<Job, int> Level,
         Func<uint, int> InRetainers,
         Func<uint, bool> SoldForGil,
-        Func<uint, bool> Gatherable);
+        Func<uint, bool> Gatherable,
+        Func<uint, bool> Fishable,
+        Func<uint, bool> Desynthesizable);
 
     public enum ESource
     {
         Retainers,
         Vendor,
         Gathering,
+        Fishing,
+        Desynthesis,
         Missing,
     }
 
@@ -55,6 +59,8 @@ public static class CraftPlan
 
             ESource source = sources.SoldForGil(itemId) ? ESource.Vendor
                 : sources.Gatherable(itemId) ? ESource.Gathering
+                : sources.Fishable(itemId) ? ESource.Fishing
+                : sources.Desynthesizable(itemId) ? ESource.Desynthesis
                 : ESource.Missing;
             plan.Add(new(itemId, rest, total, source));
         }

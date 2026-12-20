@@ -2,6 +2,7 @@ using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
+using RelicTracker.Runner;
 
 namespace RelicTracker;
 
@@ -255,6 +256,10 @@ public sealed partial class PluginUI
             case ("A Relic Reborn", "Novus"):
                 var scroll = ZodiacProgress.Scroll(NovusOf(line, slot));
                 return item == Alexandrite ? (uint)scroll.Infused : item == SuperiorEnchantedInk && scroll.Held ? need : 0;
+            case ("A Relic Reborn", "Zodiac"):
+                return ZodiacOverlap.Delivered(item, ZodiacSequence);
+            case ("Anima Weapons", "Reconditioned") when item is CrystalSand or Umbrite && slot < line.JobList.Count:
+                return UsedOnGrowth(line.JobList[slot], need);
             case ("Anima Weapons", "Complete") when item == Pneumite
                 && catalog.QuestsFor(line.CollectType, stepName) is { ItemQuests: [{ } soulstone, ..], Repeatable: [var upgrade, ..] }:
                 return GetOnCharacterItemCount(soulstone.Item) > 0 || QuestSequence(upgrade) > soulstone.FromSequence ? need : 0;
@@ -271,7 +276,7 @@ public sealed partial class PluginUI
     private uint ZodiacBaseWeapon(int slot) => data.Expansions["ARR"].Materials
         .FirstOrDefault(row => row is { Step: "Relic", Obtain: "craft" } && slot < row.Jobs.Count && row.Jobs[slot] == true)?.MaterialIds.FirstOrDefault() ?? 0;
 
-    private string? ZodiacMelding(RelicLine line, string stepName, int slot)
+    private (uint Weapon, StepItem Materia)? ZodiacMelding(RelicLine line, string stepName, int slot)
     {
         if (line.CollectType != "A Relic Reborn" || stepName != "Relic" || QuestSequence(ZodiacQuest(line, slot)) >= ZodiacWeaponTakenAt)
         {
@@ -281,7 +286,7 @@ public sealed partial class PluginUI
         var weapon = ZodiacBaseWeapon(slot);
         var materia = GetStepItems(line, stepName, slot).FirstOrDefault(item => item.Obtain != "craft" && item.ObtainVia != "Tomestones");
         return materia.ItemId != 0 && ZodiacProgress.Melded(weapon, materia.ItemId) < materia.Need
-            ? Loc.Format(RelicsStrings.RunnerMeldMateria, $"{materia.Need:N0} × {materia.Name}", ItemDisplayNames.Resolve(weapon))
+            ? (weapon, materia)
             : null;
     }
 

@@ -39,7 +39,10 @@ internal static class ArtisanIpc
 
     [EzIPC] private static Func<int, uint, uint> GetRelicToolListId { get; set; } = null!;
     [EzIPC(wrapper: SafeWrapper.None)] private static Action<int> StartListById { get; set; } = null!;
+    [EzIPC(wrapper: SafeWrapper.None)] private static Action<ushort, int> CraftItem { get; set; } = null!;
+    [EzIPC] private static Action<bool> SetEnduranceStatus { get; set; } = null!;
     [EzIPC("IsBusy")] private static Func<bool> Busy { get; set; } = null!;
+    private static bool _crafting;
     [EzIPC] private static Func<bool> IsListPaused { get; set; } = null!;
     [EzIPC] private static Func<bool> GetStopRequest { get; set; } = null!;
 
@@ -86,6 +89,38 @@ internal static class ArtisanIpc
             Svc.Log.Warning(ex, "[Reliquary] Artisan.StartListById failed.");
             error = IntegrationsStrings.ArtisanDidntStartTheListTryAgain;
             return false;
+        }
+    }
+
+    public static bool TryCraft(uint recipe, int amount, out string? error)
+    {
+        error = null;
+        if (IsBusy())
+        {
+            error = IntegrationsStrings.ArtisanIsAlreadyCrafting;
+            return false;
+        }
+
+        try
+        {
+            CraftItem((ushort)recipe, amount);
+            _crafting = true;
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Svc.Log.Warning(ex, "[Reliquary] Artisan.CraftItem failed.");
+            error = IntegrationsStrings.ArtisanDidntStartTheListTryAgain;
+            return false;
+        }
+    }
+
+    public static void StopOurs()
+    {
+        if (_crafting)
+        {
+            _crafting = false;
+            SetEnduranceStatus(false);
         }
     }
 

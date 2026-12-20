@@ -786,4 +786,37 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="JobNotStarted" xml:space="preserve">
     <value>Pas commencé</value>
   </data>
+  <data name="RunnerFarmDuties" xml:space="preserve">
+    <value>Faire des missions pour {0}</value>
+  </data>
+  <data name="DutiesGaveNothing" xml:space="preserve">
+    <value>Les missions n'ont donné aucun {0}. Elles ne comptent peut-être pas avec des PNJ, obtenez le reste autrement.</value>
+  </data>
+  <data name="SandNotOffered" xml:space="preserve">
+    <value>Ulan n'a pas proposé l'échange d'encre et de brume, ou il n'en reste plus à échanger.</value>
+  </data>
+  <data name="AnimaFosterGrowth" xml:space="preserve">
+    <value>Le sable et l'ombrite sont prêts. Parlez à Ulan avec l'arme équipée, faites grandir l'anima et choisissez vos statistiques. Appuyez ensuite à nouveau sur « Faire cette étape ».</value>
+  </data>
+  <data name="RunnerDesynth" xml:space="preserve">
+    <value>Recycler pour {0}</value>
+  </data>
+  <data name="AgedPartsLimit" xml:space="preserve">
+    <value>Les {0:N0} gils prévus pour les pièces anciennes sont dépensés. Il manque encore : {1}.</value>
+  </data>
+  <data name="DesynthFailed" xml:space="preserve">
+    <value>Le jeu n'a pas recyclé l'objet. Recyclez-en un à la main, puis réessayez.</value>
+  </data>
+  <data name="MeldFailed" xml:space="preserve">
+    <value>La matéria n'a pas pu être sertie. Sertissez-la vous-même, puis réessayez.</value>
+  </data>
+  <data name="MeldNotCertain" xml:space="preserve">
+    <value>La réussite de ce sertissage n'est pas certaine, il n'a donc pas été fait.</value>
+  </data>
+  <data name="CraftStillNeeds" xml:space="preserve">
+    <value>Tout ce qui est possible a été obtenu. Il manque encore, par exemple au tableau des ventes : {0}.</value>
+  </data>
+  <data name="RunnerDismount" xml:space="preserve">
+    <value>Descendre de monture</value>
+  </data>
 </root>

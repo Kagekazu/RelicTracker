@@ -334,6 +334,20 @@ LUMINOUS_ZONES = {
     "Wind": "The Sea of Clouds", "Fire": "Azys Lla", "Lightning": "The Churning Mists",
     "Ice": "Coerthas Western Highlands", "Earth": "The Dravanian Forelands", "Water": "The Dravanian Hinterlands",
 }
+# Server-side drops, from consolegameswiki (2026-12-20). Only the first three are certain, on a gold rating.
+FATE_DROPS = {
+    "Tortured Memory of the Dying": ["The Sea of Clouds", "Coerthas Western Highlands"],
+    "Sorrowful Memory of the Dying": ["The Dravanian Forelands", "The Churning Mists"],
+    "Harrowing Memory of the Dying": ["Azys Lla", "The Dravanian Hinterlands"],
+    "Verdigris Demiatma": ["Kozama'uka"],
+}
+REGION_DROPS = {"Haunting Memory of the Dying": "Gyr Abania", "Vexatious Memory of the Dying": "Othard"}
+# Best first. The memories and Raw Emotion only drop in synced runs; whether Duty Support counts is unknown.
+DUTY_DROPS = {
+    "Bitter Memory of the Dying": [(141, "Support"), (38, "Support")],
+    "Raw Emotion": [(247, "Support"), (611, "Support")],
+    "Crystal Paste": [(1066, "Variant")],
+}
 OVERWORLD = "1"
 ESCORT_RULE = "3"
 
@@ -377,6 +391,18 @@ def build_fates(lines):
         items[ids[f"Atma of the {sign}"]] = {"zones": [by_name[zone_name]]}
     for element, zone_name in LUMINOUS_ZONES.items():
         items[ids[f"Luminous {element} Crystal"]] = {"zones": [by_name[zone_name]]}
+    for material, zone_names in FATE_DROPS.items():
+        items[ids[material]] = {"zones": [by_name[name] for name in zone_names]}
+    for material, region in REGION_DROPS.items():
+        items[ids[material]] = {"zones": [zone for zone, (zone_region, _) in zones.items() if zone_region == region]}
+    cfc_header, cfcs = load_sheet(SHEETS, "ContentFinderCondition")
+    cfcs = {row[0]: dict(zip(cfc_header, row)) for row in cfcs}
+    duties = {}
+    for material, contents in DUTY_DROPS.items():
+        rows = [(cfcs[str(content)], mode) for content, mode in contents]
+        duties[str(ids[material])] = [
+            {"content": int(cfc["#"]), "territory": int(cfc["TerritoryType"]), "level": int(cfc["ClassJobLevelRequired"]),
+             "itemLevel": int(cfc["ItemLevelRequired"]), "mode": mode} for cfc, mode in rows]
     quests = {row["material"]: row.get("unlockQuest") for rows in extra.values() for row in rows}
     _, fates = load_sheet(SHEETS, "Fate")
     fate_ids = {int(row[0]) for row in fates if row[0].isdigit()}
@@ -389,9 +415,21 @@ def build_fates(lines):
         occult[str(ids[material])] = {**horn, "quest": quests[material], "fates": fate_list, "criticalEncounters": ce_list}
     return {
         "occult": occult,
+        "duties": duties,
+        # acceptFirst: the drops only appear while the stage's own quest is active.
         "steps": {
-            "A Relic Reborn": {"Atma": {"equipPrevious": True}},
-            "Anima Weapons": {"Animated": {"equipPrevious": False}},
+            "A Relic Reborn": {"Atma": {"equipPrevious": True, "acceptFirst": False}},
+            "Anima Weapons": {"Animated": {"equipPrevious": False, "acceptFirst": True}},
+            "Resistance Weapons": {
+                "Augmented": {"equipPrevious": False, "acceptFirst": True},
+                "Recollection": {"equipPrevious": False, "acceptFirst": True},
+                "Augmented Law's Order": {"equipPrevious": False, "acceptFirst": False},
+                "Blade's": {"equipPrevious": False, "acceptFirst": True},
+            },
+            "Phantom Weapons": {
+                "Penumbrae": {"equipPrevious": False, "acceptFirst": False},
+                "Obscurum": {"equipPrevious": False, "acceptFirst": False},
+            },
         },
         "items": {str(item): entry for item, entry in items.items()},
         # The Fate sheet's Rule 3 rows are escorts ("Run Like a Flame", "Absolutely, Positively"); skipped when farming.

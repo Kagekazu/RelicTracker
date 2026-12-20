@@ -16547,6 +16547,204 @@
       "obtain": "content"
     },
     {
+      "step": "Animated",
+      "material": "Astral Nodule",
+      "perUnit": 0,
+      "jobs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "role": "quest",
+      "materialIds": [
+        13575
+      ]
+    },
+    {
+      "step": "Animated",
+      "material": "Luminous Wind Crystal",
+      "perUnit": 1,
+      "jobs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "role": "covers",
+      "craftOf": "Astral Nodule",
+      "materialIds": [
+        13570
+      ]
+    },
+    {
+      "step": "Animated",
+      "material": "Luminous Fire Crystal",
+      "perUnit": 1,
+      "jobs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "role": "covers",
+      "craftOf": "Astral Nodule",
+      "materialIds": [
+        13571
+      ]
+    },
+    {
+      "step": "Animated",
+      "material": "Luminous Lightning Crystal",
+      "perUnit": 1,
+      "jobs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "role": "covers",
+      "craftOf": "Astral Nodule",
+      "materialIds": [
+        13573
+      ]
+    },
+    {
+      "step": "Animated",
+      "material": "Umbral Nodule",
+      "perUnit": 0,
+      "jobs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "role": "quest",
+      "materialIds": [
+        13576
+      ]
+    },
+    {
+      "step": "Animated",
+      "material": "Luminous Ice Crystal",
+      "perUnit": 1,
+      "jobs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "role": "covers",
+      "craftOf": "Umbral Nodule",
+      "materialIds": [
+        13569
+      ]
+    },
+    {
+      "step": "Animated",
+      "material": "Luminous Earth Crystal",
+      "perUnit": 1,
+      "jobs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "role": "covers",
+      "craftOf": "Umbral Nodule",
+      "materialIds": [
+        13572
+      ]
+    },
+    {
+      "step": "Animated",
+      "material": "Luminous Water Crystal",
+      "perUnit": 1,
+      "jobs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "role": "covers",
+      "craftOf": "Umbral Nodule",
+      "materialIds": [
+        13574
+      ]
+    },
+    {
       "step": "Anima",
       "material": "Unidentifiable Bone",
       "perUnit": 10,

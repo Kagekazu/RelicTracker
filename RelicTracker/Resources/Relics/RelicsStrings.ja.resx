@@ -786,4 +786,37 @@
   <data name="JobNotStarted" xml:space="preserve">
     <value>未着手</value>
   </data>
+  <data name="RunnerFarmDuties" xml:space="preserve">
+    <value>{0}のためにコンテンツを周回</value>
+  </data>
+  <data name="DutiesGaveNothing" xml:space="preserve">
+    <value>コンテンツから{0}が手に入りませんでした。NPCとの攻略は対象外かもしれないので、残りは別の方法で集めてください。</value>
+  </data>
+  <data name="SandNotOffered" xml:space="preserve">
+    <value>ウランがインクと霧の交換を提示しなかったか、交換する分が残っていません。</value>
+  </data>
+  <data name="AnimaFosterGrowth" xml:space="preserve">
+    <value>砂とアンブライトがそろいました。武器を装備してウランに話しかけ、アニマを成長させてステータスを選んでください。その後「この段階を実行」をもう一度押してください。</value>
+  </data>
+  <data name="RunnerDesynth" xml:space="preserve">
+    <value>{0}のために分解</value>
+  </data>
+  <data name="AgedPartsLimit" xml:space="preserve">
+    <value>古びた部品用に設定した{0:N0}ギルを使い切りました。まだ足りないもの：{1}。</value>
+  </data>
+  <data name="DesynthFailed" xml:space="preserve">
+    <value>アイテムを分解できませんでした。一度手動で分解してから、もう一度試してください。</value>
+  </data>
+  <data name="MeldFailed" xml:space="preserve">
+    <value>マテリアを装着できませんでした。自分で装着してから、もう一度試してください。</value>
+  </data>
+  <data name="MeldNotCertain" xml:space="preserve">
+    <value>この装着は確実に成功しないため、実行しませんでした。</value>
+  </data>
+  <data name="CraftStillNeeds" xml:space="preserve">
+    <value>入手できるものはすべてそろえました。マーケットボードなどでまだ必要なもの：{0}。</value>
+  </data>
+  <data name="RunnerDismount" xml:space="preserve">
+    <value>マウントから降りる</value>
+  </data>
 </root>

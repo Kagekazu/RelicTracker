@@ -68,6 +68,10 @@ public sealed class Configuration : IPluginConfiguration
 
     public uint ZodiacGrindContent { get; set; }
 
+    public bool ZodiacWithBooks { get; set; }
+
+    public int AgedPartsGil { get; set; }
+
     public HashSet<uint> NovusStats { get; set; } = [];
 
     public int LeveRetries { get; set; } = 3;

@@ -168,6 +168,8 @@ public sealed partial class PluginUI
             }
         }
 
+        HashSet<uint> runBefore = [];
+        HashSet<uint> unpaid = [];
         for (var index = 0; index < book.Dungeons.Count; index++)
         {
             if (current.DungeonDone(index))
@@ -184,6 +186,8 @@ public sealed partial class PluginUI
                 continue;
             }
 
+            PlanZodiacQuest(dungeon.Content, runBefore, actions, unpaid);
+            runBefore.Add(dungeon.Content);
             AddFateCheck();
             if (fatesRun)
             {
@@ -299,7 +303,8 @@ public sealed partial class PluginUI
     {
         var paladin = atma == CurtanaAtma;
         var books = ZodiacProgress.Groups(atma) ?? [];
-        var category = Enumerable.Range(0, books.Length).FirstOrDefault(index => ZodiacProgress.BooksInCategory(atma, index) < books[index], -1);
+        int[] done = [.. Enumerable.Range(0, books.Length).Select(index => ZodiacProgress.BooksInCategory(atma, index))];
+        var category = DoesZodiacQuests ? ZodiacOverlap.NextCategory(books, done) : Enumerable.Range(0, books.Length).FirstOrDefault(index => done[index] < books[index], -1);
         if (category < 0)
         {
             return null;

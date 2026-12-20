@@ -225,4 +225,16 @@
   <data name="DiscardJunkWarning" xml:space="preserve">
     <value>此操作無法復原。</value>
   </data>
+  <data name="ZodiacWithBooks" xml:space="preserve">
+    <value>與 Animus 書一起完成 Zodiac 任務</value>
+  </data>
+  <data name="ZodiacWithBooksTooltip" xml:space="preserve">
+    <value>從第二把武器開始。四個 Zodiac 任務需要書中 10 個迷宮的物品，因此不必重複刷這些迷宮。會為此調整書的順序，並購買任務最先需要的物品：每把武器 300,000 金幣、40,000 軍票和 400 詩學，這些之後本來也需要。</value>
+  </data>
+  <data name="AgedPartsGil" xml:space="preserve">
+    <value>每次用於陳舊部件的金幣</value>
+  </data>
+  <data name="AgedPartsGilTooltip" xml:space="preserve">
+    <value>Zodiac 製作需要 8 種只能透過分解取得的部件。Reliquary 會以每個 3,000 金幣購買陳舊物品並分解，直到集齊部件或用完此金額。每個部件平均約需 6 次，因此每把武器約需 130,000 金幣。設為 0 則不購買。</value>
+  </data>
 </root>

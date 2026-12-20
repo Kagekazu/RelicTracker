@@ -211,6 +211,9 @@ def main() -> int:
     for item, entry in farming.get("items", {}).items():
         if not item.isdigit() or not entry.get("zones") or any(not isinstance(zone, int) or zone <= 0 for zone in entry["zones"]):
             fail(errors, f"fate_farming: item {item} needs an id and at least one zone")
+    for item, duties in farming.get("duties", {}).items():
+        if not item.isdigit() or not duties or any(not duty.get("content") or not duty.get("territory") or duty.get("mode") not in ("Support", "Variant") for duty in duties):
+            fail(errors, f"fate_farming: item {item} needs duties with content, territory and an AutoDuty mode")
     for item, entry in farming.get("occult", {}).items():
         if (not item.isdigit() or entry.get("territory") not in (1252, 1346) or not entry.get("content") or not entry.get("quest")
                 or not (entry.get("fates") or entry.get("criticalEncounters"))):

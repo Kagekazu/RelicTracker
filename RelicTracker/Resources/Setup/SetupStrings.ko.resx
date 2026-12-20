@@ -255,4 +255,16 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   <data name="DiscardJunkWarning" xml:space="preserve">
     <value>되돌릴 수 없습니다.</value>
   </data>
+  <data name="ZodiacWithBooks" xml:space="preserve">
+    <value>Animus 책과 함께 Zodiac 퀘스트 진행</value>
+  </data>
+  <data name="ZodiacWithBooksTooltip" xml:space="preserve">
+    <value>두 번째 무기부터 적용됩니다. 네 개의 Zodiac 퀘스트는 책에서 가는 던전 중 10곳의 아이템을 사용하므로 같은 던전을 두 번 돌지 않아도 됩니다. 책 순서를 맞추고 퀘스트가 먼저 요구하는 것을 구매합니다: 무기당 300,000길, 군표 40,000, 시학 400 (나중에 어차피 필요합니다).</value>
+  </data>
+  <data name="AgedPartsGil" xml:space="preserve">
+    <value>회당 낡은 부품 예산(길)</value>
+  </data>
+  <data name="AgedPartsGilTooltip" xml:space="preserve">
+    <value>Zodiac 제작에는 분해로만 얻는 부품 8종이 필요합니다. Reliquary가 낡은 아이템을 개당 3,000길에 사서 부품이 모이거나 이 금액을 다 쓸 때까지 분해합니다. 부품 하나에 평균 약 6번이 걸려 무기당 약 130,000길이 듭니다. 0이면 구매하지 않습니다.</value>
+  </data>
 </root>

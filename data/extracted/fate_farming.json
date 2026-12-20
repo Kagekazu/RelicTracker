@@ -161,15 +161,88 @@
       ]
     }
   },
+  "duties": {
+    "31576": [
+      {
+        "content": 141,
+        "territory": 1111,
+        "level": 60,
+        "itemLevel": 180,
+        "mode": "Support"
+      },
+      {
+        "content": 38,
+        "territory": 1110,
+        "level": 60,
+        "itemLevel": 142,
+        "mode": "Support"
+      }
+    ],
+    "33767": [
+      {
+        "content": 247,
+        "territory": 1146,
+        "level": 70,
+        "itemLevel": 280,
+        "mode": "Support"
+      },
+      {
+        "content": 611,
+        "territory": 1174,
+        "level": 70,
+        "itemLevel": 360,
+        "mode": "Support"
+      }
+    ],
+    "50059": [
+      {
+        "content": 1066,
+        "territory": 1315,
+        "level": 90,
+        "itemLevel": 0,
+        "mode": "Variant"
+      }
+    ]
+  },
   "steps": {
     "A Relic Reborn": {
       "Atma": {
-        "equipPrevious": true
+        "equipPrevious": true,
+        "acceptFirst": false
       }
     },
     "Anima Weapons": {
       "Animated": {
-        "equipPrevious": false
+        "equipPrevious": false,
+        "acceptFirst": true
+      }
+    },
+    "Resistance Weapons": {
+      "Augmented": {
+        "equipPrevious": false,
+        "acceptFirst": true
+      },
+      "Recollection": {
+        "equipPrevious": false,
+        "acceptFirst": true
+      },
+      "Augmented Law's Order": {
+        "equipPrevious": false,
+        "acceptFirst": false
+      },
+      "Blade's": {
+        "equipPrevious": false,
+        "acceptFirst": true
+      }
+    },
+    "Phantom Weapons": {
+      "Penumbrae": {
+        "equipPrevious": false,
+        "acceptFirst": false
+      },
+      "Obscurum": {
+        "equipPrevious": false,
+        "acceptFirst": false
       }
     }
   },
@@ -262,6 +335,43 @@
     "13574": {
       "zones": [
         399
+      ]
+    },
+    "31573": {
+      "zones": [
+        401,
+        397
+      ]
+    },
+    "31574": {
+      "zones": [
+        398,
+        400
+      ]
+    },
+    "31575": {
+      "zones": [
+        402,
+        399
+      ]
+    },
+    "47745": {
+      "zones": [
+        1188
+      ]
+    },
+    "32957": {
+      "zones": [
+        612,
+        620,
+        621
+      ]
+    },
+    "32958": {
+      "zones": [
+        613,
+        614,
+        622
       ]
     }
   },

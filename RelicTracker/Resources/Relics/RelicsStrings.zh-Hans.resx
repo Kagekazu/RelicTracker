@@ -783,4 +783,37 @@
   <data name="JobNotStarted" xml:space="preserve">
     <value>未开始</value>
   </data>
+  <data name="RunnerFarmDuties" xml:space="preserve">
+    <value>为{0}刷任务</value>
+  </data>
+  <data name="DutiesGaveNothing" xml:space="preserve">
+    <value>任务没有给出{0}。与NPC一起完成可能不计入，请用其他方法获取剩余部分。</value>
+  </data>
+  <data name="SandNotOffered" xml:space="preserve">
+    <value>乌兰没有提供墨水和雾的交换，或已没有可交换的材料。</value>
+  </data>
+  <data name="AnimaFosterGrowth" xml:space="preserve">
+    <value>沙和暗影石已备齐。装备武器后与乌兰对话，培养灵魂并选择属性，然后再按一次“执行此步骤”。</value>
+  </data>
+  <data name="RunnerDesynth" xml:space="preserve">
+    <value>为{0}分解</value>
+  </data>
+  <data name="AgedPartsLimit" xml:space="preserve">
+    <value>已用完为陈旧部件设定的 {0:N0} 金币。仍缺少：{1}。</value>
+  </data>
+  <data name="DesynthFailed" xml:space="preserve">
+    <value>游戏没有分解该物品。请先手动分解一个，再重试。</value>
+  </data>
+  <data name="MeldFailed" xml:space="preserve">
+    <value>无法镶嵌魔晶石。请自行镶嵌后再重试。</value>
+  </data>
+  <data name="MeldNotCertain" xml:space="preserve">
+    <value>此次镶嵌不保证成功，因此没有执行。</value>
+  </data>
+  <data name="CraftStillNeeds" xml:space="preserve">
+    <value>能获取的都已获取。仍需要（例如从市场布告板购买）：{0}。</value>
+  </data>
+  <data name="RunnerDismount" xml:space="preserve">
+    <value>下坐骑</value>
+  </data>
 </root>

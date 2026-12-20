@@ -147,7 +147,9 @@ public sealed record ScriptMenu(string Script, string Option, List<string> NotOp
 
 public sealed record StepTrade(uint Npc, uint Territory, List<SlotTrade> Slots, List<StepTalk>? Talks = null, ScriptMenu? Menu = null, bool JobBound = false);
 
-public sealed record FarmStep(bool EquipPrevious);
+public sealed record FarmStep(bool EquipPrevious, bool AcceptFirst);
+
+public sealed record DropDuty(uint Content, uint Territory, int Level, int ItemLevel, string Mode);
 
 public sealed record FarmItem(List<uint> Zones);
 
@@ -197,7 +199,8 @@ public sealed record ExchangeStep(uint Npc, uint Territory, uint Shop, List<Exch
 public sealed record CollectableExchange(Dictionary<string, ExchangeStep> Steps);
 
 public sealed record FateFarming(
-    Dictionary<string, Dictionary<string, FarmStep>> Steps, Dictionary<uint, FarmItem> Items, int EscortRule, Dictionary<uint, OccultFarmItem> Occult);
+    Dictionary<string, Dictionary<string, FarmStep>> Steps, Dictionary<uint, FarmItem> Items, int EscortRule, Dictionary<uint, OccultFarmItem> Occult,
+    Dictionary<uint, List<DropDuty>> Duties);
 
 public sealed class RelicCatalog
 {

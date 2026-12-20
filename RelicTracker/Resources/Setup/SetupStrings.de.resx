@@ -225,4 +225,16 @@
   <data name="DiscardJunkWarning" xml:space="preserve">
     <value>Das lässt sich nicht rückgängig machen.</value>
   </data>
+  <data name="ZodiacWithBooks" xml:space="preserve">
+    <value>Zodiak-Aufträge zusammen mit den Animus-Büchern erledigen</value>
+  </data>
+  <data name="ZodiacWithBooksTooltip" xml:space="preserve">
+    <value>Ab deiner zweiten Waffe. Die vier Zodiak-Aufträge brauchen Gegenstände aus 10 der Dungeons, in die dich die Bücher schicken, so musst du diese nicht doppelt laufen. Dafür wird die Reihenfolge der Bücher angepasst und gekauft, was die Aufträge zuerst verlangen: 300.000 Gil, 40.000 Staatstaler und 400 Poesie pro Waffe, die du später ohnehin brauchst.</value>
+  </data>
+  <data name="AgedPartsGil" xml:space="preserve">
+    <value>Gil für gealterte Teile pro Durchlauf</value>
+  </data>
+  <data name="AgedPartsGilTooltip" xml:space="preserve">
+    <value>Für die Zodiak-Herstellung braucht man 8 gealterte Teile, die es nur durch Verwertung gibt. Reliquary kauft die gealterten Gegenstände für je 3.000 Gil und verwertet sie, bis die Teile da sind oder dieser Betrag ausgegeben ist. Ein Teil braucht im Schnitt etwa 6 Versuche, eine Waffe kostet also rund 130.000 Gil. Bei 0 wird nie gekauft.</value>
+  </data>
 </root>
