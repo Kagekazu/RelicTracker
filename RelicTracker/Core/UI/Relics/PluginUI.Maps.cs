@@ -22,7 +22,7 @@ public sealed partial class PluginUI
 
     private void PlanAlexandrite(StepItem item, string job, Func<bool> done, List<StepAction> farms, List<string> manual)
     {
-        var what = $"{item.Need - item.Owned:N0} × {item.Name}";
+        var what = $"{item.Need:N0} × {item.Name}";
         var missing = !BossModIpc.IsReady ? "Boss Mod" : MissingForTalk();
         if (missing is not null)
         {
