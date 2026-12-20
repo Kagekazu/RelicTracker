@@ -849,4 +849,7 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="RunnerTeleportAfterCombat" xml:space="preserve">
     <value>Teleport, sobald du nicht mehr im Kampf bist</value>
   </data>
+  <data name="FarmSkipsQuest" xml:space="preserve">
+    <value>{0} wird ausgelassen: nur für einen Auftrag</value>
+  </data>
 </root>

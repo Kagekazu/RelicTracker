@@ -61,6 +61,20 @@ public sealed partial class PluginUI
             DrivesItself: true);
     }
 
+    private const uint LeveAssignmentHandler = 6;
+
+    private static uint? LockedLeveQuest(uint leve)
+    {
+        var npc = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.LevelLevemete.ValueNullable?.Object.RowId ?? 0;
+        var assignments = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.GuildleveAssignment>();
+        return Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.ENpcBase>().GetRowOrDefault(npc)?.ENpcData
+            .Where(data => data.RowId >> 16 == LeveAssignmentHandler)
+            .SelectMany(data => assignments.GetRowOrDefault(data.RowId)?.Quest.Select(quest => quest.RowId) ?? [])
+            .Where(quest => quest > 65536u && !IsQuestDone(quest))
+            .Select(quest => (uint?)(quest - 65536u))
+            .FirstOrDefault();
+    }
+
     private sealed class LeveSteps(PluginUI ui) : ILeveSteps
     {
         private readonly Dictionary<uint, List<uint>> offered = [];

@@ -10,8 +10,8 @@ public class FateFarmTests
     private bool dropped;
     private long now;
 
-    private static FateInfo Fate(ushort id, float x, int level = 40, long left = 600, int progress = 0, bool escort = false, bool waiting = false, bool boss = false) =>
-        new(id, new(x, 0, 0), 20, level, left, progress, escort, waiting, boss);
+    private static FateInfo Fate(ushort id, float x, int level = 40, long left = 600, int progress = 0, bool escort = false, bool waiting = false, bool boss = false, bool quest = false) =>
+        new(id, new(x, 0, 0), 20, level, left, progress, escort, waiting, boss, quest);
 
     private sealed class FakeWorld : IFateWorld
     {
@@ -109,22 +109,17 @@ public class FateFarmTests
     }
 
     [Fact]
-    public void AFillerIsDoneWhileWaitingAndGivesWayToABookFate()
+    public void AnUnrelatedFateIsLeftAloneWhileWaitingForABookFate()
     {
-        var world = new FakeWorld { Territory = 134, FateList = [Fate(9, 50)] };
-        var farm = new FateFarm(world, () => now, () => [134], () => false, [7], fate => fate.Id == 9);
+        var world = new FakeWorld { Territory = 134, FateList = [Fate(9, 50), Fate(10, 60, waiting: true)], CurrentFate = 9 };
+        var farm = new FateFarm(world, () => now, () => [134], () => false, [7]);
         farm.Start();
-        Run(farm, 500);
-        Assert.Equal([new Vector3(50, 0, 0)], world.FateTrips);
-
-        (world.CurrentFate, world.Travelling) = (9, false);
-        Run(farm, 500);
-        Assert.Equal(1, world.Starts);
+        Run(farm, 60_000);
+        Assert.Equal((0, 0, 0), (world.FateTrips.Count, world.FateStarts.Count, world.Starts));
 
         world.FateList = [Fate(9, 50), Fate(7, 100)];
         Run(farm, 1_000);
-        Assert.Equal(1, world.Stops);
-        Assert.Equal(new Vector3(100, 0, 0), world.FateTrips[^1]);
+        Assert.Equal([new Vector3(100, 0, 0)], world.FateTrips);
     }
 
     [Fact]
@@ -307,6 +302,39 @@ public class FateFarmTests
     }
 
     [Theory]
+    [InlineData(120_000L)]
+    [InlineData(0L)]
+    public void StaysForTheSecondFateOfAChain(long checkMs)
+    {
+        var world = new FakeWorld { FateList = [Fate(610, 100), Fate(20, 10)], CurrentFate = 610 };
+        var farm = new FateFarm(world, () => now, () => [134, 135], () => false, [611, 610], checkMs: checkMs, leadIns: [610]);
+        farm.Start();
+        Run(farm, 300);
+        Assert.Equal(610, farm.CurrentFate);
+
+        (world.FateList, world.CurrentFate) = ([Fate(20, 10)], 0);
+        Run(farm, FateFarm.LeadInWaitMs - 5_000);
+        Assert.Equal((false, 0, 134u), (farm.Finished, farm.CurrentFate, farm.CurrentZone));
+        Assert.Empty(world.ZoneTrips);
+
+        world.FateList = [Fate(20, 10), Fate(611, 300)];
+        Run(farm, 300);
+        Assert.Equal(611, farm.CurrentFate);
+    }
+
+    [Fact]
+    public void LeavesWhenTheSecondFateOfAChainNeverComes()
+    {
+        var world = new FakeWorld { FateList = [Fate(610, 100)], CurrentFate = 610 };
+        var farm = new FateFarm(world, () => now, () => [134], () => false, [611, 610], checkMs: 0, leadIns: [610]);
+        farm.Start();
+        Run(farm, 300);
+        (world.FateList, world.CurrentFate) = ([], 0);
+        Run(farm, FateFarm.LeadInWaitMs + 2_000);
+        Assert.True(farm.Finished);
+    }
+
+    [Theory]
     [InlineData(false, false, 1)]
     [InlineData(true, false, 1)]
     [InlineData(false, true, 0)]
@@ -338,6 +366,8 @@ public class FateFarmTests
         Run(farm, 500);
         Assert.Equal((FarmActivity.Waiting, ((ushort)7, FateSkip.BossOrEscort)), (farm.Activity, farm.LeftAlone!.Value));
 
+        world.FateList = [Fate(336, 50, quest: true)];
+        Assert.Equal(((ushort)336, FateSkip.QuestOnly), farm.LeftAlone!.Value);
         world.FateList = [Fate(8, 200, level: 60)];
         Assert.Equal(((ushort)8, FateSkip.TooHigh), farm.LeftAlone!.Value);
         world.FateList = [Fate(9, 200, left: 60)];
@@ -648,23 +678,6 @@ public class FateFarmTests
         (world.FateList, world.CurrentFate) = ([], 0);
         Run(farm, BookFateChecks.LookMs + 1_000);
         Assert.True(farm.Finished);
-    }
-
-    [Fact]
-    public void ACheckEndsAfterOneFiller()
-    {
-        var world = new FakeWorld { Territory = 134, FateList = [Fate(9, 50)], CurrentFate = 9 };
-        var farm = new FateFarm(world, () => now, () => [134], () => false, [7], fate => fate.Id is 9 or 10, checkMs: BookFateChecks.LookMs);
-        farm.Start();
-        Run(farm, 100_000);
-        world.FateList = [Fate(9, 50, progress: 30)];
-        Run(farm, 100_000);
-        Assert.False(farm.Finished);
-
-        (world.FateList, world.CurrentFate) = ([Fate(10, 60)], 0);
-        Run(farm, 1_000);
-        Assert.Equal((true, FarmFailure.None), (farm.Finished, farm.Failure));
-        Assert.Empty(world.FateTrips);
     }
 
     [Fact]

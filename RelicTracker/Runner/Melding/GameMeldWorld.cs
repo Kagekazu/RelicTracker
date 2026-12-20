@@ -63,7 +63,7 @@ public sealed unsafe class GameMeldWorld(uint weapon, uint materia) : IMeldWorld
     public int SuccessRate => Dialog()?.SuccessRate ?? 0;
 
     // The game refuses the meld before it has put the character in this state (IDA 0x1418F24F0).
-    public bool ReadyToMeld => Svc.Condition[ConditionFlag.MeldingMateria];
+    public bool Melding => Svc.Condition[ConditionFlag.MeldingMateria];
 
     public void Confirm() => Dialog()?.Meld();
 

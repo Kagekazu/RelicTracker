@@ -309,6 +309,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string FarmSkipsQuest {
+            get {
+                return ResourceManager.GetString("FarmSkipsQuest", resourceCulture);
+            }
+        }
+
         internal static string FarmStartingFate {
             get {
                 return ResourceManager.GetString("FarmStartingFate", resourceCulture);

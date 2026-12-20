@@ -473,7 +473,7 @@ public sealed partial class PluginUI
             PlanUpgradeQuests(line, stepName, slot, quests!, materialQuests, unlock, handIns, turnIn, manual);
             materialsMissing |= PlanExchange(line, stepName, slot, gathers, turnIn, manual);
         }
-        else if (trade is not null && slot < trade.Slots.Count && (quests is null || PlanPrerequisites(quests, [], materialQuests, unlock, handIns, manual))
+        else if (trade is not null && slot < trade.Slots.Count && (quests is null || PlanPrerequisites(quests, [], materialQuests, unlock, handIns, manual, stepName, line.RelicId(slot, line.Steps.IndexOf(stepName) - 1), line.JobList.ElementAtOrDefault(slot)))
             && (quests is null || PlanItemQuests(quests, 0, turnIn, manual)))
         {
             PlanTrade(line, stepName, slot, trade, turnIn, manual);
@@ -583,7 +583,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        if (!PlanPrerequisites(quests, [upgrade], materialQuests, unlock, handIns, manual))
+        if (!PlanPrerequisites(quests, [upgrade], materialQuests, unlock, handIns, manual, stepName, line.RelicId(slot, line.Steps.IndexOf(stepName) - 1), line.JobList.ElementAtOrDefault(slot)))
         {
             return;
         }
@@ -815,8 +815,21 @@ public sealed partial class PluginUI
         });
     }
 
+    // The game refuses these unless the relic of the stage before is equipped (their quest texts, SYSTEM_000_000 and 001).
+    private static readonly Dictionary<uint, string> WornRelicQuests = new()
+    {
+        [1435] = "Atma", // Up in Arms
+        [1436] = "Animus", // Trials of the Braves
+        [1462] = "Novus", // Celestial Radiance
+        [1464] = "Novus", // Star Light, Star Bright
+        [206] = "Nexus", // Mmmmmm, Soulglazed Relics
+        [356] = "Zodiac", // Wherefore Art Thou, Zodiac
+        [560] = "Zeta", // Rise and Shine
+    };
+
     private bool PlanPrerequisites(
-        StepQuests quests, IReadOnlyCollection<uint> skip, IReadOnlySet<uint> materialQuests, List<StepAction> unlock, List<StepAction> handIns, List<ManualStep> manual)
+        StepQuests quests, IReadOnlyCollection<uint> skip, IReadOnlySet<uint> materialQuests, List<StepAction> unlock, List<StepAction> handIns, List<ManualStep> manual,
+        string stepName = "", uint worn = 0, Job job = default)
     {
         var target = unlock;
         if (quests.MainScenario.FirstOrDefault(id => !IsQuestDone(id + 65536u)) is var gate and not 0)
@@ -842,6 +855,11 @@ public sealed partial class PluginUI
             if (materialQuests.Contains(questId))
             {
                 target = handIns;
+            }
+
+            if (worn != 0 && WornRelicQuests.GetValueOrDefault(questId) == stepName)
+            {
+                AddWear(worn, job, target);
             }
 
             target.Add(QuestAction(questId, RelicsStrings.RunnerDoQuest, () => IsQuestDone(questId + 65536u)));

@@ -83,7 +83,8 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
         }
 
         var id = director->Info.EventId;
-        return Svc.Objects.OfType<IBattleNpc>().FirstOrDefault(npc => npc is { IsDead: false, IsTargetable: true } && !npc.IsHostile()
+        // A companion chocobo can match here too and was beckoned instead.
+        return Svc.Objects.OfType<IBattleNpc>().FirstOrDefault(npc => npc is { IsDead: false, IsTargetable: true, BattleNpcKind: not (BattleNpcSubKind.Buddy or BattleNpcSubKind.Pet) } && !npc.IsHostile()
             && ((GameObject*)npc.Address)->EventId.Id == id.Id);
     }
 

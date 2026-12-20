@@ -41,12 +41,13 @@ public class MeldRunTests
         public int SuccessRate => Chance;
         public bool NeverReady;
         public int DialogChecks;
-        public bool ReadyToMeld => !NeverReady && ++DialogChecks > 3;
+        public int StillMelding;
+        public bool Melding => DialogOpen ? !NeverReady && ++DialogChecks > 3 : StillMelding > 0 && StillMelding-- > 0;
 
         public void Confirm()
         {
             Assert.True(DialogChecks > 3);
-            DialogChecks = 0;
+            (DialogChecks, StillMelding) = (0, 8);
             Confirms++;
             Melded++;
             (DialogOpen, MateriaPicked) = (false, false);
@@ -75,6 +76,13 @@ public class MeldRunTests
     {
         Assert.Equal(MeldFailure.None, Run());
         Assert.Equal((2, 2), (world.Melded, world.Confirms));
+    }
+
+    [Fact]
+    public void WaitsUntilTheCharacterHasStoppedMelding()
+    {
+        Assert.Equal(MeldFailure.None, Run());
+        Assert.Equal(0, world.StillMelding);
     }
 
     [Fact]

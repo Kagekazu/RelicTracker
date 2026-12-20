@@ -17,7 +17,7 @@ public interface IMeldWorld
     bool PickMateria();
     bool DialogOpen { get; }
     int SuccessRate { get; }
-    bool ReadyToMeld { get; }
+    bool Melding { get; }
     void Confirm();
     int Melded { get; }
 }
@@ -91,7 +91,7 @@ public sealed class MeldRun(IMeldWorld world, Func<long> clockMs, int wanted) : 
                 {
                     Fail(MeldFailure.NotMelded);
                 }
-                else if (world is { DialogOpen: true, ReadyToMeld: true } && Due())
+                else if (world is { DialogOpen: true, Melding: true } && Due())
                 {
                     if (!world.WeaponPicked || !world.MateriaPicked)
                     {
@@ -109,7 +109,8 @@ public sealed class MeldRun(IMeldWorld world, Func<long> clockMs, int wanted) : 
 
                 break;
             case Phase.Close:
-                if (!world.WindowOpen || elapsed > StepTimeoutMs)
+                // The window is gone seconds before the character is free, and teleports are refused until then.
+                if (!(world.WindowOpen || world.Melding) || elapsed > StepTimeoutMs)
                 {
                     Next(Phase.Done);
                 }

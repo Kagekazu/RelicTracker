@@ -852,4 +852,7 @@
   <data name="RunnerTeleportAfterCombat" xml:space="preserve">
     <value>戦闘が終わり次第テレポします</value>
   </data>
+  <data name="FarmSkipsQuest" xml:space="preserve">
+    <value>{0}は対象外：クエスト専用</value>
+  </data>
 </root>

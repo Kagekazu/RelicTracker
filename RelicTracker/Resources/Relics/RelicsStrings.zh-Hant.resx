@@ -848,4 +848,7 @@
   <data name="RunnerTeleportAfterCombat" xml:space="preserve">
     <value>脫離戰鬥後傳送</value>
   </data>
+  <data name="FarmSkipsQuest" xml:space="preserve">
+    <value>略過 {0}：僅限任務</value>
+  </data>
 </root>

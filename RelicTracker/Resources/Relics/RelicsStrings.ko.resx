@@ -852,4 +852,7 @@
   <data name="RunnerTeleportAfterCombat" xml:space="preserve">
     <value>전투가 끝나면 텔레포</value>
   </data>
+  <data name="FarmSkipsQuest" xml:space="preserve">
+    <value>{0} 건너뜀: 퀘스트 전용</value>
+  </data>
 </root>

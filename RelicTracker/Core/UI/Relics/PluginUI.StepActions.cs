@@ -340,6 +340,7 @@ public sealed partial class PluginUI
         };
         var skipped = farm.LeftAlone is var (id, why) ? "\n· " + Loc.Format(why switch
         {
+            FateSkip.QuestOnly => RelicsStrings.FarmSkipsQuest,
             FateSkip.BossOrEscort => RelicsStrings.FarmSkipsBoss,
             FateSkip.TooHigh => RelicsStrings.FarmSkipsLevel,
             FateSkip.AlmostOver => RelicsStrings.FarmSkipsEnding,

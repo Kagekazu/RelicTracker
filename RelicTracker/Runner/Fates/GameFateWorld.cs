@@ -45,10 +45,11 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
 
     public IReadOnlyList<FateInfo> Fates =>
     [
-        .. Svc.Fates.Where(fate => fate.State is FateState.Running or FateState.Preparing).Select(fate => new FateInfo(
-            fate.FateId, fate.Position, fate.Radius, fate.Level, fate.TimeRemaining, fate.Progress,
-            Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Fate>().GetRowOrDefault(fate.FateId)?.Rule == escortRule, fate.State == FateState.Preparing,
-            Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Fate>().GetRowOrDefault(fate.FateId)?.Icon == BossIcon)),
+        .. Svc.Fates.Where(fate => fate.State is FateState.Running or FateState.Preparing)
+            .Select(fate => (Fate: fate, Row: Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Fate>().GetRowOrDefault(fate.FateId)))
+            .Select(entry => new FateInfo(
+                entry.Fate.FateId, entry.Fate.Position, entry.Fate.Radius, entry.Fate.Level, entry.Fate.TimeRemaining, entry.Fate.Progress,
+                entry.Row?.Rule == escortRule, entry.Fate.State == FateState.Preparing, entry.Row?.Icon == BossIcon, entry.Row?.SpecialFate == true)),
     ];
 
     public ushort CurrentFate
