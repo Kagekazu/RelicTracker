@@ -108,7 +108,7 @@ public sealed partial class PluginUI
                 }
             },
             null,
-            () => last is { State: KnightshopperPurchaseState.Failed, Message.Length: > 0 } failed ? Loc.Format(MaterialsStrings.KnightshopperFailed, failed.Message) : null);
+            () => last is { Message.Length: > 0 } failed ? Loc.Format(MaterialsStrings.KnightshopperFailed, failed.Message) : null);
     }
 
     private bool DrawKnightshopperProgress()
@@ -132,7 +132,7 @@ public sealed partial class PluginUI
                 knightshopperResult = new(
                     finished.State switch
                     {
-                        KnightshopperPurchaseState.Succeeded => MaterialsStrings.KnightshopperFinishedBuying,
+                        KnightshopperPurchaseState.Succeeded => $"{MaterialsStrings.KnightshopperFinishedBuying} {finished.Message}".TrimEnd(),
                         KnightshopperPurchaseState.Cancelled => MaterialsStrings.KnightshopperRunCancelled,
                         _ => string.IsNullOrWhiteSpace(finished.Message)
                             ? MaterialsStrings.KnightshopperStoppedBeforeFinishing

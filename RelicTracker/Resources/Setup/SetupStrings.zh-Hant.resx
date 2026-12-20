@@ -220,10 +220,10 @@
     <value>Novus 卷軸屬性</value>
   </data>
   <data name="NovusStatsCheapest" xml:space="preserve">
-    <value>魔晶石最少</value>
+    <value>屬性最少</value>
   </data>
   <data name="NovusStatsTooltip" xml:space="preserve">
-    <value>「執行此步驟」為 Novus 卷軸注入的屬性。「魔晶石最少」會先用你已有的，其餘分配到五種屬性。失敗時魔晶石會消失。</value>
+    <value>「執行此步驟」為 Novus 卷軸注入的屬性。「屬性最少」會使用盡可能少的屬性，因為每種屬性都要從通常最貴的一級魔晶石開始。會優先使用你已有的。失敗時魔晶石會消失。選定後，購買魔晶石期間不會改變。在此重新選擇即可重新決定。</value>
   </data>
   <data name="RepairPercent" xml:space="preserve">
     <value>裝備耐久降到此值時修理</value>

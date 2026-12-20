@@ -90,6 +90,7 @@ public sealed partial class PluginUI
             if (ImGui.Selectable(SetupStrings.NovusStatsCheapest, config.NovusStats.Count == 0))
             {
                 config.NovusStats.Clear();
+                ForgetNovusPlans();
                 config.OnSettingChanged();
             }
 
@@ -102,6 +103,7 @@ public sealed partial class PluginUI
                         config.NovusStats.Add(stat);
                     }
 
+                    ForgetNovusPlans();
                     config.OnSettingChanged();
                 }
             }

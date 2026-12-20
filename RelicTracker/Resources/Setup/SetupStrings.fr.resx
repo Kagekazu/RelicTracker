@@ -250,10 +250,10 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
     <value>Attributs du parchemin Novus</value>
   </data>
   <data name="NovusStatsCheapest" xml:space="preserve">
-    <value>Le moins de matérias</value>
+    <value>Le moins d'attributs</value>
   </data>
   <data name="NovusStatsTooltip" xml:space="preserve">
-    <value>Attributs utilisés par « Faire cette étape » pour remplir le parchemin stellaire Novus. « Le moins de matérias » utilise d'abord les vôtres et répartit le reste sur cinq attributs. Un échec détruit la matéria.</value>
+    <value>Attributs utilisés par « Faire cette étape » pour remplir le parchemin stellaire Novus. « Le moins d'attributs » remplit le moins d'attributs possible, car chacun commence par des matérias de grade I, souvent les plus chères. Celles que vous avez déjà sont privilégiées. Un échec détruit la matéria. Le choix reste ensuite le même pendant vos achats. Sélectionnez à nouveau ici pour le refaire.</value>
   </data>
   <data name="RepairPercent" xml:space="preserve">
     <value>Réparer l'équipement à ou sous</value>

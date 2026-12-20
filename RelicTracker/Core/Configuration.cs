@@ -17,6 +17,8 @@ public sealed class CharacterProgress
     public HashSet<string> AchievementStepDone { get; set; } = new(StringComparer.Ordinal);
 
     public ulong FfxivCollectCharacterId { get; set; }
+
+    public Dictionary<uint, int[]> NovusPlans { get; set; } = new();
 }
 
 [Serializable]

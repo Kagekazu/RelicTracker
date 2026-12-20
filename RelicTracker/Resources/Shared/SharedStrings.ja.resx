@@ -128,4 +128,7 @@
   <data name="HelpersToSetUp" xml:space="preserve">
     <value>補助プラグイン（{0}件 要設定）</value>
   </data>
+  <data name="ClickToCopyName" xml:space="preserve">
+    <value>クリックで名前をコピー</value>
+  </data>
 </root>

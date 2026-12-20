@@ -1,3 +1,4 @@
+using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
 using RelicTracker.Framework;
 using RelicTracker.Resources;
@@ -23,12 +24,105 @@ public sealed partial class PluginUI
 
     private static bool IsFull(SphereScroll scroll) => InfusedInto(scroll).Sum() >= scroll.Limit;
 
-    private int[]? ScrollTargets(SphereScroll scroll) => ScrollPlan.Targets(
-        scroll.Stats, InfusedInto(scroll), scroll.Limit, stat => config.NovusStats.Count == 0 || config.NovusStats.Contains(stat), HeldCount);
+    private int[]? ScrollTargets(SphereScroll scroll)
+    {
+        bool Allowed(uint stat) => config.NovusStats.Count == 0 || config.NovusStats.Contains(stat);
+        var infused = InfusedInto(scroll);
+        var plans = config.CurrentCharacterProgress().NovusPlans;
+        if (plans.TryGetValue(scroll.Item, out var kept) && ScrollPlan.StillFits(scroll.Stats, infused, kept, scroll.Limit, Allowed))
+        {
+            return kept;
+        }
+
+        var targets = ScrollPlan.Targets(scroll.Stats, infused, scroll.Limit, Allowed, HeldCount, fewestStats: config.NovusStats.Count == 0);
+        if (targets is not null && BagsLoaded())
+        {
+            plans[scroll.Item] = targets;
+            config.OnSettingChanged();
+        }
+
+        return targets;
+    }
+
+    private static unsafe bool BagsLoaded()
+    {
+        var inventory = InventoryManager.Instance();
+        var bag = inventory == null ? null : inventory->GetInventoryContainer(InventoryType.Inventory1);
+        return CharacterScope.CurrentContentId != 0 && bag != null && bag->IsLoaded;
+    }
+
+    private void ForgetNovusPlans()
+    {
+        foreach (var progress in config.ProgressByCharacter.Values)
+        {
+            progress.NovusPlans.Clear();
+        }
+
+        stageMateria = null;
+        InvalidateStagePlan();
+        InvalidateShoppingCache();
+    }
+
+    private static List<SphereScroll> ScrollsFor(RelicLine line, int slot) =>
+        [.. NovusOf(line, slot).Select(novus => SphereScrolls.Of(Svc.Data.Excel, novus)).OfType<SphereScroll>()];
+
+    private (int Slot, long Stamp, StepItem[] Items)? stageMateria;
+
+    private StepItem[] StageMateria(RelicLine line, string stepName, int slot)
+    {
+        if (stepName != "Novus")
+        {
+            return [];
+        }
+
+        var stamp = OwnedCountRefreshStamp();
+        if (stageMateria is not { } cached || cached.Slot != slot || cached.Stamp != stamp)
+        {
+            stageMateria = cached = (slot, stamp,
+            [
+                .. NovusMateriaRows(line, [slot], CreateOwnedLookup()).Select(row => new StepItem(
+                    row.DisplayMaterial, row.ObtainLabel, row.Need, row.OwnedInventory, 0, true, Obtain: row.Obtain, ObtainVia: row.ObtainVia, ItemId: row.ItemId)),
+            ]);
+        }
+
+        return cached.Items;
+    }
+
+    private List<ShoppingMaterialRow> NovusMateriaRows(RelicLine line, IEnumerable<int> slots, Func<uint, uint> ownedLookup)
+    {
+        var tier = line.Steps.IndexOf("Novus");
+        if (tier < 0)
+        {
+            return [];
+        }
+
+        var ownership = GetOwnership();
+        List<SphereScroll> scrolls = [.. slots.Where(slot => CurrentStepTier(line, slot, ownership) == tier).SelectMany(slot => ScrollsFor(line, slot))];
+        var grades = scrolls.SelectMany(scroll => scroll.Stats).SelectMany(stat => stat.Materia.Select((materia, grade) => (materia, grade)))
+            .Distinct().ToDictionary(entry => entry.materia, entry => entry.grade);
+        return
+        [
+            .. NeededMateria(scrolls).OrderBy(entry => grades[entry.Key]).ThenBy(entry => entry.Key).Select(entry => new ShoppingMaterialRow
+            {
+                Step = "Novus",
+                StepOrder = tier,
+                Material = GameSheets.English<Item>().GetRow(entry.Key).Name.ToString(),
+                DisplayMaterial = ItemDisplayNames.Resolve(entry.Key),
+                ItemId = entry.Key,
+                Need = (uint)entry.Value,
+                OwnedInventory = ownedLookup(entry.Key),
+                OwnedQuestCredit = 0,
+                Resolved = true,
+                Obtain = "buy",
+                ObtainVia = "Market Board",
+                ForSteps = ["Novus"],
+            }),
+        ];
+    }
 
     private bool PlanScrolls(RelicLine line, int slot, List<StepAction> turnIn, List<string> manual)
     {
-        List<SphereScroll> scrolls = [.. NovusOf(line, slot).Select(novus => SphereScrolls.Of(Svc.Data.Excel, novus)).OfType<SphereScroll>()];
+        var scrolls = ScrollsFor(line, slot);
         if (scrolls.All(IsFull))
         {
             return true;
@@ -124,21 +218,14 @@ public sealed partial class PluginUI
         _ => RelicsStrings.NovusInfusionStopped,
     };
 
-    private Dictionary<uint, int> MissingMateria(IReadOnlyList<SphereScroll> scrolls)
-    {
-        Dictionary<uint, int> missing = [];
-        foreach (var (materia, need) in scrolls.Where(scroll => !IsFull(scroll))
-                     .SelectMany(scroll => ScrollTargets(scroll) is { } targets ? ScrollPlan.Needs(scroll.Stats, InfusedInto(scroll), targets) : [])
-                     .GroupBy(entry => entry.Key, (materia, entries) => (materia, entries.Sum(entry => entry.Value))))
-        {
-            if (need > HeldCount(materia))
-            {
-                missing[materia] = need - HeldCount(materia);
-            }
-        }
+    private Dictionary<uint, int> NeededMateria(IReadOnlyList<SphereScroll> scrolls) =>
+        scrolls.Where(scroll => !IsFull(scroll))
+            .SelectMany(scroll => ScrollTargets(scroll) is { } targets ? ScrollPlan.Needs(scroll.Stats, InfusedInto(scroll), targets) : [])
+            .GroupBy(entry => entry.Key)
+            .ToDictionary(entries => entries.Key, entries => entries.Sum(entry => entry.Value));
 
-        return missing;
-    }
+    private Dictionary<uint, int> MissingMateria(IReadOnlyList<SphereScroll> scrolls) =>
+        NeededMateria(scrolls).Where(entry => entry.Value > HeldCount(entry.Key)).ToDictionary(entry => entry.Key, entry => entry.Value - HeldCount(entry.Key));
 
     private static string MissingMateriaText(Dictionary<uint, int> missing) => Loc.Format(
         RelicsStrings.NovusMateriaMissing, string.Join(", ", missing.OrderBy(entry => entry.Key).Select(entry => $"{entry.Value:N0} × {ItemDisplayNames.Resolve(entry.Key)}")));

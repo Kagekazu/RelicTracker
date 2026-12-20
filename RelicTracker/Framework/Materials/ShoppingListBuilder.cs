@@ -12,6 +12,8 @@ public sealed record ShoppingMaterialRow
 
     public required string DisplayMaterial { get; init; }
 
+    public uint ItemId { get; init; }
+
     public required uint Need { get; init; }
 
     public required uint OwnedInventory { get; init; }

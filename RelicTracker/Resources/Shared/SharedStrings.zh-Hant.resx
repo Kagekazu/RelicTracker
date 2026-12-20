@@ -99,4 +99,7 @@
   <data name="HelpersToSetUp" xml:space="preserve">
     <value>輔助插件（{0} 個待設定）</value>
   </data>
+  <data name="ClickToCopyName" xml:space="preserve">
+    <value>點擊複製名稱</value>
+  </data>
 </root>

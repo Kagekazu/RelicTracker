@@ -10,7 +10,7 @@ public static class ScrollPlan
     private const int MaxStats = 5;
     private const double BuyWeight = 1_000;
 
-    public static int[]? Targets(IReadOnlyList<ScrollStat> stats, IReadOnlyList<int> infused, int limit, Func<uint, bool> allowed, Func<uint, int> held)
+    public static int[]? Targets(IReadOnlyList<ScrollStat> stats, IReadOnlyList<int> infused, int limit, Func<uint, bool> allowed, Func<uint, int> held, bool fewestStats)
     {
         Dictionary<(int Used, int Total), (double Cost, int[] Targets)> best = new() { [(0, 0)] = (0, []) };
         for (var index = 0; index < stats.Count; index++)
@@ -36,8 +36,15 @@ public static class ScrollPlan
             best = next;
         }
 
-        return best.Where(entry => entry.Key.Total == limit).OrderBy(entry => entry.Value.Cost).Select(entry => entry.Value.Targets).FirstOrDefault();
+        return best.Where(entry => entry.Key.Total == limit).OrderBy(entry => fewestStats ? entry.Key.Used : 0).ThenBy(entry => entry.Value.Cost).Select(entry => entry.Value.Targets).FirstOrDefault();
     }
+
+    public static bool StillFits(IReadOnlyList<ScrollStat> stats, IReadOnlyList<int> infused, IReadOnlyList<int> targets, int limit, Func<uint, bool> allowed) =>
+        targets.Count == stats.Count
+        && targets.Sum() == limit
+        && targets.Count(target => target > 0) <= MaxStats
+        && Enumerable.Range(0, stats.Count).All(index => targets[index] >= infused[index]
+            && (targets[index] == infused[index] || (allowed(stats[index].Param) && targets[index] <= stats[index].Cap)));
 
     public static Dictionary<uint, int> Needs(IReadOnlyList<ScrollStat> stats, IReadOnlyList<int> infused, IReadOnlyList<int> targets)
     {

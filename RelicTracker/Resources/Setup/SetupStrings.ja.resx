@@ -250,10 +250,10 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
     <value>ノウスのスクロールのステータス</value>
   </data>
   <data name="NovusStatsCheapest" xml:space="preserve">
-    <value>マテリア最少</value>
+    <value>ステータス最少</value>
   </data>
   <data name="NovusStatsTooltip" xml:space="preserve">
-    <value>「この段階を実行」がノウスのスフィアスクロールに転写するステータスです。「マテリア最少」は手持ちを優先し、残りを5種類に分けます。失敗したマテリアは失われます。</value>
+    <value>「この段階を実行」がノウスのスフィアスクロールに転写するステータスです。「ステータス最少」はできるだけ少ない種類で埋めます。どのステータスも、たいてい最も高価な等級Iのマテリアから始まるためです。手持ちを優先します。失敗したマテリアは失われます。決まった内訳はマテリアを買っている間も変わりません。ここで選び直すと決め直します。</value>
   </data>
   <data name="RepairPercent" xml:space="preserve">
     <value>装備を修理する耐久度</value>

@@ -128,4 +128,7 @@
   <data name="HelpersToSetUp" xml:space="preserve">
     <value>보조 플러그인({0}개 설정 필요)</value>
   </data>
+  <data name="ClickToCopyName" xml:space="preserve">
+    <value>클릭하면 이름을 복사합니다</value>
+  </data>
 </root>

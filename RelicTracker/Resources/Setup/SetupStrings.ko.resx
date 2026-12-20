@@ -250,10 +250,10 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
     <value>노부스 두루마리 능력치</value>
   </data>
   <data name="NovusStatsCheapest" xml:space="preserve">
-    <value>마테리아 최소</value>
+    <value>능력치 최소</value>
   </data>
   <data name="NovusStatsTooltip" xml:space="preserve">
-    <value>'이 단계 실행'이 노부스 두루마리에 채울 능력치입니다. '마테리아 최소'는 가진 것부터 쓰고 나머지를 다섯 능력치에 나눕니다. 실패하면 마테리아가 사라집니다.</value>
+    <value>'이 단계 실행'이 노부스 두루마리에 채울 능력치입니다. '능력치 최소'는 되도록 적은 능력치로 채웁니다. 모든 능력치는 보통 가장 비싼 1등급 마테리아부터 시작하기 때문입니다. 이미 가진 것을 우선합니다. 실패하면 마테리아가 사라집니다. 정해진 선택은 마테리아를 사는 동안 바뀌지 않습니다. 여기서 다시 고르면 새로 정합니다.</value>
   </data>
   <data name="RepairPercent" xml:space="preserve">
     <value>장비를 수리할 내구도</value>

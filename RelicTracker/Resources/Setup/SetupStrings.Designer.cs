@@ -273,6 +273,12 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string HidePhyseosEurekaWeapons {
+            get {
+                return ResourceManager.GetString("HidePhyseosEurekaWeapons", resourceCulture);
+            }
+        }
+
         internal static string HopWorldsForFates {
             get {
                 return ResourceManager.GetString("HopWorldsForFates", resourceCulture);
@@ -282,12 +288,6 @@ namespace RelicTracker.Resources.Setup {
         internal static string HopWorldsForFatesTooltip {
             get {
                 return ResourceManager.GetString("HopWorldsForFatesTooltip", resourceCulture);
-            }
-        }
-
-        internal static string HidePhyseosEurekaWeapons {
-            get {
-                return ResourceManager.GetString("HidePhyseosEurekaWeapons", resourceCulture);
             }
         }
 

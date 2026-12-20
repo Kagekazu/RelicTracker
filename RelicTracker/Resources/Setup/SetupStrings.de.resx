@@ -220,10 +220,10 @@
     <value>Werte der Novus-Sphärentafel</value>
   </data>
   <data name="NovusStatsCheapest" xml:space="preserve">
-    <value>Wenigste Materia</value>
+    <value>Wenigste Werte</value>
   </data>
   <data name="NovusStatsTooltip" xml:space="preserve">
-    <value>Mit welchen Werten „Diesen Schritt erledigen“ die Novus-Sphärentafel füllt. „Wenigste Materia“ nutzt zuerst, was du hast, und verteilt den Rest auf fünf Werte. Fehlschläge zerstören die Materia.</value>
+    <value>Mit welchen Werten „Diesen Schritt erledigen“ die Novus-Sphärentafel füllt. „Wenigste Werte“ füllt so wenige Werte wie möglich, weil jeder Wert mit Materia I beginnt, und die ist meist am teuersten. Bevorzugt wird, was du schon hast. Fehlschläge zerstören die Materia. Die Auswahl bleibt dann gleich, während du Materia kaufst. Wähle hier erneut, um neu zu planen.</value>
   </data>
   <data name="RepairPercent" xml:space="preserve">
     <value>Ausrüstung reparieren ab</value>

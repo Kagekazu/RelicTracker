@@ -128,4 +128,7 @@
   <data name="HelpersToSetUp" xml:space="preserve">
     <value>Assistants ({0} à configurer)</value>
   </data>
+  <data name="ClickToCopyName" xml:space="preserve">
+    <value>Cliquez pour copier le nom</value>
+  </data>
 </root>

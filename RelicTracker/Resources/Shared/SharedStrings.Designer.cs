@@ -45,6 +45,12 @@ namespace RelicTracker.Resources.Shared {
             }
         }
 
+        internal static string ClickToCopyName {
+            get {
+                return ResourceManager.GetString("ClickToCopyName", resourceCulture);
+            }
+        }
+
         internal static string CloseSetup {
             get {
                 return ResourceManager.GetString("CloseSetup", resourceCulture);

@@ -128,4 +128,7 @@
   <data name="HelpersToSetUp" xml:space="preserve">
     <value>辅助插件（{0} 个待设置）</value>
   </data>
+  <data name="ClickToCopyName" xml:space="preserve">
+    <value>点击复制名称</value>
+  </data>
 </root>

@@ -249,10 +249,10 @@
     <value>Novus scroll stats</value>
   </data>
   <data name="NovusStatsCheapest" xml:space="preserve">
-    <value>Fewest materia</value>
+    <value>Fewest stats</value>
   </data>
   <data name="NovusStatsTooltip" xml:space="preserve">
-    <value>Which stats "Do this step" fills the Novus Sphere Scroll with. "Fewest materia" uses what you have first and spreads the rest over five stats. Failed infusions destroy the materia.</value>
+    <value>Which stats "Do this step" fills the Novus Sphere Scroll with. "Fewest stats" fills as few stats as possible, because every stat starts with grade I materia, usually the most expensive. It prefers what you already have. Failed infusions destroy the materia. The choice then stays the same while you buy materia. Pick again here to choose anew.</value>
   </data>
   <data name="RepairPercent" xml:space="preserve">
     <value>Repair gear at or below</value>

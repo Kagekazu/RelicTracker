@@ -129,7 +129,7 @@ public sealed partial class PluginUI
 
     private void DrawUpgradePlan(RelicLine weapon, string stepName, int slot)
     {
-        var items = GetStepItems(weapon, stepName, slot).ToArray();
+        StepItem[] items = [.. GetStepItems(weapon, stepName, slot), .. StageMateria(weapon, stepName, slot)];
         bool zodiacStart = weapon.CollectType == "A Relic Reborn" && stepName == "Relic";
         string[] checklist = zodiacStart
             ? ZodiacQuestChecklist(items).ToArray()

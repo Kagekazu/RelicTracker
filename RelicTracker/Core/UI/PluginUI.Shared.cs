@@ -154,6 +154,14 @@ public sealed partial class PluginUI
         ImGui.BeginGroup();
         ImGui.PushTextWrapPos(chipLeft - spacing.X);
         ImGui.TextUnformatted(name);
+        Tooltip(SharedStrings.ClickToCopyName);
+        if (ImGui.IsItemClicked())
+        {
+            var shown = name.Replace(ShoppingListBuilder.HqMark, string.Empty);
+            // The market board only finds names in the game's language, which can differ from the plugin's.
+            ImGui.SetClipboardText(shown == ItemDisplayNames.Resolve(itemId) ? SheetText<Lumina.Excel.Sheets.Item>(itemId, row => row.Name) : shown);
+        }
+
         if (details.Length > 0)
         {
             DrawWrapped(MutedColor, details);
@@ -282,7 +290,7 @@ public sealed partial class PluginUI
     }
 
     private uint PrimaryItemId(ShoppingMaterialRow row) =>
-        data.MaterialIdsByName.TryGetValue(row.Material, out var ids) && ids.Count > 0 ? ids[0] : 0;
+        row.ItemId != 0 ? row.ItemId : data.MaterialIdsByName.TryGetValue(row.Material, out var ids) && ids.Count > 0 ? ids[0] : 0;
     private static readonly Vector4 TipColor = new(0.55f, 0.8f, 0.95f, 1f);
 
     private void DrawNote(string note)

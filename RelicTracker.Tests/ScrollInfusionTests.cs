@@ -13,16 +13,27 @@ public class ScrollInfusionTests
     private static readonly ScrollStat[] Stats = [Stat(1), Stat(2), Stat(3), Stat(4, 31), Stat(5), Stat(6), Stat(7)];
     private static readonly int[] Empty = new int[7];
 
-    private static int[]? Plan(int[] infused, Func<uint, bool>? allowed = null, Func<uint, int>? held = null) =>
-        ScrollPlan.Targets(Stats, infused, 75, allowed ?? (_ => true), held ?? (_ => 0));
+    private static int[]? Plan(int[] infused, Func<uint, bool>? allowed = null, Func<uint, int>? held = null, bool fewestStats = false) =>
+        ScrollPlan.Targets(Stats, infused, 75, allowed ?? (_ => true), held ?? (_ => 0), fewestStats);
 
     [Fact]
-    public void TheCheapestPlanFillsTheScrollWithAtMostFiveStats()
+    public void TheFewestMateriaPlanFillsTheScrollWithAtMostFiveStats()
     {
         var plan = Plan(Empty)!;
         Assert.Equal(75, plan.Sum());
         Assert.True(plan.Count(target => target > 0) <= 5);
         Assert.InRange(ScrollPlan.Needs(Stats, Empty, plan).Values.Sum(), 75, 85);
+    }
+
+    [Fact]
+    public void TheDefaultUsesAsFewStatsAsPossibleAndPrefersWhatIsHeld()
+    {
+        var plan = Plan(Empty, held: materia => materia / 10 is 3 or 6 ? 99 : 0, fewestStats: true)!;
+        Assert.Equal(75, plan[2] + plan[5]);
+        Assert.Equal(2, Plan(Empty, held: materia => materia / 10 is 1 or 2 or 3 or 5 or 6 ? 9 : 0, fewestStats: true)!.Count(target => target > 0));
+
+        int[] infused = [0, 3, 3, 3, 0, 0, 0];
+        Assert.Equal(75, Plan(infused, fewestStats: true)![1..4].Sum());
     }
 
     [Fact]
@@ -57,6 +68,22 @@ public class ScrollInfusionTests
         Assert.Equal((11u, 1), ScrollPlan.Next(Stats, infused, targets, _ => 1));
         Assert.Equal((20u, 4), ScrollPlan.Next(Stats, infused, targets, materia => materia == 20 ? 1 : 0));
         Assert.Null(ScrollPlan.Next(Stats, infused, targets, materia => materia == 10 ? 1 : 0));
+    }
+
+    [Fact]
+    public void AKeptPlanIsReusedUntilTheScrollOrTheChosenStatsRuleItOut()
+    {
+        int[] kept = [44, 31, 0, 0, 0, 0, 0];
+        bool Fits(int[] infused, int[] plan, Func<uint, bool>? allowed = null) => ScrollPlan.StillFits(Stats, infused, plan, 75, allowed ?? (_ => true));
+        Assert.True(Fits(Empty, kept));
+        Assert.True(Fits([11, 31, 0, 0, 0, 0, 0], kept, stat => stat == 1));
+        Assert.True(Fits(Empty, Plan(Empty)!));
+        Assert.False(Fits([0, 0, 1, 0, 0, 0, 0], kept));
+        Assert.False(Fits(Empty, kept, stat => stat == 1));
+        Assert.False(Fits(Empty, [44, 30, 0, 0, 0, 0, 0]));
+        Assert.False(Fits(Empty, [45, 30, 0, 0, 0, 0, 0]));
+        Assert.False(Fits(Empty, [15, 15, 15, 15, 14, 1, 0]));
+        Assert.False(Fits(Empty, [75]));
     }
 
     private sealed class FakeWindow : IScrollWorld
