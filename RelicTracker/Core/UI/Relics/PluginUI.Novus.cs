@@ -205,7 +205,7 @@ public sealed partial class PluginUI
             return null;
         }
 
-        bool IsRisk(string question) => GameText.Sheet<Addon>().GetRowOrDefault(InfusionRiskRow)?.Text is { } risk && TextMatches(risk, question);
+        bool IsRisk(string question) => Svc.Data.GetExcelSheet<Addon>().GetRowOrDefault(InfusionRiskRow)?.Text is { } risk && TextMatches(risk, question);
         return RunAction(
             Loc.Format(RelicsStrings.RunnerInfuseScroll, string.Join(", ", scrolls.Select(scroll => ItemDisplayNames.Resolve(scroll.Item)))),
             () => new ScrollInfusion(new GameScrollWorld(IsRisk, HeldCount), () => Environment.TickCount64, Next, RunnerLog),

@@ -100,7 +100,7 @@ public sealed partial class PluginUI
     }
 
     private GearRepair Gear => field ??= new(
-        new GameGearWorld(shown => RepairQuestions.Any(row => GameText.Sheet<Addon>().GetRowOrDefault(row)?.Text is { } question && TextMatches(question, shown))),
+        new GameGearWorld(shown => RepairQuestions.Any(row => Svc.Data.GetExcelSheet<Addon>().GetRowOrDefault(row)?.Text is { } question && TextMatches(question, shown))),
         () => Environment.TickCount64,
         () => config.RepairPercent);
 

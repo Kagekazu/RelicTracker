@@ -16,12 +16,17 @@ public static class ScriptMatch
             return false;
         }
 
-        // Only the outer text is checked: inner pieces (" and ") can depend on macros, e.g. one weapon or two.
+        // Some English questions start with a macro and end in just "?", which would fit any question.
+        if (!shown.Contains(texts.MaxBy(text => text.Length)!, StringComparison.Ordinal))
+        {
+            return false;
+        }
+
         var startsWithText = pieces[0].IsText;
         var endsWithText = pieces[^1].IsText;
         if (!startsWithText && !endsWithText)
         {
-            return shown.Contains(texts[0], StringComparison.Ordinal);
+            return true;
         }
 
         return (!startsWithText || shown.TrimStart().StartsWith(texts[0], StringComparison.Ordinal))

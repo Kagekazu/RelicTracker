@@ -82,8 +82,7 @@ internal static class BundledData
 
 internal static class EnglishJobs
 {
-    public static string? Current =>
-        GameSheets.English<ClassJob>().GetRowOrDefault(Svc.PlayerState.ClassJob.RowId)?.Abbreviation.ToString();
+    public static string Current => ((Job)Svc.PlayerState.ClassJob.RowId).ToString();
 
     public static string[] ForItem(uint itemId) =>
         Svc.Data.GetExcelSheet<Item>().GetRowOrDefault(itemId)?.ClassJobCategory.ValueNullable is { } category
