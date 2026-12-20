@@ -845,4 +845,7 @@
   <data name="FarmSkipsFailed" xml:space="preserve">
     <value>略過 {0}：先前未成功</value>
   </data>
+  <data name="RunnerTeleportAfterCombat" xml:space="preserve">
+    <value>脫離戰鬥後傳送</value>
+  </data>
 </root>

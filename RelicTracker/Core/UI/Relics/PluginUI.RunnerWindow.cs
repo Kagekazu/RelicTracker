@@ -127,7 +127,9 @@ public sealed partial class PluginUI
             ImGui.PushTextWrapPos(elapsedLeft - ImGui.GetStyle().ItemSpacing.X);
             DrawWrapped(index < stepRunner.Done || running || failed ? Theme.Colors.Text : MutedColor, labels[index]);
             ImGui.PopTextWrapPos();
-            var pause = running && MappingTheRealmIpc.Pausing ? Loc.Format(RelicsStrings.RunnerTeleportIn, (MappingTheRealmIpc.PauseLeftMs + 999) / 1_000) : null;
+            var pause = !running || !MappingTheRealmIpc.Pausing ? null
+                : MappingTheRealmIpc.InCombat() ? RelicsStrings.RunnerTeleportAfterCombat
+                : Loc.Format(RelicsStrings.RunnerTeleportIn, (MappingTheRealmIpc.PauseLeftMs + 999) / 1_000);
             if (running && (stepRunner.CurrentStatus ?? (pause is null ? null : string.Empty)) is { } status)
             {
                 ImGui.PushTextWrapPos(left + RunnerWidth);

@@ -223,6 +223,7 @@ public class HelperConnectionTests
             return Task.CompletedTask;
         });
         MappingTheRealmIpc.TeleportPause = () => 60_000;
+        MappingTheRealmIpc.InCombat = () => false;
         try
         {
             Assert.True(MappingTheRealmIpc.TryVisitWorld(1, out _));
@@ -235,6 +236,51 @@ public class HelperConnectionTests
             MappingTheRealmIpc.TeleportPause = () => 0;
             Assert.True(MappingTheRealmIpc.TryVisitWorld(2, out _));
             Assert.Equal([2u], visits);
+        }
+        finally
+        {
+            MappingTheRealmIpc.TeleportPause = null;
+            MappingTheRealmIpc.StopOurs();
+        }
+    }
+
+    [Fact]
+    public void ATeleportWaitsOutCombatAndIsAskedForAgainWhenAnAttackStopsIt()
+    {
+        List<TaskCompletionSource> trips = [];
+        var combat = true;
+        Offer("MappingTheRealm.ApiVersion", () => 1);
+        Offer("MappingTheRealm.IsPathingForCaller", () => false);
+        Offer("MappingTheRealm.VisitWorld", (uint _) =>
+        {
+            trips.Add(new());
+            return trips[^1].Task;
+        });
+        MappingTheRealmIpc.TeleportPause = () => 0;
+        MappingTheRealmIpc.InCombat = () => combat;
+        try
+        {
+            Assert.True(MappingTheRealmIpc.TryVisitWorld(1, out _));
+            Assert.True(MappingTheRealmIpc.IsTravelling());
+            Assert.Empty(trips);
+
+            combat = false;
+            Assert.True(MappingTheRealmIpc.IsTravelling());
+            Assert.Single(trips);
+
+            combat = true;
+            trips[0].SetException(new InvalidOperationException("in combat"));
+            Assert.True(MappingTheRealmIpc.IsTravelling());
+            Assert.Null(MappingTheRealmIpc.RouteError());
+
+            combat = false;
+            Thread.Sleep(1_100);
+            Assert.True(MappingTheRealmIpc.IsTravelling());
+            Assert.Equal(2, trips.Count);
+
+            trips[1].SetException(new InvalidOperationException("no route"));
+            Assert.False(MappingTheRealmIpc.IsTravelling());
+            Assert.Equal("no route", MappingTheRealmIpc.RouteError());
         }
         finally
         {

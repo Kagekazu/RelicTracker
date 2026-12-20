@@ -24,6 +24,11 @@ internal static class MappingTheRealmIpc
     private static Func<Task?>? _next;
     private static string? _nextError;
     private static long _pausedUntil;
+    private const int MaxCombatRetries = 3;
+    private const long CombatRetryMs = 1_000;
+    private static Func<Task?>? _teleport;
+    private static bool _attacked;
+    private static int _retries;
 
     static MappingTheRealmIpc() => EzIPC.Init(typeof(MappingTheRealmIpc), InternalName, SafeWrapper.AnyException);
 
@@ -36,6 +41,8 @@ internal static class MappingTheRealmIpc
     public static bool VisitingWorld { get => field && IsTravelling(); private set; }
 
     public static Func<long>? TeleportPause { get; set; }
+
+    public static Func<bool> InCombat { get; set; } = () => Svc.Condition[Dalamud.Game.ClientState.Conditions.ConditionFlag.InCombat];
 
     public static bool Pausing => _next is not null && _pausedUntil != 0;
 
@@ -83,9 +90,11 @@ internal static class MappingTheRealmIpc
         }
 
         _nextError = null;
-        var pause = TeleportPause is { } pick && teleports?.Invoke() == true ? pick() : 0;
-        _pausedUntil = pause > 0 ? Environment.TickCount64 + pause : 0;
-        if (pause > 0 || Stopping)
+        var leaves = TeleportPause is not null && teleports?.Invoke() == true;
+        var pause = leaves ? TeleportPause!() : 0;
+        (_teleport, _attacked, _retries) = (leaves ? start : null, false, 0);
+        _pausedUntil = pause > 0 || (leaves && InCombat()) ? Environment.TickCount64 + pause : 0;
+        if (_pausedUntil != 0 || Stopping)
         {
             (_route, _next) = (null, start);
             return true;
@@ -115,13 +124,24 @@ internal static class MappingTheRealmIpc
         if (_next is { } next)
         {
             // The game refuses a teleport in combat, and that would end the step.
-            if (Stopping || (_pausedUntil != 0 && (Environment.TickCount64 < _pausedUntil || Svc.Condition[Dalamud.Game.ClientState.Conditions.ConditionFlag.InCombat])))
+            if (Stopping || (_pausedUntil != 0 && (Environment.TickCount64 < _pausedUntil || InCombat())))
             {
                 return true;
             }
 
             _next = null;
             Begin(next, out _nextError);
+        }
+
+        if (_teleport is { } again && _route is { } route)
+        {
+            _attacked |= !route.IsCompletedSuccessfully && InCombat();
+            if (route.IsFaulted && _attacked && _retries < MaxCombatRetries)
+            {
+                _retries++;
+                (_route, _next, _attacked, _pausedUntil) = (null, again, false, Environment.TickCount64 + CombatRetryMs);
+                return true;
+            }
         }
 
         return _route is { IsCompleted: false };
@@ -139,7 +159,7 @@ internal static class MappingTheRealmIpc
     public static void StopOurs()
     {
         var route = _route;
-        (_next, _nextError, _route) = (null, null, null);
+        (_next, _nextError, _route, _teleport) = (null, null, null, null);
         if (route is { IsCompleted: false })
         {
             (_stopped, _stoppedAt) = (route, Environment.TickCount64);

@@ -845,4 +845,7 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="FarmSkipsFailed" xml:space="preserve">
     <value>{0} is left alone: it didn't work earlier</value>
   </data>
+  <data name="RunnerTeleportAfterCombat" xml:space="preserve">
+    <value>Teleporting once you're out of combat</value>
+  </data>
 </root>
