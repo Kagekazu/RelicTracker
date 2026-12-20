@@ -1,9 +1,12 @@
 using Dalamud.Game.ClientState.Conditions;
 using ECommons;
 using ECommons.UIHelpers.AddonMasterImplementations;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using FFXIVClientStructs.FFXIV.Client.UI;
+using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using RelicTracker.IPC;
 using Callback = ECommons.Automation.Callback;
@@ -12,7 +15,7 @@ using GameObject = FFXIVClientStructs.FFXIV.Client.Game.Object.GameObject;
 namespace RelicTracker.Runner;
 
 // AtkValue layout: IDA 0x140C9A930, 0x1412C4130, 0x1412C49F0.
-public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTalk = false) : ITradeWorld
+public sealed unsafe class GameTradeWorld(uint npc, uint territory) : ITradeWorld
 {
     private const int RowCount = 4;
     private const int ReceivedItems = 1066;
@@ -164,9 +167,52 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
 
     public void SkipTalk() => Open<AddonMaster.Talk>("Talk")?.Click();
 
-    public bool TakeHandIn() => TextAdvanceIpc.TryTakeHandIn(skipTalk);
+    public bool RequestOpen => AgentNpcTrade.Instance()->IsAgentActive() && Ready("Request", out _);
 
-    public void ReleaseHandIn() => TextAdvanceIpc.ReleaseHandIn();
+    // Filling through the agent follows ffxiv_satisfy (AgentNpcTradeExtensions).
+    // IDA 0x140FB7F90 (AgentNpcTrade.ReceiveEvent): kind 0 [2, slot] lists the slot's items, kind 1 [0, choice] moves one into InventoryType.HandIn.
+    public uint FillRequest()
+    {
+        var agent = AgentNpcTrade.Instance();
+        var handIn = InventoryManager.Instance()->GetInventoryContainer(InventoryType.HandIn);
+        if (!RequestOpen || handIn == null || (agent->SelectedTurnInSlot >= 0 && agent->SelectedTurnInSlotItemOptions > 0))
+        {
+            return 0;
+        }
+
+        ref var requests = ref UIState.Instance()->NpcTrade.Requests;
+        for (var slot = 0; slot < requests.Count; slot++)
+        {
+            if (handIn->GetInventorySlot(slot)->ItemId != 0)
+            {
+                continue;
+            }
+
+            SendTrade(agent, 0, 2, slot);
+            var offered = agent->SelectedTurnInSlotItemOptions > 0;
+            // Also with nothing offered: only this event sets the picked slot back, and a picked slot blocks every later fill.
+            SendTrade(agent, 1, 0, 0);
+            return offered ? 0 : requests.Items[slot].ItemId;
+        }
+
+        if (Ready("Request", out var window) && ((AddonRequest*)window)->HandOverButton is var button && button != null && button->IsEnabled)
+        {
+            new AddonMaster.Request(window).HandOver();
+        }
+
+        return 0;
+    }
+
+    private static void SendTrade(AgentNpcTrade* agent, ulong kind, int action, int value)
+    {
+        var result = new AtkValue();
+        var values = stackalloc AtkValue[4];
+        values[0].SetInt(action);
+        values[1].SetInt(value);
+        values[2].SetInt(0);
+        values[3].SetInt(0);
+        agent->ReceiveEvent(&result, values, 4, kind);
+    }
 
     // Close(true) leaves the shop open and the player stuck in the conversation.
     public void CloseShop()

@@ -48,7 +48,7 @@ public class BagCleanupTests
     private readonly List<int> warnings = [];
     private bool enabled = true;
     private long now;
-    private BagCleanup cleanup;
+    private readonly BagCleanup cleanup;
 
     public BagCleanupTests() => cleanup = new(bags, () => now, () => enabled, gone => reported.AddRange(gone), warnings.Add);
 

@@ -50,9 +50,8 @@ public sealed partial class PluginUI
     private static string LoopOutcome(ProgressLoop loop) =>
         loop.Error ?? (loop.Manual.Count > 0 ? string.Join("\n", loop.Manual) : RelicsStrings.RunnerNoProgress);
 
-    private static string? MissingForTalk() => !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : !TextAdvanceIpc.IsEnabled ? "TextAdvance" : null;
+    private static string? MissingForTalk() => !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : null;
 
-    // Taking TextAdvance's external control here would lock Questionable out of it and stall the quest.
     private static StepAction QuestAction(uint questId, string label, Func<bool> isDone, bool stopWhenDone = false)
     {
         var name = QuestName(questId);
@@ -273,7 +272,7 @@ public sealed partial class PluginUI
             : entry => string.Equals(entry, mainOption, StringComparison.OrdinalIgnoreCase);
         return RunAction(
             Loc.Format(RelicsStrings.RunnerTalkTo, mainOption),
-            () => new TalkTrade(new GameTradeWorld(trade.Npc, trade.Territory, skipTalk: true), () => Environment.TickCount64, isMenuEntry, weaponName, expected, isDone,
+            () => new TalkTrade(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64, isMenuEntry, weaponName, expected, isDone,
                 upgradeWeapon: fromWeapon, menuHandler: talk.CustomTalk, weaponLine: weaponLine, isSceneQuestion: question => scene.Any(line => TextMatches(line, question))),
             isDone,
             run => TalkFailureText(run, weaponName));
@@ -312,8 +311,7 @@ public sealed partial class PluginUI
         TradeFailure.NoShopRow => RelicsStrings.TradeItemNotInShop,
         TradeFailure.WrongItem => RelicsStrings.TradeWrongItemCancelled,
         TradeFailure.Question => Loc.Format(RelicsStrings.TradeGameAsked, detail ?? string.Empty),
-        TradeFailure.NoHandIn or TradeFailure.HandInTimedOut when TextAdvanceIpc.IsPaused() => RelicsStrings.TradeTextAdvancePaused,
-        TradeFailure.NoHandIn => RelicsStrings.TradeTextAdvanceBusy,
+        TradeFailure.MissingItem => Loc.Format(RelicsStrings.TradeMissingItem, ItemDisplayNames.Resolve(uint.TryParse(detail, out var item) ? item : 0)),
         TradeFailure.HandInTimedOut => RelicsStrings.TradeHandInDidntFinish,
         _ => null,
     };
@@ -368,7 +366,7 @@ public sealed partial class PluginUI
         var farm = RunAction(
             Loc.Format(RelicsStrings.RunnerFarmOccult, itemNames),
             () => new OccultFarm(new GameOccultWorld(quest, occult.Content, fates, encounters), () => Environment.TickCount64, horn,
-                () => new TalkTrade(new GameTradeWorld(Jeffroy, PhantomVillage, skipTalk: true), () => Environment.TickCount64,
+                () => new TalkTrade(new GameTradeWorld(Jeffroy, PhantomVillage), () => Environment.TickCount64,
                     entry => entry.Contains(content, StringComparison.OrdinalIgnoreCase), yes, null,
                     () => Svc.Condition[ConditionFlag.InDutyQueue] || Svc.Condition[ConditionFlag.WaitingForDutyFinder] || Svc.ClientState.TerritoryType == horn),
                 isDone),

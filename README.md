@@ -90,7 +90,6 @@ You don't need these just to track your progress. Setup (the gear) lists them un
 | WahTools | Catches fish and hunts the monsters in Animus books |
 | Questionable | Does the relic quests, their duties and the quests before them |
 | MappingTheRealm | Travels to NPCs, zones, FATEs, retainer bells and other worlds |
-| TextAdvance | Clicks through talk and fills in hand-ins |
 | Boss Mod | Fights in FATEs, treasure maps and leves (not Boss Mod Reborn) |
 | AutoDuty | Runs the duties for books, quests, light, aether and tomestones |
 | BOCCHI | Farms drops in Occult Crescent |

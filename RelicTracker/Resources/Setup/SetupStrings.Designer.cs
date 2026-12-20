@@ -435,12 +435,6 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
-        internal static string TextAdvanceFillsHandIns {
-            get {
-                return ResourceManager.GetString("TextAdvanceFillsHandIns", resourceCulture);
-            }
-        }
-
         internal static string UpdateArtisanForRelicLists {
             get {
                 return ResourceManager.GetString("UpdateArtisanForRelicLists", resourceCulture);

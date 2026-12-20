@@ -1521,15 +1521,9 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string TradeTextAdvanceBusy {
+        internal static string TradeMissingItem {
             get {
-                return ResourceManager.GetString("TradeTextAdvanceBusy", resourceCulture);
-            }
-        }
-
-        internal static string TradeTextAdvancePaused {
-            get {
-                return ResourceManager.GetString("TradeTextAdvancePaused", resourceCulture);
+                return ResourceManager.GetString("TradeMissingItem", resourceCulture);
             }
         }
 

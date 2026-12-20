@@ -102,7 +102,7 @@ public sealed partial class PluginUI
         static bool Received() => GetOnCharacterItemCount(MysteriousMap) > 0;
         var purchase = RunAction(
             Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(MysteriousMap)),
-            () => new TalkTrade(new GameTradeWorld(Auriana, MorDhona, skipTalk: true), () => Environment.TickCount64,
+            () => new TalkTrade(new GameTradeWorld(Auriana, MorDhona), () => Environment.TickCount64,
                 entry => string.Equals(entry, exchange, StringComparison.OrdinalIgnoreCase) || (yes is { } line && TextMatches(line, entry)),
                 string.Empty, shown => TextMatches(question!.Value, shown), Received, menuHandler: MapExchangeTalk),
             Received,

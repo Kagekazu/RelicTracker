@@ -9,6 +9,7 @@ namespace RelicTracker.Tests;
 
 public class AuditFixTests
 {
+    private static readonly JsonSerializerOptions CaseInsensitive = new() { PropertyNameCaseInsensitive = true };
     private static readonly Job[] ToolJobs = [Job.CRP, Job.BSM, Job.ARM, Job.GSM, Job.LTW, Job.WVR, Job.ALC, Job.CUL, Job.MIN, Job.BTN, Job.FSH];
 
     [Fact]
@@ -97,7 +98,7 @@ public class AuditFixTests
                 },
             ],
         };
-        IEnumerable<(uint, string, uint)> Prices(uint id) => id switch
+        static IEnumerable<(uint, string, uint)> Prices(uint id) => id switch
         {
             <= 5 => [(100, "Coin", id is 2 or 4 ? 28u : 14u)],
             <= 15 => [(id + 10, "Token", 1)],
@@ -146,9 +147,9 @@ public class AuditFixTests
         var line = catalog.ArmorLines.Single(armor => armor.Expansion == "DT");
         var vision = line.Sets.Single(set => set.Name == ArmorCostCalculator.PhantomVisionSet);
         uint ownedId = vision.Tiers[3].PieceIds[7];
-        Func<uint, uint> lookup = id => id == ownedId ? 1u : 0u;
+        uint Lookup(uint id) => id == ownedId ? 1u : 0u;
 
-        var done = RelicStatusService.BuildArmorPieceDoneKeys(catalog, lookup);
+        var done = RelicStatusService.BuildArmorPieceDoneKeys(catalog, Lookup);
         Assert.Contains("Phantom Vision|7", done);
         Assert.Contains("Phantom Vision +3|7", done);
         Assert.All(line.Sets.Single(set => set.Name == ArmorCostCalculator.ArcanautsSet).Tiers,
@@ -158,7 +159,7 @@ public class AuditFixTests
         var fixative = new ArmorCostRow { CollectType = "Arcanaut's Armor +2", CurrencyId = 1, Currency = "X-Fixative", Sets = 7 };
         Array.Fill(fixative.SlotPrices, 6u);
         var arcanauts = line.Sets.Single(set => set.Name == ArmorCostCalculator.ArcanautsSet);
-        Assert.Equal(6u, ArmorCostCalculator.ArmorPieceCredit(line, arcanauts, arcanauts.Tiers[2], fixative, lookup));
+        Assert.Equal(6u, ArmorCostCalculator.ArmorPieceCredit(line, arcanauts, arcanauts.Tiers[2], fixative, Lookup));
     }
 
     [Fact]
@@ -227,7 +228,7 @@ public class AuditFixTests
     private static RelicCatalog Catalog()
     {
         var catalog = new RelicCatalog();
-        var armor = JsonSerializer.Deserialize<List<ArmorLine>>(File.ReadAllText(RepoFile("data", "extracted", "relic_armor.json")), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+        var armor = JsonSerializer.Deserialize<List<ArmorLine>>(File.ReadAllText(RepoFile("data", "extracted", "relic_armor.json")), CaseInsensitive)!;
         Set(catalog, nameof(RelicCatalog.ArmorLines), armor);
         return catalog;
     }

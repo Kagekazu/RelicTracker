@@ -197,7 +197,7 @@ public sealed partial class PluginUI
 
         private static TalkTrade? Talk(uint leve, Func<bool> leaving, Func<string, bool> isMenuEntry, Func<string?>? window = null, Func<string, bool>? question = null) =>
             Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.LevelLevemete.ValueNullable is { } levemete
-                ? new TalkTrade(new GameTradeWorld(levemete.Object.RowId, levemete.Territory.RowId, skipTalk: true), () => Environment.TickCount64,
+                ? new TalkTrade(new GameTradeWorld(levemete.Object.RowId, levemete.Territory.RowId), () => Environment.TickCount64,
                     isMenuEntry, string.Empty, question, () => leaving() && GameLeveBoard.Closed, window: window)
                 : null;
     }

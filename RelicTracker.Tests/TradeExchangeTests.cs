@@ -26,8 +26,7 @@ public class TradeExchangeTests
         public bool HasMenuEntry = true;
         public bool HasRow = true;
         public uint RowGives = Tool;
-        public bool HandInAvailable = true;
-        public int Interacts, MenuPicks, RowPicks, Confirms, Cancels, Takes, Releases, Closes;
+        public int Interacts, MenuPicks, RowPicks, Confirms, Cancels, Closes;
 
         public string? StartTravel()
         {
@@ -76,6 +75,7 @@ public class TradeExchangeTests
         {
             Confirms++;
             DialogItem = null;
+            RequestOpen = RequestSlots > 0;
         }
 
         public void CancelDialog()
@@ -84,13 +84,27 @@ public class TradeExchangeTests
             DialogItem = null;
         }
 
-        public bool TakeHandIn()
+        public bool RequestOpen { get; set; }
+        public int RequestSlots, Fills;
+        public uint Missing;
+        public bool HandedOver;
+
+        public uint FillRequest()
         {
-            Takes++;
-            return HandInAvailable;
+            Fills++;
+            if (Missing != 0)
+            {
+                return Missing;
+            }
+
+            if (Fills > RequestSlots)
+            {
+                (RequestOpen, HandedOver) = (false, true);
+            }
+
+            return 0;
         }
 
-        public void ReleaseHandIn() => Releases++;
         public int IgnoredCloses;
 
         public void CloseShop()
@@ -154,7 +168,7 @@ public class TradeExchangeTests
         Run(trade, 20_000);
 
         Assert.True(trade.Finished);
-        Assert.Equal((TradeFailure.None, 1, 1, 1), (trade.Failure, world.RowPicks, world.Takes, world.Releases));
+        Assert.Equal((TradeFailure.None, 1), (trade.Failure, world.RowPicks));
         Assert.Equal(1, world.Closes);
     }
 
@@ -168,7 +182,6 @@ public class TradeExchangeTests
         Run(trade, 20_000);
 
         Assert.Equal((TradeFailure.None, 3, 250), (trade.Failure, world.RowPicks, world.Exchanged));
-        Assert.Equal(world.Takes, world.Releases);
     }
 
     [Fact]
@@ -201,7 +214,7 @@ public class TradeExchangeTests
         world.QuestionText = "Exchange anyway?";
         Run(trade, 500);
 
-        Assert.Equal((TradeFailure.Question, 1, 1), (trade.Failure, world.RowPicks, world.Releases));
+        Assert.Equal((TradeFailure.Question, 1), (trade.Failure, world.RowPicks));
     }
 
     [Fact]
@@ -236,13 +249,11 @@ public class TradeExchangeTests
         world.Travelling = false;
         Run(trade, 2_000);
         Assert.Equal(1, world.Confirms);
-        Assert.Equal(1, world.Takes);
 
         received = true;
         Run(trade, 1_000);
         Assert.True(trade.Finished);
         Assert.Equal(TradeFailure.None, trade.Failure);
-        Assert.Equal(1, world.Releases);
         Assert.Equal(1, world.Closes);
         Assert.Equal(1, world.MenuPicks);
         Assert.Equal(1, world.RowPicks);
@@ -299,8 +310,6 @@ public class TradeExchangeTests
         Run(trade, 1_000);
         Assert.True(trade.Finished);
         Assert.Equal(TradeFailure.None, trade.Failure);
-        Assert.Equal(3, world.Takes);
-        Assert.Equal(3, world.Releases);
     }
 
     [Fact]
@@ -332,11 +341,10 @@ public class TradeExchangeTests
         Assert.Equal(TradeFailure.WrongItem, trade.Failure);
         Assert.Equal(0, world.Confirms);
         Assert.Equal(1, world.Cancels);
-        Assert.Equal((1, 1), (world.Takes, world.Releases));
     }
 
     [Fact]
-    public void AGameQuestionDuringTheHandInStopsAndHandsTextAdvanceBack()
+    public void AGameQuestionDuringTheHandInStops()
     {
         var world = new FakeWorld { AtNpc = true };
         var trade = Trade(world, () => false);
@@ -349,7 +357,6 @@ public class TradeExchangeTests
 
         Assert.Equal(TradeFailure.Question, trade.Failure);
         Assert.Equal("Exchange anyway?", trade.Detail);
-        Assert.Equal(1, world.Releases);
     }
 
     [Fact]
@@ -381,16 +388,27 @@ public class TradeExchangeTests
     }
 
     [Fact]
-    public void NoHandInHelperStopsBeforeTheExchange()
+    public void FillsTheHandInWindowThenHandsItOver()
     {
-        var world = new FakeWorld { AtNpc = true, HandInAvailable = false };
+        var world = new FakeWorld { AtNpc = true, RequestSlots = 4 };
+        var trade = Trade(world, () => world.HandedOver);
+        trade.Start();
+
+        Run(trade, 10_000);
+
+        Assert.Equal((true, TradeFailure.None, 5), (trade.Finished, trade.Failure, world.Fills));
+    }
+
+    [Fact]
+    public void AnItemNotInTheBagsStopsTheHandIn()
+    {
+        var world = new FakeWorld { AtNpc = true, RequestSlots = 4, Missing = 7840 };
         var trade = Trade(world, () => false);
         trade.Start();
 
-        Run(trade, 20_000);
+        Run(trade, 10_000);
 
-        Assert.Equal(TradeFailure.NoHandIn, trade.Failure);
-        Assert.Equal((0, 0), (world.Confirms, world.RowPicks));
+        Assert.Equal((TradeFailure.MissingItem, "7840", 1), (trade.Failure, trade.Detail, world.Fills));
     }
 
     [Theory]
@@ -426,6 +444,5 @@ public class TradeExchangeTests
         Run(trade, 40_000);
 
         Assert.Equal(TradeFailure.HandInTimedOut, trade.Failure);
-        Assert.Equal(1, world.Releases);
     }
 }

@@ -331,9 +331,6 @@
   <data name="TradeGameAsked" xml:space="preserve">
     <value>The game asked: "{0}". Answer it yourself, then press "Do this step" again.</value>
   </data>
-  <data name="TradeTextAdvanceBusy" xml:space="preserve">
-    <value>TextAdvance is controlled by another plugin, so it can't fill the hand-in window. Nothing was handed over.</value>
-  </data>
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>The hand-in didn't finish. Check the hand-in window: the items may be missing, high quality may be needed, or the old item may still be equipped.</value>
   </data>
@@ -586,9 +583,6 @@ If a stage needs something only you can do, it prepares the later stages (their 
   </data>
   <data name="RunnerQuestNotUnlockedBecause" xml:space="preserve">
     <value>Quest "{0}" isn't available to accept yet: {1}</value>
-  </data>
-  <data name="TradeTextAdvancePaused" xml:space="preserve">
-    <value>TextAdvance is paused, so it can't fill the hand-in window. Unpause it and try again.</value>
   </data>
   <data name="RunnerTakeFromRetainers" xml:space="preserve">
     <value>Take from your retainers: {0}</value>
@@ -850,5 +844,8 @@ If a stage needs something only you can do, it prepares the later stages (their 
   </data>
   <data name="FarmSkipsQuest" xml:space="preserve">
     <value>{0} is left alone: only for a quest</value>
+  </data>
+  <data name="TradeMissingItem" xml:space="preserve">
+    <value>{0} isn't in your bags, so it can't be handed over.</value>
   </data>
 </root>

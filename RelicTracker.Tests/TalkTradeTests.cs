@@ -39,7 +39,8 @@ public class TalkTradeTests
             Picked.Add(picked);
             if (picked == Main)
             {
-                ListEntries = MenuOpensWindow ? null : Relics;
+                ListEntries = MenuOpensWindow || RequestSlots > 0 ? null : Relics;
+                RequestOpen = RequestSlots > 0;
             }
             else
             {
@@ -63,21 +64,27 @@ public class TalkTradeTests
         public bool SelectRow(uint item, int amount) => false;
         public void ConfirmDialog() { }
         public void CancelDialog() { }
-        public int PausedFor;
-        public bool TakeHandIn()
+        public bool RequestOpen { get; set; }
+        public int RequestSlots, Fills;
+        public uint Missing;
+        public bool HandedOver;
+
+        public uint FillRequest()
         {
-            if (PausedFor > 0)
+            Fills++;
+            if (Missing != 0)
             {
-                PausedFor--;
-                return false;
+                return Missing;
             }
 
-            Holds++;
-            return true;
+            if (Fills > RequestSlots)
+            {
+                (RequestOpen, HandedOver) = (false, true);
+            }
+
+            return 0;
         }
 
-        public void ReleaseHandIn() => Releases++;
-        public int Holds, Releases;
         public bool LingeringQuestion;
         public void CloseShop() { }
         public int Row = -1;
@@ -85,7 +92,8 @@ public class TalkTradeTests
         public uint UpgradeFrom { get; set; }
         public bool Talking { get; set; }
         public bool InCutscene { get; set; }
-        public void SkipTalk() { }
+        public int TalkClicks;
+        public void SkipTalk() => TalkClicks++;
         public bool UpgradeAfterRelic;
         public uint UpgradeItem = 7840;
         public int Upgrades;
@@ -110,18 +118,44 @@ public class TalkTradeTests
         }
     }
 
-    [Theory]
-    [InlineData(20, TradeFailure.None)]
-    [InlineData(int.MaxValue, TradeFailure.NoHandIn)]
-    public void WaitsForAPausedTextAdvanceButNotForever(int updates, TradeFailure failure)
+    [Fact]
+    public void FillsTheHandInWindowThenHandsItOver()
     {
-        var npc = new FakeNpc { PausedFor = updates };
-        var trade = Talk(npc, () => npc.Answers.Count > 0);
+        var npc = new FakeNpc { RequestSlots = 4 };
+        var trade = new TalkTrade(npc, () => now, entry => entry == Main, string.Empty, null, () => npc.HandedOver);
         trade.Start();
 
-        Run(trade, 30_000);
+        Run(trade, 10_000);
 
-        Assert.Equal((true, failure), (trade.Finished, trade.Failure));
+        Assert.Equal((true, TradeFailure.None, 5), (trade.Finished, trade.Failure, npc.Fills));
+    }
+
+    [Fact]
+    public void AnItemNotInTheBagsStopsTheHandIn()
+    {
+        var npc = new FakeNpc { RequestSlots = 4, Missing = 7840 };
+        var trade = new TalkTrade(npc, () => now, entry => entry == Main, string.Empty, null, () => false);
+        trade.Start();
+
+        Run(trade, 10_000);
+
+        Assert.Equal((TradeFailure.MissingItem, "7840", 1), (trade.Failure, trade.Detail, npc.Fills));
+    }
+
+    [Fact]
+    public void ClicksThroughTheGreetingBeforeTheMenu()
+    {
+        var npc = new FakeNpc { Talking = true };
+        var trade = Talk(npc, () => done);
+        trade.Start();
+
+        Run(trade, 2_000);
+        Assert.Empty(npc.Picked);
+        npc.Talking = false;
+        Run(trade, 8_000);
+
+        Assert.True(npc.TalkClicks >= 3);
+        Assert.Equal([Main, $"{Weapon} and Holy Shield Zenith."], npc.Picked);
     }
 
     [Theory]
@@ -159,7 +193,7 @@ public class TalkTradeTests
     }
 
     [Fact]
-    public void TextAdvanceIsKeptUntilTheNpcStopsTalking()
+    public void ClicksThroughTalkUntilTheNpcStopsTalking()
     {
         var npc = new FakeNpc();
         var trade = Talk(npc, () => done);
@@ -168,12 +202,12 @@ public class TalkTradeTests
 
         (done, npc.Talking) = (true, true);
         Run(trade, 5_000);
-        Assert.Equal(0, npc.Releases);
+        Assert.False(trade.Finished);
+        Assert.True(npc.TalkClicks >= 9);
 
         npc.Talking = false;
         Run(trade, 1_500);
         Assert.True(trade.Finished);
-        Assert.Equal(1, npc.Releases);
     }
 
     [Fact]
@@ -187,7 +221,6 @@ public class TalkTradeTests
 
         Assert.Equal(TradeFailure.Question, trade.Failure);
         Assert.Empty(npc.Answers);
-        Assert.Equal(npc.Holds, npc.Releases);
     }
 
     [Fact]
@@ -206,7 +239,6 @@ public class TalkTradeTests
 
         Assert.Equal(TradeFailure.None, trade.Failure);
         Assert.Equal([true], npc.Answers);
-        Assert.Equal(1, npc.Releases);
     }
 
     [Fact]
@@ -364,11 +396,11 @@ public class TalkTradeTests
         npc.QuestionText = "1.4%. Are you certain?";
         received = true;
         Run(trade, 30_000);
-        Assert.Equal((2, false, 0), (npc.Answers.Count, trade.Finished, npc.Releases));
+        Assert.Equal((2, false), (npc.Answers.Count, trade.Finished));
 
         (npc.QuestionText, npc.InCutscene) = (null, false);
         Run(trade, 2_000);
-        Assert.Equal((true, TradeFailure.None, 1), (trade.Finished, trade.Failure, npc.Releases));
+        Assert.Equal((true, TradeFailure.None), (trade.Finished, trade.Failure));
     }
 
     [Fact]

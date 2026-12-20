@@ -153,9 +153,6 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
     <value>단계에 필요한 NPC, 지역, 돌발 임무로 이동합니다.</value>
   </data>
-  <data name="TextAdvanceFillsHandIns" xml:space="preserve">
-    <value>NPC 대화를 넘기고 납품 창을 채웁니다.</value>
-  </data>
   <data name="WahToolsCatchesFish" xml:space="preserve">
     <value>단계에 필요한 물고기를 낚고 조디악 책의 몬스터를 사냥합니다.</value>
   </data>

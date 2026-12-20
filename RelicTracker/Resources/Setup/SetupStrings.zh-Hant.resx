@@ -123,9 +123,6 @@
   <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
     <value>帶你前往步驟需要的 NPC、區域和危命任務。</value>
   </data>
-  <data name="TextAdvanceFillsHandIns" xml:space="preserve">
-    <value>跳過 NPC 對話並填寫繳交視窗。</value>
-  </data>
   <data name="WahToolsCatchesFish" xml:space="preserve">
     <value>釣取步驟需要的魚，並狩獵黃道書的怪物。</value>
   </data>

@@ -117,7 +117,7 @@ public sealed partial class PluginUI
             RelicsStrings.RunnerHandInCollectables,
             () =>
             {
-                var npc = new GameTradeWorld(npcId, territory, skipTalk: true);
+                var npc = new GameTradeWorld(npcId, territory);
                 return new CollectableHandIn(new GameCollectablesWorld(npc), () => Environment.TickCount64,
                     () => new TalkTrade(npc, () => Environment.TickCount64, entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase),
                         string.Empty, null, () => new GameCollectablesWorld(npc).ShopOpen, menuHandler: shop),

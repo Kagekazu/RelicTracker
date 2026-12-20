@@ -16,21 +16,22 @@ public sealed class TalkTrade(
 {
     private const long TravelTimeoutMs = 10 * 60_000;
     private const long StepTimeoutMs = 15_000;
-    private const long TakeHandInMs = 10_000;
     private const long ConverseTimeoutMs = 90_000;
     private const long RetryMs = 3_000;
     private const long UnknownListMs = 1_500;
     private const long QuietMs = 500;
     private const long WindowMs = 500;
     private const long FinishTimeoutMs = 10_000;
+    private const long SkipTalkMs = 500;
+    private const long FillMs = 300;
 
     public enum Phase { Travel, Talk, Converse, Finish, Done }
 
     private long lastPick;
     private long lastWindow = long.MinValue;
     private bool travelStarted;
-    private long? arrivedAt;
-    private bool holdsTalk;
+    private long? talkSkippedAt;
+    private long? filledAt;
     private string? lastAnswered;
     private readonly HashSet<string> pickedMenus = [];
     private bool pickedWeapon;
@@ -69,18 +70,8 @@ public sealed class TalkTrade(
                     {
                         Fail(TradeFailure.Travel, error);
                     }
-                    // MappingTheRealm pauses TextAdvance on the way and can let go of it a moment after arriving.
-                    else if (!world.TakeHandIn())
-                    {
-                        arrivedAt ??= now;
-                        if (now - arrivedAt > TakeHandInMs)
-                        {
-                            Fail(TradeFailure.NoHandIn, null);
-                        }
-                    }
                     else
                     {
-                        holdsTalk = true;
                         Next(Phase.Talk);
                     }
                 }
@@ -92,7 +83,7 @@ public sealed class TalkTrade(
 
                 break;
             case Phase.Talk:
-                if (world.ListEntries is not null || world.QuestionText is not null)
+                if (world.ListEntries is not null || world.QuestionText is not null || world.RequestOpen)
                 {
                     Next(Phase.Converse);
                 }
@@ -100,7 +91,7 @@ public sealed class TalkTrade(
                 {
                     Fail(TradeFailure.NoNpc, null);
                 }
-                else if (Due())
+                else if (!SkipTalk(now) && Due())
                 {
                     world.Interact();
                 }
@@ -110,11 +101,10 @@ public sealed class TalkTrade(
                 Converse(now, elapsed);
                 break;
             case Phase.Finish:
-                // The NPC can keep talking after the item arrives; letting go of TextAdvance then leaves the window open.
-                quietSince = Answer(isSceneQuestion) == true || world.Talking || world.InCutscene ? null : quietSince ?? now;
+                // The NPC can keep talking after the item arrives; stopping then leaves the window open.
+                quietSince = Answer(isSceneQuestion) == true || SkipTalk(now) || world.InCutscene ? null : quietSince ?? now;
                 if (now - quietSince >= QuietMs || elapsed > FinishTimeoutMs)
                 {
-                    Release();
                     Next(Phase.Done);
                 }
 
@@ -137,6 +127,26 @@ public sealed class TalkTrade(
             {
                 world.ConfirmUpgrade();
                 upgradesConfirmed++;
+            }
+
+            return;
+        }
+
+        if (world.RequestOpen)
+        {
+            if (filledAt is null || now - filledAt >= FillMs)
+            {
+                filledAt = now;
+                if (world.FillRequest() is var missing and not 0)
+                {
+                    Fail(TradeFailure.MissingItem, missing.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                    return;
+                }
+            }
+
+            if (elapsed > ConverseTimeoutMs)
+            {
+                Fail(TradeFailure.HandInTimedOut, null);
             }
 
             return;
@@ -176,7 +186,7 @@ public sealed class TalkTrade(
                 return;
             }
         }
-        else if (window is not null && world.ListEntries is null && question is null && (lastWindow == long.MinValue || now - lastWindow >= WindowMs))
+        else if (!SkipTalk(now) && window is not null && world.ListEntries is null && question is null && (lastWindow == long.MinValue || now - lastWindow >= WindowMs))
         {
             lastWindow = now;
             if (window() is { } missing)
@@ -223,17 +233,23 @@ public sealed class TalkTrade(
             world.StopTravel();
         }
 
-        Release();
         CurrentPhase = Phase.Done;
     }
 
-    private void Release()
+    private bool SkipTalk(long now)
     {
-        if (holdsTalk)
+        if (!world.Talking)
         {
-            holdsTalk = false;
-            world.ReleaseHandIn();
+            return false;
         }
+
+        if (talkSkippedAt is null || now - talkSkippedAt >= SkipTalkMs)
+        {
+            talkSkippedAt = now;
+            world.SkipTalk();
+        }
+
+        return true;
     }
 
     private static int IndexOf(IReadOnlyList<string> entries, Func<string, bool> match)
@@ -257,7 +273,6 @@ public sealed class TalkTrade(
 
     private void Fail(TradeFailure failure, string? detail)
     {
-        Release();
         Failure = failure;
         Detail = detail;
         CurrentPhase = Phase.Done;

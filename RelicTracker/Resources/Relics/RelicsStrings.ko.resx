@@ -335,9 +335,6 @@
   <data name="TradeGameAsked" xml:space="preserve">
     <value>게임에서 질문했습니다: '{0}'. 직접 답한 뒤 다시 '이 단계 실행'을 누르세요.</value>
   </data>
-  <data name="TradeTextAdvanceBusy" xml:space="preserve">
-    <value>TextAdvance가 다른 플러그인에 의해 제어되고 있어 납품 창을 채울 수 없습니다. 아무것도 건네지 않았습니다.</value>
-  </data>
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>납품이 완료되지 않았습니다. 납품 창을 확인하세요. 아이템이 없거나, HQ가 필요하거나, 이전 아이템을 아직 장비하고 있을 수 있습니다.</value>
   </data>
@@ -590,9 +587,6 @@
   </data>
   <data name="RunnerQuestNotUnlockedBecause" xml:space="preserve">
     <value>퀘스트 "{0}"은(는) 아직 수락할 수 없습니다: {1}</value>
-  </data>
-  <data name="TradeTextAdvancePaused" xml:space="preserve">
-    <value>TextAdvance가 일시 중지되어 있어 납품 창을 채울 수 없습니다. 다시 켜고 재시도하세요.</value>
   </data>
   <data name="RunnerTakeFromRetainers" xml:space="preserve">
     <value>집사에게서 가져오기: {0}</value>
@@ -854,5 +848,8 @@
   </data>
   <data name="FarmSkipsQuest" xml:space="preserve">
     <value>{0} 건너뜀: 퀘스트 전용</value>
+  </data>
+  <data name="TradeMissingItem" xml:space="preserve">
+    <value>{0}이(가) 소지품에 없어 건넬 수 없습니다.</value>
   </data>
 </root>

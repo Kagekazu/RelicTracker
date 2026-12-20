@@ -75,8 +75,6 @@ public class CollectableHandInTests
             return true;
         }
 
-        public bool TakeHandIn() => true;
-        public void ReleaseHandIn() { }
         public bool SelectRow(uint item, int amount) => false;
         public void ConfirmDialog() { }
         public void CancelDialog() { }

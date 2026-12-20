@@ -17,27 +17,27 @@ public class HelperConnectionTests
 
     public class FakeDalamud : DispatchProxy
     {
-        protected override object? Invoke(MethodInfo? method, object?[]? args)
+        protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
         {
-            if (method!.Name == "GetIpcSubscriber")
+            if (targetMethod!.Name == "GetIpcSubscriber")
             {
-                var types = method.GetGenericArguments();
+                var types = targetMethod.GetGenericArguments();
                 var gate = RuntimeHelpers.GetUninitializedObject(Dalamud.GetType($"Dalamud.Plugin.Ipc.Internal.CallGatePubSub`{types.Length}")!.MakeGenericType(types));
                 Member(gate, "Channel").SetValue(gate, Channel((string)args![0]!));
                 return gate;
             }
 
-            if (method.Name == "get_AssemblyLocation")
+            if (targetMethod.Name == "get_AssemblyLocation")
             {
                 return new FileInfo(typeof(BossModIpc).Assembly.Location);
             }
 
-            if (method.Name == "get_InstalledPlugins")
+            if (targetMethod.Name == "get_InstalledPlugins")
             {
                 return Plugins;
             }
 
-            return method.ReturnType.IsValueType && method.ReturnType != typeof(void) ? Activator.CreateInstance(method.ReturnType) : null;
+            return targetMethod.ReturnType.IsValueType && targetMethod.ReturnType != typeof(void) ? Activator.CreateInstance(targetMethod.ReturnType) : null;
         }
     }
 
@@ -45,11 +45,11 @@ public class HelperConnectionTests
     {
         public string InternalName = "";
 
-        protected override object? Invoke(MethodInfo? method, object?[]? args) => method!.Name switch
+        protected override object? Invoke(MethodInfo? targetMethod, object?[]? args) => targetMethod!.Name switch
         {
             "get_InternalName" => InternalName,
             "get_IsLoaded" => true,
-            _ => throw new NotSupportedException(method.Name),
+            _ => throw new NotSupportedException(targetMethod.Name),
         };
     }
 
@@ -109,7 +109,7 @@ public class HelperConnectionTests
             .Select(type => (Type: type, Calls: type.GetProperties(BindingFlags.Static | BindingFlags.NonPublic)
                 .Where(property => property.GetCustomAttribute<EzIPCAttribute>() is not null).ToList()))
             .Where(entry => entry.Calls.Count > 0).ToList();
-        Assert.Equal(13, connections.Count);
+        Assert.Equal(12, connections.Count);
         foreach (var (type, calls) in connections)
         {
             RuntimeHelpers.RunClassConstructor(type.TypeHandle);
@@ -148,7 +148,7 @@ public class HelperConnectionTests
     {
         Assert.False(MogVaultIpc.IsReady || ArtisanIpc.SupportsRelicToolLists || KnightshopperIpc.IsReady || GatherChillIpc.IsReady);
         Assert.False(WahToolsIpc.IsReady || QuestionableIpc.IsReady || MappingTheRealmIpc.IsReady || BossModIpc.IsReady);
-        Assert.False(BocchiIpc.IsReady || AutoDutyIpc.IsReady || IceIpc.IsReady || TextAdvanceIpc.IsPaused());
+        Assert.False(BocchiIpc.IsReady || AutoDutyIpc.IsReady || IceIpc.IsReady);
         Assert.False(AutoDutyIpc.IsRunningOurs() || ArtisanIpc.IsCrafting() || GatherChillIpc.IsOwnJobActive() || MappingTheRealmIpc.IsTravelling());
         Assert.Null(QuestionableIpc.StopReason());
     }

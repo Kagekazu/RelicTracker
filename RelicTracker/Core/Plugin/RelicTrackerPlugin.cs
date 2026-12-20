@@ -131,7 +131,6 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         WahToolsIpc.Dispose();
         QuestionableIpc.StopOurs();
         MappingTheRealmIpc.StopOurs();
-        TextAdvanceIpc.ReleaseHandIn();
         RetainerHelpersPause.Release();
         YesAlreadyPause.Set(false);
         BossModIpc.DeactivatePreset();

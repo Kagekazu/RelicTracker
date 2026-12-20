@@ -332,9 +332,6 @@
   <data name="TradeGameAsked" xml:space="preserve">
     <value>Das Spiel hat gefragt: „{0}“. Antworte selbst und drück dann erneut auf „Diesen Schritt erledigen“.</value>
   </data>
-  <data name="TradeTextAdvanceBusy" xml:space="preserve">
-    <value>TextAdvance wird von einem anderen Plugin gesteuert und kann das Abgabefenster daher nicht füllen. Es wurde nichts abgegeben.</value>
-  </data>
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>Die Abgabe wurde nicht abgeschlossen. Prüfe das Abgabefenster: Vielleicht fehlen Gegenstände, es wird hohe Qualität benötigt oder der alte Gegenstand ist noch ausgerüstet.</value>
   </data>
@@ -587,9 +584,6 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   </data>
   <data name="RunnerQuestNotUnlockedBecause" xml:space="preserve">
     <value>Quest „{0}“ kann noch nicht angenommen werden: {1}</value>
-  </data>
-  <data name="TradeTextAdvancePaused" xml:space="preserve">
-    <value>TextAdvance ist pausiert und kann das Abgabefenster nicht füllen. Setze es fort und versuche es erneut.</value>
   </data>
   <data name="RunnerTakeFromRetainers" xml:space="preserve">
     <value>Von deinen Gehilfen holen: {0}</value>
@@ -851,5 +845,8 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   </data>
   <data name="FarmSkipsQuest" xml:space="preserve">
     <value>{0} wird ausgelassen: nur für einen Auftrag</value>
+  </data>
+  <data name="TradeMissingItem" xml:space="preserve">
+    <value>{0} ist nicht in deinem Inventar und kann nicht übergeben werden.</value>
   </data>
 </root>

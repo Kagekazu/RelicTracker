@@ -35,7 +35,7 @@ public class RelicLogicTests
     public void AFinishedBookNeedsEveryKillAndObjective()
     {
         ZodiacBook book = new(2001298, [], [null!, null!, null!], [null!, null!, null!], [null!, null!, null!]);
-        ZodiacProgress.Book Progress(int kills, uint objectives) => new(1, 1, kills, 30, 0, 0, 0, new int[10], objectives);
+        static ZodiacProgress.Book Progress(int kills, uint objectives) => new(1, 1, kills, 30, 0, 0, 0, new int[10], objectives);
         const uint All = 0b111_111_0111;
         Assert.True(ZodiacProgress.Finished(Progress(30, All), book));
         Assert.False(ZodiacProgress.Finished(Progress(29, All), book));

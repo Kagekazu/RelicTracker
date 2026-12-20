@@ -100,15 +100,6 @@ public class OccultFarmTests
             return true;
         }
 
-        public int Holds;
-
-        public bool TakeHandIn()
-        {
-            Holds++;
-            return true;
-        }
-
-        public void ReleaseHandIn() => Holds--;
         public bool SelectRow(uint item, int amount) => false;
         public void ConfirmDialog() { }
         public void CancelDialog() { }
@@ -152,7 +143,6 @@ public class OccultFarmTests
         Run(farm, 10);
         Assert.Equal([$"Journey to {Horn}.", "Yes."], jeffroy.Picked);
         Assert.True(world.Queued);
-        Assert.Equal(0, jeffroy.Holds);
 
         world.Queued = false;
         world.PopShown = true;

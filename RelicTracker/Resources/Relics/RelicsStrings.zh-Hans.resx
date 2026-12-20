@@ -332,9 +332,6 @@
   <data name="TradeGameAsked" xml:space="preserve">
     <value>游戏询问：“{0}”。请自行回答，然后再次点击“执行此步骤”。</value>
   </data>
-  <data name="TradeTextAdvanceBusy" xml:space="preserve">
-    <value>TextAdvance 正被其他插件控制，无法填写交付窗口。没有交出任何物品。</value>
-  </data>
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>交付未完成。请检查交付窗口：可能缺少物品、需要高品质物品，或旧物品仍在装备中。</value>
   </data>
@@ -587,9 +584,6 @@
   </data>
   <data name="RunnerQuestNotUnlockedBecause" xml:space="preserve">
     <value>任务“{0}”还不能接受：{1}</value>
-  </data>
-  <data name="TradeTextAdvancePaused" xml:space="preserve">
-    <value>TextAdvance 已暂停，无法填写交付窗口。请恢复后重试。</value>
   </data>
   <data name="RunnerTakeFromRetainers" xml:space="preserve">
     <value>从雇员处取出：{0}</value>
@@ -851,5 +845,8 @@
   </data>
   <data name="FarmSkipsQuest" xml:space="preserve">
     <value>跳过 {0}：仅限任务</value>
+  </data>
+  <data name="TradeMissingItem" xml:space="preserve">
+    <value>背包中没有{0}，无法交出。</value>
   </data>
 </root>

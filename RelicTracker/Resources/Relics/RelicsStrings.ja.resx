@@ -335,9 +335,6 @@
   <data name="TradeGameAsked" xml:space="preserve">
     <value>ゲームから確認がありました:「{0}」。自分で答えてから、もう一度「この段階を実行」を押してください。</value>
   </data>
-  <data name="TradeTextAdvanceBusy" xml:space="preserve">
-    <value>TextAdvanceが別のプラグインに制御されているため、納品ウィンドウに入力できません。何も渡していません。</value>
-  </data>
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>納品が完了しませんでした。納品ウィンドウを確認してください。アイテムが足りない、HQが必要、または古いアイテムを装備したままの可能性があります。</value>
   </data>
@@ -590,9 +587,6 @@
   </data>
   <data name="RunnerQuestNotUnlockedBecause" xml:space="preserve">
     <value>クエスト「{0}」はまだ受注できません：{1}</value>
-  </data>
-  <data name="TradeTextAdvancePaused" xml:space="preserve">
-    <value>TextAdvanceが一時停止中のため、納品ウィンドウを埋められません。再開してからもう一度お試しください。</value>
   </data>
   <data name="RunnerTakeFromRetainers" xml:space="preserve">
     <value>リテイナーから取り出す：{0}</value>
@@ -854,5 +848,8 @@
   </data>
   <data name="FarmSkipsQuest" xml:space="preserve">
     <value>{0}は対象外：クエスト専用</value>
+  </data>
+  <data name="TradeMissingItem" xml:space="preserve">
+    <value>{0}が所持品にないため、渡せません。</value>
   </data>
 </root>

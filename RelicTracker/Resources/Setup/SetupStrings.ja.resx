@@ -153,9 +153,6 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
     <value>段階に必要なNPC、エリア、FATEまで移動します。</value>
   </data>
-  <data name="TextAdvanceFillsHandIns" xml:space="preserve">
-    <value>NPCとの会話を送り、納品ウィンドウに入力します。</value>
-  </data>
   <data name="WahToolsCatchesFish" xml:space="preserve">
     <value>段階に必要な魚を釣り、ゾディアックの文書の魔物を狩ります。</value>
   </data>

@@ -147,7 +147,7 @@ public sealed partial class PluginUI
         var started = Svc.Condition[ConditionFlag.BoundByDuty]
             ? book.Leves.FindIndex(leve => GameLeveBoard.Started(leve.Leve) && GameLeveBoard.CanDo(leve.Leve))
             : -1;
-        if (started >= 0 && !current.LeveDone(started) && MappingTheRealmIpc.IsReady && TextAdvanceIpc.IsEnabled && BossModIpc.IsReady
+        if (started >= 0 && !current.LeveDone(started) && MappingTheRealmIpc.IsReady && BossModIpc.IsReady
             && LeveAction(book.Leves[started].Leve, () => ZodiacProgress.CurrentBook()?.LeveDone(started) != false, manual) is { } resume)
         {
             actions.Add(resume);
@@ -280,7 +280,7 @@ public sealed partial class PluginUI
                 }
 
                 var bit = index;
-                if (MappingTheRealmIpc.IsReady && TextAdvanceIpc.IsEnabled
+                if (MappingTheRealmIpc.IsReady
                     && LeveAction(leve.Leve, () => ZodiacProgress.CurrentBook()?.LeveDone(bit) != false, manual) is { } step)
                 {
                     AddFateCheck();
@@ -365,7 +365,7 @@ public sealed partial class PluginUI
         bool Held() => ZodiacProgress.CurrentBook() is { } held && held.NoteId != finishedNote;
         return RunAction(
             RelicsStrings.RunnerGetBook,
-            () => new TalkTrade(new GameTradeWorld(GJusana, MorDhona, skipTalk: true), () => Environment.TickCount64, IsMenuEntry, string.Empty, IsBuyQuestion, Held, menuHandler: BookTalk),
+            () => new TalkTrade(new GameTradeWorld(GJusana, MorDhona), () => Environment.TickCount64, IsMenuEntry, string.Empty, IsBuyQuestion, Held, menuHandler: BookTalk),
             Held,
             run => TalkFailureText(run, string.Empty));
     }

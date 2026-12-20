@@ -331,9 +331,6 @@
   <data name="TradeGameAsked" xml:space="preserve">
     <value>遊戲詢問：「{0}」。請自行回答，然後再按一次「執行此步驟」。</value>
   </data>
-  <data name="TradeTextAdvanceBusy" xml:space="preserve">
-    <value>TextAdvance 正由其他插件控制，無法填寫繳交視窗。沒有交出任何物品。</value>
-  </data>
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>繳交未完成。請檢查繳交視窗：可能缺少物品、需要高品質物品，或舊物品仍在裝備中。</value>
   </data>
@@ -586,9 +583,6 @@
   </data>
   <data name="RunnerQuestNotUnlockedBecause" xml:space="preserve">
     <value>任務「{0}」還不能接受：{1}</value>
-  </data>
-  <data name="TradeTextAdvancePaused" xml:space="preserve">
-    <value>TextAdvance 已暫停，無法填寫交付視窗。請恢復後重試。</value>
   </data>
   <data name="RunnerTakeFromRetainers" xml:space="preserve">
     <value>從雇員處取出：{0}</value>
@@ -850,5 +844,8 @@
   </data>
   <data name="FarmSkipsQuest" xml:space="preserve">
     <value>略過 {0}：僅限任務</value>
+  </data>
+  <data name="TradeMissingItem" xml:space="preserve">
+    <value>背包中沒有{0}，無法交出。</value>
   </data>
 </root>

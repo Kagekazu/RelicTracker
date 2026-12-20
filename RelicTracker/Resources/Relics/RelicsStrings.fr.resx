@@ -335,9 +335,6 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
   <data name="TradeGameAsked" xml:space="preserve">
     <value>Le jeu a demandé : « {0} ». Répondez vous-même, puis cliquez à nouveau sur « Faire cette étape ».</value>
   </data>
-  <data name="TradeTextAdvanceBusy" xml:space="preserve">
-    <value>TextAdvance est contrôlé par un autre plugin et ne peut donc pas remplir la fenêtre de remise. Rien n'a été remis.</value>
-  </data>
   <data name="TradeHandInDidntFinish" xml:space="preserve">
     <value>La remise n'a pas abouti. Vérifiez la fenêtre de remise : des objets manquent peut-être, une haute qualité est peut-être requise, ou l'ancien objet est encore équipé.</value>
   </data>
@@ -590,9 +587,6 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   </data>
   <data name="RunnerQuestNotUnlockedBecause" xml:space="preserve">
     <value>La quête « {0} » n'est pas encore disponible : {1}</value>
-  </data>
-  <data name="TradeTextAdvancePaused" xml:space="preserve">
-    <value>TextAdvance est en pause et ne peut pas remplir la fenêtre de remise. Relance-le et réessaie.</value>
   </data>
   <data name="RunnerTakeFromRetainers" xml:space="preserve">
     <value>Récupérer chez vos servants : {0}</value>
@@ -854,5 +848,8 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   </data>
   <data name="FarmSkipsQuest" xml:space="preserve">
     <value>{0} est ignoré : réservé à une quête</value>
+  </data>
+  <data name="TradeMissingItem" xml:space="preserve">
+    <value>{0} n'est pas dans votre inventaire, impossible de le remettre.</value>
   </data>
 </root>

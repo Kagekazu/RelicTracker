@@ -142,10 +142,12 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
 
         if (Vector3.Distance(npc.Position, player.Position) - npc.HitboxRadius - player.HitboxRadius > TalkReach)
         {
-            string? error;
-            return (npc.ObjectKind == ObjectKind.EventNpc
-                ? MappingTheRealmIpc.TryTravelToObject(Territory, npc.Position, npc.BaseId, 0, out error)
-                : MappingTheRealmIpc.TryTravelToArea(Territory, npc.Position, TalkReach - 1, out error)) ? null : error;
+            if (npc.ObjectKind == ObjectKind.EventNpc)
+            {
+                return MappingTheRealmIpc.TryTravelToObject(Territory, npc.Position, npc.BaseId, 0, out var error) ? null : error;
+            }
+
+            return MappingTheRealmIpc.TryTravelToArea(Territory, npc.Position, TalkReach - 1, out var areaError) ? null : areaError;
         }
 
         if (Mounted)

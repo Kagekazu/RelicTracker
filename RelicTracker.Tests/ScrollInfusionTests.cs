@@ -83,7 +83,7 @@ public class ScrollInfusionTests
     public void AKeptPlanIsReusedUntilTheScrollOrTheChosenStatsRuleItOut()
     {
         int[] kept = [44, 31, 0, 0, 0, 0, 0];
-        bool Fits(int[] infused, int[] plan, Func<uint, bool>? allowed = null) => ScrollPlan.StillFits(Stats, infused, plan, 75, allowed ?? (_ => true));
+        static bool Fits(int[] infused, int[] plan, Func<uint, bool>? allowed = null) => ScrollPlan.StillFits(Stats, infused, plan, 75, allowed ?? (_ => true));
         Assert.True(Fits(Empty, kept));
         Assert.True(Fits([11, 31, 0, 0, 0, 0, 0], kept, stat => stat == 1));
         Assert.True(Fits(Empty, Plan(Empty)!));

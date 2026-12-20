@@ -152,9 +152,6 @@
   <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
     <value>Takes you to the NPCs, zones and FATEs a step needs.</value>
   </data>
-  <data name="TextAdvanceFillsHandIns" xml:space="preserve">
-    <value>Clicks through NPC talk and fills in hand-in windows.</value>
-  </data>
   <data name="WahToolsCatchesFish" xml:space="preserve">
     <value>Catches the fish a step needs and hunts the monsters in Zodiac books.</value>
   </data>

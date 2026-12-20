@@ -49,7 +49,6 @@ public sealed partial class PluginUI
             RunnerLog($"Step failed: {failed}: {stepRunner.Error}");
         }
 
-        TextAdvanceIpc.Update();
         _leavingBell?.Update();
         if (chainLine is not null && !stepRunner.IsRunning)
         {

@@ -301,7 +301,7 @@ public class LeveRunTests
         var run = new LeveRun(new FakeWorld { AtStart = true, Running = true }, () => now, 3, log.Add);
         run.Start();
         Run(run, 25_000);
-        Assert.Equal(3, log.Count(line => line.StartsWith("combat False")));
+        Assert.Equal(3, log.Count(line => line.StartsWith("combat False", StringComparison.Ordinal)));
     }
 
     [Fact]

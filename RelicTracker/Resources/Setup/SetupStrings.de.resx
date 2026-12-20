@@ -123,9 +123,6 @@
   <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
     <value>Bringt dich zu den NPCs, Gebieten und FATEs, die für einen Schritt benötigt werden.</value>
   </data>
-  <data name="TextAdvanceFillsHandIns" xml:space="preserve">
-    <value>Klickt durch NPC-Dialoge und füllt Abgabefenster aus.</value>
-  </data>
   <data name="WahToolsCatchesFish" xml:space="preserve">
     <value>Fängt die Fische, die für einen Schritt benötigt werden, und jagt die Monster der Zodiak-Tafeln.</value>
   </data>

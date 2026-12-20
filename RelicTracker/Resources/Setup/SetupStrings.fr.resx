@@ -153,9 +153,6 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   <data name="MappingTheRealmWalksToNpcs" xml:space="preserve">
     <value>Vous emmène auprès des PNJ, dans les zones et aux ALEA dont une étape a besoin.</value>
   </data>
-  <data name="TextAdvanceFillsHandIns" xml:space="preserve">
-    <value>Passe les dialogues des PNJ et remplit les fenêtres de remise.</value>
-  </data>
   <data name="WahToolsCatchesFish" xml:space="preserve">
     <value>Attrape les poissons dont une étape a besoin et chasse les monstres des livres du zodiaque.</value>
   </data>
