@@ -167,7 +167,8 @@ public class RelicLogicTests
 
     [Theory]
     [InlineData(null, true)]
-    [InlineData(0, false)]
+    [InlineData(0, true)]
+    [InlineData(1, false)]
     [InlineData(79, false)]
     [InlineData(80, true)]
     [InlineData(500, false)]

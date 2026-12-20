@@ -374,6 +374,9 @@
   <data name="ZodiacMahatma" xml:space="preserve">
     <value>Mahatma {0}/{1}: 공명 {2}/{3}</value>
   </data>
+  <data name="ZodiacMahatmaNone" xml:space="preserve">
+    <value>Mahatma {0}/{1}: 아직 장착되지 않음</value>
+  </data>
   <data name="ZodiacMahatmaComplete" xml:space="preserve">
     <value>Mahatma 12개를 모두 완료했습니다.</value>
   </data>

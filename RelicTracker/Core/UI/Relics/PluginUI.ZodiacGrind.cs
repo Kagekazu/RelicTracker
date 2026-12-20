@@ -163,6 +163,7 @@ public sealed partial class PluginUI
 
     private static string? MahatmaText(uint zodiac) => ZodiacProgress.Mahatma(zodiac) is not { } mahatma ? null
         : mahatma.Complete ? RelicsStrings.ZodiacMahatmaComplete
+        : ZodiacProgress.MahatmaValue(zodiac) == 0 ? Loc.Format(RelicsStrings.ZodiacMahatmaNone, mahatma.Mahatma, ZodiacProgress.MahatmaCount)
         : Loc.Format(RelicsStrings.ZodiacMahatma, mahatma.Mahatma, ZodiacProgress.MahatmaCount, mahatma.Resonance, ZodiacProgress.ResonancePerMahatma);
 
     private static int LightProgress(uint novus) => ZodiacProgress.Light(novus) ?? 0;

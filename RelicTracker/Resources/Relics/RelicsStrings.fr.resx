@@ -374,6 +374,9 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
   <data name="ZodiacMahatma" xml:space="preserve">
     <value>Mahatma {0}/{1} : {2}/{3} résonance</value>
   </data>
+  <data name="ZodiacMahatmaNone" xml:space="preserve">
+    <value>Mahatma {0}/{1} : pas encore attaché</value>
+  </data>
   <data name="ZodiacMahatmaComplete" xml:space="preserve">
     <value>Les 12 Mahatma sont terminés.</value>
   </data>

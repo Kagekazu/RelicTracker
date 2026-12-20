@@ -108,9 +108,9 @@ public static unsafe class ZodiacProgress
 
     public static int? MahatmaValue(uint zodiacWeapon) => Soulglazed(zodiacWeapon);
 
-    // Same rule as Remon's script (MagiciteShop): none attached, or the attached one is full.
+    // Same rule as Remon's script (MagiciteShop): none attached, or the attached one is full. A new Zodiac weapon already has the relic flag at 0; buying the first one sets 1.
     public static bool NeedsMahatma(int? value) =>
-        value is not { } work || (work < MahatmaComplete && work % MahatmaStride == ResonancePerMahatma);
+        value is not { } work || work == 0 || (work < MahatmaComplete && work % MahatmaStride == ResonancePerMahatma);
 
     public static (int Mahatma, int Resonance, bool Complete) DecodeMahatma(int value)
     {

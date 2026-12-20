@@ -1617,6 +1617,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string ZodiacMahatmaNone {
+            get {
+                return ResourceManager.GetString("ZodiacMahatmaNone", resourceCulture);
+            }
+        }
+
         internal static string ZodiacMahatmaComplete {
             get {
                 return ResourceManager.GetString("ZodiacMahatmaComplete", resourceCulture);

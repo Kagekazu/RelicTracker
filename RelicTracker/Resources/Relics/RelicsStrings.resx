@@ -370,6 +370,9 @@
   <data name="ZodiacMahatma" xml:space="preserve">
     <value>Mahatma {0}/{1}: {2}/{3} resonance</value>
   </data>
+  <data name="ZodiacMahatmaNone" xml:space="preserve">
+    <value>Mahatma {0}/{1}: not attached yet</value>
+  </data>
   <data name="ZodiacMahatmaComplete" xml:space="preserve">
     <value>All 12 Mahatma are complete.</value>
   </data>

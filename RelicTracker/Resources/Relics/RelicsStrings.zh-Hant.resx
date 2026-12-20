@@ -370,6 +370,9 @@
   <data name="ZodiacMahatma" xml:space="preserve">
     <value>Mahatma {0}/{1}：共鳴 {2}/{3}</value>
   </data>
+  <data name="ZodiacMahatmaNone" xml:space="preserve">
+    <value>Mahatma {0}/{1}：尚未鑲嵌</value>
+  </data>
   <data name="ZodiacMahatmaComplete" xml:space="preserve">
     <value>全部 12 個 Mahatma 已完成。</value>
   </data>

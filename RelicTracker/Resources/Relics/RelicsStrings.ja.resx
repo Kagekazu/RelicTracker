@@ -374,6 +374,9 @@
   <data name="ZodiacMahatma" xml:space="preserve">
     <value>マハトマ {0}/{1}: 共鳴 {2}/{3}</value>
   </data>
+  <data name="ZodiacMahatmaNone" xml:space="preserve">
+    <value>マハトマ {0}/{1}: 未装着</value>
+  </data>
   <data name="ZodiacMahatmaComplete" xml:space="preserve">
     <value>マハトマ12個がすべて完了しました。</value>
   </data>
