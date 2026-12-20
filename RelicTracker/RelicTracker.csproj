@@ -30,7 +30,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="ECommons" Version="3.2.1.28" />
+        <PackageReference Include="ECommons" Version="3.2.1.30" />
         <PackageReference Update="DotNet.ReproducibleBuilds" Version="2.0.5" />
     </ItemGroup>
 
