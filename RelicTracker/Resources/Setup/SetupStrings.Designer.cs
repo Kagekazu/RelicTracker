@@ -189,75 +189,15 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
-        internal static string HelperColumnDoes {
-            get {
-                return ResourceManager.GetString("HelperColumnDoes", resourceCulture);
-            }
-        }
-
-        internal static string HelperColumnPlugin {
-            get {
-                return ResourceManager.GetString("HelperColumnPlugin", resourceCulture);
-            }
-        }
-
-        internal static string HelperColumnStatus {
-            get {
-                return ResourceManager.GetString("HelperColumnStatus", resourceCulture);
-            }
-        }
-
         internal static string HelperColumnUsedBy {
             get {
                 return ResourceManager.GetString("HelperColumnUsedBy", resourceCulture);
             }
         }
 
-        internal static string HelperGroupBuyingCrafting {
-            get {
-                return ResourceManager.GetString("HelperGroupBuyingCrafting", resourceCulture);
-            }
-        }
-
-        internal static string HelperGroupCombatDuties {
-            get {
-                return ResourceManager.GetString("HelperGroupCombatDuties", resourceCulture);
-            }
-        }
-
-        internal static string HelperGroupCounting {
-            get {
-                return ResourceManager.GetString("HelperGroupCounting", resourceCulture);
-            }
-        }
-
-        internal static string HelperGroupGatheringFishing {
-            get {
-                return ResourceManager.GetString("HelperGroupGatheringFishing", resourceCulture);
-            }
-        }
-
-        internal static string HelperGroupQuestsTravel {
-            get {
-                return ResourceManager.GetString("HelperGroupQuestsTravel", resourceCulture);
-            }
-        }
-
-        internal static string HelperNeededByStartedRelic {
-            get {
-                return ResourceManager.GetString("HelperNeededByStartedRelic", resourceCulture);
-            }
-        }
-
         internal static string HelpersIntro {
             get {
                 return ResourceManager.GetString("HelpersIntro", resourceCulture);
-            }
-        }
-
-        internal static string HelpersNeeded {
-            get {
-                return ResourceManager.GetString("HelpersNeeded", resourceCulture);
             }
         }
 

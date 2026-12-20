@@ -90,7 +90,7 @@
     <value>Ouvrir les assistants</value>
   </data>
   <data name="WelcomeCollect" xml:space="preserve">
-    <value>Facultatif : liez FFXIV Collect dans l'onglet Assistants pour que les reliques vendues ou jetées comptent toujours comme terminées.</value>
+    <value>Facultatif : liez FFXIV Collect dans la configuration pour que les reliques vendues ou jetées comptent toujours comme terminées.</value>
   </data>
   <data name="ListYouAt" xml:space="preserve">
     <value>Vous ({0}) : {1}</value>

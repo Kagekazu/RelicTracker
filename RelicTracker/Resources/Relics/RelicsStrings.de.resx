@@ -158,9 +158,6 @@
   <data name="Casting" xml:space="preserve">
     <value>Magie</value>
   </data>
-  <data name="Job" xml:space="preserve">
-    <value>Job</value>
-  </data>
   <data name="SavedProgress" xml:space="preserve">
     <value>Gespeicherter Fortschritt</value>
   </data>
@@ -779,5 +776,11 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   </data>
   <data name="RunnerHideTargets" xml:space="preserve">
     <value>Ziele ausblenden</value>
+  </data>
+  <data name="AllJobsSummary" xml:space="preserve">
+    <value>{0} von {1} fertig · {2} begonnen</value>
+  </data>
+  <data name="JobNotStarted" xml:space="preserve">
+    <value>Nicht begonnen</value>
   </data>
 </root>

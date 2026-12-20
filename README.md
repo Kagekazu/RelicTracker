@@ -32,7 +32,7 @@ You always see what's left for you first, and **Stop** works at any time.
 
 | Relic | Reliquary does | You do |
 |---|---|---|
- | Zodiac weapons | Quests and trades, Atma, Animus books with their hunts, dungeons, FATEs and leves, Alexandrite maps, the Novus scroll and its infusions, Nexus light, Zodiac crafts, Mahatma | Melding the first weapon, Paladin's Holy Shield books, buying Novus materia, recreating extra Zodiac weapons |
+| Zodiac weapons | Quests and trades, Atma, Animus books with their hunts, dungeons, FATEs and leves, Alexandrite maps, the Novus scroll and its infusions, Nexus light, Zodiac crafts, Mahatma | Melding the first weapon, Paladin's Holy Shield books, buying the Novus materia on the market board, recreating extra Zodiac weapons |
 | Anima weapons | Quests with their dungeons and trials, Luminous crystals, filling the weapon with aether, tomestone and Grand Company items | Earning Grand Company seals, Crystal Sand |
 | Eureka weapons | Trades with Gerolt | Everything you farm inside Eureka |
 | Resistance weapons | Quests, Thavnairian Scalepowder | Everything you farm inside Bozja |
@@ -48,13 +48,27 @@ You always see what's left for you first, and **Stop** works at any time.
 Along the way, Reliquary also:
 
 - takes materials you already own from your retainers
+- shows what it's doing in a small window, with your progress on Nexus light, Mahatma, Anima density and Alexandrite
 - farms tomestones with AutoDuty and Duty Support when you're short
 - repairs your gear, with your own dark matter or at a repair NPC
 - skips the treasure chests in dungeons, so they don't fill your bags
 - discards the crafting materials its fights bring in when your bags are nearly full, if you turn that on
 - looks for the last FATEs of an Animus book on other worlds, if you turn that on
 
-In **Setup** you can turn off the tomestone farming, turn on discarding junk, choose when to repair, and pick the stats for your Novus weapon and the duty for Nexus light and Mahatma.
+The **Materials** tab adds up what all your jobs still need:
+
+- **Buy all** buys what shops and NPCs sell
+- **Take from retainers** gets what your current stages need
+- for Novus it lists the materia to buy, with spares for failed infusions
+- click an item's name to copy it, so you can paste it into the market board
+
+In **Setup** (the gear) you can also:
+
+- pick the duty for tomestones, and the one for Nexus light and Mahatma. By default Reliquary chooses that one by your job's level
+- pick the stats for your Novus weapon. By default it uses as few as possible, which is usually cheapest
+- choose when to repair, and how often to retry a failed levequest
+- turn off tomestone farming, or turn on discarding junk and looking for FATEs on other worlds
+- use your own Dalamud theme
 
 It tracks ultimate weapons too, and comes in English, German, French, Japanese, Korean and Chinese.
 
@@ -63,7 +77,7 @@ It tracks ultimate weapons too, and comes in English, German, French, Japanese, 
 <details>
 <summary><b>Helper plugins</b></summary>
 
-You don't need these just to track your progress. The **Helpers** tab shows which ones your relics use. Keep them up to date.
+You don't need these just to track your progress. Setup (the gear) lists them under **Helpers**, with what each one does and which relics use it. Keep them up to date.
 
 | Plugin | What it does for you |
 |---|---|
@@ -74,7 +88,7 @@ You don't need these just to track your progress. The **Helpers** tab shows whic
 | Questionable | Does the relic quests, their duties and the quests before them |
 | MappingTheRealm | Travels to NPCs, zones, FATEs, retainer bells and other worlds |
 | TextAdvance | Clicks through talk and fills in hand-ins |
-| Boss Mod | Fights in FATEs and leves, and at treasure coffers |
+| Boss Mod | Fights in FATEs, treasure maps and leves (not Boss Mod Reborn) |
 | AutoDuty | Runs the duties for books, quests, light, aether and tomestones |
 | BOCCHI | Farms drops in Occult Crescent |
 | Ice's Cosmic Exploration | Runs Cosmic Exploration missions and tool upgrades |
@@ -86,7 +100,13 @@ You don't need these just to track your progress. The **Helpers** tab shows whic
 
 **A step stopped.** The small window says why. Fix that, then press **Do this step** again: it carries on from what you already have.
 
-**A helper isn't working.** The **Helpers** tab shows whether it's installed, switched on and ready, and how to fix it.
+**It says Boss Mod is missing, but you have it.** Reliquary only works with Boss Mod, not Boss Mod Reborn. Turn Reborn off.
+
+**It says MappingTheRealm is missing or too old.** You need version 1.2.3.4 or newer.
+
+**Novus stopped halfway.** Some infusions failed and the materia ran out. The small window lists what to buy. Every stat starts with grade I, so buy that first.
+
+**A helper isn't working.** **Helpers** in Setup (the gear) shows whether it's installed, switched on and ready, and how to fix it.
 
 **Knightshopper won't buy anything.** In Knightshopper's **IPC** settings, turn on both purchase options and add RelicTracker (the name it knows Reliquary by) to the allowed plugins.
 
@@ -96,7 +116,7 @@ You don't need these just to track your progress. The **Helpers** tab shows whic
 
 **Your gear isn't repaired.** Check **Repair gear at or below** in **Setup**. At 0 it never repairs.
 
-**A finished relic isn't marked.** Your achievements cover most relics you no longer own. For the rest, link your [FFXIV Collect](https://ffxivcollect.com) profile on the **Helpers** tab.
+**A finished relic isn't marked.** Your achievements cover most relics you no longer own. For the rest, link your [FFXIV Collect](https://ffxivcollect.com) profile in Setup (the gear).
 
 **The Materials tab is empty.** Install and enable MogVault, then wait for it to finish loading.
 

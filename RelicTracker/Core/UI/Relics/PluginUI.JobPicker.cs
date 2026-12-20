@@ -25,7 +25,7 @@ public sealed partial class PluginUI
         var tiers = VisibleTierCount(line);
         var picked = config.DetailJob;
         var right = ImGui.GetCursorScreenPos().X + ImGui.GetContentRegionAvail().X;
-        for (var row = 0; row < jobs.Count; row++)
+        for (var row = 0; row < jobs.Count && !config.ShowJobStageTable; row++)
         {
             var next = CurrentStepTier(line, row, ownership);
             var name = GameText.Job(jobs[row]);

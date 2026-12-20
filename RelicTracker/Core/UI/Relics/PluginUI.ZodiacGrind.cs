@@ -14,22 +14,47 @@ public sealed partial class PluginUI
 
     private StepAction GrindAction(
         string label, uint weapon, string job, Func<int> progress, Func<bool> complete, Func<List<StepAction>, List<string>, bool> ready, Func<string?> status,
-        uint offHand = 0, GrindDuty? duty = null)
+        uint offHand = 0, GrindDuty? duty = null, bool mahatma = false)
     {
+        HashSet<uint> failed = [];
+        (uint Duty, int Before)? lastRun = null;
+
+        // A duty that gave nothing counts as progress, so the loop goes on with the next one instead of stopping.
+        int Progress()
+        {
+            var now = progress();
+            if (lastRun is var (content, before) && now <= before && duty is null && config.ZodiacGrindContent == 0 && failed.Add(content))
+            {
+                RunnerLog($"Duty {content} gave nothing, trying the next one");
+            }
+
+            lastRun = null;
+            return now + failed.Count;
+        }
+
         return RunAction(
             label,
-            () => new ProgressLoop(() => Environment.TickCount64, complete, progress, () => PlanGrindRound(weapon, job, ready, offHand, duty ?? ZodiacDuty())),
+            () =>
+            {
+                failed.Clear();
+                lastRun = null;
+                return new ProgressLoop(() => Environment.TickCount64, complete, Progress,
+                    () => PlanGrindRound(weapon, job, ready, offHand, duty ?? ZodiacDuty(job, mahatma, failed), content => lastRun = (content, progress())));
+            },
             complete,
             LoopOutcome,
             loop => status() is { } filled ? loop.CurrentLabel is { } now ? $"{now} ({filled})" : filled : loop.CurrentLabel);
     }
 
-    private GrindDuty? ZodiacDuty() => catalog.Grind is { Duties.Count: > 0 } grind
-        ? grind.Duties.FirstOrDefault(entry => entry.Content == config.ZodiacGrindContent) ?? grind.Duties[0]
-        : null;
+    private GrindDuty? ZodiacDuty(string job, bool mahatma, IReadOnlySet<uint> failed)
+    {
+        GrindDuty? Duty(uint content) => catalog.Grind?.Duties.FirstOrDefault(entry => entry.Content == content);
+        return Duty(config.ZodiacGrindContent) ?? Duty(LightDuties.Pick(JobLevel(JobOf(job)), mahatma, failed,
+            content => Duty(content) is { } duty && IsDutyUnlocked(content) && AutoDutyIpc.HasPath(duty.Territory)));
+    }
 
     private (List<StepAction> Actions, List<string> Manual) PlanGrindRound(
-        uint weapon, string job, Func<List<StepAction>, List<string>, bool> ready, uint offHand, GrindDuty? duty)
+        uint weapon, string job, Func<List<StepAction>, List<string>, bool> ready, uint offHand, GrindDuty? duty, Action<uint> started)
     {
         List<StepAction> actions = [];
         List<string> manual = [];
@@ -44,13 +69,14 @@ public sealed partial class PluginUI
         }
 
         var ran = false;
-        if (PlanDuty(duty.Content, duty.Territory, duty.Level, duty.ContentType, () => ran && !AutoDutyIpc.IsRunningOurs(), actions, manual) && actions[^1] is { } run)
+        if (PlanDuty(duty.Content, duty.Territory, duty.Level, duty.ContentType, () => ran && !AutoDutyIpc.IsRunningOurs(), actions, manual, JobLevel(JobOf(job))) && actions[^1] is { } run)
         {
             actions[^1] = run with
             {
                 Start = () =>
                 {
                     ran = true;
+                    started(duty.Content);
                     return run.Start();
                 },
             };

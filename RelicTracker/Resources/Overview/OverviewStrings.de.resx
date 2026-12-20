@@ -61,7 +61,7 @@
     <value>Helfer öffnen</value>
   </data>
   <data name="WelcomeCollect" xml:space="preserve">
-    <value>Optional: Verknüpfe FFXIV Collect im Helfer-Tab, damit verkaufte oder weggeworfene Relikte weiter als erledigt zählen.</value>
+    <value>Optional: Verknüpfe FFXIV Collect in der Einrichtung, damit verkaufte oder weggeworfene Relikte weiter als erledigt zählen.</value>
   </data>
   <data name="ListYouAt" xml:space="preserve">
     <value>Du ({0}): {1}</value>

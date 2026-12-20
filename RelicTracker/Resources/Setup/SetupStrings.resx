@@ -159,7 +159,7 @@
     <value>Catches the fish a step needs and hunts the monsters in Zodiac books.</value>
   </data>
   <data name="BossModFightsFates" xml:space="preserve">
-    <value>Fights in FATEs while farming Atma and Luminous crystals.</value>
+    <value>Fights in FATEs, treasure maps and levequests.</value>
   </data>
   <data name="HelpersTab" xml:space="preserve">
     <value>Helpers</value>
@@ -174,7 +174,7 @@
     <value>Zodiac light / Mahatma duty</value>
   </data>
   <data name="ZodiacGrindDutyTooltip" xml:space="preserve">
-    <value>The duty "Do this step" runs over and over to fill Nexus light and awaken Mahatma. Unsynced when you are 20+ levels above it, otherwise with Duty Support.</value>
+    <value>The duty "Do this step" runs over and over to fill Nexus light and awaken Mahatma. Unsynced when you are 20+ levels above it, otherwise with Duty Support. Automatic picks the one recommended for the job's level, and goes on to the next if it isn't unlocked or a run gives nothing.</value>
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
     <value>Runs the Cosmic Exploration missions and tool upgrades (needs a version with relic runs).</value>
@@ -185,41 +185,11 @@
   <data name="HelpersReady" xml:space="preserve">
     <value>{0} of {1} ready</value>
   </data>
-  <data name="HelpersNeeded" xml:space="preserve">
-    <value>{0} needed for relics you've started</value>
-  </data>
-  <data name="HelperColumnPlugin" xml:space="preserve">
-    <value>Plugin</value>
-  </data>
-  <data name="HelperColumnDoes" xml:space="preserve">
-    <value>What it does</value>
-  </data>
   <data name="HelperColumnUsedBy" xml:space="preserve">
     <value>Used by</value>
   </data>
-  <data name="HelperColumnStatus" xml:space="preserve">
-    <value>Status</value>
-  </data>
   <data name="EveryRelic" xml:space="preserve">
     <value>Every relic</value>
-  </data>
-  <data name="HelperNeededByStartedRelic" xml:space="preserve">
-    <value>Needed for a relic you've started.</value>
-  </data>
-  <data name="HelperGroupCounting" xml:space="preserve">
-    <value>Counting your items</value>
-  </data>
-  <data name="HelperGroupBuyingCrafting" xml:space="preserve">
-    <value>Buying and crafting</value>
-  </data>
-  <data name="HelperGroupGatheringFishing" xml:space="preserve">
-    <value>Gathering and fishing</value>
-  </data>
-  <data name="HelperGroupQuestsTravel" xml:space="preserve">
-    <value>Quests and travel</value>
-  </data>
-  <data name="HelperGroupCombatDuties" xml:space="preserve">
-    <value>Combat and duties</value>
   </data>
   <data name="HopWorldsForFates" xml:space="preserve">
     <value>Look for book FATEs on other worlds</value>

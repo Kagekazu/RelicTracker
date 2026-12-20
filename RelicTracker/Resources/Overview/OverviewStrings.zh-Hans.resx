@@ -90,7 +90,7 @@
     <value>打开辅助插件</value>
   </data>
   <data name="WelcomeCollect" xml:space="preserve">
-    <value>可选：在辅助插件页签连接 FFXIV Collect，已出售或丢弃的遗器也会算作完成。</value>
+    <value>可选：在设置中连接 FFXIV Collect，已出售或丢弃的遗器也会算作完成。</value>
   </data>
   <data name="ListYouAt" xml:space="preserve">
     <value>当前职业（{0}）：{1}</value>

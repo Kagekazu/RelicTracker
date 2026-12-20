@@ -465,7 +465,7 @@ def build_books():
     return books
 
 
-GRIND_CONTENT = [5, 1, 110, 63, 67]
+GRIND_CONTENT = [5, 1, 2, 110, 63, 67]
 REMON = 1011791
 MAHATMA_TALK = 721147
 

@@ -89,7 +89,7 @@
     <value>Open Helpers</value>
   </data>
   <data name="WelcomeCollect" xml:space="preserve">
-    <value>Optional: link FFXIV Collect on the Helpers tab so relics you sold or discarded still count as done.</value>
+    <value>Optional: link FFXIV Collect in Setup so relics you sold or discarded still count as done.</value>
   </data>
   <data name="ListYouAt" xml:space="preserve">
     <value>You ({0}): {1}</value>

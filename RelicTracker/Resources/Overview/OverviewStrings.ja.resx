@@ -90,7 +90,7 @@
     <value>補助プラグインを開く</value>
   </data>
   <data name="WelcomeCollect" xml:space="preserve">
-    <value>任意: 補助プラグインタブでFFXIV Collectを連携すると、売却・破棄したレリックも完了として数えられます。</value>
+    <value>任意: セットアップでFFXIV Collectを連携すると、売却・破棄したレリックも完了として数えられます。</value>
   </data>
   <data name="ListYouAt" xml:space="preserve">
     <value>現在のジョブ（{0}）: {1}</value>

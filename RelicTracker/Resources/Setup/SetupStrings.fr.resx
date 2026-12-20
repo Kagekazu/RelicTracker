@@ -160,7 +160,7 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
     <value>Attrape les poissons dont une étape a besoin et chasse les monstres des livres du zodiaque.</value>
   </data>
   <data name="BossModFightsFates" xml:space="preserve">
-    <value>Combat dans les ALEA pendant le farm d'âtma et de cristaux lumineux.</value>
+    <value>Combat dans les ALEA, les cartes au trésor et les mandats.</value>
   </data>
   <data name="HelpersTab" xml:space="preserve">
     <value>Assistants</value>
@@ -175,7 +175,7 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
     <value>Mission lumière / Mahatma</value>
   </data>
   <data name="ZodiacGrindDutyTooltip" xml:space="preserve">
-    <value>« Faire cette étape » refait cette mission pour remplir la lumière de Nexus et éveiller les Mahatma. Sans synchronisation de niveau si vous avez 20 niveaux de plus, sinon avec les renforts.</value>
+    <value>« Faire cette étape » refait cette mission pour remplir la lumière de Nexus et éveiller les Mahatma. Sans synchronisation de niveau si vous avez 20 niveaux de plus, sinon avec les renforts. « Automatique » choisit la mission recommandée pour le niveau du job, puis la suivante si elle n'est pas débloquée ou si elle ne rapporte rien.</value>
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
     <value>Fait les missions et améliorations des outils cosmiques (nécessite une version avec les parcours de reliques).</value>
@@ -186,41 +186,11 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   <data name="HelpersReady" xml:space="preserve">
     <value>{0} sur {1} prêts</value>
   </data>
-  <data name="HelpersNeeded" xml:space="preserve">
-    <value>{0} nécessaires pour vos reliques commencées</value>
-  </data>
-  <data name="HelperColumnPlugin" xml:space="preserve">
-    <value>Plugin</value>
-  </data>
-  <data name="HelperColumnDoes" xml:space="preserve">
-    <value>Ce qu'il fait</value>
-  </data>
   <data name="HelperColumnUsedBy" xml:space="preserve">
     <value>Utilisé par</value>
   </data>
-  <data name="HelperColumnStatus" xml:space="preserve">
-    <value>État</value>
-  </data>
   <data name="EveryRelic" xml:space="preserve">
     <value>Toutes les reliques</value>
-  </data>
-  <data name="HelperNeededByStartedRelic" xml:space="preserve">
-    <value>Nécessaire pour une relique commencée.</value>
-  </data>
-  <data name="HelperGroupCounting" xml:space="preserve">
-    <value>Compter vos objets</value>
-  </data>
-  <data name="HelperGroupBuyingCrafting" xml:space="preserve">
-    <value>Achat et artisanat</value>
-  </data>
-  <data name="HelperGroupGatheringFishing" xml:space="preserve">
-    <value>Récolte et pêche</value>
-  </data>
-  <data name="HelperGroupQuestsTravel" xml:space="preserve">
-    <value>Quêtes et déplacements</value>
-  </data>
-  <data name="HelperGroupCombatDuties" xml:space="preserve">
-    <value>Combat et missions</value>
   </data>
   <data name="HopWorldsForFates" xml:space="preserve">
     <value>Chercher les ALEA du livre sur d'autres Mondes</value>

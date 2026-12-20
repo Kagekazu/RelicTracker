@@ -90,7 +90,7 @@
     <value>보조 플러그인 열기</value>
   </data>
   <data name="WelcomeCollect" xml:space="preserve">
-    <value>선택: 보조 플러그인 탭에서 FFXIV Collect를 연결하면 판매하거나 버린 유물도 완료로 계산됩니다.</value>
+    <value>선택: 설정에서 FFXIV Collect를 연결하면 판매하거나 버린 유물도 완료로 계산됩니다.</value>
   </data>
   <data name="ListYouAt" xml:space="preserve">
     <value>현재 직업({0}): {1}</value>

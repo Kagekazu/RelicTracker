@@ -29,7 +29,7 @@ public sealed partial class PluginUI : ThemedWindow
     private readonly FfxivCollectService ffxivCollect;
 
     private bool trackerTabVisible;
-    private enum Page { Collection, Upgrade, Overview, Materials, Helpers, Setup }
+    private enum Page { Collection, Upgrade, Overview, Materials, Setup }
     private Page page;
     private Page pageBeforeSetup;
     private Page? drawnTab;
@@ -92,9 +92,6 @@ public sealed partial class PluginUI : ThemedWindow
             case Page.Overview:
                 DrawOverviewTab();
                 break;
-            case Page.Helpers:
-                DrawHelpersTab();
-                break;
             case Page.Materials:
                 if (MogVaultIpc.IsReady)
                     DrawTrackerTab();
@@ -124,7 +121,15 @@ public sealed partial class PluginUI : ThemedWindow
         DrawTab(SharedStrings.CollectionTab + "###tab_relics", Page.Collection, group, forced);
         DrawTab(OverviewStrings.OverviewTab + "###tab_overview", Page.Overview, group, forced);
         DrawTab(SharedStrings.Materials + "###tab_materials", Page.Materials, group, forced);
-        DrawTab((setUp > 0 ? Loc.Format(SharedStrings.HelpersToSetUp, setUp) : SetupStrings.HelpersTab) + "###tab_helpers", Page.Helpers, group, forced);
+        if (setUp > 0)
+        {
+            using var color = ImRaii.PushColor(ImGuiCol.Text, WarningColor);
+            if (ImGui.TabItemButton(Loc.Format(SharedStrings.HelpersToSetUp, setUp) + "###tab_helpers", ImGuiTabItemFlags.Trailing))
+            {
+                OpenHelpers();
+            }
+        }
+
         if (stepRunner.Key is not null && !RunnerWindow.IsOpen
             && ImGui.TabItemButton((stepRunner.IsRunning ? SharedStrings.RunnerRunning : SharedStrings.RunnerResult) + "###tab_runner", ImGuiTabItemFlags.Trailing))
         {

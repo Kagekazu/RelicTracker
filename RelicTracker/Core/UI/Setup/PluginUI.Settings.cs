@@ -13,6 +13,7 @@ public sealed partial class PluginUI
 
     private void DrawDisplaySettings()
     {
+        DrawHelpers();
         using (Widgets.Card(SetupStrings.SectionGeneral))
         {
             DrawLanguageSelector();
@@ -49,6 +50,8 @@ public sealed partial class PluginUI
         {
             DrawTomestoneSettings();
         }
+
+        DrawCollectSettings();
     }
 
     private void DrawWorldHopping()
@@ -68,9 +71,15 @@ public sealed partial class PluginUI
             return;
         }
 
-        var current = grind.Duties.FirstOrDefault(duty => duty.Content == config.ZodiacGrindContent) ?? grind.Duties[0];
-        Widgets.ComboRow(SetupStrings.ZodiacGrindDuty, DutyName(current.Content), () =>
+        var current = grind.Duties.FirstOrDefault(duty => duty.Content == config.ZodiacGrindContent);
+        Widgets.ComboRow(SetupStrings.ZodiacGrindDuty, current is null ? SetupStrings.Automatic : DutyName(current.Content), () =>
         {
+            if (ImGui.Selectable(SetupStrings.Automatic + "##automatic", current is null))
+            {
+                config.ZodiacGrindContent = 0;
+                config.OnSettingChanged();
+            }
+
             foreach (var duty in grind.Duties)
             {
                 if (ImGui.Selectable(DutyName(duty.Content) + "##" + duty.Content, duty == current))

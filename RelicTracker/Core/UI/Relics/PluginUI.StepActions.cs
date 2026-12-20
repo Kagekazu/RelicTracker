@@ -168,10 +168,11 @@ public sealed partial class PluginUI
             DrivesItself: true);
     }
 
-    private bool PlanDuty(uint content, uint territory, int level, int contentType, Func<bool> done, List<StepAction> actions, List<string> manual)
+    private bool PlanDuty(uint content, uint territory, int level, int contentType, Func<bool> done, List<StepAction> actions, List<string> manual,
+        int? jobLevel = null)
     {
         var name = DutyName(content);
-        var unsynced = (Svc.Objects.LocalPlayer?.Level ?? 0) >= level + UnsyncedLevelMargin;
+        var unsynced = (jobLevel ?? Svc.Objects.LocalPlayer?.Level ?? 0) >= level + UnsyncedLevelMargin;
         var support = !unsynced && contentType == DungeonContentType
                       && Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DawnContent>().Any(row => row.Content.RowId == content);
         var mode = !unsynced ? "Support" : contentType switch { TrialContentType => "Trial", RaidContentType => "Raid", _ => "Regular" };

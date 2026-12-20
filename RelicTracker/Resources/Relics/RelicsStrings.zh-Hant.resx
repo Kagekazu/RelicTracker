@@ -158,9 +158,6 @@
   <data name="Casting" xml:space="preserve">
     <value>詠咒</value>
   </data>
-  <data name="Job" xml:space="preserve">
-    <value>職業</value>
-  </data>
   <data name="SavedProgress" xml:space="preserve">
     <value>已儲存的進度</value>
   </data>
@@ -778,5 +775,11 @@
   </data>
   <data name="RunnerHideTargets" xml:space="preserve">
     <value>隱藏目標</value>
+  </data>
+  <data name="AllJobsSummary" xml:space="preserve">
+    <value>已完成 {0}/{1} · 進行中 {2}</value>
+  </data>
+  <data name="JobNotStarted" xml:space="preserve">
+    <value>未開始</value>
   </data>
 </root>

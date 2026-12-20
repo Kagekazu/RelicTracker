@@ -57,6 +57,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string AllJobsSummary {
+            get {
+                return ResourceManager.GetString("AllJobsSummary", resourceCulture);
+            }
+        }
+
         internal static string AllJobsTable {
             get {
                 return ResourceManager.GetString("AllJobsTable", resourceCulture);
@@ -411,9 +417,9 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string Job {
+        internal static string JobNotStarted {
             get {
-                return ResourceManager.GetString("Job", resourceCulture);
+                return ResourceManager.GetString("JobNotStarted", resourceCulture);
             }
         }
 

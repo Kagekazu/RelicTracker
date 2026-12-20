@@ -158,9 +158,6 @@
   <data name="Casting" xml:space="preserve">
     <value>Casting</value>
   </data>
-  <data name="Job" xml:space="preserve">
-    <value>Job</value>
-  </data>
   <data name="SavedProgress" xml:space="preserve">
     <value>Saved progress</value>
   </data>
@@ -778,5 +775,11 @@ If a stage needs something only you can do, it prepares the later stages (their 
   </data>
   <data name="RunnerHideTargets" xml:space="preserve">
     <value>Hide targets</value>
+  </data>
+  <data name="AllJobsSummary" xml:space="preserve">
+    <value>{0} of {1} finished · {2} started</value>
+  </data>
+  <data name="JobNotStarted" xml:space="preserve">
+    <value>Not started</value>
   </data>
 </root>

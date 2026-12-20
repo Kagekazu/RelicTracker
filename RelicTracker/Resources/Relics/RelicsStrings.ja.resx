@@ -158,9 +158,6 @@
   <data name="Casting" xml:space="preserve">
     <value>キャスター</value>
   </data>
-  <data name="Job" xml:space="preserve">
-    <value>ジョブ</value>
-  </data>
   <data name="SavedProgress" xml:space="preserve">
     <value>保存済みの進行状況</value>
   </data>
@@ -782,5 +779,11 @@
   </data>
   <data name="RunnerHideTargets" xml:space="preserve">
     <value>対象を隠す</value>
+  </data>
+  <data name="AllJobsSummary" xml:space="preserve">
+    <value>{1}件中{0}件完了・{2}件進行中</value>
+  </data>
+  <data name="JobNotStarted" xml:space="preserve">
+    <value>未着手</value>
   </data>
 </root>

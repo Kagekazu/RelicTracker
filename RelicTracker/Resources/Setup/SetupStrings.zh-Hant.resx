@@ -130,7 +130,7 @@
     <value>釣取步驟需要的魚，並狩獵黃道書的怪物。</value>
   </data>
   <data name="BossModFightsFates" xml:space="preserve">
-    <value>刷 Atma 與 Luminous Crystal 時進行危命任務戰鬥。</value>
+    <value>在危命任務、藏寶圖和理符任務中戰鬥。</value>
   </data>
   <data name="HelpersTab" xml:space="preserve">
     <value>輔助插件</value>
@@ -145,7 +145,7 @@
     <value>光/Mahatma 任務</value>
   </data>
   <data name="ZodiacGrindDutyTooltip" xml:space="preserve">
-    <value>「執行此步驟」會反覆完成此任務，以填滿 Nexus 之光並喚醒 Mahatma。高出 20 級以上時解除限制，否則使用劇情輔助器。</value>
+    <value>「執行此步驟」會反覆完成此任務，以填滿 Nexus 之光並喚醒 Mahatma。高出 20 級以上時解除限制，否則使用劇情輔助器。「自動」會選擇適合職業等級的推薦任務，若未解鎖或沒有收穫則嘗試下一個。</value>
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
     <value>完成 Cosmic 工具的任務與強化（需要支援遺物流程的版本）。</value>
@@ -156,41 +156,11 @@
   <data name="HelpersReady" xml:space="preserve">
     <value>{0}/{1} 已就緒</value>
   </data>
-  <data name="HelpersNeeded" xml:space="preserve">
-    <value>已開始的遺物需要 {0} 個</value>
-  </data>
-  <data name="HelperColumnPlugin" xml:space="preserve">
-    <value>插件</value>
-  </data>
-  <data name="HelperColumnDoes" xml:space="preserve">
-    <value>作用</value>
-  </data>
   <data name="HelperColumnUsedBy" xml:space="preserve">
     <value>使用它的遺物</value>
   </data>
-  <data name="HelperColumnStatus" xml:space="preserve">
-    <value>狀態</value>
-  </data>
   <data name="EveryRelic" xml:space="preserve">
     <value>所有遺物</value>
-  </data>
-  <data name="HelperNeededByStartedRelic" xml:space="preserve">
-    <value>你已開始的遺物需要它。</value>
-  </data>
-  <data name="HelperGroupCounting" xml:space="preserve">
-    <value>統計你的物品</value>
-  </data>
-  <data name="HelperGroupBuyingCrafting" xml:space="preserve">
-    <value>購買與製作</value>
-  </data>
-  <data name="HelperGroupGatheringFishing" xml:space="preserve">
-    <value>採集與釣魚</value>
-  </data>
-  <data name="HelperGroupQuestsTravel" xml:space="preserve">
-    <value>任務與移動</value>
-  </data>
-  <data name="HelperGroupCombatDuties" xml:space="preserve">
-    <value>戰鬥與任務</value>
   </data>
   <data name="HopWorldsForFates" xml:space="preserve">
     <value>去其他伺服器尋找書中的危命任務</value>

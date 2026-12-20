@@ -702,7 +702,7 @@ public sealed partial class PluginUI
         if (stepName == "Zeta" && ZodiacProgress.Mahatma(from) is not { Complete: true })
         {
             turnIn.Add(GrindAction(RelicsStrings.RunnerGrindMahatma, from, job, () => (MahatmaProgress(from) * 1_000) + (int)Math.Min(PoeticsHeld(), PoeticsPerMahatma),
-                () => ZodiacProgress.Mahatma(from) is { Complete: true }, MahatmaReady(from, job), () => MahatmaText(from)));
+                () => ZodiacProgress.Mahatma(from) is { Complete: true }, MahatmaReady(from, job), () => MahatmaText(from), mahatma: true));
         }
 
         AddSwapOut(from, job, turnIn);

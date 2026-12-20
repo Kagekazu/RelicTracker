@@ -61,7 +61,7 @@
     <value>開啟輔助插件</value>
   </data>
   <data name="WelcomeCollect" xml:space="preserve">
-    <value>可選：在輔助插件頁籤連結 FFXIV Collect，已出售或丟棄的遺物也會算作完成。</value>
+    <value>可選：在設定中連結 FFXIV Collect，已出售或丟棄的遺物也會算作完成。</value>
   </data>
   <data name="ListYouAt" xml:space="preserve">
     <value>目前職業（{0}）：{1}</value>

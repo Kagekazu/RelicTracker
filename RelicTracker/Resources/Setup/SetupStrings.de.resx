@@ -130,7 +130,7 @@
     <value>Fängt die Fische, die für einen Schritt benötigt werden, und jagt die Monster der Zodiak-Tafeln.</value>
   </data>
   <data name="BossModFightsFates" xml:space="preserve">
-    <value>Kämpft in FATEs, während Atma und Strahlende Kristalle gefarmt werden.</value>
+    <value>Kämpft in FATEs, bei Schatzkarten und in Freibriefen.</value>
   </data>
   <data name="HelpersTab" xml:space="preserve">
     <value>Helfer</value>
@@ -145,7 +145,7 @@
     <value>Zodiak-Licht / Mahatma: Inhalt</value>
   </data>
   <data name="ZodiacGrindDutyTooltip" xml:space="preserve">
-    <value>„Diesen Schritt erledigen“ absolviert diesen Inhalt immer wieder, um Nexus-Licht zu füllen und Mahatma zu erwecken. Ohne Stufensynchronisation, wenn du 20+ Stufen darüber bist, sonst mit Inhaltshelfern.</value>
+    <value>„Diesen Schritt erledigen“ absolviert diesen Inhalt immer wieder, um Nexus-Licht zu füllen und Mahatma zu erwecken. Ohne Stufensynchronisation, wenn du 20+ Stufen darüber bist, sonst mit Inhaltshelfern. „Automatisch“ wählt den für die Stufe des Jobs empfohlenen Inhalt und nimmt den nächsten, wenn er nicht freigeschaltet ist oder ein Durchlauf nichts bringt.</value>
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
     <value>Erledigt die Missionen und Verbesserungen der kosmischen Werkzeuge (braucht eine Version mit Relikt-Läufen).</value>
@@ -156,41 +156,11 @@
   <data name="HelpersReady" xml:space="preserve">
     <value>{0} von {1} bereit</value>
   </data>
-  <data name="HelpersNeeded" xml:space="preserve">
-    <value>{0} für begonnene Relikte nötig</value>
-  </data>
-  <data name="HelperColumnPlugin" xml:space="preserve">
-    <value>Plugin</value>
-  </data>
-  <data name="HelperColumnDoes" xml:space="preserve">
-    <value>Was es tut</value>
-  </data>
   <data name="HelperColumnUsedBy" xml:space="preserve">
     <value>Genutzt von</value>
   </data>
-  <data name="HelperColumnStatus" xml:space="preserve">
-    <value>Status</value>
-  </data>
   <data name="EveryRelic" xml:space="preserve">
     <value>Jedes Relikt</value>
-  </data>
-  <data name="HelperNeededByStartedRelic" xml:space="preserve">
-    <value>Für ein begonnenes Relikt nötig.</value>
-  </data>
-  <data name="HelperGroupCounting" xml:space="preserve">
-    <value>Deine Gegenstände zählen</value>
-  </data>
-  <data name="HelperGroupBuyingCrafting" xml:space="preserve">
-    <value>Kaufen und Herstellen</value>
-  </data>
-  <data name="HelperGroupGatheringFishing" xml:space="preserve">
-    <value>Sammeln und Fischen</value>
-  </data>
-  <data name="HelperGroupQuestsTravel" xml:space="preserve">
-    <value>Aufträge und Reisen</value>
-  </data>
-  <data name="HelperGroupCombatDuties" xml:space="preserve">
-    <value>Kampf und Inhalte</value>
   </data>
   <data name="HopWorldsForFates" xml:space="preserve">
     <value>FATEs der Tafel auf anderen Welten suchen</value>

@@ -160,7 +160,7 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
     <value>단계에 필요한 물고기를 낚고 조디악 책의 몬스터를 사냥합니다.</value>
   </data>
   <data name="BossModFightsFates" xml:space="preserve">
-    <value>아트마와 Luminous Crystal을 파밍할 때 돌발 임무에서 싸웁니다.</value>
+    <value>돌발 임무, 보물지도, 길드 의뢰에서 싸웁니다.</value>
   </data>
   <data name="HelpersTab" xml:space="preserve">
     <value>보조 플러그인</value>
@@ -175,7 +175,7 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
     <value>빛 / Mahatma 임무</value>
   </data>
   <data name="ZodiacGrindDutyTooltip" xml:space="preserve">
-    <value>'이 단계 실행'이 이 임무를 반복해 Nexus 빛을 채우고 Mahatma를 각성합니다. 20레벨 이상 높으면 레벨 동기화 해제, 아니면 Duty Support로 진행합니다.</value>
+    <value>'이 단계 실행'이 이 임무를 반복해 Nexus 빛을 채우고 Mahatma를 각성합니다. 20레벨 이상 높으면 레벨 동기화 해제, 아니면 Duty Support로 진행합니다. '자동'은 잡 레벨에 맞는 추천 임무를 고르고, 해금되지 않았거나 얻은 것이 없으면 다음 임무를 시도합니다.</value>
   </data>
   <data name="IceRunsCosmicTools" xml:space="preserve">
     <value>Cosmic 도구 임무와 강화를 진행합니다(유물 진행을 지원하는 버전 필요).</value>
@@ -186,41 +186,11 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   <data name="HelpersReady" xml:space="preserve">
     <value>{1}개 중 {0}개 준비됨</value>
   </data>
-  <data name="HelpersNeeded" xml:space="preserve">
-    <value>진행 중인 유물에 필요: {0}개</value>
-  </data>
-  <data name="HelperColumnPlugin" xml:space="preserve">
-    <value>플러그인</value>
-  </data>
-  <data name="HelperColumnDoes" xml:space="preserve">
-    <value>하는 일</value>
-  </data>
   <data name="HelperColumnUsedBy" xml:space="preserve">
     <value>사용하는 유물</value>
   </data>
-  <data name="HelperColumnStatus" xml:space="preserve">
-    <value>상태</value>
-  </data>
   <data name="EveryRelic" xml:space="preserve">
     <value>모든 유물</value>
-  </data>
-  <data name="HelperNeededByStartedRelic" xml:space="preserve">
-    <value>진행 중인 유물에 필요합니다.</value>
-  </data>
-  <data name="HelperGroupCounting" xml:space="preserve">
-    <value>아이템 집계</value>
-  </data>
-  <data name="HelperGroupBuyingCrafting" xml:space="preserve">
-    <value>구매와 제작</value>
-  </data>
-  <data name="HelperGroupGatheringFishing" xml:space="preserve">
-    <value>채집과 낚시</value>
-  </data>
-  <data name="HelperGroupQuestsTravel" xml:space="preserve">
-    <value>퀘스트와 이동</value>
-  </data>
-  <data name="HelperGroupCombatDuties" xml:space="preserve">
-    <value>전투와 임무</value>
   </data>
   <data name="HopWorldsForFates" xml:space="preserve">
     <value>다른 서버에서 책의 돌발 임무 찾기</value>

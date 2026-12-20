@@ -158,9 +158,6 @@
   <data name="Casting" xml:space="preserve">
     <value>마법</value>
   </data>
-  <data name="Job" xml:space="preserve">
-    <value>직업</value>
-  </data>
   <data name="SavedProgress" xml:space="preserve">
     <value>저장된 진행도</value>
   </data>
@@ -782,5 +779,11 @@
   </data>
   <data name="RunnerHideTargets" xml:space="preserve">
     <value>대상 숨기기</value>
+  </data>
+  <data name="AllJobsSummary" xml:space="preserve">
+    <value>{1}개 중 {0}개 완료 · {2}개 진행 중</value>
+  </data>
+  <data name="JobNotStarted" xml:space="preserve">
+    <value>시작 안 함</value>
   </data>
 </root>

@@ -158,9 +158,6 @@
   <data name="Casting" xml:space="preserve">
     <value>Incantateur</value>
   </data>
-  <data name="Job" xml:space="preserve">
-    <value>Job</value>
-  </data>
   <data name="SavedProgress" xml:space="preserve">
     <value>Progression enregistrée</value>
   </data>
@@ -782,5 +779,11 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   </data>
   <data name="RunnerHideTargets" xml:space="preserve">
     <value>Masquer les cibles</value>
+  </data>
+  <data name="AllJobsSummary" xml:space="preserve">
+    <value>{0} sur {1} terminés · {2} commencés</value>
+  </data>
+  <data name="JobNotStarted" xml:space="preserve">
+    <value>Pas commencé</value>
   </data>
 </root>
