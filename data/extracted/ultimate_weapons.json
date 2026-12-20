@@ -2,6 +2,7 @@
   {
     "collectType": "The Unending Coil of Bahamut",
     "shortName": "UCoB",
+    "duty": 280,
     "category": "ultimate",
     "expansion": "Ultimate",
     "jobs": 15,
@@ -66,6 +67,7 @@
   {
     "collectType": "The Weapon's Refrain",
     "shortName": "UwU",
+    "duty": 539,
     "category": "ultimate",
     "expansion": "Ultimate",
     "jobs": 15,
@@ -130,6 +132,7 @@
   {
     "collectType": "The Epic of Alexander",
     "shortName": "TEA",
+    "duty": 694,
     "category": "ultimate",
     "expansion": "Ultimate",
     "jobs": 17,
@@ -200,6 +203,7 @@
   {
     "collectType": "Dragonsong's Reprise",
     "shortName": "DSR",
+    "duty": 788,
     "category": "ultimate",
     "expansion": "Ultimate",
     "jobs": 19,
@@ -276,6 +280,7 @@
   {
     "collectType": "The Omega Protocol",
     "shortName": "TOP",
+    "duty": 908,
     "category": "ultimate",
     "expansion": "Ultimate",
     "jobs": 21,
@@ -358,6 +363,7 @@
   {
     "collectType": "Futures Rewritten",
     "shortName": "FRU",
+    "duty": 1006,
     "category": "ultimate",
     "expansion": "Ultimate",
     "jobs": 21,
@@ -440,6 +446,7 @@
   {
     "collectType": "Dancing Mad",
     "shortName": "DMU",
+    "duty": 1094,
     "category": "ultimate",
     "expansion": "Ultimate",
     "jobs": 21,

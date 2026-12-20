@@ -1,3 +1,4 @@
+using Dalamud.Game.ClientState.Conditions;
 using ECommons;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
@@ -158,6 +159,8 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
     }
 
     public bool Talking => Ready("Talk", out _);
+
+    public bool InCutscene => Svc.Condition[ConditionFlag.OccupiedInCutSceneEvent] || Svc.Condition[ConditionFlag.WatchingCutscene] || Svc.Condition[ConditionFlag.WatchingCutscene78];
 
     public void SkipTalk() => Open<AddonMaster.Talk>("Talk")?.Click();
 

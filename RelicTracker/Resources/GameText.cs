@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Dalamud.Game;
+using ECommons.ExcelServices;
 using Lumina.Excel;
 using Lumina.Excel.Sheets;
 using RelicTracker.Resources.Names;
@@ -9,9 +10,6 @@ namespace RelicTracker.Resources;
 // Display text only: matching, saved keys and IPC keep the English names.
 internal static partial class GameText
 {
-    private static Dictionary<string, uint>? _jobRows;
-    private static Dictionary<string, uint>? _dutyRows;
-
     private static ClientLanguage? SheetLanguage => Localization.Current.TwoLetterISOLanguageName switch
     {
         "en" => ClientLanguage.English,
@@ -44,24 +42,10 @@ internal static partial class GameText
         return key.Length == 0 ? english : NamesStrings.ResourceManager.GetString(key, Localization.Current) ?? english;
     }
 
-    public static string Job(string? englishAbbreviation)
+    public static string Job(Job job)
     {
-        if (string.IsNullOrEmpty(englishAbbreviation))
-        {
-            return englishAbbreviation ?? string.Empty;
-        }
-
-        _jobRows ??= GameSheets.English<ClassJob>()
-            .Where(row => !row.Abbreviation.IsEmpty)
-            .GroupBy(row => row.Abbreviation.ToString(), StringComparer.Ordinal)
-            .ToDictionary(group => group.Key, group => group.First().RowId, StringComparer.Ordinal);
-        if (!_jobRows.TryGetValue(englishAbbreviation, out var rowId))
-        {
-            return englishAbbreviation;
-        }
-
-        var text = Sheet<ClassJob>().GetRowOrDefault(rowId)?.Abbreviation.ToString();
-        return string.IsNullOrEmpty(text) ? englishAbbreviation : text;
+        var text = Sheet<ClassJob>().GetRowOrDefault((uint)job)?.Abbreviation.ToString();
+        return string.IsNullOrEmpty(text) ? job.ToString() : text;
     }
 
     public static string Expansion(string expansionId)
@@ -80,37 +64,15 @@ internal static partial class GameText
         return string.IsNullOrEmpty(text) ? Name(ExpansionNames.LongName(expansionId)) : text;
     }
 
-    public static string Duty(string englishName)
+    public static string Duty(uint content, string english)
     {
-        _dutyRows ??= BuildDutyRows();
-        if (!_dutyRows.TryGetValue(englishName, out var rowId))
-        {
-            return englishName;
-        }
-
         if (SheetLanguage == ClientLanguage.English)
         {
-            return englishName;
+            return english;
         }
 
-        var text = Sheet<ContentFinderCondition>().GetRowOrDefault(rowId)?.Name.ToString();
-        return string.IsNullOrEmpty(text) ? englishName : char.ToUpper(text[0], Localization.Current) + text[1..];
-    }
-
-    // The sheet says "the Unending Coil of Bahamut (Ultimate)"; the bundled data says "The Unending Coil of Bahamut".
-    private static Dictionary<string, uint> BuildDutyRows()
-    {
-        Dictionary<string, uint> rows = new(StringComparer.OrdinalIgnoreCase);
-        foreach (var row in GameSheets.English<ContentFinderCondition>())
-        {
-            var name = row.Name.ToString();
-            if (name.EndsWith(" (Ultimate)", StringComparison.Ordinal))
-            {
-                rows.TryAdd(name[..^" (Ultimate)".Length], row.RowId);
-            }
-        }
-
-        return rows;
+        var text = Sheet<ContentFinderCondition>().GetRowOrDefault(content)?.Name.ToString();
+        return string.IsNullOrEmpty(text) ? english : char.ToUpper(text[0], Localization.Current) + text[1..];
     }
 
     internal static string KeyFor(string english) => NonWord().Replace(english, string.Empty) is var key && key.Length > 0 && char.IsLetter(key[0]) ? key : string.Empty;

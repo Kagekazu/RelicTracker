@@ -104,7 +104,7 @@ def load_item_names(path: Path | None) -> tuple[set[str], str | None]:
     return names, None
 
 
-MARKERS = re.compile(r"\[\[[A-Za-z]+\]\]|^Tip:|^Once: ", re.M)
+MARKERS = re.compile(r"\[\[[A-Za-z]+\]\]|^Tip:|^\{[A-Za-z]+\} ", re.M)
 
 
 def check_translation(english, translated, where: str, path: str = "", same_lines: bool = False) -> list[str]:
@@ -122,7 +122,6 @@ def check_translation(english, translated, where: str, path: str = "", same_line
         elif sorted(MARKERS.findall(value)) != sorted(MARKERS.findall(english[key])):
             errors.append(f"{where}{here} must keep the markers {sorted(MARKERS.findall(english[key]))} as written")
         elif same_lines and len([l for l in value.splitlines() if l.strip()]) != len([l for l in english[key].splitlines() if l.strip()]):
-            # The upgrade page reads checklist lines by position against the English ones.
             errors.append(f"{where}{here} must have the same lines as the English checklist")
     return errors
 
@@ -285,8 +284,8 @@ def main() -> int:
         steps = line.get("steps") or []
 
         if label == "ultimate_weapons":
-            if tier_count != 1 or not line.get("shortName"):
-                fail(errors, f"{label}[{index}] needs tierCount 1 and a shortName")
+            if tier_count != 1 or not line.get("shortName") or not line.get("duty"):
+                fail(errors, f"{label}[{index}] needs tierCount 1, a shortName and a duty")
         elif expansion not in expansions:
             fail(errors, f"{label}[{index}] uses expansion not in manifest: {expansion}")
         if jobs <= 0 or tier_count <= 0:
@@ -349,6 +348,8 @@ def main() -> int:
         (expansion, (row.get("step") or "").strip().casefold(), (row.get("material") or "").strip().casefold())
         for expansion, _, row in iter_material_rows(extra)
     }
+    product_ids: dict[str, int] = {row.get("material"): (row.get("materialIds") or [0])[0] for _, _, row in iter_material_rows(extra)}
+    item_ids: set[str] = set()
     material_names: set[str] = set()
     for expansion, index, row in iter_material_rows(extra):
         if expansion not in expansions:
@@ -366,6 +367,7 @@ def main() -> int:
             fail(errors, f"{expansion}[{index}] has no material")
         elif role != "covers":
             material_names.add(material)
+            item_ids.update(str(item_id) for item_id in row.get("materialIds") or [])
         if role == "quest":
             if not isinstance(per_unit, (int, float)) or per_unit < 0:
                 fail(errors, f"{expansion}[{index}] has invalid perUnit: {per_unit!r}")
@@ -384,6 +386,8 @@ def main() -> int:
         craft_of = (row.get("craftOf") or "").strip()
         if craft_of and role != "covers" and (expansion, step.casefold(), craft_of.casefold()) not in products:
             fail(errors, f"{expansion}[{index}] craftOf {craft_of!r} is not a material in step {step!r}")
+        if craft_of and row.get("craftOfId") != product_ids.get(craft_of):
+            fail(errors, f"{expansion}[{index}] craftOfId {row.get('craftOfId')!r} is not the item {craft_of!r}")
         if row.get("oneTime") and not row.get("unlockQuest"):
             fail(errors, f"{expansion}[{index}] is oneTime but names no unlockQuest")
 
@@ -430,9 +434,8 @@ def main() -> int:
                     player_texts.append((f"{file_name} {series}/{step}", text))
 
     player_texts += [(f"material_sources.json {key}", text) for key, text in sources.items()
-                     if not key.startswith("_") and isinstance(text, str)]
-    source_keys = {key for key in sources if not key.startswith("_")}
-    stale_sources = sorted(source_keys - material_names)
+                     if isinstance(text, str)]
+    stale_sources = sorted(sources.keys() - item_ids)
     for key in stale_sources:
         fail(errors, f"material_sources.json key is not a tracked material: {key}")
 

@@ -203,17 +203,18 @@ public sealed partial class PluginUI
         out KnightshopperPurchase purchase)
     {
         purchase = default;
-        var itemId = PrimaryItemId(row);
+        var itemId = row.ItemId;
         if (!row.Resolved
             || row.Short == 0
             || itemId == 0
             || !VendorAlternativeUnlocked(row)
-            || !(KnightshopperIpc.TryParseCurrency(row.Obtain == "buy" ? row.ObtainVia : row.BuyAlternative, out currency)
-                 || (row.Obtain == "buy" && KnightshopperIpc.TryParseCurrency(row.BuyAlternative, out currency))))
+            || ((row.Obtain == "buy" ? KnightshopperIpc.CurrencyOf(row.ObtainVia) : null) ?? KnightshopperIpc.CurrencyOf(row.BuyAlternative)) is not { } found)
         {
             currency = default;
             return false;
         }
+
+        currency = found;
 
         purchase = new(itemId, row.DisplayMaterial, row.Short);
         return true;

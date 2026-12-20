@@ -302,7 +302,7 @@
     <value>備齊這些後，再按一次「執行此步驟」即可繳交。</value>
   </data>
   <data name="RunnerTradeForWeapon" xml:space="preserve">
-    <value>請在強化 NPC 處用素材兌換武器。Reliquary 目前還無法進行物品兌換。</value>
+    <value>請在強化 NPC 處用素材兌換武器。</value>
   </data>
   <data name="RunnerSwapOutWeapon" xml:space="preserve">
     <value>卸下{0}，以便繳交</value>
@@ -378,9 +378,6 @@
   </data>
   <data name="RunnerTalkTo" xml:space="preserve">
     <value>在 NPC 處：{0}</value>
-  </data>
-  <data name="ZodiacRecreationManual" xml:space="preserve">
-    <value>在 Jalzahn 處重新製作另一把十二宮武器需由你自行完成：它會以 1.4% 的機率將你的遺物轉化為魔晶石，失敗則會失去該遺物。</value>
   </data>
   <data name="TalkRelicNotListed" xml:space="preserve">
     <value>NPC 沒有列出你的{0}。它可能尚未就緒、仍在裝備中，或不在背包或兵裝庫中。沒有交出任何物品。</value>
@@ -814,5 +811,38 @@
   </data>
   <data name="RunnerDismount" xml:space="preserve">
     <value>下坐騎</value>
+  </data>
+  <data name="GatherNeedsHome" xml:space="preserve">
+    <value>其中一些只能在{0}採集，但未能前往。請先前往{0}，然後重試。</value>
+  </data>
+  <data name="RunnerTeleportIn" xml:space="preserve">
+    <value>{0} 秒後傳送</value>
+  </data>
+  <data name="FarmFightingOff" xml:space="preserve">
+    <value>繼續前先清理敵人</value>
+  </data>
+  <data name="FarmStartingFate" xml:space="preserve">
+    <value>正在開始 {0}</value>
+  </data>
+  <data name="FarmFightingIn" xml:space="preserve">
+    <value>正在 {0} 中戰鬥</value>
+  </data>
+  <data name="FarmWaiting" xml:space="preserve">
+    <value>正在等待危命任務出現</value>
+  </data>
+  <data name="FarmWaitingNextZone" xml:space="preserve">
+    <value>正在等待危命任務出現，{0} 後前往下一區域</value>
+  </data>
+  <data name="FarmSkipsBoss" xml:space="preserve">
+    <value>略過 {0}：首領或護送危命任務</value>
+  </data>
+  <data name="FarmSkipsLevel" xml:space="preserve">
+    <value>略過 {0}：高於你的等級</value>
+  </data>
+  <data name="FarmSkipsEnding" xml:space="preserve">
+    <value>略過 {0}：即將結束</value>
+  </data>
+  <data name="FarmSkipsFailed" xml:space="preserve">
+    <value>略過 {0}：先前未成功</value>
   </data>
 </root>

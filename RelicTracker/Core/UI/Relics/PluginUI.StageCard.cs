@@ -1,6 +1,8 @@
+using ECommons.ExcelServices;
 using Genesis;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
+using RelicTracker.Runner;
 
 namespace RelicTracker;
 
@@ -8,7 +10,7 @@ public sealed partial class PluginUI
 {
     private const long StagePlanRefreshMs = 5_000;
 
-    private sealed record StagePlan(string Key, long Stamp, bool HasActions, IReadOnlyList<string> Manual);
+    private sealed record StagePlan(string Key, long Stamp, bool HasActions, IReadOnlyList<ManualStep> Manual);
 
     private StagePlan? stagePlan;
     private bool stagePlanSawRun;
@@ -34,7 +36,7 @@ public sealed partial class PluginUI
         LucisToolShortcut.Applies(line) && !LucisToolShortcut.IsUnlocked(line, GetOwnership(), slot)
         && LucisToolShortcut.SkippedSlots(line, GetOwnership(), config.LucisFirstJob).Contains(slot);
 
-    private void DrawStageCard(RelicLine line, string job, int slot, int tier, int current, int tierCount, RelicOwnership ownership)
+    private void DrawStageCard(RelicLine line, Job job, int slot, int tier, int current, int tierCount, RelicOwnership ownership)
     {
         var stepName = line.StepName(tier);
         using var card = Widgets.Card(Loc.Format(RelicsStrings.StageOfJob, tier + 1, tierCount, GameText.Name(stepName), GameText.Job(job)));
@@ -62,7 +64,7 @@ public sealed partial class PluginUI
         }
     }
 
-    private void DrawFinishRelicButton(RelicLine line, string job, int slot, RelicOwnership ownership, bool rightAligned)
+    private void DrawFinishRelicButton(RelicLine line, Job job, int slot, RelicOwnership ownership, bool rightAligned)
     {
         var current = slot < 0 ? int.MaxValue : CurrentStepTier(line, slot, ownership);
         if (current >= VisibleTierCount(line) || !StageRunnable(line, line.StepName(current), slot) || WaitsForFirstLucis(line, slot))
@@ -133,7 +135,7 @@ public sealed partial class PluginUI
 
     private void DrawStagePlan(StagePlan plan)
     {
-        var tasks = plan.Manual.Where(entry => entry != RelicsStrings.RunnerTurnInAfterMaterials).ToArray();
+        var tasks = plan.Manual.Where(entry => entry.Kind != ManualKind.TurnInAfterMaterials).ToArray();
         if (tasks.Length == 0)
         {
             return;
@@ -142,8 +144,8 @@ public sealed partial class PluginUI
         ImGui.TextColored(WarningColor, RelicsStrings.RunnerStillYours);
         for (var index = 0; index < tasks.Length; index++)
         {
-            DrawBullet(tasks[index]);
-            if (HelperNeededBy(tasks[index]) is { } helper
+            DrawBullet(tasks[index].Text);
+            if (tasks[index].Plugin is { } helper && GetHelpers().Any(entry => entry.Name == helper)
                 && ImGui.Button(Loc.Format(RelicsStrings.SetUpHelper, helper) + "##setup_helper" + index))
             {
                 OpenHelpers();
@@ -152,14 +154,10 @@ public sealed partial class PluginUI
     }
 
     private static string? StageHint(StagePlan plan) =>
-        plan.Manual.Contains(RelicsStrings.RunnerTurnInAfterMaterials) ? RelicsStrings.StageWaitsForYou
+        plan.Manual.Any(entry => entry.Kind == ManualKind.TurnInAfterMaterials) ? RelicsStrings.StageWaitsForYou
         : !plan.HasActions ? plan.Manual.Count == 0 ? RelicsStrings.StageNothingPlanned : null
         : plan.Manual.Count > 0 ? RelicsStrings.StageDoesTheRest
         : RelicsStrings.StageDoesItAll;
-
-    private string? HelperNeededBy(string entry) =>
-        GetHelpers().Select(helper => helper.Name)
-            .FirstOrDefault(name => entry.EndsWith(Loc.Format(RelicsStrings.RunnerNeedsPlugin, string.Empty, name), StringComparison.Ordinal));
 
     private static void DrawWrapped(System.Numerics.Vector4 color, string text)
     {

@@ -1,4 +1,5 @@
 using Dalamud.Game.ClientState.Conditions;
+using ECommons.ExcelServices;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -21,7 +22,7 @@ public sealed partial class PluginUI
     private const uint BuyQuestionRow = 24;
     private const uint HolyShieldAtma = 7833;
 
-    private StepAction BooksAction(uint atma, string job)
+    private StepAction BooksAction(uint atma, Job job)
     {
         bool Complete() => ZodiacProgress.BooksComplete(atma);
         return RunAction(
@@ -63,7 +64,7 @@ public sealed partial class PluginUI
         return string.Join("\n", lines);
     }
 
-    private bool PlanHuntSettings(List<string> manual)
+    private bool PlanHuntSettings(List<ManualStep> manual)
     {
         var huntsLeft = ZodiacProgress.CurrentBook() is not { } book || !catalog.Books.TryGetValue(book.NoteId, out var targets)
             || targets.Kills.Where((kill, index) => book.KillsBySlot[index] < kill.Count).Any();
@@ -107,10 +108,10 @@ public sealed partial class PluginUI
         return (progress * 1_000) + (book is null ? (int)Math.Min(PoeticsHeld(), PoeticsPerBook) : 0);
     }
 
-    private (List<StepAction> Actions, List<string> Manual) PlanBookRound(uint atma, string job, BookFateChecks checks)
+    private (List<StepAction> Actions, List<ManualStep> Manual) PlanBookRound(uint atma, Job job, BookFateChecks checks)
     {
         List<StepAction> actions = [];
-        List<string> manual = [];
+        List<ManualStep> manual = [];
         if (ZodiacProgress.CurrentBook() is null && PoeticsHeld() < PoeticsPerBook && PlanTomestoneRun(PoeticsTomestone, actions))
         {
             return (actions, manual);
@@ -215,7 +216,7 @@ public sealed partial class PluginUI
             if (!WahToolsIpc.IsReady || !MappingTheRealmIpc.IsReady)
             {
                 var mob = SheetText<Lumina.Excel.Sheets.BNpcName>(kill.BNpcName, row => row.Singular);
-                manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerBookKill, mob, kill.Count - current.KillsBySlot[slot]), !WahToolsIpc.IsReady ? "WahTools" : "MappingTheRealm"));
+                manual.Add(NeedsPlugin(Loc.Format(RelicsStrings.RunnerBookKill, mob, kill.Count - current.KillsBySlot[slot]), !WahToolsIpc.IsReady ? "WahTools" : "MappingTheRealm"));
                 continue;
             }
 
@@ -285,7 +286,7 @@ public sealed partial class PluginUI
         {
             foreach (var fate in fates)
             {
-                manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, $"{SheetText<Lumina.Excel.Sheets.Fate>(fate.Fate, row => row.Name)} ({ZoneName(fate.Territory)})",
+                manual.Add(NeedsPlugin($"{SheetText<Lumina.Excel.Sheets.Fate>(fate.Fate, row => row.Name)} ({ZoneName(fate.Territory)})",
                     !BossModIpc.IsReady ? "Boss Mod" : "MappingTheRealm"));
             }
         }
@@ -299,7 +300,7 @@ public sealed partial class PluginUI
         return (actions, manual);
     }
 
-    private StepAction? BuyBookAction(uint atma, List<string> manual, uint finishedNote = 0)
+    private StepAction? BuyBookAction(uint atma, List<ManualStep> manual, uint finishedNote = 0)
     {
         var paladin = atma == CurtanaAtma;
         var books = ZodiacProgress.Groups(atma) ?? [];
@@ -312,7 +313,7 @@ public sealed partial class PluginUI
 
         if (MissingForTalk() is { } missing)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, RelicsStrings.RunnerGetBook, missing));
+            manual.Add(NeedsPlugin(RelicsStrings.RunnerGetBook, missing));
             return null;
         }
 
@@ -385,7 +386,7 @@ public sealed partial class PluginUI
                     Stay, RunnerLog),
                 done,
                 tour => tour.Error ?? (tour.FailedFarm is { } farm ? FarmFailureText(farm) : null),
-                tour => tour.Visiting != 0 ? Loc.Format(RelicsStrings.RunnerTravelTo, SheetText<Lumina.Excel.Sheets.World>(tour.Visiting, row => row.Name))
+                tour => tour.Visiting != 0 ? Loc.Format(RelicsStrings.RunnerTravelTo, WorldName(tour.Visiting))
                     : tour.Farm is { } farm ? BookFateStatus(fates, farm) : null);
         }
 
@@ -398,9 +399,8 @@ public sealed partial class PluginUI
     }
 
     private string BookFateStatus(List<BookFate> fates, FateFarm farm) => farm.CurrentFate != 0
-        ? $"● {SheetText<Lumina.Excel.Sheets.Fate>(farm.CurrentFate, row => row.Name)} ({ZoneName(farm.CurrentZone)})"
-        : $"· {ZoneName(farm.CurrentZone)}: {string.Join(", ", fates.Where(fate => fate.Territory == farm.CurrentZone).Select(fate => SheetText<Lumina.Excel.Sheets.Fate>(fate.Fate, row => row.Name)))}"
-          + (farm.MsUntilNextZone is { } wait ? $" ({TimeSpan.FromMilliseconds(wait):m\\:ss})" : string.Empty);
+        ? FarmNow(farm)
+        : $"{FarmNow(farm)}\n· {ZoneName(farm.CurrentZone)}: {string.Join(", ", fates.Where(fate => fate.Territory == farm.CurrentZone).Select(fate => SheetText<Lumina.Excel.Sheets.Fate>(fate.Fate, row => row.Name)))}";
 
     private List<BookFate> OpenBookFates(List<BookFate> fates) => ZodiacProgress.CurrentBook() is { } now && catalog.Books.TryGetValue(now.NoteId, out var book)
         ? [.. book.Fates.Where((fate, index) => !now.FateDone(index) && fates.Contains(fate))]

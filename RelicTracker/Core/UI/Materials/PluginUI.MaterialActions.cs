@@ -11,7 +11,7 @@ public sealed partial class PluginUI
     {
         List<ShoppingMaterialRow> merged = [];
         foreach (var group in rows
-            .GroupBy(row => (row.Material.ToLowerInvariant(), row.OneTime))
+            .GroupBy(row => (row.ItemId, row.OneTime))
             .OrderBy(group => group.Min(row => row.StepOrder)))
         {
             var first = group.First();
@@ -66,7 +66,7 @@ public sealed partial class PluginUI
                     {
                         if (ImGui.Selectable(GameText.Job(jobs[slot]) + "##" + jobs[slot], slot == first))
                         {
-                            config.LucisFirstJob[category] = jobs[slot];
+                            config.LucisFirstJob[category] = jobs[slot].ToString();
                             config.OnSettingChanged();
                             InvalidateShoppingCache();
                         }
@@ -88,22 +88,21 @@ public sealed partial class PluginUI
         var isTools = ExpansionNames.IsTools(line.Expansion);
         var skipped = LucisToolShortcut.SkippedSlots(line, ownership, config.LucisFirstJob);
         List<ShoppingQuestRewardRow> rewards = [];
-        HashSet<string> seen = new(StringComparer.OrdinalIgnoreCase);
+        HashSet<uint> seen = [];
         foreach (var tier in UnfinishedTiers(status))
         {
             foreach (var reward in ShoppingListBuilder.GetQuestRewards(line.StepName(tier), questRewards, ownedLookup))
             {
                 if (isTools
-                    && questRewards.ProductJobs.TryGetValue(reward.Material, out var jobs)
                     && !Enumerable.Range(0, line.Jobs).Any(slot =>
-                        ShoppingListBuilder.ToolMaterialAppliesToSlot(jobs, slot, stepHasFisherSection: true)
+                        ShoppingListBuilder.ToolMaterialAppliesToSlot(questRewards.Products[reward.ItemId].Jobs, slot, stepHasFisherSection: true)
                         && !skipped.Contains(slot)
                         && !ownership.IsStepDoneOrManual(line, slot, tier)))
                 {
                     continue;
                 }
 
-                if (seen.Add(reward.Material))
+                if (seen.Add(reward.ItemId))
                 {
                     rewards.Add(reward);
                 }

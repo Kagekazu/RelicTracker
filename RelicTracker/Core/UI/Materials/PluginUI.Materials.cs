@@ -47,7 +47,7 @@ public sealed partial class PluginUI
         if (!cachedShoppingMaterials.TryGetValue(line.CollectType, out var materials))
         {
             cachedShoppingMaterials[line.CollectType] = materials = data.Expansions.TryGetValue(line.Expansion, out var sheet)
-                ? MergeByMaterial([.. ShoppingListBuilder.Build(sheet, StatusOf(line), GetOwnership(), ownedLookup, data.MaterialSources, data.MaterialIdsByName,
+                ? MergeByMaterial([.. ShoppingListBuilder.Build(sheet, StatusOf(line), GetOwnership(), ownedLookup, data.MaterialSources,
                     config.LucisFirstJob, IsQuestDone, UsedToward), .. NovusMateriaRows(line, Enumerable.Range(0, line.Jobs), ownedLookup)])
                 : [];
         }

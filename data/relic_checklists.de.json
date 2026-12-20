@@ -1,47 +1,47 @@
 {
   "A Relic Reborn": {
-    "Zenith": "Kaufe 3 Thavnair-Nebel bei Auriana in Mor Dhona.\nTausche den Nebel und deine Reliktwaffe am Schmelzofen neben Gerolt ein.",
-    "Atma": "Schließe „Die Waffen legendärer Streiter“ ab, um Atma freizuschalten.\nLege deine Zenith-Waffe an und sammle alle 12 Atma durch FATEs.\nBringe die Atma und deine Zenith-Waffe zu Jalzahn.",
-    "Animus": "Schließe „Die Ephemeriden“ ab, um G'jusana zu treffen.\nKaufe und erledige alle 9 Bücher nacheinander, während du deine Atma-Waffe angelegt hast.\nKehre zu Jalzahn zurück.",
-    "Novus": "Schalte über Hubairtin die Sphäroid-Schriftrollen frei und kaufe 3 Starkzauber-Tinte.\nFülle deine Schriftrolle mit 75 Alexandriten und 75 erfolgreichen Materia-Infusionen.\nBringe die ausgefüllte Schriftrolle zu Jalzahn.",
-    "Nexus": "Schließe „Seelenverwandte Relikte“ ab und lass Jalzahn deine Novus-Waffe seelenläutern.\nLege die Waffe an und sammle Licht in Dungeons und Prüfungen. Prüfe den Fortschritt mit dem Zodiak-Okular.\nKehre zu Jalzahn zurück, sobald die Waffe vollständig ist.",
-    "Zodiac": "Sammle die unter „Materialien beschaffen“ aufgeführten Gegenstände und HQ-Herstellungen.\nGib sie während der vier wiederholbaren Nebenquests ab.\nBringe die vier Belohnungen und deine Waffe zu Gerolt für deine erste Waffe oder zu Jalzahn für spätere Waffen.",
-    "Zeta": "Schließe „Lass die Sonne rein“ ab, um Remon zu treffen.\nKaufe und erwecke nacheinander 12 Mahatmas, indem du mit angelegter Waffe Dungeons und Prüfungen abschließt.\nKehre zu Jalzahn zurück."
+    "Zenith": "Kaufe 3 Thavnair-Nebel bei Auriana in Mor Dhona.\n{turnIn} Tausche den Nebel und deine Reliktwaffe am Schmelzofen neben Gerolt ein.",
+    "Atma": "Schließe „Die Waffen legendärer Streiter“ ab, um Atma freizuschalten.\nLege deine Zenith-Waffe an und sammle alle 12 Atma durch FATEs.\n{turnIn} Bringe die Atma und deine Zenith-Waffe zu Jalzahn.",
+    "Animus": "Schließe „Die Ephemeriden“ ab, um G'jusana zu treffen.\nKaufe und erledige alle 9 Bücher nacheinander, während du deine Atma-Waffe angelegt hast.\n{turnIn} Kehre zu Jalzahn zurück.",
+    "Novus": "Schalte über Hubairtin die Sphäroid-Schriftrollen frei und kaufe 3 Starkzauber-Tinte.\nFülle deine Schriftrolle mit 75 Alexandriten und 75 erfolgreichen Materia-Infusionen.\n{turnIn} Bringe die ausgefüllte Schriftrolle zu Jalzahn.",
+    "Nexus": "Schließe „Seelenverwandte Relikte“ ab und lass Jalzahn deine Novus-Waffe seelenläutern.\nLege die Waffe an und sammle Licht in Dungeons und Prüfungen. Prüfe den Fortschritt mit dem Zodiak-Okular.\n{turnIn} Kehre zu Jalzahn zurück, sobald die Waffe vollständig ist.",
+    "Zodiac": "Sammle die unter „Materialien beschaffen“ aufgeführten Gegenstände und HQ-Herstellungen.\nGib sie während der vier wiederholbaren Nebenquests ab.\n{turnIn} Bringe die vier Belohnungen und deine Waffe zu Gerolt für deine erste Waffe oder zu Jalzahn für spätere Waffen.",
+    "Zeta": "Schließe „Lass die Sonne rein“ ab, um Remon zu treffen.\nKaufe und erwecke nacheinander 12 Mahatmas, indem du mit angelegter Waffe Dungeons und Prüfungen abschließt.\n{turnIn} Kehre zu Jalzahn zurück."
   },
   "Anima Weapons": {
-    "Animated": "Sammle durch FATEs in jeder Heavensward-Zone Item: Strahlender Kristall oder tausche eine Zodiac-Zeta ein.\nTausche sie bei Syndony in Mor Dhona gegen die Astral- und Seelenkristall.\nÜbergib Ardashir beide Knoten.",
-    "Awoken": "Nimm „Härteprüfung“ an.\nSchließe die 10 aufgeführten Dungeons der Reihe nach ab. Lege deine beseelte Waffe an, bevor du jedes Ausgangsportal benutzt.\nKehre zu Ardashir in Azys Lla zurück.",
-    "Anima": "Sammle die vier Arten nicht identifizierbarer Gegenstände und die vier hergestellten Gegenstände.\nTausche sie bei Cristiana in Mor Dhona gegen die vier Questgegenstände ein.\nÜbergib die Gegenstände Gerolt.",
+    "Animated": "Sammle durch FATEs in jeder Heavensward-Zone Item: Strahlender Kristall oder tausche eine Zodiac-Zeta ein.\nTausche sie bei Syndony in Mor Dhona gegen die Astral- und Seelenkristall.\n{turnIn} Übergib Ardashir beide Knoten.",
+    "Awoken": "Nimm „Härteprüfung“ an.\nSchließe die 10 aufgeführten Dungeons der Reihe nach ab. Lege deine beseelte Waffe an, bevor du jedes Ausgangsportal benutzt.\n{turnIn} Kehre zu Ardashir in Azys Lla zurück.",
+    "Anima": "Sammle die vier Arten nicht identifizierbarer Gegenstände und die vier hergestellten Gegenstände.\nTausche sie bei Cristiana in Mor Dhona gegen die vier Questgegenstände ein.\n{turnIn} Übergib die Gegenstände Gerolt.",
     "Hyperconductive": "Nimm „Deine Stimme finden“ an.\nKaufe 5 Äther-Öl mit Allagischen Steinen der Poesie und gib sie ab.",
     "Reconditioned": "Sammle Seelenquarz und Kristallsand.\nLass Ulan in Frohehalde veredelten Kristallsand herstellen und verteile dann die Werte deiner Waffe.",
-    "Sharpened": "Nimm „Zukunftssicher“ an und sammle 50 Aktivkristallisat.\nTausche sie bei Blamprest in Frohehalde ein und übergib sie dann Ardashir.",
-    "Complete": "Schließe mit der passenden Klasse die drei schweren Dungeons für „Wiedergeborene Anima“ ab.\nLege die Waffe an, um ätherische Dichte zu sammeln. Prüfe sie mit der Verbesserte Anima-Linse.\nTausche 15 Quasikristalle gegen den Neuer Seelenstein ein und schließe die Aufwertung ab.",
+    "Sharpened": "Nimm „Zukunftssicher“ an und sammle 50 Aktivkristallisat.\n{turnIn} Tausche sie bei Blamprest in Frohehalde ein und übergib sie dann Ardashir.",
+    "Complete": "Schließe mit der passenden Klasse die drei schweren Dungeons für „Wiedergeborene Anima“ ab.\nLege die Waffe an, um ätherische Dichte zu sammeln. Prüfe sie mit der Verbesserte Anima-Linse.\n{turnIn} Tausche 15 Quasikristalle gegen den Neuer Seelenstein ein und schließe die Aufwertung ab.",
     "Lux": "Schließe bei Bedarf „Es lebe der Kommerz“ sowie „Der letzte Schritt“ ab.\nSchließe für „Der Pakt der Freundesvölker“ die 12 schweren Prüfungen in den angegebenen Gruppen ab.\nKaufe 1 archaische Zaubertinte und gib sie ab."
   },
   "Eureka Weapons": {
-    "Base": "Erhalte die veraltete Waffe aus deiner Stufen-70-Klassenquest.\nFarme in Eureka Anemos und tausche Anemos-Kristalle bei Gerolt gegen Instabile Kristalle.\nTausche die Waffe und 100 Instabile Kristalle bei Gerolt ein.",
-    "Base +1": "Sammle 400 Instabile Kristalle in Eureka Anemos.\nTausche sie zusammen mit der Basiswaffe bei Gerolt ein.",
-    "Base +2": "Sammle 800 Instabile Kristalle in Eureka Anemos.\nTausche sie zusammen mit der +1-Waffe bei Gerolt ein.",
-    "Anemos": "Erhalte 3 Pazuzu-Federn von Pazuzu oder dem Expeditions-Vogelkundler.\nBringe die Federn und deine +2-Waffe mit der passenden Klasse zu Gerolt.",
-    "Pagos": "Schalte den verderbten Ätherkessel in Eureka Pagos frei.\nFülle ihn, indem du Gegner besiegst, und tausche die Ladungen an der Kristallschmiede ein.\nTausche 5 Instabile Eiskristalle und deine Anemos-Waffe bei Gerolt ein.",
+    "Base": "Erhalte die veraltete Waffe aus deiner Stufen-70-Klassenquest.\nFarme in Eureka Anemos und tausche Anemos-Kristalle bei Gerolt gegen Instabile Kristalle.\n{turnIn} Tausche die Waffe und 100 Instabile Kristalle bei Gerolt ein.",
+    "Base +1": "Sammle 400 Instabile Kristalle in Eureka Anemos.\n{turnIn} Tausche sie zusammen mit der Basiswaffe bei Gerolt ein.",
+    "Base +2": "Sammle 800 Instabile Kristalle in Eureka Anemos.\n{turnIn} Tausche sie zusammen mit der +1-Waffe bei Gerolt ein.",
+    "Anemos": "Erhalte 3 Pazuzu-Federn von Pazuzu oder dem Expeditions-Vogelkundler.\n{turnIn} Bringe die Federn und deine +2-Waffe mit der passenden Klasse zu Gerolt.",
+    "Pagos": "Schalte den verderbten Ätherkessel in Eureka Pagos frei.\nFülle ihn, indem du Gegner besiegst, und tausche die Ladungen an der Kristallschmiede ein.\n{turnIn} Tausche 5 Instabile Eiskristalle und deine Anemos-Waffe bei Gerolt ein.",
     "Pagos +1": "Tausche Kesselladungen an der Kristallschmiede gegen 10 Instabile Eiskristalle ein.\nErhalte 500 Pagos-Kristalle von berüchtigten Monstern und gib alles bei Gerolt ab.",
-    "Elemental": "Sammle 16 Instabile Eiskristalle und 5 Louhi-Eis in Eureka Pagos.\nTausche sie zusammen mit deiner Pagos +1-Waffe bei Gerolt ein.",
+    "Elemental": "Sammle 16 Instabile Eiskristalle und 5 Louhi-Eis in Eureka Pagos.\n{turnIn} Tausche sie zusammen mit deiner Pagos +1-Waffe bei Gerolt ein.",
     "Elemental +1": "Schalte 10 einzigartige Logos-Aktionen in Eureka Pyros frei.\nSammle 150 Pyros-Kristalle und tausche sie zusammen mit deiner Elemental-Waffe ein.",
     "Elemental +2": "Schalte 20 einzigartige Logos-Aktionen in Eureka Pyros frei.\nSammle 200 Pyros-Kristalle und tausche sie zusammen mit deiner Elemental +1-Waffe ein.",
     "Pyros": "Schalte 30 einzigartige Logos-Aktionen frei.\nSammle 300 Pyros-Kristalle und 5 Penthesilea-Kerzen und gib alles ab.",
-    "Hydatos": "Sammle 50 Hydatos-Kristalle von berüchtigten Monstern in Eureka Hydatos.\nTausche sie zusammen mit deiner Pyros-Waffe bei Gerolt ein.",
-    "Hydatos +1": "Sammle 100 Hydatos-Kristalle.\nTausche sie zusammen mit deiner Hydatos-Waffe bei Gerolt ein.",
-    "Base (Physeos)": "Sammle 100 Hydatos-Kristalle.\nTausche sie zusammen mit deiner Hydatos +1-Waffe bei Gerolt ein.",
+    "Hydatos": "Sammle 50 Hydatos-Kristalle von berüchtigten Monstern in Eureka Hydatos.\n{turnIn} Tausche sie zusammen mit deiner Pyros-Waffe bei Gerolt ein.",
+    "Hydatos +1": "Sammle 100 Hydatos-Kristalle.\n{turnIn} Tausche sie zusammen mit deiner Hydatos-Waffe bei Gerolt ein.",
+    "Base (Physeos)": "Sammle 100 Hydatos-Kristalle.\n{turnIn} Tausche sie zusammen mit deiner Hydatos +1-Waffe bei Gerolt ein.",
     "Eureka": "Sammle 100 Hydatos-Kristalle und 5 Kristalldrachen-Schuppen.\nErhalte die Schuppen durch „Der Kristallwächter“ und gib beide Materialien bei Gerolt ab.",
-    "Physeos": "Erhalte 100 Eureka-Fragmente im Arsenal von Baldesion.\nTausche sie zusammen mit deiner Eureka-Waffe bei Gerolt gegen ihren Elementarbonus ein."
+    "Physeos": "Erhalte 100 Eureka-Fragmente im Arsenal von Baldesion.\n{turnIn} Tausche sie zusammen mit deiner Eureka-Waffe bei Gerolt gegen ihren Elementarbonus ein."
   },
   "Resistance Weapons": {
     "Resistance": "Schließe für deine erste Waffe die Eröffnungsquests von „Königinnenwacht“ bis „Feuer im Schmiedeofen“ ab.\nFür eine weitere Klasse tausche 4 Thavnair-Seelenstaub in „Widerstand ist (nicht) zwecklos“ ein.",
-    "Augmented": "Nimm „Aus Mangel an Erinnerungen“ an.\nFarme in Bozja oder durch FATEs in Heavensward je 20 gequälte, kummervolle und erschütternde Erinnerungen.\nGib die Erinnerungen für die Aufwertung ab.",
+    "Augmented": "Nimm „Aus Mangel an Erinnerungen“ an.\nFarme in Bozja oder durch FATEs in Heavensward je 20 gequälte, kummervolle und erschütternde Erinnerungen.\n{turnIn} Gib die Erinnerungen für die Aufwertung ab.",
     "Recollection": "Nimm „Der Wille zum Widerstand“ an.\nSammle 6 bittere Erinnerungen aus synchronisierten Dungeons in Heavensward, der täglichen Inhaltssuche für Stufenaufstiege oder Bozja und gib sie ab.",
     "Law's Order": "Erreiche Widerstandsrang 10, schließe Castrum Lacus Litore ab und beende die Geschichte bis Delubrum Reginae.\nSammle 15 abscheuliche Erinnerungen und gib sie für „Waffenwechsel“ ab.",
-    "Augmented Law's Order": "Once: Schließe „Hilfe aus dem Haus der Wunder“ mit 18 heimsuchenden und 18 qualvollen Erinnerungen ab.\nPro Waffe: Gib 15 Tönerne Artefakte für „Ein neuer Weg des Widerstands“ ab.",
-    "Blade's": "Once: Schalte die Zadnor-Hochebene frei und schließe „Ein alter bozianischer Traum“, die drei Materialquests und „Auffällig abwesend“ ab.\nPro Waffe: Sammle 15 Emotionsklumpen der Glorie und gib sie für „Unwiderstehlich“ ab."
+    "Augmented Law's Order": "{once} Schließe „Hilfe aus dem Haus der Wunder“ mit 18 heimsuchenden und 18 qualvollen Erinnerungen ab.\nGib 15 Tönerne Artefakte für „Ein neuer Weg des Widerstands“ ab.",
+    "Blade's": "{once} Schalte die Zadnor-Hochebene frei und schließe „Ein alter bozianischer Traum“, die drei Materialquests und „Auffällig abwesend“ ab.\nSammle 15 Emotionsklumpen der Glorie und gib sie für „Unwiderstehlich“ ab."
   },
   "Manderville Weapons": {
     "Manderville": "Schließe die Hildibrand-Geschichte bis „Kopie eines Unnachahmlichen“ ab.\nKaufe 3 Manderium-Meteoritenbrocken bei Jubrunnah und gib sie ab.",
@@ -50,10 +50,10 @@
     "Mandervillous": "Schließe „Mandervillsches Mysterium“ ab und nimm bei Gerolt „Perfektion im Einklang“ an (spätere Waffen: „Einfach mandervillös“).\nKaufe 3 kosmische Kristallite bei Jubrunnah, gib sie ab und wähle deine Werte."
   },
   "Phantom Weapons": {
-    "Penumbrae": "Once: Schalte den Okkulten Halbmond frei und sammle je 3 von allen sechs Demi-Atma.\nPro Waffe: Kaufe 3 Kreszentia-Erz bei Ermina und tausche es bei Dodokkuli ein.",
-    "Umbrae": "Once: Gib die Materialien für „Alte Schmiede rostet nicht“ ab und fülle die Sphärentafel durch tägliche Inhaltssuchen.\nPro Waffe: Tausche 3 Zunehmendes Kreszentia-Erz und deine Penumbrae-Waffe bei Dodokkuli ein.",
-    "Obscurum": "Once: Gib die Materialien für „Bewährte Techniken“ ab und sammle 1.200 Kristallpaste aus Inhalten.\nPro Waffe: Tausche 3 Abnehmendes Kreszentia-Erz und deine Umbrae-Waffe bei Dodokkuli ein.",
-    "Eclipticum": "Once: Schließe die Abgaben für „Hinter dem Schleier der Illusionen“ ab und sammle 100 von jedem Phantom-Bannmittel im Nördlichen Kreszentia oder durch tägliche Inhaltssuchen.\nPro Waffe: Tausche 3 Neu-Kreszentia-Erz und deine Obscurum-Waffe bei Dodokkuli ein.",
+    "Penumbrae": "{once} Schalte den Okkulten Halbmond frei und sammle je 3 von allen sechs Demi-Atma.\nKaufe 3 Kreszentia-Erz bei Ermina und tausche es bei Dodokkuli ein.",
+    "Umbrae": "{once} Gib die Materialien für „Alte Schmiede rostet nicht“ ab und fülle die Sphärentafel durch tägliche Inhaltssuchen.\nTausche 3 Zunehmendes Kreszentia-Erz und deine Penumbrae-Waffe bei Dodokkuli ein.",
+    "Obscurum": "{once} Gib die Materialien für „Bewährte Techniken“ ab und sammle 1.200 Kristallpaste aus Inhalten.\nTausche 3 Abnehmendes Kreszentia-Erz und deine Umbrae-Waffe bei Dodokkuli ein.",
+    "Eclipticum": "{once} Schließe die Abgaben für „Hinter dem Schleier der Illusionen“ ab und sammle 100 von jedem Phantom-Bannmittel im Nördlichen Kreszentia oder durch tägliche Inhaltssuchen.\nTausche 3 Neu-Kreszentia-Erz und deine Obscurum-Waffe bei Dodokkuli ein.",
     "Occultum": "Schließe „Letztes Phantom“ ab, um deine Eclipticum-Waffe umzuwandeln.\nBringe Eclipticum-Waffen späterer Klassen zu Dodokkuli, um sie ebenfalls umzuwandeln.\nSchließe „Aus der Traum“ ab, um die Geschichte zu beenden."
   },
   "Lucis Tools": {
@@ -70,7 +70,7 @@
     "Skybuilders'": "Nimm bei Emeny „Der Gipfel der Möglichkeiten“ an. Tausche deine Abgaben bei Spanner ein und bringe die Teile dann zu Emeny.\n[[Crafters]]\nStelle mit dem Expertenrezept genügend Sammlerstücke für 60 ungewöhnlich empfindliche Teile her.\n[[Gatherers]]\nSammle 36 Gegenstände mit hoher Sammelwertigkeit und 750 Diadem-Gegenstände für die beiden Teilearten.\n[[Fisher]]\nFange je 50 Feuerspeier und Ranziger Mogpom mit maximaler Sammelwertigkeit für die Rutenteile."
   },
   "Resplendent Tools": {
-    "Resplendent": "[[Crafters]]\nKaufe Material A mit Violetten Handwerkerscheinen.\nStelle die Komponenten A, B und C der Reihe nach her und tausche jede Lieferung bei Limbeth gegen das nächste Material ein.\nTausche 60 Einheiten des letzten Materials gegen das Werkzeug ein.\n[[Gatherers]]\nRegistriere 220 einzigartige Minenarbeiter-Gegenstände oder 340 einzigartige Gärtner-Gegenstände, um das passende Werkzeug zu erhalten.\n[[Fisher]]\nRegistriere 1.140 einzigartige Fische, um die Angelrute zu erhalten."
+    "Resplendent": "[[Crafters]]\nKaufe Material A mit Violetten Handwerkerscheinen.\nStelle die Komponenten A, B und C der Reihe nach her und tausche jede Lieferung bei Limbeth gegen das nächste Material ein.\n{turnIn} Tausche 60 Einheiten des letzten Materials gegen das Werkzeug ein.\n[[Gatherers]]\nRegistriere 220 einzigartige Minenarbeiter-Gegenstände oder 340 einzigartige Gärtner-Gegenstände, um das passende Werkzeug zu erhalten.\n[[Fisher]]\nRegistriere 1.140 einzigartige Fische, um die Angelrute zu erhalten."
   },
   "Splendorous Tools": {
     "Splendorous": "Schließe „Daheim schmiedet sich's besser“ ab und öffne die Truhe für deine gewählte Klasse.\nKaufe Basiswerkzeuge anderer Klassen für je 750 Sammlerscheine bei Quinnana.",
@@ -82,10 +82,10 @@
     "Lodestar": "Nimm „Bleib beim Werkzeug, mein Freund“ an und gib die Materialien im Crystarium ab.\n[[Crafters]]\nStelle Sammlerstücke der sechsten Stufe mit dem Expertenrezept her.\n[[Gatherers]]\nLege das Werkzeug an und sammle die Gegenstände sowie 220 nachtgeschmiedete Wasserpolykristalle. Verwende ätherische Reduktion oder tausche sie bei Quinnana ein.\n[[Fisher]]\nLege die Angelrute an und fange etwa 43 Fathric-Steinköpfe mit maximaler Sammelwertigkeit für 170 Sextärverbesserungsbauteile für Fischer-Mowen-Werkzeuge."
   },
   "Cosmic Tools": {
-    "Cosmic": "Erhalte deinen Prototyp durch „Ein Projekt bis in die Unendlichkeit“ oder von Researchingway.\nVerdiene Forschungsdaten der Typen I–IV durch Stellar-Missionen mit der passenden Klasse.\nKehre für jede Aufwertung zu Researchingway zurück.",
-    "Stellar": "Schließe Stellar-Missionen mit der passenden Klasse ab, um Daten des Typs V zu erhalten und die Typen I–IV aufzufüllen.\nKehre für jede Aufwertung zu Researchingway zurück.",
-    "Hyper": "Schließe Stellar-Missionen der Klasse A ab, um Daten des Typs VI zu erhalten und frühere Datentypen nach Bedarf aufzufüllen.\nKehre für jede Aufwertung zu Researchingway zurück.",
-    "Stellar (final)": "Erhalte Daten des Typs VII und fülle die Typen I–VI durch Stellar-Missionen auf.\nKehre zu Researchingway zurück, um das Werkzeug fertigzustellen."
+    "Cosmic": "Erhalte deinen Prototyp durch „Ein Projekt bis in die Unendlichkeit“ oder von Researchingway.\nVerdiene Forschungsdaten der Typen I–IV durch Stellar-Missionen mit der passenden Klasse.\n{turnIn} Kehre für jede Aufwertung zu Researchingway zurück.",
+    "Stellar": "Schließe Stellar-Missionen mit der passenden Klasse ab, um Daten des Typs V zu erhalten und die Typen I–IV aufzufüllen.\n{turnIn} Kehre für jede Aufwertung zu Researchingway zurück.",
+    "Hyper": "Schließe Stellar-Missionen der Klasse A ab, um Daten des Typs VI zu erhalten und frühere Datentypen nach Bedarf aufzufüllen.\n{turnIn} Kehre für jede Aufwertung zu Researchingway zurück.",
+    "Stellar (final)": "Erhalte Daten des Typs VII und fülle die Typen I–VI durch Stellar-Missionen auf.\n{turnIn} Kehre zu Researchingway zurück, um das Werkzeug fertigzustellen."
   },
   "Eurekan Armor": {
     "Eureka Job Armor": "Bringe deine veraltete Klassenrüstung und je 50 Instabile Kristalle pro Teil zu Gerolt in Eureka Anemos.",

@@ -12,6 +12,20 @@ public sealed record StepAction(
     bool DrivesItself = false,
     bool Quiet = false);
 
+public enum ManualKind
+{
+    Task,
+    TurnInAfterMaterials,
+    OldRelicGone,
+}
+
+public readonly record struct ManualStep(string Text, string? Plugin = null, ManualKind Kind = ManualKind.Task)
+{
+    public static implicit operator ManualStep(string text) => new(text);
+
+    public override string ToString() => Text;
+}
+
 public sealed class StepRunner(Func<long> clockMs)
 {
     // Plugins can take a while (travel, teleports) to report busy after accepting work.
@@ -40,7 +54,7 @@ public sealed class StepRunner(Func<long> clockMs)
 
     public bool Finished { get; private set; }
 
-    public IReadOnlyList<string> Manual { get; private set; } = [];
+    public IReadOnlyList<ManualStep> Manual { get; private set; } = [];
 
     public IReadOnlyList<string> Labels { get; private set; } = [];
 
@@ -50,7 +64,42 @@ public sealed class StepRunner(Func<long> clockMs)
 
     public long CurrentElapsedMs => current is null ? 0 : clockMs() - startedAt;
 
-    public void Start(string key, IEnumerable<StepAction> actions, IReadOnlyList<string> manual)
+    public static StepAction Wrap(Func<long> clockMs, StepAction last, Func<StepRunner, string?> start)
+    {
+        var runner = new StepRunner(clockMs);
+        bool OnLast() => runner.Done == runner.Labels.Count - 1;
+        string? Why() => runner.FailedAction is { } failed && !OnLast()
+            ? runner.Error is { } error ? $"{failed}: {error}" : failed
+            : runner.Error ?? last.WhyUnfinished?.Invoke();
+
+        return last with
+        {
+            Start = () =>
+            {
+                if (start(runner) is { } error)
+                {
+                    return error;
+                }
+
+                runner.Update();
+                return runner.FailedAction is null ? null : Why();
+            },
+            IsBusy = () =>
+            {
+                runner.Update();
+                return runner.IsRunning;
+            },
+            Cancel = runner.Stop,
+            Finished = null,
+            WhyUnfinished = Why,
+            Status = () => runner.CurrentLabel is not { } now ? null
+                : OnLast() ? runner.CurrentStatus
+                : runner.CurrentStatus is { } status ? $"{now}: {status}" : now,
+            DrivesItself = true,
+        };
+    }
+
+    public void Start(string key, IEnumerable<StepAction> actions, IReadOnlyList<ManualStep> manual)
     {
         Clear();
         Key = key;

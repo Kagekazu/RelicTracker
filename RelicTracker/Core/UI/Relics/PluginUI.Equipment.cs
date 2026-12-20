@@ -29,7 +29,7 @@ public sealed partial class PluginUI
     // Addon 4384/4385/4388: a gearset whose weapon was upgraded away asks to equip a replacement.
     private static readonly uint[] MissingGearPrompts = [4384, 4385, 4388];
 
-    private static bool IsOnJob(string? job) => string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
+    private static bool IsOnJob(Job job) => PlayerJob.Current == job;
 
     private static unsafe List<(Job Job, int Id, int ItemLevel)> Gearsets()
     {
@@ -51,9 +51,9 @@ public sealed partial class PluginUI
         return result;
     }
 
-    private static int GearsetFor(string? job) => Gearsets().Where(set => set.Job == JobOf(job)).Select(set => set.Id).FirstOrDefault(-1);
+    private static int GearsetFor(Job job) => Gearsets().Where(set => set.Job == job).Select(set => set.Id).FirstOrDefault(-1);
 
-    private static StepAction SwitchJobAction(string job, int gearset)
+    private static StepAction SwitchJobAction(Job job, int gearset)
     {
         var change = RetryAction(
             Loc.Format(RelicsStrings.RunnerSwitchJob, GameText.Job(job)),
@@ -136,7 +136,7 @@ public sealed partial class PluginUI
     }
 
     // Equipping another class's weapon would drop the job, so the gearset comes first.
-    private static bool PlanJobAndWeapon(string job, uint weapon, List<StepAction> actions, List<string> manual)
+    private static bool PlanJobAndWeapon(Job job, uint weapon, List<StepAction> actions, List<ManualStep> manual)
     {
         if (!IsOnJob(job))
         {
@@ -161,10 +161,10 @@ public sealed partial class PluginUI
 
     private static StepAction EquipOffHandAction(uint shield) => EquipAction(shield, InventoryType.ArmoryOffHand, OffHand);
 
-    private static void AddWear(uint weapon, string job, List<StepAction> actions)
+    private static void AddWear(uint weapon, Job job, List<StepAction> actions)
     {
         actions.Add(EquipRelicAction(weapon));
-        if (string.Equals(job, "PLD", StringComparison.OrdinalIgnoreCase))
+        if (job == Job.PLD)
         {
             var shield = GameText.Sheet<ItemUICategory>().GetRowOrDefault(ShieldCategory)?.Name.ExtractText() ?? string.Empty;
             actions.Add(RetryAction(
@@ -182,19 +182,19 @@ public sealed partial class PluginUI
         Loc.Format(RelicsStrings.RunnerRelicMissing, ItemDisplayNames.Resolve(item)));
 
     // The game can't hand over equipped items, and a Paladin hands the shield over with the sword.
-    private static void AddSwapOut(uint oldWeapon, string job, List<StepAction> actions)
+    private static void AddSwapOut(uint oldWeapon, Job job, List<StepAction> actions)
     {
         // Only the Armoury Chest: equipping a weapon from the bags would bind it.
         actions.Add(RetryAction(
             Loc.Format(RelicsStrings.RunnerSwapOutWeapon, ItemDisplayNames.Label([oldWeapon], string.Empty)),
             () => Equip([InventoryType.ArmoryMainHand], MainHand,
-                held => held != 0 && held != oldWeapon && EnglishJobs.ForItem(held).Contains(job, StringComparer.OrdinalIgnoreCase)),
+                held => held != 0 && held != oldWeapon && PlayerJob.ForItem(held).Contains(job)),
             () => Equipped(MainHand) != oldWeapon,
             Loc.Format(RelicsStrings.RunnerNoSpareWeapon, GameText.Job(job))) with
         {
             Quiet = true,
         });
-        if (string.Equals(job, "PLD", StringComparison.OrdinalIgnoreCase))
+        if (job == Job.PLD)
         {
             actions.Add(RetryAction(RelicsStrings.RunnerUnequipShield, UnequipOffHand, () => !IsShieldOf(oldWeapon, Equipped(OffHand)), RelicsStrings.RunnerNoRoomForShield) with { Quiet = true });
         }

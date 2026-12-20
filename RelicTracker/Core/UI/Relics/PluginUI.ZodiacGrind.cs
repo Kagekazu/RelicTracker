@@ -1,3 +1,4 @@
+using ECommons.ExcelServices;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -13,7 +14,7 @@ public sealed partial class PluginUI
     private const uint BuyMahatmaRow = 6;
 
     private StepAction GrindAction(
-        string label, uint weapon, string job, Func<int> progress, Func<bool> complete, Func<List<StepAction>, List<string>, bool> ready, Func<string?> status,
+        string label, uint weapon, Job job, Func<int> progress, Func<bool> complete, Func<List<StepAction>, List<ManualStep>, bool> ready, Func<string?> status,
         uint offHand = 0, GrindDuty? duty = null, bool mahatma = false)
     {
         HashSet<uint> failed = [];
@@ -46,18 +47,18 @@ public sealed partial class PluginUI
             loop => status() is { } filled ? loop.CurrentLabel is { } now ? $"{now} ({filled})" : filled : loop.CurrentLabel);
     }
 
-    private GrindDuty? ZodiacDuty(string job, bool mahatma, IReadOnlySet<uint> failed)
+    private GrindDuty? ZodiacDuty(Job job, bool mahatma, IReadOnlySet<uint> failed)
     {
         GrindDuty? Duty(uint content) => catalog.Grind?.Duties.FirstOrDefault(entry => entry.Content == content);
-        return Duty(config.ZodiacGrindContent) ?? Duty(LightDuties.Pick(JobLevel(JobOf(job)), mahatma, failed,
+        return Duty(config.ZodiacGrindContent) ?? Duty(LightDuties.Pick(JobLevel(job), mahatma, failed,
             content => Duty(content) is { } duty && IsDutyUnlocked(content) && AutoDutyIpc.HasPath(duty.Territory)));
     }
 
-    private (List<StepAction> Actions, List<string> Manual) PlanGrindRound(
-        uint weapon, string job, Func<List<StepAction>, List<string>, bool> ready, uint offHand, GrindDuty? duty, Action<uint> started)
+    private (List<StepAction> Actions, List<ManualStep> Manual) PlanGrindRound(
+        uint weapon, Job job, Func<List<StepAction>, List<ManualStep>, bool> ready, uint offHand, GrindDuty? duty, Action<uint> started)
     {
         List<StepAction> actions = [];
-        List<string> manual = [];
+        List<ManualStep> manual = [];
         if (!ready(actions, manual) || !PlanJobAndWeapon(job, weapon, actions, manual) || duty is null)
         {
             return (actions, manual);
@@ -69,7 +70,7 @@ public sealed partial class PluginUI
         }
 
         var ran = false;
-        if (PlanDuty(duty.Content, duty.Territory, duty.Level, duty.ContentType, () => ran && !AutoDutyIpc.IsRunningOurs(), actions, manual, JobLevel(JobOf(job))) && actions[^1] is { } run)
+        if (PlanDuty(duty.Content, duty.Territory, duty.Level, duty.ContentType, () => ran && !AutoDutyIpc.IsRunningOurs(), actions, manual, JobLevel(job)) && actions[^1] is { } run)
         {
             actions[^1] = run with
             {
@@ -85,7 +86,7 @@ public sealed partial class PluginUI
         return (actions, manual);
     }
 
-    private Func<List<StepAction>, List<string>, bool> MahatmaReady(uint zodiac, string job) => (actions, manual) =>
+    private Func<List<StepAction>, List<ManualStep>, bool> MahatmaReady(uint zodiac, Job job) => (actions, manual) =>
     {
         if (!ZodiacProgress.NeedsMahatma(ZodiacProgress.MahatmaValue(zodiac)))
         {
@@ -110,7 +111,7 @@ public sealed partial class PluginUI
         return false;
     };
 
-    private StepAction? BuyMahatmaAction(uint zodiac, List<string> manual)
+    private StepAction? BuyMahatmaAction(uint zodiac, List<ManualStep> manual)
     {
         if (catalog.Grind?.Mahatma is not { } shop)
         {
@@ -120,7 +121,7 @@ public sealed partial class PluginUI
 
         if (MissingForTalk() is { } missing)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, RelicsStrings.ZodiacBuyMahatma, missing));
+            manual.Add(NeedsPlugin(RelicsStrings.ZodiacBuyMahatma, missing));
             return null;
         }
 

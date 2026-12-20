@@ -1,4 +1,5 @@
 using Dalamud.Plugin.Services;
+using ECommons.ExcelServices;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Genesis;
 using RelicTracker.IPC;
@@ -16,10 +17,15 @@ public sealed partial class PluginUI
     private int chainSlot;
     private int? chainLastTier;
     private bool chainPrepared;
-    private readonly List<string> chainManual = [];
+    private readonly List<ManualStep> chainManual = [];
     private const long SaveIntervalMs = 60_000;
     private long lastSave;
     private ulong runningCharacter;
+    private const long FirstTripMs = 5_000;
+    private long travelFreeUntil;
+
+    // Right after the player presses a button nothing came before the trip, so it goes at once.
+    private long TeleportPause() => Environment.TickCount64 < travelFreeUntil ? 0 : Random.Shared.Next(3_000, 10_001);
 
     public void OnFrameworkUpdate(IFramework framework)
     {
@@ -71,7 +77,7 @@ public sealed partial class PluginUI
         }
 
         var slot = chainSlot;
-        var job = slot < line.JobList.Count ? line.JobList[slot] : null;
+        var job = line.JobList.ElementAtOrDefault(slot);
         if (chainLastTier is not null)
         {
             chainManual.AddRange(stepRunner.Manual.Where(entry => !chainManual.Contains(entry)));
@@ -81,20 +87,20 @@ public sealed partial class PluginUI
         var tiers = VisibleTierCount(line);
         var next = CurrentStepTier(line, slot, GetOwnership());
         var move = RelicChain.Next(next, tiers, chainLastTier, chainLastTier is not null && stepRunner.FailedAction is not null,
-            chainPrepared || stepRunner.Manual.Contains(RelicsStrings.RunnerOldRelicGoneStops));
+            chainPrepared || stepRunner.Manual.Any(entry => entry.Kind == ManualKind.OldRelicGone));
         var title = $"{GameText.Name(line.CollectType)} ({GameText.Job(job)})";
         switch (move)
         {
             case ChainMove.Stage:
-                chainLastTier = next;
                 chainPrepared = false;
                 StartStage(line, line.StepName(next), slot, withTurnIn: true,
                     Loc.Format(RelicsStrings.ChainStage, title, next + 1, tiers, GameText.Name(line.StepName(next))));
+                chainLastTier = next;
                 break;
             case ChainMove.Prepare:
                 chainPrepared = true;
                 List<StepAction> actions = [];
-                List<string> manual = [.. chainManual];
+                List<ManualStep> manual = [.. chainManual];
                 for (var tier = next + 1; tier < tiers; tier++)
                 {
                     var (stageActions, stageManual) = TryPlanStep(line, line.StepName(tier), slot, withTurnIn: false);
@@ -117,8 +123,13 @@ public sealed partial class PluginUI
         }
     }
 
-    private void StartRun(string key, IEnumerable<StepAction> actions, IReadOnlyList<string> manual)
+    private void StartRun(string key, IEnumerable<StepAction> actions, IReadOnlyList<ManualStep> manual)
     {
+        if (chainLine is null || chainLastTier is null)
+        {
+            travelFreeUntil = Environment.TickCount64 + FirstTripMs;
+        }
+
         stepRunner.Start(key, actions, manual);
         RunnerWindow.IsOpen = true;
     }
@@ -130,7 +141,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        var job = slot < line.JobList.Count ? line.JobList[slot] : null;
+        var job = line.JobList.ElementAtOrDefault(slot);
         var (wrongJob, gearset) = JobFor(line, stepName, job);
         using (ImRaii.Disabled(stepRunner.IsRunning || (wrongJob && gearset < 0)))
         {
@@ -158,9 +169,9 @@ public sealed partial class PluginUI
         }
     }
 
-    private (bool WrongJob, int Gearset) JobFor(RelicLine line, string stepName, string? job)
+    private (bool WrongJob, int Gearset) JobFor(RelicLine line, string stepName, Job job)
     {
-        var wrongJob = IsJobBound(line, stepName, line.JobList.IndexOf(job ?? string.Empty)) && !IsOnJob(job);
+        var wrongJob = IsJobBound(line, stepName, line.JobList.IndexOf(job)) && !IsOnJob(job);
         return (wrongJob, wrongJob ? GearsetFor(job) : -1);
     }
 
@@ -170,19 +181,19 @@ public sealed partial class PluginUI
 
     private void StartStage(RelicLine line, string stepName, int slot, bool withTurnIn, string title)
     {
-        var job = slot < line.JobList.Count ? line.JobList[slot] : null;
+        var job = line.JobList.ElementAtOrDefault(slot);
         var (actions, manual) = TryPlanStep(line, stepName, slot, withTurnIn);
         var (wrongJob, gearset) = JobFor(line, stepName, job);
         if (wrongJob && gearset >= 0)
         {
-            actions.Insert(0, SwitchJobAction(job!, gearset));
+            actions.Insert(0, SwitchJobAction(job, gearset));
         }
 
         stepRunnerTitle = title;
         StartRun($"{line.CollectType}|{stepName}|{slot}", actions, manual);
     }
 
-    private (List<StepAction> Actions, List<string> Manual) TryPlanStep(RelicLine line, string stepName, int slot, bool withTurnIn = true)
+    private (List<StepAction> Actions, List<ManualStep> Manual) TryPlanStep(RelicLine line, string stepName, int slot, bool withTurnIn = true)
     {
         try
         {
@@ -195,7 +206,7 @@ public sealed partial class PluginUI
         }
     }
 
-    private (List<StepAction> Actions, List<string> Manual) PlanStep(RelicLine line, string stepName, int slot, bool withTurnIn = true)
+    private (List<StepAction> Actions, List<ManualStep> Manual) PlanStep(RelicLine line, string stepName, int slot, bool withTurnIn = true)
     {
         if (line.CollectType == CosmicLine)
         {
@@ -210,10 +221,10 @@ public sealed partial class PluginUI
         if (BuysLucisTool(line, stepName, slot))
         {
             List<StepAction> purchase = [];
-            List<string> left = [];
+            List<ManualStep> left = [];
             if (withTurnIn)
             {
-                PlanBuyTool(line, slot, line.TierCount - 1, "Gil", purchase, left);
+                PlanBuyTool(line, slot, line.TierCount - 1, MaterialVia.Gil, purchase, left);
             }
 
             return (purchase, left);
@@ -229,13 +240,13 @@ public sealed partial class PluginUI
         HashSet<uint> materialQuests = [.. stepItems.Where(item => item.Need > item.Owned && !item.IsPrecraft && item.UnlockQuest > 65536u).Select(item => item.UnlockQuest - 65536u)];
         var quests = catalog.QuestsFor(line.CollectType, stepName)?.ForSlot(slot);
         HashSet<uint> dropQuests = [];
-        var relicJob = slot < line.JobList.Count ? line.JobList[slot] : null;
+        var relicJob = line.JobList.ElementAtOrDefault(slot);
         List<StepAction> dutyDrops = [];
         Dictionary<(uint Horn, uint Quest), List<uint>> alsoDropHere = [];
         // Farming that needs this stage's starting weapon equipped can't run ahead of the stage.
         var farmStep = catalog.FarmFor(line.CollectType, stepName) is { } farm && (withTurnIn || !farm.EquipPrevious) ? farm : null;
         List<StepAction> crafts = [];
-        List<string> manual = [];
+        List<ManualStep> manual = [];
         Dictionary<KnightshopperCurrency, List<StepItem>> purchases = [];
         List<StepItem> products = [];
 
@@ -322,7 +333,7 @@ public sealed partial class PluginUI
 
                     drops.Add((itemId, item.Name));
                     break;
-                case "buy" when item.Resolved && KnightshopperIpc.IsReady && KnightshopperIpc.TryParseCurrency(item.ObtainVia, out var currency):
+                case "buy" when item.Resolved && KnightshopperIpc.IsReady && KnightshopperIpc.CurrencyOf(item.ObtainVia) is { } currency:
                     AddPurchase(currency, item);
                     break;
                 case "trade" when itemId == CrystalSand && withTurnIn && CanTradeSand:
@@ -342,13 +353,13 @@ public sealed partial class PluginUI
                         "content" when farmStep is not null && catalog.Farming!.Items.ContainsKey(itemId) =>
                             !BossModIpc.IsReady ? "Boss Mod" : !MappingTheRealmIpc.IsReady ? "MappingTheRealm" : !QuestionableIpc.IsReady ? "Questionable" : null,
                         "content" when farmStep is not null && catalog.Farming!.Duties.ContainsKey(itemId) && !AutoDutyIpc.IsReady => "AutoDuty",
-                        "buy" when !KnightshopperIpc.IsReady && KnightshopperIpc.TryParseCurrency(item.ObtainVia, out _) => "Knightshopper",
+                        "buy" when !KnightshopperIpc.IsReady && KnightshopperIpc.CurrencyOf(item.ObtainVia) is not null => "Knightshopper",
                         _ => null,
                     };
-                    var task = item.Obtain == "buy" && !string.IsNullOrEmpty(item.ObtainVia)
-                        ? Loc.Format(RelicsStrings.RunnerManualBuy, what, GameText.Name(item.ObtainVia))
+                    var task = item.Obtain == "buy" && item.ObtainVia is { } via
+                        ? Loc.Format(RelicsStrings.RunnerManualBuy, what, MaterialObtain.Name(via))
                         : Loc.Format(RelicsStrings.RunnerManualGet, what);
-                    manual.Add(plugin is null ? task : Loc.Format(RelicsStrings.RunnerNeedsPlugin, task, plugin));
+                    manual.Add(plugin is null ? task : NeedsPlugin(task, plugin));
                     break;
             }
         }
@@ -411,7 +422,7 @@ public sealed partial class PluginUI
 
                 var job = CraftJob(line, slot);
                 manual.AddRange(MissingForCraft(CraftMaterials(CraftTargets(line, stepName, slot), job, itemId => listed.GetValueOrDefault(itemId)))
-                    .Select(what => Loc.Format(RelicsStrings.RunnerManualGet, what)));
+                    .Select(what => new ManualStep(Loc.Format(RelicsStrings.RunnerManualGet, what))));
                 crafts.Add(WithCraftPrep(new(
                     Loc.Format(RelicsStrings.RunnerCraft, string.Join(", ", products.Select(item => item.Name))),
                     () => ArtisanIpc.TryStartRelicToolList(stepName, craftSlot, out var error) ? null : error,
@@ -427,7 +438,7 @@ public sealed partial class PluginUI
                 foreach (var craft in products)
                 {
                     var task = Loc.Format(RelicsStrings.RunnerManualGet, $"{craft.Need - craft.Owned:N0} × {craft.Name}");
-                    manual.Add((!isTools || slot <= 7) && !ArtisanIpc.SupportsRelicToolLists ? Loc.Format(RelicsStrings.RunnerNeedsPlugin, task, "Artisan") : task);
+                    manual.Add((!isTools || slot <= 7) && !ArtisanIpc.SupportsRelicToolLists ? NeedsPlugin(task, "Artisan") : task);
                 }
             }
         }
@@ -462,14 +473,15 @@ public sealed partial class PluginUI
             PlanUpgradeQuests(line, stepName, slot, quests!, materialQuests, unlock, handIns, turnIn, manual);
             materialsMissing |= PlanExchange(line, stepName, slot, gathers, turnIn, manual);
         }
-        else if (trade is not null && slot < trade.Slots.Count && (quests is null || PlanPrerequisites(quests, [], materialQuests, unlock, handIns, manual)))
+        else if (trade is not null && slot < trade.Slots.Count && (quests is null || PlanPrerequisites(quests, [], materialQuests, unlock, handIns, manual))
+            && (quests is null || PlanItemQuests(quests, 0, turnIn, manual)))
         {
             PlanTrade(line, stepName, slot, trade, turnIn, manual);
         }
 
         if (ending.Hold(withTurnIn, materialsMissing))
         {
-            manual.Add(RelicsStrings.RunnerTurnInAfterMaterials);
+            manual.Add(new(RelicsStrings.RunnerTurnInAfterMaterials, Kind: ManualKind.TurnInAfterMaterials));
         }
 
         if (farms.Count > 0 && farmStep?.EquipPrevious == true && line.Steps.IndexOf(stepName) is var tier and > 0)
@@ -484,7 +496,7 @@ public sealed partial class PluginUI
             }
         }
 
-        if (gathers.Count + fish.Count > 0 && slot < line.JobList.Count && line.JobList[slot] is "MIN" or "BTN" or "FSH"
+        if (gathers.Count + fish.Count > 0 && slot < line.JobList.Count && line.JobList[slot] is Job.MIN or Job.BTN or Job.FSH
             && ToolLines.TryGetValue(line.CollectType, out var toolLine) && toolLine.EquipToGatherFrom is { } from
             && line.Steps.IndexOf(stepName) is var toolTier and > 0 && toolTier >= line.Steps.IndexOf(from))
         {
@@ -526,7 +538,7 @@ public sealed partial class PluginUI
 
     private void PlanUpgradeQuests(
         RelicLine line, string stepName, int slot, StepQuests quests, IReadOnlySet<uint> materialQuests,
-        List<StepAction> unlock, List<StepAction> handIns, List<StepAction> turnIn, List<string> manual)
+        List<StepAction> unlock, List<StepAction> handIns, List<StepAction> turnIn, List<ManualStep> manual)
     {
         var upgrade = UpgradeQuest(quests);
         if (upgrade == 0)
@@ -544,11 +556,11 @@ public sealed partial class PluginUI
                 return;
             }
 
-            manual.Add(stepName == "Zodiac" ? RelicsStrings.ZodiacRecreationManual : RelicsStrings.RunnerTradeForWeapon);
+            manual.Add(RelicsStrings.RunnerTradeForWeapon);
             return;
         }
 
-        if (LucisToolShortcut.Applies(line) && slot < line.JobList.Count && JobLevel(JobOf(line.JobList[slot])) < LucisToolShortcut.QuestLevel)
+        if (LucisToolShortcut.Applies(line) && slot < line.JobList.Count && JobLevel(line.JobList[slot]) < LucisToolShortcut.QuestLevel)
         {
             manual.Add(Loc.Format(RelicsStrings.RunnerLevelClass, GameText.Job(line.JobList[slot]), LucisToolShortcut.QuestLevel));
             return;
@@ -560,7 +572,7 @@ public sealed partial class PluginUI
 
         if (!QuestionableIpc.IsReady)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerDoQuest, QuestName(upgrade)), "Questionable"));
+            manual.Add(NeedsPlugin(Loc.Format(RelicsStrings.RunnerDoQuest, QuestName(upgrade)), "Questionable"));
             return;
         }
 
@@ -577,7 +589,7 @@ public sealed partial class PluginUI
         }
 
         var tier = line.Steps.IndexOf(stepName);
-        var job = slot < line.JobList.Count ? line.JobList[slot] : string.Empty;
+        var job = line.JobList.ElementAtOrDefault(slot);
         if (line.CollectType == "Anima Weapons" && tier > 0 && AnimaQuests.TryGetValue(stepName, out var anima) && QuestionableIpc.HasPath(upgrade))
         {
             if (QuestSequence(upgrade) < anima.DutiesUntil && !QuestionableIpc.RunsDuties())
@@ -593,26 +605,9 @@ public sealed partial class PluginUI
             }
         }
 
-        foreach (var itemQuest in quests.ItemQuests.Where(entry => GetOnCharacterItemCount(entry.Item) == 0))
+        if (!PlanItemQuests(quests, upgrade, turnIn, manual))
         {
-            if (!QuestionableIpc.HasPath(itemQuest.Quest))
-            {
-                manual.Add(Loc.Format(RelicsStrings.RunnerQuestHasNoPath, QuestName(itemQuest.Quest)));
-                return;
-            }
-
-            bool Held() => GetOnCharacterItemCount(itemQuest.Item) > 0;
-            if (itemQuest.FromSequence > 0)
-            {
-                if (QuestSequence(upgrade) > itemQuest.FromSequence)
-                {
-                    continue;
-                }
-
-                turnIn.Add(QuestAction(upgrade, RelicsStrings.RunnerDoQuest, () => Held() || QuestSequence(upgrade) >= itemQuest.FromSequence, true));
-            }
-
-            turnIn.Add(QuestAction(itemQuest.Quest, RelicsStrings.RunnerDoQuest, Held));
+            return;
         }
 
         if (!QuestionableIpc.HasPath(upgrade))
@@ -652,7 +647,7 @@ public sealed partial class PluginUI
         {
             if (MissingForTalk() is { } missing)
             {
-                manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(Nodules[0])), missing));
+                manual.Add(NeedsPlugin(Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(Nodules[0])), missing));
                 return;
             }
 
@@ -677,18 +672,51 @@ public sealed partial class PluginUI
         }
     }
 
+    private bool PlanItemQuests(StepQuests quests, uint upgrade, List<StepAction> turnIn, List<ManualStep> manual)
+    {
+        foreach (var itemQuest in quests.ItemQuests.Where(entry => GetOnCharacterItemCount(entry.Item) == 0))
+        {
+            if (!QuestionableIpc.IsReady)
+            {
+                manual.Add(NeedsPlugin(Loc.Format(RelicsStrings.RunnerDoQuest, QuestName(itemQuest.Quest)), "Questionable"));
+                return false;
+            }
+
+            if (!QuestionableIpc.HasPath(itemQuest.Quest))
+            {
+                manual.Add(Loc.Format(RelicsStrings.RunnerQuestHasNoPath, QuestName(itemQuest.Quest)));
+                return false;
+            }
+
+            bool Held() => GetOnCharacterItemCount(itemQuest.Item) > 0;
+            if (itemQuest.FromSequence > 0)
+            {
+                if (QuestSequence(upgrade) > itemQuest.FromSequence)
+                {
+                    continue;
+                }
+
+                turnIn.Add(QuestAction(upgrade, RelicsStrings.RunnerDoQuest, () => Held() || QuestSequence(upgrade) >= itemQuest.FromSequence, true));
+            }
+
+            turnIn.Add(QuestAction(itemQuest.Quest, RelicsStrings.RunnerDoQuest, Held));
+        }
+
+        return true;
+    }
+
     private bool BuysLucisTool(RelicLine line, string stepName, int slot) =>
         LucisToolShortcut.Applies(line) && slot >= 0 && LucisToolShortcut.IsUnlocked(line, GetOwnership(), slot)
         && (stepName != line.StepName(0)
             || catalog.QuestsFor(line.CollectType, stepName)?.ForSlot(slot).OneTime.All(id => IsQuestDone(id + 65536u)) == true);
 
-    private void PlanBuyTool(RelicLine line, int slot, int tier, string currencyName, List<StepAction> actions, List<string> manual)
+    private void PlanBuyTool(RelicLine line, int slot, int tier, MaterialVia via, List<StepAction> actions, List<ManualStep> manual)
     {
         var tool = line.RelicId(slot, tier);
         var name = ItemDisplayNames.Resolve(tool);
-        if (!KnightshopperIpc.IsReady || !KnightshopperIpc.TryParseCurrency(currencyName, out var currency))
+        if (!KnightshopperIpc.IsReady || KnightshopperIpc.CurrencyOf(via) is not { } currency)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerManualBuy, name, GameText.Name(currencyName)), "Knightshopper"));
+            manual.Add(NeedsPlugin(Loc.Format(RelicsStrings.RunnerManualBuy, name, MaterialObtain.Name(via)), "Knightshopper"));
             return;
         }
 
@@ -699,12 +727,12 @@ public sealed partial class PluginUI
             () => StepDoneNow(line, slot, tier)));
     }
 
-    private void PlanTrade(RelicLine line, string stepName, int slot, StepTrade trade, List<StepAction> turnIn, List<string> manual)
+    private void PlanTrade(RelicLine line, string stepName, int slot, StepTrade trade, List<StepAction> turnIn, List<ManualStep> manual)
     {
         var missing = MissingForTalk();
         if (missing is not null)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(trade.Slots[slot].Item)), missing));
+            manual.Add(NeedsPlugin(Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(trade.Slots[slot].Item)), missing));
             return;
         }
 
@@ -730,11 +758,11 @@ public sealed partial class PluginUI
         turnIn.Add(TradeAction(trade, new(entry.Shop, entry.Item), () => StepDoneNow(line, slot, tier)));
     }
 
-    private void PlanTalk(RelicLine line, string stepName, int slot, StepTrade trade, List<StepTalk> talks, List<StepAction> turnIn, List<string> manual)
+    private void PlanTalk(RelicLine line, string stepName, int slot, StepTrade trade, List<StepTalk> talks, List<StepAction> turnIn, List<ManualStep> manual)
     {
         var tier = line.Steps.IndexOf(stepName);
         var from = line.RelicId(slot, tier - 1);
-        var job = slot < line.JobList.Count ? line.JobList[slot] : string.Empty;
+        var job = line.JobList.ElementAtOrDefault(slot);
         if (stepName == "Animus" && !ZodiacProgress.BooksComplete(from))
         {
             PlanHuntSettings(manual);
@@ -756,7 +784,7 @@ public sealed partial class PluginUI
         // A Paladin's Holy Shield Novus carries its own light, so it is soulglazed and worn too.
         if (talks.Count > 1)
         {
-            var shield = string.Equals(job, "PLD", StringComparison.OrdinalIgnoreCase) ? HolyShieldNovus : 0u;
+            var shield = job == Job.PLD ? HolyShieldNovus : 0u;
             foreach (var novus in shield == 0 ? [from] : new[] { from, shield })
             {
                 if (ZodiacProgress.Light(novus) is null)
@@ -781,14 +809,14 @@ public sealed partial class PluginUI
         }
 
         AddSwapOut(from, job, turnIn);
-        turnIn.Add(TalkAction(trade, talk, from, () => StepDoneNow(line, slot, tier)) with
+        turnIn.Add(TalkAction(trade, talk, from, () => StepDoneNow(line, slot, tier), line.RelicId(slot, tier)) with
         {
             Label = Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(line.RelicId(slot, tier))),
         });
     }
 
     private bool PlanPrerequisites(
-        StepQuests quests, IReadOnlyCollection<uint> skip, IReadOnlySet<uint> materialQuests, List<StepAction> unlock, List<StepAction> handIns, List<string> manual)
+        StepQuests quests, IReadOnlyCollection<uint> skip, IReadOnlySet<uint> materialQuests, List<StepAction> unlock, List<StepAction> handIns, List<ManualStep> manual)
     {
         var target = unlock;
         if (quests.MainScenario.FirstOrDefault(id => !IsQuestDone(id + 65536u)) is var gate and not 0)
@@ -801,7 +829,7 @@ public sealed partial class PluginUI
         {
             if (!QuestionableIpc.IsReady)
             {
-                manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerDoQuest, QuestName(questId)), "Questionable"));
+                manual.Add(NeedsPlugin(Loc.Format(RelicsStrings.RunnerDoQuest, QuestName(questId)), "Questionable"));
                 return false;
             }
 

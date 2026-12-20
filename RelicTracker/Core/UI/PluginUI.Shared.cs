@@ -19,12 +19,6 @@ public sealed partial class PluginUI
 
     private bool CollectIdLinked => config.CollectCharacterId != 0;
 
-    private static string Sentence(string text) =>
-        text.Length == 0 ? text : string.Concat(char.ToUpperInvariant(text[0]).ToString(), text[1..]);
-
-    private static string WithoutLabel(string line) =>
-        line.IndexOfAny([':', '：']) is var colon and > 0 and < 25 ? line[(colon + 1)..].TrimStart() : line;
-
     private bool CollectActive => CollectIdLinked && ffxivCollect.Snapshot.CharacterId == config.CollectCharacterId;
 
     private bool ArmorAutoTracked => CollectActive || MogVaultIpc.IsReady;
@@ -157,9 +151,8 @@ public sealed partial class PluginUI
         Tooltip(SharedStrings.ClickToCopyName);
         if (ImGui.IsItemClicked())
         {
-            var shown = name.Replace(ShoppingListBuilder.HqMark, string.Empty);
             // The market board only finds names in the game's language, which can differ from the plugin's.
-            ImGui.SetClipboardText(shown == ItemDisplayNames.Resolve(itemId) ? SheetText<Lumina.Excel.Sheets.Item>(itemId, row => row.Name) : shown);
+            ImGui.SetClipboardText(itemId == 0 ? name : SheetText<Lumina.Excel.Sheets.Item>(itemId, row => row.Name));
         }
 
         if (details.Length > 0)
@@ -288,9 +281,6 @@ public sealed partial class PluginUI
         ImGui.SameLine();
         DrawWrapped(shown.IsError ? BadColor : GoodColor, shown.Text);
     }
-
-    private uint PrimaryItemId(ShoppingMaterialRow row) =>
-        row.ItemId != 0 ? row.ItemId : data.MaterialIdsByName.TryGetValue(row.Material, out var ids) && ids.Count > 0 ? ids[0] : 0;
     private static readonly Vector4 TipColor = new(0.55f, 0.8f, 0.95f, 1f);
 
     private void DrawNote(string note)

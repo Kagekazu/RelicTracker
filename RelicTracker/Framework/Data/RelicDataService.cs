@@ -1,5 +1,6 @@
 using RelicTracker.Resources;
 using RelicTracker.Resources.Materials;
+using RelicTracker.Resources.Names;
 
 namespace RelicTracker.Framework;
 
@@ -24,13 +25,13 @@ public sealed class ExpansionMaterialRow
 
     public string? Role { get; set; }
 
-    public string? CraftOf { get; set; }
+    public uint CraftOfId { get; set; }
 
     public string? Obtain { get; set; }
 
-    public string? ObtainVia { get; set; }
+    public MaterialVia? ObtainVia { get; set; }
 
-    public string? BuyAlternative { get; set; }
+    public MaterialVia? BuyAlternative { get; set; }
 
     public uint BuyAlternativeQuest { get; set; }
 
@@ -43,25 +44,51 @@ public sealed class ExpansionMaterialRow
     public bool Hq { get; set; }
 
     [JsonIgnore]
+    public uint ItemId => MaterialIds.Count > 0 ? MaterialIds[0] : 0;
+
+    [JsonIgnore]
     public string ObtainLabel => MaterialObtain.Label(Obtain, ObtainVia);
+}
+
+public enum MaterialVia
+{
+    Gil,
+    Tomestones,
+    Scrips,
+    Diadem,
+    [JsonStringEnumMemberName("GC seals")] GcSeals,
+    [JsonStringEnumMemberName("Bicolor Gemstones")] BicolorGemstones,
+    [JsonStringEnumMemberName("Hunt seals")] HuntSeals,
+    [JsonStringEnumMemberName("Market Board")] MarketBoard,
+    CalamitySalvager,
 }
 
 public static class MaterialObtain
 {
-    public static string Label(string? obtain, string? via)
+    public static string Name(MaterialVia via) => via switch
     {
-        var hasVia = !string.IsNullOrWhiteSpace(via);
-        return obtain switch
-        {
-            "buy" => hasVia ? Loc.Format(MaterialsStrings.BuyVia, GameText.Name(via)) : MaterialsStrings.Buy,
-            "craft" => MaterialsStrings.Craft,
-            "gather" => hasVia ? Loc.Format(MaterialsStrings.GatherVia, GameText.Name(via)) : MaterialsStrings.Gather,
-            "fish" => MaterialsStrings.Fish,
-            "trade" => hasVia ? Loc.Format(MaterialsStrings.TradeVia, GameText.Name(via)) : MaterialsStrings.Trade,
-            "content" => MaterialsStrings.ContentDrop,
-            _ => string.Empty,
-        };
-    }
+        MaterialVia.Gil => NamesStrings.Gil,
+        MaterialVia.Tomestones => NamesStrings.Tomestones,
+        MaterialVia.Scrips => NamesStrings.Scrips,
+        MaterialVia.Diadem => NamesStrings.Diadem,
+        MaterialVia.GcSeals => NamesStrings.GCseals,
+        MaterialVia.BicolorGemstones => NamesStrings.BicolorGemstones,
+        MaterialVia.HuntSeals => NamesStrings.Huntseals,
+        MaterialVia.MarketBoard => NamesStrings.MarketBoard,
+        MaterialVia.CalamitySalvager => NamesStrings.CalamitySalvager,
+        _ => via.ToString(),
+    };
+
+    public static string Label(string? obtain, MaterialVia? via) => obtain switch
+    {
+        "buy" => via is { } shop ? Loc.Format(MaterialsStrings.BuyVia, Name(shop)) : MaterialsStrings.Buy,
+        "craft" => MaterialsStrings.Craft,
+        "gather" => via is { } place ? Loc.Format(MaterialsStrings.GatherVia, Name(place)) : MaterialsStrings.Gather,
+        "fish" => MaterialsStrings.Fish,
+        "trade" => via is { } token ? Loc.Format(MaterialsStrings.TradeVia, Name(token)) : MaterialsStrings.Trade,
+        "content" => MaterialsStrings.ContentDrop,
+        _ => string.Empty,
+    };
 }
 
 public sealed class MaterialPurchase
@@ -99,21 +126,15 @@ public sealed class RelicDataService
 
     public Dictionary<string, ExpansionSheet> Expansions { get; } = new(StringComparer.Ordinal);
 
-    public Dictionary<string, string> MaterialSources { get; private set; } = new(StringComparer.OrdinalIgnoreCase);
-
-    public Dictionary<string, IReadOnlyList<uint>> MaterialIdsByName { get; private set; } =
-        new(StringComparer.OrdinalIgnoreCase);
+    public Dictionary<uint, string> MaterialSources { get; private set; } = [];
 
     public Dictionary<string, List<ArmorCostRow>> ArmorCosts { get; } = new(StringComparer.Ordinal);
 
     public void Load()
     {
         Manifest = BundledData.ReadJson<RelicManifest>("manifest.json") ?? new RelicManifest();
-        MaterialSources = new(
-            BundledData.ReadJson<Dictionary<string, string>>("material_sources.json") ?? [],
-            StringComparer.OrdinalIgnoreCase);
+        MaterialSources = BundledData.ReadJson<Dictionary<uint, string>>("material_sources.json") ?? [];
         LoadMaterials();
-        BuildMaterialIdIndex();
         Svc.Log.Information(
             "[RelicTracker] Loaded relic materials for {ExpansionCount} expansions.",
             Expansions.Count);
@@ -132,28 +153,5 @@ public sealed class RelicDataService
         {
             Expansions[expansionId] = new() { Materials = materials };
         }
-    }
-
-    private void BuildMaterialIdIndex()
-    {
-        Dictionary<string, List<uint>> byName = new(StringComparer.OrdinalIgnoreCase);
-        foreach (var sheet in Expansions.Values)
-        {
-            foreach (var row in sheet.Materials)
-            {
-                var name = row.Material?.Trim();
-                if (string.IsNullOrWhiteSpace(name) || row.MaterialIds.Count == 0 || byName.ContainsKey(name))
-                {
-                    continue;
-                }
-
-                byName[name] = [.. row.MaterialIds];
-            }
-        }
-
-        MaterialIdsByName = byName.ToDictionary(
-            entry => entry.Key,
-            entry => (IReadOnlyList<uint>)entry.Value,
-            StringComparer.OrdinalIgnoreCase);
     }
 }

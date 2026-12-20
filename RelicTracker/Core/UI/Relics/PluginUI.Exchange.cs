@@ -8,13 +8,13 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    private sealed record ToolLine(uint Coffer, string BaseToolCurrency, string? EquipToGatherFrom);
+    private sealed record ToolLine(uint Coffer, MaterialVia BaseToolCurrency, string? EquipToGatherFrom);
 
     private static readonly Dictionary<string, ToolLine> ToolLines = new()
     {
-        ["Splendorous Tools"] = new(38809, "Scrips", null),
-        ["Skysteel Tools"] = new(29679, "Gil", "Augmented Dragonsung"),
-        [LucisToolShortcut.CollectType] = new(0, "Gil", null),
+        ["Splendorous Tools"] = new(38809, MaterialVia.Scrips, null),
+        ["Skysteel Tools"] = new(29679, MaterialVia.Gil, "Augmented Dragonsung"),
+        [LucisToolShortcut.CollectType] = new(0, MaterialVia.Gil, null),
     };
 
     private ExchangeSlot? ExchangeSlotFor(RelicLine line, string stepName, int slot, out ExchangeStep step)
@@ -50,7 +50,7 @@ public sealed partial class PluginUI
     private ItemExchange? ItemExchangeFor(RelicLine line, string stepName, int slot, IReadOnlyList<uint> items) =>
         ExchangeSlotFor(line, stepName, slot, out _)?.ItemExchanges.FirstOrDefault(trade => items.Contains(trade.CostItem));
 
-    private bool PlanExchange(RelicLine line, string stepName, int slot, List<StepAction> gathers, List<StepAction> turnIn, List<string> manual)
+    private bool PlanExchange(RelicLine line, string stepName, int slot, List<StepAction> gathers, List<StepAction> turnIn, List<ManualStep> manual)
     {
         if (ExchangeSlotFor(line, stepName, slot, out var exchange) is not { } entry)
         {
@@ -89,7 +89,7 @@ public sealed partial class PluginUI
 
         if (MissingForTalk() is { } missing)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, RelicsStrings.RunnerHandInCollectables, missing));
+            manual.Add(NeedsPlugin(RelicsStrings.RunnerHandInCollectables, missing));
             return true;
         }
 

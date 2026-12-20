@@ -105,14 +105,15 @@ ARMOR_LINES = [
     ]),
 ]
 
-ULTIMATE_SHORT_NAMES = {
-    "The Unending Coil of Bahamut": "UCoB",
-    "The Weapon's Refrain": "UwU",
-    "The Epic of Alexander": "TEA",
-    "Dragonsong's Reprise": "DSR",
-    "The Omega Protocol": "TOP",
-    "Futures Rewritten": "FRU",
-    "Dancing Mad": "DMU",
+# Short name, ContentFinderCondition row.
+ULTIMATES = {
+    "The Unending Coil of Bahamut": ("UCoB", 280),
+    "The Weapon's Refrain": ("UwU", 539),
+    "The Epic of Alexander": ("TEA", 694),
+    "Dragonsong's Reprise": ("DSR", 788),
+    "The Omega Protocol": ("TOP", 908),
+    "Futures Rewritten": ("FRU", 1006),
+    "Dancing Mad": ("DMU", 1094),
 }
 
 EXPANSION_ORDER = ["ARR", "HW", "SB", "ShB", "EW", "DT", "DoHDoL"]
@@ -214,7 +215,7 @@ def build_ultimates(relics: list[dict]) -> list[dict]:
 
     lines: list[dict] = []
     for name, entry in sorted(grouped.items(), key=lambda item: item[1]["order"]):
-        if name not in ULTIMATE_SHORT_NAMES:
+        if name not in ULTIMATES:
             raise ValueError(f"Ultimate type without a short name: {name}")
         jobs = entry["jobs"]
         ordered = sorted(entry["relics"], key=lambda relic: relic["order"])
@@ -223,7 +224,8 @@ def build_ultimates(relics: list[dict]) -> list[dict]:
         lines.append(
             {
                 "collectType": name,
-                "shortName": ULTIMATE_SHORT_NAMES[name],
+                "shortName": ULTIMATES[name][0],
+                "duty": ULTIMATES[name][1],
                 "category": "ultimate",
                 "expansion": "Ultimate",
                 "jobs": jobs,

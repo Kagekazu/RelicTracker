@@ -79,15 +79,15 @@ public sealed partial class PluginUI
             config.DetailCollectType = target.CollectType;
         }
 
-        if (!string.IsNullOrEmpty(target.Job))
+        if (target.Job is { } job)
         {
-            config.DetailJob = target.Job;
+            config.DetailJob = job.ToString();
         }
         else if (target.Tab == RelicTrackerDestinationTab.Relic && !string.IsNullOrEmpty(target.CollectType)
                  && catalog.LinesFor(target.ExpansionId).FirstOrDefault(line => line.CollectType == target.CollectType) is { } relic
                  && DefaultJobSlot(relic, GetOwnership()) is var slot and >= 0 && slot < relic.JobList.Count)
         {
-            config.DetailJob = relic.JobList[slot];
+            config.DetailJob = relic.JobList[slot].ToString();
         }
 
         pendingArmorFocus = target.ArmorSet is not null && target.ArmorPiece >= 0

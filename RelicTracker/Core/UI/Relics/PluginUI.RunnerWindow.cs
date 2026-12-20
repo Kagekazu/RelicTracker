@@ -1,4 +1,5 @@
 using Genesis;
+using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
 using RelicTracker.Runner;
@@ -86,7 +87,7 @@ public sealed partial class PluginUI
         {
             ImGui.Bullet();
             ImGui.SameLine();
-            ImGui.TextUnformatted(line);
+            ImGui.TextUnformatted(line.Text);
         }
 
         ImGui.PopTextWrapPos();
@@ -126,10 +127,12 @@ public sealed partial class PluginUI
             ImGui.PushTextWrapPos(elapsedLeft - ImGui.GetStyle().ItemSpacing.X);
             DrawWrapped(index < stepRunner.Done || running || failed ? Theme.Colors.Text : MutedColor, labels[index]);
             ImGui.PopTextWrapPos();
-            if (running && stepRunner.CurrentStatus is { } status)
+            var pause = running && MappingTheRealmIpc.Pausing ? Loc.Format(RelicsStrings.RunnerTeleportIn, (MappingTheRealmIpc.PauseLeftMs + 999) / 1_000) : null;
+            if (running && (stepRunner.CurrentStatus ?? (pause is null ? null : string.Empty)) is { } status)
             {
                 ImGui.PushTextWrapPos(left + RunnerWidth);
-                DrawRunnerStatus(StatusSplit.Of(status));
+                var split = StatusSplit.Of(status);
+                DrawRunnerStatus(pause is null ? split : split with { Now = pause });
                 ImGui.PopTextWrapPos();
             }
         }

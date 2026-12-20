@@ -1,3 +1,5 @@
+using ECommons.ExcelServices;
+
 namespace RelicTracker.Framework;
 
 public static class LucisToolShortcut
@@ -42,11 +44,11 @@ public static class LucisToolShortcut
         }
 
         var jobs = line.JobList;
-        if (!string.IsNullOrEmpty(preferredJob))
+        if (Enum.TryParse<Job>(preferredJob, true, out var preferred))
         {
             foreach (var slot in unfinished)
             {
-                if (slot < jobs.Count && string.Equals(jobs[slot], preferredJob, StringComparison.OrdinalIgnoreCase))
+                if (slot < jobs.Count && jobs[slot] == preferred)
                 {
                     return slot;
                 }

@@ -44,6 +44,7 @@ public sealed partial class PluginUI : ThemedWindow
         this.catalog = catalog;
         this.ffxivCollect = ffxivCollect;
         RunnerWindow = new(this);
+        MappingTheRealmIpc.TeleportPause = TeleportPause;
         Theme.UseDalamudTheme = config.UseDalamudTheme;
 
         SizeCondition = ImGuiCond.FirstUseEver;

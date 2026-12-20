@@ -23,6 +23,7 @@ internal static class MappingTheRealmIpc
     private static long _stoppedAt;
     private static Func<Task?>? _next;
     private static string? _nextError;
+    private static long _pausedUntil;
 
     static MappingTheRealmIpc() => EzIPC.Init(typeof(MappingTheRealmIpc), InternalName, SafeWrapper.AnyException);
 
@@ -34,28 +35,38 @@ internal static class MappingTheRealmIpc
 
     public static bool VisitingWorld { get => field && IsTravelling(); private set; }
 
+    public static Func<long>? TeleportPause { get; set; }
+
+    public static bool Pausing => _next is not null && _pausedUntil != 0;
+
+    public static long PauseLeftMs => Pausing ? Math.Max(0, _pausedUntil - Environment.TickCount64) : 0;
+
     public static bool TryVisitWorld(uint worldId, out string? error) =>
-        VisitingWorld = TryRoute(() => VisitWorld(worldId), out error);
+        VisitingWorld = TryRoute(() => VisitWorld(worldId), out error, LeavesZone);
 
     public static bool TryTravelTo(uint territoryId, uint dataId, out string? error) =>
-        TryRoute(() => PathToInteractableById(territoryId, dataId, 0f, null), out error);
+        TryRoute(() => PathToInteractableById(territoryId, dataId, 0f, null), out error, () => LeavesFor(territoryId));
 
     public static bool TryTravelToObject(uint territoryId, Vector3 position, uint dataId, float range, out string? error) =>
-        TryRoute(() => PathToInteractable(territoryId, position, dataId, range, null), out error);
+        TryRoute(() => PathToInteractable(territoryId, position, dataId, range, null), out error, () => LeavesFor(territoryId));
 
     public static bool TryTravelToArea(uint territoryId, Vector3 center, float radius, out string? error, bool includeHeight = false) =>
-        TryRoute(() => PathToArea(territoryId, center, radius, includeHeight, null), out error);
+        TryRoute(() => PathToArea(territoryId, center, radius, includeHeight, null), out error, () => LeavesFor(territoryId));
 
     public static bool TryWalkTo(uint territoryId, Vector3 center, float radius, out string? error) =>
         TryRoute(() => PathToArea(territoryId, center, radius, false, new() { UseMount = false, UseFlight = false, UseAetherytes = false, UseAethernet = false, UseWarps = false, UseChocoboPorter = false }), out error);
 
     public static bool TryTravelToTerritory(uint territoryId, out string? error) =>
-        TryRoute(() => PathToTerritory(territoryId, null), out error);
+        TryRoute(() => PathToTerritory(territoryId, null), out error, () => LeavesFor(territoryId));
 
     public static bool TryTravelToNearestObject(uint[] dataIds, out string? error) =>
-        TryRoute(() => PathToNearestEobj(dataIds, null), out error);
+        TryRoute(() => PathToNearestEobj(dataIds, null), out error, LeavesZone);
 
-    private static bool TryRoute(Func<Task?> start, out string? error)
+    private static bool LeavesZone() => true;
+
+    private static bool LeavesFor(uint territory) => territory != Svc.ClientState.TerritoryType;
+
+    private static bool TryRoute(Func<Task?> start, out string? error, Func<bool>? teleports = null)
     {
         error = null;
         VisitingWorld = false;
@@ -72,9 +83,11 @@ internal static class MappingTheRealmIpc
         }
 
         _nextError = null;
-        if (Stopping)
+        var pause = TeleportPause is { } pick && teleports?.Invoke() == true ? pick() : 0;
+        _pausedUntil = pause > 0 ? Environment.TickCount64 + pause : 0;
+        if (pause > 0 || Stopping)
         {
-            _next = start;
+            (_route, _next) = (null, start);
             return true;
         }
 
@@ -101,7 +114,8 @@ internal static class MappingTheRealmIpc
     {
         if (_next is { } next)
         {
-            if (Stopping)
+            // The game refuses a teleport in combat, and that would end the step.
+            if (Stopping || (_pausedUntil != 0 && (Environment.TickCount64 < _pausedUntil || Svc.Condition[Dalamud.Game.ClientState.Conditions.ConditionFlag.InCombat])))
             {
                 return true;
             }

@@ -1,3 +1,4 @@
+using ECommons.ExcelServices;
 using Genesis;
 using Lumina.Excel.Sheets;
 using RelicTracker.Resources;
@@ -8,7 +9,7 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    private readonly Dictionary<bool, string[]> overviewJobs = [];
+    private readonly Dictionary<bool, Job[]> overviewJobs = [];
 
     private void DrawOverviewTab()
     {

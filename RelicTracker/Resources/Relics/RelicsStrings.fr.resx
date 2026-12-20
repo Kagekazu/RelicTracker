@@ -306,7 +306,7 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
     <value>Une fois que vous les avez, cliquez à nouveau sur « Faire cette étape » pour les remettre.</value>
   </data>
   <data name="RunnerTradeForWeapon" xml:space="preserve">
-    <value>Échangez les matériaux contre l'arme auprès du PNJ d'amélioration. Reliquary ne peut pas encore faire d'échanges d'objets.</value>
+    <value>Échangez les matériaux contre l'arme auprès du PNJ d'amélioration.</value>
   </data>
   <data name="RunnerSwapOutWeapon" xml:space="preserve">
     <value>Retirer {0} pour pouvoir remettre l'arme</value>
@@ -382,9 +382,6 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
   </data>
   <data name="RunnerTalkTo" xml:space="preserve">
     <value>{0} auprès du PNJ</value>
-  </data>
-  <data name="ZodiacRecreationManual" xml:space="preserve">
-    <value>Recréer une autre arme du zodiaque auprès de Jalzahn est à faire vous-même : votre relique devient une matéria avec 1,4 % de chances, et la relique est perdue en cas d'échec.</value>
   </data>
   <data name="TalkRelicNotListed" xml:space="preserve">
     <value>Le PNJ n'a pas proposé {0}. L'arme n'est peut-être pas encore prête, encore équipée, ou ni dans vos sacs ni dans votre arsenal. Rien n'a été remis.</value>
@@ -818,5 +815,38 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   </data>
   <data name="RunnerDismount" xml:space="preserve">
     <value>Descendre de monture</value>
+  </data>
+  <data name="GatherNeedsHome" xml:space="preserve">
+    <value>Certains de ces objets ne peuvent être récoltés que sur {0}, et le voyage a échoué. Allez sur {0}, puis réessayez.</value>
+  </data>
+  <data name="RunnerTeleportIn" xml:space="preserve">
+    <value>Téléportation dans {0} s</value>
+  </data>
+  <data name="FarmFightingOff" xml:space="preserve">
+    <value>Élimination des ennemis avant de continuer</value>
+  </data>
+  <data name="FarmStartingFate" xml:space="preserve">
+    <value>Lancement de {0}</value>
+  </data>
+  <data name="FarmFightingIn" xml:space="preserve">
+    <value>Combat dans {0}</value>
+  </data>
+  <data name="FarmWaiting" xml:space="preserve">
+    <value>En attente d'un ALÉA</value>
+  </data>
+  <data name="FarmWaitingNextZone" xml:space="preserve">
+    <value>En attente d'un ALÉA, zone suivante dans {0}</value>
+  </data>
+  <data name="FarmSkipsBoss" xml:space="preserve">
+    <value>{0} est ignoré : ALÉA de boss ou d'escorte</value>
+  </data>
+  <data name="FarmSkipsLevel" xml:space="preserve">
+    <value>{0} est ignoré : au-dessus de votre niveau</value>
+  </data>
+  <data name="FarmSkipsEnding" xml:space="preserve">
+    <value>{0} est ignoré : presque terminé</value>
+  </data>
+  <data name="FarmSkipsFailed" xml:space="preserve">
+    <value>{0} est ignoré : échec précédent</value>
   </data>
 </root>

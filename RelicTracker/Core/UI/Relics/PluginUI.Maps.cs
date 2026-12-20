@@ -1,3 +1,4 @@
+using ECommons.ExcelServices;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -20,13 +21,13 @@ public sealed partial class PluginUI
     private const uint CofferQuestionAddon = 8105;
     private const uint DecipherQuest = 1211;
 
-    private void PlanAlexandrite(StepItem item, string job, Func<bool> done, List<StepAction> farms, List<string> manual)
+    private void PlanAlexandrite(StepItem item, Job job, Func<bool> done, List<StepAction> farms, List<ManualStep> manual)
     {
         var what = $"{item.Need:N0} × {item.Name}";
         var missing = !BossModIpc.IsReady ? "Boss Mod" : MissingForTalk();
         if (missing is not null)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerDigMaps, what), missing));
+            manual.Add(NeedsPlugin(Loc.Format(RelicsStrings.RunnerDigMaps, what), missing));
             return;
         }
 
@@ -34,7 +35,7 @@ public sealed partial class PluginUI
         {
             if (!QuestionableIpc.IsReady || !QuestionableIpc.HasPath(DecipherQuest))
             {
-                manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerDoQuest, QuestName(DecipherQuest)), "Questionable"));
+                manual.Add(NeedsPlugin(Loc.Format(RelicsStrings.RunnerDoQuest, QuestName(DecipherQuest)), "Questionable"));
                 return;
             }
 
@@ -53,7 +54,7 @@ public sealed partial class PluginUI
             LoopOutcome,
             loop => $"{loop.CurrentLabel} ({GetOnCharacterItemCount(Alexandrite):N0} / {item.Need:N0} × {item.Name})"));
 
-        (List<StepAction> Actions, List<string> Manual) PlanRound()
+        (List<StepAction> Actions, List<ManualStep> Manual) PlanRound()
         {
             rounds++;
             List<StepAction> actions = [];

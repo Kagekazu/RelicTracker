@@ -1,6 +1,7 @@
 using Dalamud.Game.Gui.ContextMenu;
 using Dalamud.Game.Inventory;
 using Dalamud.Game.Text.SeStringHandling;
+using ECommons.ExcelServices;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using RelicTracker.Resources;
@@ -18,7 +19,7 @@ public sealed record RelicItemTarget(
     RelicTrackerDestinationTab Tab,
     string ExpansionId,
     string? CollectType = null,
-    string? Job = null,
+    Job? Job = null,
     string? Search = null,
     string? ArmorSet = null,
     int ArmorTier = -1,
@@ -121,10 +122,10 @@ public sealed class RelicItemNavigationIndex
     {
         foreach (RelicLine line in catalog.Lines)
         {
-            IReadOnlyList<string> jobs = line.JobList;
+            IReadOnlyList<Job> jobs = line.JobList;
             for (int slot = 0; slot < line.Jobs; slot++)
             {
-                string? job = slot < jobs.Count ? jobs[slot] : null;
+                Job? job = slot < jobs.Count ? jobs[slot] : null;
                 for (int tier = 0; tier < line.TierCount; tier++)
                 {
                     uint relicId = line.RelicId(slot, tier);
@@ -142,7 +143,7 @@ public sealed class RelicItemNavigationIndex
         }
     }
 
-    private void AddRelic(uint itemId, RelicLine line, string? job)
+    private void AddRelic(uint itemId, RelicLine line, Job? job)
     {
         Add(
             itemId,

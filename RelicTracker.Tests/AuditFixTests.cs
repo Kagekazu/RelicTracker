@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
+using ECommons.ExcelServices;
 using RelicTracker.Framework;
 using Xunit;
 
@@ -8,7 +9,7 @@ namespace RelicTracker.Tests;
 
 public class AuditFixTests
 {
-    private static readonly string[] ToolJobs = ["CRP", "BSM", "ARM", "GSM", "LTW", "WVR", "ALC", "CUL", "MIN", "BTN", "FSH"];
+    private static readonly Job[] ToolJobs = [Job.CRP, Job.BSM, Job.ARM, Job.GSM, Job.LTW, Job.WVR, Job.ALC, Job.CUL, Job.MIN, Job.BTN, Job.FSH];
 
     [Fact]
     public void AtmaCountsEachDifferentItemOnlyUpToItsShare()
@@ -30,17 +31,17 @@ public class AuditFixTests
     public void CraftedTurnInRemovesItsIngredientsFromTheList()
     {
         var line = ToolLine();
-        var sheet = Sheet(ToolRow("Rivets", 20, role: "craft"),
-            ToolRow("Iron Sand", 20, craftOf: "Rivets", role: "scrip"),
-            ToolRow("Manasilver", 20, craftOf: "Rivets"));
+        var sheet = Sheet(ToolRow(1, "Rivets", 20, role: "craft"),
+            ToolRow(2, "Iron Sand", 20, craftOf: 1, role: "scrip"),
+            ToolRow(3, "Manasilver", 20, craftOf: 1));
 
         var none = Build(sheet, line, _ => 0u);
         Assert.Equal(new uint[] { 20, 20, 20 }, none.Select(row => row.Need));
 
-        var half = Build(sheet, line, _ => 10u);
+        var half = Build(sheet, line, id => id == 0 ? 0u : 10u);
         Assert.Equal(10u, half.Single(row => row.Material == "Iron Sand").Need);
 
-        var all = Build(sheet, line, _ => 20u);
+        var all = Build(sheet, line, id => id == 0 ? 0u : 20u);
         Assert.Equal(["Rivets"], all.Select(row => row.Material));
     }
 
@@ -48,25 +49,25 @@ public class AuditFixTests
     public void QuestRewardCreditIsCappedAtTheJobsStillNeedingIt()
     {
         var sheet = Sheet(new ExpansionMaterialRow { Step = "Supra", Material = "Seal", Role = "quest", MaterialIds = [900], PerUnit = 1, Jobs = [] },
-            new ExpansionMaterialRow { Step = "Supra", Material = "Rock", Role = "covers", CraftOf = "Seal", PerUnit = 5, Jobs = [] });
+            new ExpansionMaterialRow { Step = "Supra", Material = "Rock", MaterialIds = [901], Role = "covers", CraftOfId = 900, PerUnit = 5, Jobs = [] });
         var index = ShoppingListBuilder.BuildQuestRewardIndex(sheet);
 
-        Assert.Equal(10u, ShoppingListBuilder.QuestCreditFor("Supra", "Rock", 2, index, id => id == 900 ? 3u : 0u));
-        Assert.Equal(0u, ShoppingListBuilder.QuestCreditFor("Supra", "Rock", 0, index, id => id == 900 ? 3u : 0u));
+        Assert.Equal(10u, ShoppingListBuilder.QuestCreditFor("Supra", 901, 2, index, id => id == 900 ? 3u : 0u));
+        Assert.Equal(0u, ShoppingListBuilder.QuestCreditFor("Supra", 901, 0, index, id => id == 900 ? 3u : 0u));
     }
 
     [Fact]
     public void AnotherJobsSealGivesNoCredit()
     {
-        ExpansionMaterialRow Row(string material, string role, int job, string? craftOf = null, uint id = 0) => new()
+        ExpansionMaterialRow Row(uint id, string role, int job, uint craftOf = 0) => new()
         {
-            Step = "Supra", Material = material, Role = role, CraftOf = craftOf, PerUnit = 2, MaterialIds = id == 0 ? [] : [id],
+            Step = "Supra", Role = role, CraftOfId = craftOf, PerUnit = 2, MaterialIds = [id],
             Jobs = [.. Enumerable.Range(0, 11).Select(slot => (bool?)(slot == job))],
         };
-        var index = ShoppingListBuilder.BuildQuestRewardIndex(Sheet(Row("Mining Seal", "quest", 8, id: 900), Row("Demimateria", "covers", 8, "Mining Seal")));
+        var index = ShoppingListBuilder.BuildQuestRewardIndex(Sheet(Row(900, "quest", 8), Row(901, "covers", 8, 900)));
 
-        Assert.Equal(2u, ShoppingListBuilder.QuestCreditFor("Supra", "Demimateria", 1, index, id => id == 900 ? 1u : 0u, toolSlot: 8));
-        Assert.Equal(0u, ShoppingListBuilder.QuestCreditFor("Supra", "Demimateria", 1, index, id => id == 900 ? 1u : 0u, toolSlot: 9));
+        Assert.Equal(2u, ShoppingListBuilder.QuestCreditFor("Supra", 901, 1, index, id => id == 900 ? 1u : 0u, toolSlot: 8));
+        Assert.Equal(0u, ShoppingListBuilder.QuestCreditFor("Supra", 901, 1, index, id => id == 900 ? 1u : 0u, toolSlot: 9));
     }
 
     [Fact]
@@ -130,7 +131,7 @@ public class AuditFixTests
         var catalog = new RelicCatalog();
         Set(catalog, nameof(RelicCatalog.Lines), new List<RelicLine>
         {
-            new() { CollectType = "Test Weapons", Jobs = 2, TierCount = 3, JobList = ["PLD", "WAR"], AchievementIds = [0, 0, 50, 51, 0, 0] },
+            new() { CollectType = "Test Weapons", Jobs = 2, TierCount = 3, JobList = [Job.PLD, Job.WAR], AchievementIds = [0, 0, 50, 51, 0, 0] },
         });
 
         Assert.Equal(
@@ -176,7 +177,7 @@ public class AuditFixTests
     [Fact]
     public void ALaterTierOnFfxivCollectCompletesEarlierTiers()
     {
-        var line = new RelicLine { CollectType = "Test Weapons", Jobs = 2, TierCount = 3, JobList = ["PLD", "WAR"] };
+        var line = new RelicLine { CollectType = "Test Weapons", Jobs = 2, TierCount = 3, JobList = [Job.PLD, Job.WAR] };
         var ownership = new RelicOwnership(new FfxivCollectSnapshot { Owned = [new() { Order = 6, Type = new() { Name = "Test Weapons" } }] });
 
         Assert.True(ownership.IsCollectStepDone(line, 1, 0));
@@ -199,17 +200,13 @@ public class AuditFixTests
         var catalog = new RelicCatalog();
         Set(catalog, nameof(RelicCatalog.Lines), new List<RelicLine> { line });
         var ownership = new RelicOwnership(FfxivCollectSnapshot.Empty);
-        var ids = sheet.Materials
-            .Where(row => row.MaterialIds.Count > 0)
-            .GroupBy(row => row.Material!)
-            .ToDictionary(group => group.Key, group => (IReadOnlyList<uint>)group.First().MaterialIds, StringComparer.OrdinalIgnoreCase);
         return ShoppingListBuilder.Build(sheet, Assert.Single(RelicStatusService.Build(ownership, catalog)), ownership, owned,
-            new Dictionary<string, string>(), ids, isQuestDone: isQuestDone);
+            new Dictionary<uint, string>(), isQuestDone: isQuestDone);
     }
 
     private static RelicLine WeaponLine() => new()
     {
-        CollectType = "Test Weapons", Expansion = "ARR", Jobs = 2, TierCount = 1, Steps = ["Relic"], JobList = ["PLD", "WAR"], RelicIds = [1, 2],
+        CollectType = "Test Weapons", Expansion = "ARR", Jobs = 2, TierCount = 1, Steps = ["Relic"], JobList = [Job.PLD, Job.WAR], RelicIds = [1, 2],
     };
 
     private static RelicLine ToolLine() => new()
@@ -218,11 +215,11 @@ public class AuditFixTests
         RelicIds = [.. Enumerable.Range(1, 11).Select(id => (uint)id)],
     };
 
-    private static ExpansionMaterialRow ToolRow(string material, uint per, string? craftOf = null, string? role = null)
+    private static ExpansionMaterialRow ToolRow(uint id, string material, uint per, uint craftOf = 0, string? role = null)
     {
         var jobs = new List<bool?>(new bool?[11]) { [1] = true };
-        // Item ID 0 keeps the display-name lookup off the game's item sheet.
-        return new() { Step = "Skysteel +1", Material = material, PerUnit = per, Jobs = jobs, CraftOf = craftOf, Role = role, MaterialIds = [0], Obtain = "gather" };
+        // A second item ID keeps the display-name lookup off the game's item sheet.
+        return new() { Step = "Skysteel +1", Material = material, PerUnit = per, Jobs = jobs, CraftOfId = craftOf, Role = role, MaterialIds = [id, 0], Obtain = "gather" };
     }
 
     private static ExpansionSheet Sheet(params ExpansionMaterialRow[] rows) => new() { Materials = [.. rows] };

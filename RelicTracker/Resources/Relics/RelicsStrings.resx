@@ -302,7 +302,7 @@
     <value>Once you have these, press "Do this step" again to turn them in.</value>
   </data>
   <data name="RunnerTradeForWeapon" xml:space="preserve">
-    <value>Trade the materials for the weapon at the upgrade NPC. Reliquary can't do item trades yet.</value>
+    <value>Trade the materials for the weapon at the upgrade NPC.</value>
   </data>
   <data name="RunnerSwapOutWeapon" xml:space="preserve">
     <value>Take off {0} so it can be handed in</value>
@@ -378,9 +378,6 @@
   </data>
   <data name="RunnerTalkTo" xml:space="preserve">
     <value>{0} at the NPC</value>
-  </data>
-  <data name="ZodiacRecreationManual" xml:space="preserve">
-    <value>Recreating another Zodiac weapon is yours to do at Jalzahn: it turns your relic into materia with a 1.4% chance, and the relic is lost if it fails.</value>
   </data>
   <data name="TalkRelicNotListed" xml:space="preserve">
     <value>The NPC didn't list your {0}. It may not be ready yet, still be equipped, or not be in your bags or Armoury Chest. Nothing was handed over.</value>
@@ -814,5 +811,38 @@ If a stage needs something only you can do, it prepares the later stages (their 
   </data>
   <data name="RunnerDismount" xml:space="preserve">
     <value>Dismount</value>
+  </data>
+  <data name="GatherNeedsHome" xml:space="preserve">
+    <value>Some of these can only be gathered on {0}, and the trip there didn't work. Go to {0}, then try again.</value>
+  </data>
+  <data name="RunnerTeleportIn" xml:space="preserve">
+    <value>Teleporting in {0} s</value>
+  </data>
+  <data name="FarmFightingOff" xml:space="preserve">
+    <value>Clearing enemies before moving on</value>
+  </data>
+  <data name="FarmStartingFate" xml:space="preserve">
+    <value>Starting {0}</value>
+  </data>
+  <data name="FarmFightingIn" xml:space="preserve">
+    <value>Fighting in {0}</value>
+  </data>
+  <data name="FarmWaiting" xml:space="preserve">
+    <value>Waiting for a FATE to spawn</value>
+  </data>
+  <data name="FarmWaitingNextZone" xml:space="preserve">
+    <value>Waiting for a FATE to spawn, next zone in {0}</value>
+  </data>
+  <data name="FarmSkipsBoss" xml:space="preserve">
+    <value>{0} is left alone: boss or escort FATE</value>
+  </data>
+  <data name="FarmSkipsLevel" xml:space="preserve">
+    <value>{0} is left alone: above your level</value>
+  </data>
+  <data name="FarmSkipsEnding" xml:space="preserve">
+    <value>{0} is left alone: almost over</value>
+  </data>
+  <data name="FarmSkipsFailed" xml:space="preserve">
+    <value>{0} is left alone: it didn't work earlier</value>
   </data>
 </root>

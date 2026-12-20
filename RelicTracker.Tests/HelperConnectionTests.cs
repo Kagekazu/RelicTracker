@@ -211,6 +211,38 @@ public class HelperConnectionTests
         Assert.Equal((false, null), (MappingTheRealmIpc.RouteStopped, MappingTheRealmIpc.RouteError()));
     }
 
+    [Fact]
+    public void ATeleportWaitsForItsPauseAndCanBeStoppedInIt()
+    {
+        List<uint> visits = [];
+        Offer("MappingTheRealm.ApiVersion", () => 1);
+        Offer("MappingTheRealm.IsPathingForCaller", () => false);
+        Offer("MappingTheRealm.VisitWorld", (uint world) =>
+        {
+            visits.Add(world);
+            return Task.CompletedTask;
+        });
+        MappingTheRealmIpc.TeleportPause = () => 60_000;
+        try
+        {
+            Assert.True(MappingTheRealmIpc.TryVisitWorld(1, out _));
+            Assert.Equal((true, true, true), (MappingTheRealmIpc.IsTravelling(), MappingTheRealmIpc.Pausing, MappingTheRealmIpc.PauseLeftMs > 50_000));
+            Assert.Empty(visits);
+
+            MappingTheRealmIpc.StopOurs();
+            Assert.Equal((false, false), (MappingTheRealmIpc.IsTravelling(), MappingTheRealmIpc.Pausing));
+
+            MappingTheRealmIpc.TeleportPause = () => 0;
+            Assert.True(MappingTheRealmIpc.TryVisitWorld(2, out _));
+            Assert.Equal([2u], visits);
+        }
+        finally
+        {
+            MappingTheRealmIpc.TeleportPause = null;
+            MappingTheRealmIpc.StopOurs();
+        }
+    }
+
     [Theory]
     [InlineData(true, "BossMod")]
     [InlineData(false, "BossModReborn")]

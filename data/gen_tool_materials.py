@@ -33,7 +33,7 @@ for row in recipe_rows:
     if parts and int(recipe["ItemResult"] or 0) > 0:
         recipes.setdefault(int(recipe["ItemResult"]), []).append((int(recipe["CraftType"]), int(recipe["AmountResult"]), parts))
 
-# Must match KnightshopperIpc.TryParseCurrency.
+# The plugin's MaterialVia has to list every currency written here, or the file doesn't load.
 KNIGHTSHOPPER_CURRENCIES = {"Gil", "Tomestones", "Scrips", "Bicolor Gemstones", "Skybuilders' Scrips",
                             "Hunt seals", "Cosmocredits", "MGP", "PvP"}
 
@@ -354,7 +354,8 @@ hw_add("Lux", "Archaic Enchanted Ink", 1)
 
 # ===== SB Eureka weapons =====
 # Catalog tracks all 15 sub-tiers; each gets its exact crystal cost. Farming zones come from
-# material_sources.json. 15 jobs (flags ignored).
+# material_sources.json (item ID -> where it is farmed; a material without an entry is grouped by its step).
+# 15 jobs (flags ignored).
 sb_rows=[]
 def sb_add(step, material, per):
     sb_rows.append({"step":step,"material":material,"perUnit":per,"jobs":[True]*15})
@@ -454,6 +455,11 @@ data={
 }
 aliases = json.loads((data_dir / "material_aliases.json").read_text(encoding="utf-8"))
 attach_tool_extra_materials(data, item_index, aliases)
+item_ids = {row["material"]: row["materialIds"][0] for expansion_rows in data.values() for row in expansion_rows}
+for expansion_rows in data.values():
+    for row in expansion_rows:
+        if row.get("craftOf"):
+            row["craftOfId"] = item_ids[row["craftOf"]]
 
 # Tag every material row with how it's obtained: craft / gather / fish / buy (+ currency) /
 # trade (+ the token) / content. Game sheets decide unless a role or override says

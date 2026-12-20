@@ -1168,6 +1168,75 @@
       ],
       "jobBound": false
     },
+    "Zodiac": {
+      "npc": 1008948,
+      "territory": 154,
+      "talks": [
+        {
+          "customTalk": 721117,
+          "script": "custom/002/CmnDefRelicWeapon050Trade_00221",
+          "question": "YESNO_MESSAGE",
+          "choice": "MENU_CHOICES",
+          "scene": [
+            "Q1_000_000",
+            "Q2_000_000"
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "shop": 0,
+          "item": 9491,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 9492,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 9493,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 9494,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 9495,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 9496,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 9497,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 9498,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 9499,
+          "before": []
+        },
+        {
+          "shop": 0,
+          "item": 9501,
+          "before": []
+        }
+      ],
+      "jobBound": false
+    },
     "Zeta": {
       "npc": 1008948,
       "territory": 154,

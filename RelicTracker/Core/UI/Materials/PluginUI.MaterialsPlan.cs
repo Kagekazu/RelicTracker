@@ -281,8 +281,8 @@ public sealed partial class PluginUI
                     break;
                 }
 
-                (uint Item, bool Hq, int Short)[] wanted = [.. rows.Where(row => row.Resolved && row.Short > 0 && PrimaryItemId(row) != 0)
-                    .Select(row => (PrimaryItemId(row), row.DisplayMaterial.EndsWith(ShoppingListBuilder.HqMark, StringComparison.Ordinal), (int)row.Short))];
+                (uint Item, bool Hq, int Short)[] wanted = [.. rows.Where(row => row.Resolved && row.Short > 0 && row.ItemId != 0)
+                    .Select(row => (row.ItemId, row.Hq, (int)row.Short))];
                 if (wanted.Length > 0)
                 {
                     DrawRunButton(MaterialsStrings.CraftAll, $"{scope}: {title}", () => [CraftAllAction(MaterialsStrings.CraftAll, wanted)]);
@@ -291,7 +291,7 @@ public sealed partial class PluginUI
 
                 break;
             case MaterialGroup.Gather:
-                var missing = rows.Where(row => row.Resolved && row.Short > 0 && PrimaryItemId(row) != 0 && !(row.Obtain == "fish" && IsExchangeCollectable(line, row))).ToArray();
+                var missing = rows.Where(row => row.Resolved && row.Short > 0 && row.ItemId != 0 && !(row.Obtain == "fish" && IsExchangeCollectable(line, row))).ToArray();
                 if (missing.Any(row => row.Obtain == "gather") && !GatherChillIpc.IsReady && GatherChillIpc.IsInstalled)
                 {
                     DrawSetUpButton("Gather & Chill");
@@ -302,7 +302,7 @@ public sealed partial class PluginUI
                     DrawSetUpButton("WahTools");
                 }
 
-                var runnable = missing.Where(row => row.Obtain == "fish" ? WahToolsIpc.IsReady : GatherChillIpc.IsReady && GatherChillIpc.CanGather(PrimaryItemId(row))).ToArray();
+                var runnable = missing.Where(row => row.Obtain == "fish" ? WahToolsIpc.IsReady : GatherChillIpc.IsReady && GatherChillIpc.CanGather(row.ItemId)).ToArray();
                 if (runnable.Length > 0)
                 {
                     DrawRunButton(MaterialsStrings.GatherAll, $"{scope}: {title}", () => [.. runnable.Select(GatherAction)]);
@@ -316,7 +316,7 @@ public sealed partial class PluginUI
     {
         if (!KnightshopperIpc.IsReady)
         {
-            if (rows.Any(row => row.Short > 0 && KnightshopperIpc.TryParseCurrency(row.Obtain == "buy" ? row.ObtainVia : row.BuyAlternative, out _)))
+            if (rows.Any(row => row.Short > 0 && KnightshopperIpc.CurrencyOf(row.Obtain == "buy" ? row.ObtainVia : row.BuyAlternative) is not null))
             {
                 DrawSetUpButton("Knightshopper");
             }
@@ -416,7 +416,7 @@ public sealed partial class PluginUI
     }
 
     private bool IsExchangeCollectable(RelicLine line, ShoppingMaterialRow row) =>
-        row.ForSteps.Any(step => Enumerable.Range(0, line.JobList.Count).Any(slot => ExchangeSourceFor(line, step, slot, [PrimaryItemId(row)]) is not null));
+        row.ForSteps.Any(step => Enumerable.Range(0, line.JobList.Count).Any(slot => ExchangeSourceFor(line, step, slot, [row.ItemId]) is not null));
 
     private int LineShortCount(RelicLine line, Func<uint, uint> ownedLookup)
     {
@@ -431,7 +431,7 @@ public sealed partial class PluginUI
 
     private StepAction GatherAction(ShoppingMaterialRow row)
     {
-        var itemId = PrimaryItemId(row);
+        var itemId = row.ItemId;
         var amount = row.Short;
         var done = HaveAll([row]);
         var what = $"{amount:N0} × {row.DisplayMaterial}";
@@ -442,21 +442,21 @@ public sealed partial class PluginUI
 
     private Func<bool> HaveAll(IEnumerable<ShoppingMaterialRow> rows)
     {
-        (uint ItemId, uint Target)[] targets = [.. rows.Select(row => (PrimaryItemId(row), row.OwnedInventory + row.Short)).Where(target => target.Item1 != 0)];
+        (uint ItemId, uint Target)[] targets = [.. rows.Select(row => (row.ItemId, row.OwnedInventory + row.Short)).Where(target => target.ItemId != 0)];
         return () => targets.All(target => CreateOwnedLookup()(target.ItemId) >= target.Target);
     }
 
     private void DrawMaterialRow(ShoppingMaterialRow row, bool showBuySource)
     {
-        var source = data.MaterialSources.TryGetValue(row.Material, out var location)
-            ? string.IsNullOrWhiteSpace(row.ObtainVia) || location.Contains(row.ObtainVia, StringComparison.OrdinalIgnoreCase)
-                ? DataText.Get("material_sources", location, row.Material)
-                : Loc.Format(MaterialsStrings.LocationVia, DataText.Get("material_sources", location, row.Material),
-                    row.Obtain == "trade" ? row.ObtainLabel : GameText.Name(row.ObtainVia))
+        var source = data.MaterialSources.TryGetValue(row.ItemId, out var location)
+            ? row.ObtainVia is not { } via || via == MaterialVia.MarketBoard
+                ? DataText.Get("material_sources", location, row.ItemId.ToString())
+                : Loc.Format(MaterialsStrings.LocationVia, DataText.Get("material_sources", location, row.ItemId.ToString()),
+                    row.Obtain == "trade" ? row.ObtainLabel : MaterialObtain.Name(via))
             : row.ObtainLabel;
         if (showBuySource && row.BuyAlternative is { } currency)
         {
-            source = VendorAlternativeUnlocked(row) ? Loc.Format(MaterialsStrings.NpcShopCurrency, GameText.Name(currency)) : Loc.Format(MaterialsStrings.NpcShopCurrencyQuestUnlockRequired, GameText.Name(currency));
+            source = VendorAlternativeUnlocked(row) ? Loc.Format(MaterialsStrings.NpcShopCurrency, MaterialObtain.Name(currency)) : Loc.Format(MaterialsStrings.NpcShopCurrencyQuestUnlockRequired, MaterialObtain.Name(currency));
         }
 
         var ready = row.Resolved && row.Short == 0;
@@ -469,7 +469,7 @@ public sealed partial class PluginUI
             showBuySource && row.Purchase is { Unit: > 0 } ? PurchaseSummary(row) : null,
             row.ForSteps.Count > 0 ? Loc.Format(MaterialsStrings.NeededForSteps, string.Join(", ", row.ForSteps.Select(GameText.Name))) : null,
         ];
-        DrawItemRow(PrimaryItemId(row), row.DisplayMaterial, state, ready, string.Join(" · ", parts.Where(part => !string.IsNullOrWhiteSpace(part))));
+        DrawItemRow(row.ItemId, row.DisplayMaterial, state, ready, string.Join(" · ", parts.Where(part => !string.IsNullOrWhiteSpace(part))));
     }
 
     private void DrawUnlockTasks(RelicLine line, IReadOnlyList<string> pendingUnlocks, IReadOnlyList<ShoppingMaterialRow> rows)
@@ -527,7 +527,7 @@ public sealed partial class PluginUI
             if (ImGui.Button(MaterialsStrings.OpenStage + "##open_" + tier))
             {
                 OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, line.Expansion, line.CollectType));
-                inspectedRelic = (line.CollectType, config.DetailJob, CharacterScope.CurrentContentId);
+                inspectedRelic = (line.CollectType, JobOf(config.DetailJob), CharacterScope.CurrentContentId);
                 inspectedTier = tier;
             }
         }
@@ -538,9 +538,7 @@ public sealed partial class PluginUI
     private static bool HasBuyOrTradeOption(ShoppingMaterialRow row) => IsBuyOrTrade(row) || row.BuyAlternative is not null;
 
     private IEnumerable<string> UnlockInstructions(string series, string step) =>
-        ChecklistLines(catalog.StepChecklist(series, step))
-            .Where(line => line.StartsWith("Once: ", StringComparison.Ordinal))
-            .Select(line => Sentence(line[6..]));
+        ChecklistLine.Parse(catalog.StepChecklist(series, step)).Where(line => line.Kind == ChecklistKind.Once).Select(line => line.Text);
 
     private (ArmorCostRow Cost, string Currency, uint Inventory, uint Credit, uint Remaining)[] ArmorTierCosts(
         ArmorLine armor, ArmorSet set, ArmorTier tier, IEnumerable<ArmorCostRow> costs, Func<uint, uint> ownedLookup, RelicOwnership ownership, Dictionary<uint, uint> bags) =>

@@ -13,10 +13,10 @@ public sealed partial class PluginUI
     private ResplendentSlot? ResplendentFor(RelicLine line, int slot) =>
         line.CollectType == ResplendentLine && catalog.Resplendent is { } chain && slot >= 0 && slot < chain.Slots.Count ? chain.Slots[slot] : null;
 
-    private (List<StepAction> Actions, List<string> Manual) PlanResplendent(RelicLine line, string stepName, int slot, ResplendentSlot entry)
+    private (List<StepAction> Actions, List<ManualStep> Manual) PlanResplendent(RelicLine line, string stepName, int slot, ResplendentSlot entry)
     {
         List<StepAction> actions = [];
-        List<string> manual = [];
+        List<ManualStep> manual = [];
         var chain = catalog.Resplendent!;
         var final = ItemDisplayNames.Resolve(entry.Final);
         var make = Loc.Format(RelicsStrings.RunnerMakeComponents, $"{entry.Need:N0} × {final}");
@@ -25,7 +25,7 @@ public sealed partial class PluginUI
             : MissingForTalk();
         if (missing is not null)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, make, missing));
+            manual.Add(NeedsPlugin(make, missing));
             return (actions, manual);
         }
 
@@ -54,7 +54,7 @@ public sealed partial class PluginUI
         var crafts = ComponentChain.CraftsLeft(Tiers(), Finals(), entry.Need, entry.BestReward);
         manual.AddRange(MissingForCraft(CraftMaterials(entry.Tiers.Select((tier, index) => (tier.Component, (int)crafts[index])), job,
                 itemId => entry.Tiers.Any(tier => tier.Material == itemId) ? int.MaxValue / 2 : 0))
-            .Select(what => Loc.Format(RelicsStrings.RunnerManualGet, what)));
+            .Select(what => new ManualStep(Loc.Format(RelicsStrings.RunnerManualGet, what))));
         if (manual.Count > 0)
         {
             return (actions, manual);
@@ -82,7 +82,7 @@ public sealed partial class PluginUI
         actions.Add(TradeAction(new(chain.Npc, chain.Territory, []), new(chain.ToolShop, line.RelicId(slot, 0)), () => StepDoneNow(line, slot, 0)));
         return (actions, manual);
 
-        (List<StepAction> Actions, List<string> Manual) PlanRound()
+        (List<StepAction> Actions, List<ManualStep> Manual) PlanRound()
         {
             rounds++;
             var (step, tier, amount) = ComponentChain.Next(Tiers(), Finals(), entry.Need, entry.BestReward);

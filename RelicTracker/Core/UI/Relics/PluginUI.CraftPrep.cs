@@ -97,47 +97,30 @@ public sealed partial class PluginUI
             () => ArtisanIpc.IsListHalted() ? Resources.Integrations.IntegrationsStrings.ArtisanPausedTheList : null);
     }
 
-    private StepAction WithCraftPrep(StepAction list, Func<IEnumerable<(uint ItemId, int Missing)>> targets, Job preferred)
-    {
-        var runner = new StepRunner(() => Environment.TickCount64);
-        return list with
+    private StepAction WithCraftPrep(StepAction list, Func<IEnumerable<(uint ItemId, int Missing)>> targets, Job preferred) =>
+        StepRunner.Wrap(() => Environment.TickCount64, list, runner =>
         {
-            Start = () =>
+            var materials = CraftMaterials(targets(), preferred);
+            var missing = MissingForCraft(materials);
+            var actions = FetchActions(materials);
+            if (missing.Count > 0)
             {
-                var materials = CraftMaterials(targets(), preferred);
-                var missing = MissingForCraft(materials);
-                var actions = FetchActions(materials);
-                if (missing.Count > 0)
+                var needed = Loc.Format(RelicsStrings.CraftNeedsFirst, string.Join(", ", missing));
+                if (actions.Count == 0)
                 {
-                    var needed = Loc.Format(RelicsStrings.CraftNeedsFirst, string.Join(", ", missing));
-                    if (actions.Count == 0)
-                    {
-                        return needed;
-                    }
-
-                    actions.Add(list with { Start = () => needed });
-                }
-                else
-                {
-                    actions.Add(list);
+                    return needed;
                 }
 
-                runner.Start("craft", actions, []);
-                return null;
-            },
-            IsBusy = () =>
+                actions.Add(list with { Start = () => needed });
+            }
+            else
             {
-                runner.Update();
-                return runner.IsRunning;
-            },
-            Cancel = runner.Stop,
-            WhyUnfinished = () => runner.FailedAction is { } failed && failed != list.Label
-                ? runner.Error is { } error ? $"{failed}: {error}" : failed
-                : runner.Error ?? list.WhyUnfinished?.Invoke(),
-            Status = () => runner.CurrentStatus is { } status ? $"{runner.CurrentLabel}: {status}" : null,
-            DrivesItself = true,
-        };
-    }
+                actions.Add(list);
+            }
+
+            runner.Start("craft", actions, []);
+            return null;
+        });
 
     private List<StepAction> FetchActions(IReadOnlyList<CraftPlan.Material> materials)
     {

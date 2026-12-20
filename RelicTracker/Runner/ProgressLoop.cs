@@ -1,6 +1,6 @@
 namespace RelicTracker.Runner;
 
-public sealed class ProgressLoop(Func<long> clockMs, Func<bool> complete, Func<int> progress, Func<(List<StepAction> Actions, List<string> Manual)> plan) : IRun
+public sealed class ProgressLoop(Func<long> clockMs, Func<bool> complete, Func<int> progress, Func<(List<StepAction> Actions, List<ManualStep> Manual)> plan) : IRun
 {
     private readonly StepRunner runner = new(clockMs);
     private int? roundStart;
@@ -13,7 +13,7 @@ public sealed class ProgressLoop(Func<long> clockMs, Func<bool> complete, Func<i
 
     public string? Error { get; private set; }
 
-    public IReadOnlyList<string> Manual => runner.Manual;
+    public IReadOnlyList<ManualStep> Manual => runner.Manual;
 
     public void Start()
     {

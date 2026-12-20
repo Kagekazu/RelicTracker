@@ -1,8 +1,10 @@
+using ECommons.ExcelServices;
+
 namespace RelicTracker.Framework;
 
 public static class ProgressKeys
 {
-    public static string Step(string collectType, string job, int tier) => $"{collectType}|{job}|{tier}";
+    public static string Step(string collectType, Job job, int tier) => $"{collectType}|{job}|{tier}";
 
     public static string ArmorPiece(string collectType, int pieceIndex) => $"{collectType}|{pieceIndex}";
 }
@@ -147,7 +149,7 @@ public static class RelicStatusService
         HashSet<string> done = new(StringComparer.Ordinal);
         foreach (RelicLine line in catalog.Lines.Concat(catalog.UltimateLines))
         {
-            IReadOnlyList<string> jobs = line.JobList;
+            IReadOnlyList<Job> jobs = line.JobList;
             for (int slot = 0; slot < line.Jobs && slot < jobs.Count; slot++)
             {
                 for (int tier = 0; tier < line.TierCount; tier++)

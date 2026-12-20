@@ -1,3 +1,4 @@
+using ECommons.ExcelServices;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using RelicTracker.Framework;
 using RelicTracker.IPC;
@@ -30,9 +31,9 @@ public sealed partial class PluginUI
     private static IEnumerable<StepItem> SandPurchases(uint sandMissing) => SandCost
         .Select(cost => (cost.Item, Missing: SandCostMissing(cost.Item, sandMissing)))
         .Where(cost => cost.Missing > 0)
-        .Select(cost => new StepItem(ItemDisplayNames.Resolve(cost.Item), null, cost.Missing, 0, 0, true, Obtain: "buy", ObtainVia: "Tomestones", ItemId: cost.Item, ItemIds: [cost.Item]));
+        .Select(cost => new StepItem(ItemDisplayNames.Resolve(cost.Item), null, cost.Missing, 0, 0, true, Obtain: "buy", ObtainVia: MaterialVia.Tomestones, ItemId: cost.Item, ItemIds: [cost.Item]));
 
-    private void PlanAnimaGrowth(RelicLine line, string stepName, int slot, List<StepAction> turnIn, List<string> manual)
+    private void PlanAnimaGrowth(RelicLine line, string stepName, int slot, List<StepAction> turnIn, List<ManualStep> manual)
     {
         AddWear(line.RelicId(slot, line.Steps.IndexOf(stepName) - 1), line.JobList[slot], turnIn);
         turnIn.Add(QuestAction(DreamFulfilled, RelicsStrings.RunnerDoQuest, () => QuestSequence(DreamFulfilled) >= AtUlan, true));
@@ -82,15 +83,15 @@ public sealed partial class PluginUI
             run => run.Failure == TradeFailure.NoShopRow && run.Detail is { Length: > 0 } detail ? detail : TalkFailureText(run, string.Empty));
     }
 
-    private static unsafe bool IsDreamQuestOf(string job)
+    private static unsafe bool IsDreamQuestOf(Job job)
     {
         var manager = QuestManager.Instance();
         var quest = manager == null ? null : manager->GetQuestById((ushort)DreamFulfilled);
-        return quest != null && quest->AcceptClassJob == (byte)JobOf(job);
+        return quest != null && quest->AcceptClassJob == (byte)job;
     }
 
     // Without this, sand and umbrite already turned into growth would be bought again.
-    private static uint UsedOnGrowth(string job, uint need) =>
+    private static uint UsedOnGrowth(Job job, uint need) =>
         !IsDreamQuestOf(job) ? 0
         : QuestSequence(DreamFulfilled) == byte.MaxValue ? need
         : AnimaProgress.Growth() is var (allocated, treated) ? (uint)(need * Math.Min(allocated + treated, AnimaProgress.GrowthCap) / AnimaProgress.GrowthCap) : 0;

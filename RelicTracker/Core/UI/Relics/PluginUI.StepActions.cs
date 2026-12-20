@@ -45,6 +45,8 @@ public sealed partial class PluginUI
             DrivesItself: true);
     }
 
+    private static ManualStep NeedsPlugin(string task, string plugin) => new(Loc.Format(RelicsStrings.RunnerNeedsPlugin, task, plugin), plugin);
+
     private static string LoopOutcome(ProgressLoop loop) =>
         loop.Error ?? (loop.Manual.Count > 0 ? string.Join("\n", loop.Manual) : RelicsStrings.RunnerNoProgress);
 
@@ -91,7 +93,7 @@ public sealed partial class PluginUI
     private static StepAction GatherAction(uint item, uint amount, string what, Func<bool> isDone)
     {
         (int Start, int Length)[]? windows = null;
-        return new(
+        var gather = new StepAction(
             Loc.Format(RelicsStrings.RunnerGather, what),
             () => GatherChillIpc.TryStartJob(item, amount, out var error) ? null : error,
             GatherChillIpc.IsOwnJobActive,
@@ -100,6 +102,34 @@ public sealed partial class PluginUI
             null,
             GatherChillIpc.JobFailure,
             () => GatherStatus(windows ??= NodeTimes.Of(Svc.Data.Excel, item)));
+        return StepRunner.Wrap(() => Environment.TickCount64, gather, runner =>
+        {
+            runner.Start("gather", NeedsHomeWorld(item) ? [TravelHomeAction(), gather] : [gather], []);
+            return null;
+        });
+    }
+
+    private static uint HomeWorld => Svc.Objects.LocalPlayer?.HomeWorld.RowId ?? 0;
+
+    private static string WorldName(uint world) => SheetText<Lumina.Excel.Sheets.World>(world, row => row.Name);
+
+    private static bool IsHome => Svc.Objects.LocalPlayer is { } player && player.CurrentWorld.RowId == player.HomeWorld.RowId;
+
+    // Gather & Chill skips timed nodes on other worlds and then reports that nothing is left to gather.
+    private static bool NeedsHomeWorld(uint item) => HomeWorld != 0 && !IsHome && NodeTimes.IsTimed(Svc.Data.Excel, item);
+
+    private static StepAction TravelHomeAction()
+    {
+        var home = HomeWorld;
+        return new(
+            Loc.Format(RelicsStrings.RunnerTravelTo, WorldName(home)),
+            () => MappingTheRealmIpc.TryVisitWorld(home, out var error) ? null : error,
+            () => MappingTheRealmIpc.IsTravelling() || Svc.Objects.LocalPlayer is null || Svc.Condition[ConditionFlag.BetweenAreas] || Svc.Condition[ConditionFlag.BetweenAreas51],
+            () => IsHome,
+            MappingTheRealmIpc.StopOurs,
+            null,
+            MappingTheRealmIpc.RouteError,
+            DrivesItself: true);
     }
 
     private static unsafe string? GatherStatus((int Start, int Length)[] windows)
@@ -168,7 +198,7 @@ public sealed partial class PluginUI
             DrivesItself: true);
     }
 
-    private bool PlanDuty(uint content, uint territory, int level, int contentType, Func<bool> done, List<StepAction> actions, List<string> manual,
+    private bool PlanDuty(uint content, uint territory, int level, int contentType, Func<bool> done, List<StepAction> actions, List<ManualStep> manual,
         int? jobLevel = null)
     {
         var name = DutyName(content);
@@ -178,7 +208,7 @@ public sealed partial class PluginUI
         var mode = !unsynced ? "Support" : contentType switch { TrialContentType => "Trial", RaidContentType => "Raid", _ => "Regular" };
         if (!AutoDutyIpc.IsReady || !AutoDutyIpc.HasPath(territory) || (!unsynced && !support))
         {
-            manual.Add(!AutoDutyIpc.IsReady ? Loc.Format(RelicsStrings.RunnerNeedsPlugin, name, "AutoDuty") : Loc.Format(RelicsStrings.ZodiacBookDungeonManual, name));
+            manual.Add(!AutoDutyIpc.IsReady ? NeedsPlugin(name, "AutoDuty") : Loc.Format(RelicsStrings.ZodiacBookDungeonManual, name));
             return false;
         }
 
@@ -228,18 +258,23 @@ public sealed partial class PluginUI
         };
     }
 
-    private StepAction TalkAction(StepTrade trade, StepTalk talk, uint fromWeapon, Func<bool> isDone)
+    private StepAction TalkAction(StepTrade trade, StepTalk talk, uint fromWeapon, Func<bool> isDone, uint toWeapon = 0)
     {
         var mainOption = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CustomTalk>().GetRowOrDefault(talk.CustomTalk)?.MainOption.ExtractText() ?? string.Empty;
         var weaponName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(fromWeapon)?.Name.ExtractText() ?? string.Empty;
-        var expected = ScriptQuestion(talk.Script, talk.Question ?? "YESNO_MESSAGE", fromWeapon, weaponName);
+        // Jalzahn's recreation asks about the new weapon, the other trades about the old one.
+        var asked = talk.Scene is null ? fromWeapon : toWeapon;
+        var expected = ScriptQuestion(talk.Script, talk.Question ?? "YESNO_MESSAGE", asked, SheetText<Lumina.Excel.Sheets.Item>(asked, row => row.Name));
+        Lumina.Text.ReadOnly.ReadOnlySeString[] scene = [.. (talk.Scene ?? []).Select(key => ScriptLine(talk.Script, key)).OfType<Lumina.Text.ReadOnly.ReadOnlySeString>()];
+        var weaponLine = talk.Choice is { } choice && ScriptLine(talk.Script, choice) is { } template
+            ? Svc.SeStringEvaluator.Evaluate(template, [toWeapon, fromWeapon]).ExtractText() : string.Empty;
         var isMenuEntry = talk.Option is not null
             ? ScriptOption(new ScriptMenu(talk.Script, talk.Option, talk.NotOptions))
             : entry => string.Equals(entry, mainOption, StringComparison.OrdinalIgnoreCase);
         return RunAction(
             Loc.Format(RelicsStrings.RunnerTalkTo, mainOption),
             () => new TalkTrade(new GameTradeWorld(trade.Npc, trade.Territory, skipTalk: true), () => Environment.TickCount64, isMenuEntry, weaponName, expected, isDone,
-                upgradeWeapon: fromWeapon, menuHandler: talk.CustomTalk),
+                upgradeWeapon: fromWeapon, menuHandler: talk.CustomTalk, weaponLine: weaponLine, isSceneQuestion: question => scene.Any(line => TextMatches(line, question))),
             isDone,
             run => TalkFailureText(run, weaponName));
     }
@@ -288,7 +323,30 @@ public sealed partial class PluginUI
         () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule, Gear), () => Environment.TickCount64, zonesLeft, log: RunnerLog),
         () => zonesLeft().Count == 0,
         FarmFailureText,
-        farm => FateFarm.Overview(drops, farm.ZonesLeft, farm.CurrentZone, ZoneName(farm.CurrentZone)));
+        farm => $"{FarmNow(farm)}\n{FateFarm.Overview(drops, farm.ZonesLeft, farm.CurrentZone, ZoneName(farm.CurrentZone))}");
+
+    private static string FarmNow(FateFarm farm)
+    {
+        static string Fate(ushort id) => SheetText<Lumina.Excel.Sheets.Fate>(id, row => row.Name);
+        var now = farm.Activity switch
+        {
+            FarmActivity.ToZone => Loc.Format(RelicsStrings.RunnerTravelTo, ZoneName(farm.CurrentZone)),
+            FarmActivity.FightingOff => RelicsStrings.FarmFightingOff,
+            FarmActivity.Repairing => RelicsStrings.RunnerRepair,
+            FarmActivity.Starting => Loc.Format(RelicsStrings.FarmStartingFate, Fate(farm.CurrentFate)),
+            FarmActivity.ToFate => Loc.Format(RelicsStrings.RunnerTravelTo, Fate(farm.CurrentFate)),
+            FarmActivity.Fighting => Loc.Format(RelicsStrings.FarmFightingIn, Fate(farm.CurrentFate)),
+            _ => farm.MsUntilNextZone is { } wait ? Loc.Format(RelicsStrings.FarmWaitingNextZone, $"{TimeSpan.FromMilliseconds(wait):m\\:ss}") : RelicsStrings.FarmWaiting,
+        };
+        var skipped = farm.LeftAlone is var (id, why) ? "\n· " + Loc.Format(why switch
+        {
+            FateSkip.BossOrEscort => RelicsStrings.FarmSkipsBoss,
+            FateSkip.TooHigh => RelicsStrings.FarmSkipsLevel,
+            FateSkip.AlmostOver => RelicsStrings.FarmSkipsEnding,
+            _ => RelicsStrings.FarmSkipsFailed,
+        }, Fate(id)) : string.Empty;
+        return $"{StatusSplit.Arrow} {now}{skipped}";
+    }
 
     private static string? FarmFailureText(FateFarm farm) => farm.Failure switch
     {

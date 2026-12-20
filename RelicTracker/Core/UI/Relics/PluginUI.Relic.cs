@@ -1,3 +1,4 @@
+using ECommons.ExcelServices;
 using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
@@ -9,7 +10,7 @@ namespace RelicTracker;
 public sealed partial class PluginUI
 {
     private int? inspectedTier;
-    private (string Series, string Job, ulong Character) inspectedRelic;
+    private (string Series, Job Job, ulong Character) inspectedRelic;
 
     private void DrawRelicTab()
     {
@@ -44,9 +45,11 @@ public sealed partial class PluginUI
         }
 
         var jobList = weapon!.JobList;
-        var job = jobList.Contains(config.DetailJob, StringComparer.Ordinal)
-            ? config.DetailJob
-            : jobList.ElementAtOrDefault(DefaultJobSlot(weapon, ownership)) ?? string.Empty;
+        var job = JobOf(config.DetailJob);
+        if (!jobList.Contains(job))
+        {
+            job = jobList.ElementAtOrDefault(DefaultJobSlot(weapon, ownership));
+        }
 
         DrawRelicWeaponStatusChip();
         DrawFinishRelicButton(weapon, job, jobList.IndexOf(job), ownership, rightAligned: true);
@@ -85,37 +88,34 @@ public sealed partial class PluginUI
     private static string LucisCategoryLabel(string category) =>
         category == "crafter" ? RelicsStrings.CrafterLower : RelicsStrings.GathererLower;
 
-    private static IEnumerable<string> ZodiacQuestChecklist(IReadOnlyList<StepItem> items)
+    private static IEnumerable<ChecklistLine> ZodiacQuestChecklist(IReadOnlyList<StepItem> items)
     {
         var weapon = items.FirstOrDefault(item => item.Obtain == "craft");
-        var materia = items.FirstOrDefault(item => item.ObtainVia == "Market Board");
-        var oil = items.FirstOrDefault(item => item.ObtainVia == "Tomestones");
+        var materia = items.FirstOrDefault(item => item.ObtainVia == MaterialVia.MarketBoard);
+        var oil = items.FirstOrDefault(item => item.ObtainVia == MaterialVia.Tomestones);
 
-        yield return RelicsStrings.FollowGeroltsRelicRebornQuestForThisJob;
+        yield return new(RelicsStrings.FollowGeroltsRelicRebornQuestForThisJob);
         if (weapon.Name is not null && materia.Name is not null)
         {
-            yield return Loc.Format(RelicsStrings.TurnInWeaponMeldedWithMateria, weapon.Name, materia.Need, materia.Name);
+            yield return new(Loc.Format(RelicsStrings.TurnInWeaponMeldedWithMateria, weapon.Name, materia.Need, materia.Name));
         }
         if (oil.Name is not null)
         {
-            yield return Loc.Format(RelicsStrings.BuyOilForPoeticsFromAurianaThenHandItToGerolt, oil.Name);
+            yield return new(Loc.Format(RelicsStrings.BuyOilForPoeticsFromAurianaThenHandItToGerolt, oil.Name));
         }
     }
 
-    private static string[] ChecklistLines(string? checklist) =>
-        checklist?.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) ?? [];
-
-    private static void DrawRelicChecklist(IReadOnlyCollection<string> checklist, string? turnIn = null)
+    private static void DrawRelicChecklist(ChecklistLine[] checklist, string? turnIn = null)
     {
-        if (checklist.Count == 0 && turnIn is null)
+        if (checklist.Length == 0 && turnIn is null)
         {
             return;
         }
 
-        using var card = Widgets.Card(checklist.Count > 0 ? RelicsStrings.WhatToDo : RelicsStrings.TurnIn);
+        using var card = Widgets.Card(checklist.Length > 0 ? RelicsStrings.WhatToDo : RelicsStrings.TurnIn);
         foreach (var line in checklist)
         {
-            DrawBullet(line);
+            DrawBullet(line.Text);
         }
 
         if (turnIn is null)
@@ -123,7 +123,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        if (checklist.Count > 0)
+        if (checklist.Length > 0)
         {
             ImGui.Spacing();
             ImGui.TextColored(HeaderColor, RelicsStrings.TurnIn);
@@ -199,7 +199,7 @@ public sealed partial class PluginUI
         return StepMaterials.Build(sheet, stepName, isTools, slotIndex, row => row.OneTime && (oneTimeUnlocked || IsQuestDone(row.UnlockQuest)), Count)
             .Select(item => new StepItem(
                 ItemDisplayNames.Label(item.Row.MaterialIds, item.Name) + (item.Row.Hq ? ShoppingListBuilder.HqMark : string.Empty),
-                data.MaterialSources.TryGetValue(item.Name, out var source) ? DataText.Get("material_sources", source, item.Name) : item.Row.ObtainLabel,
+                data.MaterialSources.TryGetValue(item.Row.ItemId, out var source) ? DataText.Get("material_sources", source, item.Row.ItemId.ToString()) : item.Row.ObtainLabel,
                 item.Count.Need,
                 item.Count.Inventory,
                 item.Count.Credit,
@@ -233,7 +233,7 @@ public sealed partial class PluginUI
             }
 
             return new(need, ShoppingListBuilder.OwnedTowardNeed(ids, need, ownedLookup),
-                ShoppingListBuilder.QuestCreditFor(stepName, row.Material!.Trim(), 1, questIndex, ownedLookup, isTools ? slotIndex : -1)
+                ShoppingListBuilder.QuestCreditFor(stepName, row.ItemId, 1, questIndex, ownedLookup, isTools ? slotIndex : -1)
                 + UsedToward(line, stepName, slotIndex, row, need));
         }
     }
@@ -243,14 +243,14 @@ public sealed partial class PluginUI
     private const uint Pneumite = 16933;
 
     private static uint[] NovusOf(RelicLine line, int slot) =>
-        line.RelicId(slot, line.Steps.IndexOf("Novus")) is var novus && slot < line.JobList.Count && line.JobList[slot] == "PLD" ? [novus, HolyShieldNovus] : [novus];
+        line.RelicId(slot, line.Steps.IndexOf("Novus")) is var novus && slot < line.JobList.Count && line.JobList[slot] == Job.PLD ? [novus, HolyShieldNovus] : [novus];
 
     private uint UsedToward(RelicLine line, string stepName, int slot, ExpansionMaterialRow row, uint need)
     {
         var item = row.MaterialIds.FirstOrDefault();
         switch (line.CollectType, stepName)
         {
-            case ("A Relic Reborn", "Relic") when row.ObtainVia != "Tomestones":
+            case ("A Relic Reborn", "Relic") when row.ObtainVia != MaterialVia.Tomestones:
                 return QuestSequence(ZodiacQuest(line, slot)) >= ZodiacWeaponTakenAt ? need
                     : row.Obtain != "craft" && ZodiacBaseWeapon(slot) is var weapon ? (uint)ZodiacProgress.Melded(weapon, item) : 0;
             case ("A Relic Reborn", "Novus"):
@@ -284,7 +284,7 @@ public sealed partial class PluginUI
         }
 
         var weapon = ZodiacBaseWeapon(slot);
-        var materia = GetStepItems(line, stepName, slot).FirstOrDefault(item => item.Obtain != "craft" && item.ObtainVia != "Tomestones");
+        var materia = GetStepItems(line, stepName, slot).FirstOrDefault(item => item.Obtain != "craft" && item.ObtainVia != MaterialVia.Tomestones);
         return materia.ItemId != 0 && ZodiacProgress.Melded(weapon, materia.ItemId) < materia.Need
             ? (weapon, materia)
             : null;
@@ -416,7 +416,7 @@ public sealed partial class PluginUI
         bool IsPrecraft = false,
         bool IsScrip = false,
         string? Obtain = null,
-        string? ObtainVia = null,
+        MaterialVia? ObtainVia = null,
         uint ItemId = 0,
         bool OneTime = false,
         uint UnlockQuest = 0,

@@ -1,4 +1,5 @@
 using Dalamud.Interface.Textures;
+using ECommons.ExcelServices;
 using Lumina.Excel.Sheets;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
@@ -10,7 +11,7 @@ namespace RelicTracker;
 public sealed partial class PluginUI
 {
     private readonly Dictionary<string, string?> listStates = [];
-    private (RelicOwnership? Ownership, string? Job) listStatesFor;
+    private (RelicOwnership? Ownership, Job Job) listStatesFor;
 
     private void DrawRelicsTab()
     {
@@ -77,7 +78,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        var key = (ownership, EnglishJobs.Current);
+        var key = (ownership, PlayerJob.Current);
         if (listStatesFor != key)
         {
             listStates.Clear();
@@ -112,7 +113,7 @@ public sealed partial class PluginUI
         var tier = slot < line.JobList.Count ? CurrentStepTier(line, slot, ownership) : int.MaxValue;
         return tier >= VisibleTierCount(line)
             ? null
-            : Loc.Format(string.Equals(EnglishJobs.Current, line.JobList[slot], StringComparison.Ordinal) ? OverviewStrings.ListYouAt : OverviewStrings.ListFurthestAt,
+            : Loc.Format(PlayerJob.Current == line.JobList[slot] ? OverviewStrings.ListYouAt : OverviewStrings.ListFurthestAt,
                 GameText.Job(line.JobList[slot]), GameText.Name(line.StepName(tier)));
     }
 
@@ -147,8 +148,7 @@ public sealed partial class PluginUI
 
     private static bool Matches(string text, string query) =>
         text.Contains(query, StringComparison.OrdinalIgnoreCase)
-        || GameText.Name(text).Contains(query, StringComparison.OrdinalIgnoreCase)
-        || GameText.Job(text).Contains(query, StringComparison.OrdinalIgnoreCase);
+        || GameText.Name(text).Contains(query, StringComparison.OrdinalIgnoreCase);
 
     private static int OwnedPieces(ArmorLine armor, RelicOwnership ownership) =>
         armor.AllTiers.Sum(tier => ownership.OwnedPieceCount(tier.CollectType, tier.Pieces));

@@ -25,6 +25,7 @@ public class FateFarmTests
         public IReadOnlyList<FateInfo> Fates => FateList;
         public ushort CurrentFate { get; set; }
         public bool Travelling { get; set; }
+        public bool TravelPausing { get; set; }
         public List<uint> ZoneTrips = [];
         public List<Vector3> FateTrips = [];
         public List<float> Radii = [];
@@ -58,6 +59,8 @@ public class FateFarmTests
         public int Keeps;
         public void KeepFighting() => Keeps++;
         public void StopFighting() => Stops++;
+        public int Untargets;
+        public void ClearTarget() => Untargets++;
         public int RepairTicks, RepairStops;
         public bool Repairing() => RepairTicks > 0 && RepairTicks-- > 0;
         public void StopRepair() => RepairStops++;
@@ -303,6 +306,65 @@ public class FateFarmTests
         Assert.Equal((book, book ? FarmFailure.Travel : FarmFailure.None, book ? "no route" : null), (farm.Finished, farm.Failure, farm.Detail));
     }
 
+    [Theory]
+    [InlineData(false, false, 1)]
+    [InlineData(true, false, 1)]
+    [InlineData(false, true, 0)]
+    public void TheTargetIsDroppedAfterAFateButNotWhenThePlayerStops(bool drop, bool stopped, int untargets)
+    {
+        var world = new FakeWorld { FateList = [Fate(7, 100)], CurrentFate = 7 };
+        var farm = new FateFarm(world, () => now, () => [134], () => dropped);
+        farm.Start();
+        Run(farm, 300);
+        Assert.Equal((1, 0), (world.Starts, world.Untargets));
+
+        if (stopped)
+        {
+            farm.Abort();
+        }
+
+        dropped = drop;
+        (world.FateList, world.CurrentFate) = ([], 0);
+        Run(farm, 2_000);
+        Assert.Equal((1, untargets), (world.Stops, world.Untargets));
+    }
+
+    [Fact]
+    public void SaysWhatItIsDoingAndWhichFateItLeavesAlone()
+    {
+        var world = new FakeWorld { FateList = [Fate(7, 100, boss: true), Fate(8, 200, level: 60)] };
+        var farm = new FateFarm(world, () => now, () => [134]);
+        farm.Start();
+        Run(farm, 500);
+        Assert.Equal((FarmActivity.Waiting, ((ushort)7, FateSkip.BossOrEscort)), (farm.Activity, farm.LeftAlone!.Value));
+
+        world.FateList = [Fate(8, 200, level: 60)];
+        Assert.Equal(((ushort)8, FateSkip.TooHigh), farm.LeftAlone!.Value);
+        world.FateList = [Fate(9, 200, left: 60)];
+        Assert.Equal(((ushort)9, FateSkip.AlmostOver), farm.LeftAlone!.Value);
+
+        world.FateList = [Fate(10, 50)];
+        Run(farm, 300);
+        Assert.Equal((FarmActivity.ToFate, true), (farm.Activity, farm.LeftAlone is null));
+        world.CurrentFate = 10;
+        Run(farm, 300);
+        Assert.Equal(FarmActivity.Fighting, farm.Activity);
+    }
+
+    [Fact]
+    public void AnAttackDuringThePauseBeforeATeleportIsFoughtOff()
+    {
+        var world = new FakeWorld { Territory = 1, InCombat = true, Travelling = true, TravelPausing = true };
+        var farm = new FateFarm(world, () => now, () => [134]);
+        farm.Start();
+        (world.Travelling, world.TravelPausing) = (true, true);
+        Run(farm, 100);
+        Assert.False(world.Travelling);
+        world.TravelPausing = false;
+        Run(farm, 200);
+        Assert.Equal((1, FarmActivity.FightingOff), (world.Starts, farm.Activity));
+    }
+
     private sealed class StuckWorld : IFateWorld
     {
         public uint Territory { get; set; }
@@ -314,6 +376,7 @@ public class FateFarmTests
         public IReadOnlyList<FateInfo> Fates => [];
         public ushort CurrentFate => 0;
         public bool Travelling => false;
+        public bool TravelPausing => false;
         public string TravelError => "no route";
         public bool TravelStopped { get; init; }
         public List<uint> ZoneTrips = [];
@@ -326,6 +389,7 @@ public class FateFarmTests
         public string? StartFate(ushort fate) => null;
         public void KeepFighting() { }
         public void StopFighting() { }
+        public void ClearTarget() { }
         public bool Repairing() => false;
         public void StopRepair() { }
     }

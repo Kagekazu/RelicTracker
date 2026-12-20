@@ -11,9 +11,9 @@ public sealed partial class PluginUI
 {
     private const uint AetherialReductionUnlock = 256; // GeneralAction 21
 
-    private readonly record struct DropPick(DropDuty Duty, string Job, int Gearset);
+    private readonly record struct DropPick(DropDuty Duty, Job Job, int Gearset);
 
-    private DropPick? PickDropDuty(uint item, string? relicJob, IReadOnlySet<uint>? failed = null)
+    private DropPick? PickDropDuty(uint item, Job relicJob, IReadOnlySet<uint>? failed = null)
     {
         if (!AutoDutyIpc.IsReady || catalog.Farming?.Duties.GetValueOrDefault(item) is not { } duties)
         {
@@ -22,18 +22,18 @@ public sealed partial class PluginUI
 
         DropDuty[] open = [.. duties.Where(duty => failed?.Contains(duty.Content) != true && IsDutyUnlocked(duty.Content) && AutoDutyIpc.HasPath(duty.Territory))];
         // The relic quests warn that progress can stop on another job.
-        foreach (var (job, gearset, itemLevel) in CombatGearsets().OrderByDescending(set => set.Job.ToString() == relicJob))
+        foreach (var (job, gearset, itemLevel) in CombatGearsets().OrderByDescending(set => set.Job == relicJob))
         {
             if (open.FirstOrDefault(duty => duty.Level <= JobLevel(job) && duty.ItemLevel <= itemLevel) is { } duty)
             {
-                return new(duty, job.ToString(), gearset);
+                return new(duty, job, gearset);
             }
         }
 
         return null;
     }
 
-    private StepAction DropDutyAction(uint item, string name, string? relicJob, Func<uint> remaining, bool otherSource)
+    private StepAction DropDutyAction(uint item, string name, Job relicJob, Func<uint> remaining, bool otherSource)
     {
         HashSet<uint> failed = [];
         (uint Duty, int Before)? lastRun = null;
@@ -56,7 +56,7 @@ public sealed partial class PluginUI
             return now + failed.Count;
         }
 
-        (List<StepAction> Actions, List<string> Manual) Plan()
+        (List<StepAction> Actions, List<ManualStep> Manual) Plan()
         {
             if (PickDropDuty(item, relicJob, failed) is not { } pick)
             {

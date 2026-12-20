@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using RelicTracker.Framework;
 using RelicTracker.Runner;
 using Xunit;
@@ -10,7 +11,7 @@ public class StepPlanTests
 {
     private const int Alchemist = 6;
 
-    private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true };
+    private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() } };
 
     private static T Load<T>(string file, [CallerFilePath] string self = "") =>
         JsonSerializer.Deserialize<T>(File.ReadAllText(Path.Combine(Path.GetDirectoryName(self)!, "..", "data", "extracted", file)), Options)!;
@@ -38,13 +39,13 @@ public class StepPlanTests
         Assert.True(product.Count.Need > 1);
 
         var rest = Build("DoHDoL", "Augmented", 0, name => name == product.Name ? product.Count.Need - 1 : 0);
-        foreach (var part in all.Where(item => item.Row.CraftOf == product.Name))
+        foreach (var part in all.Where(item => item.Row.CraftOfId == product.Row.ItemId))
         {
             var need = Assert.Single(rest, item => item.Name == part.Name).Count.Need;
             Assert.Equal((part.Count.Need + product.Count.Need - 1) / product.Count.Need, need);
         }
 
-        Assert.DoesNotContain(Build("DoHDoL", "Augmented", 0, name => name == product.Name ? product.Count.Need : 0), item => item.Row.CraftOf == product.Name);
+        Assert.DoesNotContain(Build("DoHDoL", "Augmented", 0, name => name == product.Name ? product.Count.Need : 0), item => item.Row.CraftOfId == product.Row.ItemId);
     }
 
     [Fact]
@@ -64,7 +65,7 @@ public class StepPlanTests
                         .Where(row => row.Step == step && row.PerUnit > 0 && !ShoppingListBuilder.IsQuestRewardRow(row)
                             && (isTools ? ShoppingListBuilder.ToolMaterialAppliesToSlot(row.Jobs, slot, fisher)
                                 : !ShoppingListBuilder.IsJobSpecific(row.Jobs) || row.Jobs[slot] == true))
-                        .DistinctBy(row => (row.Material, row.CraftOf))
+                        .DistinctBy(row => (row.ItemId, row.CraftOfId))
                         .GroupBy(row => row.Material!).ToDictionary(group => group.Key, group => (uint)group.Sum(row => row.PerUnit));
                     var actual = Build(line.Expansion, step, slot).ToDictionary(item => item.Name, item => item.Count.Need);
                     Assert.Equal(expected.OrderBy(entry => entry.Key, StringComparer.Ordinal), actual.OrderBy(entry => entry.Key, StringComparer.Ordinal));

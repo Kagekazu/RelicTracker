@@ -1,3 +1,4 @@
+using ECommons.ExcelServices;
 using Genesis;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -7,7 +8,7 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    private int DrawJobStageTable(RelicLine line, IReadOnlyList<string> jobs, int slot, int selected, RelicOwnership ownership)
+    private int DrawJobStageTable(RelicLine line, IReadOnlyList<Job> jobs, int slot, int selected, RelicOwnership ownership)
     {
         var tiers = VisibleTierCount(line);
         var current = Enumerable.Range(0, jobs.Count).Select(row => CurrentStepTier(line, row, ownership)).ToArray();
@@ -88,7 +89,7 @@ public sealed partial class PluginUI
         DrawBlockTable("##ArmorGroupTierTable", ImGui.GetFontSize() * 6f, [.. set.Tiers.Select(tier => GameText.Name(tier.Label))], 0f, groups.Length + 1, (row, height) =>
         {
             int? group = row == 0 ? null : row - 1;
-            var label = group is { } index ? GameText.Job(groups[index]) : IsJobArmorSet(set) ? RelicsStrings.AllJobs : RelicsStrings.AllRoles;
+            var label = group is { } index ? groups[index] : IsJobArmorSet(set) ? RelicsStrings.AllJobs : RelicsStrings.AllRoles;
             if (group == armorGroup)
             {
                 ImGui.TableSetBgColor(ImGuiTableBgTarget.RowBg0, ImGui.GetColorU32(Theme.Colors.Control));

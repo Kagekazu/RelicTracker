@@ -1,4 +1,5 @@
 using System.Reflection;
+using ECommons.ExcelServices;
 using RelicTracker.Framework;
 using Xunit;
 
@@ -50,13 +51,13 @@ public class RelicLogicTests
         Assert.Null(AnimaProgress.DecodeGrowth([40, 30, 26, 0, 0, 0, 0, 0, 0, 0, 20, 0]));
     }
 
-    private static readonly string[] LucisJobs = ["CRP", "BSM", "ARM", "GSM", "LTW", "WVR", "ALC", "CUL", "MIN", "BTN", "FSH"];
+    private static readonly Job[] LucisJobs = [Job.CRP, Job.BSM, Job.ARM, Job.GSM, Job.LTW, Job.WVR, Job.ALC, Job.CUL, Job.MIN, Job.BTN, Job.FSH];
 
     [Fact]
     public void ProgressKeysKeepTheirSavedFormat()
     {
         // Changing these strings makes every player's saved progress unreadable.
-        Assert.Equal("Zodiac|PLD|2", ProgressKeys.Step("Zodiac", "PLD", 2));
+        Assert.Equal("Zodiac|PLD|2", ProgressKeys.Step("Zodiac", Job.PLD, 2));
         Assert.Equal("Bozjan Armor|7", ProgressKeys.ArmorPiece("Bozjan Armor", 7));
     }
 
@@ -99,7 +100,7 @@ public class RelicLogicTests
     public void LucisSkipsEveryCrafterOnceOneHasItsLucisTool()
     {
         var line = LucisLine();
-        var ownership = Owning(ProgressKeys.Step(line.CollectType, "ALC", line.TierCount - 1));
+        var ownership = Owning(ProgressKeys.Step(line.CollectType, Job.ALC, line.TierCount - 1));
 
         var skipped = LucisToolShortcut.SkippedSlots(line, ownership, null);
 
@@ -115,7 +116,7 @@ public class RelicLogicTests
             CollectType = "Test Weapons",
             Jobs = 2,
             TierCount = 3,
-            JobList = ["PLD", "WAR"],
+            JobList = [Job.PLD, Job.WAR],
             RelicIds = [1, 2, 3, 4, 5, 6],
         };
         var catalog = new RelicCatalog();
@@ -137,7 +138,7 @@ public class RelicLogicTests
             CollectType = "Test Ultimate",
             Jobs = 2,
             TierCount = 1,
-            JobList = ["PLD", "WAR"],
+            JobList = [Job.PLD, Job.WAR],
             RelicIds = [10, 11],
         };
         var catalog = new RelicCatalog();

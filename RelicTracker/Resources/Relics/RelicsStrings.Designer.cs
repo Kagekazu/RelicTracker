@@ -291,6 +291,72 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerTeleportIn {
+            get {
+                return ResourceManager.GetString("RunnerTeleportIn", resourceCulture);
+            }
+        }
+
+        internal static string FarmFightingOff {
+            get {
+                return ResourceManager.GetString("FarmFightingOff", resourceCulture);
+            }
+        }
+
+        internal static string FarmStartingFate {
+            get {
+                return ResourceManager.GetString("FarmStartingFate", resourceCulture);
+            }
+        }
+
+        internal static string FarmFightingIn {
+            get {
+                return ResourceManager.GetString("FarmFightingIn", resourceCulture);
+            }
+        }
+
+        internal static string FarmWaiting {
+            get {
+                return ResourceManager.GetString("FarmWaiting", resourceCulture);
+            }
+        }
+
+        internal static string FarmWaitingNextZone {
+            get {
+                return ResourceManager.GetString("FarmWaitingNextZone", resourceCulture);
+            }
+        }
+
+        internal static string FarmSkipsBoss {
+            get {
+                return ResourceManager.GetString("FarmSkipsBoss", resourceCulture);
+            }
+        }
+
+        internal static string FarmSkipsLevel {
+            get {
+                return ResourceManager.GetString("FarmSkipsLevel", resourceCulture);
+            }
+        }
+
+        internal static string FarmSkipsEnding {
+            get {
+                return ResourceManager.GetString("FarmSkipsEnding", resourceCulture);
+            }
+        }
+
+        internal static string FarmSkipsFailed {
+            get {
+                return ResourceManager.GetString("FarmSkipsFailed", resourceCulture);
+            }
+        }
+
+        internal static string GatherNeedsHome {
+            get {
+                return ResourceManager.GetString("GatherNeedsHome", resourceCulture);
+            }
+        }
+
         internal static string CraftWithArtisan {
             get {
                 return ResourceManager.GetString("CraftWithArtisan", resourceCulture);
@@ -1578,12 +1644,6 @@ namespace RelicTracker.Resources.Relics {
         internal static string ZodiacProgressHeader {
             get {
                 return ResourceManager.GetString("ZodiacProgressHeader", resourceCulture);
-            }
-        }
-
-        internal static string ZodiacRecreationManual {
-            get {
-                return ResourceManager.GetString("ZodiacRecreationManual", resourceCulture);
             }
         }
 

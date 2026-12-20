@@ -9,7 +9,9 @@ public sealed class TalkTrade(
     Func<bool> received,
     uint upgradeWeapon = 0,
     Func<string?>? window = null,
-    uint menuHandler = 0)
+    uint menuHandler = 0,
+    string weaponLine = "",
+    Func<string, bool>? isSceneQuestion = null)
     : PhasedRun<TalkTrade.Phase, TradeFailure>(clockMs, RetryMs, Phase.Done)
 {
     private const long TravelTimeoutMs = 10 * 60_000;
@@ -29,11 +31,12 @@ public sealed class TalkTrade(
     private bool travelStarted;
     private long? arrivedAt;
     private bool holdsTalk;
-    private bool answered;
+    private string? lastAnswered;
     private readonly HashSet<string> pickedMenus = [];
     private bool pickedWeapon;
     private int upgradesConfirmed;
     private long? quietSince;
+    private long sceneSeen;
 
     public override void Update()
     {
@@ -43,7 +46,12 @@ public sealed class TalkTrade(
         }
 
         var now = Now;
-        var elapsed = now - PhaseStarted;
+        if (world.InCutscene)
+        {
+            sceneSeen = now;
+        }
+
+        var elapsed = now - (CurrentPhase is Phase.Converse or Phase.Finish ? Math.Max(PhaseStarted, sceneSeen) : PhaseStarted);
         switch (CurrentPhase)
         {
             case Phase.Travel:
@@ -103,7 +111,7 @@ public sealed class TalkTrade(
                 break;
             case Phase.Finish:
                 // The NPC can keep talking after the item arrives; letting go of TextAdvance then leaves the window open.
-                quietSince = world.Talking ? null : quietSince ?? now;
+                quietSince = Answer(isSceneQuestion) == true || world.Talking || world.InCutscene ? null : quietSince ?? now;
                 if (now - quietSince >= QuietMs || elapsed > FinishTimeoutMs)
                 {
                     Release();
@@ -135,29 +143,20 @@ public sealed class TalkTrade(
         }
 
         var question = world.QuestionText;
-        // The answered yes/no can stay on screen for a few frames after the click.
-        if (answered && question is null)
+        if (Answer(question => isExpectedQuestion?.Invoke(question) == true || isSceneQuestion?.Invoke(question) == true) is { } known)
         {
-            answered = false;
-        }
-
-        if (question is not null && !answered)
-        {
-            if (isExpectedQuestion is null || !isExpectedQuestion(question))
+            if (!known)
             {
                 Fail(TradeFailure.Question, question);
-                return;
             }
 
-            world.AnswerYesNo(true);
-            answered = true;
             return;
         }
 
         if (world.ListEntries is { } entries && Due())
         {
             // Menus can follow each other (G'jusana: exchange, then a category), so each matching entry is picked once.
-            var weapon = pickedWeapon || weaponName.Length == 0 ? -1 : IndexOf(entries, entry => entry.Contains(weaponName, StringComparison.OrdinalIgnoreCase));
+            var weapon = pickedWeapon || weaponName.Length == 0 ? -1 : IndexOf(entries, entry => ScriptMatch.Same(weaponLine, entry) || entry.Contains(weaponName, StringComparison.OrdinalIgnoreCase));
             var handler = menuHandler == 0 ? -1 : world.MenuRow(menuHandler);
             var menu = handler >= 0 && handler < entries.Count && !pickedMenus.Contains(entries[handler].Trim()) ? handler : IndexOf(entries, entry => !pickedMenus.Contains(entry) && isMenuEntry(entry));
             if (weapon >= 0 && world.SelectListEntry(weapon))
@@ -191,6 +190,30 @@ public sealed class TalkTrade(
         {
             Fail(TradeFailure.HandInTimedOut, null);
         }
+    }
+
+    private bool? Answer(Func<string, bool>? isKnown)
+    {
+        var question = world.QuestionText;
+        // The answered yes/no can stay on screen for a few frames after the click.
+        if (question is null || question != lastAnswered)
+        {
+            lastAnswered = null;
+        }
+
+        if (question is null || lastAnswered is not null)
+        {
+            return null;
+        }
+
+        if (isKnown?.Invoke(question) != true)
+        {
+            return false;
+        }
+
+        world.AnswerYesNo(true);
+        lastAnswered = question;
+        return true;
     }
 
     public override void Abort()

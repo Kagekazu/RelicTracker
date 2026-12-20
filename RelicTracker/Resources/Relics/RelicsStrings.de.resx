@@ -303,7 +303,7 @@
     <value>Sobald du diese hast, drück erneut auf „Diesen Schritt erledigen“, um sie abzugeben.</value>
   </data>
   <data name="RunnerTradeForWeapon" xml:space="preserve">
-    <value>Tausche die Materialien beim Verbesserungs-NPC gegen die Waffe ein. Reliquary kann noch keine Gegenstände eintauschen.</value>
+    <value>Tausche die Materialien beim Verbesserungs-NPC gegen die Waffe ein.</value>
   </data>
   <data name="RunnerSwapOutWeapon" xml:space="preserve">
     <value>{0} ablegen, damit die Waffe abgegeben werden kann</value>
@@ -379,9 +379,6 @@
   </data>
   <data name="RunnerTalkTo" xml:space="preserve">
     <value>{0} beim NPC</value>
-  </data>
-  <data name="ZodiacRecreationManual" xml:space="preserve">
-    <value>Eine weitere Zodiak-Waffe bei Jalzahn neu zu erschaffen, musst du selbst erledigen: Dabei wird dein Relikt mit 1,4 % Chance zu Materia, und schlägt es fehl, ist das Relikt verloren.</value>
   </data>
   <data name="TalkRelicNotListed" xml:space="preserve">
     <value>Der NPC hat {0} nicht aufgeführt. Die Waffe ist vielleicht noch nicht bereit, noch ausgerüstet oder weder in deinem Inventar noch im Arsenal. Es wurde nichts abgegeben.</value>
@@ -815,5 +812,38 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   </data>
   <data name="RunnerDismount" xml:space="preserve">
     <value>Absteigen</value>
+  </data>
+  <data name="GatherNeedsHome" xml:space="preserve">
+    <value>Einiges davon lässt sich nur auf {0} sammeln, und die Reise dorthin hat nicht geklappt. Reise nach {0} und versuche es dann erneut.</value>
+  </data>
+  <data name="RunnerTeleportIn" xml:space="preserve">
+    <value>Teleport in {0} s</value>
+  </data>
+  <data name="FarmFightingOff" xml:space="preserve">
+    <value>Erst werden die Gegner besiegt, dann geht es weiter</value>
+  </data>
+  <data name="FarmStartingFate" xml:space="preserve">
+    <value>{0} wird gestartet</value>
+  </data>
+  <data name="FarmFightingIn" xml:space="preserve">
+    <value>Kampf in {0}</value>
+  </data>
+  <data name="FarmWaiting" xml:space="preserve">
+    <value>Wartet auf einen FATE</value>
+  </data>
+  <data name="FarmWaitingNextZone" xml:space="preserve">
+    <value>Wartet auf einen FATE, nächstes Gebiet in {0}</value>
+  </data>
+  <data name="FarmSkipsBoss" xml:space="preserve">
+    <value>{0} wird ausgelassen: Boss- oder Eskorten-FATE</value>
+  </data>
+  <data name="FarmSkipsLevel" xml:space="preserve">
+    <value>{0} wird ausgelassen: über deiner Stufe</value>
+  </data>
+  <data name="FarmSkipsEnding" xml:space="preserve">
+    <value>{0} wird ausgelassen: fast vorbei</value>
+  </data>
+  <data name="FarmSkipsFailed" xml:space="preserve">
+    <value>{0} wird ausgelassen: hat vorhin nicht geklappt</value>
   </data>
 </root>

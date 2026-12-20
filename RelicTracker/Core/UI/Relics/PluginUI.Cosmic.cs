@@ -17,10 +17,10 @@ public sealed partial class PluginUI
     private static readonly uint[] CosmicZones = [1237, 1291, 1310, 1319];
     private static readonly uint[] CosmicCapQuests = [0, 70945, 70984, 71019];
 
-    private (List<StepAction> Actions, List<string> Manual) PlanCosmic(RelicLine line, string stepName, int slot)
+    private (List<StepAction> Actions, List<ManualStep> Manual) PlanCosmic(RelicLine line, string stepName, int slot)
     {
         List<StepAction> actions = [];
-        List<string> manual = [];
+        List<ManualStep> manual = [];
         var tier = line.Steps.IndexOf(stepName);
         if (tier < 0 || tier >= CosmicStages.Length || slot >= line.JobList.Count)
         {
@@ -52,7 +52,7 @@ public sealed partial class PluginUI
 
         if (!IceIpc.IsReady || !MappingTheRealmIpc.IsReady)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerCosmicRun, GameText.Job(job)),
+            manual.Add(NeedsPlugin(Loc.Format(RelicsStrings.RunnerCosmicRun, GameText.Job(job)),
                 !IceIpc.IsReady ? "Ice's Cosmic Exploration" : "MappingTheRealm"));
             return (actions, manual);
         }
@@ -76,7 +76,7 @@ public sealed partial class PluginUI
             actions.Add(SwitchJobAction(job, gearset));
         }
 
-        var classJob = (uint)JobOf(job);
+        var classJob = (uint)job;
         var stage = CosmicStages[tier];
         actions.Add(new(
             Loc.Format(RelicsStrings.RunnerCosmicRun, GameText.Job(job)),

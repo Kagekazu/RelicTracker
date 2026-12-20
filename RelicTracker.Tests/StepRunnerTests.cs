@@ -210,4 +210,34 @@ public class StepRunnerTests
         Assert.Empty(runner.Labels);
         Assert.Equal(0, runner.Done);
     }
+
+    [Fact]
+    public void AWrappedActionWaitsForTheTripAndReportsAFailedOne()
+    {
+        FakeJob trip = new() { Busy = true }, gather = new();
+        var wrapped = StepRunner.Wrap(() => now, Action("gather", gather), inner =>
+        {
+            inner.Start("g", [Action("trip", trip) with { DrivesItself = true, WhyUnfinished = () => "no visits" }, Action("gather", gather)], []);
+            return null;
+        });
+        var runner = new StepRunner(() => now);
+        runner.Start("k", [wrapped], []);
+        Run(runner, 60_000);
+        Assert.Equal((0, "trip"), (gather.Starts, runner.CurrentStatus));
+
+        (trip.Busy, trip.Done) = (false, true);
+        Run(runner, 1_000);
+        Assert.Equal(1, gather.Starts);
+        gather.Done = true;
+        Run(runner, 4_000);
+        Assert.True(runner.Finished);
+
+        (trip.Done, gather.Done) = (false, false);
+        runner.Start("k", [wrapped], []);
+        Run(runner, 10_000);
+        Assert.Equal((1, "trip: no visits"), (gather.Starts, runner.Error));
+
+        trip.StartError = "not loaded";
+        Assert.Equal("trip: not loaded", wrapped.Start());
+    }
 }

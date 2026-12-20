@@ -23,6 +23,7 @@ public interface ITradeWorld
     uint UpgradeFrom { get; }
     void ConfirmUpgrade();
     bool Talking { get; }
+    bool InCutscene => false;
     void SkipTalk();
 }
 

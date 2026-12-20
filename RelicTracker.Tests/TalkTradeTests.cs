@@ -84,6 +84,7 @@ public class TalkTradeTests
         public int MenuRow(uint handler) => handler == 721069 && ListEntries == MainMenu ? Row : -1;
         public uint UpgradeFrom { get; set; }
         public bool Talking { get; set; }
+        public bool InCutscene { get; set; }
         public void SkipTalk() { }
         public bool UpgradeAfterRelic;
         public uint UpgradeItem = 7840;
@@ -327,6 +328,47 @@ public class TalkTradeTests
 
         Run(trade, 8_000);
         Assert.Equal(0, npc.Upgrades);
+    }
+
+    [Fact]
+    public void AQuestionAskedAgainAfterTheItemArrivedIsLeftAlone()
+    {
+        var npc = new FakeNpc();
+        var trade = Talk(npc, () => npc.Answers.Count > 0);
+        trade.Start();
+        Run(trade, 3_000);
+        npc.QuestionText = npc.Question;
+        Run(trade, 30_000);
+
+        Assert.Equal((1, true, TradeFailure.None), (npc.Answers.Count, trade.Finished, trade.Failure));
+    }
+
+    [Fact]
+    public void RecreatesAZodiacWeaponThroughItsLongScene()
+    {
+        const string line = "Excalibur (Curtana Nexus) and Aegis Shield (Holy Shield Nexus).";
+        var npc = new FakeNpc { UpgradeAfterRelic = true, Relics = ["Ragnarok (Bravura Nexus).", line, "Nothing."] };
+        var received = false;
+        var trade = new TalkTrade(npc, () => now, entry => entry == Main, "Vorpal", null,
+            () => received, upgradeWeapon: npc.UpgradeItem, weaponLine: line, isSceneQuestion: question => question is "Do you wish to proceed?" or "1.4%. Are you certain?");
+        trade.Start();
+        Run(trade, 10_000);
+        Assert.Equal([Main, line], npc.Picked);
+        Assert.Equal(1, npc.Upgrades);
+
+        npc.InCutscene = true;
+        Run(trade, 120_000);
+        npc.QuestionText = "Do you wish to proceed?";
+        npc.LingeringQuestion = true;
+        Run(trade, 1_000);
+        npc.QuestionText = "1.4%. Are you certain?";
+        received = true;
+        Run(trade, 30_000);
+        Assert.Equal((2, false, 0), (npc.Answers.Count, trade.Finished, npc.Releases));
+
+        (npc.QuestionText, npc.InCutscene) = (null, false);
+        Run(trade, 2_000);
+        Assert.Equal((true, TradeFailure.None, 1), (trade.Finished, trade.Failure, npc.Releases));
     }
 
     [Fact]

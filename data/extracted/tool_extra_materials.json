@@ -115,7 +115,8 @@
       "craftOf": "Talan's Seal of Mining",
       "materialIds": [
         8030
-      ]
+      ],
+      "craftOfId": 8040
     },
     {
       "step": "Supra",
@@ -161,7 +162,8 @@
       "craftOf": "Talan's Seal of Mining",
       "materialIds": [
         8150
-      ]
+      ],
+      "craftOfId": 8040
     },
     {
       "step": "Supra",
@@ -228,7 +230,8 @@
       "craftOf": "Talan's Seal of Botany",
       "materialIds": [
         8031
-      ]
+      ],
+      "craftOfId": 8041
     },
     {
       "step": "Supra",
@@ -274,7 +277,8 @@
       "craftOf": "Talan's Seal of Botany",
       "materialIds": [
         8150
-      ]
+      ],
+      "craftOfId": 8041
     },
     {
       "step": "Supra",
@@ -341,7 +345,8 @@
       "craftOf": "Talan's Seal of Fishing",
       "materialIds": [
         7930
-      ]
+      ],
+      "craftOfId": 8042
     },
     {
       "step": "Supra",
@@ -387,7 +392,8 @@
       "craftOf": "Talan's Seal of Fishing",
       "materialIds": [
         8150
-      ]
+      ],
+      "craftOfId": 8042
     },
     {
       "step": "Lucis",
@@ -456,7 +462,8 @@
       "craftOf": "Talan's Seal of Mining Mastery",
       "materialIds": [
         10120
-      ]
+      ],
+      "craftOfId": 10108
     },
     {
       "step": "Lucis",
@@ -501,7 +508,8 @@
       "craftOf": "Talan's Seal of Mining Mastery",
       "materialIds": [
         8030
-      ]
+      ],
+      "craftOfId": 10108
     },
     {
       "step": "Lucis",
@@ -570,7 +578,8 @@
       "craftOf": "Talan's Seal of Botany Mastery",
       "materialIds": [
         10121
-      ]
+      ],
+      "craftOfId": 10109
     },
     {
       "step": "Lucis",
@@ -615,7 +624,8 @@
       "craftOf": "Talan's Seal of Botany Mastery",
       "materialIds": [
         8031
-      ]
+      ],
+      "craftOfId": 10109
     },
     {
       "step": "Lucis",
@@ -684,7 +694,8 @@
       "craftOf": "Talan's Seal of Fishing Mastery",
       "materialIds": [
         10122
-      ]
+      ],
+      "craftOfId": 10110
     },
     {
       "step": "Lucis",
@@ -729,7 +740,8 @@
       "craftOf": "Talan's Seal of Fishing Mastery",
       "materialIds": [
         10123
-      ]
+      ],
+      "craftOfId": 10110
     },
     {
       "step": "Supra",
@@ -776,6 +788,7 @@
       "materialIds": [
         7612
       ],
+      "craftOfId": 8032,
       "obtain": "craft"
     },
     {
@@ -799,6 +812,7 @@
       "materialIds": [
         5395
       ],
+      "craftOfId": 7612,
       "obtain": "gather"
     },
     {
@@ -822,6 +836,7 @@
       "materialIds": [
         5436
       ],
+      "craftOfId": 7612,
       "obtain": "buy",
       "obtainVia": "Gil"
     },
@@ -846,6 +861,7 @@
       "materialIds": [
         8150
       ],
+      "craftOfId": 8032,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -894,6 +910,7 @@
       "materialIds": [
         7613
       ],
+      "craftOfId": 8033,
       "obtain": "craft"
     },
     {
@@ -917,6 +934,7 @@
       "materialIds": [
         5121
       ],
+      "craftOfId": 7613,
       "obtain": "gather"
     },
     {
@@ -940,6 +958,7 @@
       "materialIds": [
         8150
       ],
+      "craftOfId": 8033,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -988,6 +1007,7 @@
       "materialIds": [
         7614
       ],
+      "craftOfId": 8034,
       "obtain": "craft"
     },
     {
@@ -1011,6 +1031,7 @@
       "materialIds": [
         5121
       ],
+      "craftOfId": 7614,
       "obtain": "gather"
     },
     {
@@ -1034,6 +1055,7 @@
       "materialIds": [
         8150
       ],
+      "craftOfId": 8034,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -1082,6 +1104,7 @@
       "materialIds": [
         7615
       ],
+      "craftOfId": 8035,
       "obtain": "craft"
     },
     {
@@ -1105,6 +1128,7 @@
       "materialIds": [
         5118
       ],
+      "craftOfId": 7615,
       "obtain": "gather"
     },
     {
@@ -1128,6 +1152,7 @@
       "materialIds": [
         5106
       ],
+      "craftOfId": 7615,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -1152,6 +1177,7 @@
       "materialIds": [
         8150
       ],
+      "craftOfId": 8035,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -1200,6 +1226,7 @@
       "materialIds": [
         7616
       ],
+      "craftOfId": 8036,
       "obtain": "craft"
     },
     {
@@ -1223,6 +1250,7 @@
       "materialIds": [
         5316
       ],
+      "craftOfId": 7616,
       "obtain": "buy",
       "obtainVia": "Market Board"
     },
@@ -1247,6 +1275,7 @@
       "materialIds": [
         5525
       ],
+      "craftOfId": 7616,
       "obtain": "gather"
     },
     {
@@ -1270,6 +1299,7 @@
       "materialIds": [
         8150
       ],
+      "craftOfId": 8036,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -1318,6 +1348,7 @@
       "materialIds": [
         7617
       ],
+      "craftOfId": 8037,
       "obtain": "craft"
     },
     {
@@ -1341,6 +1372,7 @@
       "materialIds": [
         5350
       ],
+      "craftOfId": 7617,
       "obtain": "gather"
     },
     {
@@ -1364,6 +1396,7 @@
       "materialIds": [
         5491
       ],
+      "craftOfId": 7617,
       "obtain": "gather"
     },
     {
@@ -1387,6 +1420,7 @@
       "materialIds": [
         5113
       ],
+      "craftOfId": 7617,
       "obtain": "gather"
     },
     {
@@ -1410,6 +1444,7 @@
       "materialIds": [
         8150
       ],
+      "craftOfId": 8037,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -1458,6 +1493,7 @@
       "materialIds": [
         7618
       ],
+      "craftOfId": 8038,
       "obtain": "craft"
     },
     {
@@ -1481,6 +1517,7 @@
       "materialIds": [
         6152
       ],
+      "craftOfId": 7618,
       "obtain": "gather"
     },
     {
@@ -1504,6 +1541,7 @@
       "materialIds": [
         5490
       ],
+      "craftOfId": 7618,
       "obtain": "buy",
       "obtainVia": "Gil"
     },
@@ -1528,6 +1566,7 @@
       "materialIds": [
         8150
       ],
+      "craftOfId": 8038,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -1576,6 +1615,7 @@
       "materialIds": [
         7619
       ],
+      "craftOfId": 8039,
       "obtain": "craft"
     },
     {
@@ -1599,6 +1639,7 @@
       "materialIds": [
         6148
       ],
+      "craftOfId": 7619,
       "obtain": "gather"
     },
     {
@@ -1622,6 +1663,7 @@
       "materialIds": [
         4828
       ],
+      "craftOfId": 7619,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -1646,6 +1688,7 @@
       "materialIds": [
         5518
       ],
+      "craftOfId": 7619,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -1670,6 +1713,7 @@
       "materialIds": [
         6145
       ],
+      "craftOfId": 7619,
       "obtain": "gather"
     },
     {
@@ -1693,6 +1737,7 @@
       "materialIds": [
         8150
       ],
+      "craftOfId": 8039,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -1741,6 +1786,7 @@
       "materialIds": [
         10112
       ],
+      "craftOfId": 10100,
       "obtain": "buy",
       "obtainVia": "GC seals",
       "buyAlternative": "Hunt seals"
@@ -1766,6 +1812,7 @@
       "materialIds": [
         7596
       ],
+      "craftOfId": 10100,
       "obtain": "buy",
       "obtainVia": "GC seals"
     },
@@ -1790,6 +1837,7 @@
       "materialIds": [
         7590
       ],
+      "craftOfId": 10100,
       "obtain": "gather"
     },
     {
@@ -1837,6 +1885,7 @@
       "materialIds": [
         10113
       ],
+      "craftOfId": 10101,
       "obtain": "buy",
       "obtainVia": "GC seals",
       "buyAlternative": "Hunt seals"
@@ -1862,6 +1911,7 @@
       "materialIds": [
         7597
       ],
+      "craftOfId": 10101,
       "obtain": "buy",
       "obtainVia": "GC seals"
     },
@@ -1886,6 +1936,7 @@
       "materialIds": [
         7588
       ],
+      "craftOfId": 10101,
       "obtain": "gather"
     },
     {
@@ -1933,6 +1984,7 @@
       "materialIds": [
         10114
       ],
+      "craftOfId": 10102,
       "obtain": "buy",
       "obtainVia": "GC seals",
       "buyAlternative": "Hunt seals"
@@ -1958,6 +2010,7 @@
       "materialIds": [
         7597
       ],
+      "craftOfId": 10102,
       "obtain": "buy",
       "obtainVia": "GC seals"
     },
@@ -1982,6 +2035,7 @@
       "materialIds": [
         7588
       ],
+      "craftOfId": 10102,
       "obtain": "gather"
     },
     {
@@ -2029,6 +2083,7 @@
       "materialIds": [
         10115
       ],
+      "craftOfId": 10103,
       "obtain": "buy",
       "obtainVia": "GC seals",
       "buyAlternative": "Hunt seals"
@@ -2054,6 +2109,7 @@
       "materialIds": [
         7601
       ],
+      "craftOfId": 10103,
       "obtain": "buy",
       "obtainVia": "GC seals"
     },
@@ -2079,6 +2135,7 @@
       "materialIds": [
         5262
       ],
+      "craftOfId": 10103,
       "obtain": "craft"
     },
     {
@@ -2102,6 +2159,7 @@
       "materialIds": [
         5263
       ],
+      "craftOfId": 5262,
       "obtain": "gather"
     },
     {
@@ -2126,6 +2184,7 @@
       "materialIds": [
         5260
       ],
+      "craftOfId": 10103,
       "obtain": "craft"
     },
     {
@@ -2149,6 +2208,7 @@
       "materialIds": [
         5231
       ],
+      "craftOfId": 5260,
       "obtain": "gather"
     },
     {
@@ -2196,6 +2256,7 @@
       "materialIds": [
         10116
       ],
+      "craftOfId": 10104,
       "obtain": "buy",
       "obtainVia": "GC seals",
       "buyAlternative": "Hunt seals"
@@ -2221,6 +2282,7 @@
       "materialIds": [
         7599
       ],
+      "craftOfId": 10104,
       "obtain": "buy",
       "obtainVia": "GC seals"
     },
@@ -2245,6 +2307,7 @@
       "materialIds": [
         7591
       ],
+      "craftOfId": 10104,
       "obtain": "gather"
     },
     {
@@ -2292,6 +2355,7 @@
       "materialIds": [
         10117
       ],
+      "craftOfId": 10105,
       "obtain": "buy",
       "obtainVia": "GC seals",
       "buyAlternative": "Hunt seals"
@@ -2317,6 +2381,7 @@
       "materialIds": [
         7600
       ],
+      "craftOfId": 10105,
       "obtain": "buy",
       "obtainVia": "GC seals"
     },
@@ -2342,6 +2407,7 @@
       "materialIds": [
         7620
       ],
+      "craftOfId": 10105,
       "obtain": "craft"
     },
     {
@@ -2365,6 +2431,7 @@
       "materialIds": [
         6153
       ],
+      "craftOfId": 7620,
       "obtain": "buy",
       "obtainVia": "GC seals"
     },
@@ -2389,6 +2456,7 @@
       "materialIds": [
         5490
       ],
+      "craftOfId": 7620,
       "obtain": "buy",
       "obtainVia": "Gil"
     },
@@ -2437,6 +2505,7 @@
       "materialIds": [
         10118
       ],
+      "craftOfId": 10106,
       "obtain": "buy",
       "obtainVia": "GC seals",
       "buyAlternative": "Hunt seals"
@@ -2462,6 +2531,7 @@
       "materialIds": [
         7598
       ],
+      "craftOfId": 10106,
       "obtain": "buy",
       "obtainVia": "GC seals"
     },
@@ -2486,6 +2556,7 @@
       "materialIds": [
         5562
       ],
+      "craftOfId": 10106,
       "obtain": "gather"
     },
     {
@@ -2533,6 +2604,7 @@
       "materialIds": [
         10119
       ],
+      "craftOfId": 10107,
       "obtain": "buy",
       "obtainVia": "GC seals",
       "buyAlternative": "Hunt seals"
@@ -2558,6 +2630,7 @@
       "materialIds": [
         7605
       ],
+      "craftOfId": 10107,
       "obtain": "buy",
       "obtainVia": "GC seals"
     },
@@ -2582,6 +2655,7 @@
       "materialIds": [
         4841
       ],
+      "craftOfId": 10107,
       "obtain": "gather"
     },
     {
@@ -2605,6 +2679,7 @@
       "materialIds": [
         4777
       ],
+      "craftOfId": 10107,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -2629,6 +2704,7 @@
       "materialIds": [
         4829
       ],
+      "craftOfId": 10107,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -2678,6 +2754,7 @@
       "materialIds": [
         29661
       ],
+      "craftOfId": 29645,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -2702,6 +2779,7 @@
       "materialIds": [
         27685
       ],
+      "craftOfId": 29645,
       "obtain": "gather"
     },
     {
@@ -2750,6 +2828,7 @@
       "materialIds": [
         29662
       ],
+      "craftOfId": 29646,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -2774,6 +2853,7 @@
       "materialIds": [
         27699
       ],
+      "craftOfId": 29646,
       "obtain": "gather"
     },
     {
@@ -2822,6 +2902,7 @@
       "materialIds": [
         29663
       ],
+      "craftOfId": 29647,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -2846,6 +2927,7 @@
       "materialIds": [
         27699
       ],
+      "craftOfId": 29647,
       "obtain": "gather"
     },
     {
@@ -2894,6 +2976,7 @@
       "materialIds": [
         29664
       ],
+      "craftOfId": 29648,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -2918,6 +3001,7 @@
       "materialIds": [
         27699
       ],
+      "craftOfId": 29648,
       "obtain": "gather"
     },
     {
@@ -2966,6 +3050,7 @@
       "materialIds": [
         29665
       ],
+      "craftOfId": 29649,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -2990,6 +3075,7 @@
       "materialIds": [
         27734
       ],
+      "craftOfId": 29649,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -3039,6 +3125,7 @@
       "materialIds": [
         29666
       ],
+      "craftOfId": 29650,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -3063,6 +3150,7 @@
       "materialIds": [
         27753
       ],
+      "craftOfId": 29650,
       "obtain": "gather"
     },
     {
@@ -3111,6 +3199,7 @@
       "materialIds": [
         29667
       ],
+      "craftOfId": 29651,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -3135,6 +3224,7 @@
       "materialIds": [
         27774
       ],
+      "craftOfId": 29651,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -3184,6 +3274,7 @@
       "materialIds": [
         29668
       ],
+      "craftOfId": 29652,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -3208,6 +3299,7 @@
       "materialIds": [
         27968
       ],
+      "craftOfId": 29652,
       "obtain": "gather"
     },
     {
@@ -3366,6 +3458,7 @@
       "materialIds": [
         29661
       ],
+      "craftOfId": 29653,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -3390,6 +3483,7 @@
       "materialIds": [
         27686
       ],
+      "craftOfId": 29653,
       "obtain": "gather"
     },
     {
@@ -3438,6 +3532,7 @@
       "materialIds": [
         29662
       ],
+      "craftOfId": 29654,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -3462,6 +3557,7 @@
       "materialIds": [
         27701
       ],
+      "craftOfId": 29654,
       "obtain": "gather"
     },
     {
@@ -3485,6 +3581,7 @@
       "materialIds": [
         12537
       ],
+      "craftOfId": 29654,
       "obtain": "gather"
     },
     {
@@ -3533,6 +3630,7 @@
       "materialIds": [
         29663
       ],
+      "craftOfId": 29655,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -3557,6 +3655,7 @@
       "materialIds": [
         27701
       ],
+      "craftOfId": 29655,
       "obtain": "gather"
     },
     {
@@ -3580,6 +3679,7 @@
       "materialIds": [
         12537
       ],
+      "craftOfId": 29655,
       "obtain": "gather"
     },
     {
@@ -3628,6 +3728,7 @@
       "materialIds": [
         29664
       ],
+      "craftOfId": 29656,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -3652,6 +3753,7 @@
       "materialIds": [
         27803
       ],
+      "craftOfId": 29656,
       "obtain": "gather"
     },
     {
@@ -3700,6 +3802,7 @@
       "materialIds": [
         29665
       ],
+      "craftOfId": 29657,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -3724,6 +3827,7 @@
       "materialIds": [
         27735
       ],
+      "craftOfId": 29657,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -3748,6 +3852,7 @@
       "materialIds": [
         27817
       ],
+      "craftOfId": 29657,
       "obtain": "gather"
     },
     {
@@ -3796,6 +3901,7 @@
       "materialIds": [
         29666
       ],
+      "craftOfId": 29658,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -3820,6 +3926,7 @@
       "materialIds": [
         27756
       ],
+      "craftOfId": 29658,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -3844,6 +3951,7 @@
       "materialIds": [
         27776
       ],
+      "craftOfId": 29658,
       "obtain": "gather"
     },
     {
@@ -3867,6 +3975,7 @@
       "materialIds": [
         19907
       ],
+      "craftOfId": 29658,
       "obtain": "gather"
     },
     {
@@ -3915,6 +4024,7 @@
       "materialIds": [
         29667
       ],
+      "craftOfId": 29659,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -3939,6 +4049,7 @@
       "materialIds": [
         27776
       ],
+      "craftOfId": 29659,
       "obtain": "gather"
     },
     {
@@ -3962,6 +4073,7 @@
       "materialIds": [
         19907
       ],
+      "craftOfId": 29659,
       "obtain": "gather"
     },
     {
@@ -4010,6 +4122,7 @@
       "materialIds": [
         29668
       ],
+      "craftOfId": 29660,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -4034,6 +4147,7 @@
       "materialIds": [
         27826
       ],
+      "craftOfId": 29660,
       "obtain": "gather"
     },
     {
@@ -4191,6 +4305,7 @@
       "materialIds": [
         31117
       ],
+      "craftOfId": 31101,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -4215,6 +4330,7 @@
       "materialIds": [
         27687
       ],
+      "craftOfId": 31101,
       "obtain": "gather"
     },
     {
@@ -4262,6 +4378,7 @@
       "materialIds": [
         31118
       ],
+      "craftOfId": 31102,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -4286,6 +4403,7 @@
       "materialIds": [
         27703
       ],
+      "craftOfId": 31102,
       "obtain": "gather"
     },
     {
@@ -4333,6 +4451,7 @@
       "materialIds": [
         31119
       ],
+      "craftOfId": 31103,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -4357,6 +4476,7 @@
       "materialIds": [
         27703
       ],
+      "craftOfId": 31103,
       "obtain": "gather"
     },
     {
@@ -4404,6 +4524,7 @@
       "materialIds": [
         31120
       ],
+      "craftOfId": 31104,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -4428,6 +4549,7 @@
       "materialIds": [
         27702
       ],
+      "craftOfId": 31104,
       "obtain": "gather"
     },
     {
@@ -4475,6 +4597,7 @@
       "materialIds": [
         31121
       ],
+      "craftOfId": 31105,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -4499,6 +4622,7 @@
       "materialIds": [
         27817
       ],
+      "craftOfId": 31105,
       "obtain": "gather"
     },
     {
@@ -4546,6 +4670,7 @@
       "materialIds": [
         31122
       ],
+      "craftOfId": 31106,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -4570,6 +4695,7 @@
       "materialIds": [
         27759
       ],
+      "craftOfId": 31106,
       "obtain": "gather"
     },
     {
@@ -4617,6 +4743,7 @@
       "materialIds": [
         31123
       ],
+      "craftOfId": 31107,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -4641,6 +4768,7 @@
       "materialIds": [
         27773
       ],
+      "craftOfId": 31107,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -4689,6 +4817,7 @@
       "materialIds": [
         31124
       ],
+      "craftOfId": 31108,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -4713,6 +4842,7 @@
       "materialIds": [
         27820
       ],
+      "craftOfId": 31108,
       "obtain": "gather"
     },
     {
@@ -4870,6 +5000,7 @@
       "materialIds": [
         31117
       ],
+      "craftOfId": 31109,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -4894,6 +5025,7 @@
       "materialIds": [
         27687
       ],
+      "craftOfId": 31109,
       "obtain": "gather"
     },
     {
@@ -4941,6 +5073,7 @@
       "materialIds": [
         31118
       ],
+      "craftOfId": 31110,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -4965,6 +5098,7 @@
       "materialIds": [
         27703
       ],
+      "craftOfId": 31110,
       "obtain": "gather"
     },
     {
@@ -4988,6 +5122,7 @@
       "materialIds": [
         12534
       ],
+      "craftOfId": 31110,
       "obtain": "gather"
     },
     {
@@ -5035,6 +5170,7 @@
       "materialIds": [
         31119
       ],
+      "craftOfId": 31111,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -5059,6 +5195,7 @@
       "materialIds": [
         27703
       ],
+      "craftOfId": 31111,
       "obtain": "gather"
     },
     {
@@ -5082,6 +5219,7 @@
       "materialIds": [
         12534
       ],
+      "craftOfId": 31111,
       "obtain": "gather"
     },
     {
@@ -5129,6 +5267,7 @@
       "materialIds": [
         31120
       ],
+      "craftOfId": 31112,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -5153,6 +5292,7 @@
       "materialIds": [
         27702
       ],
+      "craftOfId": 31112,
       "obtain": "gather"
     },
     {
@@ -5176,6 +5316,7 @@
       "materialIds": [
         12531
       ],
+      "craftOfId": 31112,
       "obtain": "gather"
     },
     {
@@ -5223,6 +5364,7 @@
       "materialIds": [
         31121
       ],
+      "craftOfId": 31113,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -5247,6 +5389,7 @@
       "materialIds": [
         27736
       ],
+      "craftOfId": 31113,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -5271,6 +5414,7 @@
       "materialIds": [
         27817
       ],
+      "craftOfId": 31113,
       "obtain": "gather"
     },
     {
@@ -5318,6 +5462,7 @@
       "materialIds": [
         31122
       ],
+      "craftOfId": 31114,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -5342,6 +5487,7 @@
       "materialIds": [
         27759
       ],
+      "craftOfId": 31114,
       "obtain": "gather"
     },
     {
@@ -5389,6 +5535,7 @@
       "materialIds": [
         31123
       ],
+      "craftOfId": 31115,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -5413,6 +5560,7 @@
       "materialIds": [
         27776
       ],
+      "craftOfId": 31115,
       "obtain": "gather"
     },
     {
@@ -5436,6 +5584,7 @@
       "materialIds": [
         19907
       ],
+      "craftOfId": 31115,
       "obtain": "gather"
     },
     {
@@ -5483,6 +5632,7 @@
       "materialIds": [
         31124
       ],
+      "craftOfId": 31116,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -5507,6 +5657,7 @@
       "materialIds": [
         27826
       ],
+      "craftOfId": 31116,
       "obtain": "gather"
     },
     {
@@ -5664,6 +5815,7 @@
       "materialIds": [
         31758
       ],
+      "craftOfId": 31750,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -5688,6 +5840,7 @@
       "materialIds": [
         31991
       ],
+      "craftOfId": 31750,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -5712,6 +5865,7 @@
       "materialIds": [
         31995
       ],
+      "craftOfId": 31750,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -5760,6 +5914,7 @@
       "materialIds": [
         31759
       ],
+      "craftOfId": 31751,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -5784,6 +5939,7 @@
       "materialIds": [
         31996
       ],
+      "craftOfId": 31751,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -5808,6 +5964,7 @@
       "materialIds": [
         31999
       ],
+      "craftOfId": 31751,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -5856,6 +6013,7 @@
       "materialIds": [
         31760
       ],
+      "craftOfId": 31752,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -5880,6 +6038,7 @@
       "materialIds": [
         31996
       ],
+      "craftOfId": 31752,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -5904,6 +6063,7 @@
       "materialIds": [
         32000
       ],
+      "craftOfId": 31752,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -5952,6 +6112,7 @@
       "materialIds": [
         31761
       ],
+      "craftOfId": 31753,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -5976,6 +6137,7 @@
       "materialIds": [
         31999
       ],
+      "craftOfId": 31753,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -6000,6 +6162,7 @@
       "materialIds": [
         31995
       ],
+      "craftOfId": 31753,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -6048,6 +6211,7 @@
       "materialIds": [
         31762
       ],
+      "craftOfId": 31754,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -6072,6 +6236,7 @@
       "materialIds": [
         31991
       ],
+      "craftOfId": 31754,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -6096,6 +6261,7 @@
       "materialIds": [
         31993
       ],
+      "craftOfId": 31754,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -6144,6 +6310,7 @@
       "materialIds": [
         31763
       ],
+      "craftOfId": 31755,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -6168,6 +6335,7 @@
       "materialIds": [
         31994
       ],
+      "craftOfId": 31755,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -6192,6 +6360,7 @@
       "materialIds": [
         31998
       ],
+      "craftOfId": 31755,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -6240,6 +6409,7 @@
       "materialIds": [
         31764
       ],
+      "craftOfId": 31756,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -6264,6 +6434,7 @@
       "materialIds": [
         31997
       ],
+      "craftOfId": 31756,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -6288,6 +6459,7 @@
       "materialIds": [
         31992
       ],
+      "craftOfId": 31756,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -6336,6 +6508,7 @@
       "materialIds": [
         31765
       ],
+      "craftOfId": 31757,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -6360,6 +6533,7 @@
       "materialIds": [
         31997
       ],
+      "craftOfId": 31757,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -6384,6 +6558,7 @@
       "materialIds": [
         31998
       ],
+      "craftOfId": 31757,
       "obtain": "gather",
       "obtainVia": "Diadem"
     },
@@ -6564,6 +6739,7 @@
       "materialIds": [
         38748
       ],
+      "craftOfId": 38756,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -6588,6 +6764,7 @@
       "materialIds": [
         36193
       ],
+      "craftOfId": 38756,
       "obtain": "gather"
     },
     {
@@ -6635,6 +6812,7 @@
       "materialIds": [
         38749
       ],
+      "craftOfId": 38757,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -6659,6 +6837,7 @@
       "materialIds": [
         36176
       ],
+      "craftOfId": 38757,
       "obtain": "gather"
     },
     {
@@ -6706,6 +6885,7 @@
       "materialIds": [
         38750
       ],
+      "craftOfId": 38758,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -6730,6 +6910,7 @@
       "materialIds": [
         36193
       ],
+      "craftOfId": 38758,
       "obtain": "gather"
     },
     {
@@ -6777,6 +6958,7 @@
       "materialIds": [
         38751
       ],
+      "craftOfId": 38759,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -6801,6 +6983,7 @@
       "materialIds": [
         36164
       ],
+      "craftOfId": 38759,
       "obtain": "gather"
     },
     {
@@ -6848,6 +7031,7 @@
       "materialIds": [
         38752
       ],
+      "craftOfId": 38760,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -6872,6 +7056,7 @@
       "materialIds": [
         36203
       ],
+      "craftOfId": 38760,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -6920,6 +7105,7 @@
       "materialIds": [
         38753
       ],
+      "craftOfId": 38761,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -6944,6 +7130,7 @@
       "materialIds": [
         36203
       ],
+      "craftOfId": 38761,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -6992,6 +7179,7 @@
       "materialIds": [
         38754
       ],
+      "craftOfId": 38762,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -7016,6 +7204,7 @@
       "materialIds": [
         36260
       ],
+      "craftOfId": 38762,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -7064,6 +7253,7 @@
       "materialIds": [
         38755
       ],
+      "craftOfId": 38763,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -7088,6 +7278,7 @@
       "materialIds": [
         36094
       ],
+      "craftOfId": 38763,
       "obtain": "gather"
     },
     {
@@ -7135,6 +7326,7 @@
       "materialIds": [
         38748
       ],
+      "craftOfId": 38764,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -7160,6 +7352,7 @@
       "materialIds": [
         36200
       ],
+      "craftOfId": 38764,
       "obtain": "craft"
     },
     {
@@ -7183,6 +7376,7 @@
       "materialIds": [
         36194
       ],
+      "craftOfId": 36200,
       "obtain": "gather"
     },
     {
@@ -7207,6 +7401,7 @@
       "materialIds": [
         36172
       ],
+      "craftOfId": 38764,
       "obtain": "craft"
     },
     {
@@ -7230,6 +7425,7 @@
       "materialIds": [
         36166
       ],
+      "craftOfId": 36172,
       "obtain": "gather"
     },
     {
@@ -7253,6 +7449,7 @@
       "materialIds": [
         27703
       ],
+      "craftOfId": 36172,
       "obtain": "gather"
     },
     {
@@ -7300,6 +7497,7 @@
       "materialIds": [
         38749
       ],
+      "craftOfId": 38765,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -7325,6 +7523,7 @@
       "materialIds": [
         36186
       ],
+      "craftOfId": 38765,
       "obtain": "craft"
     },
     {
@@ -7348,6 +7547,7 @@
       "materialIds": [
         36178
       ],
+      "craftOfId": 36186,
       "obtain": "gather"
     },
     {
@@ -7371,6 +7571,7 @@
       "materialIds": [
         36181
       ],
+      "craftOfId": 36186,
       "obtain": "gather"
     },
     {
@@ -7395,6 +7596,7 @@
       "materialIds": [
         36172
       ],
+      "craftOfId": 38765,
       "obtain": "craft"
     },
     {
@@ -7418,6 +7620,7 @@
       "materialIds": [
         36166
       ],
+      "craftOfId": 36172,
       "obtain": "gather"
     },
     {
@@ -7441,6 +7644,7 @@
       "materialIds": [
         27703
       ],
+      "craftOfId": 36172,
       "obtain": "gather"
     },
     {
@@ -7488,6 +7692,7 @@
       "materialIds": [
         38750
       ],
+      "craftOfId": 38766,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -7513,6 +7718,7 @@
       "materialIds": [
         36200
       ],
+      "craftOfId": 38766,
       "obtain": "craft"
     },
     {
@@ -7536,6 +7742,7 @@
       "materialIds": [
         36194
       ],
+      "craftOfId": 36200,
       "obtain": "gather"
     },
     {
@@ -7560,6 +7767,7 @@
       "materialIds": [
         36172
       ],
+      "craftOfId": 38766,
       "obtain": "craft"
     },
     {
@@ -7583,6 +7791,7 @@
       "materialIds": [
         36166
       ],
+      "craftOfId": 36172,
       "obtain": "gather"
     },
     {
@@ -7606,6 +7815,7 @@
       "materialIds": [
         27703
       ],
+      "craftOfId": 36172,
       "obtain": "gather"
     },
     {
@@ -7653,6 +7863,7 @@
       "materialIds": [
         38751
       ],
+      "craftOfId": 38767,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -7678,6 +7889,7 @@
       "materialIds": [
         36186
       ],
+      "craftOfId": 38767,
       "obtain": "craft"
     },
     {
@@ -7701,6 +7913,7 @@
       "materialIds": [
         36178
       ],
+      "craftOfId": 36186,
       "obtain": "gather"
     },
     {
@@ -7724,6 +7937,7 @@
       "materialIds": [
         36181
       ],
+      "craftOfId": 36186,
       "obtain": "gather"
     },
     {
@@ -7748,6 +7962,7 @@
       "materialIds": [
         36172
       ],
+      "craftOfId": 38767,
       "obtain": "craft"
     },
     {
@@ -7771,6 +7986,7 @@
       "materialIds": [
         36166
       ],
+      "craftOfId": 36172,
       "obtain": "gather"
     },
     {
@@ -7794,6 +8010,7 @@
       "materialIds": [
         27703
       ],
+      "craftOfId": 36172,
       "obtain": "gather"
     },
     {
@@ -7841,6 +8058,7 @@
       "materialIds": [
         38752
       ],
+      "craftOfId": 38768,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -7866,6 +8084,7 @@
       "materialIds": [
         36200
       ],
+      "craftOfId": 38768,
       "obtain": "craft"
     },
     {
@@ -7889,6 +8108,7 @@
       "materialIds": [
         36194
       ],
+      "craftOfId": 36200,
       "obtain": "gather"
     },
     {
@@ -7913,6 +8133,7 @@
       "materialIds": [
         36212
       ],
+      "craftOfId": 38768,
       "obtain": "craft"
     },
     {
@@ -7936,6 +8157,7 @@
       "materialIds": [
         36206
       ],
+      "craftOfId": 36212,
       "obtain": "gather"
     },
     {
@@ -7983,6 +8205,7 @@
       "materialIds": [
         38753
       ],
+      "craftOfId": 38769,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -8008,6 +8231,7 @@
       "materialIds": [
         36212
       ],
+      "craftOfId": 38769,
       "obtain": "craft"
     },
     {
@@ -8031,6 +8255,7 @@
       "materialIds": [
         36206
       ],
+      "craftOfId": 36212,
       "obtain": "gather"
     },
     {
@@ -8055,6 +8280,7 @@
       "materialIds": [
         36251
       ],
+      "craftOfId": 38769,
       "obtain": "craft"
     },
     {
@@ -8078,6 +8304,7 @@
       "materialIds": [
         36246
       ],
+      "craftOfId": 36251,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -8102,6 +8329,7 @@
       "materialIds": [
         36241
       ],
+      "craftOfId": 36251,
       "obtain": "gather"
     },
     {
@@ -8149,6 +8377,7 @@
       "materialIds": [
         38754
       ],
+      "craftOfId": 38770,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -8174,6 +8403,7 @@
       "materialIds": [
         36229
       ],
+      "craftOfId": 38770,
       "obtain": "craft"
     },
     {
@@ -8197,6 +8427,7 @@
       "materialIds": [
         27782
       ],
+      "craftOfId": 36229,
       "obtain": "gather"
     },
     {
@@ -8220,6 +8451,7 @@
       "materialIds": [
         36258
       ],
+      "craftOfId": 36229,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -8244,6 +8476,7 @@
       "materialIds": [
         27783
       ],
+      "craftOfId": 36229,
       "obtain": "gather"
     },
     {
@@ -8268,6 +8501,7 @@
       "materialIds": [
         36231
       ],
+      "craftOfId": 38770,
       "obtain": "craft"
     },
     {
@@ -8291,6 +8525,7 @@
       "materialIds": [
         27782
       ],
+      "craftOfId": 36231,
       "obtain": "gather"
     },
     {
@@ -8314,6 +8549,7 @@
       "materialIds": [
         36258
       ],
+      "craftOfId": 36231,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -8338,6 +8574,7 @@
       "materialIds": [
         27784
       ],
+      "craftOfId": 36231,
       "obtain": "gather"
     },
     {
@@ -8385,6 +8622,7 @@
       "materialIds": [
         38755
       ],
+      "craftOfId": 38771,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -8410,6 +8648,7 @@
       "materialIds": [
         36077
       ],
+      "craftOfId": 38771,
       "obtain": "craft"
     },
     {
@@ -8433,6 +8672,7 @@
       "materialIds": [
         36083
       ],
+      "craftOfId": 36077,
       "obtain": "gather"
     },
     {
@@ -8457,6 +8697,7 @@
       "materialIds": [
         36080
       ],
+      "craftOfId": 38771,
       "obtain": "craft"
     },
     {
@@ -8480,6 +8721,7 @@
       "materialIds": [
         36086
       ],
+      "craftOfId": 36080,
       "obtain": "gather"
     },
     {
@@ -8527,6 +8769,7 @@
       "materialIds": [
         39765
       ],
+      "craftOfId": 39773,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -8552,6 +8795,7 @@
       "materialIds": [
         36198
       ],
+      "craftOfId": 39773,
       "obtain": "craft"
     },
     {
@@ -8575,6 +8819,7 @@
       "materialIds": [
         36192
       ],
+      "craftOfId": 36198,
       "obtain": "gather"
     },
     {
@@ -8599,6 +8844,7 @@
       "materialIds": [
         7026
       ],
+      "craftOfId": 39773,
       "obtain": "craft"
     },
     {
@@ -8622,6 +8868,7 @@
       "materialIds": [
         5346
       ],
+      "craftOfId": 7026,
       "obtain": "gather"
     },
     {
@@ -8645,6 +8892,7 @@
       "materialIds": [
         5343
       ],
+      "craftOfId": 7026,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -8669,6 +8917,7 @@
       "materialIds": [
         5516
       ],
+      "craftOfId": 7026,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -8717,6 +8966,7 @@
       "materialIds": [
         39766
       ],
+      "craftOfId": 39774,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -8742,6 +8992,7 @@
       "materialIds": [
         36183
       ],
+      "craftOfId": 39774,
       "obtain": "craft"
     },
     {
@@ -8765,6 +9016,7 @@
       "materialIds": [
         36175
       ],
+      "craftOfId": 36183,
       "obtain": "gather"
     },
     {
@@ -8788,6 +9040,7 @@
       "materialIds": [
         5107
       ],
+      "craftOfId": 36183,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -8813,6 +9066,7 @@
       "materialIds": [
         19943
       ],
+      "craftOfId": 39774,
       "obtain": "craft",
       "buyAlternative": "Gil"
     },
@@ -8837,6 +9091,7 @@
       "materialIds": [
         19953
       ],
+      "craftOfId": 19943,
       "obtain": "gather"
     },
     {
@@ -8860,6 +9115,7 @@
       "materialIds": [
         5111
       ],
+      "craftOfId": 19943,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -8908,6 +9164,7 @@
       "materialIds": [
         39767
       ],
+      "craftOfId": 39775,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -8933,6 +9190,7 @@
       "materialIds": [
         36171
       ],
+      "craftOfId": 39775,
       "obtain": "craft"
     },
     {
@@ -8956,6 +9214,7 @@
       "materialIds": [
         36165
       ],
+      "craftOfId": 36171,
       "obtain": "gather"
     },
     {
@@ -8979,6 +9238,7 @@
       "materialIds": [
         19957
       ],
+      "craftOfId": 36171,
       "obtain": "gather"
     },
     {
@@ -9003,6 +9263,7 @@
       "materialIds": [
         12610
       ],
+      "craftOfId": 39775,
       "obtain": "craft"
     },
     {
@@ -9026,6 +9287,7 @@
       "materialIds": [
         5523
       ],
+      "craftOfId": 12610,
       "obtain": "gather"
     },
     {
@@ -9049,6 +9311,7 @@
       "materialIds": [
         5491
       ],
+      "craftOfId": 12610,
       "obtain": "gather"
     },
     {
@@ -9072,6 +9335,7 @@
       "materialIds": [
         5518
       ],
+      "craftOfId": 12610,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -9096,6 +9360,7 @@
       "materialIds": [
         5274
       ],
+      "craftOfId": 12610,
       "obtain": "buy",
       "obtainVia": "GC seals"
     },
@@ -9144,6 +9409,7 @@
       "materialIds": [
         39768
       ],
+      "craftOfId": 39776,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -9169,6 +9435,7 @@
       "materialIds": [
         36183
       ],
+      "craftOfId": 39776,
       "obtain": "craft"
     },
     {
@@ -9192,6 +9459,7 @@
       "materialIds": [
         36175
       ],
+      "craftOfId": 36183,
       "obtain": "gather"
     },
     {
@@ -9215,6 +9483,7 @@
       "materialIds": [
         5107
       ],
+      "craftOfId": 36183,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -9240,6 +9509,7 @@
       "materialIds": [
         27710
       ],
+      "craftOfId": 39776,
       "obtain": "craft"
     },
     {
@@ -9263,6 +9533,7 @@
       "materialIds": [
         27699
       ],
+      "craftOfId": 27710,
       "obtain": "gather"
     },
     {
@@ -9286,6 +9557,7 @@
       "materialIds": [
         5113
       ],
+      "craftOfId": 27710,
       "obtain": "gather"
     },
     {
@@ -9333,6 +9605,7 @@
       "materialIds": [
         39769
       ],
+      "craftOfId": 39777,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -9358,6 +9631,7 @@
       "materialIds": [
         36250
       ],
+      "craftOfId": 39777,
       "obtain": "craft"
     },
     {
@@ -9381,6 +9655,7 @@
       "materialIds": [
         36245
       ],
+      "craftOfId": 36250,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -9405,6 +9680,7 @@
       "materialIds": [
         36241
       ],
+      "craftOfId": 36250,
       "obtain": "gather"
     },
     {
@@ -9429,6 +9705,7 @@
       "materialIds": [
         27748
       ],
+      "craftOfId": 39777,
       "obtain": "craft"
     },
     {
@@ -9452,6 +9729,7 @@
       "materialIds": [
         27750
       ],
+      "craftOfId": 27748,
       "obtain": "gather"
     },
     {
@@ -9475,6 +9753,7 @@
       "materialIds": [
         5491
       ],
+      "craftOfId": 27748,
       "obtain": "gather"
     },
     {
@@ -9522,6 +9801,7 @@
       "materialIds": [
         39770
       ],
+      "craftOfId": 39778,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -9547,6 +9827,7 @@
       "materialIds": [
         36171
       ],
+      "craftOfId": 39778,
       "obtain": "craft"
     },
     {
@@ -9570,6 +9851,7 @@
       "materialIds": [
         36165
       ],
+      "craftOfId": 36171,
       "obtain": "gather"
     },
     {
@@ -9593,6 +9875,7 @@
       "materialIds": [
         19957
       ],
+      "craftOfId": 36171,
       "obtain": "gather"
     },
     {
@@ -9617,6 +9900,7 @@
       "materialIds": [
         7026
       ],
+      "craftOfId": 39778,
       "obtain": "craft"
     },
     {
@@ -9640,6 +9924,7 @@
       "materialIds": [
         5346
       ],
+      "craftOfId": 7026,
       "obtain": "gather"
     },
     {
@@ -9663,6 +9948,7 @@
       "materialIds": [
         5343
       ],
+      "craftOfId": 7026,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -9687,6 +9973,7 @@
       "materialIds": [
         5516
       ],
+      "craftOfId": 7026,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -9735,6 +10022,7 @@
       "materialIds": [
         39771
       ],
+      "craftOfId": 39779,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -9760,6 +10048,7 @@
       "materialIds": [
         36230
       ],
+      "craftOfId": 39779,
       "obtain": "craft"
     },
     {
@@ -9783,6 +10072,7 @@
       "materialIds": [
         27782
       ],
+      "craftOfId": 36230,
       "obtain": "gather"
     },
     {
@@ -9806,6 +10096,7 @@
       "materialIds": [
         36258
       ],
+      "craftOfId": 36230,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -9830,6 +10121,7 @@
       "materialIds": [
         27780
       ],
+      "craftOfId": 36230,
       "obtain": "gather"
     },
     {
@@ -9854,6 +10146,7 @@
       "materialIds": [
         27778
       ],
+      "craftOfId": 39779,
       "obtain": "craft"
     },
     {
@@ -9877,6 +10170,7 @@
       "materialIds": [
         27763
       ],
+      "craftOfId": 27778,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -9901,6 +10195,7 @@
       "materialIds": [
         27774
       ],
+      "craftOfId": 27778,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -9925,6 +10220,7 @@
       "materialIds": [
         27782
       ],
+      "craftOfId": 27778,
       "obtain": "gather"
     },
     {
@@ -9972,6 +10268,7 @@
       "materialIds": [
         39772
       ],
+      "craftOfId": 39780,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -9997,6 +10294,7 @@
       "materialIds": [
         36078
       ],
+      "craftOfId": 39780,
       "obtain": "craft"
     },
     {
@@ -10020,6 +10318,7 @@
       "materialIds": [
         36084
       ],
+      "craftOfId": 36078,
       "obtain": "gather"
     },
     {
@@ -10044,6 +10343,7 @@
       "materialIds": [
         27841
       ],
+      "craftOfId": 39780,
       "obtain": "craft"
     },
     {
@@ -10067,6 +10367,7 @@
       "materialIds": [
         27832
       ],
+      "craftOfId": 27841,
       "obtain": "gather"
     },
     {
@@ -10114,6 +10415,7 @@
       "materialIds": [
         39765
       ],
+      "craftOfId": 39781,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -10139,6 +10441,7 @@
       "materialIds": [
         36200
       ],
+      "craftOfId": 39781,
       "obtain": "craft"
     },
     {
@@ -10162,6 +10465,7 @@
       "materialIds": [
         36194
       ],
+      "craftOfId": 36200,
       "obtain": "gather"
     },
     {
@@ -10186,6 +10490,7 @@
       "materialIds": [
         36199
       ],
+      "craftOfId": 39781,
       "obtain": "craft"
     },
     {
@@ -10209,6 +10514,7 @@
       "materialIds": [
         36193
       ],
+      "craftOfId": 36199,
       "obtain": "gather"
     },
     {
@@ -10233,6 +10539,7 @@
       "materialIds": [
         36171
       ],
+      "craftOfId": 39781,
       "obtain": "craft"
     },
     {
@@ -10256,6 +10563,7 @@
       "materialIds": [
         36165
       ],
+      "craftOfId": 36171,
       "obtain": "gather"
     },
     {
@@ -10279,6 +10587,7 @@
       "materialIds": [
         19957
       ],
+      "craftOfId": 36171,
       "obtain": "gather"
     },
     {
@@ -10326,6 +10635,7 @@
       "materialIds": [
         39766
       ],
+      "craftOfId": 39782,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -10351,6 +10661,7 @@
       "materialIds": [
         36172
       ],
+      "craftOfId": 39782,
       "obtain": "craft"
     },
     {
@@ -10374,6 +10685,7 @@
       "materialIds": [
         36166
       ],
+      "craftOfId": 36172,
       "obtain": "gather"
     },
     {
@@ -10397,6 +10709,7 @@
       "materialIds": [
         27703
       ],
+      "craftOfId": 36172,
       "obtain": "gather"
     },
     {
@@ -10421,6 +10734,7 @@
       "materialIds": [
         36171
       ],
+      "craftOfId": 39782,
       "obtain": "craft"
     },
     {
@@ -10444,6 +10758,7 @@
       "materialIds": [
         36165
       ],
+      "craftOfId": 36171,
       "obtain": "gather"
     },
     {
@@ -10467,6 +10782,7 @@
       "materialIds": [
         19957
       ],
+      "craftOfId": 36171,
       "obtain": "gather"
     },
     {
@@ -10491,6 +10807,7 @@
       "materialIds": [
         36184
       ],
+      "craftOfId": 39782,
       "obtain": "craft"
     },
     {
@@ -10514,6 +10831,7 @@
       "materialIds": [
         36176
       ],
+      "craftOfId": 36184,
       "obtain": "gather"
     },
     {
@@ -10537,6 +10855,7 @@
       "materialIds": [
         5110
       ],
+      "craftOfId": 36184,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -10585,6 +10904,7 @@
       "materialIds": [
         39767
       ],
+      "craftOfId": 39783,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -10610,6 +10930,7 @@
       "materialIds": [
         36172
       ],
+      "craftOfId": 39783,
       "obtain": "craft"
     },
     {
@@ -10633,6 +10954,7 @@
       "materialIds": [
         36166
       ],
+      "craftOfId": 36172,
       "obtain": "gather"
     },
     {
@@ -10656,6 +10978,7 @@
       "materialIds": [
         27703
       ],
+      "craftOfId": 36172,
       "obtain": "gather"
     },
     {
@@ -10680,6 +11003,7 @@
       "materialIds": [
         36171
       ],
+      "craftOfId": 39783,
       "obtain": "craft"
     },
     {
@@ -10703,6 +11027,7 @@
       "materialIds": [
         36165
       ],
+      "craftOfId": 36171,
       "obtain": "gather"
     },
     {
@@ -10726,6 +11051,7 @@
       "materialIds": [
         19957
       ],
+      "craftOfId": 36171,
       "obtain": "gather"
     },
     {
@@ -10750,6 +11076,7 @@
       "materialIds": [
         36199
       ],
+      "craftOfId": 39783,
       "obtain": "craft"
     },
     {
@@ -10773,6 +11100,7 @@
       "materialIds": [
         36193
       ],
+      "craftOfId": 36199,
       "obtain": "gather"
     },
     {
@@ -10820,6 +11148,7 @@
       "materialIds": [
         39768
       ],
+      "craftOfId": 39784,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -10845,6 +11174,7 @@
       "materialIds": [
         36186
       ],
+      "craftOfId": 39784,
       "obtain": "craft"
     },
     {
@@ -10868,6 +11198,7 @@
       "materialIds": [
         36178
       ],
+      "craftOfId": 36186,
       "obtain": "gather"
     },
     {
@@ -10891,6 +11222,7 @@
       "materialIds": [
         36181
       ],
+      "craftOfId": 36186,
       "obtain": "gather"
     },
     {
@@ -10915,6 +11247,7 @@
       "materialIds": [
         36184
       ],
+      "craftOfId": 39784,
       "obtain": "craft"
     },
     {
@@ -10938,6 +11271,7 @@
       "materialIds": [
         36176
       ],
+      "craftOfId": 36184,
       "obtain": "gather"
     },
     {
@@ -10961,6 +11295,7 @@
       "materialIds": [
         5110
       ],
+      "craftOfId": 36184,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -10986,6 +11321,7 @@
       "materialIds": [
         36171
       ],
+      "craftOfId": 39784,
       "obtain": "craft"
     },
     {
@@ -11009,6 +11345,7 @@
       "materialIds": [
         36165
       ],
+      "craftOfId": 36171,
       "obtain": "gather"
     },
     {
@@ -11032,6 +11369,7 @@
       "materialIds": [
         19957
       ],
+      "craftOfId": 36171,
       "obtain": "gather"
     },
     {
@@ -11079,6 +11417,7 @@
       "materialIds": [
         39769
       ],
+      "craftOfId": 39785,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -11104,6 +11443,7 @@
       "materialIds": [
         36251
       ],
+      "craftOfId": 39785,
       "obtain": "craft"
     },
     {
@@ -11127,6 +11467,7 @@
       "materialIds": [
         36246
       ],
+      "craftOfId": 36251,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -11151,6 +11492,7 @@
       "materialIds": [
         36241
       ],
+      "craftOfId": 36251,
       "obtain": "gather"
     },
     {
@@ -11175,6 +11517,7 @@
       "materialIds": [
         36184
       ],
+      "craftOfId": 39785,
       "obtain": "craft"
     },
     {
@@ -11198,6 +11541,7 @@
       "materialIds": [
         36176
       ],
+      "craftOfId": 36184,
       "obtain": "gather"
     },
     {
@@ -11221,6 +11565,7 @@
       "materialIds": [
         5110
       ],
+      "craftOfId": 36184,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -11245,6 +11590,7 @@
       "materialIds": [
         5348
       ],
+      "craftOfId": 39785,
       "obtain": "buy",
       "obtainVia": "Market Board"
     },
@@ -11293,6 +11639,7 @@
       "materialIds": [
         39770
       ],
+      "craftOfId": 39786,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -11318,6 +11665,7 @@
       "materialIds": [
         36212
       ],
+      "craftOfId": 39786,
       "obtain": "craft"
     },
     {
@@ -11341,6 +11689,7 @@
       "materialIds": [
         36206
       ],
+      "craftOfId": 36212,
       "obtain": "gather"
     },
     {
@@ -11365,6 +11714,7 @@
       "materialIds": [
         36211
       ],
+      "craftOfId": 39786,
       "obtain": "craft"
     },
     {
@@ -11388,6 +11738,7 @@
       "materialIds": [
         36205
       ],
+      "craftOfId": 36211,
       "obtain": "gather"
     },
     {
@@ -11412,6 +11763,7 @@
       "materialIds": [
         36249
       ],
+      "craftOfId": 39786,
       "obtain": "craft"
     },
     {
@@ -11435,6 +11787,7 @@
       "materialIds": [
         36244
       ],
+      "craftOfId": 36249,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -11459,6 +11812,7 @@
       "materialIds": [
         36241
       ],
+      "craftOfId": 36249,
       "obtain": "gather"
     },
     {
@@ -11506,6 +11860,7 @@
       "materialIds": [
         39771
       ],
+      "craftOfId": 39787,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -11531,6 +11886,7 @@
       "materialIds": [
         36199
       ],
+      "craftOfId": 39787,
       "obtain": "craft"
     },
     {
@@ -11554,6 +11910,7 @@
       "materialIds": [
         36193
       ],
+      "craftOfId": 36199,
       "obtain": "gather"
     },
     {
@@ -11578,6 +11935,7 @@
       "materialIds": [
         36229
       ],
+      "craftOfId": 39787,
       "obtain": "craft"
     },
     {
@@ -11601,6 +11959,7 @@
       "materialIds": [
         27782
       ],
+      "craftOfId": 36229,
       "obtain": "gather"
     },
     {
@@ -11624,6 +11983,7 @@
       "materialIds": [
         36258
       ],
+      "craftOfId": 36229,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -11648,6 +12008,7 @@
       "materialIds": [
         27783
       ],
+      "craftOfId": 36229,
       "obtain": "gather"
     },
     {
@@ -11672,6 +12033,7 @@
       "materialIds": [
         27778
       ],
+      "craftOfId": 39787,
       "obtain": "craft"
     },
     {
@@ -11695,6 +12057,7 @@
       "materialIds": [
         27763
       ],
+      "craftOfId": 27778,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -11719,6 +12082,7 @@
       "materialIds": [
         27774
       ],
+      "craftOfId": 27778,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -11743,6 +12107,7 @@
       "materialIds": [
         27782
       ],
+      "craftOfId": 27778,
       "obtain": "gather"
     },
     {
@@ -11790,6 +12155,7 @@
       "materialIds": [
         39772
       ],
+      "craftOfId": 39788,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -11815,6 +12181,7 @@
       "materialIds": [
         36079
       ],
+      "craftOfId": 39788,
       "obtain": "craft"
     },
     {
@@ -11838,6 +12205,7 @@
       "materialIds": [
         36085
       ],
+      "craftOfId": 36079,
       "obtain": "gather"
     },
     {
@@ -11862,6 +12230,7 @@
       "materialIds": [
         36081
       ],
+      "craftOfId": 39788,
       "obtain": "craft"
     },
     {
@@ -11885,6 +12254,7 @@
       "materialIds": [
         36255
       ],
+      "craftOfId": 36081,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -11910,6 +12280,7 @@
       "materialIds": [
         12908
       ],
+      "craftOfId": 39788,
       "obtain": "craft"
     },
     {
@@ -11933,6 +12304,7 @@
       "materialIds": [
         12880
       ],
+      "craftOfId": 12908,
       "obtain": "gather"
     },
     {
@@ -11956,6 +12328,7 @@
       "materialIds": [
         12631
       ],
+      "craftOfId": 12908,
       "obtain": "gather"
     },
     {
@@ -11979,6 +12352,7 @@
       "materialIds": [
         12901
       ],
+      "craftOfId": 12908,
       "obtain": "gather",
       "buyAlternative": "Gil"
     },
@@ -12027,6 +12401,7 @@
       "materialIds": [
         41246
       ],
+      "craftOfId": 41254,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -12051,6 +12426,7 @@
       "materialIds": [
         36194
       ],
+      "craftOfId": 41254,
       "obtain": "gather"
     },
     {
@@ -12074,6 +12450,7 @@
       "materialIds": [
         5230
       ],
+      "craftOfId": 41254,
       "obtain": "gather"
     },
     {
@@ -12121,6 +12498,7 @@
       "materialIds": [
         41247
       ],
+      "craftOfId": 41255,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -12145,6 +12523,7 @@
       "materialIds": [
         36166
       ],
+      "craftOfId": 41255,
       "obtain": "gather"
     },
     {
@@ -12168,6 +12547,7 @@
       "materialIds": [
         36178
       ],
+      "craftOfId": 41255,
       "obtain": "gather"
     },
     {
@@ -12215,6 +12595,7 @@
       "materialIds": [
         41248
       ],
+      "craftOfId": 41256,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -12239,6 +12620,7 @@
       "materialIds": [
         27697
       ],
+      "craftOfId": 41256,
       "obtain": "gather"
     },
     {
@@ -12262,6 +12644,7 @@
       "materialIds": [
         36190
       ],
+      "craftOfId": 41256,
       "obtain": "gather"
     },
     {
@@ -12309,6 +12692,7 @@
       "materialIds": [
         41249
       ],
+      "craftOfId": 41257,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -12333,6 +12717,7 @@
       "materialIds": [
         36175
       ],
+      "craftOfId": 41257,
       "obtain": "gather"
     },
     {
@@ -12356,6 +12741,7 @@
       "materialIds": [
         36164
       ],
+      "craftOfId": 41257,
       "obtain": "gather"
     },
     {
@@ -12403,6 +12789,7 @@
       "materialIds": [
         41250
       ],
+      "craftOfId": 41258,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -12427,6 +12814,7 @@
       "materialIds": [
         36190
       ],
+      "craftOfId": 41258,
       "obtain": "gather"
     },
     {
@@ -12450,6 +12838,7 @@
       "materialIds": [
         36165
       ],
+      "craftOfId": 41258,
       "obtain": "gather"
     },
     {
@@ -12497,6 +12886,7 @@
       "materialIds": [
         41251
       ],
+      "craftOfId": 41259,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -12521,6 +12911,7 @@
       "materialIds": [
         19979
       ],
+      "craftOfId": 41259,
       "obtain": "gather"
     },
     {
@@ -12544,6 +12935,7 @@
       "materialIds": [
         36206
       ],
+      "craftOfId": 41259,
       "obtain": "gather"
     },
     {
@@ -12591,6 +12983,7 @@
       "materialIds": [
         41252
       ],
+      "craftOfId": 41260,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -12615,6 +13008,7 @@
       "materialIds": [
         36258
       ],
+      "craftOfId": 41260,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -12639,6 +13033,7 @@
       "materialIds": [
         36257
       ],
+      "craftOfId": 41260,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -12687,6 +13082,7 @@
       "materialIds": [
         41253
       ],
+      "craftOfId": 41261,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -12711,6 +13107,7 @@
       "materialIds": [
         27832
       ],
+      "craftOfId": 41261,
       "obtain": "gather"
     },
     {
@@ -12734,6 +13131,7 @@
       "materialIds": [
         36256
       ],
+      "craftOfId": 41261,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -12782,6 +13180,7 @@
       "materialIds": [
         41246
       ],
+      "craftOfId": 41262,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -12806,6 +13205,7 @@
       "materialIds": [
         36263
       ],
+      "craftOfId": 41262,
       "obtain": "gather"
     },
     {
@@ -12829,6 +13229,7 @@
       "materialIds": [
         5231
       ],
+      "craftOfId": 41262,
       "obtain": "gather"
     },
     {
@@ -12852,6 +13253,7 @@
       "materialIds": [
         7008
       ],
+      "craftOfId": 41262,
       "obtain": "gather"
     },
     {
@@ -12899,6 +13301,7 @@
       "materialIds": [
         41247
       ],
+      "craftOfId": 41263,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -12923,6 +13326,7 @@
       "materialIds": [
         36194
       ],
+      "craftOfId": 41263,
       "obtain": "gather"
     },
     {
@@ -12946,6 +13350,7 @@
       "materialIds": [
         36175
       ],
+      "craftOfId": 41263,
       "obtain": "gather"
     },
     {
@@ -12969,6 +13374,7 @@
       "materialIds": [
         5360
       ],
+      "craftOfId": 41263,
       "obtain": "gather",
       "buyAlternative": "Gil",
       "buyAlternativeQuest": 66790
@@ -13018,6 +13424,7 @@
       "materialIds": [
         41248
       ],
+      "craftOfId": 41264,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -13042,6 +13449,7 @@
       "materialIds": [
         5391
       ],
+      "craftOfId": 41264,
       "obtain": "gather"
     },
     {
@@ -13065,6 +13473,7 @@
       "materialIds": [
         36164
       ],
+      "craftOfId": 41264,
       "obtain": "gather"
     },
     {
@@ -13088,6 +13497,7 @@
       "materialIds": [
         36165
       ],
+      "craftOfId": 41264,
       "obtain": "gather"
     },
     {
@@ -13135,6 +13545,7 @@
       "materialIds": [
         41249
       ],
+      "craftOfId": 41265,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -13159,6 +13570,7 @@
       "materialIds": [
         36263
       ],
+      "craftOfId": 41265,
       "obtain": "gather"
     },
     {
@@ -13182,6 +13594,7 @@
       "materialIds": [
         36181
       ],
+      "craftOfId": 41265,
       "obtain": "gather"
     },
     {
@@ -13205,6 +13618,7 @@
       "materialIds": [
         7008
       ],
+      "craftOfId": 41265,
       "obtain": "gather"
     },
     {
@@ -13252,6 +13666,7 @@
       "materialIds": [
         41250
       ],
+      "craftOfId": 41266,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -13276,6 +13691,7 @@
       "materialIds": [
         19979
       ],
+      "craftOfId": 41266,
       "obtain": "gather"
     },
     {
@@ -13299,6 +13715,7 @@
       "materialIds": [
         36203
       ],
+      "craftOfId": 41266,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -13323,6 +13740,7 @@
       "materialIds": [
         36206
       ],
+      "craftOfId": 41266,
       "obtain": "gather"
     },
     {
@@ -13370,6 +13788,7 @@
       "materialIds": [
         41251
       ],
+      "craftOfId": 41267,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -13394,6 +13813,7 @@
       "materialIds": [
         36203
       ],
+      "craftOfId": 41267,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -13418,6 +13838,7 @@
       "materialIds": [
         36206
       ],
+      "craftOfId": 41267,
       "obtain": "gather"
     },
     {
@@ -13441,6 +13862,7 @@
       "materialIds": [
         36205
       ],
+      "craftOfId": 41267,
       "obtain": "gather"
     },
     {
@@ -13488,6 +13910,7 @@
       "materialIds": [
         41252
       ],
+      "craftOfId": 41268,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -13512,6 +13935,7 @@
       "materialIds": [
         36260
       ],
+      "craftOfId": 41268,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -13536,6 +13960,7 @@
       "materialIds": [
         36261
       ],
+      "craftOfId": 41268,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -13560,6 +13985,7 @@
       "materialIds": [
         36264
       ],
+      "craftOfId": 41268,
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones"
     },
@@ -13608,6 +14034,7 @@
       "materialIds": [
         41253
       ],
+      "craftOfId": 41269,
       "obtain": "buy",
       "obtainVia": "Scrips"
     },
@@ -13632,6 +14059,7 @@
       "materialIds": [
         36085
       ],
+      "craftOfId": 41269,
       "obtain": "gather"
     },
     {
@@ -13655,6 +14083,7 @@
       "materialIds": [
         27825
       ],
+      "craftOfId": 41269,
       "obtain": "gather"
     },
     {
@@ -13678,6 +14107,7 @@
       "materialIds": [
         4836
       ],
+      "craftOfId": 41269,
       "obtain": "gather"
     },
     {
@@ -15917,7 +16347,8 @@
       "craftOf": "Book of Skylight",
       "materialIds": [
         9539
-      ]
+      ],
+      "craftOfId": 9506
     },
     {
       "step": "Zodiac",
@@ -15939,7 +16370,8 @@
       "craftOf": "Book of Skylight",
       "materialIds": [
         9540
-      ]
+      ],
+      "craftOfId": 9506
     },
     {
       "step": "Zodiac",
@@ -15961,7 +16393,8 @@
       "craftOf": "Book of Skylight",
       "materialIds": [
         9538
-      ]
+      ],
+      "craftOfId": 9506
     },
     {
       "step": "Zodiac",
@@ -15983,7 +16416,8 @@
       "craftOf": "Book of Skylight",
       "materialIds": [
         9510
-      ]
+      ],
+      "craftOfId": 9506
     },
     {
       "step": "Zodiac",
@@ -16005,7 +16439,8 @@
       "craftOf": "Book of Skylight",
       "materialIds": [
         9511
-      ]
+      ],
+      "craftOfId": 9506
     },
     {
       "step": "Zodiac",
@@ -16048,7 +16483,8 @@
       "craftOf": "Zodium",
       "materialIds": [
         9539
-      ]
+      ],
+      "craftOfId": 9507
     },
     {
       "step": "Zodiac",
@@ -16070,7 +16506,8 @@
       "craftOf": "Zodium",
       "materialIds": [
         9540
-      ]
+      ],
+      "craftOfId": 9507
     },
     {
       "step": "Zodiac",
@@ -16092,7 +16529,8 @@
       "craftOf": "Zodium",
       "materialIds": [
         9542
-      ]
+      ],
+      "craftOfId": 9507
     },
     {
       "step": "Zodiac",
@@ -16114,7 +16552,8 @@
       "craftOf": "Zodium",
       "materialIds": [
         9512
-      ]
+      ],
+      "craftOfId": 9507
     },
     {
       "step": "Zodiac",
@@ -16136,7 +16575,8 @@
       "craftOf": "Zodium",
       "materialIds": [
         9513
-      ]
+      ],
+      "craftOfId": 9507
     },
     {
       "step": "Zodiac",
@@ -16179,7 +16619,8 @@
       "craftOf": "Flawless Alexandrite",
       "materialIds": [
         9539
-      ]
+      ],
+      "craftOfId": 9509
     },
     {
       "step": "Zodiac",
@@ -16201,7 +16642,8 @@
       "craftOf": "Flawless Alexandrite",
       "materialIds": [
         9540
-      ]
+      ],
+      "craftOfId": 9509
     },
     {
       "step": "Zodiac",
@@ -16223,7 +16665,8 @@
       "craftOf": "Flawless Alexandrite",
       "materialIds": [
         9544
-      ]
+      ],
+      "craftOfId": 9509
     },
     {
       "step": "Zodiac",
@@ -16245,7 +16688,8 @@
       "craftOf": "Flawless Alexandrite",
       "materialIds": [
         9516
-      ]
+      ],
+      "craftOfId": 9509
     },
     {
       "step": "Zodiac",
@@ -16267,7 +16711,8 @@
       "craftOf": "Flawless Alexandrite",
       "materialIds": [
         9517
-      ]
+      ],
+      "craftOfId": 9509
     },
     {
       "step": "Zodiac",
@@ -16310,7 +16755,8 @@
       "craftOf": "Zodiac Scroll",
       "materialIds": [
         9539
-      ]
+      ],
+      "craftOfId": 9508
     },
     {
       "step": "Zodiac",
@@ -16332,7 +16778,8 @@
       "craftOf": "Zodiac Scroll",
       "materialIds": [
         9540
-      ]
+      ],
+      "craftOfId": 9508
     },
     {
       "step": "Zodiac",
@@ -16354,7 +16801,8 @@
       "craftOf": "Zodiac Scroll",
       "materialIds": [
         9543
-      ]
+      ],
+      "craftOfId": 9508
     },
     {
       "step": "Zodiac",
@@ -16376,7 +16824,8 @@
       "craftOf": "Zodiac Scroll",
       "materialIds": [
         9514
-      ]
+      ],
+      "craftOfId": 9508
     },
     {
       "step": "Zodiac",
@@ -16398,7 +16847,8 @@
       "craftOf": "Zodiac Scroll",
       "materialIds": [
         9515
-      ]
+      ],
+      "craftOfId": 9508
     }
   ],
   "HW": [
@@ -16593,7 +17043,8 @@
       "craftOf": "Astral Nodule",
       "materialIds": [
         13570
-      ]
+      ],
+      "craftOfId": 13575
     },
     {
       "step": "Animated",
@@ -16618,7 +17069,8 @@
       "craftOf": "Astral Nodule",
       "materialIds": [
         13571
-      ]
+      ],
+      "craftOfId": 13575
     },
     {
       "step": "Animated",
@@ -16643,7 +17095,8 @@
       "craftOf": "Astral Nodule",
       "materialIds": [
         13573
-      ]
+      ],
+      "craftOfId": 13575
     },
     {
       "step": "Animated",
@@ -16692,7 +17145,8 @@
       "craftOf": "Umbral Nodule",
       "materialIds": [
         13569
-      ]
+      ],
+      "craftOfId": 13576
     },
     {
       "step": "Animated",
@@ -16717,7 +17171,8 @@
       "craftOf": "Umbral Nodule",
       "materialIds": [
         13572
-      ]
+      ],
+      "craftOfId": 13576
     },
     {
       "step": "Animated",
@@ -16742,7 +17197,8 @@
       "craftOf": "Umbral Nodule",
       "materialIds": [
         13574
-      ]
+      ],
+      "craftOfId": 13576
     },
     {
       "step": "Anima",

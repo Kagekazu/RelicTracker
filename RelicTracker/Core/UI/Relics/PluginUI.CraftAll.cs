@@ -41,7 +41,7 @@ public sealed partial class PluginUI
         var spent = 0;
         var rounds = 0;
 
-        (List<StepAction> Actions, List<string> Manual) Plan()
+        (List<StepAction> Actions, List<ManualStep> Manual) Plan()
         {
             rounds++;
             DesynthPart[] open = [.. wanted.Where(part => Missing(part) > 0)];
@@ -94,7 +94,7 @@ public sealed partial class PluginUI
         var fetched = false;
         var rounds = 0;
 
-        (List<StepAction> Actions, List<string> Manual) Plan()
+        (List<StepAction> Actions, List<ManualStep> Manual) Plan()
         {
             rounds++;
             if (last is var (crafted, before))
@@ -128,8 +128,15 @@ public sealed partial class PluginUI
                 }
             }
 
-            var missing = MissingForCraft(CraftMaterials(open.Select(target => (target.Item, target.Missing)), job).Select(material => material with { Source = CraftPlan.ESource.Missing }));
-            return ([], [missing.Count > 0 ? Loc.Format(RelicsStrings.CraftStillNeeds, string.Join(", ", missing)) : RelicsStrings.CraftNeedsHighQuality]);
+            var materials = CraftMaterials(open.Select(target => (target.Item, target.Missing)), job);
+            var missing = MissingForCraft(materials.Select(material => material with { Source = CraftPlan.ESource.Missing }));
+            List<ManualStep> manual = [missing.Count > 0 ? Loc.Format(RelicsStrings.CraftStillNeeds, string.Join(", ", missing)) : RelicsStrings.CraftNeedsHighQuality];
+            if (materials.Any(material => material.Source == CraftPlan.ESource.Gathering && NeedsHomeWorld(material.ItemId)))
+            {
+                manual.Add(Loc.Format(RelicsStrings.GatherNeedsHome, WorldName(HomeWorld)));
+            }
+
+            return ([], manual);
         }
 
         return RunAction(

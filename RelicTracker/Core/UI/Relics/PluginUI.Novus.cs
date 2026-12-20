@@ -115,13 +115,13 @@ public sealed partial class PluginUI
                 OwnedQuestCredit = 0,
                 Resolved = true,
                 Obtain = "buy",
-                ObtainVia = "Market Board",
+                ObtainVia = MaterialVia.MarketBoard,
                 ForSteps = ["Novus"],
             }),
         ];
     }
 
-    private bool PlanScrolls(RelicLine line, int slot, List<StepAction> turnIn, List<string> manual)
+    private bool PlanScrolls(RelicLine line, int slot, List<StepAction> turnIn, List<ManualStep> manual)
     {
         var scrolls = ScrollsFor(line, slot);
         if (scrolls.All(IsFull))
@@ -158,13 +158,13 @@ public sealed partial class PluginUI
         return complete;
     }
 
-    private StepAction? GetScrollAction(uint scroll, List<string> manual)
+    private StepAction? GetScrollAction(uint scroll, List<ManualStep> manual)
     {
         var name = ItemDisplayNames.Resolve(scroll);
         var what = Loc.Format(RelicsStrings.RunnerTradeFor, name);
         if (MissingForTalk() is { } plugin)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, what, plugin));
+            manual.Add(NeedsPlugin(what, plugin));
             return null;
         }
 

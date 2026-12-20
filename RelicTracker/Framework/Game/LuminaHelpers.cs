@@ -57,7 +57,7 @@ internal static class BundledData
     public static string DirectoryPath =>
         Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName ?? ".", "Data");
 
-    private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
+    private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() } };
 
     public static T? ReadJson<T>(string fileName)
     {
@@ -80,12 +80,12 @@ internal static class BundledData
     }
 }
 
-internal static class EnglishJobs
+internal static class PlayerJob
 {
-    public static string Current => ((Job)Svc.PlayerState.ClassJob.RowId).ToString();
+    public static Job Current => (Job)Svc.PlayerState.ClassJob.RowId;
 
-    public static string[] ForItem(uint itemId) =>
+    public static Job[] ForItem(uint itemId) =>
         Svc.Data.GetExcelSheet<Item>().GetRowOrDefault(itemId)?.ClassJobCategory.ValueNullable is { } category
-            ? [.. Enum.GetValues<Job>().Where(job => job != Job.ADV && category.IsJobInCategory(job)).Select(job => job.ToString())]
+            ? [.. Enum.GetValues<Job>().Where(job => job != Job.ADV && category.IsJobInCategory(job))]
             : [];
 }

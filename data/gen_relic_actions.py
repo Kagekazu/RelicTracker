@@ -77,7 +77,6 @@ TRADE_NPCS = {
     ("Eureka Weapons", "Base +2"): 1025047,
 }
 # Zodiac upgrades at Jalzahn are CustomTalk scripts (menu, relic choice, yes/no), not shops.
-# Recreating later Zodiac weapons (721117) is left out on purpose: it gambles the relic at 1.4%.
 JALZAHN = 1008948
 # Talk steps: (NPC, [(CustomTalk, menu option key or None, yes/no key or None)]). Option and yes/no keys are
 # suffixes of the script's TEXT_<NAME>_ lines; with no option the NPC's menu entry is CustomTalk.MainOption.
@@ -87,6 +86,8 @@ TALK_STEPS = {
     ("A Relic Reborn", "Novus"): (JALZAHN, [(721069, None, "YESNO_MESSAGE")]),
     # Soulglaze the Novus, then trade it once full of light.
     ("A Relic Reborn", "Nexus"): (JALZAHN, [(721103, None, "YESNO_MESSAGE"), (721104, None, "YESNO_MESSAGE")]),
+    # Later Zodiac weapons; the first comes from His Dark Materia. The 1.4% warning is only a scene: every answer succeeds.
+    ("A Relic Reborn", "Zodiac"): (JALZAHN, [(721117, None, "YESNO_MESSAGE")]),
     ("A Relic Reborn", "Zeta"): (JALZAHN, [(721146, None, "YESNO_MESSAGE")]),
     # Eureka (Gerolt in each zone, from the zones' Lua scripts): the zone Gerolts have one event, so no NPC menu.
     ("Eureka Weapons", "Anemos"): (1025047, [(721346, "A1_000_002", None)]),
@@ -102,6 +103,8 @@ TALK_STEPS = {
     ("Eureka Weapons", "Eureka"): (1027119, [(721455, "A1_000_001", None)]),
     ("Eureka Weapons", "Physeos"): (1027119, [(721455, "A1_000_002", None)]),
 }
+# Menu line that names both weapons, and questions asked in the scene after the hand-in.
+TALK_EXTRAS = {721117: {"choice": "MENU_CHOICES", "scene": ["Q1_000_000", "Q2_000_000"]}}
 # The Paladin's shield is a row of its own in this shop; it is only traded while the old one is held.
 SHIELD_TRADES = {("A Relic Reborn", "Zenith"): (6266, 2306)}
 # Shops opened from an NPC's talk script rather than listed in ENpcData: the Anemos Gerolt's script registers the
@@ -762,7 +765,7 @@ def build_talks(lines, result):
                 entry["option"] = option
             if question:
                 entry["question"] = question
-            scripts.append(entry)
+            scripts.append(entry | TALK_EXTRAS.get(talk, {}))
         slots = [{"shop": 0, "item": line["relicIds"][tier * line["jobs"] + slot], "before": []} for slot in range(line["jobs"])]
         result.setdefault(collect_type, {})[step] = {
             "npc": npc, "territory": npc_territory(npc), "talks": scripts, "slots": slots,

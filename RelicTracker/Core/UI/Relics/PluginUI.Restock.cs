@@ -23,7 +23,7 @@ public sealed partial class PluginUI
     // Without collectable copies, as the retainer run counts them.
     private static uint BagCount(uint itemId, bool hq) => hq ? GetOnCharacterHqCount(itemId) : GetOnCharacterItemCount(itemId) - CollectableCount(itemId, 1);
 
-    private static RestockPlan AddRestock(Func<RestockPlan> plan, List<StepAction> actions, List<string> manual)
+    private static RestockPlan AddRestock(Func<RestockPlan> plan, List<StepAction> actions, List<ManualStep> manual)
     {
         var stored = plan();
         if (stored.Requests.Count > 0 && MappingTheRealmIpc.IsReady)
@@ -32,7 +32,7 @@ public sealed partial class PluginUI
         }
         else if (stored.Requests.Count > 0)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTakeFromRetainers, string.Join(", ", stored.Names)), "MappingTheRealm"));
+            manual.Add(NeedsPlugin(Loc.Format(RelicsStrings.RunnerTakeFromRetainers, string.Join(", ", stored.Names)), "MappingTheRealm"));
         }
 
         if (stored.Elsewhere.Count > 0)
@@ -61,7 +61,7 @@ public sealed partial class PluginUI
         var names = string.Join(", ", cached.Plan.Names);
         if (!MappingTheRealmIpc.IsReady)
         {
-            DrawWrapped(MutedColor, Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTakeFromRetainers, names), "MappingTheRealm"));
+            DrawWrapped(MutedColor, NeedsPlugin(Loc.Format(RelicsStrings.RunnerTakeFromRetainers, names), "MappingTheRealm").Text);
             return;
         }
 
@@ -139,7 +139,7 @@ public sealed partial class PluginUI
     }
 
     // An accepted quest may have taken the old relic already; then only a copy seen in storage counts.
-    private static bool PlanOldRelic(RelicLine line, int slot, int tier, uint quest, StepTrade? trade, List<StepAction> fetch, List<string> manual)
+    private static bool PlanOldRelic(RelicLine line, int slot, int tier, uint quest, StepTrade? trade, List<StepAction> fetch, List<ManualStep> manual)
     {
         if (tier <= 0 || line.RelicId(slot, tier - 1) is not (var old and not 0))
         {
@@ -178,7 +178,7 @@ public sealed partial class PluginUI
                 () => [.. buy.Where(id => !OnCharacter(id)).Select(id => (id, 1u))], () => buy.All(OnCharacter)));
         }
 
-        List<string> tasks = [];
+        List<ManualStep> tasks = [];
         if (elsewhere.Length > 0)
         {
             tasks.Add(Loc.Format(RelicsStrings.RunnerOldRelicStored, Names(elsewhere)));
@@ -186,7 +186,7 @@ public sealed partial class PluginUI
 
         if (buyByHand)
         {
-            tasks.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerManualBuy, Names(buy), gil), "Knightshopper"));
+            tasks.Add(NeedsPlugin(Loc.Format(RelicsStrings.RunnerManualBuy, Names(buy), gil), "Knightshopper"));
         }
 
         if (gone.Length > 0)
@@ -196,7 +196,7 @@ public sealed partial class PluginUI
 
         if (buyByHand || gone.Length > 0)
         {
-            tasks.Add(RelicsStrings.RunnerOldRelicGoneStops);
+            tasks.Add(new(RelicsStrings.RunnerOldRelicGoneStops, Kind: ManualKind.OldRelicGone));
         }
 
         manual.InsertRange(0, tasks);

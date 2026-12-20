@@ -1,3 +1,4 @@
+using ECommons.ExcelServices;
 using Lumina.Excel.Sheets;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
@@ -7,7 +8,7 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    private string[]? ultimateJobRows;
+    private Job[]? ultimateJobRows;
 
     private void DrawUltimatesTab()
     {
@@ -87,7 +88,7 @@ public sealed partial class PluginUI
             ImGui.TextColored(HeaderColor, lines[i].ShortName);
             if (ImGui.IsItemHovered())
             {
-                ImGui.SetTooltip(GameText.Duty(lines[i].CollectType));
+                ImGui.SetTooltip(GameText.Duty(lines[i].Duty, lines[i].CollectType));
             }
 
             ImGui.TextColored(owned[i] == lines[i].Jobs ? GoodColor : MutedColor, $"{owned[i]}/{lines[i].Jobs}");
@@ -123,19 +124,10 @@ public sealed partial class PluginUI
 
     private const float NotOwnedAlpha = 0.25f;
 
-    private static string[] UltimateJobRows(IReadOnlyList<RelicLine> lines)
-    {
-        Dictionary<string, int> priority = new(StringComparer.Ordinal);
-        foreach (var job in GameSheets.English<ClassJob>())
-        {
-            priority.TryAdd(job.Abbreviation.ToString(), job.UIPriority);
-        }
-
-        return
-        [
-            .. lines.SelectMany(line => line.JobList)
-                .Distinct(StringComparer.Ordinal)
-                .OrderBy(job => priority.GetValueOrDefault(job, int.MaxValue))
-        ];
-    }
+    private static Job[] UltimateJobRows(IReadOnlyList<RelicLine> lines) =>
+    [
+        .. lines.SelectMany(line => line.JobList)
+            .Distinct()
+            .OrderBy(job => Svc.Data.GetExcelSheet<ClassJob>().GetRowOrDefault((uint)job)?.UIPriority ?? int.MaxValue)
+    ];
 }

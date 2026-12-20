@@ -14,7 +14,7 @@ public sealed partial class PluginUI
     private const uint PoeticsTomestone = 1;
     private const long DutyExitMs = 30_000;
 
-    private readonly record struct TomestonePick(TomestoneDuty Duty, string Job, int Gearset);
+    private readonly record struct TomestonePick(TomestoneDuty Duty, Job Job, int Gearset);
 
     private uint TomestoneItem(uint tomestone) => catalog.Tomestones?.Items.GetValueOrDefault(tomestone) ?? 0;
 
@@ -37,7 +37,7 @@ public sealed partial class PluginUI
             var level = JobLevel(job);
             if (open.FirstOrDefault(candidate => candidate.Level <= level && candidate.ItemLevel <= itemLevel && AutoDutyIpc.HasPath(candidate.Territory)) is { } duty)
             {
-                return new(duty, job.ToString(), gearset);
+                return new(duty, job, gearset);
             }
         }
 
@@ -83,7 +83,7 @@ public sealed partial class PluginUI
         return true;
     }
 
-    private void PlanTomestonePurchase(IReadOnlyList<StepItem> items, Func<uint, uint> remaining, List<StepAction> buys, List<string> manual)
+    private void PlanTomestonePurchase(IReadOnlyList<StepItem> items, Func<uint, uint> remaining, List<StepAction> buys, List<ManualStep> manual)
     {
         var names = string.Join(", ", items.Select(item => item.Name));
         var label = Loc.Format(RelicsStrings.RunnerBuy, names, KnightshopperIpc.CurrencyLabel(KnightshopperCurrency.Tomestone));
@@ -106,7 +106,7 @@ public sealed partial class PluginUI
                 }
 
                 var task = Loc.Format(RelicsStrings.RunnerNeedTomestones, owed - held, TomestoneName(tomestone), names);
-                manual.Add(config.FarmTomestones && !AutoDutyIpc.IsReady ? Loc.Format(RelicsStrings.RunnerNeedsPlugin, task, "AutoDuty") : task);
+                manual.Add(config.FarmTomestones && !AutoDutyIpc.IsReady ? NeedsPlugin(task, "AutoDuty") : task);
                 return;
             }
 
@@ -115,14 +115,14 @@ public sealed partial class PluginUI
         }
 
         var runs = TomestoneBudget.RunsLeft(held, owed, pick.Duty.Reward);
-        string returnTo;
+        Job returnTo = default;
         (uint Owed, uint Reward, string Duty) last = (owed, pick.Duty.Reward, DutyName(pick.Duty.Content));
         bool Bought() => items.All(item => remaining(item.ItemId) == 0);
         buys.Add(RunAction(
             runs == 0 ? label : Loc.Format(RelicsStrings.RunnerBuyAfterFarming, label, runs, last.Duty),
             () =>
             {
-                returnTo = EnglishJobs.Current ?? string.Empty;
+                returnTo = PlayerJob.Current;
                 return new ProgressLoop(() => Environment.TickCount64,
                     () => Bought() && (GearsetFor(returnTo) < 0 || IsOnJob(returnTo)),
                     () => TomestoneBudget.Progress(TomestonesHeld(tomestone), Owed(StillWanted())),
@@ -134,7 +134,7 @@ public sealed partial class PluginUI
                 ? Loc.Format(RelicsStrings.RunnerTomestoneStatus, TomestoneName(tomestone), now, last.Owed, left, last.Duty)
                 : loop.CurrentLabel));
 
-        (List<StepAction> Actions, List<string> Manual) PlanRound()
+        (List<StepAction> Actions, List<ManualStep> Manual) PlanRound()
         {
             List<StepAction> actions = [];
             var now = StillWanted();

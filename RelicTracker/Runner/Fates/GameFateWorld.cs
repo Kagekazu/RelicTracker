@@ -67,6 +67,8 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
 
     public bool Travelling => MappingTheRealmIpc.IsTravelling();
 
+    public bool TravelPausing => MappingTheRealmIpc.Pausing;
+
     public string? TravelError => MappingTheRealmIpc.RouteError();
 
     public bool TravelStopped => MappingTheRealmIpc.RouteStopped;
@@ -163,4 +165,6 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
     public void KeepFighting() => BossModIpc.KeepPreset();
 
     public void StopFighting() => BossModIpc.DeactivatePreset();
+
+    public void ClearTarget() => Svc.Targets.Target = null;
 }

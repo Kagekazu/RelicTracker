@@ -12,7 +12,7 @@ public sealed record ShoppingMaterialRow
 
     public required string DisplayMaterial { get; init; }
 
-    public uint ItemId { get; init; }
+    public required uint ItemId { get; init; }
 
     public required uint Need { get; init; }
 
@@ -27,15 +27,17 @@ public sealed record ShoppingMaterialRow
 
     public string? Obtain { get; init; }
 
-    public string? ObtainVia { get; init; }
+    public MaterialVia? ObtainVia { get; init; }
 
-    public string? BuyAlternative { get; init; }
+    public MaterialVia? BuyAlternative { get; init; }
 
     public uint BuyAlternativeQuest { get; init; }
 
     public bool OneTime { get; init; }
 
     public bool Craftable { get; init; }
+
+    public bool Hq { get; init; }
 
     public IReadOnlyList<string> ForSteps { get; init; } = [];
 
@@ -47,6 +49,7 @@ public sealed record ShoppingMaterialRow
 public sealed class ShoppingQuestRewardRow
 {
     public required string CatalogStep { get; init; }
+    public required uint ItemId { get; init; }
     public required string Material { get; init; }
     public required string DisplayMaterial { get; init; }
     public required uint Owned { get; init; }
@@ -62,8 +65,7 @@ public static class ShoppingListBuilder
         RelicLineStatus status,
         RelicOwnership ownership,
         Func<uint, uint> ownedLookup,
-        IReadOnlyDictionary<string, string> sources,
-        IReadOnlyDictionary<string, IReadOnlyList<uint>> materialIdsByName,
+        IReadOnlyDictionary<uint, string> sources,
         IReadOnlyDictionary<string, string>? lucisFirstJobs = null,
         Func<uint, bool>? isQuestDone = null,
         Func<RelicLine, string, int, ExpansionMaterialRow, uint, uint>? usedToward = null)
@@ -81,13 +83,13 @@ public static class ShoppingListBuilder
 
         var skippedSlots = LucisToolShortcut.SkippedSlots(line, ownership, lucisFirstJobs);
 
-        Dictionary<(string Source, string Material), (uint Need, int Order, int JobsNeeding, string CatalogStep)> accumulated = [];
-        List<(string Source, string Material)> keyOrder = [];
+        Dictionary<(string Source, uint Material), (uint Need, int Order, int JobsNeeding, string CatalogStep)> accumulated = [];
+        List<(string Source, uint Material)> keyOrder = [];
         HashSet<string> seenStepMaterial = new(StringComparer.OrdinalIgnoreCase);
-        Dictionary<string, MaterialPurchase> purchaseByMaterial = new(StringComparer.OrdinalIgnoreCase);
-        Dictionary<(string Source, string Material), ExpansionMaterialRow> firstRowByKey = [];
-        Dictionary<(string Source, string Material), List<string>> stepsByKey = [];
-        Dictionary<(string Source, string Material), uint> usedByKey = [];
+        Dictionary<uint, MaterialPurchase> purchaseByMaterial = [];
+        Dictionary<(string Source, uint Material), ExpansionMaterialRow> firstRowByKey = [];
+        Dictionary<(string Source, uint Material), List<string>> stepsByKey = [];
+        Dictionary<(string Source, uint Material), uint> usedByKey = [];
 
         var fisherSteps = isTools ? StepsWithFisherSection(sheet) : null;
 
@@ -96,14 +98,14 @@ public static class ShoppingListBuilder
         {
             foreach (var row in sheet.Materials)
             {
-                if (!IsQuestRewardRow(row) && !string.IsNullOrWhiteSpace(row.Step) && !string.IsNullOrWhiteSpace(row.Material))
+                if (!IsQuestRewardRow(row) && !string.IsNullOrWhiteSpace(row.Step))
                 {
-                    productRows.TryAdd($"{row.Step.Trim()}|{row.Material.Trim()}", row);
+                    productRows.TryAdd($"{row.Step.Trim()}|{row.ItemId}", row);
                 }
             }
         }
 
-        uint CraftedCover(string step, string product, int jobs, int depth)
+        uint CraftedCover(string step, uint product, int jobs, int depth)
         {
             if (depth > 4 || !productRows.TryGetValue($"{step}|{product}", out var productRow) || productRow.PerUnit == 0)
             {
@@ -111,9 +113,9 @@ public static class ShoppingListBuilder
             }
 
             var productNeed = productRow.PerUnit * (uint)jobs;
-            var owned = materialIdsByName.TryGetValue(product, out var productIds) ? SumOwned(productIds, ownedLookup) : 0;
-            var parent = productRow.CraftOf?.Trim();
-            if (!string.IsNullOrEmpty(parent)
+            var owned = SumOwned(productRow.MaterialIds, ownedLookup);
+            var parent = productRow.CraftOfId;
+            if (parent != 0
                 && productRows.TryGetValue($"{step}|{parent}", out var parentRow) && parentRow.PerUnit > 0)
             {
                 owned += CraftedCover(step, parent, jobs, depth + 1) * productRow.PerUnit / parentRow.PerUnit;
@@ -125,8 +127,8 @@ public static class ShoppingListBuilder
         foreach (var row in sheet.Materials)
         {
             var step = row.Step?.Trim();
-            var material = row.Material?.Trim();
-            if (string.IsNullOrWhiteSpace(step) || string.IsNullOrWhiteSpace(material))
+            var material = row.ItemId;
+            if (string.IsNullOrWhiteSpace(step))
             {
                 continue;
             }
@@ -142,7 +144,7 @@ public static class ShoppingListBuilder
             }
 
             // The same material for another class or precraft is a separate need, so only exact repeats are skipped.
-            if (isTools && !seenStepMaterial.Add($"{step}|{material}|{row.CraftOf}|{string.Join(",", row.Jobs)}"))
+            if (isTools && !seenStepMaterial.Add($"{step}|{material}|{row.CraftOfId}|{string.Join(",", row.Jobs)}"))
             {
                 continue;
             }
@@ -167,8 +169,8 @@ public static class ShoppingListBuilder
             var need = row.OneTime
                 ? (jobsNeeding > 0 && status.ReachedPerStep[tier] == 0 && isQuestDone?.Invoke(row.UnlockQuest) != true ? perUnit : 0)
                 : perUnit * (uint)jobsNeeding;
-            var craftOf = row.CraftOf?.Trim();
-            if (isTools && need > 0 && !string.IsNullOrEmpty(craftOf)
+            var craftOf = row.CraftOfId;
+            if (isTools && need > 0 && craftOf != 0
                 && productRows.TryGetValue($"{step}|{craftOf}", out var made) && made.PerUnit > 0)
             {
                 need -= Math.Min(need, CraftedCover(step, craftOf, jobsNeeding, 0) * perUnit / made.PerUnit);
@@ -213,8 +215,8 @@ public static class ShoppingListBuilder
         {
             (var need, var stepOrder, var jobsNeeding, var catalogStep) = accumulated[key];
             var firstRow = firstRowByKey[key];
-            var itemIds = materialIdsByName.TryGetValue(key.Material, out var ids) ? ids : [];
-            var resolved = itemIds.Count > 0;
+            var itemIds = firstRow.MaterialIds;
+            var material = firstRow.Material?.Trim() ?? string.Empty;
             var ownedInventory = OwnedTowardNeed(itemIds, need, ownedLookup);
             var ownedQuestCredit = QuestCreditFor(
                 catalogStep,
@@ -226,12 +228,13 @@ public static class ShoppingListBuilder
             {
                 Step = key.Source,
                 StepOrder = stepOrder,
-                Material = key.Material,
-                DisplayMaterial = ItemDisplayNames.Label(itemIds, key.Material) + (firstRow.Hq ? HqMark : string.Empty),
+                Material = material,
+                ItemId = key.Material,
+                DisplayMaterial = ItemDisplayNames.Label(itemIds, material) + (firstRow.Hq ? HqMark : string.Empty),
                 Need = need,
                 OwnedInventory = ownedInventory,
                 OwnedQuestCredit = ownedQuestCredit,
-                Resolved = resolved,
+                Resolved = itemIds.Count > 0,
                 Purchase = purchaseByMaterial.GetValueOrDefault(key.Material),
                 Obtain = firstRow.Obtain,
                 ObtainVia = firstRow.ObtainVia,
@@ -239,6 +242,7 @@ public static class ShoppingListBuilder
                 BuyAlternativeQuest = firstRow.BuyAlternativeQuest,
                 OneTime = firstRow.OneTime,
                 Craftable = firstRow.Craftable,
+                Hq = firstRow.Hq,
                 ForSteps = stepsByKey[key]
             });
         }
@@ -258,6 +262,7 @@ public static class ShoppingListBuilder
                 Step = line.StepName(top),
                 StepOrder = top,
                 Material = name,
+                ItemId = toolId,
                 DisplayMaterial = name,
                 Need = 1,
                 OwnedInventory = ownedLookup(toolId),
@@ -265,7 +270,7 @@ public static class ShoppingListBuilder
                 Resolved = true,
                 Purchase = new() { Currency = "gil", Unit = LucisToolShortcut.SalvagerGil },
                 Obtain = "buy",
-                ObtainVia = "Calamity Salvager",
+                ObtainVia = MaterialVia.CalamitySalvager,
                 ForSteps = [line.StepName(top)]
             });
         }
@@ -319,16 +324,12 @@ public static class ShoppingListBuilder
 
     public sealed class QuestRewardIndex
     {
-        public Dictionary<string, Dictionary<string, Dictionary<string, uint>>> CoversByStep { get; } =
+        public Dictionary<string, Dictionary<uint, Dictionary<uint, uint>>> CoversByStep { get; } =
             new(StringComparer.OrdinalIgnoreCase);
 
-        public Dictionary<string, IReadOnlyList<uint>> ProductIds { get; } =
-            new(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<uint, ExpansionMaterialRow> Products { get; } = [];
 
-        public Dictionary<string, List<string>> ProductsByStep { get; } =
-            new(StringComparer.OrdinalIgnoreCase);
-
-        public Dictionary<string, IReadOnlyList<bool?>> ProductJobs { get; } =
+        public Dictionary<string, List<uint>> ProductsByStep { get; } =
             new(StringComparer.OrdinalIgnoreCase);
     }
 
@@ -345,18 +346,16 @@ public static class ShoppingListBuilder
 
             if (string.Equals(row.Role, "quest", StringComparison.OrdinalIgnoreCase))
             {
-                var product = row.Material?.Trim();
-                if (!string.IsNullOrWhiteSpace(product) && row.MaterialIds.Count > 0)
+                if (row.ItemId != 0)
                 {
-                    index.ProductIds.TryAdd(product, row.MaterialIds);
-                    index.ProductJobs.TryAdd(product, row.Jobs);
+                    index.Products.TryAdd(row.ItemId, row);
                     if (!index.ProductsByStep.TryGetValue(step, out var products))
                     {
                         products = [];
                         index.ProductsByStep[step] = products;
                     }
 
-                    products.Add(product);
+                    products.Add(row.ItemId);
                 }
 
                 continue;
@@ -367,9 +366,8 @@ public static class ShoppingListBuilder
                 continue;
             }
 
-            var craftOf = row.CraftOf?.Trim();
-            var material = row.Material?.Trim();
-            if (string.IsNullOrWhiteSpace(craftOf) || string.IsNullOrWhiteSpace(material))
+            var craftOf = row.CraftOfId;
+            if (craftOf == 0 || row.ItemId == 0)
             {
                 continue;
             }
@@ -382,18 +380,17 @@ public static class ShoppingListBuilder
 
             if (!index.CoversByStep.TryGetValue(step, out var byProduct))
             {
-                byProduct = new Dictionary<string, Dictionary<string, uint>>(StringComparer.OrdinalIgnoreCase);
+                byProduct = [];
                 index.CoversByStep[step] = byProduct;
             }
 
             if (!byProduct.TryGetValue(craftOf, out var covers))
             {
-                covers = new Dictionary<string, uint>(StringComparer.OrdinalIgnoreCase);
+                covers = [];
                 byProduct[craftOf] = covers;
             }
 
-            covers.TryGetValue(material, out var existing);
-            covers[material] = existing + per;
+            covers[row.ItemId] = covers.GetValueOrDefault(row.ItemId) + per;
         }
 
         return index;
@@ -401,7 +398,7 @@ public static class ShoppingListBuilder
 
     public static uint QuestCreditFor(
         string catalogStep,
-        string material,
+        uint material,
         int weaponsCap,
         QuestRewardIndex questRewards,
         Func<uint, uint> ownedLookup,
@@ -422,14 +419,13 @@ public static class ShoppingListBuilder
                 continue;
             }
 
-            if (!questRewards.ProductIds.TryGetValue(product, out var productIds)
-                || (toolSlot >= 0 && questRewards.ProductJobs.TryGetValue(product, out var jobs)
-                    && !ToolMaterialAppliesToSlot(jobs, toolSlot, stepHasFisherSection: true)))
+            if (!questRewards.Products.TryGetValue(product, out var productRow)
+                || (toolSlot >= 0 && !ToolMaterialAppliesToSlot(productRow.Jobs, toolSlot, stepHasFisherSection: true)))
             {
                 continue;
             }
 
-            var productOwned = SumOwned(productIds, ownedLookup);
+            var productOwned = SumOwned(productRow.MaterialIds, ownedLookup);
             credit += Math.Min(productOwned, cap) * per;
         }
 
@@ -450,25 +446,21 @@ public static class ShoppingListBuilder
         List<ShoppingQuestRewardRow> result = new(products.Count);
         foreach (var product in products)
         {
-            if (!questRewards.ProductIds.TryGetValue(product, out var itemIds))
+            var row = questRewards.Products[product];
+            if (toolSlot >= 0 && !ToolMaterialAppliesToSlot(row.Jobs, toolSlot, stepHasFisherSection: true))
             {
                 continue;
             }
 
-            if (toolSlot >= 0
-                && questRewards.ProductJobs.TryGetValue(product, out var jobs)
-                && !ToolMaterialAppliesToSlot(jobs, toolSlot, stepHasFisherSection: true))
-            {
-                continue;
-            }
-
+            var material = row.Material?.Trim() ?? string.Empty;
             result.Add(new()
             {
                 CatalogStep = catalogStep,
-                Material = product,
-                DisplayMaterial = ItemDisplayNames.Label(itemIds, product),
-                Owned = SumOwned(itemIds, ownedLookup),
-                Resolved = itemIds.Count > 0
+                ItemId = product,
+                Material = material,
+                DisplayMaterial = ItemDisplayNames.Label(row.MaterialIds, material),
+                Owned = SumOwned(row.MaterialIds, ownedLookup),
+                Resolved = true
             });
         }
 

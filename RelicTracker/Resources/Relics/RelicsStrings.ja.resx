@@ -306,7 +306,7 @@
     <value>これらがそろったら、もう一度「この段階を実行」を押して納品してください。</value>
   </data>
   <data name="RunnerTradeForWeapon" xml:space="preserve">
-    <value>強化NPCで素材を武器と交換してください。Reliquaryはまだアイテムの交換に対応していません。</value>
+    <value>強化NPCで素材を武器と交換してください。</value>
   </data>
   <data name="RunnerSwapOutWeapon" xml:space="preserve">
     <value>納品できるように{0}を外す</value>
@@ -382,9 +382,6 @@
   </data>
   <data name="RunnerTalkTo" xml:space="preserve">
     <value>NPCのところで{0}</value>
-  </data>
-  <data name="ZodiacRecreationManual" xml:space="preserve">
-    <value>別のゾディアックウェポンの再生成は、ジャルザーンで自分で行ってください。1.4%の確率でレリックがマテリアに変わり、失敗するとレリックは失われます。</value>
   </data>
   <data name="TalkRelicNotListed" xml:space="preserve">
     <value>NPCのリストに{0}が表示されませんでした。まだ準備ができていない、装備したまま、または所持品やアーマリーチェストにない可能性があります。何も渡していません。</value>
@@ -818,5 +815,38 @@
   </data>
   <data name="RunnerDismount" xml:space="preserve">
     <value>マウントから降りる</value>
+  </data>
+  <data name="GatherNeedsHome" xml:space="preserve">
+    <value>一部の素材は{0}でしか採集できませんが、移動できませんでした。{0}へ移動してからもう一度お試しください。</value>
+  </data>
+  <data name="RunnerTeleportIn" xml:space="preserve">
+    <value>{0}秒後にテレポ</value>
+  </data>
+  <data name="FarmFightingOff" xml:space="preserve">
+    <value>先に進む前に敵を倒しています</value>
+  </data>
+  <data name="FarmStartingFate" xml:space="preserve">
+    <value>{0}を開始しています</value>
+  </data>
+  <data name="FarmFightingIn" xml:space="preserve">
+    <value>{0}で戦闘中</value>
+  </data>
+  <data name="FarmWaiting" xml:space="preserve">
+    <value>FATEの発生を待っています</value>
+  </data>
+  <data name="FarmWaitingNextZone" xml:space="preserve">
+    <value>FATEの発生を待っています。次のエリアまで{0}</value>
+  </data>
+  <data name="FarmSkipsBoss" xml:space="preserve">
+    <value>{0}は対象外：ボスまたは護衛のFATE</value>
+  </data>
+  <data name="FarmSkipsLevel" xml:space="preserve">
+    <value>{0}は対象外：レベルが足りません</value>
+  </data>
+  <data name="FarmSkipsEnding" xml:space="preserve">
+    <value>{0}は対象外：まもなく終了</value>
+  </data>
+  <data name="FarmSkipsFailed" xml:space="preserve">
+    <value>{0}は対象外：先ほど失敗しました</value>
   </data>
 </root>

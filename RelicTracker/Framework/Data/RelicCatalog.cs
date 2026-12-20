@@ -1,3 +1,5 @@
+using ECommons.ExcelServices;
+
 namespace RelicTracker.Framework;
 
 public sealed class RelicLine
@@ -12,7 +14,7 @@ public sealed class RelicLine
 
     public List<string> Steps { get; set; } = [];
 
-    public List<string> JobList { get; set; } = [];
+    public List<Job> JobList { get; set; } = [];
 
     public List<uint> RelicIds { get; set; } = [];
 
@@ -21,6 +23,8 @@ public sealed class RelicLine
     public List<List<uint>> RelicReplicaIds { get; set; } = [];
 
     public string ShortName { get; set; } = string.Empty;
+
+    public uint Duty { get; set; }
 
     public int TypeOrder { get; set; }
 
@@ -137,7 +141,7 @@ public sealed record SlotTrade(uint Shop, uint Item, List<ShopExchange> Before);
 
 public sealed record StepTalk(
     uint CustomTalk, string Script, string? Option = null, string? Question = null,
-    [property: JsonPropertyName("notOptions")] List<string>? NotOptionKeys = null)
+    [property: JsonPropertyName("notOptions")] List<string>? NotOptionKeys = null, string? Choice = null, List<string>? Scene = null)
 {
     [JsonIgnore]
     public List<string> NotOptions => NotOptionKeys ?? [];
@@ -201,6 +205,27 @@ public sealed record CollectableExchange(Dictionary<string, ExchangeStep> Steps)
 public sealed record FateFarming(
     Dictionary<string, Dictionary<string, FarmStep>> Steps, Dictionary<uint, FarmItem> Items, int EscortRule, Dictionary<uint, OccultFarmItem> Occult,
     Dictionary<uint, List<DropDuty>> Duties);
+
+public enum ChecklistKind
+{
+    Step,
+    Once,
+    TurnIn,
+}
+
+public readonly record struct ChecklistLine(string Text, ChecklistKind Kind = ChecklistKind.Step)
+{
+    private const string OnceMarker = "{once} ";
+    private const string TurnInMarker = "{turnIn} ";
+
+    public static ChecklistLine[] Parse(string? checklist) =>
+    [
+        .. (checklist?.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) ?? []).Select(line =>
+            line.StartsWith(OnceMarker, StringComparison.Ordinal) ? new ChecklistLine(line[OnceMarker.Length..], ChecklistKind.Once)
+            : line.StartsWith(TurnInMarker, StringComparison.Ordinal) ? new ChecklistLine(line[TurnInMarker.Length..], ChecklistKind.TurnIn)
+            : new ChecklistLine(line)),
+    ];
+}
 
 public sealed class RelicCatalog
 {
@@ -270,9 +295,9 @@ public sealed class RelicCatalog
     public IEnumerable<ArmorLine> ArmorLinesFor(string expansionId) =>
         ArmorLines.Where(line => string.Equals(line.Expansion, expansionId, StringComparison.Ordinal));
 
-    public string? StepChecklist(string series, string step, bool english = false) =>
+    public string? StepChecklist(string series, string step) =>
         stepChecklists.TryGetValue(series, out var steps) && steps.TryGetValue(step, out var checklist)
-            ? english ? checklist : Resources.DataText.Get("relic_checklists", checklist, series, step)
+            ? Resources.DataText.Get("relic_checklists", checklist, series, step)
             : null;
 
     public StepQuests? QuestsFor(string collectType, string stepName) =>

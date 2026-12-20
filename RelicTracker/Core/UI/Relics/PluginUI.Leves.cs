@@ -15,7 +15,7 @@ public sealed partial class PluginUI
     private static readonly uint[] SealCapWarnings = [4605, 4607]; // seals, seals and tomestones
     private const int LeveRotations = 3;
 
-    private StepAction? LeveAction(uint leveId, Func<bool> counted, List<string> manual)
+    private StepAction? LeveAction(uint leveId, Func<bool> counted, List<ManualStep> manual)
     {
         var steps = new LeveSteps(this);
         var doIt = steps.CanDo(leveId);

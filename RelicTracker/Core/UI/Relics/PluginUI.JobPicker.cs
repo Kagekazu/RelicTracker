@@ -1,3 +1,4 @@
+using ECommons.ExcelServices;
 using Genesis;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
@@ -8,19 +9,19 @@ public sealed partial class PluginUI
 {
     private int DefaultJobSlot(RelicLine line, RelicOwnership ownership) =>
         RelicStatusService.DefaultJobSlot(
-            EnglishJobs.Current is { } job ? line.JobList.IndexOf(job) : -1,
+            line.JobList.IndexOf(PlayerJob.Current),
             [.. line.JobList.Select((_, slot) => CurrentStepTier(line, slot, ownership))],
             VisibleTierCount(line));
 
-    private void SelectJob(RelicLine line, string job)
+    private void SelectJob(RelicLine line, Job job)
     {
-        config.DetailJob = job;
+        config.DetailJob = job.ToString();
         config.OnSettingChanged();
         inspectedRelic = (line.CollectType, job, CharacterScope.CurrentContentId);
         inspectedTier = null;
     }
 
-    private int DrawJobPicker(RelicLine line, IReadOnlyList<string> jobs, int slot, int selected, RelicOwnership ownership)
+    private int DrawJobPicker(RelicLine line, IReadOnlyList<Job> jobs, int slot, int selected, RelicOwnership ownership)
     {
         var tiers = VisibleTierCount(line);
         var picked = config.DetailJob;

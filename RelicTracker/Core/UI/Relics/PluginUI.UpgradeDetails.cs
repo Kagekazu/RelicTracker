@@ -1,3 +1,4 @@
+using ECommons.ExcelServices;
 using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
@@ -10,10 +11,10 @@ public sealed partial class PluginUI
 {
     private int? armorGroup;
     private bool showOwnedArmorPieces;
-    private readonly Dictionary<ArmorSet, string[]> jobArmorGroups = [];
+    private readonly Dictionary<ArmorSet, Job[]> jobArmorGroups = [];
 
     private void DrawWeaponUpgradeDetail(
-        RelicLine weapon, IReadOnlyList<string> jobs, string job, int slot, RelicOwnership ownership)
+        RelicLine weapon, IReadOnlyList<Job> jobs, Job job, int slot, RelicOwnership ownership)
     {
         int tierCount = VisibleTierCount(weapon);
         if (slot < 0 || tierCount == 0)
@@ -75,7 +76,7 @@ public sealed partial class PluginUI
 
     private void DrawPhantomWeaponPlan(RelicLine weapon, string stepName, int slot, int tier, RelicOwnership ownership)
     {
-        var checklist = ChecklistLines(catalog.StepChecklist(weapon.CollectType, stepName));
+        var checklist = ChecklistLine.Parse(catalog.StepChecklist(weapon.CollectType, stepName));
         if (stepName == "Occultum")
         {
             DrawRelicChecklist(checklist);
@@ -94,9 +95,9 @@ public sealed partial class PluginUI
         if (!IsStepUnlockedOnAnyJob(weapon, stepName))
         {
             using var card = Widgets.Card(RelicsStrings.UnlockOnce);
-            foreach (var objective in checklist.Where(line => line.StartsWith("Once: ", StringComparison.Ordinal)))
+            foreach (var objective in checklist.Where(line => line.Kind == ChecklistKind.Once))
             {
-                ImGui.TextWrapped(Sentence(objective[6..]));
+                ImGui.TextWrapped(objective.Text);
             }
             DrawUpgradeItemTasks(unlockItems, inventoryReady);
             if (unlockItems.Any(item => item.Obtain == "craft" && item.Owned < item.Need))
@@ -137,9 +138,9 @@ public sealed partial class PluginUI
     {
         StepItem[] items = [.. GetStepItems(weapon, stepName, slot), .. StageMateria(weapon, stepName, slot)];
         bool zodiacStart = weapon.CollectType == "A Relic Reborn" && stepName == "Relic";
-        string[] checklist = zodiacStart
+        ChecklistLine[] checklist = zodiacStart
             ? ZodiacQuestChecklist(items).ToArray()
-            : ChecklistLines(NoteForDiscipline(catalog.StepChecklist(weapon.CollectType, stepName), slot));
+            : ChecklistLine.Parse(NoteForDiscipline(catalog.StepChecklist(weapon.CollectType, stepName), slot));
         bool inventoryReady = MogVaultIpc.IsReady;
         if (!inventoryReady && items.Length > 0)
         {
@@ -148,14 +149,14 @@ public sealed partial class PluginUI
 
         var unlockItems = items.Where(item => item.OneTime).ToArray();
         bool showUnlock = !IsStepUnlockedOnAnyJob(weapon, stepName)
-            && (unlockItems.Length > 0 || checklist.Any(line => line.StartsWith("Once: ", StringComparison.Ordinal)));
+            && (unlockItems.Length > 0 || checklist.Any(line => line.Kind == ChecklistKind.Once));
         bool unlockHasCrafts = showUnlock && unlockItems.Any(item => item.Obtain == "craft");
         if (showUnlock)
         {
             using var card = Widgets.Card(RelicsStrings.UnlockOnce);
-            foreach (var objective in checklist.Where(line => line.StartsWith("Once: ", StringComparison.Ordinal)))
+            foreach (var objective in checklist.Where(line => line.Kind == ChecklistKind.Once))
             {
-                ImGui.TextWrapped(Sentence(objective[6..]));
+                ImGui.TextWrapped(objective.Text);
             }
             DrawUpgradeItemTasks(unlockItems, inventoryReady);
             if (unlockHasCrafts)
@@ -164,29 +165,8 @@ public sealed partial class PluginUI
             }
         }
 
-        // Translated checklists keep the English lines 1:1, so the English text decides which line is which.
-        string[] english = zodiacStart
-            ? checklist
-            : ChecklistLines(NoteForDiscipline(catalog.StepChecklist(weapon.CollectType, stepName, english: true), slot));
-        if (english.Length != checklist.Length)
-        {
-            english = checklist;
-        }
-
-        var objectiveLines = Enumerable.Range(0, checklist.Length)
-            .Where(index => !english[index].StartsWith("Once: ", StringComparison.Ordinal))
-            .ToArray();
-        var objectives = objectiveLines
-            .Select(index => english[index].StartsWith("Per weapon: ", StringComparison.Ordinal) ? Sentence(WithoutLabel(checklist[index])) : checklist[index])
-            .ToArray();
-        var lastObjective = objectiveLines.Length > 0 ? english[objectiveLines[^1]] : string.Empty;
-        bool endsWithTurnIn = objectives.Length > 1
-            && (lastObjective.StartsWith("Return to ", StringComparison.Ordinal)
-                || lastObjective.StartsWith("Bring ", StringComparison.Ordinal)
-                || lastObjective.StartsWith("Hand ", StringComparison.Ordinal)
-                || lastObjective.StartsWith("Deliver ", StringComparison.Ordinal)
-                || lastObjective.StartsWith("Turn ", StringComparison.Ordinal)
-                || lastObjective.StartsWith("Trade ", StringComparison.Ordinal));
+        var objectives = checklist.Where(line => line.Kind != ChecklistKind.Once).ToArray();
+        bool endsWithTurnIn = objectives.Length > 1 && objectives[^1].Kind == ChecklistKind.TurnIn;
         DrawLucisSalvagerHint(weapon, slot);
 
         if (data.Expansions.TryGetValue(weapon.Expansion, out var sheet))
@@ -214,7 +194,7 @@ public sealed partial class PluginUI
             DrawArtisanCraftButton(weapon, stepName, slot);
         }
 
-        DrawRelicChecklist(endsWithTurnIn ? objectives[..^1] : objectives, endsWithTurnIn ? objectives[^1] : null);
+        DrawRelicChecklist(endsWithTurnIn ? objectives[..^1] : objectives, endsWithTurnIn ? objectives[^1].Text : null);
     }
 
     private void DrawZodiacProgress(RelicLine weapon, string stepName, int slot)
@@ -437,7 +417,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        DrawRelicChecklist(ChecklistLines(catalog.StepChecklist(armor.LineName, tier.CollectType)));
+        DrawRelicChecklist(ChecklistLine.Parse(catalog.StepChecklist(armor.LineName, tier.CollectType)));
         if (ArmorAutoTracked)
         {
             DrawArmorPieceTasks(armor, set, tier, ownership, groups);
@@ -477,7 +457,7 @@ public sealed partial class PluginUI
                     ImGui.Spacing();
                 }
 
-                ImGui.TextColored(ProgressColor, role < groups.Count ? GameText.Job(groups[role]) : Loc.Format(RelicsStrings.SetNumber, role + 1));
+                ImGui.TextColored(ProgressColor, role < groups.Count ? groups[role] : Loc.Format(RelicsStrings.SetNumber, role + 1));
                 previousRole = role;
             }
 
@@ -532,9 +512,8 @@ public sealed partial class PluginUI
 
     private static int? DefaultArmorGroup(ArmorSet set)
     {
-        string? job = EnglishJobs.Current;
         int index = set.Tiers[0].PieceIds.Chunk(ArmorCostCalculator.PiecesPerSet).ToList()
-            .FindIndex(pieces => EnglishJobs.ForItem(pieces[0]).Contains(job));
+            .FindIndex(pieces => PlayerJob.ForItem(pieces[0]).Contains(PlayerJob.Current));
         return index >= 0 ? index : null;
     }
 
@@ -544,14 +523,11 @@ public sealed partial class PluginUI
         {
             return ArmorRoleLabels;
         }
-        if (!jobArmorGroups.TryGetValue(set, out var groups))
+        if (!jobArmorGroups.TryGetValue(set, out var jobs))
         {
-            groups = set.Tiers[0].PieceIds.Chunk(ArmorCostCalculator.PiecesPerSet)
-                .Select((pieces, index) => EnglishJobs.ForItem(pieces[0]).FirstOrDefault() ?? $"Job set {index + 1}")
-                .ToArray();
-            jobArmorGroups[set] = groups;
+            jobArmorGroups[set] = jobs = [.. set.Tiers[0].PieceIds.Chunk(ArmorCostCalculator.PiecesPerSet).Select(pieces => PlayerJob.ForItem(pieces[0]).FirstOrDefault())];
         }
-        return groups;
+        return [.. jobs.Select((job, index) => job == default ? $"Job set {index + 1}" : GameText.Job(job))];
     }
 
     private void DrawUpgradeQuestDetails(string? note)

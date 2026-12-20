@@ -168,26 +168,16 @@ internal static class KnightshopperIpc
         ActiveCurrency = null;
     }
 
-    public static bool TryParseCurrency(string? obtainVia, out KnightshopperCurrency currency)
+    public static KnightshopperCurrency? CurrencyOf(MaterialVia? via) => via switch
     {
-        KnightshopperCurrency? parsed = obtainVia switch
-        {
-            "Gil" => KnightshopperCurrency.Gil,
-            "Tomestones" => KnightshopperCurrency.Tomestone,
-            "Scrips" => KnightshopperCurrency.Scrip,
-            "GC seals" => KnightshopperCurrency.CompanySeal,
-            "Bicolor Gemstones" => KnightshopperCurrency.BicolorGemstone,
-            "Skybuilders' Scrips" => KnightshopperCurrency.Firmament,
-            "Hunt seals" => KnightshopperCurrency.Hunt,
-            "Cosmocredits" => KnightshopperCurrency.Cosmocredits,
-            "MGP" => KnightshopperCurrency.MGP,
-            "PvP" => KnightshopperCurrency.PVP,
-            _ => null,
-        };
-
-        currency = parsed ?? default;
-        return parsed.HasValue;
-    }
+        MaterialVia.Gil => KnightshopperCurrency.Gil,
+        MaterialVia.Tomestones => KnightshopperCurrency.Tomestone,
+        MaterialVia.Scrips => KnightshopperCurrency.Scrip,
+        MaterialVia.GcSeals => KnightshopperCurrency.CompanySeal,
+        MaterialVia.BicolorGemstones => KnightshopperCurrency.BicolorGemstone,
+        MaterialVia.HuntSeals => KnightshopperCurrency.Hunt,
+        _ => null,
+    };
 
     public static string CurrencyLabel(KnightshopperCurrency currency) => currency switch
     {

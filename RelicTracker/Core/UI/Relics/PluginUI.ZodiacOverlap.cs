@@ -41,7 +41,7 @@ public sealed partial class PluginUI
         foreach (var item in quest.FirstItems.Where(Needs))
         {
             var row = data.Expansions["ARR"].Materials.FirstOrDefault(row => row is { Step: "Zodiac", Obtain: "buy" } && row.MaterialIds.Contains(item));
-            if (row is null || !KnightshopperIpc.IsReady || !KnightshopperIpc.TryParseCurrency(row.ObtainVia, out var currency))
+            if (row is null || !KnightshopperIpc.IsReady || KnightshopperIpc.CurrencyOf(row.ObtainVia) is not { } currency)
             {
                 return null;
             }

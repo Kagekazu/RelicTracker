@@ -5,8 +5,10 @@ public readonly record struct MaterialCount(uint Need, uint Inventory, uint Cred
     public uint Left => Need > Inventory + Credit ? Need - Inventory - Credit : 0;
 }
 
-public sealed record StepMaterial(ExpansionMaterialRow Row, string Name, MaterialCount Count, int Depth)
+public sealed record StepMaterial(ExpansionMaterialRow Row, MaterialCount Count, int Depth)
 {
+    public string Name => Row.Material?.Trim() ?? string.Empty;
+
     public bool IsCraftProduct => Depth == 0 && StepMaterials.HasRole(Row, "craft");
 
     public bool IsPrecraft => Depth == 1 && StepMaterials.HasRole(Row, "precraft");
@@ -20,34 +22,32 @@ public static class StepMaterials
         ExpansionSheet sheet, string step, bool isTools, int slot, Func<ExpansionMaterialRow, bool> skip, Func<ExpansionMaterialRow, uint, MaterialCount> count)
     {
         var hasFisherSection = isTools && ShoppingListBuilder.ToolStepHasFisherSection(sheet, step);
-        HashSet<string> seen = new(StringComparer.OrdinalIgnoreCase);
-        List<(ExpansionMaterialRow Row, string Name)> rows = [];
+        HashSet<(uint Item, uint CraftOf)> seen = [];
+        List<ExpansionMaterialRow> rows = [];
         foreach (var row in sheet.Materials)
         {
-            if (string.IsNullOrWhiteSpace(row.Material)
-                || !string.Equals(row.Step?.Trim(), step, StringComparison.OrdinalIgnoreCase)
+            if (!string.Equals(row.Step?.Trim(), step, StringComparison.OrdinalIgnoreCase)
                 || ShoppingListBuilder.IsQuestRewardRow(row)
                 || !AppliesTo(row))
             {
                 continue;
             }
 
-            var name = row.Material.Trim();
-            if (seen.Add($"{name}|{row.CraftOf}") && row.PerUnit > 0 && !skip(row))
+            if (seen.Add((row.ItemId, row.CraftOfId)) && row.PerUnit > 0 && !skip(row))
             {
-                rows.Add((row, name));
+                rows.Add(row);
             }
         }
 
         List<StepMaterial> result = [];
-        foreach (var (row, name) in rows.Where(entry => HasRole(entry.Row, "craft")))
+        foreach (var row in rows.Where(row => HasRole(row, "craft")))
         {
-            AddParts(name, row.PerUnit, Add(row, name, row.PerUnit, 0), 1);
+            AddParts(row.ItemId, row.PerUnit, Add(row, row.PerUnit, 0), 1);
         }
 
-        foreach (var (row, name) in rows.Where(entry => !HasRole(entry.Row, "craft") && string.IsNullOrWhiteSpace(entry.Row.CraftOf)))
+        foreach (var row in rows.Where(row => !HasRole(row, "craft") && row.CraftOfId == 0))
         {
-            Add(row, name, row.PerUnit, 0);
+            Add(row, row.PerUnit, 0);
         }
 
         return result;
@@ -56,30 +56,30 @@ public static class StepMaterials
             ? ShoppingListBuilder.ToolMaterialAppliesToSlot(row.Jobs, slot, hasFisherSection)
             : !ShoppingListBuilder.IsJobSpecific(row.Jobs) || (slot < row.Jobs.Count && row.Jobs[slot] == true);
 
-        void AddParts(string product, uint made, uint left, int depth)
+        void AddParts(uint product, uint made, uint left, int depth)
         {
             if (left == 0)
             {
                 return;
             }
 
-            var parts = rows.Where(entry => string.Equals(entry.Row.CraftOf?.Trim(), product, StringComparison.OrdinalIgnoreCase)).ToList();
-            foreach (var (row, name) in parts.Where(entry => depth > 1 || !HasRole(entry.Row, "precraft")))
+            var parts = rows.Where(row => row.CraftOfId == product).ToList();
+            foreach (var row in parts.Where(row => depth > 1 || !HasRole(row, "precraft")))
             {
-                Add(row, name, Share(row), depth);
+                Add(row, Share(row), depth);
             }
 
-            foreach (var (row, name) in parts.Where(entry => depth == 1 && HasRole(entry.Row, "precraft")))
+            foreach (var row in parts.Where(row => depth == 1 && HasRole(row, "precraft")))
             {
-                AddParts(name, row.PerUnit, Add(row, name, Share(row), depth), depth + 1);
+                AddParts(row.ItemId, row.PerUnit, Add(row, Share(row), depth), depth + 1);
             }
 
             uint Share(ExpansionMaterialRow row) => (uint)((((ulong)row.PerUnit * left) + made - 1) / made);
         }
 
-        uint Add(ExpansionMaterialRow row, string name, uint need, int depth)
+        uint Add(ExpansionMaterialRow row, uint need, int depth)
         {
-            var index = depth == 0 ? -1 : result.FindIndex(entry => entry.Depth > 0 && string.Equals(entry.Name, name, StringComparison.OrdinalIgnoreCase));
+            var index = depth == 0 ? -1 : result.FindIndex(entry => entry.Depth > 0 && entry.Row.ItemId == row.ItemId);
             if (index >= 0)
             {
                 var total = count(row, result[index].Count.Need + need);
@@ -88,7 +88,7 @@ public static class StepMaterials
             }
 
             var counted = count(row, need);
-            result.Add(new(row, name, counted, depth));
+            result.Add(new(row, counted, depth));
             return row.MaterialIds.Count > 0 ? counted.Left : need;
         }
     }

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using RelicTracker.Framework;
 using Xunit;
 
@@ -6,7 +7,7 @@ namespace RelicTracker.Tests;
 
 public class BundledDataTests
 {
-    private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true };
+    private static readonly JsonSerializerOptions Options = new() { PropertyNameCaseInsensitive = true, Converters = { new JsonStringEnumConverter() } };
 
     private static T Load<T>(string file, [System.Runtime.CompilerServices.CallerFilePath] string source = "")
     {
@@ -21,7 +22,20 @@ public class BundledDataTests
     {
         var modules = Load<JsonElement>(Path.Combine("..", preset)).GetProperty("Modules").EnumerateObject().Select(module => module.Name).ToArray();
         var jobs = Load<List<RelicLine>>("relic_lines.json").Single(line => line.CollectType == "Phantom Weapons").JobList;
-        Assert.All(jobs, job => Assert.Single(modules, module => module.EndsWith(job, StringComparison.Ordinal)));
+        Assert.All(jobs, job => Assert.Single(modules, module => module.EndsWith(job.ToString(), StringComparison.Ordinal)));
+    }
+
+    [Fact]
+    public void ChecklistMarkersBecomeKindsInEveryLanguage()
+    {
+        foreach (var culture in new[] { "", ".de", ".fr", ".ja", ".ko", ".zh-Hans", ".zh-Hant" })
+        {
+            var lines = Load<Dictionary<string, Dictionary<string, string>>>(Path.Combine("..", $"relic_checklists{culture}.json"))
+                .Values.SelectMany(steps => steps.Values).SelectMany(ChecklistLine.Parse).ToArray();
+            Assert.Equal(6, lines.Count(line => line.Kind == ChecklistKind.Once));
+            Assert.Contains(lines, line => line.Kind == ChecklistKind.TurnIn);
+            Assert.DoesNotContain(lines, line => line.Text.Contains('{'));
+        }
     }
 
     [Fact]
