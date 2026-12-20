@@ -3,13 +3,16 @@ using ECommons;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using RelicTracker.IPC;
 
 namespace RelicTracker.Runner.Occult;
 
-public sealed unsafe class GameOccultWorld(uint quest, string content, uint[] fates, uint[] criticalEncounters) : IOccultWorld
+public sealed unsafe class GameOccultWorld(uint quest, uint content, uint[] fates, uint[] criticalEncounters) : IOccultWorld
 {
+    private uint? otherPopLogged;
+
     public uint Territory => Svc.ClientState.TerritoryType;
 
     public bool QuestAccepted
@@ -47,7 +50,6 @@ public sealed unsafe class GameOccultWorld(uint quest, string content, uint[] fa
         }
     }
 
-    // Text node 0x31 holds the duty name (AddonContentsFinderConfirm.OnSetup, IDA 0x14126C620).
     private AtkUnitBase* OurPop()
     {
         if (!GenericHelpers.TryGetAddonByName<AtkUnitBase>("ContentsFinderConfirm", out var pop) || !GenericHelpers.IsAddonReady(pop))
@@ -55,8 +57,25 @@ public sealed unsafe class GameOccultWorld(uint quest, string content, uint[] fa
             return null;
         }
 
-        var name = pop->GetTextNodeById(0x31);
-        return name != null && name->NodeText.ToString().Contains(content, StringComparison.OrdinalIgnoreCase) ? pop : null;
+        var finder = ContentsFinder.Instance();
+        if (finder == null)
+        {
+            return null;
+        }
+
+        var popped = finder->QueueInfo.PoppedQueueEntry;
+        if (popped.ContentType == ContentsType.Regular && popped.Id == content)
+        {
+            return pop;
+        }
+
+        if (otherPopLogged != popped.Id)
+        {
+            otherPopLogged = popped.Id;
+            Svc.Log.Information($"[Reliquary] Another duty popped: {popped.ContentType} {popped.Id}, waiting for {content}");
+        }
+
+        return null;
     }
 
     public bool FarmReady => BocchiIpc.CanFarmHere();

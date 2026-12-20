@@ -89,9 +89,8 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
             return failed;
         }
 
-        // The NPC only loads near the FATE, so a far-away FATE is walked to first.
         var motivation = Svc.Fates.FirstOrDefault(active => active.FateId == fate) is { } context ? ((FateContext*)context.Address)->MotivationNpc : 0u;
-        // The start NPC is the BattleNpc whose entity id is the FATE's MotivationNpc (as Automaton's FATE tool finds it).
+        // As Automaton's FATE tool finds it: the BattleNpc whose entity ID is the FATE's MotivationNpc.
         if (Svc.Objects.FirstOrDefault(obj => obj.IsTargetable && ((motivation is not (0 or NoNpc) && obj.EntityId == motivation && obj.ObjectKind == ObjectKind.BattleNpc)
                 || (obj.ObjectKind == ObjectKind.EventNpc && ((GameObject*)obj.Address)->FateId == fate))) is not { } npc)
         {

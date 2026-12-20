@@ -99,7 +99,7 @@ public class TradeExchangeTests
             ShopOpen = Closes <= IgnoredCloses;
         }
 
-        public string? UpgradeFrom => null;
+        public uint UpgradeFrom => 0;
         public int Greetings, Skips;
         public bool Talking => Greetings > 0 && !MenuOpen && Interacts > 0;
 

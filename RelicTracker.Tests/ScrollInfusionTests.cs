@@ -61,6 +61,15 @@ public class ScrollInfusionTests
     }
 
     [Fact]
+    public void SafeAmountsIncludeSparesOnlyWhereAnInfusionCanFail()
+    {
+        int[] targets = [17, 0, 0, 0, 0, 0, 0];
+        Assert.Equal(new() { [10] = 16, [11] = 6 }, ScrollPlan.SafeNeeds(Stats, Empty, targets));
+        Assert.Equal(new() { [10] = 5, [11] = 6 }, ScrollPlan.SafeNeeds(Stats, [10, 0, 0, 0, 0, 0, 0], targets));
+        Assert.Empty(ScrollPlan.SafeNeeds(Stats, targets, targets));
+    }
+
+    [Fact]
     public void TheNextMateriaHasTheGradeTheStatIsAt()
     {
         int[] infused = [11, 0, 0, 0, 0, 0, 0];

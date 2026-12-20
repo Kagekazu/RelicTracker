@@ -126,6 +126,7 @@ public sealed partial class PluginUI
         if (line is not null)
         {
             DrawLucisFirstJobPicker(line);
+            DrawRestockButton(line);
             DrawRelicMaterials(line, ownedLookup, query);
         }
         else
@@ -205,7 +206,7 @@ public sealed partial class PluginUI
 
     private string materialSection = string.Empty;
 
-    // Buttons instead of tabs: ImGui shortens tab names that don't fit, and the German ones never did.
+    // Not tabs: ImGui cuts off tab names that don't fit, which the German ones never did.
     private void DrawSections(IReadOnlyList<(string Title, int Count, Action Draw)> sections)
     {
         if (sections.Count == 0)
@@ -335,9 +336,13 @@ public sealed partial class PluginUI
         DrawKnightshopperSaveAllButton(groups, listScope, listPurpose);
     }
 
-    private void DrawRunButton(string label, string runTitle, Func<List<StepAction>> actions)
+    private void DrawRunButton(string label, string runTitle, Func<List<StepAction>> actions, bool sameLine = true)
     {
-        NextButton(label);
+        if (sameLine)
+        {
+            NextButton(label);
+        }
+
         using (ImRaii.Disabled(stepRunner.IsRunning))
         {
             if (Widgets.PrimaryButton(label + "##run_" + label))

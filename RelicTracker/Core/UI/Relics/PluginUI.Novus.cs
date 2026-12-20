@@ -1,6 +1,7 @@
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
 using RelicTracker.Framework;
+using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
 using RelicTracker.Runner;
@@ -81,7 +82,7 @@ public sealed partial class PluginUI
             stageMateria = cached = (slot, stamp,
             [
                 .. NovusMateriaRows(line, [slot], CreateOwnedLookup()).Select(row => new StepItem(
-                    row.DisplayMaterial, row.ObtainLabel, row.Need, row.OwnedInventory, 0, true, Obtain: row.Obtain, ObtainVia: row.ObtainVia, ItemId: row.ItemId)),
+                    row.DisplayMaterial, row.ObtainLabel, row.Need, row.OwnedInventory, 0, true, Obtain: row.Obtain, ObtainVia: row.ObtainVia, ItemId: row.ItemId, ItemIds: [row.ItemId])),
             ]);
         }
 
@@ -102,7 +103,7 @@ public sealed partial class PluginUI
             .Distinct().ToDictionary(entry => entry.materia, entry => entry.grade);
         return
         [
-            .. NeededMateria(scrolls).OrderBy(entry => grades[entry.Key]).ThenBy(entry => entry.Key).Select(entry => new ShoppingMaterialRow
+            .. NeededMateria(scrolls, ScrollPlan.SafeNeeds).OrderBy(entry => grades[entry.Key]).ThenBy(entry => entry.Key).Select(entry => new ShoppingMaterialRow
             {
                 Step = "Novus",
                 StepOrder = tier,
@@ -144,14 +145,17 @@ public sealed partial class PluginUI
             return false;
         }
 
-        var missing = MissingMateria(scrolls);
-        turnIn.Add(InfuseAction(scrolls, missing.Count > 0));
-        if (missing.Count > 0)
+        var stored = AddRestock(() => PlanRestock(Wanted(line, "Novus", slot, StageMateria(line, "Novus", slot))), turnIn, manual);
+        var toBuy = MissingMateria(scrolls, ScrollPlan.SafeNeeds, materia => HeldCount(materia) + (int)stored.Found.GetValueOrDefault(materia));
+        var fetched = MappingTheRealmIpc.IsReady ? stored.Requests.ToDictionary(request => request.Item, request => (int)request.Target) : [];
+        var complete = MissingMateria(scrolls, ScrollPlan.Needs, materia => fetched.GetValueOrDefault(materia, HeldCount(materia))).Count == 0;
+        turnIn.Add(InfuseAction(scrolls, !complete));
+        if (toBuy.Count > 0)
         {
-            manual.Add(MissingMateriaText(missing));
+            manual.Add(MissingMateriaText(toBuy));
         }
 
-        return missing.Count == 0;
+        return complete;
     }
 
     private StepAction? GetScrollAction(uint scroll, List<string> manual)
@@ -176,7 +180,7 @@ public sealed partial class PluginUI
             what,
             () => new TalkTrade(new GameTradeWorld(Hubairtin, CentralThanalan, skipTalk: true), () => Environment.TickCount64,
                 entry => string.Equals(entry, talk, StringComparison.OrdinalIgnoreCase) || TextMatches(obtain, entry),
-                SheetText<Item>(scroll, row => row.Name), shown => TextMatches(question, shown), Received),
+                SheetText<Item>(scroll, row => row.Name), shown => TextMatches(question, shown), Received, menuHandler: ScrollTalk),
             Received,
             run => TalkFailureText(run, name));
     }
@@ -214,18 +218,20 @@ public sealed partial class PluginUI
     {
         InfusionFailure.Question => Loc.Format(RelicsStrings.TradeGameAsked, run.Detail ?? string.Empty),
         InfusionFailure.None when HeldCount(Alexandrite) == 0 => Loc.Format(RelicsStrings.RunnerManualGet, ItemDisplayNames.Resolve(Alexandrite)),
-        InfusionFailure.None when MissingMateria(scrolls) is { Count: > 0 } missing => MissingMateriaText(missing),
+        InfusionFailure.None when MissingMateria(scrolls, ScrollPlan.SafeNeeds, HeldCount) is { Count: > 0 } missing => MissingMateriaText(missing),
         _ => RelicsStrings.NovusInfusionStopped,
     };
 
-    private Dictionary<uint, int> NeededMateria(IReadOnlyList<SphereScroll> scrolls) =>
+    private Dictionary<uint, int> NeededMateria(
+        IReadOnlyList<SphereScroll> scrolls, Func<IReadOnlyList<ScrollStat>, IReadOnlyList<int>, IReadOnlyList<int>, Dictionary<uint, int>> amounts) =>
         scrolls.Where(scroll => !IsFull(scroll))
-            .SelectMany(scroll => ScrollTargets(scroll) is { } targets ? ScrollPlan.Needs(scroll.Stats, InfusedInto(scroll), targets) : [])
+            .SelectMany(scroll => ScrollTargets(scroll) is { } targets ? amounts(scroll.Stats, InfusedInto(scroll), targets) : [])
             .GroupBy(entry => entry.Key)
             .ToDictionary(entries => entries.Key, entries => entries.Sum(entry => entry.Value));
 
-    private Dictionary<uint, int> MissingMateria(IReadOnlyList<SphereScroll> scrolls) =>
-        NeededMateria(scrolls).Where(entry => entry.Value > HeldCount(entry.Key)).ToDictionary(entry => entry.Key, entry => entry.Value - HeldCount(entry.Key));
+    private Dictionary<uint, int> MissingMateria(
+        IReadOnlyList<SphereScroll> scrolls, Func<IReadOnlyList<ScrollStat>, IReadOnlyList<int>, IReadOnlyList<int>, Dictionary<uint, int>> amounts, Func<uint, int> have) =>
+        NeededMateria(scrolls, amounts).Where(entry => entry.Value > have(entry.Key)).ToDictionary(entry => entry.Key, entry => entry.Value - have(entry.Key));
 
     private static string MissingMateriaText(Dictionary<uint, int> missing) => Loc.Format(
         RelicsStrings.NovusMateriaMissing, string.Join(", ", missing.OrderBy(entry => entry.Key).Select(entry => $"{entry.Value:N0} × {ItemDisplayNames.Resolve(entry.Key)}")));

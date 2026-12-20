@@ -6,12 +6,13 @@ using Callback = ECommons.Automation.Callback;
 
 namespace RelicTracker.Runner;
 
-// GuildLeve window (IDA 0x1411F4A30, 0x1411F55B0): [25] rows, names from [626] two per row, callback 13 (row, leve) selects, [1233] selected name (from Battlevest).
+// IDA 0x141013AA0, 0x141013DE0, 0x1411F55B0: two values per row, leve << 4 (2 = heading); callback 13 (row, leve) selects.
 public static unsafe class GameLeveBoard
 {
     private const int Rows = 25;
-    private const int Names = 626;
-    private const int Selected = 1233;
+    private const int Ids = 26;
+    private const int Heading = 2;
+    private const int Selected = 1489;
     private const int JournalSize = 16;
     private const int StartedFlag = 0x20;
 
@@ -39,21 +40,27 @@ public static unsafe class GameLeveBoard
     // The levemete menu reopens a few seconds after accepting; the talk only ends when the player is free again.
     public static bool Closed => !Ready("GuildLeve", out _) && !Ready("SelectString", out _) && !GenericHelpers.IsOccupied();
 
-    public static List<string> Offered()
+    public static List<uint> Offered()
     {
-        List<string> names = [];
+        List<uint> leves = [];
         if (Ready("GuildLeve", out var board) && board->AtkValuesCount > Selected)
         {
             for (var index = 0; index < Math.Min(board->AtkValues[Rows].UInt, 300u); index++)
             {
-                names.Add(board->AtkValues[Names + (index * 2)].GetValueAsString());
+                if (LeveAt(board, index) is var leve and not 0)
+                {
+                    leves.Add(leve);
+                }
             }
         }
 
-        return names;
+        return leves;
     }
 
-    public static bool Step(uint leve, string name)
+    private static uint LeveAt(AtkUnitBase* board, int row) =>
+        board->AtkValues[Ids + (row * 2)].UInt is var value && (value & Heading) == 0 ? value >> 4 : 0;
+
+    public static bool Step(uint leve)
     {
         if (!Ready("GuildLeve", out var board) || board->AtkValuesCount <= Selected || board->AtkValues[Rows].UInt == 0)
         {
@@ -69,7 +76,7 @@ public static unsafe class GameLeveBoard
         var row = -1;
         for (var index = 0; index < Math.Min(board->AtkValues[Rows].UInt, 300u); index++)
         {
-            if (board->AtkValues[Names + (index * 2)].GetValueAsString() == name)
+            if (LeveAt(board, index) == leve)
             {
                 row = index;
                 break;
@@ -82,7 +89,7 @@ public static unsafe class GameLeveBoard
             return false;
         }
 
-        if (board->AtkValues[Selected].GetValueAsString() == name
+        if (board->AtkValues[Selected].UInt == leve
             && GenericHelpers.TryGetAddonMaster<AddonMaster.JournalDetail>("JournalDetail", out var detail) && detail.IsAddonReady)
         {
             detail.AcceptMap();
@@ -96,10 +103,10 @@ public static unsafe class GameLeveBoard
     }
 
     // An accepted leve leaves the list before the journal shows it, so a leve seen once still counts as offered.
-    public static bool NotOffered(IReadOnlyList<string> names, string name, ref bool seen)
+    public static bool NotOffered(IReadOnlyList<uint> leves, uint leve, ref bool seen)
     {
-        seen |= names.Contains(name);
-        return names.Count > 0 && !seen;
+        seen |= leves.Contains(leve);
+        return leves.Count > 0 && !seen;
     }
 
     public static void CompleteReward()

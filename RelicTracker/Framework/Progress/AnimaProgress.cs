@@ -3,14 +3,14 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 
 namespace RelicTracker.Framework;
 
-// From IDA: unnamed singleton (PlayerState.ReadPacket, ActorControl 926): bytes 0-9 allocated stat points, 10 treated sand, 11 format flag, ushort +12 density.
+// Bytes 0-9 allocated stat points, 10 treated sand, 11 format flag, ushort +12 density (IDA: PlayerState.ReadPacket).
 public static unsafe class AnimaProgress
 {
     public const int FullDensity = 2000;
     public const int GrowthCap = 180;
     private const uint DreamFulfilled = 67864;
 
-    // shortcut: signature of the singleton's load in OpenAnimaWeapon5StatusAllocation, refresh it after a game patch breaks it.
+    // shortcut: signature from OpenAnimaWeapon5StatusAllocation, refresh it when a game patch breaks it.
     private const string StateSignature = "48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 84 C0 74 ?? 48 8B 4C 24 ?? BA 02 00 00 00";
 
     private static readonly Lazy<nint> State = new(() =>
@@ -45,7 +45,7 @@ public static unsafe class AnimaProgress
         return DecodeGrowth(new ReadOnlySpan<byte>((byte*)State.Value, 12));
     }
 
-    // Allocations made before the growth rework (byte 11 clear) still sit on the old 240 scale (IDA 0x140894A30), so they aren't shown.
+    // Allocations from before the growth rework (byte 11 clear) are still on the old 240 scale (IDA 0x140894A30).
     public static (int Allocated, int Treated)? DecodeGrowth(ReadOnlySpan<byte> state)
     {
         var allocated = 0;

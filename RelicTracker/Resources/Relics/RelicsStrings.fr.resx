@@ -463,7 +463,7 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
     <value>Obtenir le livre suivant auprès de G'jusana à Mor Dhona</value>
   </data>
   <data name="RunnerBookDungeon" xml:space="preserve">
-    <value>Faire {0} pour le livre</value>
+    <value>Faire {0}</value>
   </data>
   <data name="RunnerBookKill" xml:space="preserve">
     <value>Chasser {0} (encore {1})</value>
@@ -766,7 +766,7 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
     <value>Infuser {0}</value>
   </data>
   <data name="NovusMateriaMissing" xml:space="preserve">
-    <value>Obtenez ces matérias, encore nécessaires en moyenne : {0}</value>
+    <value>Obtenez ces matérias, avec une réserve en cas d'échec : {0}</value>
   </data>
   <data name="NovusStatsTooFew" xml:space="preserve">
     <value>Les attributs Novus choisis ne suffisent pas à remplir le parchemin. Choisissez-en plus dans la configuration.</value>

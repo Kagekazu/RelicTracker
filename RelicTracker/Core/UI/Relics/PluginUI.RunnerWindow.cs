@@ -102,6 +102,11 @@ public sealed partial class PluginUI
         {
             var running = index == stepRunner.Done && stepRunner.IsRunning;
             var failed = index == stepRunner.Done && stepRunner.FailedAction is not null;
+            if (stepRunner.Quiet[index] && !running && !failed)
+            {
+                continue;
+            }
+
             var (mark, color) = index < stepRunner.Done ? (Done, GoodColor)
                 : running ? (Started, HeaderColor)
                 : failed ? ('×', BadColor)

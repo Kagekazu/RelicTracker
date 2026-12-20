@@ -186,7 +186,7 @@ public sealed partial class PluginUI
 
             foreach (var language in languages)
             {
-                // Dalamud only loads Korean / Chinese glyphs when Dalamud itself uses that language; without them the whole window is boxes.
+                // Dalamud only loads Korean / Chinese glyphs when it uses that language itself; otherwise the window is all boxes.
                 if (CanDrawLanguage(language.Code) && ImGui.Selectable(LanguageLabel(language), language.Code == config.Language))
                 {
                     SetLanguage(language.Code);

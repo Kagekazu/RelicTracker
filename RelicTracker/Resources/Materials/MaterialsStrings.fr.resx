@@ -277,4 +277,7 @@
   <data name="CostEachForRest" xml:space="preserve">
     <value>{0:N0} {1} l'unité, {2:N0} pour le reste</value>
   </data>
+  <data name="TakeFromRetainers" xml:space="preserve">
+    <value>Récupérer chez les servants</value>
+  </data>
 </root>

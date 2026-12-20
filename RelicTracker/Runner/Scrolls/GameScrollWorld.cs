@@ -8,7 +8,7 @@ using Callback = ECommons.Automation.Callback;
 
 namespace RelicTracker.Runner.Scrolls;
 
-// Window from IDA (AgentRelicSphere.ReceiveEvent 0x140CA8FE0, setup 0x140CA96F0): callback (0, entry) picks, 2 infuses, -1 closes.
+// IDA 0x140CA8FE0, 0x140CA96F0: callback (0, entry) picks, 2 infuses, -1 closes.
 public sealed unsafe class GameScrollWorld(Func<string, bool> isRiskQuestion, Func<uint, int> held) : IScrollWorld
 {
     private const uint DismountGeneralAction = 23;

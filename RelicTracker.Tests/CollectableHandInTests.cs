@@ -54,7 +54,7 @@ public class CollectableHandInTests
         public uint? DialogItem => null;
         public string? QuestionText => null;
         public IReadOnlyList<string>? ListEntries { get; private set; }
-        public string? UpgradeFrom => null;
+        public uint UpgradeFrom => 0;
         public bool Talking => false;
         public void SkipTalk() { }
         public int Talks;

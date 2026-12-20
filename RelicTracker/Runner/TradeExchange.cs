@@ -18,8 +18,9 @@ public interface ITradeWorld
     void StopTravel();
     IReadOnlyList<string>? ListEntries { get; }
     bool SelectListEntry(int index);
+    int MenuRow(uint handler) => -1;
     void AnswerYesNo(bool yes);
-    string? UpgradeFrom { get; }
+    uint UpgradeFrom { get; }
     void ConfirmUpgrade();
     bool Talking { get; }
     void SkipTalk();
@@ -39,7 +40,8 @@ public enum TradeFailure
 }
 
 public sealed class TradeExchange(
-    ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received, Func<int>? amount = null, Func<string, bool>? isHarmless = null)
+    ITradeWorld world, Func<long> clockMs, Func<string, bool> isMenuEntry, uint item, Func<bool> received, Func<int>? amount = null, Func<string, bool>? isHarmless = null,
+    uint menuHandler = 0)
     : PhasedRun<TradeExchange.Phase, TradeFailure>(clockMs, RetryMs, Phase.Done)
 {
     private const int MaxPerExchange = 99;
@@ -125,7 +127,7 @@ public sealed class TradeExchange(
                 }
                 else if (world.ListEntries is { } entries && Due())
                 {
-                    var index = -1;
+                    var index = menuHandler == 0 ? -1 : world.MenuRow(menuHandler);
                     for (var entry = 0; entry < entries.Count && index < 0; entry++)
                     {
                         index = isMenuEntry(entries[entry].Trim()) ? entry : -1;

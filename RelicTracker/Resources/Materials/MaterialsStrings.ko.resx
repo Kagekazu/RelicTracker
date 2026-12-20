@@ -277,4 +277,7 @@
   <data name="CostEachForRest" xml:space="preserve">
     <value>개당 {1} {0:N0}, 남은 수량에 {2:N0}</value>
   </data>
+  <data name="TakeFromRetainers" xml:space="preserve">
+    <value>집사에게서 가져오기</value>
+  </data>
 </root>

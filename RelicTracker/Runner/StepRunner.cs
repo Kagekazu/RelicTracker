@@ -9,7 +9,8 @@ public sealed record StepAction(
     Action? Finished = null,
     Func<string?>? WhyUnfinished = null,
     Func<string?>? Status = null,
-    bool DrivesItself = false);
+    bool DrivesItself = false,
+    bool Quiet = false);
 
 public sealed class StepRunner(Func<long> clockMs)
 {
@@ -43,6 +44,8 @@ public sealed class StepRunner(Func<long> clockMs)
 
     public IReadOnlyList<string> Labels { get; private set; } = [];
 
+    public IReadOnlyList<bool> Quiet { get; private set; } = [];
+
     public int Done { get; private set; }
 
     public long CurrentElapsedMs => current is null ? 0 : clockMs() - startedAt;
@@ -58,6 +61,7 @@ public sealed class StepRunner(Func<long> clockMs)
         }
 
         Labels = [.. queue.Select(action => action.Label)];
+        Quiet = [.. queue.Select(action => action.Quiet)];
         Finished = queue.Count == 0;
     }
 
@@ -77,6 +81,7 @@ public sealed class StepRunner(Func<long> clockMs)
         Finished = false;
         Manual = [];
         Labels = [];
+        Quiet = [];
         Done = 0;
     }
 

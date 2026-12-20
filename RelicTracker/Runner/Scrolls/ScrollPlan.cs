@@ -9,6 +9,7 @@ public static class ScrollPlan
 {
     private const int MaxStats = 5;
     private const double BuyWeight = 1_000;
+    private const double SafeChance = 0.98;
 
     public static int[]? Targets(IReadOnlyList<ScrollStat> stats, IReadOnlyList<int> infused, int limit, Func<uint, bool> allowed, Func<uint, int> held, bool fewestStats)
     {
@@ -58,6 +59,31 @@ public static class ScrollPlan
         }
 
         return needs;
+    }
+
+    public static Dictionary<uint, int> SafeNeeds(IReadOnlyList<ScrollStat> stats, IReadOnlyList<int> infused, IReadOnlyList<int> targets) =>
+        Enumerable.Range(0, stats.Count)
+            .SelectMany(index => Enumerable.Range(infused[index], targets[index] - infused[index])
+                .GroupBy(step => stats[index].Materia[stats[index].Grade[step]], step => stats[index].Chance[step] / 100d))
+            .ToDictionary(grade => grade.Key, grade => SafeTries([.. grade]));
+
+    private static int SafeTries(double[] chances)
+    {
+        var reached = new double[chances.Length + 1];
+        reached[0] = 1;
+        var tries = 0;
+        while (reached[^1] < SafeChance)
+        {
+            tries++;
+            for (var step = chances.Length - 1; step >= 0; step--)
+            {
+                var moved = reached[step] * chances[step];
+                reached[step] -= moved;
+                reached[step + 1] += moved;
+            }
+        }
+
+        return tries;
     }
 
     // The window lists every stat's four grades in this order.

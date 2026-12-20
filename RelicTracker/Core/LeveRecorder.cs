@@ -277,7 +277,7 @@ internal static unsafe class LeveRecorder
             values.Append($" rows {rows} selected {addon->AtkValues[1226].Int}");
             for (var row = 0; row < Math.Min(rows, 300u); row++)
             {
-                values.Append($" | {addon->AtkValues[626 + (row * 2)].GetValueAsString()} ({addon->AtkValues[627 + (row * 2)].GetValueAsString()})");
+                values.Append($" | {addon->AtkValues[626 + (row * 2)].GetValueAsString()} ({addon->AtkValues[627 + (row * 2)].GetValueAsString()}) leve {addon->AtkValues[26 + (row * 2)].UInt >> 4}");
             }
         }
         else

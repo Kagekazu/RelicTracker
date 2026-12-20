@@ -157,7 +157,6 @@ public sealed partial class PluginUI
         : plan.Manual.Count > 0 ? RelicsStrings.StageDoesTheRest
         : RelicsStrings.StageDoesItAll;
 
-    // Plugin names are never translated, so the "(needs X)" ending is built in the current language and compared.
     private string? HelperNeededBy(string entry) =>
         GetHelpers().Select(helper => helper.Name)
             .FirstOrDefault(name => entry.EndsWith(Loc.Format(RelicsStrings.RunnerNeedsPlugin, string.Empty, name), StringComparison.Ordinal));

@@ -1,5 +1,7 @@
+using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
+using RelicTracker.Resources.Materials;
 using RelicTracker.Resources.Relics;
 using RelicTracker.Runner;
 using RelicTracker.Runner.Retainers;
@@ -8,7 +10,11 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    private sealed record RestockPlan(List<RetainerRequest> Requests, List<string> Names, List<string> Elsewhere);
+    private sealed record RestockPlan(List<RetainerRequest> Requests, List<string> Names, List<string> Elsewhere, Dictionary<uint, uint> Found);
+
+    private sealed record WantedItem(string Name, uint ItemId, bool Hq, uint Target, bool OneTime);
+
+    private (RelicLine Line, long Stamp, RestockPlan Plan)? lineRestock;
 
     private static RetainerRestock? _leavingBell;
 
@@ -17,10 +23,76 @@ public sealed partial class PluginUI
     // Without collectable copies, as the retainer run counts them.
     private static uint BagCount(uint itemId, bool hq) => hq ? GetOnCharacterHqCount(itemId) : GetOnCharacterItemCount(itemId) - CollectableCount(itemId, 1);
 
-    private RestockPlan PlanRestock(RelicLine line, string stepName, int slot)
+    private static RestockPlan AddRestock(Func<RestockPlan> plan, List<StepAction> actions, List<string> manual)
     {
-        List<(StepItem Item, uint ItemId, uint Target)> wanted = [];
-        foreach (var item in GetStepItems(line, stepName, slot))
+        var stored = plan();
+        if (stored.Requests.Count > 0 && MappingTheRealmIpc.IsReady)
+        {
+            actions.Add(RestockAction(stored.Names, () => plan().Requests));
+        }
+        else if (stored.Requests.Count > 0)
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTakeFromRetainers, string.Join(", ", stored.Names)), "MappingTheRealm"));
+        }
+
+        if (stored.Elsewhere.Count > 0)
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerTakeFromStorage, string.Join(", ", stored.Elsewhere)));
+        }
+
+        return stored;
+    }
+
+    private void DrawRestockButton(RelicLine line)
+    {
+        var now = Environment.TickCount64;
+        if (lineRestock is not { } cached || cached.Line != line || now - cached.Stamp >= StagePlanRefreshMs)
+        {
+            lineRestock = cached = (line, now, PlanLineRestock(line));
+        }
+
+        if (cached.Plan.Requests.Count == 0)
+        {
+            return;
+        }
+
+        using var id = ImRaii.PushId("restock");
+        using var card = Widgets.Card();
+        var names = string.Join(", ", cached.Plan.Names);
+        if (!MappingTheRealmIpc.IsReady)
+        {
+            DrawWrapped(MutedColor, Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTakeFromRetainers, names), "MappingTheRealm"));
+            return;
+        }
+
+        DrawRunButton(MaterialsStrings.TakeFromRetainers, $"{GameText.Name(line.CollectType)}: {MaterialsStrings.TakeFromRetainers}",
+            () => [RestockAction(cached.Plan.Names, () => PlanLineRestock(line).Requests)], sameLine: false);
+        DrawWrapped(MutedColor, names);
+    }
+
+    private RestockPlan PlanLineRestock(RelicLine line)
+    {
+        var ownership = GetOwnership();
+        var skipped = LucisToolShortcut.SkippedSlots(line, ownership, config.LucisFirstJob);
+        return PlanRestock(
+        [
+            .. Enumerable.Range(0, line.JobList.Count)
+                .Select(slot => (Slot: slot, Tier: CurrentStepTier(line, slot, ownership)))
+                .Where(job => job.Tier < VisibleTierCount(line) && !skipped.Contains(job.Slot) && (job.Tier > 0 || IsOnJob(line.JobList[job.Slot])))
+                .SelectMany(job => Wanted(line, line.StepName(job.Tier), job.Slot,
+                    [.. GetStepItems(line, line.StepName(job.Tier), job.Slot), .. StageMateria(line, line.StepName(job.Tier), job.Slot)]))
+                .GroupBy(item => (item.ItemId, item.Hq))
+                .Select(group => group.First() with
+                {
+                    Target = (uint)group.Where(item => !item.OneTime).Sum(item => item.Target) + group.Where(item => item.OneTime).Select(item => item.Target).DefaultIfEmpty().Max(),
+                }),
+        ]);
+    }
+
+    private List<WantedItem> Wanted(RelicLine line, string stepName, int slot, IEnumerable<StepItem> items)
+    {
+        List<WantedItem> wanted = [];
+        foreach (var item in items)
         {
             uint[] ids = [.. (item.ItemIds ?? []).Where(id => id != 0)];
             if (ids.Length == 0 || item.IsScrip || item.Need <= item.OwnedQuestCredit || ExchangeSourceFor(line, stepName, slot, ids) is not null)
@@ -29,20 +101,27 @@ public sealed partial class PluginUI
             }
 
             var share = (item.Need - item.OwnedQuestCredit + (uint)ids.Length - 1) / (uint)ids.Length;
-            wanted.AddRange(ids.Where(id => BagCount(id, item.Hq) < share).Select(id => (item, id, share)));
+            wanted.AddRange(ids.Select(id => new WantedItem(item.Name, id, item.Hq, share, item.OneTime)));
         }
 
-        RestockPlan plan = new([], [], []);
+        return wanted;
+    }
+
+    private static RestockPlan PlanRestock(IReadOnlyList<WantedItem> items)
+    {
+        WantedItem[] wanted = [.. items.Where(item => BagCount(item.ItemId, item.Hq) < item.Target)];
+
+        RestockPlan plan = new([], [], [], []);
         var stored = MogVaultIpc.Locations(CharacterScope.CurrentContentId, [.. wanted.Select(entry => entry.ItemId).Distinct()]);
-        foreach (var (item, id, target) in wanted)
+        foreach (var (itemName, id, hq, target, _) in wanted)
         {
-            var bags = BagCount(id, item.Hq);
-            var matching = stored.Where(entry => entry.ItemId == id && (entry.Hq || !item.Hq)).ToList();
+            var bags = BagCount(id, hq);
+            var matching = stored.Where(entry => entry.ItemId == id && (entry.Hq || !hq)).ToList();
             var take = (uint)Math.Min(target - bags, matching.Where(IsTakeable).Sum(entry => entry.Quantity));
-            var name = ItemDisplayNames.Resolve(id, item.Name);
+            var name = ItemDisplayNames.Resolve(id, itemName);
             if (take > 0)
             {
-                plan.Requests.Add(new(id, item.Hq, bags + take));
+                plan.Requests.Add(new(id, hq, bags + take));
                 plan.Names.Add($"{take:N0} × {name}");
             }
 
@@ -52,6 +131,8 @@ public sealed partial class PluginUI
             {
                 plan.Elsewhere.Add($"{elsewhere:N0} × {name}");
             }
+
+            plan.Found[id] = take + (uint)elsewhere;
         }
 
         return plan;

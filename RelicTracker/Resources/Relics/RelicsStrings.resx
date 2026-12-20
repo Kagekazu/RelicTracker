@@ -459,7 +459,7 @@ If a stage needs something only you can do, it prepares the later stages (their 
     <value>Get the next book from G'jusana in Mor Dhona</value>
   </data>
   <data name="RunnerBookDungeon" xml:space="preserve">
-    <value>Run {0} for the book</value>
+    <value>Run {0}</value>
   </data>
   <data name="RunnerBookKill" xml:space="preserve">
     <value>Hunt {0} ({1} left)</value>
@@ -762,7 +762,7 @@ If a stage needs something only you can do, it prepares the later stages (their 
     <value>Infuse {0}</value>
   </data>
   <data name="NovusMateriaMissing" xml:space="preserve">
-    <value>Get this materia, on average still needed: {0}</value>
+    <value>Get this materia, with spares for failed infusions: {0}</value>
   </data>
   <data name="NovusStatsTooFew" xml:space="preserve">
     <value>The Novus stats you picked can't fill the scroll. Pick more of them in Setup.</value>

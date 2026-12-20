@@ -383,20 +383,7 @@ public sealed partial class PluginUI
         }
 
         List<StepAction> restock = [];
-        var stored = PlanRestock(line, stepName, slot);
-        if (stored.Requests.Count > 0 && MappingTheRealmIpc.IsReady)
-        {
-            restock.Add(RestockAction(stored.Names, () => PlanRestock(line, stepName, slot).Requests));
-        }
-        else if (stored.Requests.Count > 0)
-        {
-            manual.Add(Loc.Format(RelicsStrings.RunnerNeedsPlugin, Loc.Format(RelicsStrings.RunnerTakeFromRetainers, string.Join(", ", stored.Names)), "MappingTheRealm"));
-        }
-
-        if (stored.Elsewhere.Count > 0)
-        {
-            manual.Add(Loc.Format(RelicsStrings.RunnerTakeFromStorage, string.Join(", ", stored.Elsewhere)));
-        }
+        AddRestock(() => PlanRestock(Wanted(line, stepName, slot, GetStepItems(line, stepName, slot))), restock, manual);
 
         if (ZodiacMelding(line, stepName, slot) is { } melding)
         {
@@ -464,7 +451,7 @@ public sealed partial class PluginUI
         return ([.. fetchOld, .. unlock, .. buys, .. gathers, .. fish, .. farms, .. restock, .. crafts, .. jobBack, .. handIns, .. turnIn], manual);
     }
 
-    // Quest texts: the weapon is worn to accept these quests and for the duties, and only comes off for the hand-in (sequence 255).
+    // The weapon is worn to accept these quests and for the duties; it only comes off for the hand-in (sequence 255).
     private static readonly Dictionary<string, (byte WornUntil, byte DutiesUntil)> AnimaQuests = new(StringComparer.Ordinal)
     {
         ["Awoken"] = (255, 13),
@@ -592,7 +579,8 @@ public sealed partial class PluginUI
 
                 var weapon = line.RelicId(slot, tier - 1);
                 AddWear(weapon, job, turnIn);
-                turnIn.Add(GrindAction(RelicsStrings.RunnerGrindDensity, weapon, job, () => AnimaProgress.Density() ?? 0, DensityFull, (_, _) => true, duty: AnimaDensityDuty));
+                turnIn.Add(GrindAction(RelicsStrings.RunnerGrindDensity, weapon, job, () => AnimaProgress.Density() ?? 0, DensityFull, (_, _) => true,
+                    () => Loc.Format(RelicsStrings.AnimaDensity, Math.Min(AnimaProgress.Density() ?? 0, AnimaProgress.FullDensity), AnimaProgress.FullDensity), duty: AnimaDensityDuty));
             }
         }
 
@@ -672,7 +660,6 @@ public sealed partial class PluginUI
         var tier = line.Steps.IndexOf(stepName);
         var from = line.RelicId(slot, tier - 1);
         var job = slot < line.JobList.Count ? line.JobList[slot] : string.Empty;
-        // The books run first, then the Jalzahn trade below; the runner stops before the trade if books are left.
         if (stepName == "Animus" && !ZodiacProgress.BooksComplete(from))
         {
             PlanHuntSettings(manual);
@@ -708,18 +695,21 @@ public sealed partial class PluginUI
             if (!LightFull())
             {
                 turnIn.Add(GrindAction(RelicsStrings.RunnerGrindLight, from, job, () => LightProgress(from) + (shield == 0 ? 0 : LightProgress(shield)),
-                    LightFull, (_, _) => true, shield));
+                    LightFull, (_, _) => true, () => LightText(from, shield), shield));
             }
         }
 
         if (stepName == "Zeta" && ZodiacProgress.Mahatma(from) is not { Complete: true })
         {
             turnIn.Add(GrindAction(RelicsStrings.RunnerGrindMahatma, from, job, () => (MahatmaProgress(from) * 1_000) + (int)Math.Min(PoeticsHeld(), PoeticsPerMahatma),
-                () => ZodiacProgress.Mahatma(from) is { Complete: true }, MahatmaReady(from, job)));
+                () => ZodiacProgress.Mahatma(from) is { Complete: true }, MahatmaReady(from, job), () => MahatmaText(from)));
         }
 
         AddSwapOut(from, job, turnIn);
-        turnIn.Add(TalkAction(trade, talk, from, () => StepDoneNow(line, slot, tier)));
+        turnIn.Add(TalkAction(trade, talk, from, () => StepDoneNow(line, slot, tier)) with
+        {
+            Label = Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(line.RelicId(slot, tier))),
+        });
     }
 
     private bool PlanPrerequisites(

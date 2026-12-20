@@ -459,12 +459,12 @@ public class LeveQuestTests
     public void ALeveThatLeftTheListAfterBeingAcceptedStillCountsAsOffered()
     {
         var seen = false;
-        Assert.False(GameLeveBoard.NotOffered(["Level 45 ()", "Amateur Hour", "The Awry Salvages"], "The Awry Salvages", ref seen));
-        Assert.False(GameLeveBoard.NotOffered(["Level 45 ()", "Amateur Hour"], "The Awry Salvages", ref seen));
+        Assert.False(GameLeveBoard.NotOffered([850, 849], 849, ref seen));
+        Assert.False(GameLeveBoard.NotOffered([850], 849, ref seen));
 
         var never = false;
-        Assert.False(GameLeveBoard.NotOffered([], "The Awry Salvages", ref never));
-        Assert.True(GameLeveBoard.NotOffered(["Level 45 ()", "Amateur Hour"], "The Awry Salvages", ref never));
+        Assert.False(GameLeveBoard.NotOffered([], 849, ref never));
+        Assert.True(GameLeveBoard.NotOffered([850], 849, ref never));
     }
 
     [Fact]

@@ -3,7 +3,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.UI;
 
 namespace RelicTracker.Framework;
 
-// IDA: Atma weapon materia slots 0x140C346D0; light and Mahatma in a soulglazed weapon's spiritbond 0x140B9C180, 0x140B9E5E0.
+// Books are stored in the Atma weapon's materia slots (IDA 0x140C346D0), light and Mahatma in spiritbond (0x140B9C180, 0x140B9E5E0).
 public static unsafe class ZodiacProgress
 {
     public const int FullLight = 2000;
@@ -95,7 +95,7 @@ public static unsafe class ZodiacProgress
         return item == null || item->Materia[category] == 0 ? 0 : item->MateriaGrades[category] + 1;
     }
 
-    // The game's rule (0x140C337F0): each of the four book groups is full when its slot's count matches the Relic sheet.
+    // Same rule as the game (IDA 0x140C337F0).
     public static bool BooksComplete(uint atmaWeapon) =>
         Groups(atmaWeapon) is { } groups && groups.Select((books, category) => BooksInCategory(atmaWeapon, category) == books).All(full => full);
 
@@ -108,7 +108,7 @@ public static unsafe class ZodiacProgress
 
     public static int? MahatmaValue(uint zodiacWeapon) => Soulglazed(zodiacWeapon);
 
-    // Remon's rule (MagiciteShop pc 106-191): the next Mahatma is sold when none is attached or the attached one is full.
+    // Same rule as Remon's script (MagiciteShop): none attached, or the attached one is full.
     public static bool NeedsMahatma(int? value) =>
         value is not { } work || (work < MahatmaComplete && work % MahatmaStride == ResonancePerMahatma);
 

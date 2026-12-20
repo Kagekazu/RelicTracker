@@ -18,7 +18,7 @@ public sealed partial class PluginUI
     private const int TrialContentType = 4;
     private const int RaidContentType = 5;
 
-    // "You cannot currently equip this item" (another class is fine) and "trade a high-quality item". Melded materia is never given up.
+    // "You cannot currently equip this item" and "trade a high-quality item"; melded materia is never given up.
     private static readonly uint[] HarmlessTradeQuestions = [2436, 102434];
 
     private static StepAction RunAction<T>(string label, Func<T> create, Func<bool> isDone, Func<T, string?> why, Func<T, string?>? status = null) where T : class, IRun
@@ -168,7 +168,6 @@ public sealed partial class PluginUI
             DrivesItself: true);
     }
 
-    // ContentFinderCondition.ContentType: trials and raids have no Duty Support, so they only run unsynced.
     private bool PlanDuty(uint content, uint territory, int level, int contentType, Func<bool> done, List<StepAction> actions, List<string> manual)
     {
         var name = DutyName(content);
@@ -196,7 +195,7 @@ public sealed partial class PluginUI
 
     private static bool InDutyQueue() => Svc.Condition[ConditionFlag.InDutyQueue] || Svc.Condition[ConditionFlag.WaitingForDutyFinder];
 
-    // AutoDuty can loop on selecting a duty (0.0.0.405: names with a dash); it still accepts the pop and runs the duty from there.
+    // AutoDuty 0.0.0.405 can loop on selecting a duty with a dash in its name; it still runs the duty once it pops.
     private static unsafe void QueueUnsynced(uint content)
     {
         var finder = FFXIVClientStructs.FFXIV.Client.Game.UI.ContentsFinder.Instance();
@@ -232,14 +231,14 @@ public sealed partial class PluginUI
     {
         var mainOption = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CustomTalk>().GetRowOrDefault(talk.CustomTalk)?.MainOption.ExtractText() ?? string.Empty;
         var weaponName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Item>().GetRowOrDefault(fromWeapon)?.Name.ExtractText() ?? string.Empty;
-        var expected = ScriptQuestion(talk.Script, talk.Question ?? "YESNO_MESSAGE", weaponName);
+        var expected = ScriptQuestion(talk.Script, talk.Question ?? "YESNO_MESSAGE", fromWeapon, weaponName);
         var isMenuEntry = talk.Option is not null
             ? ScriptOption(new ScriptMenu(talk.Script, talk.Option, talk.NotOptions))
             : entry => string.Equals(entry, mainOption, StringComparison.OrdinalIgnoreCase);
         return RunAction(
             Loc.Format(RelicsStrings.RunnerTalkTo, mainOption),
             () => new TalkTrade(new GameTradeWorld(trade.Npc, trade.Territory, skipTalk: true), () => Environment.TickCount64, isMenuEntry, weaponName, expected, isDone,
-                confirmUpgrade: true),
+                upgradeWeapon: fromWeapon, menuHandler: talk.CustomTalk),
             isDone,
             run => TalkFailureText(run, weaponName));
     }
@@ -257,7 +256,8 @@ public sealed partial class PluginUI
         var isMenuEntry = trade.Menu is { } menu ? ScriptOption(menu) : entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase);
         return RunAction(
             Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(exchange.Item)),
-            () => new TradeExchange(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64, isMenuEntry, exchange.Item, isDone, isHarmless: IsHarmlessTradeQuestion),
+            () => new TradeExchange(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64, isMenuEntry, exchange.Item, isDone, isHarmless: IsHarmlessTradeQuestion,
+                menuHandler: exchange.Shop),
             isDone,
             run => TradeFailureText(run.Failure, run.Detail));
     }
@@ -307,7 +307,7 @@ public sealed partial class PluginUI
         var yes = ScriptLine(JeffroyScript, "A1_000_005")?.ExtractText().Trim() ?? string.Empty;
         var farm = RunAction(
             Loc.Format(RelicsStrings.RunnerFarmOccult, itemNames),
-            () => new OccultFarm(new GameOccultWorld(quest, content, fates, encounters), () => Environment.TickCount64, horn,
+            () => new OccultFarm(new GameOccultWorld(quest, occult.Content, fates, encounters), () => Environment.TickCount64, horn,
                 () => new TalkTrade(new GameTradeWorld(Jeffroy, PhantomVillage, skipTalk: true), () => Environment.TickCount64,
                     entry => entry.Contains(content, StringComparison.OrdinalIgnoreCase), yes, null,
                     () => Svc.Condition[ConditionFlag.InDutyQueue] || Svc.Condition[ConditionFlag.WaitingForDutyFinder] || Svc.ClientState.TerritoryType == horn),

@@ -463,7 +463,7 @@
     <value>モードゥナのグ・ジュサナから次の文書を受け取る</value>
   </data>
   <data name="RunnerBookDungeon" xml:space="preserve">
-    <value>文書のために{0}を攻略</value>
+    <value>{0}を攻略</value>
   </data>
   <data name="RunnerBookKill" xml:space="preserve">
     <value>{0}を討伐（残り{1}）</value>
@@ -766,7 +766,7 @@
     <value>{0}にマテリアを転写</value>
   </data>
   <data name="NovusMateriaMissing" xml:space="preserve">
-    <value>マテリアを入手（平均で必要な残り数）：{0}</value>
+    <value>マテリアを入手（失敗に備えた予備を含む）：{0}</value>
   </data>
   <data name="NovusStatsTooFew" xml:space="preserve">
     <value>選んだノウスのステータスだけではスクロールを満たせません。セットアップで追加してください。</value>

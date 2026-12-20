@@ -2,6 +2,12 @@ namespace RelicTracker.Runner;
 
 public static class ScriptMatch
 {
+    public static bool Same(string expected, string shown) =>
+        Plain(expected) is { Length: > 0 } text && string.Equals(text, Plain(shown), StringComparison.OrdinalIgnoreCase);
+
+    private static string Plain(string text) =>
+        string.Join(' ', text.Replace("\u00AD", string.Empty).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+
     public static bool Matches(IReadOnlyList<(string Text, bool IsText)> pieces, string shown)
     {
         var texts = pieces.Where(piece => piece.IsText && piece.Text.Length > 0).Select(piece => piece.Text).ToList();

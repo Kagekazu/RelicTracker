@@ -141,7 +141,7 @@ public static class ShoppingListBuilder
                 purchaseByMaterial.TryAdd(material, purchase);
             }
 
-            // The same material for another class or under another precraft is a separate need, so only exact repeats are skipped.
+            // The same material for another class or precraft is a separate need, so only exact repeats are skipped.
             if (isTools && !seenStepMaterial.Add($"{step}|{material}|{row.CraftOf}|{string.Join(",", row.Jobs)}"))
             {
                 continue;

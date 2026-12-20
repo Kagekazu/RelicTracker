@@ -65,7 +65,7 @@ internal static class MappingTheRealmIpc
             return false;
         }
 
-        // MappingTheRealm refuses a route while another is running or still stopping, so a new one replaces ours and waits for it.
+        // MappingTheRealm refuses a route while another one is running or still stopping.
         if (IsTravelling())
         {
             StopOurs();

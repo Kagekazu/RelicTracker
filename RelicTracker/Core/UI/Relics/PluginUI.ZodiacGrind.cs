@@ -13,13 +13,15 @@ public sealed partial class PluginUI
     private const uint BuyMahatmaRow = 6;
 
     private StepAction GrindAction(
-        string label, uint weapon, string job, Func<int> progress, Func<bool> complete, Func<List<StepAction>, List<string>, bool> ready, uint offHand = 0, GrindDuty? duty = null)
+        string label, uint weapon, string job, Func<int> progress, Func<bool> complete, Func<List<StepAction>, List<string>, bool> ready, Func<string?> status,
+        uint offHand = 0, GrindDuty? duty = null)
     {
         return RunAction(
             label,
             () => new ProgressLoop(() => Environment.TickCount64, complete, progress, () => PlanGrindRound(weapon, job, ready, offHand, duty ?? ZodiacDuty())),
             complete,
-            LoopOutcome);
+            LoopOutcome,
+            loop => status() is { } filled ? loop.CurrentLabel is { } now ? $"{now} ({filled})" : filled : loop.CurrentLabel);
     }
 
     private GrindDuty? ZodiacDuty() => catalog.Grind is { Duties.Count: > 0 } grind
@@ -82,7 +84,6 @@ public sealed partial class PluginUI
         return false;
     };
 
-    // Remon's script (MagiciteShop): weapon list, then the 12 Mahatma (pick "(Available)", row 27), then the yes/no (row 6).
     private StepAction? BuyMahatmaAction(uint zodiac, List<string> manual)
     {
         if (catalog.Grind?.Mahatma is not { } shop)
@@ -124,11 +125,18 @@ public sealed partial class PluginUI
             {
                 before = MahatmaProgress(zodiac);
                 return new TalkTrade(new GameTradeWorld(shop.Npc, shop.Territory, skipTalk: true), () => Environment.TickCount64,
-                    IsMenuEntry, weaponName, shown => TextMatches(question.Value, shown), Bought);
+                    IsMenuEntry, weaponName, shown => TextMatches(question.Value, shown), Bought, menuHandler: shop.CustomTalk);
             },
             Bought,
             run => TalkFailureText(run, weaponName));
     }
+
+    private static string LightText(uint novus, uint shield = 0) =>
+        Loc.Format(RelicsStrings.ZodiacLight, LightProgress(novus) + (shield == 0 ? 0 : LightProgress(shield)), ZodiacProgress.FullLight * (shield == 0 ? 1 : 2));
+
+    private static string? MahatmaText(uint zodiac) => ZodiacProgress.Mahatma(zodiac) is not { } mahatma ? null
+        : mahatma.Complete ? RelicsStrings.ZodiacMahatmaComplete
+        : Loc.Format(RelicsStrings.ZodiacMahatma, mahatma.Mahatma, ZodiacProgress.MahatmaCount, mahatma.Resonance, ZodiacProgress.ResonancePerMahatma);
 
     private static int LightProgress(uint novus) => ZodiacProgress.Light(novus) ?? 0;
 

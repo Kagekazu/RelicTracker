@@ -460,7 +460,7 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
     <value>Hol die nächste Tafel bei G'jusana in Mor Dhona</value>
   </data>
   <data name="RunnerBookDungeon" xml:space="preserve">
-    <value>Absolviere {0} für die Tafel</value>
+    <value>Absolviere {0}</value>
   </data>
   <data name="RunnerBookKill" xml:space="preserve">
     <value>Jage {0} (noch {1})</value>
@@ -763,7 +763,7 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
     <value>{0} mit Materia füllen</value>
   </data>
   <data name="NovusMateriaMissing" xml:space="preserve">
-    <value>Diese Materia besorgen, im Schnitt noch nötig: {0}</value>
+    <value>Diese Materia besorgen, mit Reserve für Fehlschläge: {0}</value>
   </data>
   <data name="NovusStatsTooFew" xml:space="preserve">
     <value>Die gewählten Novus-Werte reichen nicht, um die Sphärentafel zu füllen. Wähle in der Einrichtung mehr aus.</value>

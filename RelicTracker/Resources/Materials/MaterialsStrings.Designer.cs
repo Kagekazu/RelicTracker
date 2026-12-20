@@ -483,6 +483,12 @@ namespace RelicTracker.Resources.Materials {
             }
         }
 
+        internal static string TakeFromRetainers {
+            get {
+                return ResourceManager.GetString("TakeFromRetainers", resourceCulture);
+            }
+        }
+
         internal static string TierPieceCount {
             get {
                 return ResourceManager.GetString("TierPieceCount", resourceCulture);

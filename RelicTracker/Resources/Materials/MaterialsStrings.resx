@@ -277,4 +277,7 @@
   <data name="CostEachForRest" xml:space="preserve">
     <value>{0:N0} {1} each, {2:N0} for the rest</value>
   </data>
+  <data name="TakeFromRetainers" xml:space="preserve">
+    <value>Take from retainers</value>
+  </data>
 </root>

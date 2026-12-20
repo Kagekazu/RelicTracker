@@ -459,7 +459,7 @@
     <value>在摩杜納向 G'jusana 領取下一本書</value>
   </data>
   <data name="RunnerBookDungeon" xml:space="preserve">
-    <value>為書完成{0}</value>
+    <value>完成{0}</value>
   </data>
   <data name="RunnerBookKill" xml:space="preserve">
     <value>狩獵{0}（剩餘 {1}）</value>
@@ -762,7 +762,7 @@
     <value>為{0}注入魔晶石</value>
   </data>
   <data name="NovusMateriaMissing" xml:space="preserve">
-    <value>取得以下魔晶石（平均還需數量）：{0}</value>
+    <value>取得以下魔晶石（含失敗備用）：{0}</value>
   </data>
   <data name="NovusStatsTooFew" xml:space="preserve">
     <value>所選的 Novus 屬性無法填滿卷軸。請在設定中多選幾項。</value>

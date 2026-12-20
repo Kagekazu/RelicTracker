@@ -161,7 +161,7 @@ public sealed record BookFate(uint Fate, uint Territory);
 
 public sealed record BookLeve(uint Leve, uint Territory);
 
-// One Trials of the Braves book (RelicNote row); list order matches UIState.RelicNote's progress slots.
+// List order has to match UIState.RelicNote's progress slots.
 public sealed record ZodiacBook(uint EventItem, List<BookKill> Kills, List<BookDungeon> Dungeons, List<BookFate> Fates, List<BookLeve> Leves);
 
 public sealed record GrindDuty(uint Content, uint Territory, int Level, int ContentType);

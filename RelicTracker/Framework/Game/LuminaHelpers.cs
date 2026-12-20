@@ -1,3 +1,4 @@
+using ECommons.ExcelServices;
 using Dalamud.Game;
 using Lumina.Excel;
 using Lumina.Excel.Sheets;
@@ -85,5 +86,7 @@ internal static class EnglishJobs
         GameSheets.English<ClassJob>().GetRowOrDefault(Svc.PlayerState.ClassJob.RowId)?.Abbreviation.ToString();
 
     public static string[] ForItem(uint itemId) =>
-        GameSheets.English<Item>().GetRowOrDefault(itemId)?.ClassJobCategory.ValueNullable?.Name.ToString().Split(' ') ?? [];
+        Svc.Data.GetExcelSheet<Item>().GetRowOrDefault(itemId)?.ClassJobCategory.ValueNullable is { } category
+            ? [.. Enum.GetValues<Job>().Where(job => job != Job.ADV && category.IsJobInCategory(job)).Select(job => job.ToString())]
+            : [];
 }

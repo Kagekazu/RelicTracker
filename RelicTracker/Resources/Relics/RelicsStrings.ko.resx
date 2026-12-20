@@ -463,7 +463,7 @@
     <value>모르도나의 G'jusana에게서 다음 책 받기</value>
   </data>
   <data name="RunnerBookDungeon" xml:space="preserve">
-    <value>책을 위해 {0} 공략</value>
+    <value>{0} 공략</value>
   </data>
   <data name="RunnerBookKill" xml:space="preserve">
     <value>{0} 사냥({1} 남음)</value>
@@ -766,7 +766,7 @@
     <value>{0}에 마테리아 주입</value>
   </data>
   <data name="NovusMateriaMissing" xml:space="preserve">
-    <value>마테리아 획득 (평균적으로 더 필요한 수량): {0}</value>
+    <value>마테리아 획득 (실패에 대비한 여유분 포함): {0}</value>
   </data>
   <data name="NovusStatsTooFew" xml:space="preserve">
     <value>선택한 노부스 능력치만으로는 두루마리를 채울 수 없습니다. 설정에서 더 선택하세요.</value>

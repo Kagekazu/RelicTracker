@@ -113,12 +113,12 @@ public class OccultFarmTests
         public void ConfirmDialog() { }
         public void CancelDialog() { }
         public void CloseShop() { }
-        public string? UpgradeFrom { get; set; }
+        public uint UpgradeFrom { get; set; }
         public bool Talking => false;
         public void SkipTalk() { }
         public void ConfirmUpgrade()
         {
-            UpgradeFrom = null;
+            UpgradeFrom = 0;
         }
         public void StopTravel() { }
         public void AnswerYesNo(bool yes) { }

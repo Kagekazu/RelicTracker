@@ -33,7 +33,6 @@ public sealed partial class PluginUI
             new ComponentChain.Tier(GetOnCharacterItemCount(tier.Material), CollectableCount(tier.Component, tier.MinCollectability), tier.PerCraft))];
         uint Finals() => GetOnCharacterItemCount(entry.Final);
 
-        // Scrips are only spent once the crafts can run.
         var job = CraftJob(line, slot);
         if (CraftRecipes(entry.Tiers[0].Component).FirstOrDefault(recipe => recipe.Job == job) is not { } first)
         {

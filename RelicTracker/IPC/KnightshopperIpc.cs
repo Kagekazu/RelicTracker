@@ -80,7 +80,7 @@ internal static class KnightshopperIpc
 
     public static bool IsBusy() => IsReady && Busy();
 
-    // With this setting on, retainers and other storage count toward the totals it buys up to. Its IPC doesn't say which is on.
+    // With this on, stored items count toward the totals it buys up to; its IPC doesn't say whether it is on.
     public static bool CountsStorage()
     {
         try

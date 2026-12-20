@@ -277,4 +277,7 @@
   <data name="CostEachForRest" xml:space="preserve">
     <value>每个 {0:N0} {1}，剩余共 {2:N0}</value>
   </data>
+  <data name="TakeFromRetainers" xml:space="preserve">
+    <value>从雇员处取出</value>
+  </data>
 </root>

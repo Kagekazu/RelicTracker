@@ -4,7 +4,7 @@ using Callback = ECommons.Automation.Callback;
 
 namespace RelicTracker.Runner.Collectables;
 
-// CollectablesShop callbacks (IDA 0x140F42D00): 14 = class tab, 12 = item row (agent index), 15 = trade, anything else closes.
+// Callbacks (IDA 0x140F42D00): 14 = class tab, 12 = item row (agent index), 15 = trade, anything else closes.
 public sealed unsafe class GameCollectablesWorld(GameTradeWorld talk) : ICollectablesWorld
 {
     private const string Addon = "CollectablesShop";

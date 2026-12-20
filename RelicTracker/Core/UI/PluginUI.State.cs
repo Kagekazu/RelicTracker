@@ -193,7 +193,7 @@ public sealed partial class PluginUI
         InvalidateOwnedCountCache();
     }
 
-    // Runs ask this every frame: the bags answer at once, the full ownership scan (which hitches frames) at most once a second.
+    // Runs ask this every frame, and the full ownership scan hitches frames.
     private bool StepDoneNow(RelicLine line, int slot, int tier)
     {
         if (GetOnCharacterItemCount(line.RelicId(slot, tier)) > 0)

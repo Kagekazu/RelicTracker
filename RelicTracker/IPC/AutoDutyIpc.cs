@@ -23,7 +23,7 @@ internal static class AutoDutyIpc
 
     public static bool HasPath(uint territory) => IsReady && ContentHasPath(territory);
 
-    // Modes are AutoDuty's DutyMode names (Support, Regular, Trial, Raid); unsynced turns on an unrestricted party (no strangers).
+    // Modes are AutoDuty's DutyMode names.
     public static bool TryRun(uint territory, string mode, bool unsynced, out string? error)
     {
         error = null;

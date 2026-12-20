@@ -192,10 +192,11 @@ public class StepRunnerTests
     {
         var runner = new StepRunner(() => now);
         FakeJob buy = new() { Done = true }, gather = new(), craft = new();
-        runner.Start("k", [Action("buy", buy), Action("gather", gather), Action("craft", craft)], []);
+        runner.Start("k", [Action("buy", buy), Action("gather", gather) with { Quiet = true }, Action("craft", craft)], []);
 
         Run(runner, 300);
         Assert.Equal(["buy", "gather", "craft"], runner.Labels);
+        Assert.Equal([false, true, false], runner.Quiet);
         Assert.Equal(1, runner.Done);
         Assert.Equal("gather", runner.CurrentLabel);
         Assert.True(runner.CurrentElapsedMs > 0);

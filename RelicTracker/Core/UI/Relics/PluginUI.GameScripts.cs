@@ -4,8 +4,8 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    // The yes/no the script asks, in the client language; its item names are macros, so match the text around them.
-    private static Func<string, bool>? ScriptQuestion(string script, string suffix, string weaponName)
+    // German inflects item names, so the sheet's name alone misses some questions.
+    private static Func<string, bool>? ScriptQuestion(string script, string suffix, uint weapon, string weaponName)
     {
         if (ScriptLine(script, suffix) is not { } text || text.ExtractText().Contains('★'))
         {
@@ -14,7 +14,8 @@ public sealed partial class PluginUI
 
         // Eureka's yes/no doesn't name the weapon; Jalzahn's does.
         var namesWeapon = text.Any(payload => payload.Type != Lumina.Text.ReadOnly.ReadOnlySePayloadType.Text);
-        return question => (!namesWeapon || question.Contains(weaponName, StringComparison.OrdinalIgnoreCase)) && TextMatches(text, question);
+        return question => ((!namesWeapon || question.Contains(weaponName, StringComparison.OrdinalIgnoreCase)) && TextMatches(text, question))
+            || ScriptMatch.Same(Svc.SeStringEvaluator.Evaluate(text, [weapon]).ExtractText(), question);
     }
 
     private static Func<string, bool> ScriptOption(ScriptMenu menu)

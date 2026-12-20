@@ -18,6 +18,9 @@ namespace RelicTracker.Runner.Retainers;
 public sealed unsafe class GameRetainerWorld : IRetainerWorld
 {
     private const uint LastCrystal = 19;
+    // Item menu events of the retainer window (AgentRetainer.Show, IDA 0x140CBB4F0).
+    private const byte RetrieveAll = 19;
+    private const byte RetrieveSome = 22;
     private const uint Dismount = 23;
 
     private static readonly uint[] Bells =
@@ -36,7 +39,7 @@ public sealed unsafe class GameRetainerWorld : IRetainerWorld
         InventoryType.RetainerPage5, InventoryType.RetainerPage6, InventoryType.RetainerPage7, InventoryType.RetainerCrystals,
     ];
 
-    private uint retrieveEntry;
+    private byte retrieveEvent;
 
     public string? StartTravel() => MappingTheRealmIpc.TryTravelToNearestObject(Bells, out var error) ? null : error;
 
@@ -93,24 +96,19 @@ public sealed unsafe class GameRetainerWorld : IRetainerWorld
             return;
         }
 
-        for (var index = 0u; index < 10; index++)
+        // The agent keeps the retainer ID of each row at +0x500 (IDA 0x140CC44E0).
+        var ids = (ulong*)((byte*)AgentModule.Instance()->GetAgentByInternalId(AgentId.RetainerList) + 0x500);
+        var rows = new AddonMaster.RetainerList(addon).Retainers;
+        for (var row = 0; row < Math.Min(rows.Length, 10); row++)
         {
-            var entry = RetainerManager.Instance()->GetRetainerBySortedIndex(index);
-            if (entry == null || entry->RetainerId != retainer)
+            if (ids[row] == retainer)
             {
-                continue;
-            }
-
-            var name = entry->NameString;
-            foreach (var row in new AddonMaster.RetainerList(addon).Retainers)
-            {
-                if (row.Name == name)
-                {
-                    row.Select();
-                    return;
-                }
+                rows[row].Select();
+                return;
             }
         }
+
+        Svc.Log.Information($"[Reliquary] Retainer {retainer:X} is in none of the {rows.Length} rows");
     }
 
     public void CloseList()
@@ -170,7 +168,7 @@ public sealed unsafe class GameRetainerWorld : IRetainerWorld
         }
 
         var quantity = (uint)InventoryManager.Instance()->GetInventoryContainer(found.Page)->GetInventorySlot(found.Slot)->Quantity;
-        retrieveEntry = quantity == 1 || item <= LastCrystal ? 98u : 773u;
+        retrieveEvent = quantity == 1 || item <= LastCrystal ? RetrieveAll : RetrieveSome;
         AgentInventoryContext.Instance()->OpenForItemSlot(found.Page, found.Slot, 0, AgentModule.Instance()->GetAgentByInternalId(AgentId.Retainer)->GetAddonId());
         return quantity;
     }
@@ -179,23 +177,17 @@ public sealed unsafe class GameRetainerWorld : IRetainerWorld
 
     public void ChooseRetrieve()
     {
-        var wanted = Text(retrieveEntry);
-        var row = 0;
-        foreach (var value in AgentInventoryContext.Instance()->EventParams)
+        var context = AgentInventoryContext.Instance();
+        for (var row = 0; row < context->ContextItemCount; row++)
         {
-            if (value.Type != AtkValueType.String)
-            {
-                continue;
-            }
-
-            if (value.GetValueAsString() == wanted && Ready("ContextMenu", out var menu))
+            if (context->EventIds[context->ContexItemStartIndex + row] == retrieveEvent && Ready("ContextMenu", out var menu))
             {
                 Callback.Fire(menu, true, 0, row, 0, 0, 0);
                 return;
             }
-
-            row++;
         }
+
+        Svc.Log.Information($"[Reliquary] No retrieve entry ({retrieveEvent}) among {context->ContextItemCount} menu items");
     }
 
     public bool AmountOpen => Ready("InputNumeric", out _);

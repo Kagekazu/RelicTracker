@@ -65,6 +65,14 @@ public sealed partial class PluginUI
         DrawUpgradeQuestDetails(NoteForDiscipline(catalog.StepNote(weapon.CollectType, QuestDetailsStep(weapon, stepName)), slot));
     }
 
+    private static readonly uint[] Arcanites =
+    [
+        47750, // Arcanite
+        46850, // Waxing Arcanite
+        50058, // Waning Arcanite
+        50977, // Ecliptic Arcanite
+    ];
+
     private void DrawPhantomWeaponPlan(RelicLine weapon, string stepName, int slot, int tier, RelicOwnership ownership)
     {
         var checklist = ChecklistLines(catalog.StepChecklist(weapon.CollectType, stepName));
@@ -110,9 +118,7 @@ public sealed partial class PluginUI
         }
 
         using var turnIn = Widgets.Card(RelicsStrings.TurnIn);
-        var arcanite = upgradeItems.FirstOrDefault(item => GameSheets.English<Lumina.Excel.Sheets.Item>().GetRowOrDefault(item.ItemId)?.Name.ToString()
-                           .Contains("Arcanite", StringComparison.OrdinalIgnoreCase) == true).Name
-                       ?? RelicsStrings.Arcanite;
+        var arcanite = upgradeItems.FirstOrDefault(item => Arcanites.Contains(item.ItemId)).Name ?? RelicsStrings.Arcanite;
         if (tier == 0)
         {
             ImGui.TextWrapped(Loc.Format(RelicsStrings.BringItemToDodokkuli, arcanite));
@@ -228,13 +234,8 @@ public sealed partial class PluginUI
         string? text = stepName switch
         {
             "Animus" => Loc.Format(ZodiacProgress.CurrentBook() is null ? RelicsStrings.ZodiacBooksDone : RelicsStrings.ZodiacBooksFinished, BooksFinished(From("Atma"))),
-            "Nexus" => ZodiacProgress.Light(From("Novus")) is { } light
-                ? Loc.Format(RelicsStrings.ZodiacLight, light, ZodiacProgress.FullLight)
-                : RelicsStrings.ZodiacNovusNotSoulglazed,
-            "Zeta" => ZodiacProgress.Mahatma(From("Zodiac")) is { } mahatma
-                ? mahatma.Complete ? RelicsStrings.ZodiacMahatmaComplete
-                : Loc.Format(RelicsStrings.ZodiacMahatma, mahatma.Mahatma, ZodiacProgress.MahatmaCount, mahatma.Resonance, ZodiacProgress.ResonancePerMahatma)
-                : null,
+            "Nexus" => ZodiacProgress.Light(From("Novus")) is not null ? LightText(From("Novus")) : RelicsStrings.ZodiacNovusNotSoulglazed,
+            "Zeta" => MahatmaText(From("Zodiac")),
             _ => null,
         };
         if (text is null)

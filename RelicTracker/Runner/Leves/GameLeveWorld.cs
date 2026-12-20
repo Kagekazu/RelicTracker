@@ -41,7 +41,6 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
             ? (level.Territory.RowId, new Vector3(level.X, level.Y, level.Z))
             : null;
 
-    // Protection leves name each guarded thing's spot as a Level row (CompanyLeveStruct ToDoParam 0).
     private IReadOnlyList<Vector3> ProtectionSpots { get; } =
         CompanyRule(leve) == ProtectionRule && Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyLeve>().GetRowOrDefault(LeveData(leve)) is { } company
             ?

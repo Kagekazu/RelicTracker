@@ -17,7 +17,7 @@ public interface IGuideWorld
 
 public sealed class LeveGuide(IGuideWorld world, Action<string>? log = null)
 {
-    // Someone's in the Doghouse: a beckon worked at 26.3 y and failed at 27.2 y, and the follower walks to where it was given.
+    // A beckon worked at 26.3 y and failed at 27.2 y (Someone's in the Doghouse).
     private const float Lead = 16f;
     private const float ShortLead = 6f;
     private const float Slack = 8f;

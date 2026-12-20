@@ -7,8 +7,9 @@ public sealed class TalkTrade(
     string weaponName,
     Func<string, bool>? isExpectedQuestion,
     Func<bool> received,
-    bool confirmUpgrade = false,
-    Func<string?>? window = null)
+    uint upgradeWeapon = 0,
+    Func<string?>? window = null,
+    uint menuHandler = 0)
     : PhasedRun<TalkTrade.Phase, TradeFailure>(clockMs, RetryMs, Phase.Done)
 {
     private const long TravelTimeoutMs = 10 * 60_000;
@@ -122,8 +123,7 @@ public sealed class TalkTrade(
         }
 
         // Novus and Zeta show the new weapon's stats instead of a yes/no; a Paladin's second window is the shield's.
-        if (confirmUpgrade && pickedWeapon && world.UpgradeFrom is { } from
-            && (upgradesConfirmed > 0 || from.Contains(weaponName, StringComparison.OrdinalIgnoreCase)))
+        if (upgradeWeapon != 0 && pickedWeapon && world.UpgradeFrom is var from and not 0 && (upgradesConfirmed > 0 || from == upgradeWeapon))
         {
             if (Due())
             {
@@ -158,7 +158,8 @@ public sealed class TalkTrade(
         {
             // Menus can follow each other (G'jusana: exchange, then a category), so each matching entry is picked once.
             var weapon = pickedWeapon || weaponName.Length == 0 ? -1 : IndexOf(entries, entry => entry.Contains(weaponName, StringComparison.OrdinalIgnoreCase));
-            var menu = IndexOf(entries, entry => !pickedMenus.Contains(entry) && isMenuEntry(entry));
+            var handler = menuHandler == 0 ? -1 : world.MenuRow(menuHandler);
+            var menu = handler >= 0 && handler < entries.Count && !pickedMenus.Contains(entries[handler].Trim()) ? handler : IndexOf(entries, entry => !pickedMenus.Contains(entry) && isMenuEntry(entry));
             if (weapon >= 0 && world.SelectListEntry(weapon))
             {
                 pickedWeapon = true;

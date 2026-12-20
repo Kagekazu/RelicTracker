@@ -1,6 +1,8 @@
 using ECommons;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
+using FFXIVClientStructs.FFXIV.Client.Game.Event;
+using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using RelicTracker.IPC;
 using Callback = ECommons.Automation.Callback;
@@ -8,7 +10,7 @@ using GameObject = FFXIVClientStructs.FFXIV.Client.Game.Object.GameObject;
 
 namespace RelicTracker.Runner;
 
-// AtkValue layout from IDA (AgentShop 0x140C9A930, AddonShopExchangeItem.OnRefresh 0x1412C4130, ReceiveEvent 0x1412C49F0).
+// AtkValue layout: IDA 0x140C9A930, 0x1412C4130, 0x1412C49F0.
 public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTalk = false) : ITradeWorld
 {
     private const int RowCount = 4;
@@ -86,6 +88,28 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
         : Open<AddonMaster.SelectIconString>("SelectIconString") is { } icons ? [.. icons.Entries.Select(entry => entry.Text)]
         : null;
 
+    // Rows match the selector's options (IDA 0x140B8C3A0); a menu built by a script has none.
+    public int MenuRow(uint handler)
+    {
+        var selector = EventHandlerSelector.Instance();
+        if (selector == null || selector->Target == null || !Ready("SelectIconString", out var list) || list->Id != selector->AddonId)
+        {
+            return -1;
+        }
+
+        for (var row = 0; row < selector->OptionsCount; row++)
+        {
+            if (selector->Options[row].Handler is var option && option != null && option->Info.EventId.Id == handler)
+            {
+                Svc.Log.Information($"[Reliquary] NPC menu: {handler} is row {row}");
+                return row;
+            }
+        }
+
+        Svc.Log.Information($"[Reliquary] NPC menu: {handler} is none of the {selector->OptionsCount} options, going by the text");
+        return -1;
+    }
+
     public bool SelectListEntry(int index)
     {
         if (Open<AddonMaster.SelectString>("SelectString") is { } select && index < select.Entries.Length)
@@ -103,8 +127,8 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory, bool skipTal
         return false;
     }
 
-    // RelicSphereUpgrade (IDA 0x141357CC0, 0x140CAB1E0): [2] = weapon handed in, [50] = ready, callback 0 = confirm, anything else cancels.
-    public string? UpgradeFrom => UpgradeWindow() is var window && window != null ? window->AtkValues[2].GetValueAsString() : null;
+    // IDA 0x140C379B0, 0x140CAB1E0: the weapon handed in is the item ID at +8 ([2] is a title); [50] = ready, callback 0 = confirm.
+    public uint UpgradeFrom => UpgradeWindow() != null ? *(uint*)((byte*)&UIState.Instance()->RelicSphereUpgrade + 8) : 0;
 
     public void ConfirmUpgrade()
     {

@@ -14,7 +14,7 @@ public sealed partial class PluginUI
     private const uint PoeticsPerBook = 100;
     private const uint CurtanaAtma = 7824;
     private const string BookScript = "custom/001/CmnDefRelicWeapon025GetNote_00167";
-    // GetNote's menu rows: categories Fire/Fall/Wind/Earth (3-6, PLD sword 9-12), PLD "swords" (7), the purchase yes/no (24).
+    // GetNote's menu rows: categories 3-6 (PLD sword 9-12), PLD "swords" 7, the purchase yes/no 24.
     private static readonly uint[] CategoryRows = [3, 4, 5, 6];
     private static readonly uint[] SwordCategoryRows = [9, 10, 11, 12];
     private const uint SwordRow = 7;
@@ -187,7 +187,7 @@ public sealed partial class PluginUI
             AddFateCheck();
             if (fatesRun)
             {
-                // shortcut: the zone is picked when the round is planned, so it can be one whose FATE was done meanwhile; fine while the travel is skipped in any FATE zone.
+                // shortcut: the zone is picked when the round is planned and can be done by then, fix it once travel between FATE zones is no longer skipped.
                 actions.Add(TravelAction(checks.Next(fateZones, Svc.ClientState.TerritoryType),
                     () => FatesDone() || BookFateZones(fates).Contains(Svc.ClientState.TerritoryType)));
             }
@@ -273,7 +273,6 @@ public sealed partial class PluginUI
             }
         }
 
-        // Waiting on a FATE with no time limit only once nothing else is left; otherwise the next round looks again.
         if (fatesRun)
         {
             actions.Add(otherWork ? BookFatesAction(fates, FatesDone, checks) : BookFatesAction(fates, FatesDone));
@@ -318,7 +317,7 @@ public sealed partial class PluginUI
             return null;
         }
 
-        var exchange = SheetText<Lumina.Excel.Sheets.CustomTalk>(721063, row => row.MainOption);
+        var exchange = SheetText<Lumina.Excel.Sheets.CustomTalk>(BookTalk, row => row.MainOption);
         var categoryText = ScriptRow(BookScript, (paladin ? SwordCategoryRows : CategoryRows)[category]);
         var swordText = paladin ? ScriptRow(BookScript, SwordRow) : null;
         var question = ScriptRow(BookScript, BuyQuestionRow);
@@ -339,12 +338,13 @@ public sealed partial class PluginUI
         bool Held() => ZodiacProgress.CurrentBook() is { } held && held.NoteId != finishedNote;
         return RunAction(
             RelicsStrings.RunnerGetBook,
-            () => new TalkTrade(new GameTradeWorld(GJusana, MorDhona, skipTalk: true), () => Environment.TickCount64, IsMenuEntry, string.Empty, IsBuyQuestion, Held),
+            () => new TalkTrade(new GameTradeWorld(GJusana, MorDhona, skipTalk: true), () => Environment.TickCount64, IsMenuEntry, string.Empty, IsBuyQuestion, Held, menuHandler: BookTalk),
             Held,
             run => TalkFailureText(run, string.Empty));
     }
 
     private const int FillerLevels = 3;
+    private const uint BookTalk = 721063;
 
     private StepAction BookFatesAction(List<BookFate> fates, Func<bool> done, BookFateChecks? checks = null)
     {

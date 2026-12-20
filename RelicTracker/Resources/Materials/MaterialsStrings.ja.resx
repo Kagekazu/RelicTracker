@@ -277,4 +277,7 @@
   <data name="CostEachForRest" xml:space="preserve">
     <value>1個{0:N0}{1}、残り分で{2:N0}</value>
   </data>
+  <data name="TakeFromRetainers" xml:space="preserve">
+    <value>リテイナーから取り出す</value>
+  </data>
 </root>

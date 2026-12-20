@@ -228,7 +228,7 @@ public sealed partial class PluginUI
     private static (uint ItemId, uint Quantity)[] KnightshopperTargets(IReadOnlyList<KnightshopperPurchase> items) =>
         [.. items.Select(item => (item.ItemId, GetOnCharacterItemCount(item.ItemId) + item.Short))];
 
-    // The shortfall already leaves out what is stored elsewhere, so a Knightshopper that counts it too would buy that much too little.
+    // The shortfall already leaves out stored items; a Knightshopper that counts them too would buy too little.
     private static (uint ItemId, uint Quantity)[] WithStorage((uint ItemId, uint Quantity)[] bagTargets)
     {
         if (!MogVaultIpc.IsReady || !KnightshopperIpc.CountsStorage())

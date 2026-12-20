@@ -103,7 +103,7 @@ public sealed partial class PluginUI
             Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(MysteriousMap)),
             () => new TalkTrade(new GameTradeWorld(Auriana, MorDhona, skipTalk: true), () => Environment.TickCount64,
                 entry => string.Equals(entry, exchange, StringComparison.OrdinalIgnoreCase) || (yes is { } line && TextMatches(line, entry)),
-                string.Empty, shown => TextMatches(question!.Value, shown), Received),
+                string.Empty, shown => TextMatches(question!.Value, shown), Received, menuHandler: MapExchangeTalk),
             Received,
             run => TalkFailureText(run, string.Empty));
         return exchange.Length == 0 || question is null ? purchase with { Start = () => Loc.Format(RelicsStrings.TradeNoMenuEntry, string.Empty) } : purchase;

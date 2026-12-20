@@ -24,4 +24,11 @@ public class ScriptMatchTests
     [Fact]
     public void SingleWeaponPromptMatchesTheOuterText() =>
         Assert.True(ScriptMatch.Matches([("Have", true), ("", false), ("enhanced?", true)], "Have Bravura Atma enhanced?"));
+
+    [Theory]
+    [InlineData("Den Heiligen Novus-Schild beschichten lassen?", "Den Heiligen\nNovus-\u00ADSchild beschichten lassen?", true)]
+    [InlineData("Effectuer un scellage sur le Bouclier saint novus\u00A0?", "Effectuer un scellage sur le Bouclier saint novus ?", true)]
+    [InlineData("Have Curtana Novus soulglazed?", "Have Bravura Novus soulglazed?", false)]
+    [InlineData("", "", false)]
+    public void TheBuiltSentenceIgnoresBreaksAndSpecialSpaces(string built, string shown, bool expected) => Assert.Equal(expected, ScriptMatch.Same(built, shown));
 }

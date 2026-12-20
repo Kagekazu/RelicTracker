@@ -26,7 +26,7 @@ public sealed partial class PluginUI
     ];
     private static readonly InventoryType[] Bags = [InventoryType.Inventory1, InventoryType.Inventory2, InventoryType.Inventory3, InventoryType.Inventory4];
 
-    // A gearset whose weapon was upgraded away asks to equip a replacement (Addon 4384/4385/4388); only that prompt is answered.
+    // Addon 4384/4385/4388: a gearset whose weapon was upgraded away asks to equip a replacement.
     private static readonly uint[] MissingGearPrompts = [4384, 4385, 4388];
 
     private static bool IsOnJob(string? job) => string.Equals(EnglishJobs.Current, job, StringComparison.OrdinalIgnoreCase);
@@ -190,10 +190,13 @@ public sealed partial class PluginUI
             () => Equip([InventoryType.ArmoryMainHand], MainHand,
                 held => held != 0 && held != oldWeapon && EnglishJobs.ForItem(held).Contains(job, StringComparer.OrdinalIgnoreCase)),
             () => Equipped(MainHand) != oldWeapon,
-            Loc.Format(RelicsStrings.RunnerNoSpareWeapon, GameText.Job(job))));
+            Loc.Format(RelicsStrings.RunnerNoSpareWeapon, GameText.Job(job))) with
+        {
+            Quiet = true,
+        });
         if (string.Equals(job, "PLD", StringComparison.OrdinalIgnoreCase))
         {
-            actions.Add(RetryAction(RelicsStrings.RunnerUnequipShield, UnequipOffHand, () => !IsShieldOf(oldWeapon, Equipped(OffHand)), RelicsStrings.RunnerNoRoomForShield));
+            actions.Add(RetryAction(RelicsStrings.RunnerUnequipShield, UnequipOffHand, () => !IsShieldOf(oldWeapon, Equipped(OffHand)), RelicsStrings.RunnerNoRoomForShield) with { Quiet = true });
         }
     }
 

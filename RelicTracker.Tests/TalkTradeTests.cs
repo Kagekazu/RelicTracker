@@ -44,7 +44,7 @@ public class TalkTradeTests
             else
             {
                 ListEntries = null;
-                UpgradeFrom = UpgradeAfterRelic ? Weapon : null;
+                UpgradeFrom = UpgradeAfterRelic ? UpgradeItem : 0;
                 QuestionText = UpgradeAfterRelic ? null : Question;
             }
 
@@ -80,15 +80,18 @@ public class TalkTradeTests
         public int Holds, Releases;
         public bool LingeringQuestion;
         public void CloseShop() { }
-        public string? UpgradeFrom { get; set; }
+        public int Row = -1;
+        public int MenuRow(uint handler) => handler == 721069 && ListEntries == MainMenu ? Row : -1;
+        public uint UpgradeFrom { get; set; }
         public bool Talking { get; set; }
         public void SkipTalk() { }
         public bool UpgradeAfterRelic;
+        public uint UpgradeItem = 7840;
         public int Upgrades;
         public void ConfirmUpgrade()
         {
             Upgrades++;
-            UpgradeFrom = null;
+            UpgradeFrom = 0;
         }
         public void StopTravel() { }
     }
@@ -304,10 +307,33 @@ public class TalkTradeTests
     }
 
     [Fact]
+    public void PicksTheMenuEntryByItsHandlerWhateverItIsCalled()
+    {
+        var npc = new FakeNpc { Row = 1, UpgradeAfterRelic = true };
+        var trade = new TalkTrade(npc, () => now, _ => false, Weapon, null, () => done, upgradeWeapon: 7840, menuHandler: 721069);
+        trade.Start();
+
+        Run(trade, 8_000);
+        Assert.Equal(Main, npc.Picked[0]);
+        Assert.Equal(1, npc.Upgrades);
+    }
+
+    [Fact]
+    public void LeavesAnUpgradeWindowForAnotherWeaponAlone()
+    {
+        var npc = new FakeNpc { UpgradeAfterRelic = true, UpgradeItem = 7841 };
+        var trade = new TalkTrade(npc, () => now, entry => entry == Main, Weapon, null, () => done, upgradeWeapon: 7840);
+        trade.Start();
+
+        Run(trade, 8_000);
+        Assert.Equal(0, npc.Upgrades);
+    }
+
+    [Fact]
     public void ConfirmsTheUpgradeWindowOnlyAfterPickingTheWeapon()
     {
         var npc = new FakeNpc { UpgradeAfterRelic = true };
-        var trade = new TalkTrade(npc, () => now, entry => entry == Main, Weapon, null, () => done, confirmUpgrade: true);
+        var trade = new TalkTrade(npc, () => now, entry => entry == Main, Weapon, null, () => done, upgradeWeapon: 7840);
         trade.Start();
 
         Run(trade, 8_000);

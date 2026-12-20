@@ -8,7 +8,7 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    // leve/GuildLeveAssignment: Battlecraft row 1, the three companies 9-11, "Nothing." row 8, "Collect Reward." row 13.
+    // leve/GuildLeveAssignment rows: Battlecraft 1, the companies 9-11, "Nothing." 8, "Collect Reward." 13.
     private const uint LeveMenuNothing = 8;
     private const uint LeveMenuReward = 13;
     private const uint HomePointWarning = 608;
@@ -63,7 +63,7 @@ public sealed partial class PluginUI
 
     private sealed class LeveSteps(PluginUI ui) : ILeveSteps
     {
-        private readonly Dictionary<uint, List<string>> offered = [];
+        private readonly Dictionary<uint, List<uint>> offered = [];
         private readonly Dictionary<IRun, uint> runs = [];
 
         public bool CanAccept => GameLeveBoard.Allowances > 0 && GameLeveBoard.JournalRoom > 0;
@@ -76,44 +76,42 @@ public sealed partial class PluginUI
 
         public IRun Accept(uint leve, bool takeFiller)
         {
-            var name = SheetText<Lumina.Excel.Sheets.Leve>(leve, row => row.Name);
             var category = Category(leve);
             var notOffered = false;
             var seen = false;
             uint filler = 0;
-            var fillerName = string.Empty;
             offered.Remove(leve);
             string? PickLeve()
             {
                 if (filler != 0)
                 {
-                    if (Held(filler) || GameLeveBoard.Offered().Contains(fillerName))
+                    if (Held(filler) || GameLeveBoard.Offered().Contains(filler))
                     {
-                        GameLeveBoard.Step(filler, fillerName);
+                        GameLeveBoard.Step(filler);
                     }
 
                     return null;
                 }
 
-                var names = GameLeveBoard.Offered();
-                if (GameLeveBoard.NotOffered(names, name, ref seen) && !notOffered)
+                var leves = GameLeveBoard.Offered();
+                if (GameLeveBoard.NotOffered(leves, leve, ref seen) && !notOffered)
                 {
                     notOffered = true;
-                    offered[leve] = names;
+                    offered[leve] = leves;
                     if (takeFiller && Offered(leve).FirstOrDefault(other => other != leve && CanDo(other) && !Held(other)) is var other and not 0)
                     {
-                        (filler, fillerName) = (other, SheetText<Lumina.Excel.Sheets.Leve>(other, row => row.Name));
-                        GameLeveBoard.Step(filler, fillerName);
+                        filler = other;
+                        GameLeveBoard.Step(filler);
                         return null;
                     }
                 }
 
-                if (seen && !names.Contains(name) && !Held(leve))
+                if (seen && !leves.Contains(leve) && !Held(leve))
                 {
                     return null;
                 }
 
-                GameLeveBoard.Step(leve, name);
+                GameLeveBoard.Step(leve);
                 return null;
             }
 
@@ -123,14 +121,7 @@ public sealed partial class PluginUI
 
         public IReadOnlyList<uint> Offered(uint leve)
         {
-            var levemete = Levemete(leve);
-            var names = offered.GetValueOrDefault(leve) ?? [];
-            return
-            [
-                .. Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>()
-                    .Where(row => Levemete(row.RowId) == levemete && names.Contains(row.Name.ExtractText()) && !GameLeveBoard.Guides(row.RowId))
-                    .Select(row => row.RowId),
-            ];
+            return [.. (offered.GetValueOrDefault(leve) ?? []).Where(other => !GameLeveBoard.Guides(other))];
         }
 
         public IRun Run(uint leve)
@@ -181,8 +172,6 @@ public sealed partial class PluginUI
             15 => 11,
             _ => 0,
         };
-
-        private static uint? Levemete(uint leve) => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.LevelLevemete.ValueNullable?.Object.RowId;
 
         private static bool MenuIs(uint row, string entry) =>
             Svc.Data.GetExcelSheet<ECommons.ExcelServices.Sheets.QuestDialogueText>(name: "leve/GuildLeveAssignment").GetRowOrDefault(row) is { } text
