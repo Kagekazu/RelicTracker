@@ -103,12 +103,50 @@ public sealed partial class PluginUI
             return blocked;
         }
 
-        List<HandInSource> sources = [.. entry.Components.SelectMany(component => component.Sources.Select(source =>
-            new HandInSource(source.Collectable, () => GetOnCharacterItemCount(component.Item) >= component.Need ? 0 : CollectableCount(source.Collectable, source.MinCollectability))))];
         // Hand-ins go before the upgrade quest; the swap-out stays right before the quest.
-        turnIn.Insert(0, HandInAction(exchange.Npc, exchange.Territory, exchange.Shop, slot, sources, ComponentsIn));
+        turnIn.Insert(0, HandInAction(exchange.Npc, exchange.Territory, exchange.Shop, slot, HandInSources(entry), ComponentsIn));
         return blocked;
     }
+
+    private static List<HandInSource> HandInSources(ExchangeSlot entry) => [.. entry.Components.SelectMany(component => component.Sources.Select(source =>
+        new HandInSource(source.Collectable, () => GetOnCharacterItemCount(component.Item) >= component.Need ? 0 : CollectableCount(source.Collectable, source.MinCollectability))))];
+
+    private StepAction CollectableFishAction(RelicLine line, string stepName, int slot, uint fish, int minCollectability)
+    {
+        var sources = HandInSources(ExchangeSlotFor(line, stepName, slot, out var exchange)!);
+        var name = ItemDisplayNames.Resolve(fish);
+        var rounds = 0;
+        uint Left() => StepItemRemaining(line, stepName, slot, fish);
+        uint Held() => (uint)sources.Sum(source => source.Valid());
+        return RunAction(
+            Loc.Format(RelicsStrings.RunnerFish, $"{Left():N0} × {name}"),
+            () => new ProgressLoop(() => Environment.TickCount64, () => Left() == 0, () => rounds, PlanRound),
+            () => Left() == 0,
+            LoopOutcome,
+            loop => loop.CurrentLabel);
+
+        (List<StepAction> Actions, List<ManualStep> Manual) PlanRound()
+        {
+            rounds++;
+            var (step, amount) = FishBatch.Next(Left(), Held(), GameBagWorld.EmptySlots);
+            if (step == FishStep.Full)
+            {
+                return ([], [RelicsStrings.BagsFullStopped]);
+            }
+
+            if (step == FishStep.HandIn)
+            {
+                return ([HandInAction(exchange.Npc, exchange.Territory, exchange.Shop, slot, sources, () => Held() == 0)], []);
+            }
+
+            var target = CollectableCount(fish, minCollectability) + amount;
+            return ([NeedsBagSpace(FishAction(fish, amount, $"{amount:N0} × {name}", () => CollectableCount(fish, minCollectability) >= target, minCollectability))], []);
+        }
+    }
+
+    private static bool GathersWithPreviousTool(RelicLine line, string stepName) =>
+        ToolLines.TryGetValue(line.CollectType, out var tool) && tool.EquipToGatherFrom is { } from
+        && line.Steps.IndexOf(stepName) is var tier and > 0 && tier >= line.Steps.IndexOf(from);
 
     private static StepAction HandInAction(uint npcId, uint territory, uint shop, int tab, IReadOnlyList<HandInSource> sources, Func<bool> done)
     {

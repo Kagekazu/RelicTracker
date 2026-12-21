@@ -162,4 +162,31 @@ public class CollectableHandInTests
         Assert.True(handIn.Finished);
         Assert.Equal(0, npc.Talks);
     }
+
+    [Theory]
+    [InlineData(140, 1)]
+    [InlineData(35, 3)]
+    [InlineData(20, 7)]
+    public void CatchesFishInBatchesThatFitTheBags(int freeSlots, int expectedRounds)
+    {
+        uint caught = 0, held = 0;
+        var rounds = 0;
+        while (caught < 40)
+        {
+            var (step, amount) = FishBatch.Next(40 - caught, held, freeSlots - (int)held);
+            Assert.NotEqual(FishStep.Full, step);
+            Assert.True(freeSlots - held - amount >= FishBatch.SpareSlots);
+            (caught, held) = step == FishStep.HandIn ? (caught, 0) : (caught + amount, held + amount);
+            Assert.True(++rounds < 100);
+        }
+
+        Assert.Equal(expectedRounds, rounds);
+    }
+
+    [Fact]
+    public void TradesOtherHeldCollectablesBeforeCallingTheBagsFull()
+    {
+        Assert.Equal((FishStep.HandIn, 0u), FishBatch.Next(40, 12, 3));
+        Assert.Equal((FishStep.Full, 0u), FishBatch.Next(40, 0, FishBatch.SpareSlots + FishBatch.SmallestBatch - 1));
+    }
 }

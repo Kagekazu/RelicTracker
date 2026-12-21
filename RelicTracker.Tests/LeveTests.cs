@@ -494,4 +494,17 @@ public class LeveQuestTests
         Assert.Equal("failed", quest.Detail);
         Assert.Equal([$"accept {Target}", $"run {Target}"], steps.Calls);
     }
+
+    [Theory]
+    [InlineData(220, 693, null)]
+    [InlineData(687, 220, null)]
+    [InlineData(220, 0, 693)]
+    [InlineData(17, 220, 17)]
+    [InlineData(17, 17, null)]
+    public void AnyStarterCityLeveQuestCountsForTheOthers(int quest, int done, int? missing) =>
+        Assert.Equal((uint?)missing, LeveUnlock.Missing((uint)quest, id => id == done, id => id == 693));
+
+    [Fact]
+    public void AsksForTheLevemetesOwnQuestWhenNoStarterIsOpen() =>
+        Assert.Equal(220u, LeveUnlock.Missing(220, _ => false, _ => false));
 }

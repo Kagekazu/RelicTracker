@@ -452,7 +452,7 @@ public sealed partial class PluginUI
             Loc.Format(RelicsStrings.RunnerBookKill, mob, Left()),
             () => hunt = new FateBreakHunt(
                 () => Environment.TickCount64,
-                () => WahToolsIpc.TryHunt(kill.BNpcName, Left(), out var error) ? null : error,
+                () => WahToolsIpc.TryBookHunt(kill.BNpcName, Left(), out var error) ? null : error,
                 WahToolsIpc.IsHunting,
                 WahToolsIpc.StopOurHunt,
                 Killed,

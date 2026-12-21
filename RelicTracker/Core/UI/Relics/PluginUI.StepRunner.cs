@@ -292,8 +292,15 @@ public sealed partial class PluginUI
                 case "gather" when item.Resolved && GatherChillIpc.IsReady && GatherChillIpc.CanGather(itemId):
                     gathers.Add(GatherAction(itemId, remaining, what, () => StepItemRemaining(line, stepName, slot, itemId) == 0));
                     break;
-                case "fish" when ExchangeSourceFor(line, stepName, slot, [itemId]) is not null:
-                    manual.Add(Loc.Format(RelicsStrings.RunnerCatchCollectable, what));
+                case "fish" when ExchangeSourceFor(line, stepName, slot, [itemId]) is var (_, collectable):
+                    if (withTurnIn && MissingForTalk() is null && WahToolsIpc.IsReady && WahToolsIpc.CanCatch(itemId))
+                    {
+                        fish.Add(CollectableFishAction(line, stepName, slot, itemId, collectable.MinCollectability));
+                        break;
+                    }
+
+                    var catchIt = Loc.Format(RelicsStrings.RunnerCatchCollectable, what);
+                    manual.Add(WahToolsIpc.IsReady ? catchIt : NeedsPlugin(catchIt, "WahTools"));
                     break;
                 case "fish" when item.Resolved && WahToolsIpc.IsReady:
                     fish.Add(FishAction(itemId, remaining, what, () => StepItemRemaining(line, stepName, slot, itemId) == 0));
@@ -496,8 +503,7 @@ public sealed partial class PluginUI
         }
 
         if (gathers.Count + fish.Count > 0 && slot < line.JobList.Count && line.JobList[slot] is Job.MIN or Job.BTN or Job.FSH
-            && ToolLines.TryGetValue(line.CollectType, out var toolLine) && toolLine.EquipToGatherFrom is { } from
-            && line.Steps.IndexOf(stepName) is var toolTier and > 0 && toolTier >= line.Steps.IndexOf(from))
+            && GathersWithPreviousTool(line, stepName))
         {
             if (oldRelicStored)
             {
@@ -506,7 +512,7 @@ public sealed partial class PluginUI
             }
             else
             {
-                (gathers.Count > 0 ? gathers : fish).Insert(0, EquipRelicAction(line.RelicId(slot, toolTier - 1)));
+                (gathers.Count > 0 ? gathers : fish).Insert(0, EquipRelicAction(line.RelicId(slot, line.Steps.IndexOf(stepName) - 1)));
             }
         }
 

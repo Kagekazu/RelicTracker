@@ -145,9 +145,9 @@ public sealed partial class PluginUI
             : Loc.Format(RelicsStrings.RunnerGathered, gathered, wanted);
     }
 
-    private static StepAction FishAction(uint item, uint amount, string what, Func<bool> isDone) => new(
+    private static StepAction FishAction(uint item, uint amount, string what, Func<bool> isDone, int minCollectability = 0) => new(
         Loc.Format(RelicsStrings.RunnerFish, what),
-        () => WahToolsIpc.TryCatch(item, amount, out var error) ? null : error,
+        () => WahToolsIpc.TryCatch(item, amount, minCollectability, out var error) ? null : error,
         WahToolsIpc.IsCatching,
         isDone,
         WahToolsIpc.StopOurs,

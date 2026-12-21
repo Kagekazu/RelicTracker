@@ -35,7 +35,9 @@ public sealed unsafe class GameBagWorld(Func<uint, bool> isWanted) : IBagWorld
 
     public bool CanDiscard => !InCombat && !InDungeon && !GenericHelpers.IsOccupied() && Svc.Objects.LocalPlayer is { IsCasting: false, IsDead: false };
 
-    public int FreeSlots => (int)InventoryManager.Instance()->GetEmptySlotsInBag();
+    public static int EmptySlots => (int)InventoryManager.Instance()->GetEmptySlotsInBag();
+
+    public int FreeSlots => EmptySlots;
 
     public IReadOnlyList<BagItem> Items
     {

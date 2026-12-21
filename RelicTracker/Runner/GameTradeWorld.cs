@@ -167,15 +167,19 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory) : ITradeWorl
 
     public void SkipTalk() => Open<AddonMaster.Talk>("Talk")?.Click();
 
-    public bool RequestOpen => AgentNpcTrade.Instance()->IsAgentActive() && Ready("Request", out _);
+    public bool RequestOpen => IsRequestOpen;
+
+    public static bool IsRequestOpen => AgentNpcTrade.Instance()->IsAgentActive() && Ready("Request", out _);
+
+    public uint FillRequest() => FillOpenRequest();
 
     // Filling through the agent follows ffxiv_satisfy (AgentNpcTradeExtensions).
     // IDA 0x140FB7F90 (AgentNpcTrade.ReceiveEvent): kind 0 [2, slot] lists the slot's items, kind 1 [0, choice] moves one into InventoryType.HandIn.
-    public uint FillRequest()
+    public static uint FillOpenRequest()
     {
         var agent = AgentNpcTrade.Instance();
         var handIn = InventoryManager.Instance()->GetInventoryContainer(InventoryType.HandIn);
-        if (!RequestOpen || handIn == null || (agent->SelectedTurnInSlot >= 0 && agent->SelectedTurnInSlotItemOptions > 0))
+        if (!IsRequestOpen || handIn == null || (agent->SelectedTurnInSlot >= 0 && agent->SelectedTurnInSlotItemOptions > 0))
         {
             return 0;
         }

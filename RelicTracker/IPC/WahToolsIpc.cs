@@ -9,10 +9,12 @@ internal static class WahToolsIpc
 
     [EzIPC("IsBusy")] private static Func<bool> Busy { get; set; } = null!;
     [EzIPC("Feesh.Catch")] private static Func<uint, int, bool> Catch { get; set; } = null!;
+    [EzIPC("Feesh.CatchCollectable")] private static Func<uint, int, int, bool> CatchCollectable { get; set; } = null!;
+    [EzIPC("Feesh.CanCatch")] private static Func<uint, bool> FishAvailable { get; set; } = null!;
     [EzIPC("Feesh.CatchStatus")] private static Func<string?> CatchStatus { get; set; } = null!;
     [EzIPC("Feesh.Stop")] private static Func<bool> StopCatch { get; set; } = null!;
     [EzIPC("Feesh.ReleaseHeldFish")] private static Func<bool> ReleaseHeldFish { get; set; } = null!;
-    [EzIPC("Hunter.Hunt")] private static Func<uint, int, bool> Hunt { get; set; } = null!;
+    [EzIPC("Hunter.HuntMob")] private static Func<uint, int, bool, bool> HuntMob { get; set; } = null!;
     [EzIPC("Hunter.Stop")] private static Func<bool> StopHunt { get; set; } = null!;
     private static bool _catching;
     private static bool _hunting;
@@ -21,7 +23,7 @@ internal static class WahToolsIpc
 
     public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
-    public static bool IsReady => IpcGate.HasFunction("WahTools.Feesh.CatchStatus");
+    public static bool IsReady => IpcGate.HasFunction("WahTools.Hunter.HuntMob");
 
     public static void Dispose()
     {
@@ -34,9 +36,11 @@ internal static class WahToolsIpc
         StopOurHunt();
     }
 
-    public static bool TryCatch(uint itemId, uint amount, out string? error)
+    public static bool CanCatch(uint itemId) => FishAvailable(itemId);
+
+    public static bool TryCatch(uint itemId, uint amount, int minCollectability, out string? error)
     {
-        var started = Catch(itemId, (int)amount);
+        var started = minCollectability > 0 ? CatchCollectable(itemId, (int)amount, minCollectability) : Catch(itemId, (int)amount);
         _catching |= started;
         error = started ? null : RefusalText(IntegrationsStrings.WahToolsDidntAcceptThisFish);
         return started;
@@ -63,9 +67,9 @@ internal static class WahToolsIpc
     }
 
     // Hunts in the current zone when the mob lives there, so travel to the right zone first.
-    public static bool TryHunt(uint bnpcName, int amount, out string? error)
+    public static bool TryBookHunt(uint bnpcName, int amount, out string? error)
     {
-        _hunting = Hunt(bnpcName, amount);
+        _hunting = HuntMob(bnpcName, amount, true);
         error = _hunting ? null : RefusalText(IntegrationsStrings.WahToolsDidntStartTheHunt);
         return _hunting;
     }

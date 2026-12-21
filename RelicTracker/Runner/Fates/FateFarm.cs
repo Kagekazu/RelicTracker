@@ -28,6 +28,7 @@ public interface IFateWorld
     void Dismount();
     string? StartFighting();
     string? StartFate(ushort fate);
+    void AnswerFateNpc();
     void KeepFighting();
     void StopFighting();
     void ClearTarget();
@@ -53,12 +54,15 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private const long StalledMs = 2 * 60_000;
     private const long LongFateMs = 5 * 60_000;
     private const int MaxExits = 3;
+    private const long LeftFateMs = 3_000;
+    private const long SkipMs = 15 * 60_000;
     private const long DismountMs = 1_000;
     public const int BookFatesPerZone = 4;
     public const long LeadInWaitMs = 5 * 60_000;
     private const float Middle = 5f;
     private const long StartTimeoutMs = 2 * 60_000;
     private const long StartStepMs = 1_000;
+    private const long SkipTalkMs = 500;
 
     private enum Phase { Zone, Pick, StartFate, ToFate, Fight, Done }
 
@@ -68,12 +72,13 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private long quietSince = -1;
     private ushort target;
     private ushort middleBlocked;
-    private readonly HashSet<ushort> skipped = [];
+    private readonly Dictionary<ushort, long> skippedUntil = [];
     private ushort fought;
     private long foughtSince;
     private int progress;
     private long progressedAt;
     private int exits;
+    private long leftAt = -1;
     private bool fighting;
     private bool repairing;
     private int fatesInZone;
@@ -84,6 +89,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private long lastFightCheck;
     private long lastDismount;
     private long lastStartStep;
+    private long lastTalkSkip = long.MinValue;
     private ushort leftAlone;
     private long stayUntil = long.MinValue;
 
@@ -164,6 +170,13 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
         }
 
         var clock = clockMs();
+        // The start NPC talks on after the FATE has begun and Boss Mod only opens the hand-in; an open window blocks every action.
+        if (phase != Phase.StartFate && (lastTalkSkip == long.MinValue || clock - lastTalkSkip >= SkipTalkMs))
+        {
+            lastTalkSkip = clock;
+            world.AnswerFateNpc();
+        }
+
         if (lastDoneCheck == long.MinValue || clock - lastDoneCheck >= DoneCheckMs)
         {
             lastDoneCheck = clock;
@@ -266,7 +279,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                     break;
                 }
 
-                if (world.CurrentFate != 0 && !skipped.Contains(world.CurrentFate) && world.Fates.Any(active => active.Id == world.CurrentFate && Wanted(active)))
+                if (world.CurrentFate != 0 && !Skipped(world.CurrentFate) && world.Fates.Any(active => active.Id == world.CurrentFate && Wanted(active)))
                 {
                     target = world.CurrentFate;
                     Next(Phase.ToFate, now);
@@ -289,8 +302,11 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                     target = fate.Id;
                     var inside = fate.Radius / 2;
                     var again = fate.Id == middleBlocked;
+                    var away = Vector3.Distance(world.PlayerPosition, fate.Position);
+                    // A radius that already covers the player ends the route at once, hanging in the air above the FATE.
+                    var retry = away < inside ? away / 2 : inside;
                     // Without the height, a route ends at once on a ledge above the FATE, again and again.
-                    if (world.TravelToFate(CurrentZone, fate.Position, again ? inside : Math.Min(Middle, inside), again) is { } error)
+                    if (world.TravelToFate(CurrentZone, fate.Position, again ? retry : Math.Min(Middle, inside), again) is { } error)
                     {
                         Fail(FarmFailure.Travel, error);
                         break;
@@ -329,7 +345,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                 }
                 else if (now - phaseStarted > StartTimeoutMs)
                 {
-                    skipped.Add(target);
+                    Skip(target, now);
                     Next(Phase.Pick, now);
                 }
                 else if (lastStartStep == long.MinValue || now - lastStartStep >= StartStepMs)
@@ -337,7 +353,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                     lastStartStep = now;
                     if (world.StartFate(target) is not null)
                     {
-                        skipped.Add(target);
+                        Skip(target, now);
                         Next(Phase.Pick, now);
                     }
                 }
@@ -376,7 +392,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                             break;
                         }
 
-                        skipped.Add(target);
+                        Skip(target, now);
                     }
 
                     middleBlocked = target;
@@ -386,7 +402,13 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                 break;
             case Phase.Fight:
                 var running = world.Fates.Any(active => active.Id == target);
-                if (!running || world.CurrentFate != target)
+                leftAt = running && world.CurrentFate == 0 ? leftAt < 0 ? now : leftAt : -1;
+                // The game can report no FATE for a moment, many times in a row, while standing well inside one.
+                if (leftAt >= 0 && now - leftAt < LeftFateMs)
+                {
+                    KeepFighting(now);
+                }
+                else if (!running || world.CurrentFate != target)
                 {
                     // Falling off a ledge leaves the FATE; going back to the same spot falls again.
                     if (running && only is null && ++exits >= MaxExits && LeaveFate(now))
@@ -437,25 +459,31 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
     private FateInfo? NextFate()
     {
-        FateInfo[] open = [.. world.Fates.Where(fate => !skipped.Contains(fate.Id))];
+        FateInfo[] open = [.. world.Fates.Where(fate => !Skipped(fate.Id))];
         return only is null || leadIns is null ? Pick(open, world.PlayerPosition, world.PlayerLevel, only)
             : Pick(open, world.PlayerPosition, world.PlayerLevel, [.. only.Except(leadIns)]) ?? Pick(open, world.PlayerPosition, world.PlayerLevel, leadIns);
     }
 
     private FateInfo? WaitingFate() =>
-        world.Fates.Where(fate => fate.Waiting && !skipped.Contains(fate.Id) && fate.Level <= world.PlayerLevel && Wanted(fate))
+        world.Fates.Where(fate => fate.Waiting && !Skipped(fate.Id) && fate.Level <= world.PlayerLevel && Wanted(fate))
             .OrderBy(fate => leadIns?.Contains(fate.Id) == true)
             .ThenBy(fate => Vector3.Distance(world.PlayerPosition, fate.Position))
             .Cast<FateInfo?>()
             .FirstOrDefault();
 
     private FateSkip? WhyLeftAlone(FateInfo fate) =>
-        skipped.Contains(fate.Id) ? FateSkip.GaveUp
+        Skipped(fate.Id) ? FateSkip.GaveUp
         : fate.QuestOnly && only is null ? FateSkip.QuestOnly
         : fate.Avoid && only is null ? FateSkip.BossOrEscort
         : fate.Level > world.PlayerLevel ? FateSkip.TooHigh
         : fate is { Waiting: false } and ({ SecondsLeft: < MinSecondsLeft } or { Progress: >= MaxProgress }) ? FateSkip.AlmostOver
         : null;
+
+    private bool Skipped(ushort fate) => skippedUntil.TryGetValue(fate, out var until) && clockMs() < until;
+
+    // Only for this spawn: the same FATE comes back under the same ID.
+    private void Skip(ushort fate, long now) =>
+        skippedUntil[fate] = now + (world.Fates.FirstOrDefault(active => active.Id == fate) is { SecondsLeft: > 0 } left ? left.SecondsLeft * 1_000 : SkipMs);
 
     private bool Wanted(FateInfo fate) =>
         only is null ? !fate.Avoid : only.Contains(fate.Id);
@@ -473,11 +501,11 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
     private bool LeaveFate(long now)
     {
-        skipped.Add(target);
+        Skip(target, now);
         var other = NextFate() is not null;
         if (!other && !CanLeave)
         {
-            skipped.Remove(target);
+            skippedUntil.Remove(target);
             return false;
         }
 
@@ -577,6 +605,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
         phase = next;
         phaseStarted = now;
+        leftAt = -1;
     }
 
     private void Stop(Phase next)

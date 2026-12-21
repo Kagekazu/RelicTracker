@@ -21,9 +21,10 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
 
     private const uint DismountGeneralAction = 23;
     private const float TalkReach = 3f;
+    private const float HandInReach = 7f;
     private const long AnswerWithinMs = 10_000;
 
-    private long talkedAt = long.MinValue;
+    private long talkedAt = -AnswerWithinMs - 1;
 
     public bool Repairing() => gear.Update();
 
@@ -117,10 +118,8 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
             return null;
         }
 
-        if (GenericHelpers.TryGetAddonMaster<AddonMaster.Talk>("Talk", out var talk) && talk.IsAddonReady)
+        if (ClickTalk())
         {
-            talk.Click();
-            talkedAt = Environment.TickCount64;
             return null;
         }
 
@@ -130,6 +129,7 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
             {
                 Svc.Log.Information($"[Reliquary] Starting FATE {fate} at {npc.Name}: \"{question.Text}\"");
                 question.Yes();
+                talkedAt = Environment.TickCount64;
             }
 
             return null;
@@ -164,6 +164,43 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
         }
 
         return null;
+    }
+
+    public void AnswerFateNpc()
+    {
+        var handingIn = AtHandInNpc();
+        if ((handingIn || Environment.TickCount64 - talkedAt <= AnswerWithinMs) && ClickTalk())
+        {
+            return;
+        }
+
+        if (handingIn && GameTradeWorld.IsRequestOpen)
+        {
+            talkedAt = Environment.TickCount64;
+            var missing = GameTradeWorld.FillOpenRequest();
+            Svc.Log.Information($"[Reliquary] FATE {CurrentFate}: handing in items{(missing != 0 ? $", item {missing} isn't in the bags" : string.Empty)}");
+        }
+    }
+
+    private static bool AtHandInNpc()
+    {
+        var manager = FateManager.Instance();
+        return manager != null && manager->CurrentFate != null && manager->CurrentFate->ObjectiveNpc is var objective and not (0 or NoNpc)
+            && Svc.Objects.LocalPlayer is { } player
+            && Svc.Objects.FirstOrDefault(obj => obj.EntityId == objective) is { } npc
+            && Vector3.Distance(npc.Position, player.Position) - npc.HitboxRadius - player.HitboxRadius <= HandInReach;
+    }
+
+    private bool ClickTalk()
+    {
+        if (!GenericHelpers.TryGetAddonMaster<AddonMaster.Talk>("Talk", out var talk) || !talk.IsAddonReady)
+        {
+            return false;
+        }
+
+        talk.Click();
+        talkedAt = Environment.TickCount64;
+        return true;
     }
 
     public string? StartFighting() => BossModIpc.TryActivateFatePreset(out var error) ? null : error;

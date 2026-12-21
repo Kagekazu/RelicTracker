@@ -125,6 +125,7 @@ public class BundledDataTests
         Assert.Equal(1045069u, exchange.Npc);
         var carpenter = exchange.Slots[0].Components.Single();
         Assert.Equal((38772u, 60, 38756u, 900, 3), (carpenter.Item, carpenter.Need, carpenter.Sources[0].Collectable, carpenter.Sources[0].MinCollectability, carpenter.Sources[0].PerCollectable));
+        Assert.Equal((39809u, 193, 70303u), exchanges["Splendorous Tools"].Steps["Chora-Zoi's"].Slots[10].Components[0].Sources.Select(source => (source.Collectable, source.MinCollectability, source.RequiredQuest)).Single());
         var miner = exchanges["Skysteel Tools"].Steps["Augmented Dragonsung"].Slots[8].ItemExchanges.Single();
         Assert.Equal((30335u, 50, 1770303u, 31127u, 10), (miner.Item, miner.Need, miner.Shop, miner.CostItem, miner.CostCount));
     }

@@ -188,7 +188,7 @@ public sealed record ResplendentSlot(List<ResplendentTier> Tiers, uint Final, ui
 
 public sealed record ResplendentChain(uint Npc, uint Territory, uint Shop, uint ToolShop, List<ResplendentSlot> Slots);
 
-public sealed record ComponentSource(uint Collectable, int MinCollectability, int PerCollectable);
+public sealed record ComponentSource(uint Collectable, int MinCollectability, int PerCollectable, uint RequiredQuest);
 
 public sealed record ExchangeComponent(uint Item, int Need, List<ComponentSource> Sources);
 

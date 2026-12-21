@@ -70,9 +70,9 @@ public sealed partial class PluginUI
         return Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.ENpcBase>().GetRowOrDefault(npc)?.ENpcData
             .Where(data => data.RowId >> 16 == LeveAssignmentHandler)
             .SelectMany(data => assignments.GetRowOrDefault(data.RowId)?.Quest.Select(quest => quest.RowId) ?? [])
-            .Where(quest => quest > 65536u && !IsQuestDone(quest))
-            .Select(quest => (uint?)(quest - 65536u))
-            .FirstOrDefault();
+            .Where(quest => quest > 65536u)
+            .Select(quest => LeveUnlock.Missing(quest - 65536u, id => IsQuestDone(id + 65536u), id => QuestLinks(id).Before.All(before => IsQuestDone(before + 65536u))))
+            .FirstOrDefault(quest => quest is not null);
     }
 
     private sealed class LeveSteps(PluginUI ui) : ILeveSteps

@@ -16,7 +16,7 @@ public class FateFarmTests
     private sealed class FakeWorld : IFateWorld
     {
         public uint Territory { get; set; } = 134;
-        public Vector3 PlayerPosition => Vector3.Zero;
+        public Vector3 PlayerPosition { get; set; }
         public int PlayerLevel { get; set; } = 50;
         public bool Dead { get; set; }
         public bool InCombat { get; set; }
@@ -71,6 +71,9 @@ public class FateFarmTests
             FateStarts.Add(fate);
             return null;
         }
+
+        public int TalkSkips;
+        public void AnswerFateNpc() => TalkSkips++;
     }
 
     private void Run(FateFarm farm, long ms)
@@ -98,6 +101,25 @@ public class FateFarmTests
         Assert.Null(FateFarm.Pick([Fate(1, 10, escort: true)], Vector3.Zero, 50));
         Assert.Equal((ushort)5, FateFarm.Pick(fates, Vector3.Zero, 50, [5])?.Id);
         Assert.Equal((ushort)1, FateFarm.Pick(fates, Vector3.Zero, 50, [1])?.Id);
+    }
+
+    [Fact]
+    public void TheStartNpcsTalkIsStillSkippedOnceTheFateRuns()
+    {
+        var world = new FakeWorld { FateList = [Fate(7, 10, waiting: true)] };
+        var farm = new FateFarm(world, () => now, () => [134], () => false, [7]);
+        farm.Start();
+        Run(farm, 1_000);
+        Assert.Equal(FarmActivity.Starting, farm.Activity);
+        var before = world.TalkSkips;
+        Run(farm, 3_000);
+        Assert.Equal(before, world.TalkSkips);
+
+        world.FateList = [Fate(7, 10)];
+        world.CurrentFate = 7;
+        Run(farm, 2_000);
+        Assert.Equal(FarmActivity.Fighting, farm.Activity);
+        Assert.InRange(world.TalkSkips - before, 3, 5);
     }
 
     [Fact]
@@ -135,6 +157,43 @@ public class FateFarmTests
         world.FateList = [Fate(7, 100)];
         Run(farm, 1_000);
         Assert.Equal([new Vector3(100, 0, 0)], world.FateTrips);
+    }
+
+    [Fact]
+    public void AFlickeringFateIsNotLeft()
+    {
+        var world = new FakeWorld { FateList = [Fate(7, 10), Fate(8, 100)], CurrentFate = 7 };
+        var farm = new FateFarm(world, () => now, () => [134]);
+        farm.Start();
+        Run(farm, 1_000);
+        for (var flicker = 0; flicker < 20; flicker++)
+        {
+            world.CurrentFate = (ushort)(flicker % 2 == 0 ? 0 : 7);
+            Run(farm, 200);
+        }
+
+        Assert.Equal((FarmActivity.Fighting, (ushort)7), (farm.Activity, farm.CurrentFate));
+        Assert.Equal((1, 0), (world.Starts, world.Stops));
+
+        world.CurrentFate = 0;
+        Run(farm, 4_000);
+        Assert.Equal(1, world.Stops);
+    }
+
+    [Fact]
+    public void AGivenUpFateIsTriedAgainWhenItComesBack()
+    {
+        var world = new FakeWorld { FateList = [Fate(7, 100, left: 0, waiting: true)] };
+        var farm = new FateFarm(world, () => now, () => [134]);
+        farm.Start();
+        Run(farm, 130_000);
+        Assert.Equal((ushort)7, farm.LeftAlone?.Fate);
+
+        world.FateList = [];
+        Run(farm, 16 * 60_000);
+        world.FateList = [Fate(7, 100)];
+        Run(farm, 1_000);
+        Assert.Equal(new Vector3(100, 0, 0), Assert.Single(world.FateTrips));
     }
 
     [Fact]
@@ -283,6 +342,27 @@ public class FateFarmTests
         Assert.Equal((FarmFailure.Travel, "no route", 0), (farm.Failure, farm.Detail, world.ZoneTrips.Count));
     }
 
+    [Fact]
+    public void HangingAboveTheFateEachRetryGoesLower()
+    {
+        var world = new FakeWorld { FateList = [new(7, Vector3.Zero, 53.5f, 40, 600, 0, false)], PlayerPosition = new(0, 24, 0) };
+        var farm = new FateFarm(world, () => now, () => [134], () => false);
+        farm.Start();
+        while (world.Radii.Count < 4)
+        {
+            Assert.InRange(now, 0, 60_000);
+            Run(farm, 100);
+            if (world.Travelling)
+            {
+                world.Travelling = false;
+                world.PlayerPosition = new(0, world.Heights[^1] ? Math.Min(world.PlayerPosition.Y, world.Radii[^1]) : 24, 0);
+            }
+        }
+
+        Assert.Equal([5f, 12f, 6f, 3f], world.Radii);
+        Assert.Equal([false, true, true, true], world.Heights);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
@@ -417,6 +497,7 @@ public class FateFarmTests
         public void Dismount() { }
         public string? StartFighting() => null;
         public string? StartFate(ushort fate) => null;
+        public void AnswerFateNpc() { }
         public void KeepFighting() { }
         public void StopFighting() { }
         public void ClearTarget() { }
@@ -571,7 +652,7 @@ public class FateFarmTests
         {
             Assert.Empty(world.ZoneTrips);
             world.CurrentFate = 0;
-            Run(farm, 1_000);
+            Run(farm, 4_000);
             (world.CurrentFate, world.Travelling) = (7, false);
             Run(farm, 1_000);
         }

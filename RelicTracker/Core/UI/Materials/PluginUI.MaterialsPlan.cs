@@ -291,7 +291,7 @@ public sealed partial class PluginUI
 
                 break;
             case MaterialGroup.Gather:
-                var missing = rows.Where(row => row.Resolved && row.Short > 0 && row.ItemId != 0 && !(row.Obtain == "fish" && IsExchangeCollectable(line, row))).ToArray();
+                var missing = rows.Where(row => row.Resolved && row.Short > 0 && row.ItemId != 0 && (ExchangeStage(line, row) is not { } stage || CanFishFor(line, stage))).ToArray();
                 if (missing.Any(row => row.Obtain == "gather") && !GatherChillIpc.IsReady && GatherChillIpc.IsInstalled)
                 {
                     DrawSetUpButton("Gather & Chill");
@@ -302,10 +302,11 @@ public sealed partial class PluginUI
                     DrawSetUpButton("WahTools");
                 }
 
-                var runnable = missing.Where(row => row.Obtain == "fish" ? WahToolsIpc.IsReady : GatherChillIpc.IsReady && GatherChillIpc.CanGather(row.ItemId)).ToArray();
+                var runnable = missing.Where(row => row.Obtain == "fish" ? WahToolsIpc.IsReady && WahToolsIpc.CanCatch(row.ItemId) : GatherChillIpc.IsReady && GatherChillIpc.CanGather(row.ItemId)).ToArray();
                 if (runnable.Length > 0)
                 {
-                    DrawRunButton(MaterialsStrings.GatherAll, $"{scope}: {title}", () => [.. runnable.Select(GatherAction)]);
+                    DrawRunButton(MaterialsStrings.GatherAll, $"{scope}: {title}", () => [.. runnable.Select(row => ExchangeStage(line, row) is var (step, slot, source)
+                        ? CollectableFishAction(line, step, slot, row.ItemId, source.MinCollectability) : GatherAction(row))]);
                 }
 
                 break;
@@ -415,8 +416,29 @@ public sealed partial class PluginUI
             () => targets.All(target => GetOnCharacterItemCount(target.ItemId) >= target.Quantity));
     }
 
-    private bool IsExchangeCollectable(RelicLine line, ShoppingMaterialRow row) =>
-        row.ForSteps.Any(step => Enumerable.Range(0, line.JobList.Count).Any(slot => ExchangeSourceFor(line, step, slot, [row.ItemId]) is not null));
+    private (string Step, int Slot, ComponentSource Source)? ExchangeStage(RelicLine line, ShoppingMaterialRow row)
+    {
+        if (row.Obtain != "fish")
+        {
+            return null;
+        }
+
+        foreach (var step in row.ForSteps)
+        {
+            for (var slot = 0; slot < line.JobList.Count; slot++)
+            {
+                if (ExchangeSourceFor(line, step, slot, [row.ItemId]) is var (_, source))
+                {
+                    return (step, slot, source);
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private static bool CanFishFor(RelicLine line, (string Step, int Slot, ComponentSource Source) stage) =>
+        MissingForTalk() is null && !GathersWithPreviousTool(line, stage.Step) && (stage.Source.RequiredQuest == 0 || IsQuestDone(stage.Source.RequiredQuest));
 
     private int LineShortCount(RelicLine line, Func<uint, uint> ownedLookup)
     {
