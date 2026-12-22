@@ -22,6 +22,10 @@ public sealed unsafe class GameRetainerWorld : IRetainerWorld
     private const byte RetrieveAll = 19;
     private const byte RetrieveSome = 22;
     private const uint Dismount = 23;
+    // In no map file, so MappingTheRealm can't look for it.
+    private const uint HouseBell = 196630;
+    private const float BellReach = 3f;
+    private const float RoomSize = 30f;
 
     private static readonly uint[] Bells =
     [
@@ -40,6 +44,17 @@ public sealed unsafe class GameRetainerWorld : IRetainerWorld
     ];
 
     private byte retrieveEvent;
+
+    public bool BellInReach => NearestBell() is { } bell && Away(bell) <= BellReach;
+
+    public bool WalkToRoomBell() => NearestBell() is { } bell && Away(bell) <= RoomSize
+        && MappingTheRealmIpc.TryWalkTo(Svc.ClientState.TerritoryType, bell.Position, BellReach - 0.5f, out _, includeHeight: true);
+
+    private static Dalamud.Game.ClientState.Objects.Types.IGameObject? NearestBell() =>
+        Svc.Objects.Where(obj => (obj.BaseId == HouseBell || Bells.Contains(obj.BaseId)) && obj.IsTargetable).MinBy(Away);
+
+    private static float Away(Dalamud.Game.ClientState.Objects.Types.IGameObject obj) =>
+        Svc.Objects.LocalPlayer is { } player ? System.Numerics.Vector3.Distance(obj.Position, player.Position) : float.MaxValue;
 
     public string? StartTravel() => MappingTheRealmIpc.TryTravelToNearestObject(Bells, out var error) ? null : error;
 
@@ -71,8 +86,7 @@ public sealed unsafe class GameRetainerWorld : IRetainerWorld
             return;
         }
 
-        if (Svc.Objects.LocalPlayer is { } player && Svc.Objects.Where(obj => Bells.Contains(obj.BaseId) && obj.IsTargetable)
-                .MinBy(obj => System.Numerics.Vector3.Distance(obj.Position, player.Position)) is { } bell)
+        if (NearestBell() is { } bell)
         {
             Svc.Targets.Target = bell;
             TargetSystem.Instance()->InteractWithObject((GameObject*)bell.Address, false);

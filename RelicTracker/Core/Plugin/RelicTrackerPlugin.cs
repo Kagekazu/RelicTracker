@@ -152,7 +152,17 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         }
     }
 
-    private void OnCommand(string command, string args) => ToggleUi();
+    private void OnCommand(string command, string args)
+    {
+#if DEBUG
+        if (args.Split(' ', StringSplitOptions.RemoveEmptyEntries) is ["leve", var id] && uint.TryParse(id, out var leve))
+        {
+            pluginUi!.ForceLeve(leve);
+            return;
+        }
+#endif
+        ToggleUi();
+    }
 
     private void ToggleUi() => pluginUi!.IsOpen = !pluginUi.IsOpen;
 

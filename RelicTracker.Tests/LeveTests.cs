@@ -12,6 +12,7 @@ public class LeveRunTests
     private sealed class FakeWorld : ILeveWorld
     {
         public bool Held { get; set; } = true;
+        public bool Guiding { get; set; }
         public bool Complete { get; set; }
         public bool Running { get; set; }
         public bool Dead { get; set; }
@@ -269,12 +270,34 @@ public class LeveRunTests
     [Fact]
     public void ALeveWithAFollowerGuidesItInsteadOfWalkingToTheAreas()
     {
-        var world = new FakeWorld { AtStart = true, Running = true, GuardSpots = [new(100, 0, 0)], Follower = Vector3.Zero, GuideGoal = new(100, 0, 0), PlayerPosition = new(18, 0, 0) };
+        var world = new FakeWorld { AtStart = true, Running = true, GuardSpots = [new(100, 0, 0)], Guiding = true, Follower = Vector3.Zero, GuideGoal = new(100, 0, 0), PlayerPosition = new(18, 0, 0) };
         var run = new LeveRun(world, () => now, 3);
         run.Start();
         Run(run, 10_000);
         Assert.Empty(world.SpotTrips);
         Assert.InRange(world.Beckons, 1, 4);
+    }
+
+    [Fact]
+    public void BossModOnlyFightsNearTheFollower()
+    {
+        var world = new FakeWorld { AtStart = true, Running = true, Guiding = true, Follower = Vector3.Zero, PlayerPosition = new(9, 0, 0) };
+        var run = new LeveRun(world, () => now, 3);
+        run.Start();
+        Run(run, 2_000);
+        Assert.Equal((1, true, 0), (world.Fights, world.Paused, world.Walks));
+
+        world.LeveMobsNearby = true;
+        Run(run, 1_000);
+        Assert.False(world.Paused);
+
+        (world.LeveMobsNearby, world.InCombat) = (false, true);
+        Run(run, 1_000);
+        Assert.False(world.Paused);
+
+        world.InCombat = false;
+        Run(run, 1_000);
+        Assert.True(world.Paused);
     }
 
     [Fact]

@@ -5,6 +5,7 @@ namespace RelicTracker.Runner.Leves;
 public interface ILeveWorld : IGuideWorld
 {
     bool Held { get; }
+    bool Guiding { get; }
     bool Complete { get; }
     bool Running { get; }
     bool Dead { get; }
@@ -226,7 +227,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
         }
 
         // Boss Mod can't tell that MappingTheRealm is walking and would steer against it.
-        if (world.Travelling != paused)
+        if ((world.Travelling || world is { Guiding: true, InCombat: false, LeveMobsNearby: false }) != paused)
         {
             paused = !paused;
             world.PauseFighting(paused);
@@ -252,7 +253,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
             return;
         }
 
-        if (world.Follower is not null)
+        if (world.Guiding)
         {
             guide ??= new(world, log);
             if (guide.Update(now) is { } blocked)

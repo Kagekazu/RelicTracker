@@ -21,9 +21,27 @@ public class RetainerRestockTests
         private (uint Item, bool Hq)? stack;
         private bool itemMenu;
 
-        public string? StartTravel() => null;
-        public bool Travelling => false;
-        public string? TravelError => Error;
+        public int Trips, Walks;
+        public bool BellInReach { get; set; }
+        public bool RoomBell, StuckWalk;
+        public string? WalkError;
+        private bool walking;
+
+        public bool WalkToRoomBell()
+        {
+            Walks += RoomBell ? 1 : 0;
+            return walking = RoomBell;
+        }
+
+        public string? StartTravel()
+        {
+            Trips++;
+            (walking, NoBell) = (false, NoBell && !BellInReach);
+            return null;
+        }
+
+        public bool Travelling => walking && StuckWalk;
+        public string? TravelError => walking ? WalkError : Error;
         public void StopTravel() { }
         public IReadOnlyList<RetainerStock> Stock =>
             [.. retainers.SelectMany(r => r.Value.Select(s => new RetainerStock(r.Key, s.Key.Item, s.Key.Hq, s.Value)))];
@@ -109,6 +127,27 @@ public class RetainerRestockTests
         Assert.Equal(RestockFailure.None, restock.Failure);
         Assert.Equal(10u, bell.InBags(Ore, false));
         Assert.True(bell.Closed);
+    }
+
+    [Theory]
+    [InlineData(true, false, false, null, 0, 0)]
+    [InlineData(false, false, false, null, 1, 0)]
+    [InlineData(false, true, false, null, 0, 1)]
+    [InlineData(false, true, true, null, 1, 1)]
+    [InlineData(false, true, false, "no way there", 1, 1)]
+    public void UsesABellInTheSameRoomFirst(bool inReach, bool inRoom, bool stuck, string? walkError, int trips, int walks)
+    {
+        var bell = new FakeBell(new() { [1] = new() { [(Ore, false)] = 90 } }) { BellInReach = inReach, RoomBell = inRoom, StuckWalk = stuck, WalkError = walkError };
+        var restock = Run(bell, new RetainerRequest(Ore, false, 10));
+        Assert.Equal((RestockFailure.None, trips, walks, 10u), (restock.Failure, bell.Trips, bell.Walks, bell.InBags(Ore, false)));
+    }
+
+    [Fact]
+    public void TravelsWhenTheRoomsBellDoesNotOpen()
+    {
+        var bell = new FakeBell(new() { [1] = new() { [(Ore, false)] = 90 } }) { BellInReach = true, NoBell = true };
+        var restock = Run(bell, new RetainerRequest(Ore, false, 10));
+        Assert.Equal((RestockFailure.None, 1, 10u), (restock.Failure, bell.Trips, bell.InBags(Ore, false)));
     }
 
     [Fact]

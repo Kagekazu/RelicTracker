@@ -15,7 +15,7 @@ public sealed partial class PluginUI
     private static readonly uint[] SealCapWarnings = [4605, 4607]; // seals, seals and tomestones
     private const int LeveRotations = 3;
 
-    private StepAction? LeveAction(uint leveId, Func<bool> counted, List<ManualStep> manual)
+    private StepAction? LeveAction(uint leveId, Func<bool>? counted, List<ManualStep> manual)
     {
         var steps = new LeveSteps(this);
         var doIt = steps.CanDo(leveId);
@@ -46,7 +46,7 @@ public sealed partial class PluginUI
 
                 return quest is { Finished: false };
             },
-            () => (doIt ? counted() : GameLeveBoard.Held(leveId)) || Skipped(),
+            () => (doIt ? counted?.Invoke() ?? quest is { Finished: true, Failure: LeveQuestFailure.None } : GameLeveBoard.Held(leveId)) || Skipped(),
             () => quest?.Abort(),
             WhyUnfinished: () => quest switch
             {
@@ -60,6 +60,27 @@ public sealed partial class PluginUI
                 : null,
             DrivesItself: true);
     }
+
+#if DEBUG
+    internal void ForceLeve(uint leve)
+    {
+        List<ManualStep> manual = [];
+        var problem = stepRunner.IsRunning ? "Another run is still going. Stop it first."
+            : !MappingTheRealmIpc.IsReady || !BossModIpc.IsReady ? "MappingTheRealm and Boss Mod have to be on."
+            : !GameLeveBoard.CanDo(leve) ? $"Reliquary can't do leve {leve}."
+            : !GameLeveBoard.Held(leve) && LockedLeveQuest(leve) is { } quest ? $"The levemete isn't unlocked yet: {QuestName(quest)}."
+            : null;
+        if (problem is not null || LeveAction(leve, null, manual) is not { } action)
+        {
+            Svc.Chat.Print(problem ?? $"Leve {leve} has no levemete.", "Reliquary");
+            return;
+        }
+
+        chainLine = null;
+        stepRunnerTitle = action.Label;
+        StartRun($"leve|{leve}", [action], manual);
+    }
+#endif
 
     private const uint LeveAssignmentHandler = 6;
 

@@ -8,6 +8,8 @@ public enum RestockFailure { None, Travel, NoBell, Window, NotReceived }
 
 public interface IRetainerWorld
 {
+    bool BellInReach { get; }
+    bool WalkToRoomBell();
     string? StartTravel();
     bool Travelling { get; }
     string? TravelError { get; }
@@ -38,6 +40,7 @@ public interface IRetainerWorld
 public sealed class RetainerRestock(IRetainerWorld world, Func<long> clockMs, IReadOnlyList<RetainerRequest> requests) : IRun
 {
     private const long TravelTimeoutMs = 10 * 60_000;
+    private const long RoomWalkMs = 20_000;
     private const long StepTimeoutMs = 15_000;
     private const long BellRetryMs = 3_000;
     private const long RetryMs = 500;
@@ -51,6 +54,7 @@ public sealed class RetainerRestock(IRetainerWorld world, Func<long> clockMs, IR
     private long phaseStarted;
     private long nextAction;
     private bool travelStarted;
+    private bool inRoom;
     private ulong current;
     private RetainerRequest? taking;
     private uint takingFrom;
@@ -93,6 +97,12 @@ public sealed class RetainerRestock(IRetainerWorld world, Func<long> clockMs, IR
                 if (world.AtBell)
                 {
                     Next(Phase.List);
+                }
+                else if (late && inRoom)
+                {
+                    world.Release();
+                    Next(Phase.Travel);
+                    TravelElsewhere();
                 }
                 else if (late)
                 {
@@ -195,10 +205,25 @@ public sealed class RetainerRestock(IRetainerWorld world, Func<long> clockMs, IR
         else if (!travelStarted)
         {
             travelStarted = true;
-            if (world.StartTravel() is { } error)
+            if (world.BellInReach)
             {
-                Fail(RestockFailure.Travel, error);
+                inRoom = true;
+                Arrive(Phase.Bell);
             }
+            else if (world.WalkToRoomBell())
+            {
+                inRoom = true;
+            }
+            else
+            {
+                TravelElsewhere();
+            }
+        }
+        else if (inRoom && (clockMs() - phaseStarted > RoomWalkMs || (!world.Travelling && world.TravelError is not null)))
+        {
+            world.StopTravel();
+            Next(Phase.Travel);
+            TravelElsewhere();
         }
         else if (!world.Travelling)
         {
@@ -215,6 +240,15 @@ public sealed class RetainerRestock(IRetainerWorld world, Func<long> clockMs, IR
         {
             world.StopTravel();
             Fail(RestockFailure.Travel);
+        }
+    }
+
+    private void TravelElsewhere()
+    {
+        inRoom = false;
+        if (world.StartTravel() is { } error)
+        {
+            Fail(RestockFailure.Travel, error);
         }
     }
 

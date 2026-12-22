@@ -14,7 +14,7 @@ public class LeveGuideTests
         public Vector3 HoundTo = new(0, 0, 0);
         public Vector3 WalkingTo;
         public float WorksWithin = Reach;
-        public int Beckons, TooFar;
+        public int Beckons, TooFar, Walks;
         public bool HoundVisible = true;
 
         public Vector3 PlayerPosition { get; set; } = new(3, 0, 0);
@@ -28,6 +28,7 @@ public class LeveGuideTests
 
         public string? WalkTo(Vector3 spot)
         {
+            Walks++;
             (WalkingTo, Travelling) = (spot, true);
             return null;
         }
@@ -82,6 +83,7 @@ public class LeveGuideTests
         Assert.True(Arrived);
         Assert.Equal(0, world.TooFar);
         Assert.InRange(world.Beckons, 4, 12);
+        Assert.InRange(world.Walks, 4, 30);
     }
 
     [Fact]
@@ -127,6 +129,40 @@ public class LeveGuideTests
         Run(20);
         Assert.Equal(0, world.Beckons);
         Assert.False(world.Travelling);
+    }
+
+    [Fact]
+    public void AFightThatEndsBehindTheFollowerDoesntLeadItBack()
+    {
+        var guide = new LeveGuide(world);
+        world.Hound = world.HoundTo = new(40, 0, 0);
+        world.PlayerPosition = new(24, 0, 0);
+        world.InCombat = true;
+        Assert.Null(guide.Update(now));
+        world.InCombat = false;
+        for (var tick = 0; tick < 1_800 && !Arrived; tick++)
+        {
+            now += 100;
+            Assert.Null(guide.Update(now));
+            world.Tick(0.1f);
+            Assert.True(world.Hound.X >= 40);
+        }
+
+        Assert.True(Arrived);
+    }
+
+    [Fact]
+    public void AFollowerOutOfSightIsLookedForWhereItWasLastSeen()
+    {
+        var guide = new LeveGuide(world);
+        world.Hound = new(5, 0, 0);
+        world.GuideGoal = null;
+        Assert.Null(guide.Update(0));
+        Assert.False(world.Travelling);
+        world.HoundVisible = false;
+        world.PlayerPosition = new(90, 0, 0);
+        Assert.Null(guide.Update(100));
+        Assert.Equal((true, new Vector3(5, 0, 0)), (world.Travelling, world.WalkingTo));
     }
 
     [Theory]

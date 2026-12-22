@@ -30,38 +30,45 @@ public sealed class LeveGuide(IGuideWorld world, Action<string>? log = null)
     private const long MobsMs = 15_000;
     private const int BeckonsBeforeCloser = 3;
 
-    private Vector3 lastSpot;
-    private long movedAt = long.MinValue;
+    private Vector3? lastSpot;
+    private long movedAt;
     private long lastBeckon = long.MinValue;
     private long lastTravel = long.MinValue;
     private long mobsSince = -1;
     private int beckons;
     private float lead = Lead;
     private bool walkingBack;
+    private bool regroup;
 
     public string? Update(long now)
     {
-        if (world.Follower is not { } follower || world.GuideGoal is not { } goal)
+        mobsSince = !world.LeveMobsNearby || world.InCombat ? -1 : mobsSince < 0 ? now : mobsSince;
+        if (world.InCombat || (mobsSince >= 0 && now - mobsSince < MobsMs))
         {
+            regroup = true;
             Halt();
             return null;
         }
 
-        if (movedAt == long.MinValue || Vector3.Distance(follower, lastSpot) > Moved)
+        if (world.Follower is not { } follower)
         {
-            if (movedAt != long.MinValue)
+            if (lastSpot is { } seen && Vector3.Distance(world.PlayerPosition, seen) > Arrived)
+            {
+                return Walk(seen, true, now);
+            }
+
+            Halt();
+            return null;
+        }
+
+        if (lastSpot is not { } last || Vector3.Distance(follower, last) > Moved)
+        {
+            if (lastSpot is not null)
             {
                 (beckons, lead) = (0, Lead);
             }
 
             (lastSpot, movedAt) = (follower, now);
-        }
-
-        mobsSince = !world.LeveMobsNearby || world.InCombat ? -1 : mobsSince < 0 ? now : mobsSince;
-        if (world.InCombat || (mobsSince >= 0 && now - mobsSince < MobsMs) || Vector3.Distance(follower, goal) <= Arrived)
-        {
-            Halt();
-            return null;
         }
 
         var gap = Vector3.Distance(world.PlayerPosition, follower);
@@ -70,18 +77,32 @@ public sealed class LeveGuide(IGuideWorld world, Action<string>? log = null)
             return Walk(follower, true, now);
         }
 
+        if (world.GuideGoal is not { } goal || Vector3.Distance(follower, goal) <= Arrived)
+        {
+            Halt();
+            return null;
+        }
+
+        if (regroup && gap > ShortLead)
+        {
+            return Walk(follower, true, now);
+        }
+
+        regroup = false;
         if (walkingBack && world.Travelling && gap > lead)
         {
             return null;
         }
 
-        if (gap < lead && Vector3.Distance(world.PlayerPosition, goal) > AtGoal)
+        var still = now - movedAt >= StillMs;
+        var leading = world.Travelling && !walkingBack;
+        if (gap < lead && (leading || still || gap < lead / 2) && Vector3.Distance(world.PlayerPosition, goal) > AtGoal)
         {
             return Walk(goal, false, now);
         }
 
         Halt();
-        if (now - movedAt >= StillMs && (lastBeckon == long.MinValue || now - lastBeckon >= BeckonMs))
+        if (still && (lastBeckon == long.MinValue || now - lastBeckon >= BeckonMs))
         {
             lastBeckon = now;
             if (++beckons > BeckonsBeforeCloser)

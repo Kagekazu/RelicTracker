@@ -35,6 +35,7 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
     private const byte GuardedThing = 9;
     private const uint LeveMobNameplate = 71244;
     private const float MobSearch = 30f;
+    private const float FollowerMobSearch = 20f;
 
     private readonly (uint Territory, Vector3 Position)? start =
         Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.LevelStart.ValueNullable is { } level
@@ -54,13 +55,14 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
 
     private readonly bool intercepts = CompanyRule(leve) == InterceptionRule;
     private readonly bool baits = BattleRule(leve) == BattleHuntRule;
-    private readonly bool guides = BattleRule(leve) == BattleGuideRule;
+    public bool Guiding { get; } = BattleRule(leve) == BattleGuideRule;
 
-    public IReadOnlyList<Vector3> GuardSpots => ProtectionSpots.Count > 0 ? ProtectionSpots : guides || (intercepts && GoalsMet()) ? [] : MarkerSpots();
+    public IReadOnlyList<Vector3> GuardSpots => ProtectionSpots.Count > 0 ? ProtectionSpots : Guiding || (intercepts && GoalsMet()) ? [] : MarkerSpots();
 
     public Vector3? Follower => Guided()?.Position;
 
-    public Vector3? GuideGoal => Director() is var director && director != null && director->Sequence >= GuidingSequence && MarkerSpots() is [var goal, ..] ? goal : null;
+    public Vector3? GuideGoal => Director() is var director && director != null && director->Sequence >= GuidingSequence && MarkerSpots() is [var goal, ..]
+        && (start is not { } area || Vector3.Distance(goal, area.Position) > StartReach) ? goal : null;
 
     public string? WalkTo(Vector3 spot) =>
         MappingTheRealmIpc.TryWalkTo(Svc.ClientState.TerritoryType, spot, 1f, out var error) ? null : error;
@@ -76,7 +78,7 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
 
     private IBattleNpc? Guided()
     {
-        var director = guides ? Director() : null;
+        var director = Guiding ? Director() : null;
         if (director == null)
         {
             return null;
@@ -140,8 +142,17 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
 
     public Vector3 PlayerPosition => Svc.Objects.LocalPlayer?.Position ?? Vector3.Zero;
 
-    public bool LeveMobsNearby => Svc.Objects.LocalPlayer is { } player && Svc.Objects.Any(obj => obj is IBattleNpc { IsDead: false, IsTargetable: true } npc && (!guides || npc.IsHostile())
-        && ((GameObject*)obj.Address)->NamePlateIconId == LeveMobNameplate && Vector3.Distance(obj.Position, player.Position) <= MobSearch);
+    public bool LeveMobsNearby => Guiding ? FollowerThreat() is not null
+        : Svc.Objects.LocalPlayer is { } player && Svc.Objects.Any(obj => obj is IBattleNpc { IsDead: false, IsTargetable: true }
+            && ((GameObject*)obj.Address)->NamePlateIconId == LeveMobNameplate && Vector3.Distance(obj.Position, player.Position) <= MobSearch);
+
+    private IBattleNpc? FollowerThreat() => Guided() is not { } follower ? null
+        : Svc.Objects.OfType<IBattleNpc>()
+            .Where(npc => npc is { IsDead: false, IsTargetable: true } && npc.IsHostile() && Vector3.Distance(npc.Position, follower.Position) <= FollowerMobSearch
+                && (npc.TargetObjectId == follower.GameObjectId || ((GameObject*)npc.Address)->NamePlateIconId == LeveMobNameplate))
+            .OrderByDescending(npc => npc.TargetObjectId == follower.GameObjectId)
+            .ThenBy(npc => Vector3.Distance(npc.Position, follower.Position))
+            .FirstOrDefault();
 
     public string? TravelToSpot(Vector3 spot) =>
         MappingTheRealmIpc.TryTravelToArea(Svc.ClientState.TerritoryType, spot, StartReach / 2, out var error) ? null : error;
@@ -209,6 +220,11 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
         if (InCombat && Svc.Targets.Target is { ObjectKind: ObjectKind.EventObj })
         {
             Svc.Targets.Target = null;
+        }
+
+        if (Guiding && !(Svc.Targets.Target is IBattleNpc { IsDead: false } target && target.IsHostile()))
+        {
+            Svc.Targets.Target = FollowerThreat();
         }
 
         BossModIpc.KeepPreset();
