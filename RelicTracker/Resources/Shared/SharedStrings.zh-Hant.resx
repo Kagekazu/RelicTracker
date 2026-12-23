@@ -15,6 +15,9 @@
   <data name="KoFiTooltip" xml:space="preserve">
     <value>Ko-fi（Reliquary 唯一無法自動完成的步驟）</value>
   </data>
+  <data name="OpenMainWindow" xml:space="preserve">
+    <value>開啟主視窗</value>
+  </data>
   <data name="CloseSetup" xml:space="preserve">
     <value>關閉設定</value>
   </data>

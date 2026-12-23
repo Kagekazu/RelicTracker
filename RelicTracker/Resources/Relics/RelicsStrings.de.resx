@@ -811,7 +811,7 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
     <value>Absteigen</value>
   </data>
   <data name="GatherNeedsHome" xml:space="preserve">
-    <value>Einiges davon lässt sich nur auf {0} sammeln, und die Reise dorthin hat nicht geklappt. Reise nach {0} und versuche es dann erneut.</value>
+    <value>Einiges davon lässt sich nur auf {0} beschaffen, und die Reise dorthin hat nicht geklappt. Reise nach {0} und versuche es dann erneut.</value>
   </data>
   <data name="RunnerTeleportIn" xml:space="preserve">
     <value>Teleport in {0} s</value>
@@ -827,6 +827,12 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   </data>
   <data name="FarmWaiting" xml:space="preserve">
     <value>Wartet auf einen FATE</value>
+  </data>
+  <data name="FarmWaitingMovingOn" xml:space="preserve">
+    <value>Wartet auf einen FATE, weiter geht es in {0}</value>
+  </data>
+  <data name="FarmWaitingNextWorld" xml:space="preserve">
+    <value>Wartet auf einen FATE, nächste Welt in {0}</value>
   </data>
   <data name="FarmWaitingNextZone" xml:space="preserve">
     <value>Wartet auf einen FATE, nächstes Gebiet in {0}</value>

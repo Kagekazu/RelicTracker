@@ -6,7 +6,7 @@ namespace RelicTracker.IPC;
 internal static class GatherChillIpc
 {
     private const string InternalName = "GatherChill";
-    private const int RequiredApiVersion = 5;
+    private const int RequiredApiVersion = 6;
     private const int JobRunning = 1;
     private const int JobStopping = 2;
     private const int JobFailed = 4;
@@ -15,7 +15,7 @@ internal static class GatherChillIpc
     [EzIPC] private static Func<int> ApiVersion { get; set; } = null!;
     [EzIPC("IsBusy")] private static Func<bool> Busy { get; set; } = null!;
     [EzIPC("CanGather", wrapper: SafeWrapper.None)] private static Func<uint, bool> HasRoute { get; set; } = null!;
-    [EzIPC] private static Func<string, uint, int, (int Result, Guid JobId, string? Message)> StartJob { get; set; } = null!;
+    [EzIPC] private static Func<string, (uint ItemId, int Amount)[], (int Result, Guid JobId, string? Message)> StartListJob { get; set; } = null!;
     [EzIPC] private static Func<Guid, (int State, int Gathered, int Wanted, string? Message)> GetJob { get; set; } = null!;
     [EzIPC("CancelJob")] private static Func<string, Guid, bool> Cancel { get; set; } = null!;
     private static Guid _jobId;
@@ -53,7 +53,7 @@ internal static class GatherChillIpc
         }
     }
 
-    public static bool TryStartJob(uint itemId, uint amount, out string? error)
+    public static bool TryStartJob((uint ItemId, int Amount)[] items, out string? error)
     {
         error = null;
         if (!IsReady)
@@ -63,16 +63,16 @@ internal static class GatherChillIpc
         }
 
         // A call that failed answers result 0 (started) with an empty job ID.
-        var (result, jobId, message) = StartJob(JobOwner, itemId, (int)amount);
+        var (result, jobId, message) = StartListJob(JobOwner, items);
         if (result == 0 && jobId != Guid.Empty)
         {
             _jobFailure = null;
-            _jobProgress = (0, (int)amount);
+            _jobProgress = (0, items.Sum(item => item.Amount));
             _jobId = jobId;
             return true;
         }
 
-        Svc.Log.Debug("[Reliquary] GatherChill.StartJob refused {ItemId}: {Result} {Message}", itemId, result, message ?? string.Empty);
+        Svc.Log.Debug("[Reliquary] GatherChill.StartListJob refused {Items}: {Result} {Message}", string.Join(", ", items), result, message ?? string.Empty);
         error = result switch
         {
             1 => IntegrationsStrings.GatherAndChillIsAlreadyGathering,

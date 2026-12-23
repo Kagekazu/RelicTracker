@@ -58,7 +58,7 @@ def _load(cache: Path, name: str) -> tuple[list[str], list[list[str]]]:
 class ObtainIndex:
     def __init__(self, cache: Path, item_names: dict[int, str]) -> None:
         self._ways: dict[int, set[tuple[str, str]]] = {}
-        self._gil_quests: dict[int, list[set[int]]] = {}
+        self._shop_quests: dict[tuple[int, str], list[set[int]]] = {}
         sheets = {name: _load(cache, name) for name in SHEETS}
 
         header, rows = sheets["Recipe"]
@@ -84,7 +84,7 @@ class ObtainIndex:
             item_id = int(row[item_column] or 0)
             self._add(item_id, "buy", "Gil")
             required = {int(row[column]) for column in quest_columns if row[column] not in ("", "0")}
-            self._gil_quests.setdefault(item_id, []).append(required)
+            self._shop_quests.setdefault((item_id, "Gil"), []).append(required)
 
         header, rows = sheets["GCScripShopItem"]
         col = header.index("Item")
@@ -104,6 +104,8 @@ class ObtainIndex:
                 received = int(row[idx[prefix + "Item[0]"]] or 0)
                 if not received:
                     continue
+                quest = int(row[idx[prefix + "Quest"]] or 0)
+                required = {quest} if quest else set()
                 for c in range(3):
                     cost_id = int(row[idx[f"{prefix}ItemCost[{c}]"]] or 0)
                     amount = row[idx[f"{prefix}CurrencyCost[{c}]"]]
@@ -111,11 +113,11 @@ class ObtainIndex:
                     if not cost_id or amount in ("", "0"):
                         continue
                     if cost_type == COST_TYPE_TOMESTONE or cost_id in tomestones:
-                        self._add(received, "buy", "Tomestones")
+                        self._add_offer(received, "Tomestones", required)
                     elif cost_type == COST_TYPE_SPECIAL_CURRENCY:
-                        self._add(received, "buy", "Scrips")
+                        self._add_offer(received, "Scrips", required)
                     elif cost_id in CURRENCY_ITEMS:
-                        self._add(received, "buy", CURRENCY_ITEMS[cost_id])
+                        self._add_offer(received, CURRENCY_ITEMS[cost_id], required)
                     else:
                         # Traded for a content token (Anemos Crystal, cluster, ...).
                         self._add(received, "trade", item_names.get(cost_id, ""))
@@ -123,6 +125,10 @@ class ObtainIndex:
     def _add(self, item_id: int, kind: str, via: str = "") -> None:
         if item_id:
             self._ways.setdefault(item_id, set()).add((kind, via))
+
+    def _add_offer(self, item_id: int, via: str, required: set[int]) -> None:
+        self._add(item_id, "buy", via)
+        self._shop_quests.setdefault((item_id, via), []).append(required)
 
     def ways(self, item_ids: list[int]) -> set[tuple[str, str]]:
         found: set[tuple[str, str]] = set()
@@ -134,8 +140,8 @@ class ObtainIndex:
         ways = self.ways(item_ids)
         return next((currency for currency in CURRENCY_PREFERENCE if ("buy", currency) in ways), "")
 
-    def required_gil_quest(self, item_ids: list[int]) -> int:
-        offers = [quests for item_id in item_ids for quests in self._gil_quests.get(item_id, [])]
+    def required_shop_quest(self, item_ids: list[int], via: str) -> int:
+        offers = [quests for item_id in item_ids for quests in self._shop_quests.get((item_id, via), [])]
         common = set.intersection(*offers) if offers else set()
         return next(iter(common)) if len(common) == 1 else 0
 

@@ -56,6 +56,12 @@ namespace RelicTracker.Resources.Shared {
                 return ResourceManager.GetString("CloseSetup", resourceCulture);
             }
         }
+        
+        internal static string OpenMainWindow {
+            get {
+                return ResourceManager.GetString("OpenMainWindow", resourceCulture);
+            }
+        }
 
         internal static string CollectionTab {
             get {

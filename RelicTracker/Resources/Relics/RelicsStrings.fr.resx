@@ -814,7 +814,7 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
     <value>Descendre de monture</value>
   </data>
   <data name="GatherNeedsHome" xml:space="preserve">
-    <value>Certains de ces objets ne peuvent être récoltés que sur {0}, et le voyage a échoué. Allez sur {0}, puis réessayez.</value>
+    <value>Certains de ces objets ne peuvent être obtenus que sur {0}, et le voyage a échoué. Allez sur {0}, puis réessayez.</value>
   </data>
   <data name="RunnerTeleportIn" xml:space="preserve">
     <value>Téléportation dans {0} s</value>
@@ -830,6 +830,12 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   </data>
   <data name="FarmWaiting" xml:space="preserve">
     <value>En attente d'un ALÉA</value>
+  </data>
+  <data name="FarmWaitingMovingOn" xml:space="preserve">
+    <value>En attente d'un ALÉA, on continue dans {0}</value>
+  </data>
+  <data name="FarmWaitingNextWorld" xml:space="preserve">
+    <value>En attente d'un ALÉA, monde suivant dans {0}</value>
   </data>
   <data name="FarmWaitingNextZone" xml:space="preserve">
     <value>En attente d'un ALÉA, zone suivante dans {0}</value>

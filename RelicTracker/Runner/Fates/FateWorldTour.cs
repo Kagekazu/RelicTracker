@@ -31,6 +31,8 @@ public sealed class FateWorldTour(IWorldTravel travel, Func<long> clockMs, IRead
 
     public uint Visiting { get; private set; }
 
+    public bool WorldComesNext => worlds.Count > 0 && zones().All(seen.Contains);
+
     public FateFarm? Farm { get; private set; }
 
     public FateFarm? FailedFarm { get; private set; }

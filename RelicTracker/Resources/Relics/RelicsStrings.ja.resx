@@ -814,7 +814,7 @@
     <value>マウントから降りる</value>
   </data>
   <data name="GatherNeedsHome" xml:space="preserve">
-    <value>一部の素材は{0}でしか採集できませんが、移動できませんでした。{0}へ移動してからもう一度お試しください。</value>
+    <value>一部の素材は{0}でしか入手できませんが、移動できませんでした。{0}へ移動してからもう一度お試しください。</value>
   </data>
   <data name="RunnerTeleportIn" xml:space="preserve">
     <value>{0}秒後にテレポ</value>
@@ -830,6 +830,12 @@
   </data>
   <data name="FarmWaiting" xml:space="preserve">
     <value>FATEの発生を待っています</value>
+  </data>
+  <data name="FarmWaitingMovingOn" xml:space="preserve">
+    <value>FATEの発生を待っています。次へ進むまで{0}</value>
+  </data>
+  <data name="FarmWaitingNextWorld" xml:space="preserve">
+    <value>FATEの発生を待っています。次のワールドまで{0}</value>
   </data>
   <data name="FarmWaitingNextZone" xml:space="preserve">
     <value>FATEの発生を待っています。次のエリアまで{0}</value>

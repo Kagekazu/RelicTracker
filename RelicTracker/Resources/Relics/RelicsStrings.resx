@@ -810,7 +810,7 @@ If a stage needs something only you can do, it prepares the later stages (their 
     <value>Dismount</value>
   </data>
   <data name="GatherNeedsHome" xml:space="preserve">
-    <value>Some of these can only be gathered on {0}, and the trip there didn't work. Go to {0}, then try again.</value>
+    <value>Some of these can only be fetched on {0}, and the trip there didn't work. Go to {0}, then try again.</value>
   </data>
   <data name="RunnerTeleportIn" xml:space="preserve">
     <value>Teleporting in {0} s</value>
@@ -826,6 +826,12 @@ If a stage needs something only you can do, it prepares the later stages (their 
   </data>
   <data name="FarmWaiting" xml:space="preserve">
     <value>Waiting for a FATE to spawn</value>
+  </data>
+  <data name="FarmWaitingMovingOn" xml:space="preserve">
+    <value>Waiting for a FATE to spawn, moving on in {0}</value>
+  </data>
+  <data name="FarmWaitingNextWorld" xml:space="preserve">
+    <value>Waiting for a FATE to spawn, next world in {0}</value>
   </data>
   <data name="FarmWaitingNextZone" xml:space="preserve">
     <value>Waiting for a FATE to spawn, next zone in {0}</value>

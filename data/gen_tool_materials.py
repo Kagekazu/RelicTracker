@@ -514,8 +514,8 @@ for expansion_rows in data.values():
             alternative = ""
         if alternative:
             row["buyAlternative"] = alternative
-        gil_shop = via if kind == "buy" and via == "Gil" else alternative
-        if gil_shop == "Gil" and (quest := obtain_index.required_gil_quest(ids)):
+        currency = via if kind == "buy" and via in KNIGHTSHOPPER_CURRENCIES else alternative
+        if quest := obtain_index.required_shop_quest(ids, currency):
             row["buyAlternativeQuest"] = quest
         # Bought by default but also craftable (the Anima crafts): offer the Artisan list too.
         if kind != "craft" and any(way == "craft" for way, _ in obtain_index.ways(row.get("materialIds", []))):

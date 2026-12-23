@@ -811,7 +811,7 @@
     <value>下坐骑</value>
   </data>
   <data name="GatherNeedsHome" xml:space="preserve">
-    <value>其中一些只能在{0}采集，但未能前往。请先前往{0}，然后重试。</value>
+    <value>其中一些只能在{0}获取，但未能前往。请先前往{0}，然后重试。</value>
   </data>
   <data name="RunnerTeleportIn" xml:space="preserve">
     <value>{0} 秒后传送</value>
@@ -827,6 +827,12 @@
   </data>
   <data name="FarmWaiting" xml:space="preserve">
     <value>正在等待危命任务出现</value>
+  </data>
+  <data name="FarmWaitingMovingOn" xml:space="preserve">
+    <value>正在等待危命任务出现，{0} 后继续其他目标</value>
+  </data>
+  <data name="FarmWaitingNextWorld" xml:space="preserve">
+    <value>正在等待危命任务出现，{0} 后前往下一服务器</value>
   </data>
   <data name="FarmWaitingNextZone" xml:space="preserve">
     <value>正在等待危命任务出现，{0} 后前往下一区域</value>

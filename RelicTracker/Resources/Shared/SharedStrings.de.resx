@@ -15,6 +15,9 @@
   <data name="KoFiTooltip" xml:space="preserve">
     <value>Ko-fi (der einzige Schritt, den Reliquary nicht automatisieren kann)</value>
   </data>
+  <data name="OpenMainWindow" xml:space="preserve">
+    <value>Hauptfenster öffnen</value>
+  </data>
   <data name="CloseSetup" xml:space="preserve">
     <value>Einrichtung schließen</value>
   </data>

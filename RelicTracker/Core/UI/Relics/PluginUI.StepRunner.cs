@@ -230,9 +230,10 @@ public sealed partial class PluginUI
         }
 
         List<StepAction> buys = [];
-        List<StepAction> gathers = [];
+        List<GatherTarget> gathers = [];
         List<StepAction> fish = [];
         List<StepAction> farms = [];
+        List<StepAction> maps = [];
         Dictionary<(uint Horn, uint Quest), List<(uint Id, string Name)>> occultDrops = [];
         List<(uint Id, string Name, List<uint> Zones)> fateDrops = [];
         var stepItems = GetStepItems(line, stepName, slot).ToList();
@@ -286,11 +287,11 @@ public sealed partial class PluginUI
                     break;
                 case "gather" when ReducedComponent(line, stepName, slot, itemId) is { } component:
                     var parts = component.Need - (int)GetOnCharacterItemCount(component.Item);
-                    gathers.Add(GatherAction(component.Item, (uint)parts, $"{parts:N0} × {ItemDisplayNames.Resolve(component.Item)}",
+                    gathers.Add(new(component.Item, (uint)parts, $"{parts:N0} × {ItemDisplayNames.Resolve(component.Item)}",
                         () => GetOnCharacterItemCount(component.Item) >= component.Need));
                     break;
                 case "gather" when item.Resolved && GatherChillIpc.IsReady && GatherChillIpc.CanGather(itemId):
-                    gathers.Add(GatherAction(itemId, remaining, what, () => StepItemRemaining(line, stepName, slot, itemId) == 0));
+                    gathers.Add(new(itemId, remaining, what, () => StepItemRemaining(line, stepName, slot, itemId) == 0));
                     break;
                 case "fish" when ExchangeSourceFor(line, stepName, slot, [itemId]) is var (_, collectable):
                     if (withTurnIn && MissingForTalk() is null && WahToolsIpc.IsReady && WahToolsIpc.CanCatch(itemId))
@@ -306,7 +307,8 @@ public sealed partial class PluginUI
                     fish.Add(FishAction(itemId, remaining, what, () => StepItemRemaining(line, stepName, slot, itemId) == 0));
                     break;
                 case "content" when itemId == Alexandrite && slot < line.JobList.Count:
-                    PlanAlexandrite(item, line.JobList[slot], () => StepItemRemaining(line, stepName, slot, itemId) == 0, farms, manual);
+                    PlanAlexandrite(item, line.JobList[slot], () => StepItemRemaining(line, stepName, slot, itemId) == 0,
+                        IsQuestDone(MapExchangeQuest + 65536u) ? farms : maps, manual);
                     break;
                 case "content" when farmStep is not null && PickDropDuty(itemId, relicJob) is not null && DropQuest(item) is { } dutyQuest:
                     dropQuests.Add(dutyQuest);
@@ -338,6 +340,8 @@ public sealed partial class PluginUI
                     }
 
                     drops.Add((itemId, item.Name));
+                    break;
+                case "buy" when !withTurnIn && item.ShopQuest != 0 && !IsQuestDone(item.ShopQuest) && KnightshopperIpc.CurrencyOf(item.ObtainVia) is not null:
                     break;
                 case "buy" when item.Resolved && KnightshopperIpc.IsReady && KnightshopperIpc.CurrencyOf(item.ObtainVia) is { } currency:
                     AddPurchase(currency, item);
@@ -482,6 +486,7 @@ public sealed partial class PluginUI
         else if (trade is not null && slot < trade.Slots.Count && (quests is null || PlanPrerequisites(quests, [], materialQuests, unlock, handIns, manual, stepName, line.RelicId(slot, line.Steps.IndexOf(stepName) - 1), line.JobList.ElementAtOrDefault(slot)))
             && (quests is null || PlanItemQuests(quests, 0, turnIn, manual)))
         {
+            turnIn.AddRange(maps);
             PlanTrade(line, stepName, slot, trade, turnIn, manual);
         }
 
@@ -502,17 +507,18 @@ public sealed partial class PluginUI
             }
         }
 
+        List<StepAction> tool = [];
         if (gathers.Count + fish.Count > 0 && slot < line.JobList.Count && line.JobList[slot] is Job.MIN or Job.BTN or Job.FSH
             && GathersWithPreviousTool(line, stepName))
         {
-            if (oldRelicStored)
+            if (oldRelicStored || !withTurnIn)
             {
                 gathers.Clear();
                 fish.Clear();
             }
             else
             {
-                (gathers.Count > 0 ? gathers : fish).Insert(0, EquipRelicAction(line.RelicId(slot, line.Steps.IndexOf(stepName) - 1)));
+                tool.Add(EquipRelicAction(line.RelicId(slot, line.Steps.IndexOf(stepName) - 1)));
             }
         }
 
@@ -523,7 +529,7 @@ public sealed partial class PluginUI
             jobBack.Add(SwitchJobAction(line.JobList[slot], set));
         }
 
-        return ([.. fetchOld, .. unlock, .. buys, .. gathers, .. fish, .. farms, .. restock, .. crafts, .. melds, .. jobBack, .. handIns, .. turnIn], manual);
+        return ([.. fetchOld, .. unlock, .. buys, .. tool, .. GatherActions(gathers), .. fish, .. farms, .. restock, .. crafts, .. melds, .. jobBack, .. handIns, .. turnIn], manual);
     }
 
     // The weapon is worn to accept these quests and for the duties; it only comes off for the hand-in (sequence 255).

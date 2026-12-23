@@ -88,6 +88,15 @@ public class BundledDataTests
         Assert.Equal((1110u, 150u), (farming.Duties[1][0].Territory, farming.Duties[1][0].Reward));
     }
 
+    [Theory]
+    [InlineData(9540u, 65892u)] // Sacred Spring Water: Wherefore Art Thou, Zodiac
+    [InlineData(7885u, 0u)] // Superior Enchanted Ink
+    public void ShopMaterialsNameTheQuestThatUnlocksThem(uint item, uint quest)
+    {
+        var rows = Load<Dictionary<string, List<ExpansionMaterialRow>>>("tool_extra_materials.json").Values.SelectMany(list => list);
+        Assert.Equal(quest, rows.First(row => row.ItemId == item && row.Obtain == "buy").BuyAlternativeQuest);
+    }
+
     [Fact]
     public void ResplendentChainLoadsIntoItsRecord()
     {

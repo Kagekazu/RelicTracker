@@ -214,7 +214,8 @@ public sealed partial class PluginUI
                 item.Row.OneTime,
                 item.Row.UnlockQuest,
                 item.Row.Hq,
-                item.Row.MaterialIds));
+                item.Row.MaterialIds,
+                item.Row.BuyAlternativeQuest));
 
         MaterialCount Count(ExpansionMaterialRow row, uint need)
         {
@@ -421,7 +422,8 @@ public sealed partial class PluginUI
         bool OneTime = false,
         uint UnlockQuest = 0,
         bool Hq = false,
-        IReadOnlyList<uint>? ItemIds = null)
+        IReadOnlyList<uint>? ItemIds = null,
+        uint ShopQuest = 0)
     {
         public uint Owned => OwnedInventory + OwnedQuestCredit;
     }

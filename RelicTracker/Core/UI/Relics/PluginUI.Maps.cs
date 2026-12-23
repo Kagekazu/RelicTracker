@@ -20,6 +20,7 @@ public sealed partial class PluginUI
     private const uint MapYesRow = 2;
     private const uint CofferQuestionAddon = 8105;
     private const uint DecipherQuest = 1211;
+    private const uint MapExchangeQuest = 1462; // Celestial Radiance
 
     private void PlanAlexandrite(StepItem item, Job job, Func<bool> done, List<StepAction> farms, List<ManualStep> manual)
     {
@@ -106,7 +107,7 @@ public sealed partial class PluginUI
                 entry => string.Equals(entry, exchange, StringComparison.OrdinalIgnoreCase) || (yes is { } line && TextMatches(line, entry)),
                 string.Empty, shown => TextMatches(question!.Value, shown), Received, menuHandler: MapExchangeTalk),
             Received,
-            run => TalkFailureText(run, string.Empty));
+            run => run.Failure == TradeFailure.NoMenuEntry ? Loc.Format(RelicsStrings.TradeNoMenuEntry, exchange) : TalkFailureText(run, string.Empty));
         return exchange.Length == 0 || question is null ? purchase with { Start = () => Loc.Format(RelicsStrings.TradeNoMenuEntry, string.Empty) } : purchase;
     }
 

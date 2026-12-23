@@ -141,10 +141,8 @@ public sealed partial class PluginUI
                 () => sold.All(material => GetOnCharacterItemCount(material.ItemId) >= material.Total)));
         }
 
-        foreach (var material in materials.Where(material => material.Source == CraftPlan.ESource.Gathering))
-        {
-            actions.Add(GatherAction(material.ItemId, (uint)material.Amount, MaterialText(material), () => GetOnCharacterItemCount(material.ItemId) >= material.Total));
-        }
+        actions.AddRange(GatherActions([.. materials.Where(material => material.Source == CraftPlan.ESource.Gathering).Select(material =>
+            new GatherTarget(material.ItemId, (uint)material.Amount, MaterialText(material), () => GetOnCharacterItemCount(material.ItemId) >= material.Total))]));
 
         foreach (var material in materials.Where(material => material.Source == CraftPlan.ESource.Fishing))
         {

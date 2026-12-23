@@ -44,6 +44,9 @@
   <data name="KoFiTooltip" xml:space="preserve">
     <value>Ko-fi (the one step Reliquary can't automate)</value>
   </data>
+  <data name="OpenMainWindow" xml:space="preserve">
+    <value>Open the main window</value>
+  </data>
   <data name="CloseSetup" xml:space="preserve">
     <value>Close Setup</value>
   </data>

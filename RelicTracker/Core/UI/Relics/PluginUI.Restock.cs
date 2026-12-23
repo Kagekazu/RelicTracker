@@ -207,7 +207,7 @@ public sealed partial class PluginUI
     {
         RetainerRestock? run = null;
         List<RetainerRequest> requests = [];
-        return RunAction(
+        return AtHome(RunAction(
             Loc.Format(RelicsStrings.RunnerTakeFromRetainers, string.Join(", ", names)),
             () =>
             {
@@ -233,6 +233,6 @@ public sealed partial class PluginUI
                 run?.Leave();
                 _leavingBell = run;
             },
-        };
+        });
     }
 }

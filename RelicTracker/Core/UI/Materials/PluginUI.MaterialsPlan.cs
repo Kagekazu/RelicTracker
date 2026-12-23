@@ -305,8 +305,12 @@ public sealed partial class PluginUI
                 var runnable = missing.Where(row => row.Obtain == "fish" ? WahToolsIpc.IsReady && WahToolsIpc.CanCatch(row.ItemId) : GatherChillIpc.IsReady && GatherChillIpc.CanGather(row.ItemId)).ToArray();
                 if (runnable.Length > 0)
                 {
-                    DrawRunButton(MaterialsStrings.GatherAll, $"{scope}: {title}", () => [.. runnable.Select(row => ExchangeStage(line, row) is var (step, slot, source)
-                        ? CollectableFishAction(line, step, slot, row.ItemId, source.MinCollectability) : GatherAction(row))]);
+                    DrawRunButton(MaterialsStrings.GatherAll, $"{scope}: {title}", () =>
+                    [
+                        .. GatherActions([.. runnable.Where(row => row.Obtain != "fish").Select(row => new GatherTarget(row.ItemId, row.Short, ShortText(row), HaveAll([row])))]),
+                        .. runnable.Where(row => row.Obtain == "fish").Select(row => ExchangeStage(line, row) is var (step, slot, source)
+                            ? CollectableFishAction(line, step, slot, row.ItemId, source.MinCollectability) : FishAction(row.ItemId, row.Short, ShortText(row), HaveAll([row]))),
+                    ]);
                 }
 
                 break;
@@ -451,16 +455,7 @@ public sealed partial class PluginUI
         return count;
     }
 
-    private StepAction GatherAction(ShoppingMaterialRow row)
-    {
-        var itemId = row.ItemId;
-        var amount = row.Short;
-        var done = HaveAll([row]);
-        var what = $"{amount:N0} × {row.DisplayMaterial}";
-        return row.Obtain == "fish"
-            ? FishAction(itemId, amount, what, done)
-            : GatherAction(itemId, amount, what, done);
-    }
+    private static string ShortText(ShoppingMaterialRow row) => $"{row.Short:N0} × {row.DisplayMaterial}";
 
     private Func<bool> HaveAll(IEnumerable<ShoppingMaterialRow> rows)
     {

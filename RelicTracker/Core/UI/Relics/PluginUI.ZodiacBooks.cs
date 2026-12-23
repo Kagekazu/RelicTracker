@@ -399,7 +399,7 @@ public sealed partial class PluginUI
                 zone => new FateFarm(world, () => Environment.TickCount64, () => BookFateZones(fates).Contains(zone) ? [zone] : [],
                     () => done() || !BookFateZones(fates).Contains(zone), only, RunnerLog, BookFateChecks.LookMs, leadIns),
                 FarmFailureText,
-                farm => BookFateStatus(fates, farm));
+                farm => BookFateStatus(fates, farm, RelicsStrings.FarmWaitingMovingOn));
         }
 
         FateFarm Stay() => new(world, () => Environment.TickCount64, () => BookFateZones(fates), done, only, RunnerLog, leadIns: leadIns);
@@ -414,7 +414,7 @@ public sealed partial class PluginUI
                 done,
                 tour => tour.Error ?? (tour.FailedFarm is { } farm ? FarmFailureText(farm) : null),
                 tour => tour.Visiting != 0 ? Loc.Format(RelicsStrings.RunnerTravelTo, WorldName(tour.Visiting))
-                    : tour.Farm is { } farm ? BookFateStatus(fates, farm) : null);
+                    : tour.Farm is { } farm ? BookFateStatus(fates, farm, tour.WorldComesNext ? RelicsStrings.FarmWaitingNextWorld : null) : null);
         }
 
         return RunAction(
@@ -425,9 +425,9 @@ public sealed partial class PluginUI
             farm => BookFateStatus(fates, farm));
     }
 
-    private string BookFateStatus(List<BookFate> fates, FateFarm farm) => farm.CurrentFate != 0
+    private string BookFateStatus(List<BookFate> fates, FateFarm farm, string? waiting = null) => farm.CurrentFate != 0
         ? FarmNow(farm)
-        : $"{FarmNow(farm)}\n· {ZoneName(farm.CurrentZone)}: {string.Join(", ", fates.Where(fate => fate.Territory == farm.CurrentZone).Select(fate => SheetText<Lumina.Excel.Sheets.Fate>(fate.Fate, row => row.Name)))}";
+        : $"{FarmNow(farm, waiting)}\n· {ZoneName(farm.CurrentZone)}: {string.Join(", ", fates.Where(fate => fate.Territory == farm.CurrentZone).Select(fate => SheetText<Lumina.Excel.Sheets.Fate>(fate.Fate, row => row.Name)))}";
 
     private List<BookFate> OpenBookFates(List<BookFate> fates) => ZodiacProgress.CurrentBook() is { } now && catalog.Books.TryGetValue(now.NoteId, out var book)
         ? [.. book.Fates.Where((fate, index) => !now.FateDone(index) && fates.Contains(fate))]
@@ -463,7 +463,7 @@ public sealed partial class PluginUI
             // WahTools counts its own kills; a hunt that ends short of the book's count ends the round, not the loop.
             () => Killed() || hunt?.Succeeded == true,
             run => run.Error ?? (run.FailedFarm is { } farm ? FarmFailureText(farm) : null),
-            run => run.Farm is { } farm ? BookFateStatus(fates, farm) : null);
+            run => run.Farm is { } farm ? BookFateStatus(fates, farm, RelicsStrings.FarmWaitingMovingOn) : null);
         return !BookFateZones(fates).Contains(zone) ? action : action with
         {
             Finished = () =>

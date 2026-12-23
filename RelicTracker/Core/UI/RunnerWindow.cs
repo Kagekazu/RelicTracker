@@ -1,9 +1,29 @@
+using Dalamud.Interface;
 using Genesis;
+using RelicTracker.Resources.Shared;
 
 namespace RelicTracker;
 
-public sealed class RunnerWindow(PluginUI ui) : ThemedWindow("Reliquary###ReliquaryRunner", ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoCollapse)
+public sealed class RunnerWindow : ThemedWindow
 {
+    private readonly PluginUI ui;
+
+    public RunnerWindow(PluginUI ui)
+        : base("Reliquary###ReliquaryRunner", ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoCollapse)
+    {
+        this.ui = ui;
+        TitleBarButtons.Add(new()
+        {
+            Icon = FontAwesomeIcon.Home,
+            ShowTooltip = () => ImGui.SetTooltip(SharedStrings.OpenMainWindow),
+            Click = _ =>
+            {
+                ui.IsOpen = true;
+                ui.BringToFront();
+            }
+        });
+    }
+
     protected override void DrawContent() => ui.DrawRunnerWindow();
 
     public override void PreDraw()

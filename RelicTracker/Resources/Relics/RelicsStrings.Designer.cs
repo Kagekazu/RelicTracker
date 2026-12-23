@@ -333,6 +333,18 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string FarmWaitingMovingOn {
+            get {
+                return ResourceManager.GetString("FarmWaitingMovingOn", resourceCulture);
+            }
+        }
+
+        internal static string FarmWaitingNextWorld {
+            get {
+                return ResourceManager.GetString("FarmWaitingNextWorld", resourceCulture);
+            }
+        }
+
         internal static string FarmWaitingNextZone {
             get {
                 return ResourceManager.GetString("FarmWaitingNextZone", resourceCulture);

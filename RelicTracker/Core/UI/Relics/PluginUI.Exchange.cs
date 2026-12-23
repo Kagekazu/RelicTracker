@@ -12,7 +12,7 @@ public sealed partial class PluginUI
 
     private static readonly Dictionary<string, ToolLine> ToolLines = new()
     {
-        ["Splendorous Tools"] = new(38809, MaterialVia.Scrips, null),
+        ["Splendorous Tools"] = new(38809, MaterialVia.Scrips, "Augmented"),
         ["Skysteel Tools"] = new(29679, MaterialVia.Gil, "Augmented Dragonsung"),
         [LucisToolShortcut.CollectType] = new(0, MaterialVia.Gil, null),
     };
@@ -50,7 +50,7 @@ public sealed partial class PluginUI
     private ItemExchange? ItemExchangeFor(RelicLine line, string stepName, int slot, IReadOnlyList<uint> items) =>
         ExchangeSlotFor(line, stepName, slot, out _)?.ItemExchanges.FirstOrDefault(trade => items.Contains(trade.CostItem));
 
-    private bool PlanExchange(RelicLine line, string stepName, int slot, List<StepAction> gathers, List<StepAction> turnIn, List<ManualStep> manual)
+    private bool PlanExchange(RelicLine line, string stepName, int slot, List<GatherTarget> gathers, List<StepAction> turnIn, List<ManualStep> manual)
     {
         if (ExchangeSlotFor(line, stepName, slot, out var exchange) is not { } entry)
         {
@@ -70,7 +70,7 @@ public sealed partial class PluginUI
             var what = $"{left:N0} × {ItemDisplayNames.Resolve(item)}";
             if (GatherChillIpc.IsReady && GatherChillIpc.CanGather(item))
             {
-                gathers.Add(GatherAction(item, (uint)left, what, () => GetOnCharacterItemCount(item) >= gathered.Need));
+                gathers.Add(new(item, (uint)left, what, () => GetOnCharacterItemCount(item) >= gathered.Need));
             }
             else
             {

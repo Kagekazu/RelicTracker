@@ -44,6 +44,9 @@
     <data name="KoFiTooltip" xml:space="preserve">
     <value>Ko-fi (Reliquary가 자동화할 수 없는 유일한 단계)</value>
   </data>
+  <data name="OpenMainWindow" xml:space="preserve">
+    <value>메인 창 열기</value>
+  </data>
   <data name="CloseSetup" xml:space="preserve">
     <value>설정 닫기</value>
   </data>

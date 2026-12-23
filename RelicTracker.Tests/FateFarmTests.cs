@@ -934,6 +934,20 @@ public class FateFarmTests
     }
 
     [Fact]
+    public void AWorldComesNextOnlyInTheLastZone()
+    {
+        var tour = Tour(new(), new(), [2], []);
+        Run(tour, 1_000);
+        Assert.Equal((134u, false), (tour.Farm!.CurrentZone, tour.WorldComesNext));
+        Run(tour, 11_000);
+        Assert.Equal((135u, true), (tour.Farm!.CurrentZone, tour.WorldComesNext));
+
+        var alone = Tour(new(), new(), [], []);
+        Run(alone, 40_000);
+        Assert.False(alone.WorldComesNext);
+    }
+
+    [Fact]
     public void TheTourGoesHomeOnceTheFatesAreDone()
     {
         var travel = new FakeTravel();

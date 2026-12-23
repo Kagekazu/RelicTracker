@@ -89,24 +89,51 @@ public sealed partial class PluginUI
             QuestionableIpc.StopReason);
     }
 
-    private static StepAction GatherAction(uint item, uint amount, string what, Func<bool> isDone)
+    private readonly record struct GatherTarget(uint Item, uint Amount, string What, Func<bool> IsDone);
+
+    private static StepAction GatherAction(IReadOnlyList<GatherTarget> targets)
     {
-        (int Start, int Length)[]? windows = null;
+        Dictionary<uint, (int Start, int Length)[]> windows = [];
+        (uint Item, uint Total)[] totals = [];
         var gather = new StepAction(
-            Loc.Format(RelicsStrings.RunnerGather, what),
-            () => GatherChillIpc.TryStartJob(item, amount, out var error) ? null : error,
+            Loc.Format(RelicsStrings.RunnerGather, string.Join(", ", targets.Select(target => target.What))),
+            () =>
+            {
+                GatherTarget[] left = [.. targets.Where(target => !target.IsDone())];
+                totals = [.. left.Select(target => (target.Item, GetOnCharacterItemCount(target.Item) + target.Amount))];
+                return GatherChillIpc.TryStartJob([.. left.Select(target => (target.Item, (int)target.Amount))], out var error) ? null : error;
+            },
             GatherChillIpc.IsOwnJobActive,
-            isDone,
+            () => targets.All(target => target.IsDone()),
             GatherChillIpc.CancelOwnJob,
             null,
             GatherChillIpc.JobFailure,
-            () => GatherStatus(windows ??= NodeTimes.Of(Svc.Data.Excel, item)));
-        return StepRunner.Wrap(() => Environment.TickCount64, gather, runner =>
+            () => GatherStatus(NextWindows()));
+        return AtHome(gather);
+
+        (int Start, int Length)[] NextWindows()
         {
-            runner.Start("gather", NeedsHomeWorld(item) ? [TravelHomeAction(), gather] : [gather], []);
-            return null;
-        });
+            List<(int Start, int Length)> next = [];
+            foreach (var (item, _) in totals.Where(entry => GetOnCharacterItemCount(entry.Item) < entry.Total))
+            {
+                if (!windows.TryGetValue(item, out var times))
+                {
+                    windows[item] = times = NodeTimes.Of(Svc.Data.Excel, item);
+                }
+
+                if (times.Length == 0)
+                {
+                    return [];
+                }
+
+                next.AddRange(times);
+            }
+
+            return [.. next];
+        }
     }
+
+    private static StepAction[] GatherActions(IReadOnlyList<GatherTarget> targets) => targets.Count > 0 ? [GatherAction(targets)] : [];
 
     private static uint HomeWorld => Svc.Objects.LocalPlayer?.HomeWorld.RowId ?? 0;
 
@@ -114,8 +141,13 @@ public sealed partial class PluginUI
 
     private static bool IsHome => Svc.Objects.LocalPlayer is { } player && player.CurrentWorld.RowId == player.HomeWorld.RowId;
 
-    // Gather & Chill skips timed nodes on other worlds and then reports that nothing is left to gather.
-    private static bool NeedsHomeWorld(uint item) => HomeWorld != 0 && !IsHome && NodeTimes.IsTimed(Svc.Data.Excel, item);
+    private static bool IsAway => HomeWorld != 0 && !IsHome;
+
+    private static StepAction AtHome(StepAction action) => StepRunner.Wrap(() => Environment.TickCount64, action, runner =>
+    {
+        runner.Start("home", IsAway ? [TravelHomeAction(), action] : [action], []);
+        return null;
+    });
 
     private static StepAction TravelHomeAction()
     {
@@ -323,7 +355,7 @@ public sealed partial class PluginUI
         FarmFailureText,
         farm => $"{FarmNow(farm)}\n{FateFarm.Overview(drops, farm.ZonesLeft, farm.CurrentZone, ZoneName(farm.CurrentZone))}");
 
-    private static string FarmNow(FateFarm farm)
+    private static string FarmNow(FateFarm farm, string? waiting = null)
     {
         static string Fate(ushort id) => SheetText<Lumina.Excel.Sheets.Fate>(id, row => row.Name);
         var now = farm.Activity switch
@@ -334,7 +366,7 @@ public sealed partial class PluginUI
             FarmActivity.Starting => Loc.Format(RelicsStrings.FarmStartingFate, Fate(farm.CurrentFate)),
             FarmActivity.ToFate => Loc.Format(RelicsStrings.RunnerTravelTo, Fate(farm.CurrentFate)),
             FarmActivity.Fighting => Loc.Format(RelicsStrings.FarmFightingIn, Fate(farm.CurrentFate)),
-            _ => farm.MsUntilNextZone is { } wait ? Loc.Format(RelicsStrings.FarmWaitingNextZone, $"{TimeSpan.FromMilliseconds(wait):m\\:ss}") : RelicsStrings.FarmWaiting,
+            _ => farm.MsUntilNextZone is { } wait ? Loc.Format(waiting ?? RelicsStrings.FarmWaitingNextZone, $"{TimeSpan.FromMilliseconds(wait):m\\:ss}") : RelicsStrings.FarmWaiting,
         };
         var skipped = farm.LeftAlone is var (id, why) ? "\n· " + Loc.Format(why switch
         {

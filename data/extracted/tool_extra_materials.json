@@ -4307,7 +4307,8 @@
       ],
       "craftOfId": 31101,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Augmented Dragonsung",
@@ -4380,7 +4381,8 @@
       ],
       "craftOfId": 31102,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Augmented Dragonsung",
@@ -4453,7 +4455,8 @@
       ],
       "craftOfId": 31103,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Augmented Dragonsung",
@@ -4526,7 +4529,8 @@
       ],
       "craftOfId": 31104,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Augmented Dragonsung",
@@ -4599,7 +4603,8 @@
       ],
       "craftOfId": 31105,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Augmented Dragonsung",
@@ -4672,7 +4677,8 @@
       ],
       "craftOfId": 31106,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Augmented Dragonsung",
@@ -4745,7 +4751,8 @@
       ],
       "craftOfId": 31107,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Augmented Dragonsung",
@@ -4819,7 +4826,8 @@
       ],
       "craftOfId": 31108,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Augmented Dragonsung",
@@ -5002,7 +5010,8 @@
       ],
       "craftOfId": 31109,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Skysung",
@@ -5075,7 +5084,8 @@
       ],
       "craftOfId": 31110,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Skysung",
@@ -5172,7 +5182,8 @@
       ],
       "craftOfId": 31111,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Skysung",
@@ -5269,7 +5280,8 @@
       ],
       "craftOfId": 31112,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Skysung",
@@ -5366,7 +5378,8 @@
       ],
       "craftOfId": 31113,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Skysung",
@@ -5464,7 +5477,8 @@
       ],
       "craftOfId": 31114,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Skysung",
@@ -5537,7 +5551,8 @@
       ],
       "craftOfId": 31115,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Skysung",
@@ -5634,7 +5649,8 @@
       ],
       "craftOfId": 31116,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69428
     },
     {
       "step": "Skysung",
@@ -5817,7 +5833,8 @@
       ],
       "craftOfId": 31750,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69518
     },
     {
       "step": "Skybuilders'",
@@ -5916,7 +5933,8 @@
       ],
       "craftOfId": 31751,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69518
     },
     {
       "step": "Skybuilders'",
@@ -6015,7 +6033,8 @@
       ],
       "craftOfId": 31752,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69518
     },
     {
       "step": "Skybuilders'",
@@ -6114,7 +6133,8 @@
       ],
       "craftOfId": 31753,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69518
     },
     {
       "step": "Skybuilders'",
@@ -6213,7 +6233,8 @@
       ],
       "craftOfId": 31754,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69518
     },
     {
       "step": "Skybuilders'",
@@ -6312,7 +6333,8 @@
       ],
       "craftOfId": 31755,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69518
     },
     {
       "step": "Skybuilders'",
@@ -6411,7 +6433,8 @@
       ],
       "craftOfId": 31756,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69518
     },
     {
       "step": "Skybuilders'",
@@ -6510,7 +6533,8 @@
       ],
       "craftOfId": 31757,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 69518
     },
     {
       "step": "Skybuilders'",
@@ -6741,7 +6765,8 @@
       ],
       "craftOfId": 38756,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Augmented",
@@ -6814,7 +6839,8 @@
       ],
       "craftOfId": 38757,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Augmented",
@@ -6887,7 +6913,8 @@
       ],
       "craftOfId": 38758,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Augmented",
@@ -6960,7 +6987,8 @@
       ],
       "craftOfId": 38759,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Augmented",
@@ -7033,7 +7061,8 @@
       ],
       "craftOfId": 38760,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Augmented",
@@ -7107,7 +7136,8 @@
       ],
       "craftOfId": 38761,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Augmented",
@@ -7181,7 +7211,8 @@
       ],
       "craftOfId": 38762,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Augmented",
@@ -7255,7 +7286,8 @@
       ],
       "craftOfId": 38763,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Augmented",
@@ -7328,7 +7360,8 @@
       ],
       "craftOfId": 38764,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Crystalline",
@@ -7499,7 +7532,8 @@
       ],
       "craftOfId": 38765,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Crystalline",
@@ -7694,7 +7728,8 @@
       ],
       "craftOfId": 38766,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Crystalline",
@@ -7865,7 +7900,8 @@
       ],
       "craftOfId": 38767,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Crystalline",
@@ -8060,7 +8096,8 @@
       ],
       "craftOfId": 38768,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Crystalline",
@@ -8207,7 +8244,8 @@
       ],
       "craftOfId": 38769,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Crystalline",
@@ -8379,7 +8417,8 @@
       ],
       "craftOfId": 38770,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Crystalline",
@@ -8624,7 +8663,8 @@
       ],
       "craftOfId": 38771,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70266
     },
     {
       "step": "Crystalline",
@@ -8771,7 +8811,8 @@
       ],
       "craftOfId": 39773,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Chora-Zoi's",
@@ -8968,7 +9009,8 @@
       ],
       "craftOfId": 39774,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Chora-Zoi's",
@@ -9166,7 +9208,8 @@
       ],
       "craftOfId": 39775,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Chora-Zoi's",
@@ -9411,7 +9454,8 @@
       ],
       "craftOfId": 39776,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Chora-Zoi's",
@@ -9607,7 +9651,8 @@
       ],
       "craftOfId": 39777,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Chora-Zoi's",
@@ -9803,7 +9848,8 @@
       ],
       "craftOfId": 39778,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Chora-Zoi's",
@@ -10024,7 +10070,8 @@
       ],
       "craftOfId": 39779,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Chora-Zoi's",
@@ -10270,7 +10317,8 @@
       ],
       "craftOfId": 39780,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Chora-Zoi's",
@@ -10417,7 +10465,8 @@
       ],
       "craftOfId": 39781,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Brilliant",
@@ -10637,7 +10686,8 @@
       ],
       "craftOfId": 39782,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Brilliant",
@@ -10906,7 +10956,8 @@
       ],
       "craftOfId": 39783,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Brilliant",
@@ -11150,7 +11201,8 @@
       ],
       "craftOfId": 39784,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Brilliant",
@@ -11419,7 +11471,8 @@
       ],
       "craftOfId": 39785,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Brilliant",
@@ -11641,7 +11694,8 @@
       ],
       "craftOfId": 39786,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Brilliant",
@@ -11862,7 +11916,8 @@
       ],
       "craftOfId": 39787,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Brilliant",
@@ -12157,7 +12212,8 @@
       ],
       "craftOfId": 39788,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70303
     },
     {
       "step": "Brilliant",
@@ -12403,7 +12459,8 @@
       ],
       "craftOfId": 41254,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Vrandtic",
@@ -12500,7 +12557,8 @@
       ],
       "craftOfId": 41255,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Vrandtic",
@@ -12597,7 +12655,8 @@
       ],
       "craftOfId": 41256,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Vrandtic",
@@ -12694,7 +12753,8 @@
       ],
       "craftOfId": 41257,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Vrandtic",
@@ -12791,7 +12851,8 @@
       ],
       "craftOfId": 41258,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Vrandtic",
@@ -12888,7 +12949,8 @@
       ],
       "craftOfId": 41259,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Vrandtic",
@@ -12985,7 +13047,8 @@
       ],
       "craftOfId": 41260,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Vrandtic",
@@ -13084,7 +13147,8 @@
       ],
       "craftOfId": 41261,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Vrandtic",
@@ -13182,7 +13246,8 @@
       ],
       "craftOfId": 41262,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Lodestar",
@@ -13303,7 +13368,8 @@
       ],
       "craftOfId": 41263,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Lodestar",
@@ -13426,7 +13492,8 @@
       ],
       "craftOfId": 41264,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Lodestar",
@@ -13547,7 +13614,8 @@
       ],
       "craftOfId": 41265,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Lodestar",
@@ -13668,7 +13736,8 @@
       ],
       "craftOfId": 41266,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Lodestar",
@@ -13790,7 +13859,8 @@
       ],
       "craftOfId": 41267,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Lodestar",
@@ -13912,7 +13982,8 @@
       ],
       "craftOfId": 41268,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Lodestar",
@@ -14036,7 +14107,8 @@
       ],
       "craftOfId": 41269,
       "obtain": "buy",
-      "obtainVia": "Scrips"
+      "obtainVia": "Scrips",
+      "buyAlternativeQuest": 70338
     },
     {
       "step": "Lodestar",
@@ -16036,7 +16108,8 @@
         9540
       ],
       "obtain": "buy",
-      "obtainVia": "Tomestones"
+      "obtainVia": "Tomestones",
+      "buyAlternativeQuest": 65892
     },
     {
       "step": "Zodiac",
@@ -17526,7 +17599,8 @@
         16933
       ],
       "obtain": "buy",
-      "obtainVia": "Tomestones"
+      "obtainVia": "Tomestones",
+      "buyAlternativeQuest": 67915
     },
     {
       "step": "Lux",
@@ -17551,7 +17625,8 @@
         16934
       ],
       "obtain": "buy",
-      "obtainVia": "Tomestones"
+      "obtainVia": "Tomestones",
+      "buyAlternativeQuest": 67939
     }
   ],
   "SB": [
@@ -18078,7 +18153,8 @@
         30273
       ],
       "obtain": "buy",
-      "obtainVia": "Tomestones"
+      "obtainVia": "Tomestones",
+      "buyAlternativeQuest": 69380
     },
     {
       "step": "Augmented",
@@ -18578,7 +18654,8 @@
         38940
       ],
       "obtain": "buy",
-      "obtainVia": "Tomestones"
+      "obtainVia": "Tomestones",
+      "buyAlternativeQuest": 70261
     },
     {
       "step": "Majestic",
@@ -18609,7 +18686,8 @@
         40322
       ],
       "obtain": "buy",
-      "obtainVia": "Tomestones"
+      "obtainVia": "Tomestones",
+      "buyAlternativeQuest": 70307
     },
     {
       "step": "Mandervillous",
@@ -18640,7 +18718,8 @@
         41032
       ],
       "obtain": "buy",
-      "obtainVia": "Tomestones"
+      "obtainVia": "Tomestones",
+      "buyAlternativeQuest": 70342
     }
   ],
   "DT": [
@@ -18708,7 +18787,8 @@
         46850
       ],
       "obtain": "buy",
-      "obtainVia": "Tomestones"
+      "obtainVia": "Tomestones",
+      "buyAlternativeQuest": 70918
     },
     {
       "step": "Obscurum",
@@ -18741,7 +18821,8 @@
         50058
       ],
       "obtain": "buy",
-      "obtainVia": "Tomestones"
+      "obtainVia": "Tomestones",
+      "buyAlternativeQuest": 70992
     },
     {
       "step": "Eclipticum",
@@ -18774,7 +18855,8 @@
         50977
       ],
       "obtain": "buy",
-      "obtainVia": "Tomestones"
+      "obtainVia": "Tomestones",
+      "buyAlternativeQuest": 71040
     },
     {
       "step": "Penumbrae",
@@ -19049,6 +19131,7 @@
       ],
       "obtain": "buy",
       "obtainVia": "Bicolor Gemstones",
+      "buyAlternativeQuest": 70856,
       "unlockQuest": 70916
     },
     {

@@ -22,10 +22,6 @@ public static class NodeTimes
         return nodes.Any(windows => windows.Length == 0) ? [] : [.. nodes.SelectMany(windows => windows).Distinct()];
     }
 
-    // An item without a node of its own comes from aetherial reduction, which is fed by timed nodes.
-    public static bool IsTimed(ExcelModule excel, uint item) =>
-        !excel.GetSheet<GatheringItem>().Any(row => row.Item.RowId == item) || Of(excel, item).Length > 0;
-
     public static TimeSpan? UntilOpen(IReadOnlyCollection<(int Start, int Length)> windows, double eorzeaMinutes)
     {
         if (windows.Count == 0)

@@ -349,14 +349,29 @@ public class HelperConnectionTests
         Assert.Null(KnightshopperIpc.ActiveOperation);
         Assert.False(KnightshopperIpc.SyncList(KnightshopperCurrency.Gil, "list", [(1, 1)]).Saved);
 
-        Offer("GatherChill.ApiVersion", () => 5);
-        Offer("GatherChill.StartJob", (string _, uint _, int _) => Broken<(int, Guid, string)>());
-        Assert.False(GatherChillIpc.TryStartJob(1, 1, out _));
+        Offer("GatherChill.ApiVersion", () => 6);
+        Offer("GatherChill.StartListJob", (string _, (uint, int)[] _) => Broken<(int, Guid, string)>());
+        Assert.False(GatherChillIpc.TryStartJob([(1, 1)], out _));
 
         Offer("Artisan.GetRelicToolListId", (int step, uint slot) => 900_000u + ((uint)step * 10) + slot);
         Offer("Artisan.StartListById", new Action<int>(_ => Broken<int>()));
         Assert.False(ArtisanIpc.TryStartRelicToolList("Lucis", 0, out var error));
         Assert.NotNull(error);
+    }
+
+    [Fact]
+    public void AllItemsGoToGatherAndChillAsOneJob()
+    {
+        List<(uint, int)[]> jobs = [];
+        Offer("GatherChill.ApiVersion", () => 6);
+        Offer("GatherChill.StartListJob", (string _, (uint, int)[] items) =>
+        {
+            jobs.Add(items);
+            return (0, Guid.NewGuid(), string.Empty);
+        });
+        Assert.True(GatherChillIpc.TryStartJob([(1, 10), (2, 5)], out _));
+        Assert.Equal([(1u, 10), (2u, 5)], Assert.Single(jobs));
+        Assert.Equal((0, 15), GatherChillIpc.JobProgress());
     }
 
     [Fact]
@@ -366,7 +381,7 @@ public class HelperConnectionTests
         Offer("Knightshopper.Purchase.GetStatus", (Guid _) => Broken<(int, int, int, uint, string)>());
         Assert.Null(KnightshopperIpc.GetStatus(Guid.NewGuid()));
 
-        Offer("GatherChill.ApiVersion", () => 5);
+        Offer("GatherChill.ApiVersion", () => 6);
         Offer("GatherChill.CanGather", (uint _) => Broken<bool>());
         Assert.False(GatherChillIpc.CanGather(77));
         Offer("GatherChill.CanGather", (uint _) => true);
@@ -392,11 +407,11 @@ public class HelperConnectionTests
     [Fact]
     public void AReloadedHelperIsPickedUpAgain()
     {
-        Offer("GatherChill.ApiVersion", () => 5);
+        Offer("GatherChill.ApiVersion", () => 6);
         Assert.True(GatherChillIpc.IsReady);
         Unload();
         Assert.False(GatherChillIpc.IsReady);
-        Offer("GatherChill.ApiVersion", () => 5);
+        Offer("GatherChill.ApiVersion", () => 6);
         Assert.True(GatherChillIpc.IsReady);
     }
 
