@@ -112,6 +112,16 @@ public sealed partial class PluginUI : ThemedWindow
         var group = page == Page.Upgrade ? Page.Collection : page;
         var forced = drawnTab != group;
         var setUp = HelpersToSetUp();
+        using var padding = ImRaii.PushStyle(ImGuiStyleVar.CellPadding, Vector2.Zero);
+        using var table = ImRaii.Table("##tabs_and_themes", 2, ImGuiTableFlags.NoSavedSettings);
+        if (!table)
+        {
+            return;
+        }
+
+        ImGui.TableSetupColumn("##tabs", ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn("##themes", ImGuiTableColumnFlags.WidthFixed, Widgets.ThemeDotsWidth);
+        ImGui.TableNextColumn();
         if (!ImGui.BeginTabBar("##reliquary_tabs"))
         {
             return;
@@ -137,6 +147,12 @@ public sealed partial class PluginUI : ThemedWindow
 
         ImGui.EndTabBar();
         drawnTab = page == Page.Upgrade ? Page.Collection : page;
+        ImGui.TableNextColumn();
+        if (Widgets.ThemeDots(choice => choice == ThemeChoice.Dalamud ? SharedStrings.DalamudThemeTooltip : Loc.Format(SharedStrings.ThemeTooltip, choice)))
+        {
+            config.SelectedTheme = Theme.Choice;
+            config.OnSettingChanged();
+        }
     }
 
     private void DrawTab(string label, Page destination, Page group, bool forced)

@@ -61,6 +61,8 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool HidePhyseosRelics { get; set; }
 
+    public bool HideOtherJobs { get; set; }
+
     public bool ShowRunnerTargets { get; set; }
 
     public ThemeChoice? SelectedTheme { get; set; }

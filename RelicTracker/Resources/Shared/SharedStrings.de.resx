@@ -15,6 +15,12 @@
   <data name="KoFiTooltip" xml:space="preserve">
     <value>Ko-fi (der einzige Schritt, den Reliquary nicht automatisieren kann)</value>
   </data>
+  <data name="ThemeTooltip" xml:space="preserve">
+    <value>{0}-Design</value>
+  </data>
+  <data name="DalamudThemeTooltip" xml:space="preserve">
+    <value>Dalamud-Design: deine Farben aus Dalamud</value>
+  </data>
   <data name="OpenMainWindow" xml:space="preserve">
     <value>Hauptfenster öffnen</value>
   </data>

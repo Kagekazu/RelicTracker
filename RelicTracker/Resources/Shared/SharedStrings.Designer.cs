@@ -57,6 +57,18 @@ namespace RelicTracker.Resources.Shared {
             }
         }
         
+        internal static string ThemeTooltip {
+            get {
+                return ResourceManager.GetString("ThemeTooltip", resourceCulture);
+            }
+        }
+
+        internal static string DalamudThemeTooltip {
+            get {
+                return ResourceManager.GetString("DalamudThemeTooltip", resourceCulture);
+            }
+        }
+
         internal static string OpenMainWindow {
             get {
                 return ResourceManager.GetString("OpenMainWindow", resourceCulture);

@@ -44,6 +44,12 @@
     <data name="KoFiTooltip" xml:space="preserve">
     <value>Ko-fi (Reliquary가 자동화할 수 없는 유일한 단계)</value>
   </data>
+  <data name="ThemeTooltip" xml:space="preserve">
+    <value>{0} 테마</value>
+  </data>
+  <data name="DalamudThemeTooltip" xml:space="preserve">
+    <value>Dalamud 테마: Dalamud에서 설정한 색상</value>
+  </data>
   <data name="OpenMainWindow" xml:space="preserve">
     <value>메인 창 열기</value>
   </data>

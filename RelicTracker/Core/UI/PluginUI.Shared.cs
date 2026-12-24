@@ -97,6 +97,7 @@ public sealed partial class PluginUI
     {
         var scale = ImGuiHelpers.GlobalScale;
         var padding = 8f * scale;
+        var top = 5f * scale;
         var icon = 28f * scale;
         var start = ImGui.GetCursorPos();
         var left = start.X + padding + icon + padding;
@@ -107,12 +108,12 @@ public sealed partial class PluginUI
         var titleHeight = ImGui.CalcTextSize(title, false, titleWidth).Y;
         var subHeight = sub is null ? 0f : ImGui.CalcTextSize(sub, false, end - left).Y;
         var content = Math.Max(icon, titleHeight + subHeight);
-        var clicked = Widgets.ListRow("##Open", content + (padding * 2f) + (progress is null ? 0f : 4f * scale), selected);
+        var clicked = Widgets.ListRow("##Open", content + (top * 2f) + (progress is null ? 0f : 4f * scale), selected);
         var after = ImGui.GetCursorPos();
 
-        ImGui.SetCursorPos(start + new Vector2(padding));
+        ImGui.SetCursorPos(start + new Vector2(padding, top));
         DrawSeriesIcon(itemId, icon);
-        ImGui.SetCursorPos(new Vector2(left, start.Y + padding + (sub is null ? (content - titleHeight) / 2f : 0f)));
+        ImGui.SetCursorPos(new Vector2(left, start.Y + top + (sub is null ? (content - titleHeight) / 2f : 0f)));
         ImGui.PushTextWrapPos(left + titleWidth);
         using (ImRaii.PushColor(ImGuiCol.Text, AccentColor, selected))
         {
@@ -122,13 +123,13 @@ public sealed partial class PluginUI
         ImGui.PopTextWrapPos();
         if (sub is not null)
         {
-            ImGui.SetCursorPos(new Vector2(left, start.Y + padding + titleHeight));
+            ImGui.SetCursorPos(new Vector2(left, start.Y + top + titleHeight));
             ImGui.PushTextWrapPos(end);
             ImGui.TextColored(MutedColor, sub);
             ImGui.PopTextWrapPos();
         }
 
-        ImGui.SetCursorPos(new Vector2(right, start.Y + padding + (sub is null ? (content - ImGui.GetTextLineHeight()) / 2f : 0f)));
+        ImGui.SetCursorPos(new Vector2(right, start.Y + top + (sub is null ? (content - ImGui.GetTextLineHeight()) / 2f : 0f)));
         ImGui.TextColored(countColor, count);
         if (done)
         {
@@ -138,7 +139,7 @@ public sealed partial class PluginUI
 
         if (progress is { } fraction)
         {
-            ImGui.SetCursorPos(new Vector2(start.X + padding, start.Y + padding + content + (padding / 2f)));
+            ImGui.SetCursorPos(new Vector2(start.X + padding, start.Y + top + content + (padding / 2f)));
             Widgets.Bar(fraction, end - start.X - padding, AccentColor);
         }
 

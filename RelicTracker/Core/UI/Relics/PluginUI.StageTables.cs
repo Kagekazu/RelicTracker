@@ -20,11 +20,29 @@ public sealed partial class PluginUI
             : progress[row] is var (value, max) ? $"{GameText.Name(line.StepName(tier))} {value:N0}/{max:N0}"
             : GameText.Name(line.StepName(tier))).ToArray();
         var finished = current.Count(tier => tier >= tiers);
-        DrawWrapped(MutedColor, Loc.Format(RelicsStrings.AllJobsSummary, finished, jobs.Count, current.Count(tier => tier > 0) - finished));
+        var summary = Loc.Format(RelicsStrings.AllJobsSummary, finished, jobs.Count, current.Count(tier => tier > 0) - finished);
+        bool open;
+        using (ImRaii.PushColor(ImGuiCol.Text, MutedColor))
+        {
+            ImGui.SetNextItemOpen(!config.HideOtherJobs);
+            open = ImGui.TreeNodeEx(summary + "###all_jobs", ImGuiTreeNodeFlags.NoTreePushOnOpen | ImGuiTreeNodeFlags.SpanAvailWidth);
+        }
+
+        if (open == config.HideOtherJobs)
+        {
+            config.HideOtherJobs = !open;
+            config.OnSettingChanged();
+        }
+
+        if (!open)
+        {
+            shownJob = default;
+        }
 
         var names = jobs.Select(GameText.Job).ToArray();
-        Widgets.BlockGrid("##JobStageTable", names.Max(name => ImGui.CalcTextSize(name).X), [.. Enumerable.Range(0, tiers).Select(tier => GameText.Name(line.StepName(tier)))], jobs.Count, (row, height) =>
+        Widgets.BlockGrid("##JobStageTable", names.Max(name => ImGui.CalcTextSize(name).X), [.. Enumerable.Range(0, tiers).Select(tier => GameText.Name(line.StepName(tier)))], open ? jobs.Count : 1, (index, height) =>
         {
+            var row = open ? index : slot;
             var next = current[row];
             using (ImRaii.PushColor(ImGuiCol.Text, row == slot ? AccentColor : MutedColor))
             using (ImRaii.PushStyle(ImGuiStyleVar.SelectableTextAlign, new Vector2(0f, 0.5f)))
@@ -36,7 +54,7 @@ public sealed partial class PluginUI
                 }
             }
 
-            if (row == slot && shownJob != (line.CollectType, jobs[row]))
+            if (open && row == slot && shownJob != (line.CollectType, jobs[row]))
             {
                 shownJob = (line.CollectType, jobs[row]);
                 if (!ImGui.IsItemVisible())
@@ -93,7 +111,7 @@ public sealed partial class PluginUI
         Widgets.BlockGrid("##ArmorGroupTierTable", labels.Max(label => ImGui.CalcTextSize(label).X), [.. set.Tiers.Select(tier => GameText.Name(tier.Label))], labels.Length, (row, height) =>
         {
             int? group = row == 0 ? null : row - 1;
-            ImGui.AlignTextToFramePadding();
+            ImGui.SetCursorPosY(ImGui.GetCursorPosY() + ((height - ImGui.GetTextLineHeight()) / 2f));
             ImGui.TextColored(group == armorGroup ? AccentColor : MutedColor, labels[row]);
             for (var tier = 0; tier < set.Tiers.Count; tier++)
             {
