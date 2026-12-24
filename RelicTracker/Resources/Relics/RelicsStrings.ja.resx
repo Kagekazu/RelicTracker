@@ -567,9 +567,6 @@
   <data name="FinishThisRelicFor" xml:space="preserve">
     <value>{0}のレリックを完成</value>
   </data>
-  <data name="AllJobsTable" xml:space="preserve">
-    <value>全ジョブの表</value>
-  </data>
   <data name="OpenToolCoffer" xml:space="preserve">
     <value>所持品の「{0}」を開けてください。現在のクラスの道具が手に入ります。</value>
   </data>

@@ -566,9 +566,6 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="FinishThisRelicFor" xml:space="preserve">
     <value>Finish this relic for {0}</value>
   </data>
-  <data name="AllJobsTable" xml:space="preserve">
-    <value>All jobs table</value>
-  </data>
   <data name="CraftNeedsHighQuality" xml:space="preserve">
     <value>Some came out normal quality. This trade only takes high-quality ones.</value>
   </data>

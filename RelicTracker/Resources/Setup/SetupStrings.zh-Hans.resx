@@ -242,12 +242,6 @@
   <data name="SectionRunning" xml:space="preserve">
     <value>步骤运行时</value>
   </data>
-  <data name="UseDalamudTheme" xml:space="preserve">
-    <value>使用 Dalamud 主题</value>
-  </data>
-  <data name="UseDalamudThemeTooltip" xml:space="preserve">
-    <value>用你自己的 Dalamud 主题颜色显示 Reliquary，而不是深蓝配金色。</value>
-  </data>
   <data name="DiscardJunkWarning" xml:space="preserve">
     <value>此操作无法撤销。</value>
   </data>
@@ -262,5 +256,8 @@
   </data>
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>Zodiac 制作需要 8 种只能通过分解获得的部件。Reliquary 会以每个 3,000 金币购买陈旧物品并分解，直到集齐部件或用完此金额。每个部件平均约需 6 次，因此每把武器约需 130,000 金币。设为 0 则不购买。</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>主题</value>
   </data>
 </root>

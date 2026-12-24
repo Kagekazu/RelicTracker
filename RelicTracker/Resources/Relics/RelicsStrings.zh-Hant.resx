@@ -563,9 +563,6 @@
   <data name="FinishThisRelicFor" xml:space="preserve">
     <value>為 {0} 完成此遺物</value>
   </data>
-  <data name="AllJobsTable" xml:space="preserve">
-    <value>所有職業表格</value>
-  </data>
   <data name="OpenToolCoffer" xml:space="preserve">
     <value>從背包中開啟「{0}」：它會給出你目前職業的工具。</value>
   </data>

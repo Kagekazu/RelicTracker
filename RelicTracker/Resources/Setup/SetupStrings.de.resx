@@ -213,12 +213,6 @@
   <data name="SectionRunning" xml:space="preserve">
     <value>Während ein Schritt läuft</value>
   </data>
-  <data name="UseDalamudTheme" xml:space="preserve">
-    <value>Dalamud-Design verwenden</value>
-  </data>
-  <data name="UseDalamudThemeTooltip" xml:space="preserve">
-    <value>Zeigt Reliquary in den Farben deines eigenen Dalamud-Designs statt in Dunkelblau und Gold.</value>
-  </data>
   <data name="DiscardJunkWarning" xml:space="preserve">
     <value>Das lässt sich nicht rückgängig machen.</value>
   </data>
@@ -233,5 +227,8 @@
   </data>
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>Für die Zodiak-Herstellung braucht man 8 gealterte Teile, die es nur durch Verwertung gibt. Reliquary kauft die gealterten Gegenstände für je 3.000 Gil und verwertet sie, bis die Teile da sind oder dieser Betrag ausgegeben ist. Ein Teil braucht im Schnitt etwa 6 Versuche, eine Waffe kostet also rund 130.000 Gil. Bei 0 wird nie gekauft.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Design</value>
   </data>
 </root>

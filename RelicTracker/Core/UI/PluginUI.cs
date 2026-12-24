@@ -16,12 +16,10 @@ public sealed partial class PluginUI : ThemedWindow
 
     private static Vector4 HeaderColor => Theme.Colors.Accent.Heading;
     private static Vector4 MutedColor => Theme.Colors.Muted;
-    private static readonly Vector4 WarningColor = new(0.95f, 0.75f, 0.35f, 1f);
-    private static readonly Vector4 GoodColor = new(0.45f, 0.9f, 0.55f, 1f);
-    private static readonly Vector4 BadColor = new(0.95f, 0.45f, 0.45f, 1f);
+    private static Vector4 AccentColor => Theme.Colors.Accent.Main;
+    private static Vector4 WarningColor => Theme.Warning;
+    private static Vector4 BadColor => Theme.Danger;
 
-    private static readonly Vector4 ProgressColor = new(0.38f, 0.66f, 0.88f, 1f);
-    private static readonly Vector4 ShortColor = new(0.9f, 0.68f, 0.45f, 1f);
     private readonly RelicCatalog catalog;
 
     private readonly Configuration config;
@@ -45,10 +43,10 @@ public sealed partial class PluginUI : ThemedWindow
         this.ffxivCollect = ffxivCollect;
         RunnerWindow = new(this);
         MappingTheRealmIpc.TeleportPause = TeleportPause;
-        Theme.UseDalamudTheme = config.UseDalamudTheme;
+        Theme.Choice = config.SelectedTheme ?? (config.UseDalamudTheme ? ThemeChoice.Dalamud : ThemeChoice.Kage);
 
         SizeCondition = ImGuiCond.FirstUseEver;
-        Size = new Vector2(880, 640);
+        Size = new Vector2(880, 720);
         SizeConstraints = new WindowSizeConstraints
         {
             MinimumSize = new Vector2(640, 420),

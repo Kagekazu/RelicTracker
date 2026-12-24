@@ -93,7 +93,7 @@ public sealed partial class PluginUI
         ImGui.SameLine();
     }
 
-    private static bool DrawListEntry(uint itemId, string title, string? sub, string count, Vector4 countColor, bool selected, float? progress = null)
+    private static bool DrawListEntry(uint itemId, string title, string? sub, string count, Vector4 countColor, bool selected, float? progress = null, bool done = false)
     {
         var scale = ImGuiHelpers.GlobalScale;
         var padding = 8f * scale;
@@ -101,7 +101,8 @@ public sealed partial class PluginUI
         var start = ImGui.GetCursorPos();
         var left = start.X + padding + icon + padding;
         var end = start.X + ImGui.GetContentRegionAvail().X - padding;
-        var right = end - ImGui.CalcTextSize(count).X;
+        var tick = done ? ImGui.CalcTextSize("✓").X + (count.Length > 0 ? 4f * scale : 0f) : 0f;
+        var right = end - ImGui.CalcTextSize(count).X - tick;
         var titleWidth = Math.Max(icon, right - padding - left);
         var titleHeight = ImGui.CalcTextSize(title, false, titleWidth).Y;
         var subHeight = sub is null ? 0f : ImGui.CalcTextSize(sub, false, end - left).Y;
@@ -113,7 +114,11 @@ public sealed partial class PluginUI
         DrawSeriesIcon(itemId, icon);
         ImGui.SetCursorPos(new Vector2(left, start.Y + padding + (sub is null ? (content - titleHeight) / 2f : 0f)));
         ImGui.PushTextWrapPos(left + titleWidth);
-        ImGui.TextUnformatted(title);
+        using (ImRaii.PushColor(ImGuiCol.Text, AccentColor, selected))
+        {
+            ImGui.TextUnformatted(title);
+        }
+
         ImGui.PopTextWrapPos();
         if (sub is not null)
         {
@@ -125,10 +130,16 @@ public sealed partial class PluginUI
 
         ImGui.SetCursorPos(new Vector2(right, start.Y + padding + (sub is null ? (content - ImGui.GetTextLineHeight()) / 2f : 0f)));
         ImGui.TextColored(countColor, count);
+        if (done)
+        {
+            ImGui.SameLine(0f, count.Length > 0 ? 4f * scale : 0f);
+            ImGui.TextColored(AccentColor, "✓");
+        }
+
         if (progress is { } fraction)
         {
             ImGui.SetCursorPos(new Vector2(start.X + padding, start.Y + padding + content + (padding / 2f)));
-            Widgets.Bar(fraction, end - start.X - padding, fraction >= 1f ? GoodColor : ProgressColor);
+            Widgets.Bar(fraction, end - start.X - padding, AccentColor);
         }
 
         ImGui.SetCursorPos(after);
@@ -143,7 +154,7 @@ public sealed partial class PluginUI
         var chipLeft = start.X + Widgets.Available - Widgets.ChipWidth(state);
         DrawSeriesIcon(itemId, icon);
         ImGui.SetCursorPos(start with { X = chipLeft });
-        Widgets.Chip(state, ready ? GoodColor : ShortColor);
+        Widgets.Chip(state, ready ? MutedColor : Theme.Colors.Text);
         ImGui.SetCursorPos(start with { X = start.X + icon + spacing.X });
         ImGui.BeginGroup();
         ImGui.PushTextWrapPos(chipLeft - spacing.X);
@@ -169,7 +180,7 @@ public sealed partial class PluginUI
 
     private static void DrawStatusChip(string label, StatusChipKind kind) => Widgets.Chip(label, kind switch
     {
-        StatusChipKind.Ok => GoodColor,
+        StatusChipKind.Ok => Theme.Colors.Text,
         StatusChipKind.Warn => WarningColor,
         _ => MutedColor,
     });
@@ -256,7 +267,7 @@ public sealed partial class PluginUI
 
             ImGui.TableNextColumn();
             ImGui.TextColored(
-                reward.Owned > 0 ? GoodColor : MutedColor,
+                reward.Owned > 0 ? Theme.Colors.Text : MutedColor,
                 reward.Resolved ? reward.Owned.ToString() : "-");
         }
 
@@ -279,9 +290,8 @@ public sealed partial class PluginUI
         }
 
         ImGui.SameLine();
-        DrawWrapped(shown.IsError ? BadColor : GoodColor, shown.Text);
+        DrawWrapped(shown.IsError ? BadColor : Theme.Colors.Text, shown.Text);
     }
-    private static readonly Vector4 TipColor = new(0.55f, 0.8f, 0.95f, 1f);
 
     private void DrawNote(string note)
     {
@@ -306,7 +316,7 @@ public sealed partial class PluginUI
             }
             else if (line.StartsWith("Tip:", StringComparison.Ordinal))
             {
-                ImGui.TextColored(TipColor, SharedStrings.Tip + line[4..]);
+                ImGui.TextColored(MutedColor, SharedStrings.Tip + line[4..]);
             }
             else if ((line.EndsWith(':') || line.EndsWith('：')) && line.Length <= 40)
             {

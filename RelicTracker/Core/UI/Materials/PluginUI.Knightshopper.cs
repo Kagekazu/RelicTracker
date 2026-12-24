@@ -153,7 +153,7 @@ public sealed partial class PluginUI
         var item = status.CurrentItemId != 0 ? ItemDisplayNames.Label([status.CurrentItemId], string.Empty) : string.Empty;
         using var card = Widgets.Card();
         ImGui.TextColored(
-            WarningColor,
+            AccentColor,
             Loc.Format(MaterialsStrings.KnightshopperBuyingWithCurrency, currencyLabel, Math.Min(status.CurrentIndex + 1, status.TotalItems), status.TotalItems, item).TrimEnd());
         using (ImRaii.Disabled(status.State == KnightshopperPurchaseState.CancellationRequested))
         {

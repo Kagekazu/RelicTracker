@@ -243,12 +243,6 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   <data name="SectionRunning" xml:space="preserve">
     <value>단계 실행 중</value>
   </data>
-  <data name="UseDalamudTheme" xml:space="preserve">
-    <value>Dalamud 테마 사용</value>
-  </data>
-  <data name="UseDalamudThemeTooltip" xml:space="preserve">
-    <value>Reliquary를 남색과 금색 대신 사용 중인 Dalamud 테마의 색으로 표시합니다.</value>
-  </data>
   <data name="DiscardJunkWarning" xml:space="preserve">
     <value>되돌릴 수 없습니다.</value>
   </data>
@@ -263,5 +257,8 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   </data>
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>Zodiac 제작에는 분해로만 얻는 부품 8종이 필요합니다. Reliquary가 낡은 아이템을 개당 3,000길에 사서 부품이 모이거나 이 금액을 다 쓸 때까지 분해합니다. 부품 하나에 평균 약 6번이 걸려 무기당 약 130,000길이 듭니다. 0이면 구매하지 않습니다.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>테마</value>
   </data>
 </root>

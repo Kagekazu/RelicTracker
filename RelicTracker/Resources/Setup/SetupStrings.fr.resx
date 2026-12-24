@@ -243,12 +243,6 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   <data name="SectionRunning" xml:space="preserve">
     <value>Pendant l'exécution d'une étape</value>
   </data>
-  <data name="UseDalamudTheme" xml:space="preserve">
-    <value>Utiliser le thème de Dalamud</value>
-  </data>
-  <data name="UseDalamudThemeTooltip" xml:space="preserve">
-    <value>Affiche Reliquary avec les couleurs de votre thème Dalamud au lieu du bleu nuit et de l'or.</value>
-  </data>
   <data name="DiscardJunkWarning" xml:space="preserve">
     <value>C'est irréversible.</value>
   </data>
@@ -263,5 +257,8 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   </data>
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>Les objets du Zodiaque demandent 8 pièces anciennes qui ne viennent que du recyclage. Reliquary achète les objets anciens à 3 000 gils pièce et les recycle jusqu'à obtenir les pièces ou dépenser cette somme. Une pièce demande environ 6 essais en moyenne, soit environ 130 000 gils par arme. À 0, rien n'est acheté.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Thème</value>
   </data>
 </root>

@@ -41,7 +41,7 @@ public sealed partial class PluginUI
         int total = lines.Sum(line => line.Jobs);
         ImGui.TextColored(HeaderColor, UltimatesStrings.UltimateWeapons);
         ImGui.SameLine();
-        ImGui.TextColored(owned.Sum() == total ? GoodColor : MutedColor, Loc.Format(UltimatesStrings.OwnedTotal, owned.Sum(), total));
+        ImGui.TextColored(MutedColor, Loc.Format(UltimatesStrings.OwnedTotal, owned.Sum(), total));
 
         bool inventoryLinked = MogVaultIpc.IsReady;
         if (inventoryLinked || CollectActive)
@@ -91,7 +91,7 @@ public sealed partial class PluginUI
                 ImGui.SetTooltip(GameText.Duty(lines[i].Duty, lines[i].CollectType));
             }
 
-            ImGui.TextColored(owned[i] == lines[i].Jobs ? GoodColor : MutedColor, $"{owned[i]}/{lines[i].Jobs}");
+            ImGui.TextColored(MutedColor, $"{owned[i]}/{lines[i].Jobs}");
         }
 
         var items = GameText.Sheet<Item>();

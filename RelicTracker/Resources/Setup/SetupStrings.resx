@@ -242,12 +242,6 @@
   <data name="SectionRunning" xml:space="preserve">
     <value>While a step runs</value>
   </data>
-  <data name="UseDalamudTheme" xml:space="preserve">
-    <value>Use Dalamud theme</value>
-  </data>
-  <data name="UseDalamudThemeTooltip" xml:space="preserve">
-    <value>Shows Reliquary in the colors of your own Dalamud theme instead of its navy and gold.</value>
-  </data>
   <data name="DiscardJunkWarning" xml:space="preserve">
     <value>This can't be undone.</value>
   </data>
@@ -262,5 +256,8 @@
   </data>
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>The Zodiac crafts need 8 aged parts that only come from desynthesis. Reliquary buys the Aged items for 3,000 gil each and desynthesizes them until it has the parts or has spent this much. A part takes about 6 tries on average, so one weapon costs around 130,000 gil. Set it to 0 to never buy them.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Theme</value>
   </data>
 </root>

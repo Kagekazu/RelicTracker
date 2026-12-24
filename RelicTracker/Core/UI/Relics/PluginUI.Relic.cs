@@ -378,7 +378,7 @@ public sealed partial class PluginUI
         if (LucisToolShortcut.IsUnlocked(line, ownership, slotIndex))
         {
             ImGui.TextColored(
-                GoodColor,
+                Theme.Colors.Text,
                 Loc.Format(RelicsStrings.SkipTheGrindBuyThisLucisToolFromACalamitySalvagerForGil, LucisToolShortcut.SalvagerGil));
             ImGui.TextColored(
                 MutedColor,
