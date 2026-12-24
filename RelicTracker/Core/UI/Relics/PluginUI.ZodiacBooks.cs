@@ -375,7 +375,7 @@ public sealed partial class PluginUI
         bool Held() => ZodiacProgress.CurrentBook() is { } held && held.NoteId != finishedNote;
         return RunAction(
             RelicsStrings.RunnerGetBook,
-            () => new TalkTrade(new GameTradeWorld(GJusana, MorDhona), () => Environment.TickCount64, IsMenuEntry, string.Empty, IsBuyQuestion, Held, menuHandler: BookTalk),
+            () => new TalkTrade(new GameTradeWorld(GJusana, MorDhona), MappingTheRealmIpc.TripClock, IsMenuEntry, string.Empty, IsBuyQuestion, Held, menuHandler: BookTalk),
             Held,
             run => TalkFailureText(run, string.Empty));
     }
@@ -406,19 +406,19 @@ public sealed partial class PluginUI
                 () => BookFateZones(fates),
                 () => Svc.ClientState.TerritoryType,
                 done,
-                zone => new FateFarm(world, () => Environment.TickCount64, () => BookFateZones(fates).Contains(zone) ? [zone] : [],
+                zone => new FateFarm(world, MappingTheRealmIpc.TripClock, () => BookFateZones(fates).Contains(zone) ? [zone] : [],
                     () => done() || !BookFateZones(fates).Contains(zone), only, RunnerLog, BookFateChecks.LookMs, leadIns),
                 FarmFailureText,
                 farm => BookFateStatus(fates, farm, RelicsStrings.FarmWaitingMovingOn));
         }
 
-        FateFarm Stay() => new(world, () => Environment.TickCount64, () => BookFateZones(fates), done, only, RunnerLog, leadIns: leadIns);
+        FateFarm Stay() => new(world, MappingTheRealmIpc.TripClock, () => BookFateZones(fates), done, only, RunnerLog, leadIns: leadIns);
         if (config.HopWorldsForFates && MappingTheRealmIpc.CanVisitWorlds)
         {
             return RunAction(
                 RelicsStrings.RunnerBookFates,
                 () => new FateWorldTour(new GameWorldTravel(), () => Environment.TickCount64, GameWorldTravel.OtherWorlds(), () => BookFateZones(fates), done,
-                    (zone, home) => new FateFarm(world, () => Environment.TickCount64, () => BookFateZones(fates).Contains(zone) ? [zone] : [],
+                    (zone, home) => new FateFarm(world, MappingTheRealmIpc.TripClock, () => BookFateZones(fates).Contains(zone) ? [zone] : [],
                         () => done() || !BookFateZones(fates).Contains(zone), only, RunnerLog, home ? FateFarm.BookQuietMs : BookFateChecks.LookMs, leadIns),
                     Stay, RunnerLog),
                 done,
@@ -468,8 +468,8 @@ public sealed partial class PluginUI
                 Killed,
                 () => fates.Count > 0 && !fatesDone() ? FateFarm.Up(world, WithLeadIns(OpenBookFates(fates))) : (ushort)0,
                 fate => FateChains.TryGetValue(fate, out var second)
-                    ? new FateFarm(world, () => Environment.TickCount64, () => [Svc.ClientState.TerritoryType], fatesDone, [fate, second], RunnerLog, 0, [fate])
-                    : new FateFarm(world, () => Environment.TickCount64, () => [Svc.ClientState.TerritoryType], fatesDone, [fate], RunnerLog, 0)),
+                    ? new FateFarm(world, MappingTheRealmIpc.TripClock, () => [Svc.ClientState.TerritoryType], fatesDone, [fate, second], RunnerLog, 0, [fate])
+                    : new FateFarm(world, MappingTheRealmIpc.TripClock, () => [Svc.ClientState.TerritoryType], fatesDone, [fate], RunnerLog, 0)),
             // WahTools counts its own kills; a hunt that ends short of the book's count ends the round, not the loop.
             () => Killed() || hunt?.Succeeded == true,
             run => run.Error ?? (run.FailedFarm is { } farm ? FarmFailureText(farm) : null),

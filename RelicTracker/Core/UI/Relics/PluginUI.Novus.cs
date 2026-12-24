@@ -178,7 +178,7 @@ public sealed partial class PluginUI
         bool Received() => ZodiacProgress.ScrollStats(scroll) is not null;
         return RunAction(
             what,
-            () => new TalkTrade(new GameTradeWorld(Hubairtin, CentralThanalan), () => Environment.TickCount64,
+            () => new TalkTrade(new GameTradeWorld(Hubairtin, CentralThanalan), MappingTheRealmIpc.TripClock,
                 entry => string.Equals(entry, talk, StringComparison.OrdinalIgnoreCase) || TextMatches(obtain, entry),
                 SheetText<Item>(scroll, row => row.Name), shown => TextMatches(question, shown), Received, menuHandler: ScrollTalk),
             Received,

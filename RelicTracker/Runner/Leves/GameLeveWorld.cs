@@ -155,7 +155,7 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
             .FirstOrDefault();
 
     public string? TravelToSpot(Vector3 spot) =>
-        MappingTheRealmIpc.TryTravelToArea(Svc.ClientState.TerritoryType, spot, StartReach / 2, out var error) ? null : error;
+        MappingTheRealmIpc.TryTravelToArea(Svc.ClientState.TerritoryType, spot, LeveRun.SpotReach - 1, out var error, includeHeight: true) ? null : error;
 
     public bool Held => GameLeveBoard.Held(leve);
 
@@ -175,7 +175,7 @@ public sealed unsafe class GameLeveWorld(uint leve, Func<string, bool> isStartWa
         && Vector3.Distance(player.Position, spot.Position) <= StartReach * 1.5f;
 
     public string? TravelToStart() =>
-        start is not { } spot ? "no leve area" : MappingTheRealmIpc.TryTravelToArea(spot.Territory, spot.Position, StartReach, out var error) ? null : error;
+        start is not { } spot ? "no leve area" : MappingTheRealmIpc.TryTravelToArea(spot.Territory, spot.Position, StartReach, out var error, includeHeight: true) ? null : error;
 
     public bool Travelling => MappingTheRealmIpc.IsTravelling();
 

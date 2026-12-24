@@ -94,7 +94,7 @@ public sealed partial class PluginUI
     {
         if (showHelpers)
         {
-            ImGui.SetScrollHereY(0f);
+            ImGui.SetScrollY(0f);
         }
 
         var helpers = GetHelpers();

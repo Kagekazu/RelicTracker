@@ -285,6 +285,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerMapBuilding {
+            get {
+                return ResourceManager.GetString("RunnerMapBuilding", resourceCulture);
+            }
+        }
+
         internal static string RunnerTeleportAfterCombat {
             get {
                 return ResourceManager.GetString("RunnerTeleportAfterCombat", resourceCulture);

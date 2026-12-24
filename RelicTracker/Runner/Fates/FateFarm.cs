@@ -19,6 +19,9 @@ public interface IFateWorld
     ushort CurrentFate { get; }
     string? TravelToZone(uint territory);
     string? TravelToFate(uint territory, Vector3 position, float radius, bool includeHeight);
+    string? WalkTo(Vector3 spot, float radius);
+    Vector3? EscortNpc(ushort fate);
+    bool MobsNear(ushort fate, Vector3 spot, float range);
     bool Travelling { get; }
     bool TravelPausing { get; }
     string? TravelError { get; }
@@ -30,6 +33,7 @@ public interface IFateWorld
     string? StartFate(ushort fate);
     void AnswerFateNpc();
     void KeepFighting();
+    void PauseFighting(bool pause);
     void StopFighting();
     void ClearTarget();
     bool Repairing();
@@ -63,6 +67,11 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private const long StartTimeoutMs = 2 * 60_000;
     private const long StartStepMs = 1_000;
     private const long SkipTalkMs = 500;
+    private const float EscortGap = 12f;
+    private const float EscortFightGap = 20f;
+    private const float EscortReach = 3f;
+    private const long EscortWalkMs = 1_000;
+    private const long EscortRetryMs = 5_000;
 
     private enum Phase { Zone, Pick, StartFate, ToFate, Fight, Done }
 
@@ -80,6 +89,8 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private int exits;
     private long leftAt = -1;
     private bool fighting;
+    private bool following;
+    private long lastFollow = long.MinValue;
     private bool repairing;
     private int fatesInZone;
     private bool travelStarted;
@@ -406,7 +417,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                 // The game can report no FATE for a moment, many times in a row, while standing well inside one.
                 if (leftAt >= 0 && now - leftAt < LeftFateMs)
                 {
-                    KeepFighting(now);
+                    FightOrFollow(now);
                 }
                 else if (!running || world.CurrentFate != target)
                 {
@@ -435,7 +446,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                 }
                 else if (!IsStuck(now) || !LeaveFate(now))
                 {
-                    KeepFighting(now);
+                    FightOrFollow(now);
                 }
 
                 break;
@@ -536,6 +547,12 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
 
     private void FightOff(long now)
     {
+        if (following)
+        {
+            following = false;
+            world.PauseFighting(false);
+        }
+
         if (world.Travelling)
         {
             world.StopTravel();
@@ -547,6 +564,51 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
         else if (Engage())
         {
             KeepFighting(now);
+        }
+    }
+
+    private void FightOrFollow(long now)
+    {
+        if (world.Fates.FirstOrDefault(active => active.Id == target) is { Escort: true } escort)
+        {
+            Follow(escort, now);
+        }
+
+        if (phase == Phase.Fight && !following)
+        {
+            KeepFighting(now);
+        }
+    }
+
+    private void Follow(FateInfo escort, long now)
+    {
+        if (following && world.TravelStopped)
+        {
+            Fail(FarmFailure.Travel, world.TravelError);
+            return;
+        }
+
+        var spot = world.EscortNpc(target) ?? escort.Position;
+        var gap = Vector3.Distance(world.PlayerPosition, spot);
+        var attacked = world.InCombat || world.MobsNear(target, spot, EscortFightGap);
+        if (world.Travelling)
+        {
+            if (attacked && gap <= EscortGap)
+            {
+                world.StopTravel();
+            }
+        }
+        else if (gap > (attacked ? EscortFightGap : EscortGap)
+            && (lastFollow == long.MinValue || now - lastFollow >= (world.TravelError is null ? EscortWalkMs : EscortRetryMs)))
+        {
+            lastFollow = now;
+            world.WalkTo(spot, EscortReach);
+        }
+
+        if (following != world.Travelling)
+        {
+            following = !following;
+            world.PauseFighting(following);
         }
     }
 
@@ -573,6 +635,12 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
         if (fighting)
         {
             fighting = false;
+            if (following)
+            {
+                following = false;
+                world.StopTravel();
+            }
+
             world.StopFighting();
             if (dropTarget)
             {

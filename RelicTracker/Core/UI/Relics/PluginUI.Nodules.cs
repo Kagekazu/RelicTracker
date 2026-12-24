@@ -1,3 +1,4 @@
+using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
 using RelicTracker.Runner;
@@ -25,7 +26,7 @@ public sealed partial class PluginUI
         bool Held() => GetOnCharacterItemCount(nodule) > 0;
         return RunAction(
             Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(nodule)),
-            () => new TradeExchange(new GameTradeWorld(Syndony, MorDhona), () => Environment.TickCount64, entry => ScriptMatch.Same(line, entry), nodule, Held,
+            () => new TradeExchange(new GameTradeWorld(Syndony, MorDhona), MappingTheRealmIpc.TripClock, entry => ScriptMatch.Same(line, entry), nodule, Held,
                 isHarmless: IsHarmlessTradeQuestion, menuHandler: SyndonyTalk),
             Held,
             run => TradeFailureText(run.Failure, run.Detail ?? line));

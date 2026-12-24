@@ -72,7 +72,11 @@ public sealed partial class PluginUI
             ImGui.TableSetupColumn(GameText.Job(job), ImGuiTableColumnFlags.WidthFixed, Math.Max(iconSize, ImGui.CalcTextSize("WWW").X));
         }
 
-        ImGui.TableHeadersRow();
+        using (ImRaii.PushColor(ImGuiCol.Text, MutedColor))
+        {
+            ImGui.TableHeadersRow();
+        }
+
         var items = GameText.Sheet<Item>();
         var headerBg = ImGui.ColorConvertFloat4ToU32(Theme.Colors.Panel);
         foreach (var line in lines)
@@ -87,7 +91,7 @@ public sealed partial class PluginUI
                 ImGui.TableNextRow(ImGuiTableRowFlags.None, iconSize);
                 ImGui.TableNextColumn();
                 ImGui.AlignTextToFramePadding();
-                ImGui.TextUnformatted(GameText.Name(line.StepName(tier)));
+                ImGui.TextColored(MutedColor, GameText.Name(line.StepName(tier)));
                 foreach (var job in jobs)
                 {
                     ImGui.TableNextColumn();

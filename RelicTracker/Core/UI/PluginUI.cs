@@ -1,4 +1,5 @@
 using Dalamud.Interface;
+using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 using Genesis;
 using RelicTracker.IPC;
@@ -78,7 +79,11 @@ public sealed partial class PluginUI : ThemedWindow
         FlushInventoryCountInvalidation();
         FollowPlayerJob();
         trackerTabVisible = false;
-        if (page != Page.Setup)
+        if (page == Page.Setup)
+        {
+            DrawSetupHeader();
+        }
+        else
         {
             DrawTabs();
         }
@@ -149,6 +154,21 @@ public sealed partial class PluginUI : ThemedWindow
         ImGui.EndTabBar();
         drawnTab = page == Page.Upgrade ? Page.Collection : page;
         ImGui.TableNextColumn();
+        DrawThemeDots();
+    }
+
+    private void DrawSetupHeader()
+    {
+        var start = ImGui.GetCursorPos();
+        ImGui.SetCursorPos(start + new Vector2(Widgets.Available - Widgets.ThemeDotsWidth, 5f * ImGuiHelpers.GlobalScale));
+        DrawThemeDots();
+        ImGui.SetCursorPos(start);
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextColored(HeaderColor, SharedStrings.Setup);
+    }
+
+    private void DrawThemeDots()
+    {
         if (Widgets.ThemeDots(choice => choice == ThemeChoice.Dalamud ? SharedStrings.DalamudThemeTooltip : Loc.Format(SharedStrings.ThemeTooltip, choice)))
         {
             config.SelectedTheme = Theme.Choice;

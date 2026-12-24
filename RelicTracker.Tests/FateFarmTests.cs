@@ -49,6 +49,20 @@ public class FateFarmTests
             return null;
         }
 
+        public List<Vector3> Walks = [];
+        public Vector3? Escort { get; set; }
+        public bool Mobs { get; set; }
+        public bool Paused { get; set; }
+        public string? WalkTo(Vector3 spot, float radius)
+        {
+            Walks.Add(spot);
+            Travelling = true;
+            return null;
+        }
+
+        public Vector3? EscortNpc(ushort fate) => Escort;
+        public bool MobsNear(ushort fate, Vector3 spot, float range) => Mobs;
+        public void PauseFighting(bool pause) => Paused = pause;
         public void StopTravel() => Travelling = false;
         public bool Mounted { get; set; }
         public int Dismounts;
@@ -437,6 +451,72 @@ public class FateFarmTests
         Assert.Equal((1, untargets), (world.Stops, world.Untargets));
     }
 
+    private (FakeWorld World, FateFarm Farm) Escorting(Func<bool>? done = null)
+    {
+        var world = new FakeWorld { FateList = [Fate(642, 0, escort: true)], CurrentFate = 642 };
+        var farm = new FateFarm(world, () => now, () => [134], done ?? (() => false), [642]);
+        farm.Start();
+        Run(farm, 500);
+        Assert.Equal(FarmActivity.Fighting, farm.Activity);
+        return (world, farm);
+    }
+
+    [Fact]
+    public void AnEscortedNpcIsFollowedWithBossModPaused()
+    {
+        var (world, farm) = Escorting();
+        world.Escort = new(11, 0, 0);
+        Run(farm, 2_000);
+        Assert.Empty(world.Walks);
+
+        world.Escort = new(13, 0, 0);
+        Run(farm, 300);
+        Assert.Equal((1, new Vector3(13, 0, 0), true), (world.Walks.Count, world.Walks[0], world.Paused));
+
+        (world.PlayerPosition, world.Travelling) = (new(10, 0, 0), false);
+        Run(farm, 2_000);
+        Assert.Equal((1, false), (world.Walks.Count, world.Paused));
+
+        world.Escort = null;
+        world.FateList = [Fate(642, 40, escort: true)];
+        Run(farm, 300);
+        Assert.Equal(new Vector3(40, 0, 0), world.Walks[^1]);
+    }
+
+    [Fact]
+    public void AttackersNearTheEscortedNpcAreFoughtBeforeWalkingOn()
+    {
+        var (world, farm) = Escorting();
+        (world.Escort, world.Mobs) = (new(15, 0, 0), true);
+        Run(farm, 2_000);
+        Assert.Empty(world.Walks);
+
+        world.Escort = new(25, 0, 0);
+        Run(farm, 300);
+        Assert.Equal((1, true, true), (world.Walks.Count, world.Travelling, world.Paused));
+
+        world.PlayerPosition = new(14, 0, 0);
+        Run(farm, 300);
+        Assert.Equal((1, false, false), (world.Walks.Count, world.Travelling, world.Paused));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AFarmThatEndsWhileFollowingLeavesNothingPaused(bool inCombat)
+    {
+        var isDone = false;
+        var (world, farm) = Escorting(() => isDone);
+        world.Escort = new(30, 0, 0);
+        Run(farm, 300);
+        Assert.True(world.Paused);
+
+        (isDone, world.InCombat) = (true, inCombat);
+        Run(farm, 3_000);
+        Assert.Equal((!inCombat, false), (farm.Finished, world.Travelling));
+        Assert.True(inCombat ? !world.Paused : world.Stops == 1);
+    }
+
     [Fact]
     public void SaysWhatItIsDoingAndWhichFateItLeavesAlone()
     {
@@ -492,6 +572,10 @@ public class FateFarmTests
         public List<uint> ZoneTrips = [];
         public string? TravelToZone(uint territory) { ZoneTrips.Add(territory); return null; }
         public string? TravelToFate(uint territory, Vector3 position, float radius, bool includeHeight) => null;
+        public string? WalkTo(Vector3 spot, float radius) => null;
+        public Vector3? EscortNpc(ushort fate) => null;
+        public bool MobsNear(ushort fate, Vector3 spot, float range) => false;
+        public void PauseFighting(bool pause) { }
         public void StopTravel() { }
         public bool Mounted => false;
         public void Dismount() { }

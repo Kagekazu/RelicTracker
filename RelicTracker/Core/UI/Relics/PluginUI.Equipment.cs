@@ -101,7 +101,7 @@ public sealed partial class PluginUI
 
     private GearRepair Gear => field ??= new(
         new GameGearWorld(shown => RepairQuestions.Any(row => Svc.Data.GetExcelSheet<Addon>().GetRowOrDefault(row)?.Text is { } question && TextMatches(question, shown))),
-        () => Environment.TickCount64,
+        MappingTheRealmIpc.TripClock,
         () => config.RepairPercent);
 
     private void AddRepair(List<StepAction> actions) => actions.Add(new(

@@ -77,7 +77,7 @@ public sealed partial class PluginUI
         bool Done() => sandMissing() == 0 && !GameSandWindow.IsOpen;
         return RunAction(
             Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(CrystalSand)),
-            () => new TalkTrade(new GameTradeWorld(Ulan, Idyllshire), () => Environment.TickCount64,
+            () => new TalkTrade(new GameTradeWorld(Ulan, Idyllshire), MappingTheRealmIpc.TripClock,
                 ScriptOption(new ScriptMenu(DreamScript, SandMenuLine, [])), string.Empty, IsOurTrade, Done, window: Window, menuHandler: DreamFulfilled + 65536u),
             Done,
             run => run.Failure == TradeFailure.NoShopRow && run.Detail is { Length: > 0 } detail ? detail : TalkFailureText(run, string.Empty));

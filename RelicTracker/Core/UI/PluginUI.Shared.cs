@@ -70,9 +70,9 @@ public sealed partial class PluginUI
 
     private void EndStickyHeader()
     {
-        ImGui.Dummy(new Vector2(0, 2));
+        ImGui.Dummy(ImGuiHelpers.ScaledVector2(0f, 2f));
         ImGui.Separator();
-        ImGui.Dummy(new Vector2(0, 6));
+        ImGui.Dummy(ImGuiHelpers.ScaledVector2(0f, 6f));
     }
 
     private static void NextButton(string label) =>
@@ -246,7 +246,7 @@ public sealed partial class PluginUI
         }
 
         ImGui.TableSetupColumn(SharedStrings.Reward, ImGuiTableColumnFlags.WidthStretch);
-        ImGui.TableSetupColumn(SharedStrings.Owned, ImGuiTableColumnFlags.WidthFixed, ownedColumnWidth);
+        ImGui.TableSetupColumn(SharedStrings.Owned, ImGuiTableColumnFlags.WidthFixed, ownedColumnWidth * ImGuiHelpers.GlobalScale);
         ImGui.TableHeadersRow();
 
         foreach (var reward in rewards)
@@ -296,7 +296,7 @@ public sealed partial class PluginUI
 
     private void DrawNote(string note)
     {
-        const float listIndent = 8f;
+        var listIndent = 8f * ImGuiHelpers.GlobalScale;
         ImGui.PushTextWrapPos(0f);
         foreach (var raw in note.Replace("\r", string.Empty).Split('\n'))
         {

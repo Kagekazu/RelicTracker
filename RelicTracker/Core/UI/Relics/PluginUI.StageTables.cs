@@ -112,13 +112,14 @@ public sealed partial class PluginUI
         {
             int? group = row == 0 ? null : row - 1;
             ImGui.SetCursorPosY(ImGui.GetCursorPosY() + ((height - ImGui.GetTextLineHeight()) / 2f));
+            var next = FirstIncompleteArmorTier(set, ownership, group);
             ImGui.TextColored(group == armorGroup ? AccentColor : MutedColor, labels[row]);
             for (var tier = 0; tier < set.Tiers.Count; tier++)
             {
                 ImGui.TableNextColumn();
                 using var id = ImRaii.PushId(tier);
                 var (owned, total) = ArmorGroupProgress(set.Tiers[tier], ownership, group);
-                if (Widgets.Block("##block", $"{owned}/{total}", height, owned > 0 ? AccentColor : null, (float)owned / Math.Max(1, total),
+                if (Widgets.Block("##block", $"{owned}/{total}", height, owned > 0 && tier == next ? AccentColor : null, (float)owned / Math.Max(1, total),
                         group == armorGroup && tier == selected, total > 0 && owned >= total))
                 {
                     armorGroup = group;

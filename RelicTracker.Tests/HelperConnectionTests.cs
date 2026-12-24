@@ -165,6 +165,62 @@ public class HelperConnectionTests
     }
 
     [Fact]
+    public void ATripWaitsForAnotherPluginsWalkButNotForever()
+    {
+        var walking = true;
+        List<uint> trips = [];
+        Offer("MappingTheRealm.ApiVersion", () => 1);
+        Offer("MappingTheRealm.IsPathingForCaller", () => false);
+        Offer("MappingTheRealm.IsMoving", () => walking);
+        Offer("MappingTheRealm.Stop", new Action(() => { }));
+        Offer("MappingTheRealm.PathToTerritory", (uint zone, MappingTheRealmIpc.MovementOptions? _) =>
+        {
+            trips.Add(zone);
+            return Task.CompletedTask;
+        });
+
+        Assert.True(MappingTheRealmIpc.TryTravelToTerritory(1, out _));
+        Assert.True(MappingTheRealmIpc.IsTravelling());
+        Assert.Empty(trips);
+        walking = false;
+        MappingTheRealmIpc.IsTravelling();
+        Assert.Equal([1u], trips);
+
+        walking = true;
+        Assert.True(MappingTheRealmIpc.TryTravelToTerritory(2, out _));
+        Assert.True(MappingTheRealmIpc.IsTravelling());
+        typeof(MappingTheRealmIpc).GetField("_walkWaitUntil", BindingFlags.Static | BindingFlags.NonPublic)!.SetValue(null, 0L);
+        MappingTheRealmIpc.IsTravelling();
+        Assert.Equal([1u, 2u], trips);
+    }
+
+    [Fact]
+    public void TheTripClockStandsStillWhileTheZoneIsMapped()
+    {
+        var building = true;
+        TaskCompletionSource trip = new();
+        Offer("MappingTheRealm.ApiVersion", () => 1);
+        Offer("MappingTheRealm.IsPathingForCaller", () => !trip.Task.IsCompleted);
+        Offer("MappingTheRealm.Stop", new Action(() => { }));
+        Offer("MappingTheRealm.GetMeshStatus", () => (1u, false, false, false, building, 0.42f));
+        Offer("MappingTheRealm.PathToTerritory", (uint _, MappingTheRealmIpc.MovementOptions? _) => trip.Task);
+
+        Assert.True(MappingTheRealmIpc.TryTravelToTerritory(1, out _));
+        Assert.Equal(42, MappingTheRealmIpc.MapProgress);
+        var started = MappingTheRealmIpc.TripClock();
+        Thread.Sleep(50);
+        Assert.Equal(started, MappingTheRealmIpc.TripClock());
+
+        building = false;
+        MappingTheRealmIpc.TripClock();
+        Thread.Sleep(50);
+        Assert.True(MappingTheRealmIpc.TripClock() > started);
+        Assert.Null(MappingTheRealmIpc.MapProgress);
+        trip.SetResult();
+        Assert.False(MappingTheRealmIpc.IsTravelling());
+    }
+
+    [Fact]
     public void ANewTripWaitsUntilTheStoppedOneHasEnded()
     {
         List<(uint Zone, TaskCompletionSource Done)> trips = [];

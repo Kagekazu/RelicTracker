@@ -3,6 +3,8 @@ using Dalamud.Game.ClientState.Conditions;
 
 using ECommons;
 using Dalamud.Game.ClientState.Objects.Enums;
+using Dalamud.Game.ClientState.Objects.Types;
+using ECommons.GameFunctions;
 using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
@@ -67,6 +69,19 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
     public string? TravelToFate(uint territory, Vector3 position, float radius, bool includeHeight) =>
         MappingTheRealmIpc.TryTravelToArea(territory, position, radius, out var error, includeHeight) ? null : error;
 
+    public string? WalkTo(Vector3 spot, float radius) => MappingTheRealmIpc.TryWalkTo(Territory, spot, radius, out var error, includeHeight: true) ? null : error;
+
+    public Vector3? EscortNpc(ushort fate) =>
+        FateNpcs(fate).Where(npc => npc.OwnerId is 0 or NoNpc && !npc.IsHostile())
+            .OrderBy(npc => Vector3.Distance(npc.Position, PlayerPosition))
+            .FirstOrDefault()?.Position;
+
+    public bool MobsNear(ushort fate, Vector3 spot, float range) =>
+        FateNpcs(fate).Any(npc => npc.IsTargetable && Vector3.Distance(npc.Position, spot) <= range && npc.IsHostile());
+
+    private static IEnumerable<IBattleNpc> FateNpcs(ushort fate) =>
+        Svc.Objects.OfType<IBattleNpc>().Where(npc => !npc.IsDead && ((GameObject*)npc.Address)->FateId == fate);
+
     public bool Travelling => MappingTheRealmIpc.IsTravelling();
 
     public bool TravelPausing => MappingTheRealmIpc.Pausing;
@@ -105,7 +120,7 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
 
             if (Vector3.Distance(player.Position, waiting.Position) > waiting.Radius / 2)
             {
-                return MappingTheRealmIpc.TryTravelToArea(Territory, waiting.Position, waiting.Radius / 2, out var error) ? null : error;
+                return MappingTheRealmIpc.TryTravelToArea(Territory, waiting.Position, waiting.Radius / 2, out var error, includeHeight: true) ? null : error;
             }
 
             if (noStartNpcLogged.Add(fate))
@@ -147,7 +162,7 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
                 return MappingTheRealmIpc.TryTravelToObject(Territory, npc.Position, npc.BaseId, 0, out var error) ? null : error;
             }
 
-            return MappingTheRealmIpc.TryTravelToArea(Territory, npc.Position, TalkReach - 1, out var areaError) ? null : areaError;
+            return MappingTheRealmIpc.TryTravelToArea(Territory, npc.Position, TalkReach - 1, out var areaError, includeHeight: true) ? null : areaError;
         }
 
         if (Mounted)
@@ -206,6 +221,8 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
     public string? StartFighting() => BossModIpc.TryActivateFatePreset(out var error) ? null : error;
 
     public void KeepFighting() => BossModIpc.KeepPreset();
+
+    public void PauseFighting(bool pause) => BossModIpc.PausePreset(pause);
 
     public void StopFighting() => BossModIpc.DeactivatePreset();
 

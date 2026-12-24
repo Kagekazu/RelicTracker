@@ -849,6 +849,9 @@
   <data name="FarmSkipsFailed" xml:space="preserve">
     <value>{0} 건너뜀: 앞서 실패함</value>
   </data>
+  <data name="RunnerMapBuilding" xml:space="preserve">
+    <value>MappingTheRealm이 이 지역의 지도를 만드는 중: {0}%</value>
+  </data>
   <data name="RunnerTeleportAfterCombat" xml:space="preserve">
     <value>전투가 끝나면 텔레포</value>
   </data>

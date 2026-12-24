@@ -82,6 +82,8 @@ public sealed partial class PluginUI
         }
     }
 
+    private bool mainRunButtonDrawn;
+
     private void DrawMaterialsPage((string Expansion, string Name) selection)
     {
         if (DrawCatalogLoadError())
@@ -120,6 +122,7 @@ public sealed partial class PluginUI
             return;
         }
 
+        mainRunButtonDrawn = false;
         DrawKnightshopperStatus();
         var ownedLookup = CreateOwnedLookup();
         var query = materialFilter.Trim();
@@ -365,7 +368,9 @@ public sealed partial class PluginUI
                 Runner.Crafting.AgedParts.Sources.ContainsKey(material.ItemId) && config.AgedPartsGil < Runner.Crafting.AgedParts.Price ? MaterialsStrings.AgedPartsHint : string.Empty);
         }
 
-        ImGui.Separator();
+        var left = ImGui.GetCursorScreenPos();
+        ImGui.GetWindowDrawList().AddLine(left, left with { X = left.X + Widgets.Available }, ImGui.GetColorU32(ImGuiCol.Separator));
+        ImGui.Spacing();
     }
 
     private void DrawRunButton(string label, string runTitle, Func<List<StepAction>> actions, bool sameLine = true)
@@ -377,7 +382,10 @@ public sealed partial class PluginUI
 
         using (ImRaii.Disabled(stepRunner.IsRunning))
         {
-            if (Widgets.PrimaryButton(label + "##run_" + label))
+            var id = label + "##run_" + label;
+            var clicked = mainRunButtonDrawn ? ImGui.Button(id) : Widgets.PrimaryButton(id);
+            mainRunButtonDrawn = true;
+            if (clicked)
             {
                 var planned = actions();
                 if (planned.Count > 0)

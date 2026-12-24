@@ -16,14 +16,21 @@ internal static class MappingTheRealmIpc
     [EzIPC] private static Func<uint, MovementOptions?, Task?> PathToTerritory { get; set; } = null!;
     [EzIPC] private static Func<uint[], MovementOptions?, Task?> PathToNearestEobj { get; set; } = null!;
     [EzIPC] private static Func<uint, Task?> VisitWorld { get; set; } = null!;
+    [EzIPC] private static Func<bool> IsMoving { get; set; } = null!;
+    [EzIPC] private static Func<bool> IsPathfinding { get; set; } = null!;
+    [EzIPC] private static Func<(uint TerritoryId, bool GroundReady, bool FlightReady, bool JumpsReady, bool IsBuilding, float Progress)> GetMeshStatus { get; set; } = null!;
     [EzIPC] private static Action Stop { get; set; } = null!;
     private const long StopWaitMs = 5_000;
+    private const long WalkWaitMs = 5_000;
     private static Task? _route;
     private static Task? _stopped;
     private static long _stoppedAt;
     private static Func<Task?>? _next;
     private static string? _nextError;
     private static long _pausedUntil;
+    private static long? _walkWaitUntil;
+    private static long _mapBuildMs;
+    private static long? _mapBuildSeen;
     private const int MaxCombatRetries = 3;
     private const long CombatRetryMs = 1_000;
     private static Func<Task?>? _teleport;
@@ -47,6 +54,18 @@ internal static class MappingTheRealmIpc
     public static bool Pausing => _next is not null && _pausedUntil != 0;
 
     public static long PauseLeftMs => Pausing ? Math.Max(0, _pausedUntil - Environment.TickCount64) : 0;
+
+    public static int? MapProgress => _route is { IsCompleted: false } && GetMeshStatus() is { IsBuilding: true, GroundReady: false } map
+        ? (int)(Math.Clamp(map.Progress, 0f, 1f) * 100) : null;
+
+    public static long TripClock()
+    {
+        var now = Environment.TickCount64;
+        long? building = MapProgress is null ? null : now;
+        _mapBuildMs += building - _mapBuildSeen ?? 0;
+        _mapBuildSeen = building;
+        return now - _mapBuildMs;
+    }
 
     public static bool TryVisitWorld(uint worldId, out string? error) =>
         VisitingWorld = TryRoute(() => VisitWorld(worldId), out error, LeavesZone);
@@ -89,12 +108,12 @@ internal static class MappingTheRealmIpc
             StopOurs();
         }
 
-        _nextError = null;
+        (_nextError, _walkWaitUntil) = (null, null);
         var leaves = TeleportPause is not null && teleports?.Invoke() == true;
         var pause = leaves ? TeleportPause!() : 0;
         (_teleport, _attacked, _retries) = (leaves ? start : null, false, 0);
         _pausedUntil = pause > 0 || (leaves && InCombat()) ? Environment.TickCount64 + pause : 0;
-        if (_pausedUntil != 0 || Stopping)
+        if (_pausedUntil != 0 || Stopping || SomeoneWalks)
         {
             (_route, _next) = (null, start);
             return true;
@@ -104,6 +123,8 @@ internal static class MappingTheRealmIpc
     }
 
     private static bool Stopping => _stopped is { IsCompleted: false } && Environment.TickCount64 - _stoppedAt < StopWaitMs;
+
+    private static bool SomeoneWalks => IsMoving() || IsPathfinding();
 
     private static bool Begin(Func<Task?> start, out string? error)
     {
@@ -125,6 +146,12 @@ internal static class MappingTheRealmIpc
         {
             // The game refuses a teleport in combat, and that would end the step.
             if (Stopping || (_pausedUntil != 0 && (Environment.TickCount64 < _pausedUntil || InCombat())))
+            {
+                return true;
+            }
+
+            // MappingTheRealm refuses a route while it walks for another plugin.
+            if (SomeoneWalks && Environment.TickCount64 < (_walkWaitUntil ??= Environment.TickCount64 + WalkWaitMs))
             {
                 return true;
             }

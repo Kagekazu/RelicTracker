@@ -41,7 +41,7 @@ public sealed class LeveRun(ILeveWorld world, Func<long> clockMs, int retries, A
     private const long FightCheckMs = 1_000;
     private const long ReturnTimeoutMs = 3 * 60_000;
     private const long RunTimeoutMs = 30 * 60_000;
-    private const float SpotReach = 8f;
+    public const float SpotReach = 8f;
     private const long SpotQuietMs = 8_000;
     private const long LogMs = 10_000;
 

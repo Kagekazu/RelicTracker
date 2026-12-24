@@ -849,6 +849,9 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="FarmSkipsFailed" xml:space="preserve">
     <value>{0} est ignoré : échec précédent</value>
   </data>
+  <data name="RunnerMapBuilding" xml:space="preserve">
+    <value>MappingTheRealm prépare la carte de cette zone : {0} %</value>
+  </data>
   <data name="RunnerTeleportAfterCombat" xml:space="preserve">
     <value>Téléportation dès la fin du combat</value>
   </data>

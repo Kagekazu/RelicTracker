@@ -156,8 +156,8 @@ public sealed partial class PluginUI
             () =>
             {
                 var npc = new GameTradeWorld(npcId, territory);
-                return new CollectableHandIn(new GameCollectablesWorld(npc), () => Environment.TickCount64,
-                    () => new TalkTrade(npc, () => Environment.TickCount64, entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase),
+                return new CollectableHandIn(new GameCollectablesWorld(npc), MappingTheRealmIpc.TripClock,
+                    () => new TalkTrade(npc, MappingTheRealmIpc.TripClock, entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase),
                         string.Empty, null, () => new GameCollectablesWorld(npc).ShopOpen, menuHandler: shop),
                     tab, sources, done);
             },
@@ -179,7 +179,7 @@ public sealed partial class PluginUI
         var getCost = Loc.Format(RelicsStrings.RunnerManualGet, ItemDisplayNames.Resolve(trade.CostItem));
         var exchange = RunAction(
             Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(trade.Item)),
-            () => new TradeExchange(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64,
+            () => new TradeExchange(new GameTradeWorld(trade.Npc, trade.Territory), MappingTheRealmIpc.TripClock,
                 entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase), trade.Item, Received, Wanted, IsHarmlessTradeQuestion, trade.Shop),
             Received,
             run => TradeFailureText(run.Failure, run.Detail) ?? getCost);

@@ -266,7 +266,7 @@ public sealed partial class PluginUI
         bool ctrl = ImGui.GetIO().KeyCtrl;
         using (ImRaii.Disabled(!ctrl))
         {
-            if (ImGui.Button(Loc.Format(SetupStrings.ClearOldManualMarks, marks) + "##clear_manual_marks"))
+            if (Widgets.DangerButton(Loc.Format(SetupStrings.ClearOldManualMarks, marks) + "##clear_manual_marks"))
             {
                 progress.RelicStepDone.Clear();
                 progress.ArmorPieceDone.Clear();
@@ -284,7 +284,7 @@ public sealed partial class PluginUI
         using var card = Widgets.Card(SetupStrings.FfxivCollect);
         if (config.CollectCharacterId != 0)
         {
-            DrawStatusChip(ffxivCollect.IsLoading ? SetupStrings.Syncing : SetupStrings.Linked, ffxivCollect.IsLoading ? StatusChipKind.Warn : StatusChipKind.Ok);
+            DrawStatusChip(ffxivCollect.IsLoading ? SetupStrings.Syncing : SetupStrings.Linked, ffxivCollect.IsLoading ? StatusChipKind.Muted : StatusChipKind.Ok);
         }
         else
         {

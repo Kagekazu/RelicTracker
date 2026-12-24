@@ -215,7 +215,7 @@ public sealed partial class PluginUI
                 requests = plan();
                 var stock = MogVaultIpc.Locations(CharacterScope.CurrentContentId, [.. requests.Select(request => request.Item).Distinct()])
                     .Where(IsTakeable).Select(entry => new RetainerStock(entry.RetainerId, entry.ItemId, entry.Hq, entry.Quantity));
-                return run = new RetainerRestock(new GameRetainerWorld { Stock = [.. stock] }, () => Environment.TickCount64, requests);
+                return run = new RetainerRestock(new GameRetainerWorld { Stock = [.. stock] }, MappingTheRealmIpc.TripClock, requests);
             },
             () => (run is null ? plan() : requests).All(request => BagCount(request.Item, request.Hq) >= request.Target),
             failed => failed.Failure switch

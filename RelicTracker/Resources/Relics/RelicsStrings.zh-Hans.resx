@@ -846,6 +846,9 @@
   <data name="FarmSkipsFailed" xml:space="preserve">
     <value>跳过 {0}：之前未成功</value>
   </data>
+  <data name="RunnerMapBuilding" xml:space="preserve">
+    <value>MappingTheRealm 正在生成此区域的地图：{0}%</value>
+  </data>
   <data name="RunnerTeleportAfterCombat" xml:space="preserve">
     <value>脱离战斗后传送</value>
   </data>

@@ -849,6 +849,9 @@
   <data name="FarmSkipsFailed" xml:space="preserve">
     <value>{0}は対象外：先ほど失敗しました</value>
   </data>
+  <data name="RunnerMapBuilding" xml:space="preserve">
+    <value>MappingTheRealmがこのエリアの地図を作成中: {0}%</value>
+  </data>
   <data name="RunnerTeleportAfterCombat" xml:space="preserve">
     <value>戦闘が終わり次第テレポします</value>
   </data>

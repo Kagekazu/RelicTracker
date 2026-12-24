@@ -151,7 +151,7 @@ public sealed partial class PluginUI
             () =>
             {
                 before = MahatmaProgress(zodiac);
-                return new TalkTrade(new GameTradeWorld(shop.Npc, shop.Territory), () => Environment.TickCount64,
+                return new TalkTrade(new GameTradeWorld(shop.Npc, shop.Territory), MappingTheRealmIpc.TripClock,
                     IsMenuEntry, weaponName, shown => TextMatches(question.Value, shown), Bought, menuHandler: shop.CustomTalk);
             },
             Bought,

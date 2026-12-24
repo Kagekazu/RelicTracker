@@ -69,7 +69,7 @@ public sealed partial class PluginUI
         else if (CollectActive && ffxivCollect.IsLoading)
         {
             ImGui.SameLine();
-            DrawStatusChip(RelicsStrings.Syncing, StatusChipKind.Warn);
+            DrawStatusChip(RelicsStrings.Syncing, StatusChipKind.Muted);
         }
     }
 

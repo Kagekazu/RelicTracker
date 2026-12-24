@@ -304,7 +304,7 @@ public sealed partial class PluginUI
             : entry => string.Equals(entry, mainOption, StringComparison.OrdinalIgnoreCase);
         return RunAction(
             Loc.Format(RelicsStrings.RunnerTalkTo, mainOption),
-            () => new TalkTrade(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64, isMenuEntry, weaponName, expected, isDone,
+            () => new TalkTrade(new GameTradeWorld(trade.Npc, trade.Territory), MappingTheRealmIpc.TripClock, isMenuEntry, weaponName, expected, isDone,
                 upgradeWeapon: fromWeapon, menuHandler: talk.CustomTalk, weaponLine: weaponLine, isSceneQuestion: question => scene.Any(line => TextMatches(line, question))),
             isDone,
             run => TalkFailureText(run, weaponName));
@@ -323,7 +323,7 @@ public sealed partial class PluginUI
         var isMenuEntry = trade.Menu is { } menu ? ScriptOption(menu) : entry => string.Equals(entry, shopName, StringComparison.OrdinalIgnoreCase);
         return RunAction(
             Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(exchange.Item)),
-            () => new TradeExchange(new GameTradeWorld(trade.Npc, trade.Territory), () => Environment.TickCount64, isMenuEntry, exchange.Item, isDone, isHarmless: IsHarmlessTradeQuestion,
+            () => new TradeExchange(new GameTradeWorld(trade.Npc, trade.Territory), MappingTheRealmIpc.TripClock, isMenuEntry, exchange.Item, isDone, isHarmless: IsHarmlessTradeQuestion,
                 menuHandler: exchange.Shop),
             isDone,
             run => TradeFailureText(run.Failure, run.Detail));
@@ -350,7 +350,7 @@ public sealed partial class PluginUI
 
     private StepAction FarmAction(string what, IReadOnlyList<(string Name, uint Zone)> drops, Func<IReadOnlyList<uint>> zonesLeft) => RunAction(
         Loc.Format(RelicsStrings.RunnerFarmFates, what),
-        () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule, Gear), () => Environment.TickCount64, zonesLeft, log: RunnerLog),
+        () => new FateFarm(new GameFateWorld(catalog.Farming!.EscortRule, Gear), MappingTheRealmIpc.TripClock, zonesLeft, log: RunnerLog),
         () => zonesLeft().Count == 0,
         FarmFailureText,
         farm => $"{FarmNow(farm)}\n{FateFarm.Overview(drops, farm.ZonesLeft, farm.CurrentZone, ZoneName(farm.CurrentZone))}");
@@ -398,7 +398,7 @@ public sealed partial class PluginUI
         var farm = RunAction(
             Loc.Format(RelicsStrings.RunnerFarmOccult, itemNames),
             () => new OccultFarm(new GameOccultWorld(quest, occult.Content, fates, encounters), () => Environment.TickCount64, horn,
-                () => new TalkTrade(new GameTradeWorld(Jeffroy, PhantomVillage), () => Environment.TickCount64,
+                () => new TalkTrade(new GameTradeWorld(Jeffroy, PhantomVillage), MappingTheRealmIpc.TripClock,
                     entry => entry.Contains(content, StringComparison.OrdinalIgnoreCase), yes, null,
                     () => Svc.Condition[ConditionFlag.InDutyQueue] || Svc.Condition[ConditionFlag.WaitingForDutyFinder] || Svc.ClientState.TerritoryType == horn),
                 isDone),

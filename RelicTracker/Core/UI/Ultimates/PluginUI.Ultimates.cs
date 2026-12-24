@@ -85,7 +85,7 @@ public sealed partial class PluginUI
         for (int i = 0; i < lines.Count; i++)
         {
             ImGui.TableNextColumn();
-            ImGui.TextColored(HeaderColor, lines[i].ShortName);
+            ImGui.TextColored(MutedColor, lines[i].ShortName);
             if (ImGui.IsItemHovered())
             {
                 ImGui.SetTooltip(GameText.Duty(lines[i].Duty, lines[i].CollectType));
@@ -100,7 +100,7 @@ public sealed partial class PluginUI
             ImGui.TableNextRow(ImGuiTableRowFlags.None, iconSize);
             ImGui.TableNextColumn();
             ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted(GameText.Job(job));
+            ImGui.TextColored(MutedColor, GameText.Job(job));
             foreach (var line in lines)
             {
                 ImGui.TableNextColumn();

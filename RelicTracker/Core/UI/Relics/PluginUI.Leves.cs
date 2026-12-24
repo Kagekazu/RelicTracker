@@ -164,7 +164,7 @@ public sealed partial class PluginUI
             var returnQuestions = Svc.Data.GetExcelSheet<ECommons.ExcelServices.Sheets.QuestDialogueText>(name: "leve/LeveDirector");
             var warning = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Addon>().GetRowOrDefault(HomePointWarning)?.Text;
             bool IsReturn(string question) => returnQuestions.Take(2).Any(row => TextMatches(row.Value, question));
-            var run = new LeveRun(new GameLeveWorld(leve, question => warning is { } text && TextMatches(text, question), IsReturn), () => Environment.TickCount64, ui.config.LeveRetries,
+            var run = new LeveRun(new GameLeveWorld(leve, question => warning is { } text && TextMatches(text, question), IsReturn), MappingTheRealmIpc.TripClock, ui.config.LeveRetries,
                 message => RunnerLog($"Leve {leve}: {message}"));
             runs[run] = leve;
             return run;
@@ -218,7 +218,7 @@ public sealed partial class PluginUI
 
         private static TalkTrade? Talk(uint leve, Func<bool> leaving, Func<string, bool> isMenuEntry, Func<string?>? window = null, Func<string, bool>? question = null) =>
             Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Leve>().GetRowOrDefault(leve)?.LevelLevemete.ValueNullable is { } levemete
-                ? new TalkTrade(new GameTradeWorld(levemete.Object.RowId, levemete.Territory.RowId), () => Environment.TickCount64,
+                ? new TalkTrade(new GameTradeWorld(levemete.Object.RowId, levemete.Territory.RowId), MappingTheRealmIpc.TripClock,
                     isMenuEntry, string.Empty, question, () => leaving() && GameLeveBoard.Closed, window: window)
                 : null;
     }

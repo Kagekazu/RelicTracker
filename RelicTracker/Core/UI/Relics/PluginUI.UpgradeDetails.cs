@@ -1,3 +1,4 @@
+using Dalamud.Interface.Utility;
 using ECommons.ExcelServices;
 using Genesis;
 using RelicTracker.IPC;
@@ -380,7 +381,7 @@ public sealed partial class PluginUI
             pendingArmorFocus = null;
         }
 
-        ImGui.SetNextItemWidth(Math.Min(190, ImGui.GetContentRegionAvail().X));
+        ImGui.SetNextItemWidth(Math.Min(190f * ImGuiHelpers.GlobalScale, ImGui.GetContentRegionAvail().X));
         using (var picker = ImRaii.Combo("##ArmorSet", GameText.Name(sets[armorSetIndex].Name)))
         {
             if (picker)
