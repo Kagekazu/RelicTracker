@@ -205,7 +205,7 @@
     <value>Unterwegs aufgesammelten Ramsch wegwerfen</value>
   </data>
   <data name="DiscardJunkTooltip" xml:space="preserve">
-    <value>Sind höchstens 5 Inventarplätze frei, wirft Reliquary die Handwerksmaterialien aus seinen Kämpfen weg. Das lässt sich nicht rückgängig machen. Ausrüstung, Materialien für Relikte und alles, was du beim Start schon hattest, bleiben. Um ein Material zu schützen, behalte mindestens eins im Inventar.</value>
+    <value>Nach jedem Buch und jedem Reliktschritt, und wenn höchstens 5 Inventarplätze frei sind, wirft Reliquary die Handwerksmaterialien aus seinen Kämpfen weg. Das lässt sich nicht rückgängig machen. Ausrüstung, Materialien für Relikte und alles, was du schon hattest oder selbst besorgt hast, bleiben. Um ein Material zu schützen, behalte mindestens eins im Inventar.</value>
   </data>
   <data name="SectionGeneral" xml:space="preserve">
     <value>Allgemein</value>

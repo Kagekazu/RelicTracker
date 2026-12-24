@@ -235,7 +235,7 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
     <value>実行中に拾った不要品を捨てる</value>
   </data>
   <data name="DiscardJunkTooltip" xml:space="preserve">
-    <value>所持品の空きが5枠以下になると、Reliquaryは戦闘で手に入れた製作素材を捨てます。元には戻せません。装備、レリックに必要な素材、開始時に持っていたアイテムには触れません。残したい素材は、1個以上持っておいてください。</value>
+    <value>書1冊やレリックの1段階が終わるたび、および所持品の空きが5枠以下になったときに、Reliquaryは戦闘で手に入れた製作素材を捨てます。元には戻せません。装備、レリックに必要な素材、もともと持っていたアイテムや自分で手に入れたアイテムには触れません。残したい素材は、1個以上持っておいてください。</value>
   </data>
   <data name="SectionGeneral" xml:space="preserve">
     <value>全般</value>

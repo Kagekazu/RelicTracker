@@ -234,7 +234,7 @@
     <value>丢弃运行时捡到的杂物</value>
   </data>
   <data name="DiscardJunkTooltip" xml:space="preserve">
-    <value>背包空位不超过5格时，Reliquary会丢弃战斗中获得的制作素材，此操作无法撤销。装备、古武所需的素材以及开始时已有的物品都不会动。想保留某种素材，请在背包里至少留一个。</value>
+    <value>每完成一本书或一个古武步骤后，以及背包空位不超过5格时，Reliquary会丢弃战斗中获得的制作素材，此操作无法撤销。装备、古武所需的素材以及原本就有或自己获得的物品都不会动。想保留某种素材，请在背包里至少留一个。</value>
   </data>
   <data name="SectionGeneral" xml:space="preserve">
     <value>常规</value>

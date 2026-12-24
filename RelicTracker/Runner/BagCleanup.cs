@@ -6,6 +6,7 @@ public interface IBagWorld
 {
     bool Ready { get; }
     bool InCombat { get; }
+    bool JustKilled();
     bool CanDiscard { get; }
     int FreeSlots { get; }
     IReadOnlyList<BagItem> Items { get; }
@@ -35,22 +36,27 @@ public sealed class BagCleanup(IBagWorld world, Func<long> clockMs, Func<bool> e
     private uint refused;
     private int refusals;
     private bool cleaning;
+    private bool tidying;
     private bool warned;
     private bool junkLeft;
     private int free = int.MaxValue;
 
     public bool Full => free == 0 && !junkLeft;
 
-    public void Update(bool running)
+    public void Tidy() => tidying = true;
+
+    public void Update(bool running, bool ended = false)
     {
-        if (!running)
+        tidying &= running || ended;
+        if (!running && counts is null)
         {
-            Reset();
+            tidying = false;
             return;
         }
 
         var now = clockMs();
-        if (world.InCombat)
+        // The game may never report combat for an enemy that dies in one hit.
+        if (running && (world.InCombat || world.JustKilled()))
         {
             lastFight = now;
         }
@@ -67,7 +73,8 @@ public sealed class BagCleanup(IBagWorld world, Func<long> clockMs, Func<bool> e
         Settle(items, now);
         List<BagItem> junk = enabled() ? [.. items.Where(item => loot.Contains(item.Item) && world.IsJunk(item.Item))] : [];
         junkLeft = junk.Count > 0;
-        cleaning = junkLeft && (cleaning || free <= LowSlots);
+        tidying &= junkLeft;
+        cleaning = junkLeft && (tidying || (running && (cleaning || free <= LowSlots)));
         if (cleaning)
         {
             if (pending is null && now >= nextTry && world.CanDiscard)
@@ -92,6 +99,17 @@ public sealed class BagCleanup(IBagWorld world, Func<long> clockMs, Func<bool> e
         }
 
         Report();
+        if (!running)
+        {
+            free = int.MaxValue;
+            if (!junkLeft)
+            {
+                Forget();
+            }
+
+            return;
+        }
+
         if (free > LowSlots)
         {
             warned = false;
@@ -161,8 +179,9 @@ public sealed class BagCleanup(IBagWorld world, Func<long> clockMs, Func<bool> e
         }
     }
 
-    private void Reset()
+    public void Forget()
     {
+        tidying = false;
         if (counts is null)
         {
             return;

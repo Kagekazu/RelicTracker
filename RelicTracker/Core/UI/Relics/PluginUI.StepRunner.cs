@@ -32,18 +32,25 @@ public sealed partial class PluginUI
         if (!Svc.ClientState.IsLoggedIn && !MappingTheRealmIpc.VisitingWorld)
         {
             StopStepRunner();
+            JunkCleanup.Forget();
         }
 
         if (CharacterScope.CurrentContentId is not 0 and var character && character != runningCharacter)
         {
             StopStepRunner();
+            JunkCleanup.Forget();
             runningCharacter = character;
         }
 
         YesAlreadyPause.Set(stepRunner.IsRunning || chainLine is not null || _leavingBell is { Finished: false });
         var wasRunning = stepRunner.IsRunning;
-        JunkCleanup.Update(wasRunning || chainLine is not null);
+        JunkCleanup.Update(wasRunning || chainLine is not null, stepRunner.Finished);
         stepRunner.Update();
+        if (wasRunning && stepRunner.Finished)
+        {
+            JunkCleanup.Tidy();
+        }
+
         if (wasRunning && stepRunner.FailedAction is { } failed)
         {
             RunnerLog($"Step failed: {failed}: {stepRunner.Error}");

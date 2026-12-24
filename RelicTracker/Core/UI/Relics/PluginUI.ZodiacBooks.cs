@@ -30,7 +30,17 @@ public sealed partial class PluginUI
             () =>
             {
                 var checks = new BookFateChecks();
-                return new ProgressLoop(() => Environment.TickCount64, Complete, () => BookProgress(atma), () => PlanBookRound(atma, job, checks));
+                var finished = ZodiacProgress.BooksDone(atma);
+                return new ProgressLoop(() => Environment.TickCount64, Complete, () => BookProgress(atma), () =>
+                {
+                    if (ZodiacProgress.BooksDone(atma) is var books && books > finished)
+                    {
+                        finished = books;
+                        JunkCleanup.Tidy();
+                    }
+
+                    return PlanBookRound(atma, job, checks);
+                });
             },
             Complete,
             LoopOutcome,

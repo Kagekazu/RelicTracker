@@ -234,7 +234,7 @@
     <value>Discard junk picked up while running</value>
   </data>
   <data name="DiscardJunkTooltip" xml:space="preserve">
-    <value>When 5 or fewer bag slots are free, Reliquary discards the crafting materials its fights brought in. This can't be undone. It never touches gear, materials that relics need, or items you already had when you pressed start. To protect a material, keep at least one in your bags.</value>
+    <value>After every book and relic step, and when 5 or fewer bag slots are free, Reliquary discards the crafting materials its fights brought in. This can't be undone. It never touches gear, materials that relics need, or items you already had or got yourself. To protect a material, keep at least one in your bags.</value>
   </data>
   <data name="SectionGeneral" xml:space="preserve">
     <value>General</value>

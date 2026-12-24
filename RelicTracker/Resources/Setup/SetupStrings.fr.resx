@@ -235,7 +235,7 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
     <value>Jeter les objets inutiles ramassés en route</value>
   </data>
   <data name="DiscardJunkTooltip" xml:space="preserve">
-    <value>Quand il reste 5 emplacements libres ou moins, Reliquary jette les matériaux d'artisanat obtenus pendant ses combats. C'est irréversible. Il ne touche jamais à l'équipement, aux matériaux utiles aux reliques ni aux objets que vous aviez déjà au démarrage. Pour protéger un matériau, gardez-en au moins un dans votre inventaire.</value>
+    <value>Après chaque livre et chaque étape de relique, et quand il reste 5 emplacements libres ou moins, Reliquary jette les matériaux d'artisanat obtenus pendant ses combats. C'est irréversible. Il ne touche jamais à l'équipement, aux matériaux utiles aux reliques ni aux objets que vous aviez déjà ou que vous avez obtenus vous-même. Pour protéger un matériau, gardez-en au moins un dans votre inventaire.</value>
   </data>
   <data name="SectionGeneral" xml:space="preserve">
     <value>Général</value>

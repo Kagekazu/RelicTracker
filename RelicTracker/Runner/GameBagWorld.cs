@@ -1,5 +1,7 @@
 using Dalamud.Game.ClientState.Conditions;
+using Dalamud.Game.ClientState.Objects.Types;
 using ECommons;
+using ECommons.GameFunctions;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
 
@@ -28,10 +30,28 @@ public sealed unsafe class GameBagWorld(Func<uint, bool> isWanted) : IBagWorld
         5, // Raids
     ];
 
+    private ulong enemy;
+
     public bool Ready => Svc.Objects.LocalPlayer is not null && !Svc.Condition[ConditionFlag.BetweenAreas]
                          && Pages.All(page => Container(page) is var bag && bag != null && bag->IsLoaded);
 
     public bool InCombat => Svc.Condition[ConditionFlag.InCombat];
+
+    public bool JustKilled()
+    {
+        if (Svc.Targets.Target is IBattleNpc { IsDead: false } target && target.IsHostile())
+        {
+            enemy = target.GameObjectId;
+        }
+
+        if (enemy == 0 || Svc.Objects.SearchById(enemy) is not { IsDead: true })
+        {
+            return false;
+        }
+
+        enemy = 0;
+        return true;
+    }
 
     public bool CanDiscard => !InCombat && !InDungeon && !GenericHelpers.IsOccupied() && Svc.Objects.LocalPlayer is { IsCasting: false, IsDead: false };
 

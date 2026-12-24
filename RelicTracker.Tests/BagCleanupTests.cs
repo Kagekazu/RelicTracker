@@ -15,6 +15,8 @@ public class BagCleanupTests
         public readonly Dictionary<int, (uint Item, int Count)> Held = [];
         public bool Ready { get; set; } = true;
         public bool InCombat { get; set; }
+        public bool Killed;
+        public bool JustKilled() => Killed;
         public bool CanDiscard => !InCombat;
         public bool Refuses, Ignores;
         public int Tries;
@@ -57,6 +59,15 @@ public class BagCleanupTests
         for (var tick = 0; tick < seconds * 10; tick++)
         {
             cleanup.Update(true);
+            now += 100;
+        }
+    }
+
+    private void Idle(bool ended = false)
+    {
+        for (var tick = 0; tick < 200; tick++)
+        {
+            cleanup.Update(false, ended);
             now += 100;
         }
     }
@@ -172,17 +183,92 @@ public class BagCleanupTests
     }
 
     [Fact]
-    public void TheNextRunStartsOver()
+    public void LootLeftByTheRunBeforeStillCounts()
     {
         Run(1);
         Loot(0, 4, Shell);
         Run();
-        cleanup.Update(false);
-        Run(1);
+        Idle();
+        Assert.Equal(4, bags.Held.Count);
         Loot(4, 5, Hide);
         Run();
-        Assert.Equal(4, bags.Held.Count);
-        Assert.All(bags.Held.Values, held => Assert.Equal(Shell, held.Item));
+        Assert.Empty(bags.Held);
+    }
+
+    [Fact]
+    public void MoreOfItGotBetweenRunsMakesItThePlayers()
+    {
+        Run(1);
+        Loot(0, 4, Shell);
+        Run();
+        Idle();
+        bags.Held.Clear();
+        Idle();
+        bags.Fill(0, 2, Shell);
+        Idle();
+        Loot(2, 7, Shell);
+        Run();
+        Assert.Equal(7, bags.Held.Count);
+    }
+
+    [Fact]
+    public void AnotherCharacterStartsOver()
+    {
+        Run(1);
+        Loot(0, 4, Shell);
+        Run();
+        cleanup.Forget();
+        Loot(4, 6, Shell);
+        Run();
+        Assert.Equal(6, bags.Held.Count);
+    }
+
+    [Fact]
+    public void AKillWithoutCombatStillCountsAsAFight()
+    {
+        Run(1);
+        bags.Killed = true;
+        bags.Fill(0, 5, Shell);
+        Run(1);
+        bags.Killed = false;
+        Run();
+        Assert.Empty(bags.Held);
+    }
+
+    [Fact]
+    public void AFinishedBookClearsJunkWithRoomLeftButNotWhatWasBought()
+    {
+        bags.Fill(0, 1, Relic);
+        Run(1);
+        Loot(1, 3, Shell);
+        Run();
+        bags.Fill(3, 4, Hide);
+        Run();
+        cleanup.Tidy();
+        Run();
+        Assert.Equal([0, 3], bags.Held.Keys.Order());
+        Assert.Equal([(Shell, 2)], reported);
+
+        Loot(4, 5, Shell);
+        Run();
+        Assert.Equal(3, bags.Held.Count);
+    }
+
+    [Fact]
+    public void AFinishedRunStillClearsItsJunkButAStoppedOneDoesnt()
+    {
+        Run(1);
+        Loot(0, 2, Shell);
+        Run();
+        cleanup.Tidy();
+        Idle();
+        Assert.Equal(2, bags.Held.Count);
+
+        Run(1);
+        cleanup.Tidy();
+        Idle(ended: true);
+        Assert.Empty(bags.Held);
+        Assert.Equal([(Shell, 2)], reported);
     }
 
     [Fact]
