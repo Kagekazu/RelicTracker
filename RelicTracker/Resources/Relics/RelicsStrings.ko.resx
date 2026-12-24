@@ -567,9 +567,6 @@
   <data name="FinishThisRelicFor" xml:space="preserve">
     <value>{0}의 유물 완성</value>
   </data>
-  <data name="AllJobsTable" xml:space="preserve">
-    <value>모든 직업 표</value>
-  </data>
   <data name="OpenToolCoffer" xml:space="preserve">
     <value>소지품에서 '{0}'을(를) 여세요. 현재 클래스의 도구를 얻을 수 있습니다.</value>
   </data>

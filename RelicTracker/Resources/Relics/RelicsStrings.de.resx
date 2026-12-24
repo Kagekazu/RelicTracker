@@ -564,9 +564,6 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="FinishThisRelicFor" xml:space="preserve">
     <value>Dieses Relikt für {0} abschließen</value>
   </data>
-  <data name="AllJobsTable" xml:space="preserve">
-    <value>Tabelle aller Jobs</value>
-  </data>
   <data name="OpenToolCoffer" xml:space="preserve">
     <value>Öffne „{0}“ aus deinem Inventar: Darin ist das Werkzeug für deine aktuelle Klasse.</value>
   </data>

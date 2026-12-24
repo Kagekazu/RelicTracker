@@ -74,7 +74,7 @@ public sealed partial class PluginUI
 
         ImGui.TableHeadersRow();
         var items = GameText.Sheet<Item>();
-        var headerBg = ImGui.ColorConvertFloat4ToU32(Theme.Colors.Accent.Dark with { W = 0.35f });
+        var headerBg = ImGui.ColorConvertFloat4ToU32(Theme.Colors.Panel);
         foreach (var line in lines)
         {
             using var lineId = ImRaii.PushId(line.CollectType);

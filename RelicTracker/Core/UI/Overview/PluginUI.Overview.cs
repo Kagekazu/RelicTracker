@@ -123,7 +123,7 @@ public sealed partial class PluginUI
         using var id = ImRaii.PushId($"{expansion}/{name}/{kind}");
         var selected = config.DetailCollectType == name && config.DetailExpansionId == expansion;
         var finished = done == total && total > 0;
-        if (DrawListEntry(itemId, GameText.Name(name), sub, finished ? $"{done}/{total} ✓" : $"{done}/{total}", finished ? GoodColor : MutedColor, selected, progress))
+        if (DrawListEntry(itemId, GameText.Name(name), sub, $"{done}/{total}", MutedColor, selected, finished ? null : progress, finished))
         {
             OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, expansion, name));
         }

@@ -243,12 +243,6 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   <data name="SectionRunning" xml:space="preserve">
     <value>段階の実行中</value>
   </data>
-  <data name="UseDalamudTheme" xml:space="preserve">
-    <value>Dalamudのテーマを使う</value>
-  </data>
-  <data name="UseDalamudThemeTooltip" xml:space="preserve">
-    <value>Reliquaryを紺と金ではなく、お使いのDalamudテーマの色で表示します。</value>
-  </data>
   <data name="DiscardJunkWarning" xml:space="preserve">
     <value>元には戻せません。</value>
   </data>
@@ -263,5 +257,8 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   </data>
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>ゾディアックの製作には、分解でしか手に入らない8種類の部品が必要です。Reliquaryは古びたアイテムを1個3,000ギルで購入し、部品がそろうかこの金額を使い切るまで分解します。1部品あたり平均約6回かかるため、武器1本で約130,000ギルです。0にすると購入しません。</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>テーマ</value>
   </data>
 </root>

@@ -34,7 +34,7 @@ public sealed partial class PluginUI
         int selected = Math.Clamp(inspectedTier ?? next, 0, tierCount - 1);
         using var series = ImRaii.PushId(weapon.CollectType);
         var picked = config.DetailJob;
-        selected = DrawJobPicker(weapon, jobs, slot, selected, ownership);
+        selected = DrawJobStageTable(weapon, jobs, slot, selected, ownership);
         if (config.DetailJob != picked)
         {
             return;
@@ -275,7 +275,7 @@ public sealed partial class PluginUI
         {
             var fraction = (float)items.Count(item => item.Mark == Done) / Math.Max(1, items.Count);
             ImGui.TextUnformatted(header);
-            Widgets.Bar(fraction, Widgets.Available, fraction >= 1f ? GoodColor : ProgressColor);
+            Widgets.Bar(fraction, Widgets.Available, fraction >= 1f ? MutedColor : AccentColor);
             foreach (var (mark, text) in items)
             {
                 DrawMarked(mark, text);
@@ -289,7 +289,7 @@ public sealed partial class PluginUI
     {
         ImGui.TextColored(MarkColor(mark), mark.ToString());
         ImGui.SameLine(0f, ImGui.GetFontSize() * 0.3f);
-        DrawWrapped(MarkColor(mark), text);
+        DrawWrapped(mark == Started ? Theme.Colors.Text : MutedColor, text);
     }
 
     private const int BookKillsGroup = 2;
@@ -299,7 +299,7 @@ public sealed partial class PluginUI
     // The game font has no ▸; » is plain Latin-1.
     private const char HeadingMark = StatusSplit.Heading;
 
-    private static System.Numerics.Vector4 MarkColor(char mark) => mark switch { Done => GoodColor, Started => Theme.Colors.Text, _ => MutedColor };
+    private static System.Numerics.Vector4 MarkColor(char mark) => mark is Done or Started ? AccentColor : MutedColor;
 
     private static List<(string Header, List<(char Mark, string Text)> Items)> BookObjectives(ZodiacBook book, ZodiacProgress.Book progress)
     {
@@ -404,7 +404,7 @@ public sealed partial class PluginUI
         var set = sets[armorSetIndex];
         var groups = ArmorGroups(set);
         ImGui.SameLine();
-        ImGui.Checkbox(RelicsStrings.ShowOwned + "##show_owned", ref showOwnedArmorPieces);
+        Widgets.Check(RelicsStrings.ShowOwned, ref showOwnedArmorPieces);
 
         using var setScope = ImRaii.PushId(set.Name);
         int selected = DrawArmorGroupTierTable(set, groups,
@@ -457,7 +457,7 @@ public sealed partial class PluginUI
                     ImGui.Spacing();
                 }
 
-                ImGui.TextColored(ProgressColor, role < groups.Count ? groups[role] : Loc.Format(RelicsStrings.SetNumber, role + 1));
+                ImGui.TextColored(HeaderColor, role < groups.Count ? groups[role] : Loc.Format(RelicsStrings.SetNumber, role + 1));
                 previousRole = role;
             }
 

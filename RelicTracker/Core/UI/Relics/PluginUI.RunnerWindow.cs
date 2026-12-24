@@ -67,7 +67,7 @@ public sealed partial class PluginUI
         }
         else if (stepRunner.Finished)
         {
-            ImGui.TextColored(GoodColor, RelicsStrings.RunnerDone);
+            ImGui.TextColored(HeaderColor, RelicsStrings.RunnerDone);
         }
 
         ImGui.PopTextWrapPos();
@@ -108,8 +108,8 @@ public sealed partial class PluginUI
                 continue;
             }
 
-            var (mark, color) = index < stepRunner.Done ? (Done, GoodColor)
-                : running ? (Started, HeaderColor)
+            var (mark, color) = index < stepRunner.Done ? (Done, AccentColor)
+                : running ? (Started, AccentColor)
                 : failed ? ('×', BadColor)
                 : (NotStarted, MutedColor);
             var left = ImGui.GetCursorPosX();
@@ -125,7 +125,7 @@ public sealed partial class PluginUI
             ImGui.TextColored(color, mark.ToString());
             ImGui.SameLine();
             ImGui.PushTextWrapPos(elapsedLeft - ImGui.GetStyle().ItemSpacing.X);
-            DrawWrapped(index < stepRunner.Done || running || failed ? Theme.Colors.Text : MutedColor, labels[index]);
+            DrawWrapped(running || failed ? Theme.Colors.Text : MutedColor, labels[index]);
             ImGui.PopTextWrapPos();
             var pause = !running || !MappingTheRealmIpc.Pausing ? null
                 : MappingTheRealmIpc.InCombat() ? RelicsStrings.RunnerTeleportAfterCombat
@@ -151,13 +151,13 @@ public sealed partial class PluginUI
 
         foreach (var line in status.Detail.Concat(status.Intro))
         {
-            DrawWrapped(MarkColor(line.TrimStart().FirstOrDefault()), line);
+            DrawWrapped(line.TrimStart().FirstOrDefault() == Started ? Theme.Colors.Text : MutedColor, line);
         }
 
         foreach (var group in status.Groups)
         {
             ImGui.TextUnformatted(group.Title);
-            Widgets.Bar(group.Fraction, RunnerWidth, group.Fraction >= 1f ? GoodColor : ProgressColor);
+            Widgets.Bar(group.Fraction, RunnerWidth, group.Fraction >= 1f ? MutedColor : AccentColor);
             if (config.ShowRunnerTargets)
             {
                 using var indent = ImRaii.PushIndent();

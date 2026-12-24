@@ -1,5 +1,6 @@
 using Dalamud.Configuration;
 using Dalamud.Plugin;
+using Genesis;
 
 namespace RelicTracker;
 
@@ -60,10 +61,11 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool HidePhyseosRelics { get; set; }
 
-    public bool ShowJobStageTable { get; set; }
-
     public bool ShowRunnerTargets { get; set; }
 
+    public ThemeChoice? SelectedTheme { get; set; }
+
+    // Only read, for users who never picked a theme since there are three.
     public bool UseDalamudTheme { get; set; }
 
     public uint ZodiacGrindContent { get; set; }

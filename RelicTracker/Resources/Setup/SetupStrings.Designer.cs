@@ -435,21 +435,15 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string Theme {
+            get {
+                return ResourceManager.GetString("Theme", resourceCulture);
+            }
+        }
+
         internal static string UpdateArtisanForRelicLists {
             get {
                 return ResourceManager.GetString("UpdateArtisanForRelicLists", resourceCulture);
-            }
-        }
-
-        internal static string UseDalamudTheme {
-            get {
-                return ResourceManager.GetString("UseDalamudTheme", resourceCulture);
-            }
-        }
-
-        internal static string UseDalamudThemeTooltip {
-            get {
-                return ResourceManager.GetString("UseDalamudThemeTooltip", resourceCulture);
             }
         }
 

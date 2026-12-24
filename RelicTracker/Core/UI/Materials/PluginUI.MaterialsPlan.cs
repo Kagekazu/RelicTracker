@@ -72,8 +72,8 @@ public sealed partial class PluginUI
     private void DrawMaterialsEntry(string expansion, string name, uint itemId, int shortCount, (string Expansion, string Name) selection)
     {
         using var id = ImRaii.PushId($"{expansion}/{name}");
-        var label = shortCount == 0 ? "✓" : Loc.Format(MaterialsStrings.CountShort, shortCount);
-        if (DrawListEntry(itemId, GameText.Name(name), null, label, shortCount == 0 ? GoodColor : ShortColor, selection == (expansion, name)))
+        var label = shortCount == 0 ? string.Empty : Loc.Format(MaterialsStrings.CountShort, shortCount);
+        if (DrawListEntry(itemId, GameText.Name(name), null, label, MutedColor, selection == (expansion, name), done: shortCount == 0))
         {
             config.SelectedExpansionId = expansion;
             config.TrackerLineFilter = name;
@@ -105,7 +105,7 @@ public sealed partial class PluginUI
         WrapSameLine(true, ImGui.GetFrameHeight() + ImGui.GetStyle().ItemInnerSpacing.X + ImGui.CalcTextSize(MaterialsStrings.IncludeReadyItems).X,
             ImGui.GetCursorScreenPos().X + ImGui.GetContentRegionAvail().X);
         bool showOwned = !config.HideCompleteMaterials;
-        if (ImGui.Checkbox(MaterialsStrings.IncludeReadyItems + "##include_ready_items", ref showOwned))
+        if (Widgets.Check(MaterialsStrings.IncludeReadyItems, ref showOwned))
         {
             config.HideCompleteMaterials = !showOwned;
             config.OnSettingChanged();
@@ -224,7 +224,7 @@ public sealed partial class PluginUI
             }
 
             var selected = title == current.Title;
-            if (Widgets.ChoiceButton($"{label}###section_{title}", selected, selected ? Theme.Colors.Accent.Bright : Theme.Colors.Text))
+            if (Widgets.ChoiceButton($"{label}###section_{title}", selected, selected ? AccentColor : Theme.Colors.Text))
             {
                 materialSection = title;
             }
@@ -237,7 +237,7 @@ public sealed partial class PluginUI
     private static int ShortCount(IEnumerable<ShoppingMaterialRow> rows) => rows.Count(row => row.Resolved && row.Short > 0);
 
     private static void DrawGroupSummary(int shortCount) =>
-        Widgets.Chip(shortCount > 0 ? Loc.Format(MaterialsStrings.CountShort, shortCount) : "✓", shortCount > 0 ? ShortColor : GoodColor);
+        Widgets.Chip(shortCount > 0 ? Loc.Format(MaterialsStrings.CountShort, shortCount) : "✓", shortCount > 0 ? Theme.Colors.Text : AccentColor);
 
     private void DrawMaterialGroup(MaterialGroup group, IReadOnlyList<ShoppingMaterialRow> rows, RelicLine line)
     {
@@ -634,7 +634,7 @@ public sealed partial class PluginUI
                 using var tierId = ImRaii.PushId(tier.CollectType);
                 using var card = Widgets.Card();
                 ImGui.AlignTextToFramePadding();
-                ImGui.TextColored(Theme.Colors.Accent.Bright, Loc.Format(MaterialsStrings.TierPieceCount, GameText.Name(tier.Label), have, tier.Pieces));
+                ImGui.TextColored(HeaderColor, Loc.Format(MaterialsStrings.TierPieceCount, GameText.Name(tier.Label), have, tier.Pieces));
                 if (purchases.Count > 0)
                 {
                     DrawRunButton(MaterialsStrings.BuyAll, $"{GameText.Name(armor.LineName)}: {GameText.Name(set.Name)} {GameText.Name(tier.Label)}",

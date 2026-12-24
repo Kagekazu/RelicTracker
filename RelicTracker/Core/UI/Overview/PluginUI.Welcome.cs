@@ -11,16 +11,16 @@ public sealed partial class PluginUI
     {
         ImGui.TextColored(HeaderColor, OverviewStrings.WelcomeTitle);
         ImGui.Spacing();
-        DrawWrapped(Theme.Colors.Text, OverviewStrings.WelcomeIntro);
+        DrawWrapped(MutedColor, OverviewStrings.WelcomeIntro);
         ImGui.Spacing();
         foreach (var step in new[] { OverviewStrings.WelcomeStepPick, OverviewStrings.WelcomeStepRead, OverviewStrings.WelcomeStepRun })
         {
-            DrawWrapped(Theme.Colors.Accent.Bright, step);
+            DrawWrapped(Theme.Colors.Text, step);
         }
 
         ImGui.Spacing();
         using var card = Widgets.Card(OverviewStrings.WelcomeBeforeYouStart);
-        DrawWrapped(MogVaultIpc.IsReady ? GoodColor : WarningColor,
+        DrawWrapped(MogVaultIpc.IsReady ? Theme.Colors.Text : WarningColor,
             MogVaultIpc.IsReady ? OverviewStrings.WelcomeMogVaultReady : OverviewStrings.WelcomeMogVaultMissing);
         var helpers = GetHelpers();
         DrawWrapped(Theme.Colors.Text, Loc.Format(OverviewStrings.WelcomeHelpers, helpers.Count(helper => helper.Ready), helpers.Count));

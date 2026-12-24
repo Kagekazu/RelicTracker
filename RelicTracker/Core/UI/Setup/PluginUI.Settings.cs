@@ -24,10 +24,9 @@ public sealed partial class PluginUI
                 config.OnSettingChanged();
             }
 
-            var dalamudTheme = config.UseDalamudTheme;
-            if (Widgets.SwitchRow(SetupStrings.UseDalamudTheme, ref dalamudTheme, SetupStrings.UseDalamudThemeTooltip))
+            if (Widgets.ThemeRow(SetupStrings.Theme))
             {
-                Theme.UseDalamudTheme = config.UseDalamudTheme = dalamudTheme;
+                config.SelectedTheme = Theme.Choice;
                 config.OnSettingChanged();
             }
 
@@ -388,7 +387,7 @@ public sealed partial class PluginUI
                  && ffxivCollect.Snapshot.CharacterId == config.CollectCharacterId)
         {
             ImGui.TextColored(
-                GoodColor,
+                MutedColor,
                 Loc.Format(SetupStrings.RelicsFoundUpdated, ffxivCollect.Snapshot.Owned.Count, refreshed.ToLocalTime()));
         }
 
