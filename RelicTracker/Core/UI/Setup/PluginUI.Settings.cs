@@ -24,12 +24,6 @@ public sealed partial class PluginUI
                 config.OnSettingChanged();
             }
 
-            if (Widgets.ThemeRow(SetupStrings.Theme))
-            {
-                config.SelectedTheme = Theme.Choice;
-                config.OnSettingChanged();
-            }
-
             DrawClearManualMarks();
         }
 

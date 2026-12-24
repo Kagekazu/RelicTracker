@@ -257,7 +257,4 @@
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>Zodiac 制作需要 8 种只能通过分解获得的部件。Reliquary 会以每个 3,000 金币购买陈旧物品并分解，直到集齐部件或用完此金额。每个部件平均约需 6 次，因此每把武器约需 130,000 金币。设为 0 则不购买。</value>
   </data>
-  <data name="Theme" xml:space="preserve">
-    <value>主题</value>
-  </data>
 </root>

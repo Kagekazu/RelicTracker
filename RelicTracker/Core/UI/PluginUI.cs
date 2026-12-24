@@ -76,6 +76,7 @@ public sealed partial class PluginUI : ThemedWindow
     protected override void DrawContent()
     {
         FlushInventoryCountInvalidation();
+        FollowPlayerJob();
         trackerTabVisible = false;
         if (page != Page.Setup)
         {

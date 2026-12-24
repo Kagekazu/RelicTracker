@@ -435,12 +435,6 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
-        internal static string Theme {
-            get {
-                return ResourceManager.GetString("Theme", resourceCulture);
-            }
-        }
-
         internal static string UpdateArtisanForRelicLists {
             get {
                 return ResourceManager.GetString("UpdateArtisanForRelicLists", resourceCulture);

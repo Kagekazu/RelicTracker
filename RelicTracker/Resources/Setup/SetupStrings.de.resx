@@ -228,7 +228,4 @@
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>Für die Zodiak-Herstellung braucht man 8 gealterte Teile, die es nur durch Verwertung gibt. Reliquary kauft die gealterten Gegenstände für je 3.000 Gil und verwertet sie, bis die Teile da sind oder dieser Betrag ausgegeben ist. Ein Teil braucht im Schnitt etwa 6 Versuche, eine Waffe kostet also rund 130.000 Gil. Bei 0 wird nie gekauft.</value>
   </data>
-  <data name="Theme" xml:space="preserve">
-    <value>Design</value>
-  </data>
 </root>

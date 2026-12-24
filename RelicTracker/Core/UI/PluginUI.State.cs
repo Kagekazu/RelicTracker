@@ -70,6 +70,7 @@ public sealed partial class PluginUI
 
     public void OpenTo(RelicItemTarget target)
     {
+        followedJob = PlayerJob.Current;
         inspectedTier = null;
         armorSelection = null;
         config.SelectedExpansionId = target.ExpansionId;

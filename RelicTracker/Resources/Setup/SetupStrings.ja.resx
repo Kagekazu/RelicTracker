@@ -258,7 +258,4 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>ゾディアックの製作には、分解でしか手に入らない8種類の部品が必要です。Reliquaryは古びたアイテムを1個3,000ギルで購入し、部品がそろうかこの金額を使い切るまで分解します。1部品あたり平均約6回かかるため、武器1本で約130,000ギルです。0にすると購入しません。</value>
   </data>
-  <data name="Theme" xml:space="preserve">
-    <value>テーマ</value>
-  </data>
 </root>

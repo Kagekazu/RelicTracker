@@ -7,6 +7,26 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
+    private Job followedJob;
+
+    private void FollowPlayerJob()
+    {
+        var current = PlayerJob.Current;
+        if (current == Job.ADV || current == followedJob || stepRunner.IsRunning || chainLine is not null)
+        {
+            return;
+        }
+
+        followedJob = current;
+        if (catalog.LinesFor(config.DetailExpansionId).FirstOrDefault(line => line.CollectType == config.DetailCollectType) is { } line
+            && line.JobList.IndexOf(current) is >= 0 and var slot
+            && current != JobOf(config.DetailJob)
+            && CurrentStepTier(line, slot, GetOwnership()) < VisibleTierCount(line))
+        {
+            SelectJob(line, current);
+        }
+    }
+
     private int DefaultJobSlot(RelicLine line, RelicOwnership ownership) =>
         RelicStatusService.DefaultJobSlot(
             line.JobList.IndexOf(PlayerJob.Current),

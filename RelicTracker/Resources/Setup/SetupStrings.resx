@@ -257,7 +257,4 @@
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>The Zodiac crafts need 8 aged parts that only come from desynthesis. Reliquary buys the Aged items for 3,000 gil each and desynthesizes them until it has the parts or has spent this much. A part takes about 6 tries on average, so one weapon costs around 130,000 gil. Set it to 0 to never buy them.</value>
   </data>
-  <data name="Theme" xml:space="preserve">
-    <value>Theme</value>
-  </data>
 </root>
