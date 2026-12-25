@@ -297,8 +297,7 @@ public sealed partial class PluginUI
             RelicsStrings.OwningTheseCreditsTheirTurnInMaterialsBelowForOneUpgrade,
             ImGuiTableFlags.BordersInnerV | ImGuiTableFlags.RowBg,
             ownedColumnWidth: 52,
-            showResolvedTooltip: false,
-            headerStyle: ImGuiTreeNodeFlags.NoTreePushOnOpen);
+            showResolvedTooltip: false);
     }
 
     private static string? NoteForDiscipline(string? note, int slotIndex)

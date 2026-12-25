@@ -1,3 +1,4 @@
+using Genesis;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Materials;
 
@@ -91,10 +92,10 @@ public sealed partial class PluginUI
 
     private static string JobCount(int count) => Loc.Format(count == 1 ? MaterialsStrings.OneJob : MaterialsStrings.CountJobs, count);
 
-    private bool DrawCollapsingSection(string configKey, string header, bool defaultOpen, ImGuiTreeNodeFlags style = ImGuiTreeNodeFlags.CollapsingHeader)
+    private bool DrawCollapsingSection(string configKey, string header, bool defaultOpen)
     {
         var isOpen = config.ExpandedMaterialSections.TryGetValue(configKey, out var saved) ? saved : defaultOpen;
-        var nodeOpen = ImGui.TreeNodeEx(header, isOpen ? style | ImGuiTreeNodeFlags.DefaultOpen : style);
+        var nodeOpen = Widgets.FoldSection(header, isOpen);
         if (nodeOpen != isOpen)
         {
             config.ExpandedMaterialSections[configKey] = nodeOpen;

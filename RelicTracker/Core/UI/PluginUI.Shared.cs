@@ -214,8 +214,7 @@ public sealed partial class PluginUI
         string blurb,
         ImGuiTableFlags tableFlags,
         float ownedColumnWidth,
-        bool showResolvedTooltip,
-        ImGuiTreeNodeFlags headerStyle = ImGuiTreeNodeFlags.CollapsingHeader)
+        bool showResolvedTooltip)
     {
         if (rewards.Count == 0)
         {
@@ -223,12 +222,12 @@ public sealed partial class PluginUI
         }
 
         var ownedCount = rewards.Count(row => row.Owned > 0);
-        if (!DrawCollapsingSection(configKey, header, ownedCount > 0, headerStyle))
+        if (!DrawCollapsingSection(configKey, header, ownedCount > 0))
         {
             return;
         }
 
-        ImGui.TextColored(MutedColor, blurb);
+        Widgets.TextWrapped(blurb, MutedColor);
         ImGui.Spacing();
 
         using var table = ImRaii.Table($"QuestRewards_{configKey}", 2, tableFlags, new(Widgets.Available, 0));

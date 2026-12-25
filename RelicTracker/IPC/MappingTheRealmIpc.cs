@@ -16,6 +16,7 @@ internal static class MappingTheRealmIpc
     [EzIPC] private static Func<uint, MovementOptions?, Task?> PathToTerritory { get; set; } = null!;
     [EzIPC] private static Func<uint[], MovementOptions?, Task?> PathToNearestEobj { get; set; } = null!;
     [EzIPC] private static Func<uint[], MovementOptions?, Task?> PathToNearestEnpc { get; set; } = null!;
+    [EzIPC] private static Func<ulong, float, float, bool, MovementOptions?, Task?> FollowObject { get; set; } = null!;
     [EzIPC] private static Func<uint, Task?> VisitWorld { get; set; } = null!;
     [EzIPC] private static Func<bool> IsMoving { get; set; } = null!;
     [EzIPC] private static Func<bool> IsPathfinding { get; set; } = null!;
@@ -42,7 +43,7 @@ internal static class MappingTheRealmIpc
 
     public static bool IsEnabled => IpcGate.IsLoaded(InternalName);
 
-    public static bool IsReady => ApiVersion() > 0 && IpcGate.HasFunction("MappingTheRealm.IsPathingForCaller");
+    public static bool IsReady => ApiVersion() > 0 && IpcGate.HasFunction("MappingTheRealm.StopAsync");
 
     public static bool CanVisitWorlds => IsReady && IpcGate.HasFunction("MappingTheRealm.VisitWorld");
 
@@ -55,6 +56,8 @@ internal static class MappingTheRealmIpc
     public static bool Pausing => _next is not null && _pausedUntil != 0;
 
     public static long PauseLeftMs => Pausing ? Math.Max(0, _pausedUntil - Environment.TickCount64) : 0;
+
+    public static bool StandingStill => _route is { IsCompleted: false } && !SomeoneWalks;
 
     public static int? MapProgress => _route is { IsCompleted: false } && GetMeshStatus() is { IsBuilding: true, GroundReady: false } map
         ? (int)(Math.Clamp(map.Progress, 0f, 1f) * 100) : null;
@@ -77,11 +80,14 @@ internal static class MappingTheRealmIpc
     public static bool TryTravelToObject(uint territoryId, Vector3 position, uint dataId, float range, out string? error) =>
         TryRoute(() => PathToInteractable(territoryId, position, dataId, range, null), out error, () => LeavesFor(territoryId));
 
-    public static bool TryTravelToArea(uint territoryId, Vector3 center, float radius, out string? error, bool includeHeight = false) =>
-        TryRoute(() => PathToArea(territoryId, center, radius, includeHeight, null), out error, () => LeavesFor(territoryId));
+    public static bool TryTravelToArea(uint territoryId, Vector3 center, float radius, out string? error, bool includeHeight = false, bool land = false) =>
+        TryRoute(() => PathToArea(territoryId, center, radius, includeHeight, land ? new() { LandAndDismount = true } : null), out error, () => LeavesFor(territoryId));
 
     public static bool TryWalkTo(uint territoryId, Vector3 center, float radius, out string? error, bool includeHeight = false) =>
-        TryRoute(() => PathToArea(territoryId, center, radius, includeHeight, new() { UseMount = false, UseFlight = false, UseAetherytes = false, UseAethernet = false, UseWarps = false, UseChocoboPorter = false }), out error);
+        TryRoute(() => PathToArea(territoryId, center, radius, includeHeight, new() { StayInZone = true, UseMount = false, UseFlight = false, UseAetherytes = false, UseAethernet = false, UseWarps = false, UseChocoboPorter = false }), out error);
+
+    public static bool TryApproach(ulong objectId, float reach, float gap, out string? error) =>
+        TryRoute(() => FollowObject(objectId, reach, gap, true, null), out error);
 
     public static bool TryTravelToTerritory(uint territoryId, out string? error) =>
         TryRoute(() => PathToTerritory(territoryId, null), out error, () => LeavesFor(territoryId));
@@ -201,6 +207,8 @@ internal static class MappingTheRealmIpc
     // From MappingTheRealm's docs/MovementOptions.cs (via Questionable); null leaves its own settings.
     internal sealed record MovementOptions
     {
+        public bool? StayInZone { get; init; }
+        public bool? LandAndDismount { get; init; }
         public string? Profile { get; init; }
         public bool? PreferCheapest { get; init; }
         public bool? PreferFastest { get; init; }

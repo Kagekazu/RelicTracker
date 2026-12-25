@@ -26,6 +26,7 @@ public class FateFarmTests
         public ushort CurrentFate { get; set; }
         public bool Travelling { get; set; }
         public bool TravelPausing { get; set; }
+        public bool TravelIdle { get; set; }
         public List<uint> ZoneTrips = [];
         public List<Vector3> FateTrips = [];
         public List<float> Radii = [];
@@ -53,11 +54,10 @@ public class FateFarmTests
         public Vector3? Escort { get; set; }
         public bool Mobs { get; set; }
         public bool Paused { get; set; }
-        public string? WalkTo(Vector3 spot, float radius)
+        public void FollowEscort(ushort fate, Vector3 spot, float reach, float gap)
         {
             Walks.Add(spot);
             Travelling = true;
-            return null;
         }
 
         public Vector3? EscortNpc(ushort fate) => Escort;
@@ -555,6 +555,39 @@ public class FateFarmTests
         Assert.Equal((1, FarmActivity.FightingOff), (world.Starts, farm.Activity));
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AnAttackThatHoldsUpATripIsFoughtOffBeforeTravellingOn(bool toZone)
+    {
+        var world = new FakeWorld { FateList = [Fate(7, 100)] };
+        var farm = new FateFarm(world, () => now, () => [134]);
+        farm.Start();
+        Run(farm, 300);
+        if (toZone)
+        {
+            world = new FakeWorld { Territory = 1, Travelling = true };
+            farm = new FateFarm(world, () => now, () => [134]);
+            farm.Start();
+            world.Travelling = true;
+        }
+
+        world.InCombat = true;
+        Run(farm, 10_000);
+        Assert.Equal((true, 0), (world.Travelling, world.Starts));
+
+        world.TravelIdle = true;
+        Run(farm, 2_000);
+        Assert.Equal((true, 0), (world.Travelling, world.Starts));
+        Run(farm, 1_500);
+        Assert.Equal((false, 1, FarmActivity.FightingOff), (world.Travelling, world.Starts, farm.Activity));
+
+        (world.InCombat, world.TravelIdle) = (false, false);
+        Run(farm, 300);
+        Assert.Equal((1, false), (world.Stops, farm.Finished));
+        Assert.Equal(toZone ? 1 : 2, toZone ? world.ZoneTrips.Count : world.FateTrips.Count);
+    }
+
     private sealed class StuckWorld : IFateWorld
     {
         public uint Territory { get; set; }
@@ -567,12 +600,13 @@ public class FateFarmTests
         public ushort CurrentFate => 0;
         public bool Travelling => false;
         public bool TravelPausing => false;
+        public bool TravelIdle => false;
         public string TravelError => "no route";
         public bool TravelStopped { get; init; }
         public List<uint> ZoneTrips = [];
         public string? TravelToZone(uint territory) { ZoneTrips.Add(territory); return null; }
         public string? TravelToFate(uint territory, Vector3 position, float radius, bool includeHeight) => null;
-        public string? WalkTo(Vector3 spot, float radius) => null;
+        public void FollowEscort(ushort fate, Vector3 spot, float reach, float gap) { }
         public Vector3? EscortNpc(ushort fate) => null;
         public bool MobsNear(ushort fate, Vector3 spot, float range) => false;
         public void PauseFighting(bool pause) { }

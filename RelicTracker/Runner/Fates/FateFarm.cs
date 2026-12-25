@@ -19,11 +19,12 @@ public interface IFateWorld
     ushort CurrentFate { get; }
     string? TravelToZone(uint territory);
     string? TravelToFate(uint territory, Vector3 position, float radius, bool includeHeight);
-    string? WalkTo(Vector3 spot, float radius);
+    void FollowEscort(ushort fate, Vector3 spot, float reach, float gap);
     Vector3? EscortNpc(ushort fate);
     bool MobsNear(ushort fate, Vector3 spot, float range);
     bool Travelling { get; }
     bool TravelPausing { get; }
+    bool TravelIdle { get; }
     string? TravelError { get; }
     bool TravelStopped { get; }
     void StopTravel();
@@ -72,6 +73,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private const float EscortReach = 3f;
     private const long EscortWalkMs = 1_000;
     private const long EscortRetryMs = 5_000;
+    private const long HeldMs = 3_000;
 
     private enum Phase { Zone, Pick, StartFate, ToFate, Fight, Done }
 
@@ -94,6 +96,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
     private bool repairing;
     private int fatesInZone;
     private bool travelStarted;
+    private long idleSince = -1;
     private long lastDoneCheck = long.MinValue;
     private bool isDone;
     private bool checkOver;
@@ -231,6 +234,10 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
             NextZone(now);
         }
 
+        // MappingTheRealm waits for combat to end before a teleport, without a limit.
+        idleSince = world is { InCombat: true, Travelling: true, TravelIdle: true } ? idleSince < 0 ? now : idleSince : -1;
+        var held = world.InCombat && (world.TravelPausing || (idleSince >= 0 && now - idleSince >= HeldMs));
+
         switch (phase)
         {
             case Phase.Zone:
@@ -240,7 +247,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                     fatesInZone = 0;
                     Next(Phase.Pick, now);
                 }
-                else if (world is { TravelPausing: true, InCombat: true })
+                else if (held)
                 {
                     world.StopTravel();
                     travelStarted = false;
@@ -379,7 +386,22 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
                 }
                 else if (world.Fates.All(active => active.Id != target))
                 {
+                    StopFight();
                     world.StopTravel();
+                    Next(Phase.Pick, now);
+                }
+                else if (held)
+                {
+                    world.StopTravel();
+                    Engage();
+                }
+                else if (fighting && world.InCombat)
+                {
+                    FightOff(now);
+                }
+                else if (fighting)
+                {
+                    StopFight();
                     Next(Phase.Pick, now);
                 }
                 else if (world.CurrentFate == target)
@@ -602,7 +624,7 @@ public sealed class FateFarm(IFateWorld world, Func<long> clockMs, Func<IReadOnl
             && (lastFollow == long.MinValue || now - lastFollow >= (world.TravelError is null ? EscortWalkMs : EscortRetryMs)))
         {
             lastFollow = now;
-            world.WalkTo(spot, EscortReach);
+            world.FollowEscort(target, spot, EscortReach, EscortGap);
         }
 
         if (following != world.Travelling)

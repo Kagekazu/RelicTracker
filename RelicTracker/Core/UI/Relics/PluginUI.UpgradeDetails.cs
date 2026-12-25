@@ -540,7 +540,7 @@ public sealed partial class PluginUI
 
     private void DrawUpgradeQuestDetails(string? note)
     {
-        if (!string.IsNullOrWhiteSpace(note) && ImGui.CollapsingHeader(RelicsStrings.QuestDetails + "##quest_details"))
+        if (!string.IsNullOrWhiteSpace(note) && Widgets.FoldSection(RelicsStrings.QuestDetails + "##quest_details"))
         {
             DrawNote(note);
         }

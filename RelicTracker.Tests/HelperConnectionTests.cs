@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Dalamud.Plugin;
@@ -161,6 +162,9 @@ public class HelperConnectionTests
 
         Offer("MappingTheRealm.ApiVersion", () => 1);
         Offer("MappingTheRealm.IsPathingForCaller", () => false);
+        Assert.False(MappingTheRealmIpc.IsReady);
+
+        Offer("MappingTheRealm.StopAsync", () => Task.CompletedTask);
         Assert.True(MappingTheRealmIpc.IsReady);
     }
 
@@ -170,7 +174,7 @@ public class HelperConnectionTests
         var walking = true;
         List<uint> trips = [];
         Offer("MappingTheRealm.ApiVersion", () => 1);
-        Offer("MappingTheRealm.IsPathingForCaller", () => false);
+        Offer("MappingTheRealm.StopAsync", () => Task.CompletedTask);
         Offer("MappingTheRealm.IsMoving", () => walking);
         Offer("MappingTheRealm.Stop", new Action(() => { }));
         Offer("MappingTheRealm.PathToTerritory", (uint zone, MappingTheRealmIpc.MovementOptions? _) =>
@@ -195,12 +199,39 @@ public class HelperConnectionTests
     }
 
     [Fact]
+    public void WalksStayInTheZoneAndFateTripsLand()
+    {
+        List<MappingTheRealmIpc.MovementOptions?> options = [];
+        List<(ulong, float, float, bool)> approaches = [];
+        Offer("MappingTheRealm.ApiVersion", () => 1);
+        Offer("MappingTheRealm.StopAsync", () => Task.CompletedTask);
+        Offer("MappingTheRealm.PathToArea", (uint _, Vector3 _, float _, bool _, MappingTheRealmIpc.MovementOptions? option) =>
+        {
+            options.Add(option);
+            return Task.CompletedTask;
+        });
+        Offer("MappingTheRealm.FollowObject", (ulong id, float min, float max, bool approachOnly, MappingTheRealmIpc.MovementOptions? _) =>
+        {
+            approaches.Add((id, min, max, approachOnly));
+            return Task.CompletedTask;
+        });
+
+        Assert.True(MappingTheRealmIpc.TryWalkTo(1, Vector3.Zero, 3, out _));
+        Assert.True(MappingTheRealmIpc.TryTravelToArea(1, Vector3.Zero, 3, out _, land: true));
+        Assert.True(MappingTheRealmIpc.TryTravelToArea(1, Vector3.Zero, 3, out _));
+        Assert.Equal([(true, null), (null, true), (null, null)], options.Select(option => (option?.StayInZone, option?.LandAndDismount)));
+
+        Assert.True(MappingTheRealmIpc.TryApproach(5, 3, 12, out _));
+        Assert.Equal([(5ul, 3f, 12f, true)], approaches);
+    }
+
+    [Fact]
     public void TheTripClockStandsStillWhileTheZoneIsMapped()
     {
         var building = true;
         TaskCompletionSource trip = new();
         Offer("MappingTheRealm.ApiVersion", () => 1);
-        Offer("MappingTheRealm.IsPathingForCaller", () => !trip.Task.IsCompleted);
+        Offer("MappingTheRealm.StopAsync", () => Task.CompletedTask);
         Offer("MappingTheRealm.Stop", new Action(() => { }));
         Offer("MappingTheRealm.GetMeshStatus", () => (1u, false, false, false, building, 0.42f));
         Offer("MappingTheRealm.PathToTerritory", (uint _, MappingTheRealmIpc.MovementOptions? _) => trip.Task);
@@ -226,7 +257,7 @@ public class HelperConnectionTests
         List<(uint Zone, TaskCompletionSource Done)> trips = [];
         var stops = 0;
         Offer("MappingTheRealm.ApiVersion", () => 1);
-        Offer("MappingTheRealm.IsPathingForCaller", () => false);
+        Offer("MappingTheRealm.StopAsync", () => Task.CompletedTask);
         Offer("MappingTheRealm.Stop", new Action(() => stops++));
         Offer("MappingTheRealm.PathToTerritory", (uint zone, MappingTheRealmIpc.MovementOptions? _) =>
         {
@@ -272,7 +303,7 @@ public class HelperConnectionTests
     {
         List<uint> visits = [];
         Offer("MappingTheRealm.ApiVersion", () => 1);
-        Offer("MappingTheRealm.IsPathingForCaller", () => false);
+        Offer("MappingTheRealm.StopAsync", () => Task.CompletedTask);
         Offer("MappingTheRealm.VisitWorld", (uint world) =>
         {
             visits.Add(world);
@@ -306,7 +337,7 @@ public class HelperConnectionTests
         List<TaskCompletionSource> trips = [];
         var combat = true;
         Offer("MappingTheRealm.ApiVersion", () => 1);
-        Offer("MappingTheRealm.IsPathingForCaller", () => false);
+        Offer("MappingTheRealm.StopAsync", () => Task.CompletedTask);
         Offer("MappingTheRealm.VisitWorld", (uint _) =>
         {
             trips.Add(new());

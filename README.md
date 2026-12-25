@@ -104,7 +104,7 @@ You don't need these just to track your progress. Setup (the gear) lists them un
 
 **It says Boss Mod is missing, but you have it.** Reliquary only works with Boss Mod, not Boss Mod Reborn. Turn Reborn off.
 
-**It says MappingTheRealm is missing or too old.** You need version 1.2.3.4 or newer.
+**It says MappingTheRealm is missing or too old.** You need version 2.0.0.0 or newer.
 
 **Novus stopped halfway.** Some infusions failed and the materia ran out. The small window lists what to buy. Every stat starts with grade I, so buy that first.
 

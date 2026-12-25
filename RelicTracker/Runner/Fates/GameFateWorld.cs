@@ -67,14 +67,22 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
     public string? TravelToZone(uint territory) => MappingTheRealmIpc.TryTravelToTerritory(territory, out var error) ? null : error;
 
     public string? TravelToFate(uint territory, Vector3 position, float radius, bool includeHeight) =>
-        MappingTheRealmIpc.TryTravelToArea(territory, position, radius, out var error, includeHeight) ? null : error;
+        MappingTheRealmIpc.TryTravelToArea(territory, position, radius, out var error, includeHeight, land: true) ? null : error;
 
-    public string? WalkTo(Vector3 spot, float radius) => MappingTheRealmIpc.TryWalkTo(Territory, spot, radius, out var error, includeHeight: true) ? null : error;
+    public void FollowEscort(ushort fate, Vector3 spot, float reach, float gap)
+    {
+        if (Escorted(fate) is not { } npc || !MappingTheRealmIpc.TryApproach(npc.GameObjectId, reach, gap, out _))
+        {
+            MappingTheRealmIpc.TryWalkTo(Territory, spot, reach, out _, includeHeight: true);
+        }
+    }
 
-    public Vector3? EscortNpc(ushort fate) =>
+    public Vector3? EscortNpc(ushort fate) => Escorted(fate)?.Position;
+
+    private IBattleNpc? Escorted(ushort fate) =>
         FateNpcs(fate).Where(npc => npc.OwnerId is 0 or NoNpc && !npc.IsHostile())
             .OrderBy(npc => Vector3.Distance(npc.Position, PlayerPosition))
-            .FirstOrDefault()?.Position;
+            .FirstOrDefault();
 
     public bool MobsNear(ushort fate, Vector3 spot, float range) =>
         FateNpcs(fate).Any(npc => npc.IsTargetable && Vector3.Distance(npc.Position, spot) <= range && npc.IsHostile());
@@ -85,6 +93,8 @@ public sealed unsafe class GameFateWorld(int escortRule, GearRepair gear) : IFat
     public bool Travelling => MappingTheRealmIpc.IsTravelling();
 
     public bool TravelPausing => MappingTheRealmIpc.Pausing;
+
+    public bool TravelIdle => MappingTheRealmIpc.StandingStill && Svc.Objects.LocalPlayer is { IsCasting: false };
 
     public string? TravelError => MappingTheRealmIpc.RouteError();
 

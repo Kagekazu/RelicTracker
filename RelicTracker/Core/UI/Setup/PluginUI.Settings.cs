@@ -17,7 +17,7 @@ public sealed partial class PluginUI
         Widgets.Section(SetupStrings.SectionGeneral);
         DrawLanguageSelector();
         var hidePhyseos = config.HidePhyseosRelics;
-        if (Widgets.Check(SetupStrings.HidePhyseosEurekaWeapons, ref hidePhyseos, SetupStrings.PhyseosTooltip))
+        if (Widgets.CheckRow(SetupStrings.HidePhyseosEurekaWeapons, ref hidePhyseos, SetupStrings.PhyseosTooltip))
         {
             config.HidePhyseosRelics = hidePhyseos;
             config.OnSettingChanged();
@@ -31,7 +31,7 @@ public sealed partial class PluginUI
         Widgets.Section(GameText.Name("Zodiac"));
         DrawWorldHopping();
         var withBooks = config.ZodiacWithBooks;
-        if (Widgets.Check(SetupStrings.ZodiacWithBooks, ref withBooks, SetupStrings.ZodiacWithBooksTooltip))
+        if (Widgets.CheckRow(SetupStrings.ZodiacWithBooks, ref withBooks, SetupStrings.ZodiacWithBooksTooltip))
         {
             config.ZodiacWithBooks = withBooks;
             config.OnSettingChanged();
@@ -308,7 +308,7 @@ public sealed partial class PluginUI
 
         if (collectIdInvalid)
         {
-            ImGui.TextColored(WarningColor, SetupStrings.CharacterIdNumberInProfileLink);
+            Widgets.TextWrapped(SetupStrings.CharacterIdNumberInProfileLink, WarningColor);
         }
 
         if (ffxivCollect.IsLoading)
@@ -319,14 +319,14 @@ public sealed partial class PluginUI
                  && config.CollectCharacterId != 0
                  && ffxivCollect.LastRequestedId == config.CollectCharacterId)
         {
-            ImGui.TextColored(WarningColor, ffxivCollect.StatusMessage);
+            Widgets.TextWrapped(ffxivCollect.StatusMessage, WarningColor);
         }
         else if (ffxivCollect.LastRefreshUtc is { } refreshed
                  && ffxivCollect.Snapshot.CharacterId == config.CollectCharacterId)
         {
-            ImGui.TextColored(
-                MutedColor,
-                Loc.Format(SetupStrings.RelicsFoundUpdated, ffxivCollect.Snapshot.Owned.Count, refreshed.ToLocalTime()));
+            Widgets.TextWrapped(
+                Loc.Format(SetupStrings.RelicsFoundUpdated, ffxivCollect.Snapshot.Owned.Count, refreshed.ToLocalTime()),
+                MutedColor);
         }
 
         if (config.CollectCharacterId == 0)
