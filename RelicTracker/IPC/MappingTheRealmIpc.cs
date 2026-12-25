@@ -15,6 +15,7 @@ internal static class MappingTheRealmIpc
     [EzIPC] private static Func<uint, Vector3, float, bool, MovementOptions?, Task?> PathToArea { get; set; } = null!;
     [EzIPC] private static Func<uint, MovementOptions?, Task?> PathToTerritory { get; set; } = null!;
     [EzIPC] private static Func<uint[], MovementOptions?, Task?> PathToNearestEobj { get; set; } = null!;
+    [EzIPC] private static Func<uint[], MovementOptions?, Task?> PathToNearestEnpc { get; set; } = null!;
     [EzIPC] private static Func<uint, Task?> VisitWorld { get; set; } = null!;
     [EzIPC] private static Func<bool> IsMoving { get; set; } = null!;
     [EzIPC] private static Func<bool> IsPathfinding { get; set; } = null!;
@@ -87,6 +88,9 @@ internal static class MappingTheRealmIpc
 
     public static bool TryTravelToNearestObject(uint[] dataIds, out string? error) =>
         TryRoute(() => PathToNearestEobj(dataIds, null), out error, LeavesZone);
+
+    public static bool TryTravelToNearestNpc(uint[] dataIds, out string? error) =>
+        TryRoute(() => PathToNearestEnpc(dataIds, null), out error, LeavesZone);
 
     private static bool LeavesZone() => true;
 

@@ -144,13 +144,13 @@ public sealed partial class PluginUI
         var icon = ImGui.GetFrameHeight() * 1.3f;
         var spacing = ImGui.GetStyle().ItemSpacing;
         var start = ImGui.GetCursorPos();
-        var chipLeft = start.X + Widgets.Available - Widgets.ChipWidth(state);
+        var stateLeft = start.X + Widgets.Available - ImGui.CalcTextSize(state).X;
         DrawSeriesIcon(itemId, icon);
-        ImGui.SetCursorPos(start with { X = chipLeft });
-        Widgets.Chip(state, ready ? MutedColor : Theme.Colors.Text);
+        ImGui.SetCursorPos(start with { X = stateLeft });
+        ImGui.TextColored(ready ? MutedColor : Theme.Colors.Text, state);
         ImGui.SetCursorPos(start with { X = start.X + icon + spacing.X });
         ImGui.BeginGroup();
-        ImGui.PushTextWrapPos(chipLeft - spacing.X);
+        ImGui.PushTextWrapPos(stateLeft - spacing.X);
         ImGui.TextUnformatted(name);
         Widgets.Tooltip(SharedStrings.ClickToCopyName);
         if (ImGui.IsItemClicked())
@@ -171,12 +171,14 @@ public sealed partial class PluginUI
         ImGui.Dummy(Vector2.Zero);
     }
 
-    private static void DrawStatusChip(string label, StatusChipKind kind) => Widgets.Chip(label, kind switch
+    private static void DrawStatusChip(string label, StatusChipKind kind) => Widgets.Chip(label, StatusColor(kind));
+
+    private static Vector4 StatusColor(StatusChipKind kind) => kind switch
     {
         StatusChipKind.Ok => Theme.Colors.Text,
         StatusChipKind.Warn => WarningColor,
         _ => MutedColor,
-    });
+    };
 
     private void TriggerProgressRecheck()
     {
@@ -212,7 +214,8 @@ public sealed partial class PluginUI
         string blurb,
         ImGuiTableFlags tableFlags,
         float ownedColumnWidth,
-        bool showResolvedTooltip)
+        bool showResolvedTooltip,
+        ImGuiTreeNodeFlags headerStyle = ImGuiTreeNodeFlags.CollapsingHeader)
     {
         if (rewards.Count == 0)
         {
@@ -220,7 +223,7 @@ public sealed partial class PluginUI
         }
 
         var ownedCount = rewards.Count(row => row.Owned > 0);
-        if (!DrawCollapsingSection(configKey, header, ownedCount > 0))
+        if (!DrawCollapsingSection(configKey, header, ownedCount > 0, headerStyle))
         {
             return;
         }
@@ -228,7 +231,7 @@ public sealed partial class PluginUI
         ImGui.TextColored(MutedColor, blurb);
         ImGui.Spacing();
 
-        using var table = ImRaii.Table($"QuestRewards_{configKey}", 2, tableFlags, new(0, 0));
+        using var table = ImRaii.Table($"QuestRewards_{configKey}", 2, tableFlags, new(Widgets.Available, 0));
         if (!table)
         {
             return;

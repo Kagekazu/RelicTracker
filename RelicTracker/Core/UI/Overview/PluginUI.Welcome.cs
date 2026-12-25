@@ -18,8 +18,7 @@ public sealed partial class PluginUI
             Widgets.TextWrapped(step, Theme.Colors.Text);
         }
 
-        ImGui.Spacing();
-        using var card = Widgets.Card(OverviewStrings.WelcomeBeforeYouStart);
+        Widgets.Section(OverviewStrings.WelcomeBeforeYouStart);
         Widgets.TextWrapped(MogVaultIpc.IsReady ? OverviewStrings.WelcomeMogVaultReady : OverviewStrings.WelcomeMogVaultMissing, MogVaultIpc.IsReady ? Theme.Colors.Text : WarningColor);
         var helpers = GetHelpers();
         Widgets.TextWrapped(Loc.Format(OverviewStrings.WelcomeHelpers, helpers.Count(helper => helper.Ready), helpers.Count), Theme.Colors.Text);

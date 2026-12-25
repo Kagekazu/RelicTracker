@@ -112,7 +112,11 @@ public sealed partial class PluginUI
             return;
         }
 
-        using var card = Widgets.Card(checklist.Length > 0 ? RelicsStrings.WhatToDo : RelicsStrings.TurnIn);
+        if (checklist.Length > 0)
+        {
+            Widgets.Section(RelicsStrings.WhatToDo);
+        }
+
         foreach (var line in checklist)
         {
             DrawBullet(line.Text);
@@ -123,12 +127,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        if (checklist.Length > 0)
-        {
-            ImGui.Spacing();
-            ImGui.TextColored(HeaderColor, RelicsStrings.TurnIn);
-        }
-
+        Widgets.Section(RelicsStrings.TurnIn);
         ImGui.TextWrapped(turnIn);
     }
 
@@ -298,7 +297,8 @@ public sealed partial class PluginUI
             RelicsStrings.OwningTheseCreditsTheirTurnInMaterialsBelowForOneUpgrade,
             ImGuiTableFlags.BordersInnerV | ImGuiTableFlags.RowBg,
             ownedColumnWidth: 52,
-            showResolvedTooltip: false);
+            showResolvedTooltip: false,
+            headerStyle: ImGuiTreeNodeFlags.NoTreePushOnOpen);
     }
 
     private static string? NoteForDiscipline(string? note, int slotIndex)
@@ -371,7 +371,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        using var card = Widgets.Card();
+        ImGui.Spacing();
         if (LucisToolShortcut.IsUnlocked(line, ownership, slotIndex))
         {
             ImGui.TextColored(

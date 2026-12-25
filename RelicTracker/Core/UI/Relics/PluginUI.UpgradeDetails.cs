@@ -50,17 +50,20 @@ public sealed partial class PluginUI
             return;
         }
 
-        DrawStageCard(weapon, job, slot, selected, next, tierCount, ownership);
-        if (!stageComplete)
+        using (Widgets.Card(Loc.Format(RelicsStrings.StageOfJob, selected + 1, tierCount, GameText.Name(stepName), GameText.Job(job))))
         {
-            DrawZodiacProgress(weapon, stepName, slot);
-            if (weapon.CollectType == "Phantom Weapons")
+            DrawStage(weapon, slot, selected, next, ownership);
+            if (!stageComplete)
             {
-                DrawPhantomWeaponPlan(weapon, stepName, slot, selected, ownership);
-            }
-            else
-            {
-                DrawUpgradePlan(weapon, stepName, slot);
+                DrawZodiacProgress(weapon, stepName, slot);
+                if (weapon.CollectType == "Phantom Weapons")
+                {
+                    DrawPhantomWeaponPlan(weapon, stepName, slot, selected, ownership);
+                }
+                else
+                {
+                    DrawUpgradePlan(weapon, stepName, slot);
+                }
             }
         }
 
@@ -95,7 +98,7 @@ public sealed partial class PluginUI
 
         if (!IsStepUnlockedOnAnyJob(weapon, stepName))
         {
-            using var card = Widgets.Card(RelicsStrings.UnlockOnce);
+            Widgets.Section(RelicsStrings.UnlockOnce);
             foreach (var objective in checklist.Where(line => line.Kind == ChecklistKind.Once))
             {
                 ImGui.TextWrapped(objective.Text);
@@ -109,17 +112,17 @@ public sealed partial class PluginUI
 
         if (stepName == "Umbrae" && IsQuestAccepted(PhantomProgress.AetherQuest) && PhantomProgress.Aether() is { } aether)
         {
-            using var card = Widgets.Card(RelicsStrings.ZodiacProgressHeader);
+            Widgets.Section(RelicsStrings.ZodiacProgressHeader);
             ImGui.TextWrapped(Loc.Format(RelicsStrings.PhantomAether, aether[0], PhantomProgress.FullAether, aether[1], aether[2], aether[3]));
         }
 
         if (upgradeItems.Length > 0)
         {
-            using var card = Widgets.Card(RelicsStrings.GetMaterials);
+            Widgets.Section(RelicsStrings.GetMaterials);
             DrawUpgradeItemTasks(upgradeItems, inventoryReady);
         }
 
-        using var turnIn = Widgets.Card(RelicsStrings.TurnIn);
+        Widgets.Section(RelicsStrings.TurnIn);
         var arcanite = upgradeItems.FirstOrDefault(item => Arcanites.Contains(item.ItemId)).Name ?? RelicsStrings.Arcanite;
         if (tier == 0)
         {
@@ -154,7 +157,7 @@ public sealed partial class PluginUI
         bool unlockHasCrafts = showUnlock && unlockItems.Any(item => item.Obtain == "craft");
         if (showUnlock)
         {
-            using var card = Widgets.Card(RelicsStrings.UnlockOnce);
+            Widgets.Section(RelicsStrings.UnlockOnce);
             foreach (var objective in checklist.Where(line => line.Kind == ChecklistKind.Once))
             {
                 ImGui.TextWrapped(objective.Text);
@@ -182,7 +185,7 @@ public sealed partial class PluginUI
         bool craftBesideItem = zodiacStart && upgradeItems.Any(item => item.Obtain == "craft");
         if (upgradeItems.Length > 0)
         {
-            using var card = Widgets.Card(RelicsStrings.GetMaterials);
+            Widgets.Section(RelicsStrings.GetMaterials);
             DrawUpgradeItemTasks(upgradeItems, inventoryReady,
                 craftBesideItem ? () => DrawArtisanCraftButton(weapon, stepName, slot) : null);
             if (!unlockHasCrafts && !craftBesideItem)
@@ -224,7 +227,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        using var card = Widgets.Card(RelicsStrings.ZodiacProgressHeader);
+        Widgets.Section(RelicsStrings.ZodiacProgressHeader);
         ImGui.TextWrapped(text);
         if (stepName == "Animus" && ZodiacProgress.CurrentBook() is { } current && catalog.Books.TryGetValue(current.NoteId, out var objectives))
         {
@@ -256,7 +259,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        using var card = Widgets.Card(RelicsStrings.ZodiacProgressHeader);
+        Widgets.Section(RelicsStrings.ZodiacProgressHeader);
         ImGui.TextWrapped(text);
     }
 
@@ -418,15 +421,19 @@ public sealed partial class PluginUI
             return;
         }
 
-        DrawRelicChecklist(ChecklistLine.Parse(catalog.StepChecklist(armor.LineName, tier.CollectType)));
-        if (ArmorAutoTracked)
+        using (Widgets.Card())
         {
-            DrawArmorPieceTasks(armor, set, tier, ownership, groups);
+            DrawRelicChecklist(ChecklistLine.Parse(catalog.StepChecklist(armor.LineName, tier.CollectType)));
+            if (ArmorAutoTracked)
+            {
+                DrawArmorPieceTasks(armor, set, tier, ownership, groups);
+            }
+            else
+            {
+                ImGui.TextWrapped(RelicsStrings.EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn);
+            }
         }
-        else
-        {
-            ImGui.TextWrapped(RelicsStrings.EnableMogVaultOrLinkFfxivCollectInSetupToSeeWhichPiecesYouOwn);
-        }
+
         DrawUpgradeQuestDetails(catalog.StepNote(armor.LineName, string.Empty));
     }
 
@@ -434,7 +441,7 @@ public sealed partial class PluginUI
         ArmorLine armor, ArmorSet set, ArmorTier tier, RelicOwnership ownership, IReadOnlyList<string> groups)
     {
         var (start, count) = ArmorGroupRange(tier, armorGroup);
-        using var card = Widgets.Card(showOwnedArmorPieces ? RelicsStrings.Pieces : RelicsStrings.MissingPieces);
+        Widgets.Section(showOwnedArmorPieces ? RelicsStrings.Pieces : RelicsStrings.MissingPieces);
         var exchangeTier = set.Name == ArmorCostCalculator.PhantomVisionSet && tier.Label is "+1" or "+2"
             ? armor.Sets.FirstOrDefault(candidate => candidate.Name == ArmorCostCalculator.ArcanautsSet)?
                 .Tiers.FirstOrDefault(candidate => candidate.Label == tier.Label)

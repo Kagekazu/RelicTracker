@@ -98,7 +98,7 @@ public sealed partial class PluginUI
         }
 
         var helpers = GetHelpers();
-        using var card = Widgets.Card(SetupStrings.HelpersTab);
+        Widgets.Section(SetupStrings.HelpersTab);
         foreach (var helper in helpers.Where(helper => helper.Needed))
         {
             DrawHelperRow(helper);
@@ -131,8 +131,8 @@ public sealed partial class PluginUI
     {
         var (label, recovery) = HelperState(helper);
         var usedBy = helper.Lines is null ? SetupStrings.EveryRelic : string.Join(", ", helper.Lines.Select(line => GameText.Name(line)));
-        Widgets.SettingRow(helper.Name, new(Widgets.ChipWidth(label), ImGui.GetFrameHeight()),
-            () => DrawStatusChip(label, helper.Ready ? StatusChipKind.Ok : helper.Needed ? StatusChipKind.Warn : StatusChipKind.Muted),
+        Widgets.SettingRow(helper.Name, ImGui.CalcTextSize(label),
+            () => ImGui.TextColored(StatusColor(helper.Ready ? StatusChipKind.Ok : helper.Needed ? StatusChipKind.Warn : StatusChipKind.Muted), label),
             string.Join("\n\n", new[] { helper.UsedFor, $"{SetupStrings.HelperColumnUsedBy}: {usedBy}", recovery }.OfType<string>()));
     }
 

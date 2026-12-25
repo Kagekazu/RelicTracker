@@ -54,7 +54,7 @@ public sealed partial class PluginUI
 
         var help = (GatherChillIpc.IsInstalled ? MaterialsStrings.OnlyJobLucisToProviders : MaterialsStrings.OnlyJobLucisToKnightshopper)
             + Loc.Format(MaterialsStrings.OnceLucisToolSalvagerSellsOthers, LucisToolShortcut.SalvagerGil);
-        using var card = Widgets.Card(MaterialsStrings.FirstLucisTool);
+        Widgets.Section(MaterialsStrings.FirstLucisTool);
         foreach (var (category, unfinished) in categories)
         {
             var first = LucisToolShortcut.FirstSlot(line, ownership, category, config.LucisFirstJob.GetValueOrDefault(category));

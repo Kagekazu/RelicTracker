@@ -14,48 +14,40 @@ public sealed partial class PluginUI
     private void DrawDisplaySettings()
     {
         DrawHelpers();
-        using (Widgets.Card(SetupStrings.SectionGeneral))
+        Widgets.Section(SetupStrings.SectionGeneral);
+        DrawLanguageSelector();
+        var hidePhyseos = config.HidePhyseosRelics;
+        if (Widgets.Check(SetupStrings.HidePhyseosEurekaWeapons, ref hidePhyseos, SetupStrings.PhyseosTooltip))
         {
-            DrawLanguageSelector();
-            var hidePhyseos = config.HidePhyseosRelics;
-            if (Widgets.SwitchRow(SetupStrings.HidePhyseosEurekaWeapons, ref hidePhyseos, SetupStrings.PhyseosTooltip))
-            {
-                config.HidePhyseosRelics = hidePhyseos;
-                config.OnSettingChanged();
-            }
-
-            DrawClearManualMarks();
+            config.HidePhyseosRelics = hidePhyseos;
+            config.OnSettingChanged();
         }
 
-        using (Widgets.Card(SetupStrings.SectionRunning))
+        DrawClearManualMarks();
+
+        Widgets.Section(SetupStrings.SectionRunning);
+        DrawRunSettings();
+
+        Widgets.Section(GameText.Name("Zodiac"));
+        DrawWorldHopping();
+        var withBooks = config.ZodiacWithBooks;
+        if (Widgets.Check(SetupStrings.ZodiacWithBooks, ref withBooks, SetupStrings.ZodiacWithBooksTooltip))
         {
-            DrawRunSettings();
+            config.ZodiacWithBooks = withBooks;
+            config.OnSettingChanged();
         }
 
-        using (Widgets.Card(GameText.Name("Zodiac")))
+        DrawGrindDutySelector();
+        DrawNovusStats();
+        var agedGil = config.AgedPartsGil;
+        if (Widgets.NumberRow(SetupStrings.AgedPartsGil, ref agedGil, 0, 3_000_000, 30_000, agedGil == 0 ? SetupStrings.RepairNever : "%d", SetupStrings.AgedPartsGilTooltip))
         {
-            DrawWorldHopping();
-            var withBooks = config.ZodiacWithBooks;
-            if (Widgets.SwitchRow(SetupStrings.ZodiacWithBooks, ref withBooks, SetupStrings.ZodiacWithBooksTooltip))
-            {
-                config.ZodiacWithBooks = withBooks;
-                config.OnSettingChanged();
-            }
-
-            DrawGrindDutySelector();
-            DrawNovusStats();
-            var agedGil = config.AgedPartsGil;
-            if (Widgets.NumberRow(SetupStrings.AgedPartsGil, ref agedGil, 0, 3_000_000, 30_000, agedGil == 0 ? SetupStrings.RepairNever : "%d", SetupStrings.AgedPartsGilTooltip))
-            {
-                config.AgedPartsGil = agedGil;
-                config.OnSettingChanged();
-            }
+            config.AgedPartsGil = agedGil;
+            config.OnSettingChanged();
         }
 
-        using (Widgets.Card(GameText.Name("Tomestones")))
-        {
-            DrawTomestoneSettings();
-        }
+        Widgets.Section(GameText.Name("Tomestones"));
+        DrawTomestoneSettings();
 
         DrawCollectSettings();
     }
@@ -236,7 +228,7 @@ public sealed partial class PluginUI
 
     private void DrawCollectSettings()
     {
-        using var card = Widgets.Card(SetupStrings.FfxivCollect);
+        Widgets.Section(SetupStrings.FfxivCollect);
         if (config.CollectCharacterId != 0)
         {
             DrawStatusChip(ffxivCollect.IsLoading ? SetupStrings.Syncing : SetupStrings.Linked, ffxivCollect.IsLoading ? StatusChipKind.Muted : StatusChipKind.Ok);

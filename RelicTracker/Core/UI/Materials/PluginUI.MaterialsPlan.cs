@@ -245,7 +245,6 @@ public sealed partial class PluginUI
     private void DrawMaterialGroup(MaterialGroup group, IReadOnlyList<ShoppingMaterialRow> rows, RelicLine line)
     {
         using var id = ImRaii.PushId(group.ToString());
-        using var card = Widgets.Card();
         DrawGroupSummary(ShortCount(rows));
         DrawGroupActions(group, rows, line, GroupTitle(group));
         foreach (var row in rows.OrderBy(row => row.Resolved && row.Short == 0))
@@ -500,20 +499,17 @@ public sealed partial class PluginUI
     private void DrawUnlockTasks(RelicLine line, IReadOnlyList<string> pendingUnlocks, IReadOnlyList<ShoppingMaterialRow> rows)
     {
         using var id = ImRaii.PushId("unlocks");
-        using (Widgets.Card())
-        {
-            DrawGroupSummary(ShortCount(rows));
-            DrawBuyActions(rows.Where(HasBuyOrTradeOption).ToArray(), line.CollectType,
-                $"{GameText.Name(line.CollectType)}: {MaterialsStrings.OneTimeUnlocks}", "one-time unlocks");
-            DrawGroupActions(MaterialGroup.Craft, rows.Where(row => row.Obtain == "craft" || row.Craftable).ToArray(), line, MaterialsStrings.OneTimeUnlocks);
-            DrawGroupActions(MaterialGroup.Gather, rows.Where(row => row.Obtain is "gather" or "fish").ToArray(), line, MaterialsStrings.OneTimeUnlocks);
-            Widgets.TextWrapped(MaterialsStrings.CompleteEachUnlockOnceToUpgradeAllJobs, MutedColor);
-        }
+        DrawGroupSummary(ShortCount(rows));
+        DrawBuyActions(rows.Where(HasBuyOrTradeOption).ToArray(), line.CollectType,
+            $"{GameText.Name(line.CollectType)}: {MaterialsStrings.OneTimeUnlocks}", "one-time unlocks");
+        DrawGroupActions(MaterialGroup.Craft, rows.Where(row => row.Obtain == "craft" || row.Craftable).ToArray(), line, MaterialsStrings.OneTimeUnlocks);
+        DrawGroupActions(MaterialGroup.Gather, rows.Where(row => row.Obtain is "gather" or "fish").ToArray(), line, MaterialsStrings.OneTimeUnlocks);
+        Widgets.TextWrapped(MaterialsStrings.CompleteEachUnlockOnceToUpgradeAllJobs, MutedColor);
 
         foreach (var step in pendingUnlocks)
         {
             using var stepId = ImRaii.PushId(step);
-            using var card = Widgets.Card(GameText.Name(step));
+            Widgets.Section(GameText.Name(step));
             foreach (var instruction in UnlockInstructions(line.CollectType, step))
             {
                 Widgets.TextWrapped(instruction, Theme.Colors.Text);
@@ -543,7 +539,6 @@ public sealed partial class PluginUI
     private void DrawStagesLeft(RelicLine line, IReadOnlyList<(string Step, int Tier, int JobsLeft)> stages)
     {
         using var id = ImRaii.PushId("stages_left");
-        using var card = Widgets.Card();
         foreach (var (step, tier, jobsLeft) in stages)
         {
             ImGui.AlignTextToFramePadding();
@@ -626,21 +621,19 @@ public sealed partial class PluginUI
 
                 if (!drewSet)
                 {
-                    ImGui.Spacing();
                     var heading = set.Name switch
                     {
                         ArmorCostCalculator.ArcanautsSet => Loc.Format(MaterialsStrings.SetAtSouthHorn, GameText.Name(set.Name)),
                         ArmorCostCalculator.PhantomVisionSet => Loc.Format(MaterialsStrings.SetAtNorthHorn, GameText.Name(set.Name)),
                         _ => GameText.Name(set.Name),
                     };
-                    ImGui.TextColored(HeaderColor, heading);
+                    Widgets.Section(heading);
                     drewSet = true;
                 }
 
                 any = true;
                 int have = ownership.OwnedPieceCount(tier.CollectType, tier.Pieces);
                 using var tierId = ImRaii.PushId(tier.CollectType);
-                using var card = Widgets.Card();
                 ImGui.AlignTextToFramePadding();
                 ImGui.TextColored(HeaderColor, Loc.Format(MaterialsStrings.TierPieceCount, GameText.Name(tier.Label), have, tier.Pieces));
                 if (purchases.Count > 0)

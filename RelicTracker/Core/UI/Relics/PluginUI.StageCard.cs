@@ -36,10 +36,9 @@ public sealed partial class PluginUI
         LucisToolShortcut.Applies(line) && !LucisToolShortcut.IsUnlocked(line, GetOwnership(), slot)
         && LucisToolShortcut.SkippedSlots(line, GetOwnership(), config.LucisFirstJob).Contains(slot);
 
-    private void DrawStageCard(RelicLine line, Job job, int slot, int tier, int current, int tierCount, RelicOwnership ownership)
+    private void DrawStage(RelicLine line, int slot, int tier, int current, RelicOwnership ownership)
     {
         var stepName = line.StepName(tier);
-        using var card = Widgets.Card(Loc.Format(RelicsStrings.StageOfJob, tier + 1, tierCount, GameText.Name(stepName), GameText.Job(job)));
         if (ownership.IsStepDoneOrManual(line, slot, tier))
         {
             DrawStatusChip(RelicsStrings.StageFinished, StatusChipKind.Ok);
