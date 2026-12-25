@@ -233,6 +233,9 @@
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>다른 단계가 이미 실행 중입니다. 먼저 중지하세요.</value>
   </data>
+  <data name="RunnerStepOf" xml:space="preserve">
+    <value>{1}단계 중 {0}단계</value>
+  </data>
   <data name="RunnerStop" xml:space="preserve">
     <value>중지</value>
   </data>
@@ -477,9 +480,6 @@
   <data name="ZodiacOpenFinishedBook" xml:space="preserve">
     <value>중요 아이템에서 {0}을(를) 열어 완료하세요.</value>
   </data>
-  <data name="ZodiacShieldBooks" xml:space="preserve">
-    <value>나이트: 아니무스 교환 전에 Holy Shield Atma 책은 직접 완료해야 합니다.</value>
-  </data>
   <data name="ZodiacBookDungeonManual" xml:space="preserve">
     <value>{0}: AutoDuty에 경로가 없거나, 20레벨 이상 높지 않고 Duty Support도 없습니다.</value>
   </data>
@@ -591,8 +591,11 @@
   <data name="RunnerTakeFromRetainers" xml:space="preserve">
     <value>집사에게서 가져오기: {0}</value>
   </data>
-  <data name="RunnerTakeFromStorage" xml:space="preserve">
-    <value>초코보 가방이나 집사의 판매 목록에서 소지품으로 옮기기: {0}</value>
+  <data name="RunnerTakeFromSaddlebag" xml:space="preserve">
+    <value>초코보 가방에서 소지품으로 옮기기: {0}</value>
+  </data>
+  <data name="RunnerTakeFromMarket" xml:space="preserve">
+    <value>집사의 판매 목록에서 회수하기: {0}</value>
   </data>
   <data name="RestockCouldntReachBell" xml:space="preserve">
     <value>집사 호출 종에 갈 수 없었습니다.</value>
@@ -860,5 +863,11 @@
   </data>
   <data name="TradeMissingItem" xml:space="preserve">
     <value>{0}이(가) 소지품에 없어 건넬 수 없습니다.</value>
+  </data>
+  <data name="RunnerFosterGrowth" xml:space="preserve">
+    <value>아니마 성장시키기</value>
+  </data>
+  <data name="AnimaGrowthShort" xml:space="preserve">
+    <value>아니마가 다 성장하기 전에 모래나 엄브라이트가 떨어졌습니다. '이 단계 실행'을 다시 눌러 더 구하세요.</value>
   </data>
 </root>

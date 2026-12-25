@@ -228,4 +228,19 @@
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>Für die Zodiak-Herstellung braucht man 8 gealterte Teile, die es nur durch Verwertung gibt. Reliquary kauft die gealterten Gegenstände für je 3.000 Gil und verwertet sie, bis die Teile da sind oder dieser Betrag ausgegeben ist. Ein Teil braucht im Schnitt etwa 6 Versuche, eine Waffe kostet also rund 130.000 Gil. Bei 0 wird nie gekauft.</value>
   </data>
+  <data name="RelicStats" xml:space="preserve">
+    <value>Reliktwerte</value>
+  </data>
+  <data name="RelicFirstStat" xml:space="preserve">
+    <value>Erster Wert</value>
+  </data>
+  <data name="RelicSecondStat" xml:space="preserve">
+    <value>Zweiter Wert</value>
+  </data>
+  <data name="RelicThirdStat" xml:space="preserve">
+    <value>Dritter Wert</value>
+  </data>
+  <data name="RelicStatTooltip" xml:space="preserve">
+    <value>Die Werte, die „Diesen Schritt erledigen“ für Anima-, Manderville- und Occultum-Waffen wählt. Bei Anima-Waffen gehen alle Punkte in die ersten beiden. Manderville- und Occultum-Waffen erhalten vom dritten weniger. Hat eine Waffe einen Wert nicht, wird der nächste aus dieser Liste genommen: Kritischer Treffer, Entschlossenheit, Direkter Treffer, Tempo, Unbeugsamkeit oder Frömmigkeit. Die Werte einer Waffe später zu ändern kostet Material.</value>
+  </data>
 </root>

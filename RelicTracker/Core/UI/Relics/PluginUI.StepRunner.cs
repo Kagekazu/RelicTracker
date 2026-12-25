@@ -655,9 +655,9 @@ public sealed partial class PluginUI
             }
         }
 
-        if (line.CollectType == "Anima Weapons" && stepName == "Reconditioned" && QuestSequence(upgrade) < byte.MaxValue)
+        if (line.CollectType == "Anima Weapons" && stepName == "Reconditioned" && QuestSequence(upgrade) < byte.MaxValue
+            && !PlanAnimaGrowth(line, stepName, slot, turnIn, manual))
         {
-            PlanAnimaGrowth(line, stepName, slot, turnIn, manual);
             return;
         }
 
@@ -682,8 +682,8 @@ public sealed partial class PluginUI
             AddSwapOut(line.RelicId(slot, tier - 1), line.JobList[slot], turnIn);
         }
 
-        turnIn.Add(QuestAction(upgrade, RelicsStrings.RunnerTurnInQuest,
-            () => StepDoneNow(line, slot, tier) || (givesCoffer && IsQuestDone(upgrade + 65536u))));
+        turnIn.Add(PickingStats(QuestAction(upgrade, RelicsStrings.RunnerTurnInQuest,
+            () => StepDoneNow(line, slot, tier) || (givesCoffer && IsQuestDone(upgrade + 65536u))), line.RelicId(slot, tier)));
         if (givesCoffer)
         {
             manual.Add(Loc.Format(RelicsStrings.OpenToolCoffer, ItemDisplayNames.Resolve(coffer)));
@@ -773,7 +773,7 @@ public sealed partial class PluginUI
             turnIn.Add(TradeAction(trade, before, () => GetOnCharacterItemCount(item) > 0));
         }
 
-        turnIn.Add(TradeAction(trade, new(entry.Shop, entry.Item), () => StepDoneNow(line, slot, tier)));
+        turnIn.Add(PickingStats(TradeAction(trade, new(entry.Shop, entry.Item), () => StepDoneNow(line, slot, tier)), entry.Item));
     }
 
     private void PlanTalk(RelicLine line, string stepName, int slot, StepTrade trade, List<StepTalk> talks, List<StepAction> turnIn, List<ManualStep> manual)
@@ -781,16 +781,10 @@ public sealed partial class PluginUI
         var tier = line.Steps.IndexOf(stepName);
         var from = line.RelicId(slot, tier - 1);
         var job = line.JobList.ElementAtOrDefault(slot);
-        if (stepName == "Animus" && !ZodiacProgress.BooksComplete(from))
+        if (stepName == "Animus" && !AllBooksComplete(from))
         {
             PlanHuntSettings(manual);
             turnIn.Add(BooksAction(from, job));
-        }
-
-        if (stepName == "Animus" && from == CurtanaAtma && !ZodiacProgress.BooksComplete(HolyShieldAtma))
-        {
-            manual.Add(RelicsStrings.ZodiacShieldBooks);
-            return;
         }
 
         if (stepName == "Novus" && !PlanScrolls(line, slot, turnIn, manual))
@@ -831,6 +825,13 @@ public sealed partial class PluginUI
         {
             Label = Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(line.RelicId(slot, tier))),
         });
+        if (stepName == "Animus" && from == CurtanaAtma)
+        {
+            turnIn.Add(TalkAction(trade, talk, HolyShieldAtma, () => GetOnCharacterItemCount(HolyShieldAtma) == 0) with
+            {
+                Label = Loc.Format(RelicsStrings.RunnerTradeFor, ItemDisplayNames.Resolve(HolyShieldAnimus)),
+            });
+        }
     }
 
     // The game refuses these unless the relic of the stage before is equipped (their quest texts, SYSTEM_000_000 and 001).

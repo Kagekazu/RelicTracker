@@ -230,6 +230,9 @@
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>已有另一个步骤正在运行。请先停止它。</value>
   </data>
+  <data name="RunnerStepOf" xml:space="preserve">
+    <value>第 {0} 步，共 {1} 步</value>
+  </data>
   <data name="RunnerStop" xml:space="preserve">
     <value>停止</value>
   </data>
@@ -474,9 +477,6 @@
   <data name="ZodiacOpenFinishedBook" xml:space="preserve">
     <value>从重要物品中打开{0}来完成它。</value>
   </data>
-  <data name="ZodiacShieldBooks" xml:space="preserve">
-    <value>骑士：在 Animus 交换前，Holy Shield Atma 的书仍需你自己完成。</value>
-  </data>
   <data name="ZodiacBookDungeonManual" xml:space="preserve">
     <value>{0}：AutoDuty 没有该迷宫的路线，或你没有高出 20 级且该迷宫不支持剧情辅助器。</value>
   </data>
@@ -588,8 +588,11 @@
   <data name="RunnerTakeFromRetainers" xml:space="preserve">
     <value>从雇员处取出：{0}</value>
   </data>
-  <data name="RunnerTakeFromStorage" xml:space="preserve">
-    <value>从陆行鸟鞍囊或雇员出售列表移回背包：{0}</value>
+  <data name="RunnerTakeFromSaddlebag" xml:space="preserve">
+    <value>从陆行鸟鞍囊移回背包：{0}</value>
+  </data>
+  <data name="RunnerTakeFromMarket" xml:space="preserve">
+    <value>从雇员出售列表中取回：{0}</value>
   </data>
   <data name="RestockCouldntReachBell" xml:space="preserve">
     <value>无法到达传唤铃。</value>
@@ -857,5 +860,11 @@
   </data>
   <data name="TradeMissingItem" xml:space="preserve">
     <value>背包中没有{0}，无法交出。</value>
+  </data>
+  <data name="RunnerFosterGrowth" xml:space="preserve">
+    <value>培养灵魂</value>
+  </data>
+  <data name="AnimaGrowthShort" xml:space="preserve">
+    <value>灵魂尚未完全成长，沙或暗影石就用完了。请再按一次“执行此步骤”来获取更多。</value>
   </data>
 </root>

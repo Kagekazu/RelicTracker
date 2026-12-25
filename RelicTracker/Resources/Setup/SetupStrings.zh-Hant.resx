@@ -228,4 +228,19 @@
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>Zodiac 製作需要 8 種只能透過分解取得的部件。Reliquary 會以每個 3,000 金幣購買陳舊物品並分解，直到集齊部件或用完此金額。每個部件平均約需 6 次，因此每把武器約需 130,000 金幣。設為 0 則不購買。</value>
   </data>
+  <data name="RelicStats" xml:space="preserve">
+    <value>肝武屬性</value>
+  </data>
+  <data name="RelicFirstStat" xml:space="preserve">
+    <value>第一屬性</value>
+  </data>
+  <data name="RelicSecondStat" xml:space="preserve">
+    <value>第二屬性</value>
+  </data>
+  <data name="RelicThirdStat" xml:space="preserve">
+    <value>第三屬性</value>
+  </data>
+  <data name="RelicStatTooltip" xml:space="preserve">
+    <value>「執行此步驟」為Anima、曼德維爾和Occultum武器選擇的屬性。Anima武器的點數全部用於前兩項。曼德維爾和Occultum武器的第三屬性數值較低。如果武器沒有某個屬性，則按此順序選擇下一個：暴擊、信念、直擊、速度、堅韌或信仰。之後更改武器屬性需要消耗材料。</value>
+  </data>
 </root>

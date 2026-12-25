@@ -229,6 +229,9 @@
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>Another step is already running. Stop it first.</value>
   </data>
+  <data name="RunnerStepOf" xml:space="preserve">
+    <value>Step {0} of {1}</value>
+  </data>
   <data name="RunnerStop" xml:space="preserve">
     <value>Stop</value>
   </data>
@@ -473,9 +476,6 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="ZodiacOpenFinishedBook" xml:space="preserve">
     <value>Open {0} from your Key Items to finish it.</value>
   </data>
-  <data name="ZodiacShieldBooks" xml:space="preserve">
-    <value>Paladin: the Holy Shield Atma books are still yours to do before the Animus trade.</value>
-  </data>
   <data name="ZodiacBookDungeonManual" xml:space="preserve">
     <value>{0}: AutoDuty has no path for it, or you are not 20 levels above it and it has no Duty Support.</value>
   </data>
@@ -587,8 +587,11 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="RunnerTakeFromRetainers" xml:space="preserve">
     <value>Take from your retainers: {0}</value>
   </data>
-  <data name="RunnerTakeFromStorage" xml:space="preserve">
-    <value>Move into your bags from the saddlebag or a retainer's market listings: {0}</value>
+  <data name="RunnerTakeFromSaddlebag" xml:space="preserve">
+    <value>Move from your saddlebag to your bags: {0}</value>
+  </data>
+  <data name="RunnerTakeFromMarket" xml:space="preserve">
+    <value>Take off your retainers' market listings: {0}</value>
   </data>
   <data name="RestockCouldntReachBell" xml:space="preserve">
     <value>Couldn't reach a summoning bell.</value>
@@ -856,5 +859,11 @@ If a stage needs something only you can do, it prepares the later stages (their 
   </data>
   <data name="TradeMissingItem" xml:space="preserve">
     <value>{0} isn't in your bags, so it can't be handed over.</value>
+  </data>
+  <data name="RunnerFosterGrowth" xml:space="preserve">
+    <value>Foster the anima's growth</value>
+  </data>
+  <data name="AnimaGrowthShort" xml:space="preserve">
+    <value>The sand or umbrite ran out before the anima was fully grown. Press Do this step again to get more.</value>
   </data>
 </root>

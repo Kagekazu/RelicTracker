@@ -10,7 +10,7 @@ namespace RelicTracker;
 
 public sealed partial class PluginUI
 {
-    private sealed record RestockPlan(List<RetainerRequest> Requests, List<string> Names, List<string> Elsewhere, Dictionary<uint, uint> Found);
+    private sealed record RestockPlan(List<RetainerRequest> Requests, List<string> Names, List<string> Saddlebag, List<string> Market, Dictionary<uint, uint> Found);
 
     private sealed record WantedItem(string Name, uint ItemId, bool Hq, uint Target, bool OneTime);
 
@@ -35,9 +35,14 @@ public sealed partial class PluginUI
             manual.Add(NeedsPlugin(Loc.Format(RelicsStrings.RunnerTakeFromRetainers, string.Join(", ", stored.Names)), "MappingTheRealm"));
         }
 
-        if (stored.Elsewhere.Count > 0)
+        if (stored.Saddlebag.Count > 0)
         {
-            manual.Add(Loc.Format(RelicsStrings.RunnerTakeFromStorage, string.Join(", ", stored.Elsewhere)));
+            manual.Add(Loc.Format(RelicsStrings.RunnerTakeFromSaddlebag, string.Join(", ", stored.Saddlebag)));
+        }
+
+        if (stored.Market.Count > 0)
+        {
+            manual.Add(Loc.Format(RelicsStrings.RunnerTakeFromMarket, string.Join(", ", stored.Market)));
         }
 
         return stored;
@@ -111,7 +116,7 @@ public sealed partial class PluginUI
     {
         WantedItem[] wanted = [.. items.Where(item => BagCount(item.ItemId, item.Hq) < item.Target)];
 
-        RestockPlan plan = new([], [], [], []);
+        RestockPlan plan = new([], [], [], [], []);
         var stored = MogVaultIpc.Locations(CharacterScope.CurrentContentId, [.. wanted.Select(entry => entry.ItemId).Distinct()]);
         foreach (var (itemName, id, hq, target, _) in wanted)
         {
@@ -125,14 +130,14 @@ public sealed partial class PluginUI
                 plan.Names.Add($"{take:N0} × {name}");
             }
 
-            var elsewhere = Math.Min(target - bags - take,
-                matching.Where(entry => entry.ContainerType is "Saddlebag" or "PremiumSaddlebag" or "RetainerMarket").Sum(entry => entry.Quantity));
-            if (elsewhere > 0)
+            var (saddlebag, market) = OtherStorage.Find(matching, target - bags - take);
+            if (saddlebag > 0)
             {
-                plan.Elsewhere.Add($"{elsewhere:N0} × {name}");
+                plan.Saddlebag.Add($"{saddlebag:N0} × {name}");
             }
 
-            plan.Found[id] = take + (uint)elsewhere;
+            plan.Market.AddRange(market.Select(entry => $"{entry.Amount:N0} × {name}" + (entry.Retainer.Length > 0 ? $" ({entry.Retainer})" : string.Empty)));
+            plan.Found[id] = take + saddlebag + (uint)market.Sum(entry => entry.Amount);
         }
 
         return plan;

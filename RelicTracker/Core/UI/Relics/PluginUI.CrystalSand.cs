@@ -20,6 +20,8 @@ public sealed partial class PluginUI
     private const string DreamScript = "quest/023/JobRel300_02328";
     private const string SandMenuLine = "A2_000_011";
     private const uint SandQuestionRow = 10376;
+    private const string GrowthMenuLine = "A1_000_010";
+    private const uint GrowthQuestionRow = 10390;
     private static readonly (uint Item, uint Quantity)[] SandCost = [(SuperiorEnchantedInk, 5), (ThavnairianMist, 5)];
 
     private static bool CanTradeSand => KnightshopperIpc.IsReady && QuestionableIpc.IsReady && MissingForTalk() is null;
@@ -33,12 +35,74 @@ public sealed partial class PluginUI
         .Where(cost => cost.Missing > 0)
         .Select(cost => new StepItem(ItemDisplayNames.Resolve(cost.Item), null, cost.Missing, 0, 0, true, Obtain: "buy", ObtainVia: MaterialVia.Tomestones, ItemId: cost.Item, ItemIds: [cost.Item]));
 
-    private void PlanAnimaGrowth(RelicLine line, string stepName, int slot, List<StepAction> turnIn, List<ManualStep> manual)
+    private bool PlanAnimaGrowth(RelicLine line, string stepName, int slot, List<StepAction> turnIn, List<ManualStep> manual)
     {
         AddWear(line.RelicId(slot, line.Steps.IndexOf(stepName) - 1), line.JobList[slot], turnIn);
         turnIn.Add(QuestAction(DreamFulfilled, RelicsStrings.RunnerDoQuest, () => QuestSequence(DreamFulfilled) >= AtUlan, true));
         turnIn.Add(SandAction(() => StepItemRemaining(line, stepName, slot, CrystalSand)));
-        manual.Add(RelicsStrings.AnimaFosterGrowth);
+        if (!AnimaProgress.IsReadable)
+        {
+            manual.Add(RelicsStrings.AnimaFosterGrowth);
+            return false;
+        }
+
+        if (MissingForTalk() is { } missing)
+        {
+            manual.Add(NeedsPlugin(RelicsStrings.RunnerFosterGrowth, missing));
+            return false;
+        }
+
+        static bool Allocated(int points) => QuestSequence(DreamFulfilled) == byte.MaxValue || AnimaProgress.Growth()?.Allocated >= points;
+        turnIn.Add(GrowthAction(GrowthPlan.Half, () => Allocated(GrowthPlan.Half)));
+        turnIn.Add(GrowthAction(AnimaProgress.GrowthCap, () => Allocated(AnimaProgress.GrowthCap)));
+        turnIn.Add(GrowthAction(AnimaProgress.GrowthCap, () => QuestSequence(DreamFulfilled) == byte.MaxValue));
+        return true;
+    }
+
+    // The window only takes sand for one half per visit, so each half is its own talk with Ulan.
+    private StepAction GrowthAction(int goal, Func<bool> reached)
+    {
+        string? Window()
+        {
+            if (!GameGrowthWindow.IsOpen)
+            {
+                return null;
+            }
+
+            if (GameGrowthWindow.Read() is not { } state)
+            {
+                GameGrowthWindow.Close();
+                return RelicsStrings.AnimaFosterGrowth;
+            }
+
+            var (move, index, value) = GrowthPlan.Next(state, config.RelicStats, goal);
+            switch (move)
+            {
+                case GrowthMove.Wait:
+                    return null;
+                case GrowthMove.Close:
+                    GameGrowthWindow.Close();
+                    return null;
+                case GrowthMove.Short:
+                    GameGrowthWindow.Close();
+                    return RelicsStrings.AnimaGrowthShort;
+                default:
+                    GameGrowthWindow.Do(move, index, value);
+                    return null;
+            }
+        }
+
+        bool IsOurAllocation(string shown) =>
+            GameGrowthWindow.Read() is { } state && GrowthPlan.IsSet(state, config.RelicStats) && IsAddonText(GrowthQuestionRow, shown);
+        bool Done() => reached() && !GameGrowthWindow.IsOpen;
+        return RunAction(
+            RelicsStrings.RunnerFosterGrowth,
+            () => new TalkTrade(new GameTradeWorld(Ulan, Idyllshire), MappingTheRealmIpc.TripClock,
+                ScriptOption(new ScriptMenu(DreamScript, GrowthMenuLine, [])), string.Empty, IsOurAllocation, Done, window: Window, menuHandler: DreamFulfilled + 65536u,
+                progress: () => AnimaProgress.Growth() is var (allocated, treated) ? allocated + treated : 0),
+            Done,
+            run => run.Failure == TradeFailure.NoShopRow && run.Detail is { Length: > 0 } detail ? detail : TalkFailureText(run, string.Empty),
+            _ => AnimaProgress.Growth() is var (allocated, treated) ? Loc.Format(RelicsStrings.AnimaGrowth, allocated, AnimaProgress.GrowthCap, treated) : null);
     }
 
     private static StepAction SandAction(Func<uint> sandMissing)

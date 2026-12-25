@@ -11,7 +11,8 @@ public sealed class TalkTrade(
     Func<string?>? window = null,
     uint menuHandler = 0,
     string weaponLine = "",
-    Func<string, bool>? isSceneQuestion = null)
+    Func<string, bool>? isSceneQuestion = null,
+    Func<int>? progress = null)
     : PhasedRun<TalkTrade.Phase, TradeFailure>(clockMs, RetryMs, Phase.Done)
 {
     private const long TravelTimeoutMs = 10 * 60_000;
@@ -38,6 +39,7 @@ public sealed class TalkTrade(
     private int upgradesConfirmed;
     private long? quietSince;
     private long sceneSeen;
+    private int lastProgress;
 
     public override void Update()
     {
@@ -56,7 +58,11 @@ public sealed class TalkTrade(
         switch (CurrentPhase)
         {
             case Phase.Travel:
-                if (!travelStarted)
+                if (progress is not null && !travelStarted && world.ListEntries is not null)
+                {
+                    Next(Phase.Converse);
+                }
+                else if (!travelStarted)
                 {
                     travelStarted = true;
                     if (world.StartTravel() is { } error)
@@ -118,6 +124,12 @@ public sealed class TalkTrade(
         {
             Next(Phase.Finish);
             return;
+        }
+
+        if (progress?.Invoke() is { } reached && reached != lastProgress)
+        {
+            lastProgress = reached;
+            PhaseStarted = now;
         }
 
         // Novus and Zeta show the new weapon's stats instead of a yes/no; a Paladin's second window is the shield's.

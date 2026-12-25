@@ -233,6 +233,9 @@ Les matériaux vendus par les marchands ne sont pas inclus - achetez-les d'abord
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>Une autre étape est déjà en cours. Arrêtez-la d'abord.</value>
   </data>
+  <data name="RunnerStepOf" xml:space="preserve">
+    <value>Étape {0} sur {1}</value>
+  </data>
   <data name="RunnerStop" xml:space="preserve">
     <value>Arrêter</value>
   </data>
@@ -477,9 +480,6 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="ZodiacOpenFinishedBook" xml:space="preserve">
     <value>Ouvrez {0} depuis vos objets-clefs pour le terminer.</value>
   </data>
-  <data name="ZodiacShieldBooks" xml:space="preserve">
-    <value>Paladin : les livres du Bouclier saint âtma restent à faire vous-même avant l'échange de l'Animus.</value>
-  </data>
   <data name="ZodiacBookDungeonManual" xml:space="preserve">
     <value>{0} : AutoDuty n'a pas de chemin pour ce donjon, ou vous n'avez pas 20 niveaux de plus et il n'a pas de renforts.</value>
   </data>
@@ -591,8 +591,11 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="RunnerTakeFromRetainers" xml:space="preserve">
     <value>Récupérer chez vos servants : {0}</value>
   </data>
-  <data name="RunnerTakeFromStorage" xml:space="preserve">
-    <value>Remettre dans l'inventaire depuis la sacoche ou les ventes d'un servant : {0}</value>
+  <data name="RunnerTakeFromSaddlebag" xml:space="preserve">
+    <value>Remettre de la sacoche dans l'inventaire : {0}</value>
+  </data>
+  <data name="RunnerTakeFromMarket" xml:space="preserve">
+    <value>Retirer des ventes de vos servants : {0}</value>
   </data>
   <data name="RestockCouldntReachBell" xml:space="preserve">
     <value>Impossible d'atteindre une sonnette.</value>
@@ -860,5 +863,11 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   </data>
   <data name="TradeMissingItem" xml:space="preserve">
     <value>{0} n'est pas dans votre inventaire, impossible de le remettre.</value>
+  </data>
+  <data name="RunnerFosterGrowth" xml:space="preserve">
+    <value>Faire grandir l'anima</value>
+  </data>
+  <data name="AnimaGrowthShort" xml:space="preserve">
+    <value>Il n'y avait plus assez de sable ou d'ombrite pour finir de faire grandir l'anima. Appuyez à nouveau sur « Faire cette étape » pour en obtenir davantage.</value>
   </data>
 </root>

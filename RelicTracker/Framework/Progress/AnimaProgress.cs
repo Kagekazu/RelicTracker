@@ -32,6 +32,8 @@ public static unsafe class AnimaProgress
         return 0;
     });
 
+    public static bool IsReadable => State.Value != 0;
+
     public static int? Density() => State.Value == 0 ? null : *(ushort*)(State.Value + 12);
 
     public static (int Allocated, int Treated)? Growth()

@@ -96,7 +96,7 @@ public sealed partial class PluginUI
         var from = line.RelicId(slot, tier - 1);
         return line.StepName(tier) switch
         {
-            "Animus" when ZodiacProgress.Groups(from) is { } books => (ZodiacProgress.BooksDone(from), books.Sum()),
+            "Animus" when ZodiacProgress.Groups(from) is not null => BookCount(from),
             "Novus" when ZodiacProgress.Scroll(NovusOf(line, slot)) is { Held: true } scroll => (scroll.Infused, scroll.Limit),
             "Nexus" when ZodiacProgress.Light(from) is { } light => (light, ZodiacProgress.FullLight),
             "Zeta" when ZodiacProgress.Mahatma(from) is { } mahatma => (mahatma.Complete ? ZodiacProgress.MahatmaCount : mahatma.Mahatma - 1, ZodiacProgress.MahatmaCount),

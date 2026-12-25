@@ -258,4 +258,19 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>Les objets du Zodiaque demandent 8 pièces anciennes qui ne viennent que du recyclage. Reliquary achète les objets anciens à 3 000 gils pièce et les recycle jusqu'à obtenir les pièces ou dépenser cette somme. Une pièce demande environ 6 essais en moyenne, soit environ 130 000 gils par arme. À 0, rien n'est acheté.</value>
   </data>
+  <data name="RelicStats" xml:space="preserve">
+    <value>Statistiques des reliques</value>
+  </data>
+  <data name="RelicFirstStat" xml:space="preserve">
+    <value>Première statistique</value>
+  </data>
+  <data name="RelicSecondStat" xml:space="preserve">
+    <value>Deuxième statistique</value>
+  </data>
+  <data name="RelicThirdStat" xml:space="preserve">
+    <value>Troisième statistique</value>
+  </data>
+  <data name="RelicStatTooltip" xml:space="preserve">
+    <value>Les statistiques que « Faire cette étape » choisit pour les armes Anima, Manderville et Occultum. Les armes Anima mettent tous leurs points dans les deux premières. Les armes Manderville et Occultum reçoivent moins de la troisième. Si une arme n'a pas une statistique, la suivante de cette liste est prise : Critique, Détermination, Coups nets, vitesse, Ténacité ou Piété. Changer les statistiques d'une arme plus tard coûte des matériaux.</value>
+  </data>
 </root>

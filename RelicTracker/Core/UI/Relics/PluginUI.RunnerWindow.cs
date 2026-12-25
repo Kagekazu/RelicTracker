@@ -81,24 +81,44 @@ public sealed partial class PluginUI
             return;
         }
 
-        ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + RunnerWidth);
         ImGui.TextColored(WarningColor, RelicsStrings.RunnerStillYours);
         foreach (var line in stepRunner.Manual)
         {
-            ImGui.Bullet();
-            ImGui.SameLine();
-            ImGui.TextUnformatted(line.Text);
+            DrawRunnerRow(NotStarted, WarningColor, line.Text, Theme.Colors.Text, ImGui.GetCursorPosX() + RunnerWidth);
         }
 
-        ImGui.PopTextWrapPos();
+        ImGui.Spacing();
     }
 
     // A fixed width: the window sizes itself to its content, so content sized to the window would never settle.
     private static float RunnerWidth => ImGui.GetFontSize() * 25;
 
+    private static float RunnerMarkWidth => MathF.Round(ImGui.GetFontSize() * 1.5f);
+
+    private static void DrawRunnerRow(char mark, System.Numerics.Vector4 markColor, string text, System.Numerics.Vector4 textColor, float right)
+    {
+        var left = ImGui.GetCursorPosX();
+        var glyph = mark.ToString();
+        ImGui.SetCursorPosX(left + MathF.Round((RunnerMarkWidth - ImGui.CalcTextSize(glyph).X) / 2f));
+        ImGui.TextColored(markColor, glyph);
+        ImGui.SameLine(left + RunnerMarkWidth);
+        ImGui.PushTextWrapPos(right);
+        Widgets.TextWrapped(text, textColor);
+        ImGui.PopTextWrapPos();
+    }
+
     private void DrawRunnerActions()
     {
         var labels = stepRunner.Labels;
+        var total = stepRunner.Quiet.Count(quiet => !quiet);
+        if (total > 1)
+        {
+            var finished = stepRunner.Quiet.Take(stepRunner.Done).Count(quiet => !quiet);
+            ImGui.TextColored(MutedColor, Loc.Format(RelicsStrings.RunnerStepOf, Math.Min(finished + 1, total), total));
+            Widgets.Bar((float)finished / total, RunnerWidth, AccentColor);
+            ImGui.Spacing();
+        }
+
         for (var index = 0; index < labels.Count; index++)
         {
             var running = index == stepRunner.Done && stepRunner.IsRunning;
@@ -108,47 +128,66 @@ public sealed partial class PluginUI
                 continue;
             }
 
-            var (mark, color) = index < stepRunner.Done ? (Done, AccentColor)
-                : running ? (Started, AccentColor)
-                : failed ? ('×', BadColor)
-                : (NotStarted, MutedColor);
-            var left = ImGui.GetCursorPosX();
-            var elapsed = running ? TimeSpan.FromMilliseconds(stepRunner.CurrentElapsedMs).ToString(@"m\:ss") : string.Empty;
-            var elapsedLeft = left + RunnerWidth - ImGui.CalcTextSize(elapsed).X;
             if (running)
             {
-                ImGui.SetCursorPosX(elapsedLeft);
-                ImGui.TextColored(MutedColor, elapsed);
-                ImGui.SameLine(left);
+                DrawRunningAction(labels[index]);
+                continue;
             }
 
-            ImGui.TextColored(color, mark.ToString());
-            ImGui.SameLine();
-            ImGui.PushTextWrapPos(elapsedLeft - ImGui.GetStyle().ItemSpacing.X);
-            Widgets.TextWrapped(labels[index], running || failed ? Theme.Colors.Text : MutedColor);
-            ImGui.PopTextWrapPos();
-            var pause = !running ? null
-                : MappingTheRealmIpc.MapProgress is { } mapped ? Loc.Format(RelicsStrings.RunnerMapBuilding, mapped)
-                : !MappingTheRealmIpc.Pausing ? null
-                : MappingTheRealmIpc.InCombat() ? RelicsStrings.RunnerTeleportAfterCombat
-                : Loc.Format(RelicsStrings.RunnerTeleportIn, (MappingTheRealmIpc.PauseLeftMs + 999) / 1_000);
-            if (running && (stepRunner.CurrentStatus ?? (pause is null ? null : string.Empty)) is { } status)
-            {
-                ImGui.PushTextWrapPos(left + RunnerWidth);
-                var split = StatusSplit.Of(status);
-                DrawRunnerStatus(pause is null ? split : split with { Now = pause });
-                ImGui.PopTextWrapPos();
-            }
+            var (mark, color, text) = index < stepRunner.Done ? (Done, AccentColor, AccentColor)
+                : failed ? ('×', BadColor, Theme.Colors.Text)
+                : (NotStarted, MutedColor, MutedColor);
+            DrawRunnerRow(mark, color, labels[index], text, ImGui.GetCursorPosX() + RunnerWidth);
         }
 
         ImGui.Spacing();
     }
 
-    private void DrawRunnerStatus(StatusSplit status)
+    private void DrawRunningAction(string label)
+    {
+        var pause = MappingTheRealmIpc.MapProgress is { } mapped ? Loc.Format(RelicsStrings.RunnerMapBuilding, mapped)
+            : !MappingTheRealmIpc.Pausing ? null
+            : MappingTheRealmIpc.InCombat() ? RelicsStrings.RunnerTeleportAfterCombat
+            : Loc.Format(RelicsStrings.RunnerTeleportIn, (MappingTheRealmIpc.PauseLeftMs + 999) / 1_000);
+        var status = stepRunner.CurrentStatus ?? (pause is null ? null : string.Empty);
+        var drawList = ImGui.GetWindowDrawList();
+        var padding = ImGui.GetStyle().ItemSpacing.Y;
+        var top = ImGui.GetCursorScreenPos();
+        // The panel's height is known only after its text, but it has to be drawn behind it.
+        drawList.ChannelsSplit(2);
+        drawList.ChannelsSetCurrent(1);
+        ImGui.Dummy(new System.Numerics.Vector2(RunnerWidth, 1f));
+
+        var left = ImGui.GetCursorPosX();
+        var elapsed = TimeSpan.FromMilliseconds(stepRunner.CurrentElapsedMs).ToString(@"m\:ss");
+        var elapsedLeft = left + RunnerWidth - padding - ImGui.CalcTextSize(elapsed).X;
+        ImGui.SetCursorPosX(elapsedLeft);
+        ImGui.TextColored(MutedColor, elapsed);
+        ImGui.SameLine(left);
+        DrawRunnerRow(Started, AccentColor, label, Theme.Colors.Text, elapsedLeft - ImGui.GetStyle().ItemSpacing.X);
+
+        if (status is not null)
+        {
+            ImGui.Indent(RunnerMarkWidth);
+            ImGui.PushTextWrapPos(left + RunnerWidth - padding);
+            var split = StatusSplit.Of(status);
+            DrawRunnerStatus(pause is null ? split : split with { Now = pause }, RunnerWidth - RunnerMarkWidth - padding);
+            ImGui.PopTextWrapPos();
+            ImGui.Unindent(RunnerMarkWidth);
+        }
+
+        ImGui.Dummy(new System.Numerics.Vector2(RunnerWidth, 1f));
+        var bottom = ImGui.GetItemRectMax();
+        drawList.ChannelsSetCurrent(0);
+        drawList.AddRectFilled(top, bottom, ImGui.GetColorU32(Theme.Colors.Text with { W = 0.06f }), ImGui.GetStyle().FrameRounding);
+        drawList.ChannelsMerge();
+    }
+
+    private void DrawRunnerStatus(StatusSplit status, float width)
     {
         if (status.Now is { } now)
         {
-            Widgets.Highlight($"{StatusSplit.Arrow} {now}", RunnerWidth);
+            Widgets.Highlight($"{StatusSplit.Arrow} {now}", width);
         }
 
         foreach (var line in status.Detail.Concat(status.Intro))
@@ -159,7 +198,7 @@ public sealed partial class PluginUI
         foreach (var group in status.Groups)
         {
             ImGui.TextUnformatted(group.Title);
-            Widgets.Bar(group.Fraction, RunnerWidth, group.Fraction >= 1f ? MutedColor : AccentColor);
+            Widgets.Bar(group.Fraction, width, group.Fraction >= 1f ? MutedColor : AccentColor);
             if (config.ShowRunnerTargets)
             {
                 using var indent = ImRaii.PushIndent();

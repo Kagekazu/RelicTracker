@@ -2,7 +2,7 @@ using ECommons.EzIpcManager;
 
 namespace RelicTracker.IPC;
 
-internal readonly record struct StoredItem(uint ItemId, bool Hq, uint Quantity, ulong RetainerId, string ContainerType);
+internal readonly record struct StoredItem(uint ItemId, bool Hq, uint Quantity, ulong RetainerId, string ContainerType, string RetainerName = "");
 
 internal static class MogVaultIpc
 {
@@ -39,7 +39,8 @@ internal static class MogVaultIpc
                 entry.GetProperty("hq").GetBoolean(),
                 (uint)Math.Clamp(entry.GetProperty("quantity").GetInt64(), 0, uint.MaxValue),
                 entry.GetProperty("retainerId").GetUInt64(),
-                entry.GetProperty("containerType").GetString() ?? string.Empty))];
+                entry.GetProperty("containerType").GetString() ?? string.Empty,
+                entry.TryGetProperty("retainerName", out var name) && name.ValueKind == JsonValueKind.String ? name.GetString()! : string.Empty))];
         }
         catch (Exception ex)
         {

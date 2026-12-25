@@ -32,33 +32,39 @@ You always see what's left for you first, and **Stop** works at any time.
 
 | Relic | Reliquary does | You do |
 |---|---|---|
-| Zodiac weapons | Quests and trades, Atma, Animus books with their hunts, dungeons, FATEs and leves, Alexandrite maps, the Novus scroll and its infusions, Nexus light, Zodiac crafts with their desynthesized parts, melding the first weapon, Mahatma | Paladin's Holy Shield books, buying the Novus materia on the market board, recreating extra Zodiac weapons |
-| Anima weapons | Quests with their dungeons and trials, Luminous crystals, filling the weapon with aether, tomestone and Grand Company items, Crystal Sand | Earning Grand Company seals, growing the anima with Ulan |
+| Zodiac weapons | Quests and trades, Atma, Animus books with their hunts, dungeons, FATEs and leves, Alexandrite maps, the Novus scroll and its infusions, Nexus light, Zodiac crafts with their desynthesized parts, melding the first weapon, recreating later ones, Mahatma | Buying the Novus materia on the market board, a few Zodiac craft materials that only drop from monsters or treasure maps |
+| Anima weapons | Quests with their dungeons and trials, Luminous crystals and their trade, filling the weapon with aether, tomestone and Grand Company items, Crystal Sand, growing the anima with Ulan | Earning Grand Company seals |
 | Eureka weapons | Trades with Gerolt | Everything you farm inside Eureka |
 | Resistance weapons | Quests, Thavnairian Scalepowder, the memories that drop from FATEs or level 60 and 70 dungeons | Everything you farm inside Bozja |
-| Manderville weapons | Quests, materials, turn-ins | Choosing stats on the last two |
-| Phantom weapons | Quests, crafts, trades, Occult Crescent drops, Crystal Paste from The Merchant's Tale | The roulettes one quest asks for |
+| Manderville weapons | Quests, materials, turn-ins, the stats on the last two | - |
+| Phantom weapons | Quests, crafts, trades, Demiatma from Occult Crescent and FATEs, Crystal Paste from The Merchant's Tale or Occult Crescent, other Occult Crescent drops | The roulettes one quest asks for |
 | Lucis tools | Class quests, materials, trades | Levelling to 50, melding for some class quests |
-| Skysteel tools | Materials, collectables, trades, quests | Diadem materials, collectable fish |
+| Skysteel tools | Materials, collectables (fish too), trades, quests | Diadem materials, fish WahTools can't catch |
 | Resplendent tools | Crafter tools, start to finish | Gatherer and fisher achievements |
-| Splendorous tools | Materials, collectables, trades, quests | Collectable fish |
+| Splendorous tools | Materials, collectables (fish too), trades, quests | Fish WahTools can't catch |
 | Cosmic tools | Travel, missions and upgrades | Keeping a gearset for each class and for one combat job |
 | Armor | Shows what each piece costs | Farming and trading |
 
 Along the way, Reliquary also:
 
-- takes materials you already own from your retainers
-- shows what it's doing in a small window, with your progress on Nexus light, Mahatma, Anima density and Alexandrite
+- takes materials you already own from your retainers. If you're visiting another world, it goes home first
+- also goes home to gather items that only appear at certain times
+- shows what it's doing in a small window, with your progress on books, Nexus light, Mahatma, Anima density and Alexandrite
+- waits a few seconds before it teleports, and fights back if something attacks it on the way to a FATE
+- follows the NPC in escort FATEs that an Animus book asks for
 - farms tomestones with AutoDuty and Duty Support when you're short
-- repairs your gear, with your own dark matter or at a repair NPC
+- repairs your gear, with your own dark matter or at the nearest repair NPC
 - skips the treasure chests in dungeons, so they don't fill your bags
-- discards the crafting materials its fights bring in when your bags are nearly full, if you turn that on
+- discards the crafting materials its fights bring in, after every book and step and when your bags are nearly full, if you turn that on
 - looks for the last FATEs of an Animus book on other worlds, if you turn that on
+
+The relic page follows the job you're on, and the **Overview** tab shows every stage of every weapon and tool on all your jobs.
 
 The **Materials** tab adds up what all your jobs still need:
 
 - **Buy all** buys what shops and NPCs sell
 - **Take from retainers** gets what your current stages need
+- **Gather all** gathers and fishes what's missing
 - **Craft all** gets the crafting materials it can and crafts everything you're short on, then lists what's left for the market board
 - for Novus it lists the materia to buy, with spares for failed infusions
 - click an item's name to copy it, so you can paste it into the market board
@@ -67,11 +73,13 @@ In **Setup** (the gear) you can also:
 
 - pick the duty for tomestones, and the one for Nexus light and Mahatma. By default Reliquary chooses that one by your job's level
 - pick the stats for your Novus weapon. By default it uses as few as possible, which is usually cheapest
+- pick the stats for your Anima, Manderville and Occultum weapons. By default that is Critical Hit, Determination and Direct Hit
 - choose when to repair, and how often to retry a failed levequest
 - set how much gil the aged parts for the Zodiac crafts may cost
 - turn off tomestone farming, or turn on discarding junk and looking for FATEs on other worlds
 - do the Zodiac quests along with the Animus books, which saves up to 10 dungeon runs from your second weapon on
-- use your own Dalamud theme
+
+The three dots next to the tabs change the look: Reliquary's own, Puni.sh, or the colors of your Dalamud theme.
 
 It tracks ultimate weapons too, and comes in English, German, French, Japanese, Korean and Chinese.
 
@@ -87,7 +95,7 @@ You don't need these just to track your progress. Setup (the gear) lists them un
 | Knightshopper | Buys materials, or saves them as a shopping list |
 | Artisan | Crafts turn-ins and components |
 | Gather & Chill | Gathers materials (not released yet) |
-| WahTools | Catches fish and hunts the monsters in Animus books |
+| WahTools | Catches fish, collectables too, and hunts the monsters in Animus books |
 | Questionable | Does the relic quests, their duties and the quests before them |
 | MappingTheRealm | Travels to NPCs, zones, FATEs, retainer bells and other worlds |
 | Boss Mod | Fights in FATEs, treasure maps and leves (not Boss Mod Reborn) |
@@ -105,6 +113,10 @@ You don't need these just to track your progress. Setup (the gear) lists them un
 **It says Boss Mod is missing, but you have it.** Reliquary only works with Boss Mod, not Boss Mod Reborn. Turn Reborn off.
 
 **It says MappingTheRealm is missing or too old.** You need version 2.0.0.0 or newer.
+
+**It waits next to a FATE.** While farming, it leaves boss and escort FATEs alone, and FATEs that are nearly over or too high for your level. The small window says which one and why. It does do the ones an Animus book asks for.
+
+**A trip takes long to start in a new zone.** MappingTheRealm maps every zone the first time you go there. The small window shows how far it is.
 
 **Novus stopped halfway.** Some infusions failed and the materia ran out. The small window lists what to buy. Every stat starts with grade I, so buy that first.
 

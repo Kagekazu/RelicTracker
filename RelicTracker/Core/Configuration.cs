@@ -78,6 +78,13 @@ public sealed class Configuration : IPluginConfiguration
 
     public HashSet<uint> NovusStats { get; set; } = [];
 
+    public uint[] RelicStats { get; set; } =
+    [
+        27, // Critical Hit
+        44, // Determination
+        22, // Direct Hit Rate
+    ];
+
     public int LeveRetries { get; set; } = 3;
 
     public int RepairPercent { get; set; } = 50;

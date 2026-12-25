@@ -45,6 +45,18 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerFosterGrowth {
+            get {
+                return ResourceManager.GetString("RunnerFosterGrowth", resourceCulture);
+            }
+        }
+
+        internal static string AnimaGrowthShort {
+            get {
+                return ResourceManager.GetString("AnimaGrowthShort", resourceCulture);
+            }
+        }
+
         internal static string AgedPartsLimit {
             get {
                 return ResourceManager.GetString("AgedPartsLimit", resourceCulture);
@@ -1245,6 +1257,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerStepOf {
+            get {
+                return ResourceManager.GetString("RunnerStepOf", resourceCulture);
+            }
+        }
+
         internal static string RunnerStop {
             get {
                 return ResourceManager.GetString("RunnerStop", resourceCulture);
@@ -1287,9 +1305,15 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string RunnerTakeFromStorage {
+        internal static string RunnerTakeFromMarket {
             get {
-                return ResourceManager.GetString("RunnerTakeFromStorage", resourceCulture);
+                return ResourceManager.GetString("RunnerTakeFromMarket", resourceCulture);
+            }
+        }
+
+        internal static string RunnerTakeFromSaddlebag {
+            get {
+                return ResourceManager.GetString("RunnerTakeFromSaddlebag", resourceCulture);
             }
         }
 
@@ -1671,10 +1695,5 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
-        internal static string ZodiacShieldBooks {
-            get {
-                return ResourceManager.GetString("ZodiacShieldBooks", resourceCulture);
-            }
-        }
     }
 }

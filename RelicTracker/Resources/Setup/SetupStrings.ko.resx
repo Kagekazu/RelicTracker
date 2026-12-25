@@ -258,4 +258,19 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>Zodiac 제작에는 분해로만 얻는 부품 8종이 필요합니다. Reliquary가 낡은 아이템을 개당 3,000길에 사서 부품이 모이거나 이 금액을 다 쓸 때까지 분해합니다. 부품 하나에 평균 약 6번이 걸려 무기당 약 130,000길이 듭니다. 0이면 구매하지 않습니다.</value>
   </data>
+  <data name="RelicStats" xml:space="preserve">
+    <value>유물 능력치</value>
+  </data>
+  <data name="RelicFirstStat" xml:space="preserve">
+    <value>첫 번째 능력치</value>
+  </data>
+  <data name="RelicSecondStat" xml:space="preserve">
+    <value>두 번째 능력치</value>
+  </data>
+  <data name="RelicThirdStat" xml:space="preserve">
+    <value>세 번째 능력치</value>
+  </data>
+  <data name="RelicStatTooltip" xml:space="preserve">
+    <value>'이 단계 실행'이 아니마, 맨더빌, Occultum 무기에 고르는 능력치입니다. 아니마 무기는 처음 두 능력치에 모든 포인트를 씁니다. 맨더빌과 Occultum 무기는 세 번째 능력치가 더 낮습니다. 무기에 없는 능력치는 다음 순서로 대신 고릅니다: 극대화, 의지력, 직격, 속도, 불굴 또는 신앙. 나중에 무기의 능력치를 바꾸려면 재료가 필요합니다.</value>
+  </data>
 </root>

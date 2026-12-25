@@ -44,7 +44,7 @@ public sealed partial class PluginUI
                 ArtisanIpc.IsInstalled, ArtisanIpc.IsEnabled, artisanReady, artisanReady && ArtisanIpc.IsBusy() ? SetupStrings.Crafting : null,
                 [ZodiacLine, PhantomLine, LucisLine, SkysteelLine, ResplendentLine, SplendorousLine]),
             new("WahTools", SetupStrings.WahToolsCatchesFish, Wait("WahTools"),
-                IpcGate.IsInstalled("WahTools"), WahToolsIpc.IsEnabled, WahToolsIpc.IsReady, null, [ZodiacLine, LucisLine, SkysteelLine]),
+                IpcGate.IsInstalled("WahTools"), WahToolsIpc.IsEnabled, WahToolsIpc.IsReady, null, [ZodiacLine, LucisLine, SkysteelLine, SplendorousLine]),
             new("Questionable", SetupStrings.QuestionableRunsRelicQuests, Wait("Questionable"),
                 IpcGate.IsInstalled("Questionable"), QuestionableIpc.IsEnabled, QuestionableIpc.IsReady, null,
                 [ZodiacLine, AnimaLine, ResistanceLine, MandervilleLine, PhantomLine, ResplendentLine, SplendorousLine, CosmicLine]),

@@ -258,4 +258,19 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>ゾディアックの製作には、分解でしか手に入らない8種類の部品が必要です。Reliquaryは古びたアイテムを1個3,000ギルで購入し、部品がそろうかこの金額を使い切るまで分解します。1部品あたり平均約6回かかるため、武器1本で約130,000ギルです。0にすると購入しません。</value>
   </data>
+  <data name="RelicStats" xml:space="preserve">
+    <value>レリックのステータス</value>
+  </data>
+  <data name="RelicFirstStat" xml:space="preserve">
+    <value>1つ目のステータス</value>
+  </data>
+  <data name="RelicSecondStat" xml:space="preserve">
+    <value>2つ目のステータス</value>
+  </data>
+  <data name="RelicThirdStat" xml:space="preserve">
+    <value>3つ目のステータス</value>
+  </data>
+  <data name="RelicStatTooltip" xml:space="preserve">
+    <value>「この段階を実行」がアニマ、マンダヴィル、Occultumの武器で選ぶステータスです。アニマの武器は1つ目と2つ目にすべてのポイントを使います。マンダヴィルとOccultumの武器では3つ目の値が低くなります。武器にないステータスの代わりに、次の順で選びます：クリティカル、意思力、ダイレクトヒット、スピード、不屈または信仰。後から変更するには素材が必要です。</value>
+  </data>
 </root>

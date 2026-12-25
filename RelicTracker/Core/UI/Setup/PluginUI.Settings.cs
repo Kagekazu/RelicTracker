@@ -2,6 +2,7 @@ using Genesis;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Setup;
+using RelicTracker.Runner;
 using static ECommons.GenericHelpers;
 namespace RelicTracker;
 
@@ -45,6 +46,11 @@ public sealed partial class PluginUI
             config.AgedPartsGil = agedGil;
             config.OnSettingChanged();
         }
+
+        Widgets.Section(SetupStrings.RelicStats);
+        DrawRelicStat(SetupStrings.RelicFirstStat, 0);
+        DrawRelicStat(SetupStrings.RelicSecondStat, 1);
+        DrawRelicStat(SetupStrings.RelicThirdStat, 2);
 
         Widgets.Section(GameText.Name("Tomestones"));
         DrawTomestoneSettings();
@@ -115,6 +121,23 @@ public sealed partial class PluginUI
                 }
             }
         }, SetupStrings.NovusStatsTooltip);
+    }
+
+    private void DrawRelicStat(string label, int place)
+    {
+        static string Name(uint[] stats) => string.Join(" / ", stats.Select(StatName));
+        var current = config.RelicStats[place];
+        Widgets.ComboRow(label, Name(RelicStats.Groups.First(stats => stats[0] == current)), () =>
+        {
+            foreach (var stats in RelicStats.Groups)
+            {
+                if (ImGui.Selectable(Name(stats) + "##" + stats[0], stats[0] == current))
+                {
+                    config.RelicStats = RelicStats.Swap(config.RelicStats, place, stats[0]);
+                    config.OnSettingChanged();
+                }
+            }
+        }, SetupStrings.RelicStatTooltip);
     }
 
     private void DrawRunSettings()

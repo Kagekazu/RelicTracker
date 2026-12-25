@@ -257,4 +257,19 @@
   <data name="AgedPartsGilTooltip" xml:space="preserve">
     <value>The Zodiac crafts need 8 aged parts that only come from desynthesis. Reliquary buys the Aged items for 3,000 gil each and desynthesizes them until it has the parts or has spent this much. A part takes about 6 tries on average, so one weapon costs around 130,000 gil. Set it to 0 to never buy them.</value>
   </data>
+  <data name="RelicStats" xml:space="preserve">
+    <value>Relic stats</value>
+  </data>
+  <data name="RelicFirstStat" xml:space="preserve">
+    <value>First stat</value>
+  </data>
+  <data name="RelicSecondStat" xml:space="preserve">
+    <value>Second stat</value>
+  </data>
+  <data name="RelicThirdStat" xml:space="preserve">
+    <value>Third stat</value>
+  </data>
+  <data name="RelicStatTooltip" xml:space="preserve">
+    <value>The stats "Do this step" picks for Anima, Manderville and Occultum weapons. Anima weapons put all their points in the first two. Manderville and Occultum weapons get a lower amount of the third. If a weapon doesn't have a stat, the next one in this list is used: Critical Hit, Determination, Direct Hit, speed, Tenacity or Piety. Changing a weapon's stats later costs materials.</value>
+  </data>
 </root>

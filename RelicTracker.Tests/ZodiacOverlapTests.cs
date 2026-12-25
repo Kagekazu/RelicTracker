@@ -60,4 +60,36 @@ public class ZodiacOverlapTests
         Assert.Equal(1u, ZodiacOverlap.Delivered(9542, quest => (byte)(quest == 358 ? 4 : 0)));
         Assert.Equal(0u, ZodiacOverlap.Delivered(9543, _ => ZodiacOverlap.HandedIn));
     }
+
+    private static readonly uint[][] SwordNotes = [[1, 2], [4, 5], [7, 8], [9]];
+    private static readonly uint[][] ShieldNotes = [[3], [6], [], []];
+
+    private static List<uint> PaladinBooks(bool withQuests)
+    {
+        uint[][][] notes = [SwordNotes, ShieldNotes];
+        (int[] Books, int[] Done)[] weapons = [.. notes.Select(weapon => (weapon.Select(category => category.Length).ToArray(), new int[4]))];
+        List<uint> bought = [];
+        while (ZodiacOverlap.NextBook(weapons, withQuests) is var (weapon, category) && category >= 0)
+        {
+            bought.Add(notes[weapon][category][weapons[weapon].Done[category]++]);
+        }
+
+        return bought;
+    }
+
+    [Fact]
+    public void APaladinDoesTheSwordsBooksThenTheShields() =>
+        Assert.Equal([1u, 2, 4, 5, 7, 8, 9, 3, 6], PaladinBooks(false));
+
+    [Fact]
+    public void WithTheQuestsAPaladinGetsTheSameOrderAsEveryoneElse() =>
+        Assert.Equal([4u, 9, 7, 5, 1, 2, 8, 3, 6], PaladinBooks(true));
+
+    [Fact]
+    public void ShieldBooksDoneEarlierAreNotBoughtAgain()
+    {
+        Assert.Equal((0, 0), ZodiacOverlap.NextBook([([2, 2, 2, 1], [0, 2, 2, 1]), ([1, 1, 0, 0], [1, 1, 0, 0])], false));
+        Assert.Equal((1, 1), ZodiacOverlap.NextBook([([2, 2, 2, 1], [2, 2, 2, 1]), ([1, 1, 0, 0], [1, 0, 0, 0])], true));
+        Assert.Equal((-1, -1), ZodiacOverlap.NextBook([([2, 2, 2, 1], [2, 2, 2, 1]), ([1, 1, 0, 0], [1, 1, 0, 0])], true));
+    }
 }

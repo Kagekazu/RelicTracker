@@ -230,6 +230,9 @@
   <data name="RunnerAnotherStepIsRunning" xml:space="preserve">
     <value>Ein anderer Schritt läuft bereits. Beende ihn zuerst.</value>
   </data>
+  <data name="RunnerStepOf" xml:space="preserve">
+    <value>Schritt {0} von {1}</value>
+  </data>
   <data name="RunnerStop" xml:space="preserve">
     <value>Stopp</value>
   </data>
@@ -474,9 +477,6 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="ZodiacOpenFinishedBook" xml:space="preserve">
     <value>Öffne {0} in deinen Schlüsselgegenständen, um sie abzuschließen.</value>
   </data>
-  <data name="ZodiacShieldBooks" xml:space="preserve">
-    <value>Paladin: Die Tafeln für den Heiligen Atma-Schild musst du vor dem Animus-Tausch noch selbst erledigen.</value>
-  </data>
   <data name="ZodiacBookDungeonManual" xml:space="preserve">
     <value>{0}: AutoDuty hat keinen Pfad dafür, oder du bist nicht 20 Stufen darüber und es gibt keine Inhaltshelfer.</value>
   </data>
@@ -588,8 +588,11 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="RunnerTakeFromRetainers" xml:space="preserve">
     <value>Von deinen Gehilfen holen: {0}</value>
   </data>
-  <data name="RunnerTakeFromStorage" xml:space="preserve">
-    <value>Aus der Satteltasche oder den Marktangeboten eines Gehilfen ins Inventar holen: {0}</value>
+  <data name="RunnerTakeFromSaddlebag" xml:space="preserve">
+    <value>Aus der Satteltasche ins Inventar holen: {0}</value>
+  </data>
+  <data name="RunnerTakeFromMarket" xml:space="preserve">
+    <value>Aus den Marktangeboten deiner Gehilfen nehmen: {0}</value>
   </data>
   <data name="RestockCouldntReachBell" xml:space="preserve">
     <value>Keine Krämerklingel erreichbar.</value>
@@ -857,5 +860,11 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   </data>
   <data name="TradeMissingItem" xml:space="preserve">
     <value>{0} ist nicht in deinem Inventar und kann nicht übergeben werden.</value>
+  </data>
+  <data name="RunnerFosterGrowth" xml:space="preserve">
+    <value>Die Anima wachsen lassen</value>
+  </data>
+  <data name="AnimaGrowthShort" xml:space="preserve">
+    <value>Sand oder Umbrit sind ausgegangen, bevor die Anima ausgewachsen war. Drücke noch einmal „Diesen Schritt erledigen“, um mehr zu holen.</value>
   </data>
 </root>

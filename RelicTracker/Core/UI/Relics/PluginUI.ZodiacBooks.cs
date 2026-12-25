@@ -19,21 +19,31 @@ public sealed partial class PluginUI
     private static readonly uint[] CategoryRows = [3, 4, 5, 6];
     private static readonly uint[] SwordCategoryRows = [9, 10, 11, 12];
     private const uint SwordRow = 7;
+    private static readonly uint[] ShieldCategoryRows = [13, 14];
+    private const uint ShieldRow = 8;
     private const uint BuyQuestionRow = 24;
     private const uint HolyShieldAtma = 7833;
+    private const uint HolyShieldAnimus = 7843;
+
+    private static uint[] AtmasOf(uint atma) => atma == CurtanaAtma ? [atma, HolyShieldAtma] : [atma];
+
+    private static bool AllBooksComplete(uint atma) => AtmasOf(atma).All(ZodiacProgress.BooksComplete);
+
+    private static (int Done, int Total) BookCount(uint atma) =>
+        (AtmasOf(atma).Sum(ZodiacProgress.BooksDone), AtmasOf(atma).Sum(weapon => ZodiacProgress.Groups(weapon)?.Sum() ?? 0));
 
     private StepAction BooksAction(uint atma, Job job)
     {
-        bool Complete() => ZodiacProgress.BooksComplete(atma);
+        bool Complete() => AllBooksComplete(atma);
         return RunAction(
             RelicsStrings.RunnerZodiacBooks,
             () =>
             {
                 var checks = new BookFateChecks();
-                var finished = ZodiacProgress.BooksDone(atma);
+                var finished = BookCount(atma).Done;
                 return new ProgressLoop(() => Environment.TickCount64, Complete, () => BookProgress(atma), () =>
                 {
-                    if (ZodiacProgress.BooksDone(atma) is var books && books > finished)
+                    if (BookCount(atma).Done is var books && books > finished)
                     {
                         finished = books;
                         JunkCleanup.Tidy();
@@ -47,7 +57,7 @@ public sealed partial class PluginUI
             loop => BookStatus(atma, loop));
     }
 
-    private static string BooksFinished(uint atma) => $"{ZodiacProgress.BooksDone(atma)}/{ZodiacProgress.Groups(atma)?.Sum() ?? 0}";
+    private static string BooksFinished(uint atma) => BookCount(atma) is var (done, total) ? $"{done}/{total}" : string.Empty;
 
     private string? BookStatus(uint atma, ProgressLoop loop)
     {
@@ -107,7 +117,7 @@ public sealed partial class PluginUI
 
     private int BookProgress(uint atma)
     {
-        var progress = ZodiacProgress.BooksDone(atma) * 100;
+        var progress = BookCount(atma).Done * 100;
         // A finished book is already counted in BooksDone, so it counts as no book held until it is traded in.
         var book = ZodiacProgress.CurrentBook() is { } held && !(catalog.Books.TryGetValue(held.NoteId, out var data) && ZodiacProgress.Finished(held, data)) ? held : (ZodiacProgress.Book?)null;
         if (book is { } open)
@@ -132,6 +142,11 @@ public sealed partial class PluginUI
             return (actions, manual);
         }
 
+        if (atma == CurtanaAtma)
+        {
+            actions.Add(EquipOffHandAction(HolyShieldAtma));
+        }
+
         if (ZodiacProgress.CurrentBook() is not { } current)
         {
             if (BuyBookAction(atma, manual) is { } buy)
@@ -147,7 +162,7 @@ public sealed partial class PluginUI
             return (actions, manual);
         }
 
-        if (current.RelicId != ZodiacProgress.RelicRow(atma))
+        if (AtmasOf(atma).All(weapon => ZodiacProgress.RelicRow(weapon) != current.RelicId))
         {
             manual.Add(Loc.Format(RelicsStrings.ZodiacBookOtherWeapon, SheetText<Lumina.Excel.Sheets.EventItem>(book.EventItem, row => row.Name)));
             return (actions, manual);
@@ -334,9 +349,9 @@ public sealed partial class PluginUI
     private StepAction? BuyBookAction(uint atma, List<ManualStep> manual, uint finishedNote = 0)
     {
         var paladin = atma == CurtanaAtma;
-        var books = ZodiacProgress.Groups(atma) ?? [];
-        int[] done = [.. Enumerable.Range(0, books.Length).Select(index => ZodiacProgress.BooksInCategory(atma, index))];
-        var category = DoesZodiacQuests ? ZodiacOverlap.NextCategory(books, done) : Enumerable.Range(0, books.Length).FirstOrDefault(index => done[index] < books[index], -1);
+        var (weapon, category) = ZodiacOverlap.NextBook(
+            [.. AtmasOf(atma).Select(relic => (ZodiacProgress.Groups(relic) ?? [], Enumerable.Range(0, 4).Select(index => ZodiacProgress.BooksInCategory(relic, index)).ToArray()))],
+            DoesZodiacQuests);
         if (category < 0)
         {
             return null;
@@ -355,10 +370,10 @@ public sealed partial class PluginUI
         }
 
         var exchange = SheetText<Lumina.Excel.Sheets.CustomTalk>(BookTalk, row => row.MainOption);
-        var categoryText = ScriptRow(BookScript, (paladin ? SwordCategoryRows : CategoryRows)[category]);
-        var swordText = paladin ? ScriptRow(BookScript, SwordRow) : null;
+        var categoryText = ScriptRow(BookScript, (!paladin ? CategoryRows : weapon == 0 ? SwordCategoryRows : ShieldCategoryRows)[category]);
+        var kindText = paladin ? ScriptRow(BookScript, weapon == 0 ? SwordRow : ShieldRow) : null;
         var question = ScriptRow(BookScript, BuyQuestionRow);
-        if (exchange.Length == 0 || categoryText is null || question is null || (paladin && swordText is null))
+        if (exchange.Length == 0 || categoryText is null || question is null || (paladin && kindText is null))
         {
             manual.Add(RelicsStrings.RunnerGetBook);
             return null;
@@ -367,7 +382,7 @@ public sealed partial class PluginUI
         bool IsMenuEntry(string entry) =>
             string.Equals(entry, exchange, StringComparison.OrdinalIgnoreCase)
             || TextMatches(categoryText.Value, entry)
-            || (swordText is { } sword && TextMatches(sword, entry));
+            || (kindText is { } kind && TextMatches(kind, entry));
 
         // Only while no book or the finished one is held: the other yes/no here discards the held book.
         bool IsBuyQuestion(string shown) => (ZodiacProgress.CurrentBook() is not { } held || held.NoteId == finishedNote) && TextMatches(question.Value, shown);

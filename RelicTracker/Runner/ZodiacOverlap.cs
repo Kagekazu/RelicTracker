@@ -34,6 +34,23 @@ public static class ZodiacOverlap
         return Enumerable.Range(0, books.Count).FirstOrDefault(category => done[category] < books[category], -1);
     }
 
+    // A Paladin's shield books are the last Fire and Fall book of that order, Fire first.
+    public static (int Weapon, int Category) NextBook(IReadOnlyList<(int[] Books, int[] Done)> weapons, bool withQuests)
+    {
+        for (var weapon = 0; weapon < weapons.Count; weapon++)
+        {
+            var (books, done) = weapons[weapon];
+            var category = withQuests && weapon == 0 ? NextCategory(books, done)
+                : Enumerable.Range(0, books.Length).FirstOrDefault(index => done[index] < books[index], -1);
+            if (category >= 0)
+            {
+                return (weapon, category);
+            }
+        }
+
+        return (-1, -1);
+    }
+
     public static (Quest Quest, byte Sequence)? StopFor(uint dungeon, Func<uint, byte> sequence, IReadOnlySet<uint> runBefore)
     {
         foreach (var quest in Quests)

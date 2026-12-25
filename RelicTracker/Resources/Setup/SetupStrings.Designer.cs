@@ -45,6 +45,36 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string RelicStats {
+            get {
+                return ResourceManager.GetString("RelicStats", resourceCulture);
+            }
+        }
+
+        internal static string RelicFirstStat {
+            get {
+                return ResourceManager.GetString("RelicFirstStat", resourceCulture);
+            }
+        }
+
+        internal static string RelicSecondStat {
+            get {
+                return ResourceManager.GetString("RelicSecondStat", resourceCulture);
+            }
+        }
+
+        internal static string RelicThirdStat {
+            get {
+                return ResourceManager.GetString("RelicThirdStat", resourceCulture);
+            }
+        }
+
+        internal static string RelicStatTooltip {
+            get {
+                return ResourceManager.GetString("RelicStatTooltip", resourceCulture);
+            }
+        }
+
         internal static string AgedPartsGil {
             get {
                 return ResourceManager.GetString("AgedPartsGil", resourceCulture);

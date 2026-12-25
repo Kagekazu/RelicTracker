@@ -119,6 +119,23 @@ public class TalkTradeTests
     }
 
     [Fact]
+    public void AWindowThatKeepsMakingProgressIsNotGivenUp()
+    {
+        var npc = new FakeNpc { MenuOpensWindow = true, ListEntries = ["Talk", Main, "Leave"] };
+        var steps = 0;
+        var trade = new TalkTrade(npc, () => now, entry => entry == Main, string.Empty, null, () => steps >= 400, window: () =>
+        {
+            steps++;
+            return null;
+        }, progress: () => steps);
+        trade.Start();
+
+        Run(trade, 250_000);
+
+        Assert.Equal((true, TradeFailure.None), (trade.Finished, trade.Failure));
+    }
+
+    [Fact]
     public void FillsTheHandInWindowThenHandsItOver()
     {
         var npc = new FakeNpc { RequestSlots = 4 };
