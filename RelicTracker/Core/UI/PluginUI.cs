@@ -108,9 +108,7 @@ public sealed partial class PluginUI : ThemedWindow
                 break;
         }
 
-        DrawTitleBarVersion(
-            TitleBarButtons.Count,
-            AllowPinning || AllowClickthrough);
+        DrawTitleBarVersion(Svc.PluginInterface.Manifest.AssemblyVersion);
     }
 
     private void DrawTabs()
@@ -154,22 +152,22 @@ public sealed partial class PluginUI : ThemedWindow
         ImGui.EndTabBar();
         drawnTab = page == Page.Upgrade ? Page.Collection : page;
         ImGui.TableNextColumn();
-        DrawThemeDots();
+        SaveTheme(Widgets.ThemeDots(ThemeTooltip));
     }
 
     private void DrawSetupHeader()
     {
-        var start = ImGui.GetCursorPos();
-        ImGui.SetCursorPos(start + new Vector2(Widgets.Available - Widgets.ThemeDotsWidth, 5f * ImGuiHelpers.GlobalScale));
-        DrawThemeDots();
-        ImGui.SetCursorPos(start);
+        SaveTheme(Widgets.ThemeDotsRight(ThemeTooltip));
         ImGui.AlignTextToFramePadding();
         ImGui.TextColored(HeaderColor, SharedStrings.Setup);
     }
 
-    private void DrawThemeDots()
+    private static string ThemeTooltip(ThemeChoice choice) =>
+        choice == ThemeChoice.Dalamud ? SharedStrings.DalamudThemeTooltip : Loc.Format(SharedStrings.ThemeTooltip, choice);
+
+    private void SaveTheme(bool changed)
     {
-        if (Widgets.ThemeDots(choice => choice == ThemeChoice.Dalamud ? SharedStrings.DalamudThemeTooltip : Loc.Format(SharedStrings.ThemeTooltip, choice)))
+        if (changed)
         {
             config.SelectedTheme = Theme.Choice;
             config.OnSettingChanged();

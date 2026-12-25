@@ -10,16 +10,29 @@ public static class NodeTimes
 
     public static (int Start, int Length)[] Of(ExcelModule excel, uint item)
     {
+        var nodes = Nodes(excel, item);
+        return nodes.Any(windows => windows.Length == 0) ? [] : [.. nodes.SelectMany(windows => windows).Distinct()];
+    }
+
+    public static bool NeedsHomeWorld(ExcelModule excel, uint item) => NeedsHomeWorld(Nodes(excel, item));
+
+    // Gather & Chill skips timed nodes on other worlds; an item without a node comes from aetherial reduction, which timed nodes feed.
+    public static bool NeedsHomeWorld((int Start, int Length)[][] nodes) => nodes.Length == 0 || nodes.Any(windows => windows.Length > 0);
+
+    private static (int Start, int Length)[][] Nodes(ExcelModule excel, uint item)
+    {
         var gathered = excel.GetSheet<GatheringItem>().Where(row => row.Item.RowId == item).Select(row => row.RowId).ToHashSet();
         var bases = excel.GetSheet<GatheringPointBase>().Where(row => row.Item.Any(entry => gathered.Contains(entry.RowId))).Select(row => row.RowId).ToHashSet();
+        var hidden = excel.GetSubrowSheet<GatheringItemPoint>().Where(row => gathered.Contains(row.RowId)).SelectMany(row => row).Select(row => row.GatheringPoint.RowId).ToHashSet();
         var transients = excel.GetSheet<GatheringPointTransient>();
 
         // Unused copies of timed nodes sit in territory 1 without times, which would make the item look always available.
-        var nodes = excel.GetSheet<GatheringPoint>()
-            .Where(row => bases.Contains(row.GatheringPointBase.RowId) && row.TerritoryType.RowId > 1)
-            .Select(row => transients.GetRowOrDefault(row.RowId) is { } times ? Windows(times) : [])
-            .ToArray();
-        return nodes.Any(windows => windows.Length == 0) ? [] : [.. nodes.SelectMany(windows => windows).Distinct()];
+        return
+        [
+            .. excel.GetSheet<GatheringPoint>()
+                .Where(row => (bases.Contains(row.GatheringPointBase.RowId) || hidden.Contains(row.RowId)) && row.TerritoryType.RowId > 1)
+                .Select(row => transients.GetRowOrDefault(row.RowId) is { } times ? Windows(times) : []),
+        ];
     }
 
     public static TimeSpan? UntilOpen(IReadOnlyCollection<(int Start, int Length)> windows, double eorzeaMinutes)

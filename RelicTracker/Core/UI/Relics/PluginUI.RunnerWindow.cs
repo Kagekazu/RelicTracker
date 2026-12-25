@@ -27,7 +27,7 @@ public sealed partial class PluginUI
                 stepRunner.Stop();
             }
 
-            Tooltip(RelicsStrings.RunnerStopTooltip);
+            Widgets.Tooltip(RelicsStrings.RunnerStopTooltip);
 
             ImGui.SameLine();
             DrawRunnerOpenRelic();
@@ -125,7 +125,7 @@ public sealed partial class PluginUI
             ImGui.TextColored(color, mark.ToString());
             ImGui.SameLine();
             ImGui.PushTextWrapPos(elapsedLeft - ImGui.GetStyle().ItemSpacing.X);
-            DrawWrapped(running || failed ? Theme.Colors.Text : MutedColor, labels[index]);
+            Widgets.TextWrapped(labels[index], running || failed ? Theme.Colors.Text : MutedColor);
             ImGui.PopTextWrapPos();
             var pause = !running ? null
                 : MappingTheRealmIpc.MapProgress is { } mapped ? Loc.Format(RelicsStrings.RunnerMapBuilding, mapped)
@@ -153,7 +153,7 @@ public sealed partial class PluginUI
 
         foreach (var line in status.Detail.Concat(status.Intro))
         {
-            DrawWrapped(line.TrimStart().FirstOrDefault() == Started ? Theme.Colors.Text : MutedColor, line);
+            Widgets.TextWrapped(line, line.TrimStart().FirstOrDefault() == Started ? Theme.Colors.Text : MutedColor);
         }
 
         foreach (var group in status.Groups)

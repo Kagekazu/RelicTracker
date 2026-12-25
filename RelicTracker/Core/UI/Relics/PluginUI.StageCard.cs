@@ -46,7 +46,7 @@ public sealed partial class PluginUI
         }
         else if (tier > current)
         {
-            DrawWrapped(MutedColor, Loc.Format(RelicsStrings.StageComesAfter, GameText.Name(line.StepName(current))));
+            Widgets.TextWrapped(Loc.Format(RelicsStrings.StageComesAfter, GameText.Name(line.StepName(current))), MutedColor);
         }
         else
         {
@@ -59,7 +59,7 @@ public sealed partial class PluginUI
             }
             else
             {
-                DrawWrapped(MutedColor, RelicsStrings.StageNotAutomated);
+                Widgets.TextWrapped(RelicsStrings.StageNotAutomated, MutedColor);
             }
         }
     }
@@ -102,12 +102,9 @@ public sealed partial class PluginUI
             }
         }
 
-        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-        {
-            ImGui.SetTooltip(stepRunner.IsRunning ? RelicsStrings.RunnerAnotherStepIsRunning
-                : wrongJob && gearset < 0 ? Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job))
-                : RelicsStrings.FinishThisRelicTooltip);
-        }
+        Widgets.Tooltip(stepRunner.IsRunning ? RelicsStrings.RunnerAnotherStepIsRunning
+            : wrongJob && gearset < 0 ? Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job))
+            : RelicsStrings.FinishThisRelicTooltip, ImGuiHoveredFlags.AllowWhenDisabled);
     }
 
     private StagePlan GetStagePlan(RelicLine line, string stepName, int slot)
@@ -158,12 +155,4 @@ public sealed partial class PluginUI
         : !plan.HasActions ? plan.Manual.Count == 0 ? RelicsStrings.StageNothingPlanned : null
         : plan.Manual.Count > 0 ? RelicsStrings.StageDoesTheRest
         : RelicsStrings.StageDoesItAll;
-
-    private static void DrawWrapped(System.Numerics.Vector4 color, string text)
-    {
-        using (ImRaii.PushColor(ImGuiCol.Text, color))
-        {
-            ImGui.TextWrapped(text);
-        }
-    }
 }

@@ -60,14 +60,6 @@ public sealed partial class PluginUI
         return true;
     }
 
-    private static void Tooltip(string text, ImGuiHoveredFlags flags = ImGuiHoveredFlags.None)
-    {
-        if (ImGui.IsItemHovered(flags))
-        {
-            ImGui.SetTooltip(text);
-        }
-    }
-
     private void EndStickyHeader()
     {
         ImGui.Dummy(ImGuiHelpers.ScaledVector2(0f, 2f));
@@ -160,7 +152,7 @@ public sealed partial class PluginUI
         ImGui.BeginGroup();
         ImGui.PushTextWrapPos(chipLeft - spacing.X);
         ImGui.TextUnformatted(name);
-        Tooltip(SharedStrings.ClickToCopyName);
+        Widgets.Tooltip(SharedStrings.ClickToCopyName);
         if (ImGui.IsItemClicked())
         {
             // The market board only finds names in the game's language, which can differ from the plugin's.
@@ -169,7 +161,7 @@ public sealed partial class PluginUI
 
         if (details.Length > 0)
         {
-            DrawWrapped(MutedColor, details);
+            Widgets.TextWrapped(details, MutedColor);
         }
 
         ImGui.PopTextWrapPos();
@@ -210,10 +202,7 @@ public sealed partial class PluginUI
                 ? SharedStrings.MogVault
                 : SharedStrings.FfxivCollect;
         DrawStatusChip(label, StatusChipKind.Ok);
-        if (ImGui.IsItemHovered())
-        {
-            ImGui.SetTooltip(inventoryLinked && collectLinked ? SharedStrings.ProgressFromMogVaultAndCollect : inventoryLinked ? SharedStrings.ProgressFromMogVault : SharedStrings.ProgressFromFfxivCollect);
-        }
+        Widgets.Tooltip(inventoryLinked && collectLinked ? SharedStrings.ProgressFromMogVaultAndCollect : inventoryLinked ? SharedStrings.ProgressFromMogVault : SharedStrings.ProgressFromFfxivCollect);
     }
 
     private void DrawQuestRewardsSection(
@@ -256,9 +245,9 @@ public sealed partial class PluginUI
             if (reward.Resolved)
             {
                 ImGui.TextUnformatted(reward.DisplayMaterial);
-                if (showResolvedTooltip && ImGui.IsItemHovered())
+                if (showResolvedTooltip)
                 {
-                    ImGui.SetTooltip(SharedStrings.CountsTowardComponentMaterials);
+                    Widgets.Tooltip(SharedStrings.CountsTowardComponentMaterials);
                 }
             }
             else
@@ -291,7 +280,7 @@ public sealed partial class PluginUI
         }
 
         ImGui.SameLine();
-        DrawWrapped(shown.IsError ? BadColor : Theme.Colors.Text, shown.Text);
+        Widgets.TextWrapped(shown.Text, shown.IsError ? BadColor : Theme.Colors.Text);
     }
 
     private void DrawNote(string note)
@@ -353,45 +342,4 @@ public sealed partial class PluginUI
 
         return false;
     }
-
-    private void DrawTitleBarVersion(int customTitleBarButtonCount, bool showAdditionalOptionsButton)
-    {
-        var windowPos = ImGui.GetWindowPos();
-        var windowSize = ImGui.GetWindowSize();
-        if (windowSize.X <= 0f || windowSize.Y <= 0f)
-        {
-            return;
-        }
-
-        var text = _versionLabel ??= "v" + FormatVersion(Svc.PluginInterface.Manifest.AssemblyVersion);
-        var textSize = ImGui.CalcTextSize(text);
-        var style = ImGui.GetStyle();
-        var buttonSize = ImGui.GetFontSize();
-        var spacing = style.ItemInnerSpacing.X;
-
-        var numNativeButtons = 1;
-        if (style.WindowMenuButtonPosition == ImGuiDir.Right)
-        {
-            numNativeButtons++;
-        }
-
-        var numCustomButtons = customTitleBarButtonCount + (showAdditionalOptionsButton ? 1 : 0);
-        var padRight = (numNativeButtons + numCustomButtons) * (buttonSize + spacing);
-
-        Vector2 position = new(
-            windowPos.X + windowSize.X - padRight - textSize.X,
-            windowPos.Y + style.FramePadding.Y);
-
-        var color = ImGui.ColorConvertFloat4ToU32(style.Colors[(int)ImGuiCol.TextDisabled]);
-        var drawList = ImGui.GetWindowDrawList();
-        drawList.PushClipRect(windowPos, windowPos + windowSize, false);
-        drawList.AddText(ImGui.GetFont(), ImGui.GetFontSize(), position, color, text);
-        drawList.PopClipRect();
-    }
-
-    private static string? _versionLabel;
-
-    private static string FormatVersion(Version version) =>
-        version.Revision >= 0 ? version.ToString(4) : version.ToString(3);
-
 }

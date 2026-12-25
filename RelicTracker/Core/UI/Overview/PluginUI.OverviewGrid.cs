@@ -51,7 +51,7 @@ public sealed partial class PluginUI
             overviewJobs[tools] = jobs = UltimateJobRows(lines);
         }
 
-        DrawWrapped(MutedColor, OverviewStrings.OverviewGridHint);
+        Widgets.TextWrapped(OverviewStrings.OverviewGridHint, MutedColor);
 
         var iconSize = ImGui.GetTextLineHeightWithSpacing() * 1.4f;
         using var table = ImRaii.Table("##overview_grid", jobs.Length + 1,

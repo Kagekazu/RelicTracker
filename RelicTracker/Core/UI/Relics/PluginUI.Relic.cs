@@ -171,12 +171,9 @@ public sealed partial class PluginUI
             }
         }
 
-        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-        {
-            ImGui.SetTooltip(isTools ? RelicsStrings.ArtisanToolTooltip
-                : ArtisanIpc.IsPerJobStep(stepName) ? RelicsStrings.ArtisanPerJobTooltip
-                : RelicsStrings.ArtisanStepTooltip);
-        }
+        Widgets.Tooltip(isTools ? RelicsStrings.ArtisanToolTooltip
+            : ArtisanIpc.IsPerJobStep(stepName) ? RelicsStrings.ArtisanPerJobTooltip
+            : RelicsStrings.ArtisanStepTooltip, ImGuiHoveredFlags.AllowWhenDisabled);
     }
 
     private bool StepCraftsAreOneTime(RelicLine line, string stepName) =>

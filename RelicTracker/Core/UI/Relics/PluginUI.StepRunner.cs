@@ -161,17 +161,17 @@ public sealed partial class PluginUI
         if (hint is not null && !stepRunner.IsRunning && !(wrongJob && gearset < 0))
         {
             ImGui.SameLine();
-            DrawWrapped(MutedColor, hint);
+            Widgets.TextWrapped(hint, MutedColor);
         }
 
         if (stepRunner.IsRunning)
         {
             var thisStage = stepRunner.Key == $"{line.CollectType}|{stepName}|{slot}" || (chainLine == line && chainSlot == slot);
-            DrawWrapped(MutedColor, thisStage ? RelicsStrings.RunnerRunningThisStage : RelicsStrings.RunnerAnotherStepIsRunning);
+            Widgets.TextWrapped(thisStage ? RelicsStrings.RunnerRunningThisStage : RelicsStrings.RunnerAnotherStepIsRunning, MutedColor);
         }
         else if (wrongJob && gearset < 0)
         {
-            DrawWrapped(WarningColor, Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job)));
+            Widgets.TextWrapped(Loc.Format(RelicsStrings.RunnerNoGearsetFor, GameText.Job(job)), WarningColor);
         }
     }
 

@@ -61,13 +61,13 @@ public sealed partial class PluginUI
         var names = string.Join(", ", cached.Plan.Names);
         if (!MappingTheRealmIpc.IsReady)
         {
-            DrawWrapped(MutedColor, NeedsPlugin(Loc.Format(RelicsStrings.RunnerTakeFromRetainers, names), "MappingTheRealm").Text);
+            Widgets.TextWrapped(NeedsPlugin(Loc.Format(RelicsStrings.RunnerTakeFromRetainers, names), "MappingTheRealm").Text, MutedColor);
             return;
         }
 
         DrawRunButton(MaterialsStrings.TakeFromRetainers, $"{GameText.Name(line.CollectType)}: {MaterialsStrings.TakeFromRetainers}",
             () => [RestockAction(cached.Plan.Names, () => PlanLineRestock(line).Requests)], sameLine: false);
-        DrawWrapped(MutedColor, names);
+        Widgets.TextWrapped(names, MutedColor);
     }
 
     private RestockPlan PlanLineRestock(RelicLine line)

@@ -6,6 +6,7 @@ namespace RelicTracker.Tests;
 public class NodeTimesTests
 {
     private static readonly (int, int)[] Morning = [(NodeTimes.Minutes(600), NodeTimes.Minutes(300))];
+    private static readonly (int, int)[] AlwaysUp = [];
     private static readonly (int, int)[] TwiceADay = [(NodeTimes.Minutes(1000), NodeTimes.Minutes(160)), (NodeTimes.Minutes(2200), NodeTimes.Minutes(160))];
 
     [Fact]
@@ -31,4 +32,13 @@ public class NodeTimesTests
     [Fact]
     public void WindowPastMidnightIsStillOpen() =>
         Assert.Equal(TimeSpan.Zero, NodeTimes.UntilOpen([(23 * 60, 120)], 30));
+
+    [Fact]
+    public void OnlyTimedNodesAndAetherialReductionNeedTheHomeWorld()
+    {
+        Assert.False(NodeTimes.NeedsHomeWorld([AlwaysUp, AlwaysUp]));
+        Assert.True(NodeTimes.NeedsHomeWorld([Morning]));
+        Assert.True(NodeTimes.NeedsHomeWorld([AlwaysUp, Morning]));
+        Assert.True(NodeTimes.NeedsHomeWorld([]));
+    }
 }

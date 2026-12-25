@@ -109,7 +109,7 @@ public sealed partial class PluginUI
             null,
             GatherChillIpc.JobFailure,
             () => GatherStatus(NextWindows()));
-        return AtHome(gather);
+        return AtHome(gather, () => targets.Any(target => !target.IsDone() && NodeTimes.NeedsHomeWorld(Svc.Data.Excel, target.Item)));
 
         (int Start, int Length)[] NextWindows()
         {
@@ -143,9 +143,9 @@ public sealed partial class PluginUI
 
     private static bool IsAway => HomeWorld != 0 && !IsHome;
 
-    private static StepAction AtHome(StepAction action) => StepRunner.Wrap(() => Environment.TickCount64, action, runner =>
+    private static StepAction AtHome(StepAction action, Func<bool>? needed = null) => StepRunner.Wrap(() => Environment.TickCount64, action, runner =>
     {
-        runner.Start("home", IsAway ? [TravelHomeAction(), action] : [action], []);
+        runner.Start("home", IsAway && needed?.Invoke() != false ? [TravelHomeAction(), action] : [action], []);
         return null;
     });
 

@@ -190,67 +190,22 @@ public sealed partial class PluginUI
 
     private void DrawLanguageSelector()
     {
-        var languages = Localization.SupportedLanguages;
-        var current = Array.FindIndex(languages, language => language.Code == config.Language);
-        Widgets.ComboRow(SetupStrings.Language, current < 0 ? SetupStrings.Automatic : LanguageLabel(languages[current]), () =>
+        var picked = Widgets.LanguageRow(SetupStrings.Language, SetupStrings.Automatic, config.Language, Localization.SupportedLanguages, LanguageSamples);
+        if (picked is null)
         {
-            if (ImGui.Selectable(SetupStrings.Automatic, current < 0))
-            {
-                SetLanguage(string.Empty);
-            }
+            return;
+        }
 
-            foreach (var language in languages)
-            {
-                // Dalamud only loads Korean / Chinese glyphs when it uses that language itself; otherwise the window is all boxes.
-                if (CanDrawLanguage(language.Code) && ImGui.Selectable(LanguageLabel(language), language.Code == config.Language))
-                {
-                    SetLanguage(language.Code);
-                }
-            }
-        });
-    }
-
-    private static string LanguageLabel((string Code, string Name, string EnglishName) language) =>
-        CanDraw(language.Name) ? language.Name : language.EnglishName;
-
-    private void SetLanguage(string code)
-    {
-        config.Language = code;
+        config.Language = picked;
         Localization.Apply();
         config.OnSettingChanged();
     }
 
-    private static bool CanDrawLanguage(string code)
+    private static IEnumerable<string> LanguageSamples(string code)
     {
-        if (!CanDraw(Localization.SupportedLanguages.First(language => language.Code == code).Name))
-        {
-            return false;
-        }
-
         var culture = Localization.CultureFor(code);
-        foreach (var key in new[] { nameof(SetupStrings.Language), nameof(SetupStrings.Automatic) })
-        {
-            if (!CanDraw(SetupStrings.ResourceManager.GetString(key, culture) ?? string.Empty))
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    private static unsafe bool CanDraw(string text)
-    {
-        var font = ImGui.GetFont();
-        foreach (var character in text)
-        {
-            if (character > 0x7F && font.FindGlyphNoFallback(character) == null)
-            {
-                return false;
-            }
-        }
-
-        return true;
+        return new[] { nameof(SetupStrings.Language), nameof(SetupStrings.Automatic) }
+            .Select(key => SetupStrings.ResourceManager.GetString(key, culture) ?? string.Empty);
     }
 
     private void DrawClearManualMarks()
@@ -276,7 +231,7 @@ public sealed partial class PluginUI
             }
         }
 
-        DrawWrapped(MutedColor, SetupStrings.ManualMarksTooltip);
+        Widgets.TextWrapped(SetupStrings.ManualMarksTooltip, MutedColor);
     }
 
     private void DrawCollectSettings()
@@ -291,10 +246,7 @@ public sealed partial class PluginUI
             DrawStatusChip(SetupStrings.Off, StatusChipKind.Muted);
         }
 
-        using (ImRaii.PushColor(ImGuiCol.Text, MutedColor))
-        {
-            ImGui.TextWrapped(SetupStrings.FfxivCollectDescription);
-        }
+        Widgets.TextWrapped(SetupStrings.FfxivCollectDescription, MutedColor);
 
         ImGui.Spacing();
         DrawCollectSection();
@@ -339,9 +291,9 @@ public sealed partial class PluginUI
             }
         }
 
-        if (!loggedIn && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+        if (!loggedIn)
         {
-            ImGui.SetTooltip(SetupStrings.LogInFirstFfxivCollectLinkPerCharacter);
+            Widgets.Tooltip(SetupStrings.LogInFirstFfxivCollectLinkPerCharacter, ImGuiHoveredFlags.AllowWhenDisabled);
         }
 
         NextButton(SetupStrings.Recheck);

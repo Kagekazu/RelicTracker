@@ -131,7 +131,8 @@ public sealed partial class PluginUI
             var materials = CraftMaterials(open.Select(target => (target.Item, target.Missing)), job);
             var missing = MissingForCraft(materials.Select(material => material with { Source = CraftPlan.ESource.Missing }));
             List<ManualStep> manual = [missing.Count > 0 ? Loc.Format(RelicsStrings.CraftStillNeeds, string.Join(", ", missing)) : RelicsStrings.CraftNeedsHighQuality];
-            if (IsAway && materials.Any(material => material.Source is CraftPlan.ESource.Gathering or CraftPlan.ESource.Retainers))
+            if (IsAway && materials.Any(material => material.Source == CraftPlan.ESource.Retainers
+                || (material.Source == CraftPlan.ESource.Gathering && NodeTimes.NeedsHomeWorld(Svc.Data.Excel, material.ItemId))))
             {
                 manual.Add(Loc.Format(RelicsStrings.GatherNeedsHome, WorldName(HomeWorld)));
             }

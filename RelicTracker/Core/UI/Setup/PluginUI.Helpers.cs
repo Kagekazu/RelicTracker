@@ -104,7 +104,7 @@ public sealed partial class PluginUI
             DrawHelperRow(helper);
             if (HelperState(helper).Recovery is { } recovery)
             {
-                DrawWrapped(MutedColor, recovery);
+                Widgets.TextWrapped(recovery, MutedColor);
             }
         }
 
@@ -120,7 +120,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        DrawWrapped(MutedColor, SetupStrings.HelpersIntro);
+        Widgets.TextWrapped(SetupStrings.HelpersIntro, MutedColor);
         foreach (var helper in helpers)
         {
             DrawHelperRow(helper);

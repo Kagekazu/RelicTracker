@@ -113,7 +113,7 @@ public sealed partial class PluginUI
             config.OnSettingChanged();
         }
 
-        Tooltip(MaterialsStrings.AlsoShowMaterialsYouAlreadyHaveEnoughOf);
+        Widgets.Tooltip(MaterialsStrings.AlsoShowMaterialsYouAlreadyHaveEnoughOf);
 
         EndStickyHeader();
         using var pane = ImRaii.Child($"##MaterialsPage_{expansion}_{name}", new(0, -1), false);
@@ -273,7 +273,7 @@ public sealed partial class PluginUI
             case MaterialGroup.Craft when ExpansionNames.IsTools(line.Expansion):
                 if (rows.Any(row => row.Short > 0))
                 {
-                    DrawWrapped(MutedColor, MaterialsStrings.ToolCraftsFromStage);
+                    Widgets.TextWrapped(MaterialsStrings.ToolCraftsFromStage, MutedColor);
                 }
 
                 break;
@@ -361,7 +361,7 @@ public sealed partial class PluginUI
             return;
         }
 
-        DrawWrapped(MutedColor, MaterialsStrings.CraftMissingTitle);
+        Widgets.TextWrapped(MaterialsStrings.CraftMissingTitle, MutedColor);
         foreach (var material in craftMissing)
         {
             DrawItemRow(material.ItemId, ItemDisplayNames.Resolve(material.ItemId), Loc.Format(MaterialsStrings.CountNeeded, material.Amount), false,
@@ -397,9 +397,9 @@ public sealed partial class PluginUI
             }
         }
 
-        if (stepRunner.IsRunning && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+        if (stepRunner.IsRunning)
         {
-            ImGui.SetTooltip(RelicsStrings.RunnerAnotherStepIsRunning);
+            Widgets.Tooltip(RelicsStrings.RunnerAnotherStepIsRunning, ImGuiHoveredFlags.AllowWhenDisabled);
         }
     }
 
@@ -507,7 +507,7 @@ public sealed partial class PluginUI
                 $"{GameText.Name(line.CollectType)}: {MaterialsStrings.OneTimeUnlocks}", "one-time unlocks");
             DrawGroupActions(MaterialGroup.Craft, rows.Where(row => row.Obtain == "craft" || row.Craftable).ToArray(), line, MaterialsStrings.OneTimeUnlocks);
             DrawGroupActions(MaterialGroup.Gather, rows.Where(row => row.Obtain is "gather" or "fish").ToArray(), line, MaterialsStrings.OneTimeUnlocks);
-            DrawWrapped(MutedColor, MaterialsStrings.CompleteEachUnlockOnceToUpgradeAllJobs);
+            Widgets.TextWrapped(MaterialsStrings.CompleteEachUnlockOnceToUpgradeAllJobs, MutedColor);
         }
 
         foreach (var step in pendingUnlocks)
@@ -516,7 +516,7 @@ public sealed partial class PluginUI
             using var card = Widgets.Card(GameText.Name(step));
             foreach (var instruction in UnlockInstructions(line.CollectType, step))
             {
-                DrawWrapped(Theme.Colors.Text, instruction);
+                Widgets.TextWrapped(instruction, Theme.Colors.Text);
             }
 
             foreach (var row in rows.Where(row => row.ForSteps.Contains(step)).OrderBy(row => row.Resolved && row.Short == 0))

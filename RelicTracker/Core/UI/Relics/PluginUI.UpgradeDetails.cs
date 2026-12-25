@@ -262,7 +262,7 @@ public sealed partial class PluginUI
 
     private static void DrawBookObjectives(ZodiacBook book, ZodiacProgress.Book progress)
     {
-        DrawWrapped(MutedColor, $"{RelicsStrings.ZodiacBookObjectives}: {SheetText<Lumina.Excel.Sheets.EventItem>(book.EventItem, row => row.Name)}");
+        Widgets.TextWrapped($"{RelicsStrings.ZodiacBookObjectives}: {SheetText<Lumina.Excel.Sheets.EventItem>(book.EventItem, row => row.Name)}", MutedColor);
         ImGui.Spacing();
         var groups = BookObjectives(book, progress);
         Widgets.Columns(230f,
@@ -290,7 +290,7 @@ public sealed partial class PluginUI
     {
         ImGui.TextColored(MarkColor(mark), mark.ToString());
         ImGui.SameLine(0f, ImGui.GetFontSize() * 0.3f);
-        DrawWrapped(mark == Started ? Theme.Colors.Text : MutedColor, text);
+        Widgets.TextWrapped(text, mark == Started ? Theme.Colors.Text : MutedColor);
     }
 
     private const int BookKillsGroup = 2;

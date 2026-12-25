@@ -1,5 +1,6 @@
 using Dalamud.Interface.Textures;
 using ECommons.ExcelServices;
+using Genesis;
 using Lumina.Excel.Sheets;
 using RelicTracker.IPC;
 using RelicTracker.Resources;
@@ -128,7 +129,7 @@ public sealed partial class PluginUI
             OpenTo(new RelicItemTarget(RelicTrackerDestinationTab.Relic, expansion, name));
         }
 
-        Tooltip(Loc.Format(OverviewStrings.ProgressCountAndKind, done, total, kind));
+        Widgets.Tooltip(Loc.Format(OverviewStrings.ProgressCountAndKind, done, total, kind));
     }
 
     private static void DrawSeriesIcon(uint itemId, float size, float alpha = 1f)

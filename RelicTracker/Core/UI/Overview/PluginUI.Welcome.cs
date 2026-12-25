@@ -11,19 +11,18 @@ public sealed partial class PluginUI
     {
         ImGui.TextColored(HeaderColor, OverviewStrings.WelcomeTitle);
         ImGui.Spacing();
-        DrawWrapped(MutedColor, OverviewStrings.WelcomeIntro);
+        Widgets.TextWrapped(OverviewStrings.WelcomeIntro, MutedColor);
         ImGui.Spacing();
         foreach (var step in new[] { OverviewStrings.WelcomeStepPick, OverviewStrings.WelcomeStepRead, OverviewStrings.WelcomeStepRun })
         {
-            DrawWrapped(Theme.Colors.Text, step);
+            Widgets.TextWrapped(step, Theme.Colors.Text);
         }
 
         ImGui.Spacing();
         using var card = Widgets.Card(OverviewStrings.WelcomeBeforeYouStart);
-        DrawWrapped(MogVaultIpc.IsReady ? Theme.Colors.Text : WarningColor,
-            MogVaultIpc.IsReady ? OverviewStrings.WelcomeMogVaultReady : OverviewStrings.WelcomeMogVaultMissing);
+        Widgets.TextWrapped(MogVaultIpc.IsReady ? OverviewStrings.WelcomeMogVaultReady : OverviewStrings.WelcomeMogVaultMissing, MogVaultIpc.IsReady ? Theme.Colors.Text : WarningColor);
         var helpers = GetHelpers();
-        DrawWrapped(Theme.Colors.Text, Loc.Format(OverviewStrings.WelcomeHelpers, helpers.Count(helper => helper.Ready), helpers.Count));
+        Widgets.TextWrapped(Loc.Format(OverviewStrings.WelcomeHelpers, helpers.Count(helper => helper.Ready), helpers.Count), Theme.Colors.Text);
         if (ImGui.Button(OverviewStrings.OpenHelpers + "##welcome_helpers"))
         {
             OpenHelpers();
@@ -31,7 +30,7 @@ public sealed partial class PluginUI
 
         if (config.CollectCharacterId == 0)
         {
-            DrawWrapped(MutedColor, OverviewStrings.WelcomeCollect);
+            Widgets.TextWrapped(OverviewStrings.WelcomeCollect, MutedColor);
         }
     }
 }

@@ -63,7 +63,7 @@ public sealed partial class PluginUI
                 }
             }
 
-            Tooltip($"{names[row]}: {status[row]}\n{Loc.Format(RelicsStrings.JobOpensCurrentStage, names[row])}");
+            Widgets.Tooltip($"{names[row]}: {status[row]}\n{Loc.Format(RelicsStrings.JobOpensCurrentStage, names[row])}");
             for (var tier = 0; tier < tiers; tier++)
             {
                 ImGui.TableNextColumn();
@@ -79,7 +79,7 @@ public sealed partial class PluginUI
                     selected = tier;
                 }
 
-                Tooltip($"{names[row]} - {(now ? status[row] : GameText.Name(line.StepName(tier)))}\n{ItemDisplayNames.Resolve(line.RelicId(row, tier))}");
+                Widgets.Tooltip($"{names[row]} - {(now ? status[row] : GameText.Name(line.StepName(tier)))}\n{ItemDisplayNames.Resolve(line.RelicId(row, tier))}");
             }
         }, selectedColumn: selected);
         ImGui.Spacing();
@@ -126,7 +126,7 @@ public sealed partial class PluginUI
                     selected = tier;
                 }
 
-                Tooltip($"{labels[row]} - {GameText.Name(set.Tiers[tier].Label)}");
+                Widgets.Tooltip($"{labels[row]} - {GameText.Name(set.Tiers[tier].Label)}");
             }
         }, selectedColumn: selected);
         ImGui.Spacing();
