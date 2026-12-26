@@ -8,7 +8,7 @@
 
 </div>
 
-See what every relic weapon, tool and armor set still needs, on all your jobs. For weapons and tools, press **Do this step** and Reliquary does the quests, shopping, gathering, crafting, farming and trading with your helper plugins. **Finish this relic** runs all the remaining stages one after another.
+See what every relic weapon, tool and armor set still needs, on all your jobs. For weapons, tools and Phantom Vision armor, press **Do this step** and Reliquary does the quests, shopping, gathering, crafting, farming and trading with your helper plugins. **Finish this relic** runs all the remaining stages one after another.
 
 You always see what's left for you first, and **Stop** works at any time.
 
@@ -43,7 +43,8 @@ You always see what's left for you first, and **Stop** works at any time.
 | Resplendent tools | Crafter tools, start to finish | Gatherer and fisher achievements |
 | Splendorous tools | Materials, collectables (fish too), trades, quests | Fish WahTools can't catch |
 | Cosmic tools | Travel, missions and upgrades | Keeping a gearset for each class and for one combat job |
-| Armor | Shows what each piece costs | Farming and trading |
+| Phantom Vision armor | Farms obols in the North Horn with BOCCHI, buys the pieces and upgrades them to +3, one role at a time, in the gearset you pick | Pieces with materia in them |
+| Other armor | Shows what each piece costs | Farming and trading |
 
 Along the way, Reliquary also:
 
@@ -73,6 +74,7 @@ In **Setup** (the gear) you can also:
 
 - pick the duty for tomestones, and the one for Nexus light and Mahatma. By default Reliquary chooses that one by your job's level
 - pick the stats for your Novus weapon. By default it uses as few as possible, which is usually cheapest
+- swap the Arcanaut's +1 and +2 pieces you carry for Phantom Vision pieces, which saves obols. Off by default
 - pick the stats for your Anima, Manderville and Occultum weapons. By default that is Critical Hit, Determination and Direct Hit
 - choose when to repair, and how often to retry a failed levequest
 - set how much gil the aged parts for the Zodiac crafts may cost
@@ -100,7 +102,7 @@ You don't need these just to track your progress. Setup (the gear) lists them un
 | MappingTheRealm | Travels to NPCs, zones, FATEs, retainer bells and other worlds |
 | Boss Mod | Fights in FATEs, treasure maps and leves (not Boss Mod Reborn) |
 | AutoDuty | Runs the duties for books, quests, light, aether and tomestones |
-| BOCCHI | Farms drops in Occult Crescent |
+| BOCCHI | Farms drops and obols in Occult Crescent |
 | Ice's Cosmic Exploration | Runs Cosmic Exploration missions and tool upgrades |
 
 </details>

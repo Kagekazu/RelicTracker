@@ -870,4 +870,43 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="AnimaGrowthShort" xml:space="preserve">
     <value>Il n'y avait plus assez de sable ou d'ombrite pour finir de faire grandir l'anima. Appuyez à nouveau sur « Faire cette étape » pour en obtenir davantage.</value>
   </data>
+  <data name="ArmorFinishSet" xml:space="preserve">
+    <value>Terminer l'ensemble jusqu'à {0}</value>
+  </data>
+  <data name="ArmorMelded" xml:space="preserve">
+    <value>Ces pièces contiennent des matérias, Reliquary n'y touche donc pas. Retirez les matérias ou améliorez-les vous-même : {0}</value>
+  </data>
+  <data name="ArmorPickRole" xml:space="preserve">
+    <value>Choisissez d'abord un rôle.</value>
+  </data>
+  <data name="ArmorQuestFirst" xml:space="preserve">
+    <value>Terminez d'abord la quête « {0} » ; elle ouvre l'île de Lunule septentrionale.</value>
+  </data>
+  <data name="OccultNothingGained" xml:space="preserve">
+    <value>La dernière visite de l'île de Lunule n'a rien rapporté pour cet ensemble, le déroulement s'est donc arrêté.</value>
+  </data>
+  <data name="RunnerArmor" xml:space="preserve">
+    <value>Farmer des pièces des douze cités, acheter et améliorer l'équipement</value>
+  </data>
+  <data name="RunnerNoRoomInArmoury" xml:space="preserve">
+    <value>Impossible de l'enlever. Faites de la place dans votre arsenal.</value>
+  </data>
+  <data name="RunnerReturnToCamp" xml:space="preserve">
+    <value>Retourner au camp</value>
+  </data>
+  <data name="RunnerTakeOff" xml:space="preserve">
+    <value>Enlever {0}</value>
+  </data>
+  <data name="ArmorCurrentGearset" xml:space="preserve">
+    <value>Équipement actuel</value>
+  </data>
+  <data name="ArmorFarmAs" xml:space="preserve">
+    <value>Farmer en tant que</value>
+  </data>
+  <data name="ArmorFarmAsTooltip" xml:space="preserve">
+    <value>Reliquary équipe cette tenue avant de commencer à farmer. Le rôle ci-dessus détermine seulement l'armure achetée.</value>
+  </data>
+  <data name="ArmorGearsetChanged" xml:space="preserve">
+    <value>La tenue « {0} » a été déplacée, renommée ou supprimée. Choisissez-la à nouveau sous « Farmer en tant que ».</value>
+  </data>
 </root>

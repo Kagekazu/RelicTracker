@@ -18,8 +18,8 @@ public sealed partial class PluginUI
     private const int TrialContentType = 4;
     private const int RaidContentType = 5;
 
-    // "You cannot currently equip this item" and "trade a high-quality item"; melded materia is never given up.
-    private static readonly uint[] HarmlessTradeQuestions = [2436, 102434];
+    // "You cannot currently equip this item", "part of a registered gear set" and "trade a high-quality item"; melded materia is never given up.
+    private static readonly uint[] HarmlessTradeQuestions = [2436, 17862, 102434];
 
     private static StepAction RunAction<T>(string label, Func<T> create, Func<bool> isDone, Func<T, string?> why, Func<T, string?>? status = null) where T : class, IRun
     {
@@ -393,15 +393,21 @@ public sealed partial class PluginUI
         var occult = catalog.Farming!.Occult.Values.First(entry => entry.Territory == horn && entry.Quest == quest);
         uint[] fates = [.. catalog.Farming.Occult.Where(entry => items.Contains(entry.Key)).SelectMany(entry => entry.Value.Fates).Distinct()];
         uint[] encounters = [.. catalog.Farming.Occult.Where(entry => items.Contains(entry.Key)).SelectMany(entry => entry.Value.CriticalEncounters).Distinct()];
+        return OccultRun(occult, fates, encounters, Loc.Format(RelicsStrings.RunnerFarmOccult, itemNames), isDone);
+    }
+
+    private static StepAction OccultRun(OccultFarmItem occult, uint[] fates, uint[] encounters, string label, Func<bool> isDone, OccultVisits? visits = null)
+    {
+        var horn = occult.Territory;
         var content = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.ContentFinderCondition>().GetRowOrDefault(occult.Content)?.Name.ExtractText() ?? string.Empty;
         var yes = ScriptLine(JeffroyScript, "A1_000_005")?.ExtractText().Trim() ?? string.Empty;
         var farm = RunAction(
-            Loc.Format(RelicsStrings.RunnerFarmOccult, itemNames),
-            () => new OccultFarm(new GameOccultWorld(quest, occult.Content, fates, encounters), () => Environment.TickCount64, horn,
+            label,
+            () => new OccultFarm(new GameOccultWorld(occult.Quest, occult.Content, fates, encounters), () => Environment.TickCount64, horn,
                 () => new TalkTrade(new GameTradeWorld(Jeffroy, PhantomVillage), MappingTheRealmIpc.TripClock,
                     entry => entry.Contains(content, StringComparison.OrdinalIgnoreCase), yes, null,
                     () => Svc.Condition[ConditionFlag.InDutyQueue] || Svc.Condition[ConditionFlag.WaitingForDutyFinder] || Svc.ClientState.TerritoryType == horn),
-                isDone),
+                isDone, visits),
             isDone,
             OccultFailureText);
         return content.Length == 0 || yes.Length == 0 ? farm with { Start = () => RelicsStrings.OccultCouldntQueue } : farm;
@@ -413,6 +419,7 @@ public sealed partial class PluginUI
         OccultFailure.Entry => farm.Detail ?? RelicsStrings.OccultCouldntQueue,
         OccultFailure.Queue => RelicsStrings.OccultQueueDidntPop,
         OccultFailure.Farm => farm.Detail ?? RelicsStrings.OccultBocchiStopped,
+        OccultFailure.NoGain => RelicsStrings.OccultNothingGained,
         OccultFailure.OtherQueue => RelicsStrings.OccultAlreadyQueued,
         _ => null,
     };

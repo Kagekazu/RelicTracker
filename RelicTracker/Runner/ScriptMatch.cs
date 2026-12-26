@@ -1,9 +1,15 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+
 namespace RelicTracker.Runner;
 
 public static class ScriptMatch
 {
     public static bool Same(string expected, string shown) =>
         Plain(expected) is { Length: > 0 } text && string.Equals(text, Plain(shown), StringComparison.OrdinalIgnoreCase);
+
+    public static bool HasNumber(string shown, int number) =>
+        Regex.Matches(Regex.Replace(shown, @"(?<=\d)[.,\u00A0\u202F ](?=\d{3})", string.Empty), @"\d+").Any(match => match.Value == number.ToString(CultureInfo.InvariantCulture));
 
     private static string Plain(string text) =>
         string.Join(' ', text.Replace("\u00AD", string.Empty).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));

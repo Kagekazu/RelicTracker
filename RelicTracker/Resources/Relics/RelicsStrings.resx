@@ -866,4 +866,43 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="AnimaGrowthShort" xml:space="preserve">
     <value>The sand or umbrite ran out before the anima was fully grown. Press Do this step again to get more.</value>
   </data>
+  <data name="ArmorFinishSet" xml:space="preserve">
+    <value>Finish the set to {0}</value>
+  </data>
+  <data name="ArmorMelded" xml:space="preserve">
+    <value>These have materia in them, so Reliquary leaves them alone. Take the materia out or upgrade them yourself: {0}</value>
+  </data>
+  <data name="ArmorPickRole" xml:space="preserve">
+    <value>Pick a role first.</value>
+  </data>
+  <data name="ArmorQuestFirst" xml:space="preserve">
+    <value>Finish the quest "{0}" first; it opens the North Horn.</value>
+  </data>
+  <data name="OccultNothingGained" xml:space="preserve">
+    <value>The last visit to Occult Crescent brought in nothing for this set, so the run stopped.</value>
+  </data>
+  <data name="RunnerArmor" xml:space="preserve">
+    <value>Farm obols, buy and upgrade the pieces</value>
+  </data>
+  <data name="RunnerNoRoomInArmoury" xml:space="preserve">
+    <value>Couldn't take it off. Make room in your Armoury Chest.</value>
+  </data>
+  <data name="RunnerReturnToCamp" xml:space="preserve">
+    <value>Return to camp</value>
+  </data>
+  <data name="RunnerTakeOff" xml:space="preserve">
+    <value>Take off {0}</value>
+  </data>
+  <data name="ArmorCurrentGearset" xml:space="preserve">
+    <value>Current gear</value>
+  </data>
+  <data name="ArmorFarmAs" xml:space="preserve">
+    <value>Farm as</value>
+  </data>
+  <data name="ArmorFarmAsTooltip" xml:space="preserve">
+    <value>Reliquary puts on this gearset before it starts farming. The role above only decides which armor it buys.</value>
+  </data>
+  <data name="ArmorGearsetChanged" xml:space="preserve">
+    <value>The gearset "{0}" was moved, renamed or deleted. Pick it again under "Farm as".</value>
+  </data>
 </root>

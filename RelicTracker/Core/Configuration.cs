@@ -20,6 +20,10 @@ public sealed class CharacterProgress
     public ulong FfxivCollectCharacterId { get; set; }
 
     public Dictionary<uint, int[]> NovusPlans { get; set; } = new();
+
+    public int ArmorFarmGearset { get; set; } = -1;
+
+    public string ArmorFarmGearsetName { get; set; } = string.Empty;
 }
 
 [Serializable]
@@ -94,6 +98,8 @@ public sealed class Configuration : IPluginConfiguration
     public bool FarmTomestones { get; set; } = true;
 
     public bool HopWorldsForFates { get; set; }
+
+    public bool SwapArcanauts { get; set; }
 
     public Dictionary<uint, uint> TomestoneDuties { get; set; } = new();
 

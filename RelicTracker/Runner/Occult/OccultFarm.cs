@@ -17,9 +17,9 @@ public interface IOccultWorld
     void StopFarm();
 }
 
-public enum OccultFailure { None, Quest, Entry, Queue, Farm, OtherQueue }
+public enum OccultFailure { None, Quest, Entry, Queue, Farm, OtherQueue, NoGain }
 
-public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn, Func<TalkTrade> entry, Func<bool> done)
+public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn, Func<TalkTrade> entry, Func<bool> done, OccultVisits? visits = null)
     : PhasedRun<OccultFarm.Phase, OccultFailure>(clockMs, RetryMs, Phase.Done)
 {
     private const long QuestTimeoutMs = 10 * 60_000;
@@ -202,6 +202,13 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
             {
                 world.StopFarm();
                 farmStartedAt = long.MinValue;
+                if (visits?.EndedWithGain() == false)
+                {
+                    Fail(OccultFailure.NoGain, null);
+                    return;
+                }
+
+                rejoins = visits is null ? rejoins : 0;
             }
 
             if (++rejoins > Rejoins)
@@ -219,6 +226,7 @@ public sealed class OccultFarm(IOccultWorld world, Func<long> clockMs, uint horn
             if (world.FarmReady)
             {
                 farmStartedAt = now;
+                visits?.Begin();
                 if (world.StartFarm() is { } error)
                 {
                     Fail(OccultFailure.Farm, error);

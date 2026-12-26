@@ -866,4 +866,43 @@
   <data name="AnimaGrowthShort" xml:space="preserve">
     <value>靈魂尚未完全成長，沙或暗影石就用完了。請再按一次「執行此步驟」來取得更多。</value>
   </data>
+  <data name="ArmorFinishSet" xml:space="preserve">
+    <value>將整套完成至 {0}</value>
+  </data>
+  <data name="ArmorMelded" xml:space="preserve">
+    <value>這些裝備鑲嵌了魔晶石，因此 Reliquary 不會處理。請取下魔晶石或自行升級：{0}</value>
+  </data>
+  <data name="ArmorPickRole" xml:space="preserve">
+    <value>請先選擇職能。</value>
+  </data>
+  <data name="ArmorQuestFirst" xml:space="preserve">
+    <value>請先完成任務「{0}」，它會開放 North Horn。</value>
+  </data>
+  <data name="OccultNothingGained" xml:space="preserve">
+    <value>上次進入 Occult Crescent 沒有獲得這套裝備所需的任何東西，因此已停止。</value>
+  </data>
+  <data name="RunnerArmor" xml:space="preserve">
+    <value>刷取貨幣，購買並升級裝備</value>
+  </data>
+  <data name="RunnerNoRoomInArmoury" xml:space="preserve">
+    <value>無法脫下。請在兵裝庫中騰出空間。</value>
+  </data>
+  <data name="RunnerReturnToCamp" xml:space="preserve">
+    <value>返回營地</value>
+  </data>
+  <data name="RunnerTakeOff" xml:space="preserve">
+    <value>脫下{0}</value>
+  </data>
+  <data name="ArmorCurrentGearset" xml:space="preserve">
+    <value>目前裝備</value>
+  </data>
+  <data name="ArmorFarmAs" xml:space="preserve">
+    <value>刷取時使用</value>
+  </data>
+  <data name="ArmorFarmAsTooltip" xml:space="preserve">
+    <value>開始刷取前，Reliquary 會換上這個套裝。上方的職能只決定購買哪種防具。</value>
+  </data>
+  <data name="ArmorGearsetChanged" xml:space="preserve">
+    <value>套裝「{0}」已被移動、重新命名或刪除。請在「刷取時使用」中重新選擇。</value>
+  </data>
 </root>

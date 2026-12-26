@@ -870,4 +870,43 @@
   <data name="AnimaGrowthShort" xml:space="preserve">
     <value>アニマが成長しきる前に、砂かアンブライトがなくなりました。「この段階を実行」をもう一度押して補充してください。</value>
   </data>
+  <data name="ArmorFinishSet" xml:space="preserve">
+    <value>{0}までセットを完成</value>
+  </data>
+  <data name="ArmorMelded" xml:space="preserve">
+    <value>マテリアが装着されているため、Reliquaryは触りません。マテリアを外すか、自分で強化してください：{0}</value>
+  </data>
+  <data name="ArmorPickRole" xml:space="preserve">
+    <value>先にロールを選んでください。</value>
+  </data>
+  <data name="ArmorQuestFirst" xml:space="preserve">
+    <value>先にクエスト「{0}」を完了してください。三日月島北部に入れるようになります。</value>
+  </data>
+  <data name="OccultNothingGained" xml:space="preserve">
+    <value>前回のクレセントアイルでこのセットに使えるものが何も得られなかったため、停止しました。</value>
+  </data>
+  <data name="RunnerArmor" xml:space="preserve">
+    <value>十二都市の貨幣を集め、装備を購入して強化</value>
+  </data>
+  <data name="RunnerNoRoomInArmoury" xml:space="preserve">
+    <value>外せませんでした。アーマリーチェストに空きを作ってください。</value>
+  </data>
+  <data name="RunnerReturnToCamp" xml:space="preserve">
+    <value>拠点へ戻る</value>
+  </data>
+  <data name="RunnerTakeOff" xml:space="preserve">
+    <value>{0}を外す</value>
+  </data>
+  <data name="ArmorCurrentGearset" xml:space="preserve">
+    <value>現在の装備</value>
+  </data>
+  <data name="ArmorFarmAs" xml:space="preserve">
+    <value>周回する装備</value>
+  </data>
+  <data name="ArmorFarmAsTooltip" xml:space="preserve">
+    <value>周回を始める前に、このギアセットに着替えます。上のロールは購入する防具だけを決めます。</value>
+  </data>
+  <data name="ArmorGearsetChanged" xml:space="preserve">
+    <value>ギアセット「{0}」が移動、名前変更、または削除されました。「周回する装備」で選び直してください。</value>
+  </data>
 </root>

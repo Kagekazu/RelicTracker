@@ -53,12 +53,26 @@ public sealed partial class PluginUI
 
     private static int GearsetFor(Job job) => Gearsets().Where(set => set.Job == job).Select(set => set.Id).FirstOrDefault(-1);
 
-    private static StepAction SwitchJobAction(Job job, int gearset)
+    private static unsafe string GearsetName(int gearset)
+    {
+        var module = RaptureGearsetModule.Instance();
+        return module != null && module->IsValidGearset(gearset) ? module->GetGearset(gearset)->NameString : string.Empty;
+    }
+
+    private static unsafe bool IsInGearset(int gearset)
+    {
+        var module = RaptureGearsetModule.Instance();
+        return module != null && module->CurrentGearsetIndex == gearset && IsOnJob((Job)module->GetGearset(gearset)->ClassJob);
+    }
+
+    private static StepAction SwitchJobAction(Job job, int gearset) => SwitchGearsetAction(GameText.Job(job), gearset, () => IsOnJob(job));
+
+    private static StepAction SwitchGearsetAction(string name, int gearset, Func<bool> done)
     {
         var change = RetryAction(
-            Loc.Format(RelicsStrings.RunnerSwitchJob, GameText.Job(job)),
+            Loc.Format(RelicsStrings.RunnerSwitchJob, name),
             () => EquipGearset(gearset),
-            () => IsOnJob(job),
+            done,
             RelicsStrings.RunnerCouldntSwitchJob);
         return change with { IsBusy = () => ConfirmMissingMainHand() || change.IsBusy() };
     }
@@ -233,16 +247,18 @@ public sealed partial class PluginUI
         return false;
     }
 
-    private static unsafe bool UnequipOffHand()
+    private static bool UnequipOffHand() => Unequip(OffHand, InventoryType.ArmoryOffHand);
+
+    private static unsafe bool Unequip(ushort slot, InventoryType type)
     {
         var manager = InventoryManager.Instance();
-        var armoury = manager == null ? null : manager->GetInventoryContainer(InventoryType.ArmoryOffHand);
+        var armoury = manager == null ? null : manager->GetInventoryContainer(type);
         for (ushort index = 0; armoury != null && index < armoury->Size; index++)
         {
             var item = armoury->GetInventorySlot(index);
             if (item != null && item->ItemId == 0)
             {
-                return manager->MoveItemSlot(InventoryType.EquippedItems, OffHand, InventoryType.ArmoryOffHand, index, true) == 0;
+                return manager->MoveItemSlot(InventoryType.EquippedItems, slot, type, index, true) == 0;
             }
         }
 

@@ -2,7 +2,7 @@
   "Author": "Kagekazu",
   "Name": "Reliquary",
   "Punchline": "All the relics, a lot less grind.",
-  "Description": "Working on a relic? Reliquary shows what every relic weapon, tool and armor set still needs, on all your jobs. For weapons and tools, press \"Do this step\": with helper plugins like Questionable, Artisan, Knightshopper and AutoDuty, it does the quests, shopping, gathering, crafting, farming and trading for you. You see what's left for you before you start, and you can stop it at any time. Get MogVault too, so it can count everything you own.",
+  "Description": "Working on a relic? Reliquary shows what every relic weapon, tool and armor set still needs, on all your jobs. For weapons, tools and Phantom Vision armor, press \"Do this step\": with helper plugins like Questionable, Artisan, Knightshopper and AutoDuty, it does the quests, shopping, gathering, crafting, farming and trading for you. You see what's left for you before you start, and you can stop it at any time. Get MogVault too, so it can count everything you own.",
   "InternalName": "RelicTracker",
   "IconUrl": "https://raw.githubusercontent.com/Kagekazu/RelicTracker/main/images/icon.png",
   "RepoUrl": "https://github.com/Kagekazu/RelicTracker",

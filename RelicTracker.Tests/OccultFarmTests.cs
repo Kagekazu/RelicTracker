@@ -218,6 +218,47 @@ public class OccultFarmTests
     }
 
     [Fact]
+    public void KeepsGoingBackInAsLongAsAVisitBroughtSomethingIn()
+    {
+        var worth = 0;
+        var world = new FakeWorld { Territory = SouthHorn };
+        var jeffroy = new FakeJeffroy(world);
+        var farm = new OccultFarm(world, () => now, SouthHorn,
+            () => new TalkTrade(jeffroy, () => now, entry => entry.Contains(Horn, StringComparison.OrdinalIgnoreCase), "Yes.", null, () => world.Queued),
+            () => false, new OccultVisits(() => worth));
+        farm.Start();
+        for (var visit = 0; visit < 6; visit++)
+        {
+            Run(farm, 3);
+            Assert.True(world.Farming);
+            worth += 100;
+            world.Territory = Village;
+            Run(farm, 8);
+            Assert.False(farm.Finished);
+            world.Queued = false;
+            world.Territory = SouthHorn;
+        }
+
+        Run(farm, 3);
+        world.Territory = Village;
+        Run(farm, 2);
+        Assert.Equal((true, OccultFailure.NoGain), (farm.Finished, farm.Failure));
+    }
+
+    [Fact]
+    public void GainsFromBeforeAShoppingTripCountForTheSameVisit()
+    {
+        var worth = 0;
+        var visits = new OccultVisits(() => worth);
+        visits.Begin();
+        worth = 500;
+        visits.Begin();
+        Assert.True(visits.EndedWithGain());
+        visits.Begin();
+        Assert.False(visits.EndedWithGain());
+    }
+
+    [Fact]
     public void BocchiStoppingEarlyFailsTheFarm()
     {
         var (farm, world, _) = Create();

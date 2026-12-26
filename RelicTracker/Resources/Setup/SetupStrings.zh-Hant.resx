@@ -133,7 +133,7 @@
     <value>輔助插件</value>
   </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
-    <value>進入 Occult Crescent 並刷 Demiatma、Crystal Paste 與 Phantom Dispeller。</value>
+    <value>進入 Occult Crescent 並刷 Demiatma、Crystal Paste、Phantom Dispeller 以及防具所需的貨幣。</value>
   </data>
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
     <value>完成黃道書的迷宮，並在步驟需要更多神典石時用劇情輔助器刷取。</value>
@@ -242,5 +242,11 @@
   </data>
   <data name="RelicStatTooltip" xml:space="preserve">
     <value>「執行此步驟」為Anima、曼德維爾和Occultum武器選擇的屬性。Anima武器的點數全部用於前兩項。曼德維爾和Occultum武器的第三屬性數值較低。如果武器沒有某個屬性，則按此順序選擇下一個：暴擊、信念、直擊、速度、堅韌或信仰。之後更改武器屬性需要消耗材料。</value>
+  </data>
+  <data name="SwapArcanauts" xml:space="preserve">
+    <value>交換 Arcanaut's +1 與 +2 裝備</value>
+  </data>
+  <data name="SwapArcanautsTooltip" xml:space="preserve">
+    <value>用攜帶的 Arcanaut's +1 或 +2 裝備換取對應的 Phantom Vision 裝備，以節省貨幣。Arcanaut's 裝備會消失。</value>
   </data>
 </root>

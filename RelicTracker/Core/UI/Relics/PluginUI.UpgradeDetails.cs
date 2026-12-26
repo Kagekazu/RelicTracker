@@ -427,6 +427,7 @@ public sealed partial class PluginUI
             if (ArmorAutoTracked)
             {
                 DrawArmorPieceTasks(armor, set, tier, ownership, groups);
+                DrawArmorRunner(armor, set, selected, ownership);
             }
             else
             {

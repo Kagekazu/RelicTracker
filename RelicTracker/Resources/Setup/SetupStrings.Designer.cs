@@ -459,6 +459,18 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string SwapArcanauts {
+            get {
+                return ResourceManager.GetString("SwapArcanauts", resourceCulture);
+            }
+        }
+
+        internal static string SwapArcanautsTooltip {
+            get {
+                return ResourceManager.GetString("SwapArcanautsTooltip", resourceCulture);
+            }
+        }
+
         internal static string Syncing {
             get {
                 return ResourceManager.GetString("Syncing", resourceCulture);

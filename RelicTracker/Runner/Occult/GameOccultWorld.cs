@@ -20,7 +20,7 @@ public sealed unsafe class GameOccultWorld(uint quest, uint content, uint[] fate
         get
         {
             var manager = QuestManager.Instance();
-            return manager != null && manager->IsQuestAccepted(quest);
+            return quest == 0 || (manager != null && manager->IsQuestAccepted(quest));
         }
     }
 

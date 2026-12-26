@@ -133,7 +133,7 @@
     <value>Helfer</value>
   </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
-    <value>Betritt Kreszentia und farmt Demi-Atma, Kristallpaste und Entphantomisierer.</value>
+    <value>Betritt Kreszentia und farmt Demi-Atma, Kristallpaste, Entphantomisierer und die Münzen für Rüstung.</value>
   </data>
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
     <value>Absolviert die Dungeons der Zodiak-Tafeln und farmt Allagische Steine mit Inhaltshelfern, wenn ein Schritt mehr braucht.</value>
@@ -242,5 +242,11 @@
   </data>
   <data name="RelicStatTooltip" xml:space="preserve">
     <value>Die Werte, die „Diesen Schritt erledigen“ für Anima-, Manderville- und Occultum-Waffen wählt. Bei Anima-Waffen gehen alle Punkte in die ersten beiden. Manderville- und Occultum-Waffen erhalten vom dritten weniger. Hat eine Waffe einen Wert nicht, wird der nächste aus dieser Liste genommen: Kritischer Treffer, Entschlossenheit, Direkter Treffer, Tempo, Unbeugsamkeit oder Frömmigkeit. Die Werte einer Waffe später zu ändern kostet Material.</value>
+  </data>
+  <data name="SwapArcanauts" xml:space="preserve">
+    <value>Arkanauten-Teile +1 und +2 eintauschen</value>
+  </data>
+  <data name="SwapArcanautsTooltip" xml:space="preserve">
+    <value>Tauscht ein mitgeführtes Arkanauten-Teil +1 oder +2 gegen das passende Phantomtraum-Teil und spart so Münzen. Das Arkanauten-Teil ist danach weg.</value>
   </data>
 </root>

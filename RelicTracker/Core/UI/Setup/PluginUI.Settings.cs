@@ -52,6 +52,14 @@ public sealed partial class PluginUI
         DrawRelicStat(SetupStrings.RelicSecondStat, 1);
         DrawRelicStat(SetupStrings.RelicThirdStat, 2);
 
+        Widgets.Section(GameText.Name("Phantom Armor"));
+        var swapArcanauts = config.SwapArcanauts;
+        if (Widgets.CheckRow(SetupStrings.SwapArcanauts, ref swapArcanauts, SetupStrings.SwapArcanautsTooltip))
+        {
+            config.SwapArcanauts = swapArcanauts;
+            config.OnSettingChanged();
+        }
+
         Widgets.Section(GameText.Name("Tomestones"));
         DrawTomestoneSettings();
 

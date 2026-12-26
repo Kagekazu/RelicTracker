@@ -870,4 +870,43 @@
   <data name="AnimaGrowthShort" xml:space="preserve">
     <value>아니마가 다 성장하기 전에 모래나 엄브라이트가 떨어졌습니다. '이 단계 실행'을 다시 눌러 더 구하세요.</value>
   </data>
+  <data name="ArmorFinishSet" xml:space="preserve">
+    <value>세트를 {0}까지 완성</value>
+  </data>
+  <data name="ArmorMelded" xml:space="preserve">
+    <value>마테리아가 장착되어 있어 Reliquary가 건드리지 않습니다. 마테리아를 빼거나 직접 강화하세요: {0}</value>
+  </data>
+  <data name="ArmorPickRole" xml:space="preserve">
+    <value>먼저 역할을 선택하세요.</value>
+  </data>
+  <data name="ArmorQuestFirst" xml:space="preserve">
+    <value>먼저 퀘스트 '{0}'을(를) 완료하세요. North Horn이 열립니다.</value>
+  </data>
+  <data name="OccultNothingGained" xml:space="preserve">
+    <value>지난번 Occult Crescent 방문에서 이 세트에 쓸 것을 얻지 못해 중단했습니다.</value>
+  </data>
+  <data name="RunnerArmor" xml:space="preserve">
+    <value>주화를 모아 장비 구매 및 강화</value>
+  </data>
+  <data name="RunnerNoRoomInArmoury" xml:space="preserve">
+    <value>벗을 수 없습니다. 병기고에 공간을 만드세요.</value>
+  </data>
+  <data name="RunnerReturnToCamp" xml:space="preserve">
+    <value>거점으로 귀환</value>
+  </data>
+  <data name="RunnerTakeOff" xml:space="preserve">
+    <value>{0} 벗기</value>
+  </data>
+  <data name="ArmorCurrentGearset" xml:space="preserve">
+    <value>현재 장비</value>
+  </data>
+  <data name="ArmorFarmAs" xml:space="preserve">
+    <value>파밍할 장비</value>
+  </data>
+  <data name="ArmorFarmAsTooltip" xml:space="preserve">
+    <value>파밍을 시작하기 전에 이 장비 세트로 바꿉니다. 위의 역할은 구매할 방어구만 정합니다.</value>
+  </data>
+  <data name="ArmorGearsetChanged" xml:space="preserve">
+    <value>장비 세트 "{0}"이(가) 이동, 이름 변경 또는 삭제되었습니다. "파밍할 장비"에서 다시 선택하세요.</value>
+  </data>
 </root>

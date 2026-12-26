@@ -867,4 +867,43 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="AnimaGrowthShort" xml:space="preserve">
     <value>Sand oder Umbrit sind ausgegangen, bevor die Anima ausgewachsen war. Drücke noch einmal „Diesen Schritt erledigen“, um mehr zu holen.</value>
   </data>
+  <data name="ArmorFinishSet" xml:space="preserve">
+    <value>Set bis {0} fertigstellen</value>
+  </data>
+  <data name="ArmorMelded" xml:space="preserve">
+    <value>Darin steckt Materia, deshalb lässt Reliquary sie in Ruhe. Entferne die Materia oder werte sie selbst auf: {0}</value>
+  </data>
+  <data name="ArmorPickRole" xml:space="preserve">
+    <value>Wähle zuerst eine Rolle.</value>
+  </data>
+  <data name="ArmorQuestFirst" xml:space="preserve">
+    <value>Schließe zuerst den Auftrag „{0}“ ab; er öffnet das Nördliche Kreszentia.</value>
+  </data>
+  <data name="OccultNothingGained" xml:space="preserve">
+    <value>Der letzte Besuch in Kreszentia hat nichts für dieses Set gebracht, deshalb wurde der Ablauf gestoppt.</value>
+  </data>
+  <data name="RunnerArmor" xml:space="preserve">
+    <value>Münzen der Zwölf Städte farmen, Teile kaufen und aufwerten</value>
+  </data>
+  <data name="RunnerNoRoomInArmoury" xml:space="preserve">
+    <value>Konnte nicht abgelegt werden. Schaffe Platz in deinem Arsenal.</value>
+  </data>
+  <data name="RunnerReturnToCamp" xml:space="preserve">
+    <value>Zum Lager zurückkehren</value>
+  </data>
+  <data name="RunnerTakeOff" xml:space="preserve">
+    <value>{0} ablegen</value>
+  </data>
+  <data name="ArmorCurrentGearset" xml:space="preserve">
+    <value>Aktuelle Ausrüstung</value>
+  </data>
+  <data name="ArmorFarmAs" xml:space="preserve">
+    <value>Farmen als</value>
+  </data>
+  <data name="ArmorFarmAsTooltip" xml:space="preserve">
+    <value>Reliquary legt vor dem Farmen dieses Ausrüstungsset an. Die Rolle oben bestimmt nur, welche Rüstung gekauft wird.</value>
+  </data>
+  <data name="ArmorGearsetChanged" xml:space="preserve">
+    <value>Das Ausrüstungsset „{0}“ wurde verschoben, umbenannt oder gelöscht. Wähle es unter „Farmen als“ neu aus.</value>
+  </data>
 </root>

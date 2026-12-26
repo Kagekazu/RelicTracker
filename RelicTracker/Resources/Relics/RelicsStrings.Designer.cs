@@ -45,6 +45,66 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string ArmorCurrentGearset {
+            get {
+                return ResourceManager.GetString("ArmorCurrentGearset", resourceCulture);
+            }
+        }
+
+        internal static string ArmorFarmAs {
+            get {
+                return ResourceManager.GetString("ArmorFarmAs", resourceCulture);
+            }
+        }
+
+        internal static string ArmorFarmAsTooltip {
+            get {
+                return ResourceManager.GetString("ArmorFarmAsTooltip", resourceCulture);
+            }
+        }
+
+        internal static string ArmorFinishSet {
+            get {
+                return ResourceManager.GetString("ArmorFinishSet", resourceCulture);
+            }
+        }
+
+        internal static string ArmorGearsetChanged {
+            get {
+                return ResourceManager.GetString("ArmorGearsetChanged", resourceCulture);
+            }
+        }
+
+        internal static string ArmorMelded {
+            get {
+                return ResourceManager.GetString("ArmorMelded", resourceCulture);
+            }
+        }
+
+        internal static string ArmorPickRole {
+            get {
+                return ResourceManager.GetString("ArmorPickRole", resourceCulture);
+            }
+        }
+
+        internal static string ArmorQuestFirst {
+            get {
+                return ResourceManager.GetString("ArmorQuestFirst", resourceCulture);
+            }
+        }
+
+        internal static string OccultNothingGained {
+            get {
+                return ResourceManager.GetString("OccultNothingGained", resourceCulture);
+            }
+        }
+
+        internal static string RunnerArmor {
+            get {
+                return ResourceManager.GetString("RunnerArmor", resourceCulture);
+            }
+        }
+
         internal static string RunnerFosterGrowth {
             get {
                 return ResourceManager.GetString("RunnerFosterGrowth", resourceCulture);
@@ -300,6 +360,24 @@ namespace RelicTracker.Resources.Relics {
         internal static string RunnerMapBuilding {
             get {
                 return ResourceManager.GetString("RunnerMapBuilding", resourceCulture);
+            }
+        }
+
+        internal static string RunnerNoRoomInArmoury {
+            get {
+                return ResourceManager.GetString("RunnerNoRoomInArmoury", resourceCulture);
+            }
+        }
+
+        internal static string RunnerReturnToCamp {
+            get {
+                return ResourceManager.GetString("RunnerReturnToCamp", resourceCulture);
+            }
+        }
+
+        internal static string RunnerTakeOff {
+            get {
+                return ResourceManager.GetString("RunnerTakeOff", resourceCulture);
             }
         }
 

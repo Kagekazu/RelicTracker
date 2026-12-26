@@ -162,7 +162,7 @@
     <value>辅助插件</value>
   </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
-    <value>进入蜃景幻界新月岛并刷 Demiatma、Crystal Paste 和 Phantom Dispeller。</value>
+    <value>进入蜃景幻界新月岛并刷 Demiatma、Crystal Paste、Phantom Dispeller 以及防具所需的货币。</value>
   </data>
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
     <value>完成黄道之书的迷宫，并在步骤需要更多神典石时用剧情辅助器刷取。</value>
@@ -271,5 +271,11 @@
   </data>
   <data name="RelicStatTooltip" xml:space="preserve">
     <value>“执行此步骤”为Anima、曼德维尔和Occultum武器选择的属性。Anima武器的点数全部用于前两项。曼德维尔和Occultum武器的第三属性数值较低。如果武器没有某个属性，则按此顺序选择下一个：暴击、信念、直击、速度、坚韧或信仰。之后更改武器属性需要消耗材料。</value>
+  </data>
+  <data name="SwapArcanauts" xml:space="preserve">
+    <value>交换 Arcanaut's +1 和 +2 装备</value>
+  </data>
+  <data name="SwapArcanautsTooltip" xml:space="preserve">
+    <value>用携带的 Arcanaut's +1 或 +2 装备换取对应的 Phantom Vision 装备，以节省货币。Arcanaut's 装备会消失。</value>
   </data>
 </root>

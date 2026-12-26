@@ -163,7 +163,7 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
     <value>보조 플러그인</value>
   </data>
   <data name="BocchiFarmsOccultCrescent" xml:space="preserve">
-    <value>Occult Crescent에 들어가 Demiatma, Crystal Paste, Phantom Dispeller를 파밍합니다.</value>
+    <value>Occult Crescent에 들어가 Demiatma, Crystal Paste, Phantom Dispeller, 방어구용 주화를 파밍합니다.</value>
   </data>
   <data name="AutoDutyRunsBookDungeons" xml:space="preserve">
     <value>조디악 책 던전을 공략하고, 단계에 석판이 더 필요하면 Duty Support로 모읍니다.</value>
@@ -272,5 +272,11 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   </data>
   <data name="RelicStatTooltip" xml:space="preserve">
     <value>'이 단계 실행'이 아니마, 맨더빌, Occultum 무기에 고르는 능력치입니다. 아니마 무기는 처음 두 능력치에 모든 포인트를 씁니다. 맨더빌과 Occultum 무기는 세 번째 능력치가 더 낮습니다. 무기에 없는 능력치는 다음 순서로 대신 고릅니다: 극대화, 의지력, 직격, 속도, 불굴 또는 신앙. 나중에 무기의 능력치를 바꾸려면 재료가 필요합니다.</value>
+  </data>
+  <data name="SwapArcanauts" xml:space="preserve">
+    <value>Arcanaut's +1, +2 장비 교환</value>
+  </data>
+  <data name="SwapArcanautsTooltip" xml:space="preserve">
+    <value>가지고 있는 Arcanaut's +1 또는 +2 장비를 해당하는 Phantom Vision 장비로 교환해 주화를 아낍니다. Arcanaut's 장비는 사라집니다.</value>
   </data>
 </root>

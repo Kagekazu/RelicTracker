@@ -15,14 +15,18 @@ using GameObject = FFXIVClientStructs.FFXIV.Client.Game.Object.GameObject;
 namespace RelicTracker.Runner;
 
 // AtkValue layout: IDA 0x140C9A930, 0x1412C4130, 0x1412C49F0.
-public sealed unsafe class GameTradeWorld(uint npc, uint territory) : ITradeWorld
+public sealed unsafe class GameTradeWorld(uint npc, uint territory, uint price = 0, bool atSight = false) : ITradeWorld
 {
     private const int RowCount = 4;
+    private const int Prices = 456;
     private const int ReceivedItems = 1066;
     private const int RowIndexes = 1310;
     private const int DialogReceivedItem = 8;
 
-    public string? StartTravel() => MappingTheRealmIpc.TryTravelTo(territory, npc, out var error) ? null : error;
+    public string? StartTravel() =>
+        atSight && Npc() is { } seen
+            ? MappingTheRealmIpc.TryTravelToObject(territory, seen.Position, npc, 0f, out var error) ? null : error
+            : MappingTheRealmIpc.TryTravelTo(territory, npc, out error) ? null : error;
 
     public bool Travelling => MappingTheRealmIpc.IsTravelling();
 
@@ -43,12 +47,14 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory) : ITradeWorl
         return true;
     }
 
-    public bool ShopOpen => Ready("ShopExchangeItem", out _);
+    public bool ShopOpen => Shop(out _);
+
+    private bool Shop(out AtkUnitBase* addon) => Ready("ShopExchangeItem", out addon) || (price != 0 && Ready("ShopExchangeCurrency", out addon));
 
     // The row comes from the open window by item, never from the sheet's order.
     public bool SelectRow(uint item, int amount)
     {
-        if (!Ready("ShopExchangeItem", out var addon))
+        if (!Shop(out var addon))
         {
             return false;
         }
@@ -56,7 +62,7 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory) : ITradeWorl
         var rows = addon->AtkValues[RowCount].UInt;
         for (var row = 0; row < rows; row++)
         {
-            if (BaseItem(addon->AtkValues[ReceivedItems + row].UInt) == item)
+            if (BaseItem(addon->AtkValues[ReceivedItems + row].UInt) == item && (price == 0 || addon->AtkValues[Prices + row].UInt == price))
             {
                 Callback.Fire(addon, true, 0, (int)addon->AtkValues[RowIndexes + row].UInt, amount);
                 return true;
@@ -221,9 +227,27 @@ public sealed unsafe class GameTradeWorld(uint npc, uint territory) : ITradeWorl
     // Close(true) leaves the shop open and the player stuck in the conversation.
     public void CloseShop()
     {
-        if (Ready("ShopExchangeItem", out var addon))
+        if (Shop(out var addon))
         {
             Callback.Fire(addon, true, -1);
+        }
+    }
+
+    public bool IsOpen => ShopOpen || QuestionText is not null || ListEntries is not null;
+
+    public void Leave()
+    {
+        if (QuestionText is not null)
+        {
+            AnswerYesNo(false);
+        }
+        else if (ShopOpen)
+        {
+            CloseShop();
+        }
+        else if (Ready("SelectIconString", out var list) || Ready("SelectString", out list))
+        {
+            Callback.Fire(list, true, -1);
         }
     }
 
