@@ -1,14 +1,17 @@
 using System.Threading;
+using Dalamud.Game.Command;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
 using ECommons;
 using ECommons.EzIpcManager;
 using RelicTracker.IPC;
+using RelicTracker.Resources;
+using RelicTracker.Resources.Setup;
 namespace RelicTracker;
 
 public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) : IAsyncDalamudPlugin
 {
-    private static readonly string[] CommandNames = ["/reliquary", "/relictracker", "/rtracker"];
+    private static readonly string[] CommandNames = ["/reliquary", "/relic", "/relictracker", "/rtracker"];
 
     private static readonly Dictionary<string, long> IpcErrorLoggedAt = [];
 
@@ -17,6 +20,7 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
     private readonly RelicDataService relicData = new();
     private readonly WindowSystem windowSystem = new("RelicTracker");
 
+    private readonly List<CommandInfo> commandInfos = [];
     private RelicContextMenu? contextMenu;
     private bool ecommonsInitialized;
     private PluginUI? pluginUi;
@@ -71,12 +75,16 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
 
         foreach (var commandName in CommandNames)
         {
-            Svc.Commands.AddHandler(commandName, new(OnCommand)
+            CommandInfo info = new(OnCommand)
             {
-                HelpMessage = "Open or close Reliquary",
-                ShowInHelp = commandName == CommandNames[0]
-            });
+                ShowInHelp = commandName == CommandNames[0],
+            };
+            commandInfos.Add(info);
+            Svc.Commands.AddHandler(commandName, info);
         }
+
+        RefreshCommandHelp();
+        Resources.Localization.Changed += RefreshCommandHelp;
 
         Svc.PluginInterface.UiBuilder.Draw += windowSystem.Draw;
         Svc.PluginInterface.UiBuilder.OpenConfigUi += OpenSetup;
@@ -119,6 +127,7 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
         LeveRecorder.Stop();
 #endif
         contextMenu?.Dispose();
+        Resources.Localization.Changed -= RefreshCommandHelp;
         foreach (var commandName in CommandNames)
         {
             Svc.Commands.RemoveHandler(commandName);
@@ -161,7 +170,40 @@ public sealed class RelicTrackerPlugin(IDalamudPluginInterface pluginInterface) 
             return;
         }
 #endif
-        ToggleUi();
+        var wanted = args.Trim();
+        var known = Array.Find(Subcommands, entry => string.Equals(entry.Name, wanted, StringComparison.OrdinalIgnoreCase));
+        (known.Run ?? PrintCommands)();
+    }
+
+    private (string Name, Func<string> Help, Action Run)[] Subcommands => field ??=
+    [
+        (string.Empty, () => SetupStrings.CommandOpen, ToggleUi),
+        ("setup", () => SetupStrings.CommandSetup, OpenSetup),
+        ("stop", () => SetupStrings.CommandStop, () => pluginUi!.StopStepRunner()),
+        ("help", () => SetupStrings.CommandHelp, PrintCommands),
+    ];
+
+    private string[] CommandLines() =>
+    [
+        .. Subcommands.Select(entry => $"{$"{CommandNames[0]} {entry.Name}".TrimEnd()} - {entry.Help()}"),
+        Loc.Format(SetupStrings.CommandAliases, string.Join(", ", CommandNames.Skip(1)), CommandNames[0]),
+    ];
+
+    private void PrintCommands()
+    {
+        foreach (var line in CommandLines())
+        {
+            Svc.Chat.Print(line, "Reliquary");
+        }
+    }
+
+    private void RefreshCommandHelp()
+    {
+        var help = string.Join($"{Environment.NewLine}\t", (string[])[SetupStrings.CommandOpen, .. CommandLines().Skip(1)]);
+        foreach (var info in commandInfos)
+        {
+            info.HelpMessage = help;
+        }
     }
 
     private void ToggleUi() => pluginUi!.IsOpen = !pluginUi.IsOpen;

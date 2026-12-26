@@ -915,4 +915,7 @@
   <data name="ZoneFarmAsTooltip" xml:space="preserve">
     <value>Occult Crescent에서 파밍하기 전에 이 장비 세트로 바꾸고, 끝나면 원래 장비로 되돌립니다.</value>
   </data>
+  <data name="StageRunsDuties" xml:space="preserve">
+    <value>진행할 임무: {0}</value>
+  </data>
 </root>

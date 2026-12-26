@@ -10,7 +10,7 @@ public sealed partial class PluginUI
 {
     private const long StagePlanRefreshMs = 5_000;
 
-    private sealed record StagePlan(string Key, long Stamp, bool HasActions, IReadOnlyList<ManualStep> Manual, bool FarmsZone);
+    private sealed record StagePlan(string Key, long Stamp, bool HasActions, IReadOnlyList<ManualStep> Manual, bool FarmsZone, IReadOnlyList<uint> Duties);
 
     private StagePlan? stagePlan;
     private bool stagePlanSawRun;
@@ -133,11 +133,16 @@ public sealed partial class PluginUI
         var (actions, manual) = TryPlanStep(line, stepName, slot);
         var farmsZone = GetStepItems(line, stepName, slot).Any(item => item.Need > item.Owned
             && catalog.Farming?.Occult.TryGetValue(item.ItemId, out var occult) == true && OccultPluginMissing(occult) is null);
-        return stagePlan = new(key, now, actions.Count > 0, manual, farmsZone);
+        return stagePlan = new(key, now, actions.Count > 0, manual, farmsZone, [.. actions.Select(action => action.Duty).Where(duty => duty != 0).Distinct()]);
     }
 
     private void DrawStagePlan(StagePlan plan)
     {
+        if (plan.Duties.Count > 0)
+        {
+            Widgets.TextWrapped(Loc.Format(RelicsStrings.StageRunsDuties, string.Join(", ", plan.Duties.Select(DutyName))), MutedColor);
+        }
+
         var tasks = plan.Manual.Where(entry => entry.Kind != ManualKind.TurnInAfterMaterials).ToArray();
         if (tasks.Length == 0)
         {

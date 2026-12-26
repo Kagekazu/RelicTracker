@@ -297,6 +297,10 @@ public sealed partial class PluginUI
                     gathers.Add(new(component.Item, (uint)parts, $"{parts:N0} × {ItemDisplayNames.Resolve(component.Item)}",
                         () => GetOnCharacterItemCount(component.Item) >= component.Need));
                     break;
+                case "gather" when withTurnIn && MissingForTalk() is null && GatherChillIpc.IsReady && GatherChillIpc.CanGather(itemId)
+                                   && ExchangeSourceFor(line, stepName, slot, [itemId]) is not null:
+                    fish.Add(CollectableGatherAction(line, stepName, slot, itemId));
+                    break;
                 case "gather" when item.Resolved && GatherChillIpc.IsReady && GatherChillIpc.CanGather(itemId):
                     gathers.Add(new(itemId, remaining, what, () => StepItemRemaining(line, stepName, slot, itemId) == 0));
                     break;

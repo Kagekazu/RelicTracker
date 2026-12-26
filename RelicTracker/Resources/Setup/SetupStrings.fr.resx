@@ -279,4 +279,25 @@ Maintenez Ctrl et cliquez pour les supprimer pour ce personnage. Les objets que 
   <data name="SwapArcanautsTooltip" xml:space="preserve">
     <value>Échange un équipement de naufragé du croissant +1 ou +2 que vous avez sur vous contre l'équipement de vision fantomatique correspondant, ce qui économise des pièces des douze cités. Vous perdez l'équipement échangé.</value>
   </data>
+  <data name="DutyGearset" xml:space="preserve">
+    <value>Tenue de combat pour les donjons</value>
+  </data>
+  <data name="DutyGearsetTooltip" xml:space="preserve">
+    <value>Utilisée pour farmer les mémoquartz et les objets des donjons. Pour les objets de relique, le job de la relique reste prioritaire s'il peut entrer, car ils pourraient ne pas compter avec un autre job. Automatique prend la tenue au niveau d'objet le plus élevé.</value>
+  </data>
+  <data name="CommandOpen" xml:space="preserve">
+    <value>Ouvre ou ferme Reliquary</value>
+  </data>
+  <data name="CommandSetup" xml:space="preserve">
+    <value>Ouvre les réglages</value>
+  </data>
+  <data name="CommandStop" xml:space="preserve">
+    <value>Arrête ce que fait Reliquary</value>
+  </data>
+  <data name="CommandHelp" xml:space="preserve">
+    <value>Affiche ces commandes dans le chat</value>
+  </data>
+  <data name="CommandAliases" xml:space="preserve">
+    <value>{0} fonctionnent comme {1}</value>
+  </data>
 </root>

@@ -278,4 +278,25 @@
   <data name="SwapArcanautsTooltip" xml:space="preserve">
     <value>Trades an Arcanaut's +1 or +2 piece you carry for the matching Phantom Vision piece, which saves obols. You lose the Arcanaut's piece.</value>
   </data>
+  <data name="DutyGearset" xml:space="preserve">
+    <value>Combat gearset for dungeons</value>
+  </data>
+  <data name="DutyGearsetTooltip" xml:space="preserve">
+    <value>Used for tomestone runs and dungeon drops. Relic drops still use the relic's own job when it can enter, because drops may not count on another job. Automatic takes your gearset with the highest item level.</value>
+  </data>
+  <data name="CommandOpen" xml:space="preserve">
+    <value>Opens or closes Reliquary</value>
+  </data>
+  <data name="CommandSetup" xml:space="preserve">
+    <value>Opens Setup</value>
+  </data>
+  <data name="CommandStop" xml:space="preserve">
+    <value>Stops what Reliquary is doing</value>
+  </data>
+  <data name="CommandHelp" xml:space="preserve">
+    <value>Shows these commands in chat</value>
+  </data>
+  <data name="CommandAliases" xml:space="preserve">
+    <value>{0} work the same as {1}</value>
+  </data>
 </root>

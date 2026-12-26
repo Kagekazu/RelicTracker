@@ -16,6 +16,12 @@
                     "collectable": 38756,
                     "minCollectability": 900,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 540,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -34,6 +40,12 @@
                     "collectable": 38757,
                     "minCollectability": 900,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 540,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -52,6 +64,12 @@
                     "collectable": 38758,
                     "minCollectability": 900,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 540,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -70,6 +88,12 @@
                     "collectable": 38759,
                     "minCollectability": 900,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 540,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -88,6 +112,12 @@
                     "collectable": 38760,
                     "minCollectability": 900,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 540,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -106,6 +136,12 @@
                     "collectable": 38761,
                     "minCollectability": 900,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 540,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -124,6 +160,12 @@
                     "collectable": 38762,
                     "minCollectability": 900,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 540,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -142,6 +184,12 @@
                     "collectable": 38763,
                     "minCollectability": 900,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 540,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -160,6 +208,12 @@
                     "collectable": 38790,
                     "minCollectability": 1000,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 570,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -178,6 +232,12 @@
                     "collectable": 38788,
                     "minCollectability": 1000,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 570,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -196,6 +256,12 @@
                     "collectable": 38792,
                     "minCollectability": 110,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 47,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -208,6 +274,12 @@
                     "collectable": 38793,
                     "minCollectability": 665,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 283,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -233,6 +305,12 @@
                     "collectable": 38764,
                     "minCollectability": 1100,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 660,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -251,6 +329,12 @@
                     "collectable": 38765,
                     "minCollectability": 1100,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 660,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -269,6 +353,12 @@
                     "collectable": 38766,
                     "minCollectability": 1100,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 660,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -287,6 +377,12 @@
                     "collectable": 38767,
                     "minCollectability": 1100,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 660,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -305,6 +401,12 @@
                     "collectable": 38768,
                     "minCollectability": 1100,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 660,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -323,6 +425,12 @@
                     "collectable": 38769,
                     "minCollectability": 1100,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 660,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -341,6 +449,12 @@
                     "collectable": 38770,
                     "minCollectability": 1100,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 660,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -359,6 +473,12 @@
                     "collectable": 38771,
                     "minCollectability": 1100,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 660,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -377,6 +497,12 @@
                     "collectable": 38796,
                     "minCollectability": 1000,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 570,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -395,6 +521,12 @@
                     "collectable": 38794,
                     "minCollectability": 1000,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 570,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -413,6 +545,12 @@
                     "collectable": 38798,
                     "minCollectability": 21,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 9,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -425,6 +563,12 @@
                     "collectable": 38799,
                     "minCollectability": 998,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 425,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -450,6 +594,12 @@
                     "collectable": 39773,
                     "minCollectability": 1200,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 720,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -468,6 +618,12 @@
                     "collectable": 39774,
                     "minCollectability": 1200,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 720,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -486,6 +642,12 @@
                     "collectable": 39775,
                     "minCollectability": 1200,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 720,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -504,6 +666,12 @@
                     "collectable": 39776,
                     "minCollectability": 1200,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 720,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -522,6 +690,12 @@
                     "collectable": 39777,
                     "minCollectability": 1200,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 720,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -540,6 +714,12 @@
                     "collectable": 39778,
                     "minCollectability": 1200,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 720,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -558,6 +738,12 @@
                     "collectable": 39779,
                     "minCollectability": 1200,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 720,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -576,6 +762,12 @@
                     "collectable": 39780,
                     "minCollectability": 1200,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 720,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -594,6 +786,12 @@
                     "collectable": 39805,
                     "minCollectability": 1000,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 570,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -612,6 +810,12 @@
                     "collectable": 39807,
                     "minCollectability": 1000,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 570,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -630,6 +834,12 @@
                     "collectable": 39809,
                     "minCollectability": 193,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 82,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -642,6 +852,12 @@
                     "collectable": 39810,
                     "minCollectability": 758,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 322,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -667,6 +883,12 @@
                     "collectable": 39781,
                     "minCollectability": 1300,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 780,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -685,6 +907,12 @@
                     "collectable": 39782,
                     "minCollectability": 1300,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 780,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -703,6 +931,12 @@
                     "collectable": 39783,
                     "minCollectability": 1300,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 780,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -721,6 +955,12 @@
                     "collectable": 39784,
                     "minCollectability": 1300,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 780,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -739,6 +979,12 @@
                     "collectable": 39785,
                     "minCollectability": 1300,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 780,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -757,6 +1003,12 @@
                     "collectable": 39786,
                     "minCollectability": 1300,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 780,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -775,6 +1027,12 @@
                     "collectable": 39787,
                     "minCollectability": 1300,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 780,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -793,6 +1051,12 @@
                     "collectable": 39788,
                     "minCollectability": 1300,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 780,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -811,6 +1075,12 @@
                     "collectable": 39811,
                     "minCollectability": 1000,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 580,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -829,6 +1099,12 @@
                     "collectable": 39813,
                     "minCollectability": 1000,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 580,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -847,6 +1123,12 @@
                     "collectable": 39815,
                     "minCollectability": 220,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 94,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -859,6 +1141,12 @@
                     "collectable": 39816,
                     "minCollectability": 110,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 47,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70303
                   }
                 ]
@@ -884,6 +1172,16 @@
                     "collectable": 41254,
                     "minCollectability": 1500,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 750,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1125,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -902,6 +1200,16 @@
                     "collectable": 41255,
                     "minCollectability": 1500,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 750,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1125,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -920,6 +1228,16 @@
                     "collectable": 41256,
                     "minCollectability": 1500,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 750,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1125,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -938,6 +1256,16 @@
                     "collectable": 41257,
                     "minCollectability": 1500,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 750,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1125,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -956,6 +1284,16 @@
                     "collectable": 41258,
                     "minCollectability": 1500,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 750,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1125,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -974,6 +1312,16 @@
                     "collectable": 41259,
                     "minCollectability": 1500,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 750,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1125,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -992,6 +1340,16 @@
                     "collectable": 41260,
                     "minCollectability": 1500,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 750,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1125,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1010,6 +1368,16 @@
                     "collectable": 41261,
                     "minCollectability": 1500,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 750,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1125,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1028,6 +1396,12 @@
                     "collectable": 41286,
                     "minCollectability": 1000,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 570,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1046,6 +1420,12 @@
                     "collectable": 41288,
                     "minCollectability": 1000,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 570,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1064,12 +1444,24 @@
                     "collectable": 41298,
                     "minCollectability": 1177,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 501,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70338
                   },
                   {
                     "collectable": 41299,
                     "minCollectability": 1177,
                     "perCollectable": 4,
+                    "lower": [
+                      {
+                        "minCollectability": 501,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1095,6 +1487,16 @@
                     "collectable": 41262,
                     "minCollectability": 1600,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 800,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1200,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1113,6 +1515,16 @@
                     "collectable": 41263,
                     "minCollectability": 1600,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 800,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1200,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1131,6 +1543,16 @@
                     "collectable": 41264,
                     "minCollectability": 1600,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 800,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1200,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1149,6 +1571,16 @@
                     "collectable": 41265,
                     "minCollectability": 1600,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 800,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1200,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1167,6 +1599,16 @@
                     "collectable": 41266,
                     "minCollectability": 1600,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 800,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1200,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1185,6 +1627,16 @@
                     "collectable": 41267,
                     "minCollectability": 1600,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 800,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1200,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1203,6 +1655,16 @@
                     "collectable": 41268,
                     "minCollectability": 1600,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 800,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1200,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1221,6 +1683,16 @@
                     "collectable": 41269,
                     "minCollectability": 1600,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 800,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 1200,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1239,6 +1711,12 @@
                     "collectable": 41290,
                     "minCollectability": 1000,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 580,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1257,6 +1735,12 @@
                     "collectable": 41292,
                     "minCollectability": 1000,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 580,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1275,12 +1759,24 @@
                     "collectable": 41300,
                     "minCollectability": 21,
                     "perCollectable": 2,
+                    "lower": [
+                      {
+                        "minCollectability": 9,
+                        "count": 1
+                      }
+                    ],
                     "requiredQuest": 70338
                   },
                   {
                     "collectable": 41301,
                     "minCollectability": 902,
                     "perCollectable": 4,
+                    "lower": [
+                      {
+                        "minCollectability": 384,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 70338
                   }
                 ]
@@ -1310,6 +1806,16 @@
                     "collectable": 31101,
                     "minCollectability": 720,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 360,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 540,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1328,6 +1834,16 @@
                     "collectable": 31102,
                     "minCollectability": 720,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 360,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 540,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1346,6 +1862,16 @@
                     "collectable": 31103,
                     "minCollectability": 720,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 360,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 540,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1364,6 +1890,16 @@
                     "collectable": 31104,
                     "minCollectability": 720,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 360,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 540,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1382,6 +1918,16 @@
                     "collectable": 31105,
                     "minCollectability": 720,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 360,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 540,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1400,6 +1946,16 @@
                     "collectable": 31106,
                     "minCollectability": 720,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 360,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 540,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1418,6 +1974,16 @@
                     "collectable": 31107,
                     "minCollectability": 720,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 360,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 540,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1436,6 +2002,16 @@
                     "collectable": 31108,
                     "minCollectability": 720,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 360,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 540,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1509,6 +2085,16 @@
                     "collectable": 31109,
                     "minCollectability": 800,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 400,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 600,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1527,6 +2113,16 @@
                     "collectable": 31110,
                     "minCollectability": 800,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 400,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 600,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1545,6 +2141,16 @@
                     "collectable": 31111,
                     "minCollectability": 800,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 400,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 600,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1563,6 +2169,16 @@
                     "collectable": 31112,
                     "minCollectability": 800,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 400,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 600,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1581,6 +2197,16 @@
                     "collectable": 31113,
                     "minCollectability": 800,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 400,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 600,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1599,6 +2225,16 @@
                     "collectable": 31114,
                     "minCollectability": 800,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 400,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 600,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1617,6 +2253,16 @@
                     "collectable": 31115,
                     "minCollectability": 800,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 400,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 600,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1635,6 +2281,16 @@
                     "collectable": 31116,
                     "minCollectability": 800,
                     "perCollectable": 5,
+                    "lower": [
+                      {
+                        "minCollectability": 400,
+                        "count": 2
+                      },
+                      {
+                        "minCollectability": 600,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1708,6 +2364,16 @@
                     "collectable": 31750,
                     "minCollectability": 1230,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 470,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 850,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1726,6 +2392,16 @@
                     "collectable": 31751,
                     "minCollectability": 1230,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 470,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 850,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1744,6 +2420,16 @@
                     "collectable": 31752,
                     "minCollectability": 1230,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 470,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 850,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1762,6 +2448,16 @@
                     "collectable": 31753,
                     "minCollectability": 1230,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 470,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 850,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1780,6 +2476,16 @@
                     "collectable": 31754,
                     "minCollectability": 1230,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 470,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 850,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1798,6 +2504,16 @@
                     "collectable": 31755,
                     "minCollectability": 1230,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 470,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 850,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1816,6 +2532,16 @@
                     "collectable": 31756,
                     "minCollectability": 1230,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 470,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 850,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1834,6 +2560,16 @@
                     "collectable": 31757,
                     "minCollectability": 1230,
                     "perCollectable": 3,
+                    "lower": [
+                      {
+                        "minCollectability": 470,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 850,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1852,6 +2588,16 @@
                     "collectable": 31768,
                     "minCollectability": 1000,
                     "perCollectable": 7,
+                    "lower": [
+                      {
+                        "minCollectability": 400,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 700,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1881,6 +2627,16 @@
                     "collectable": 31766,
                     "minCollectability": 1000,
                     "perCollectable": 7,
+                    "lower": [
+                      {
+                        "minCollectability": 400,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 700,
+                        "count": 3
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1910,6 +2666,16 @@
                     "collectable": 31770,
                     "minCollectability": 305,
                     "perCollectable": 4,
+                    "lower": [
+                      {
+                        "minCollectability": 126,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 296,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]
@@ -1922,6 +2688,16 @@
                     "collectable": 31771,
                     "minCollectability": 152,
                     "perCollectable": 4,
+                    "lower": [
+                      {
+                        "minCollectability": 62,
+                        "count": 1
+                      },
+                      {
+                        "minCollectability": 147,
+                        "count": 2
+                      }
+                    ],
                     "requiredQuest": 0
                   }
                 ]

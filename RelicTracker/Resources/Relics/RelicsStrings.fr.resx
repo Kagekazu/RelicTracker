@@ -915,4 +915,7 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="ZoneFarmAsTooltip" xml:space="preserve">
     <value>Reliquary équipe cette tenue avant de farmer à l'Île de Lunule, puis remet votre équipement.</value>
   </data>
+  <data name="StageRunsDuties" xml:space="preserve">
+    <value>Missions prévues : {0}</value>
+  </data>
 </root>

@@ -45,6 +45,48 @@ namespace RelicTracker.Resources.Setup {
             }
         }
 
+        internal static string CommandOpen {
+            get {
+                return ResourceManager.GetString("CommandOpen", resourceCulture);
+            }
+        }
+
+        internal static string CommandSetup {
+            get {
+                return ResourceManager.GetString("CommandSetup", resourceCulture);
+            }
+        }
+
+        internal static string CommandStop {
+            get {
+                return ResourceManager.GetString("CommandStop", resourceCulture);
+            }
+        }
+
+        internal static string CommandHelp {
+            get {
+                return ResourceManager.GetString("CommandHelp", resourceCulture);
+            }
+        }
+
+        internal static string CommandAliases {
+            get {
+                return ResourceManager.GetString("CommandAliases", resourceCulture);
+            }
+        }
+
+        internal static string DutyGearset {
+            get {
+                return ResourceManager.GetString("DutyGearset", resourceCulture);
+            }
+        }
+
+        internal static string DutyGearsetTooltip {
+            get {
+                return ResourceManager.GetString("DutyGearsetTooltip", resourceCulture);
+            }
+        }
+
         internal static string RelicStats {
             get {
                 return ResourceManager.GetString("RelicStats", resourceCulture);

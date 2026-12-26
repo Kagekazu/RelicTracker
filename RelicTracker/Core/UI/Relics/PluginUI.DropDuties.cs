@@ -22,7 +22,7 @@ public sealed partial class PluginUI
 
         DropDuty[] open = [.. duties.Where(duty => failed?.Contains(duty.Content) != true && IsDutyUnlocked(duty.Content) && AutoDutyIpc.HasPath(duty.Territory))];
         // The relic quests warn that progress can stop on another job.
-        foreach (var (job, gearset, itemLevel) in CombatGearsets().OrderByDescending(set => set.Job == relicJob))
+        foreach (var (job, gearset, itemLevel) in DutyGearsets().OrderByDescending(set => set.Job == relicJob))
         {
             if (open.FirstOrDefault(duty => duty.Level <= JobLevel(job) && duty.ItemLevel <= itemLevel) is { } duty)
             {
@@ -64,11 +64,7 @@ public sealed partial class PluginUI
             }
 
             List<StepAction> actions = [];
-            if (!IsOnJob(pick.Job))
-            {
-                actions.Add(SwitchJobAction(pick.Job, pick.Gearset));
-            }
-
+            AddDutyGearset(actions, pick.Job, pick.Gearset);
             AddRepair(actions);
             var ran = false;
             actions.Add(new(
@@ -85,7 +81,7 @@ public sealed partial class PluginUI
             return (actions, []);
         }
 
-        return RunAction(
+        var farm = RunAction(
             Loc.Format(RelicsStrings.RunnerFarmDuties, name),
             () =>
             {
@@ -96,6 +92,7 @@ public sealed partial class PluginUI
             () => remaining() == 0 || (otherSource && failed.Count > 0 && PickDropDuty(item, relicJob, failed) is null),
             LoopOutcome,
             loop => loop.CurrentLabel);
+        return farm with { Duty = PickDropDuty(item, relicJob)?.Duty.Content ?? 0 };
     }
 
     // The drops only appear while their quest is active, so it is accepted before the farming starts.

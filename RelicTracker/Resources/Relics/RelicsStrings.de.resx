@@ -912,4 +912,7 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="ZoneFarmAsTooltip" xml:space="preserve">
     <value>Reliquary legt dieses Ausrüstungsset an, bevor es im Kreszentia farmt, und danach wieder deine eigene Ausrüstung.</value>
   </data>
+  <data name="StageRunsDuties" xml:space="preserve">
+    <value>Inhalte, die es macht: {0}</value>
+  </data>
 </root>

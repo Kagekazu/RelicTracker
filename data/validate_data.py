@@ -239,7 +239,9 @@ def main() -> int:
             for slot in slots:
                 for component in slot.get("components", []):
                     if component.get("need", 0) <= 0 or not component.get("sources") or any(
-                            source.get("perCollectable", 0) <= 0 or source.get("minCollectability", 0) <= 0 for source in component["sources"]):
+                            source.get("perCollectable", 0) <= 0 or source.get("minCollectability", 0) <= 0
+                            or any(low["count"] <= 0 or not 0 < low["minCollectability"] < source["minCollectability"] for low in source.get("lower", []))
+                            for source in component["sources"]):
                         fail(errors, f"collectable_exchanges: {collect_type} / {step} has a component without a usable collectable")
                 for trade in slot.get("itemExchanges", []):
                     if trade.get("need", 0) <= 0 or trade.get("costCount", 0) <= 0 or not trade.get("costItem") or not trade.get("npc"):

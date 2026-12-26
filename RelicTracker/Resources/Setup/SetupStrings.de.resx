@@ -249,4 +249,25 @@
   <data name="SwapArcanautsTooltip" xml:space="preserve">
     <value>Tauscht ein mitgeführtes Arkanauten-Teil +1 oder +2 gegen das passende Phantomtraum-Teil und spart so Münzen. Das Arkanauten-Teil ist danach weg.</value>
   </data>
+  <data name="DutyGearset" xml:space="preserve">
+    <value>Kampf-Ausrüstungsset für Dungeons</value>
+  </data>
+  <data name="DutyGearsetTooltip" xml:space="preserve">
+    <value>Für Steinläufe und Beute aus Dungeons. Für Reliktbeute wird weiter der Job des Relikts genommen, wenn er hinein kann, weil sie mit einem anderen Job vielleicht nicht zählt. Automatisch nimmt das Set mit der höchsten Gegenstandsstufe.</value>
+  </data>
+  <data name="CommandOpen" xml:space="preserve">
+    <value>Öffnet oder schließt Reliquary</value>
+  </data>
+  <data name="CommandSetup" xml:space="preserve">
+    <value>Öffnet die Einstellungen</value>
+  </data>
+  <data name="CommandStop" xml:space="preserve">
+    <value>Stoppt, was Reliquary gerade macht</value>
+  </data>
+  <data name="CommandHelp" xml:space="preserve">
+    <value>Zeigt diese Befehle im Chat</value>
+  </data>
+  <data name="CommandAliases" xml:space="preserve">
+    <value>{0} funktionieren genauso wie {1}</value>
+  </data>
 </root>

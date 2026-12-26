@@ -343,7 +343,8 @@ public sealed partial class PluginUI
             var counts = item.Resolved
                 ? Loc.Format(RelicsStrings.NeedHave, item.Need, item.OwnedInventory)
                 : Loc.Format(RelicsStrings.NeedInventoryCountUnavailable, item.Need);
-            var credit = item.OwnedQuestCredit > 0 ? Loc.Format(RelicsStrings.CoveredByQuestRewards, item.OwnedQuestCredit) : null;
+            var credit = item.Component is { } component ? $"{ItemDisplayNames.Resolve(component.Item)}: {GetOnCharacterItemCount(component.Item):N0} / {component.Need:N0}"
+                : item.OwnedQuestCredit > 0 ? Loc.Format(RelicsStrings.CoveredByQuestRewards, item.OwnedQuestCredit) : null;
             var details = string.Join(" · ", new[] { counts, source, credit }.Where(part => !string.IsNullOrEmpty(part)));
 
             var craft = item.Obtain == "craft" ? drawCraft : null;

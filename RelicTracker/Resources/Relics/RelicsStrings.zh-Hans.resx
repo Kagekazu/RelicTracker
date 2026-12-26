@@ -912,4 +912,7 @@
   <data name="ZoneFarmAsTooltip" xml:space="preserve">
     <value>在蜃景幻界新月岛刷取前，Reliquary 会换上这个套装，结束后再换回原来的装备。</value>
   </data>
+  <data name="StageRunsDuties" xml:space="preserve">
+    <value>将要进行的任务：{0}</value>
+  </data>
 </root>

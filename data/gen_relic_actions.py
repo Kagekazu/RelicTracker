@@ -720,6 +720,7 @@ def build_exchanges(actions):
                     best_min, best_count = max(tiers, key=lambda tier_reward: tier_reward[1])
                     sources.setdefault(int(gives["Item"]), []).append({
                         "collectable": int(entry["Item"]), "minCollectability": best_min, "perCollectable": best_count,
+                        "lower": [{"minCollectability": minimum, "count": count} for minimum, count in sorted(tiers) if minimum < best_min and count < best_count],
                         "requiredQuest": int(entry["RequiredQuest"] or 0)})
                 components, exchanges, gathered = [], [], []
                 for index in range(1, 4):

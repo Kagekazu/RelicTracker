@@ -32,7 +32,7 @@ public sealed partial class PluginUI
 
         var chosen = config.TomestoneDuties.GetValueOrDefault(tomestone);
         TomestoneDuty[] open = [.. TomestoneBudget.InOrder(duties.Where(duty => IsDutyUnlocked(duty.Content)), chosen, SkippyIpc.PraetoriumSkipped)];
-        foreach (var (job, gearset, itemLevel) in CombatGearsets())
+        foreach (var (job, gearset, itemLevel) in DutyGearsets())
         {
             var level = JobLevel(job);
             if (open.FirstOrDefault(candidate => candidate.Level <= level && candidate.ItemLevel <= itemLevel && AutoDutyIpc.HasPath(candidate.Territory)) is { } duty)
@@ -53,6 +53,29 @@ public sealed partial class PluginUI
         return Gearsets().Where(set => jobs.GetRowOrDefault((uint)set.Job) is { JobIndex: > 0, IsLimitedJob: false }).OrderByDescending(set => set.ItemLevel);
     }
 
+    private int DutyGearset() => config.CurrentCharacterProgress() is { DutyGearset: >= 0 and var id } progress && GearsetName(id) == progress.DutyGearsetName ? id : -1;
+
+    private IEnumerable<(Job Job, int Id, int ItemLevel)> DutyGearsets()
+    {
+        var chosen = DutyGearset();
+        return CombatGearsets().OrderByDescending(set => set.Id == chosen);
+    }
+
+    private void AddDutyGearset(List<StepAction> actions, Job job, int gearset)
+    {
+        if (gearset != DutyGearset())
+        {
+            if (!IsOnJob(job))
+            {
+                actions.Add(SwitchJobAction(job, gearset));
+            }
+        }
+        else if (!IsInGearset(gearset))
+        {
+            actions.Add(SwitchGearsetAction(Loc.Format(RelicsStrings.RunnerSwitchJob, GearsetName(gearset)), () => gearset, () => IsInGearset(gearset)));
+        }
+    }
+
     private bool PlanTomestoneRun(uint tomestone, List<StepAction> actions)
     {
         if (PickTomestoneRun(tomestone) is not { } pick)
@@ -60,11 +83,7 @@ public sealed partial class PluginUI
             return false;
         }
 
-        if (!IsOnJob(pick.Job))
-        {
-            actions.Add(SwitchJobAction(pick.Job, pick.Gearset));
-        }
-
+        AddDutyGearset(actions, pick.Job, pick.Gearset);
         AddRepair(actions);
         uint? before = null;
         bool Paid() => before is { } start && TomestonesHeld(tomestone) > start;
@@ -118,7 +137,7 @@ public sealed partial class PluginUI
         Job returnTo = default;
         (uint Owed, uint Reward, string Duty) last = (owed, pick.Duty.Reward, DutyName(pick.Duty.Content));
         bool Bought() => items.All(item => remaining(item.ItemId) == 0);
-        buys.Add(RunAction(
+        var farm = RunAction(
             runs == 0 ? label : Loc.Format(RelicsStrings.RunnerBuyAfterFarming, label, runs, last.Duty),
             () =>
             {
@@ -132,7 +151,8 @@ public sealed partial class PluginUI
             LoopOutcome,
             loop => TomestonesHeld(tomestone) is var now && TomestoneBudget.RunsLeft(now, last.Owed, last.Reward) is var left and > 0
                 ? Loc.Format(RelicsStrings.RunnerTomestoneStatus, TomestoneName(tomestone), now, last.Owed, left, last.Duty)
-                : loop.CurrentLabel));
+                : loop.CurrentLabel);
+        buys.Add(farm with { Duty = runs == 0 ? 0 : pick.Duty.Content });
 
         (List<StepAction> Actions, List<ManualStep> Manual) PlanRound()
         {

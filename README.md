@@ -21,7 +21,7 @@ You always see what's left for you first, and **Stop** works at any time.
    ```
 
 2. Install **Reliquary** and **MogVault** (it counts everything you own) from `/xlplugins`.
-3. Type `/reliquary`, pick a relic and a job, and press **Do this step**.
+3. Type `/reliquary` (`/relic`, `/rtracker` and `/relictracker` work too), pick a relic and a job, and press **Do this step**.
 
 **Coming from RelicTracker?** Same plugin, new name. Your progress is kept.
 
@@ -74,6 +74,7 @@ The **Materials** tab adds up what all your jobs still need:
 In **Setup** (the gear) you can also:
 
 - pick the duty for tomestones, and the one for Nexus light and Mahatma. By default Reliquary chooses that one by your job's level
+- pick the combat gearset for dungeons. By default Reliquary takes the one with the highest item level
 - pick the stats for your Novus weapon. By default it uses as few as possible, which is usually cheapest
 - swap the Arcanaut's +1 and +2 pieces you carry for Phantom Vision pieces, which saves obols. Off by default
 - pick the stats for your Anima, Manderville and Occultum weapons. By default that is Critical Hit, Determination and Direct Hit
@@ -81,6 +82,8 @@ In **Setup** (the gear) you can also:
 - set how much gil the aged parts for the Zodiac crafts may cost
 - turn off tomestone farming, or turn on discarding junk and looking for FATEs on other worlds
 - do the Zodiac quests along with the Animus books, which saves up to 10 dungeon runs from your second weapon on
+
+`/reliquary setup` opens Setup, `/reliquary stop` stops what it is doing, and `/reliquary help` lists all commands.
 
 The three dots next to the tabs change the look: Reliquary's own, Puni.sh, or the colors of your Dalamud theme.
 

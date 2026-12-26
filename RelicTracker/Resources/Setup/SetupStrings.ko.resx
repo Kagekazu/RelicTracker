@@ -279,4 +279,25 @@ Ctrl을 누른 채 클릭하면 이 캐릭터의 표시를 지웁니다. 소지�
   <data name="SwapArcanautsTooltip" xml:space="preserve">
     <value>가지고 있는 Arcanaut's +1 또는 +2 장비를 해당하는 Phantom Vision 장비로 교환해 주화를 아낍니다. Arcanaut's 장비는 사라집니다.</value>
   </data>
+  <data name="DutyGearset" xml:space="preserve">
+    <value>던전용 전투 장비 세트</value>
+  </data>
+  <data name="DutyGearsetTooltip" xml:space="preserve">
+    <value>석판 파밍과 던전 획득물에 사용합니다. 유물 무기 재료는 다른 직업으로는 인정되지 않을 수 있어, 입장할 수 있으면 해당 무기의 직업을 우선합니다. 자동은 아이템 레벨이 가장 높은 장비 세트를 사용합니다.</value>
+  </data>
+  <data name="CommandOpen" xml:space="preserve">
+    <value>Reliquary를 열거나 닫습니다</value>
+  </data>
+  <data name="CommandSetup" xml:space="preserve">
+    <value>설정을 엽니다</value>
+  </data>
+  <data name="CommandStop" xml:space="preserve">
+    <value>Reliquary가 하고 있는 작업을 멈춥니다</value>
+  </data>
+  <data name="CommandHelp" xml:space="preserve">
+    <value>이 명령어들을 채팅에 표시합니다</value>
+  </data>
+  <data name="CommandAliases" xml:space="preserve">
+    <value>{0} 명령어도 {1}와 똑같이 작동합니다</value>
+  </data>
 </root>

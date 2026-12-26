@@ -911,4 +911,7 @@
   <data name="ZoneFarmAsTooltip" xml:space="preserve">
     <value>在 Occult Crescent 刷取前，Reliquary 會換上這個套裝，結束後再換回原來的裝備。</value>
   </data>
+  <data name="StageRunsDuties" xml:space="preserve">
+    <value>將要進行的任務：{0}</value>
+  </data>
 </root>

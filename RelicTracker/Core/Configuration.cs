@@ -24,6 +24,10 @@ public sealed class CharacterProgress
     public int ZoneFarmGearset { get; set; } = -1;
 
     public string ZoneFarmGearsetName { get; set; } = string.Empty;
+
+    public int DutyGearset { get; set; } = -1;
+
+    public string DutyGearsetName { get; set; } = string.Empty;
 }
 
 [Serializable]

@@ -279,4 +279,25 @@ Ctrlを押しながらクリックすると、このキャラクターのチェ�
   <data name="SwapArcanautsTooltip" xml:space="preserve">
     <value>所持しているクレセントノート装備の+1または+2を、対応するファントムヴィジョン装備と交換して十二都市の貨幣を節約します。クレセントノート装備はなくなります。</value>
   </data>
+  <data name="DutyGearset" xml:space="preserve">
+    <value>ダンジョン用の戦闘ギアセット</value>
+  </data>
+  <data name="DutyGearsetTooltip" xml:space="preserve">
+    <value>トームストーン集めとダンジョンのドロップに使います。武器強化用のドロップは、別のジョブでは数えられないことがあるため、入れる場合はその武器のジョブを優先します。自動ではアイテムレベルが最も高いギアセットを使います。</value>
+  </data>
+  <data name="CommandOpen" xml:space="preserve">
+    <value>Reliquaryを開閉します</value>
+  </data>
+  <data name="CommandSetup" xml:space="preserve">
+    <value>設定を開きます</value>
+  </data>
+  <data name="CommandStop" xml:space="preserve">
+    <value>Reliquaryの処理を止めます</value>
+  </data>
+  <data name="CommandHelp" xml:space="preserve">
+    <value>これらのコマンドをチャットに表示します</value>
+  </data>
+  <data name="CommandAliases" xml:space="preserve">
+    <value>{0} は {1} と同じように使えます</value>
+  </data>
 </root>

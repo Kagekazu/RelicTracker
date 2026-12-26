@@ -188,7 +188,12 @@ public sealed record ResplendentSlot(List<ResplendentTier> Tiers, uint Final, ui
 
 public sealed record ResplendentChain(uint Npc, uint Territory, uint Shop, uint ToolShop, List<ResplendentSlot> Slots);
 
-public sealed record ComponentSource(uint Collectable, int MinCollectability, int PerCollectable, uint RequiredQuest);
+public sealed record ComponentTier(int MinCollectability, int Count);
+
+public sealed record ComponentSource(uint Collectable, int MinCollectability, int PerCollectable, uint RequiredQuest, List<ComponentTier> Lower)
+{
+    public int LowestCollectability => Lower is [var lowest, ..] ? lowest.MinCollectability : MinCollectability;
+}
 
 public sealed record ExchangeComponent(uint Item, int Need, List<ComponentSource> Sources);
 

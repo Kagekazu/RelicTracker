@@ -33,7 +33,7 @@ public sealed partial class PluginUI
             return now + failed.Count;
         }
 
-        return RunAction(
+        var farm = RunAction(
             label,
             () =>
             {
@@ -45,6 +45,7 @@ public sealed partial class PluginUI
             complete,
             LoopOutcome,
             loop => status() is { } filled ? loop.CurrentLabel is { } now ? $"{now} ({filled})" : filled : loop.CurrentLabel);
+        return farm with { Duty = (duty ?? ZodiacDuty(job, mahatma, failed))?.Content ?? 0 };
     }
 
     private GrindDuty? ZodiacDuty(Job job, bool mahatma, IReadOnlySet<uint> failed)

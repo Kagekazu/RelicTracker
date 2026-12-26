@@ -10,7 +10,8 @@ public sealed record StepAction(
     Func<string?>? WhyUnfinished = null,
     Func<string?>? Status = null,
     bool DrivesItself = false,
-    bool Quiet = false);
+    bool Quiet = false,
+    uint Duty = 0);
 
 public enum ManualKind
 {

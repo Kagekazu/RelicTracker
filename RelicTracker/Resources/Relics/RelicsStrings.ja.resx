@@ -915,4 +915,7 @@
   <data name="ZoneFarmAsTooltip" xml:space="preserve">
     <value>クレセントアイルで周回する前にこのギアセットに着替え、終わったら元の装備に戻します。</value>
   </data>
+  <data name="StageRunsDuties" xml:space="preserve">
+    <value>周回するコンテンツ: {0}</value>
+  </data>
 </root>

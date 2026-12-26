@@ -249,4 +249,25 @@
   <data name="SwapArcanautsTooltip" xml:space="preserve">
     <value>用攜帶的 Arcanaut's +1 或 +2 裝備換取對應的 Phantom Vision 裝備，以節省貨幣。Arcanaut's 裝備會消失。</value>
   </data>
+  <data name="DutyGearset" xml:space="preserve">
+    <value>副本用戰鬥套裝</value>
+  </data>
+  <data name="DutyGearsetTooltip" xml:space="preserve">
+    <value>用於刷神典石和副本掉落。古武掉落在其他職業上可能不計數，因此能進入時仍優先使用該武器的職業。自動會選用裝等最高的套裝。</value>
+  </data>
+  <data name="CommandOpen" xml:space="preserve">
+    <value>開啟或關閉 Reliquary</value>
+  </data>
+  <data name="CommandSetup" xml:space="preserve">
+    <value>開啟設定</value>
+  </data>
+  <data name="CommandStop" xml:space="preserve">
+    <value>停止 Reliquary 正在做的事</value>
+  </data>
+  <data name="CommandHelp" xml:space="preserve">
+    <value>在聊天欄顯示這些指令</value>
+  </data>
+  <data name="CommandAliases" xml:space="preserve">
+    <value>{0} 與 {1} 作用相同</value>
+  </data>
 </root>

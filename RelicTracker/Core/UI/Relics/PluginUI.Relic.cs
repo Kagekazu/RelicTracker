@@ -4,6 +4,7 @@ using RelicTracker.IPC;
 using RelicTracker.Resources;
 using RelicTracker.Resources.Relics;
 using RelicTracker.Runner;
+using RelicTracker.Runner.Collectables;
 
 namespace RelicTracker;
 
@@ -211,15 +212,16 @@ public sealed partial class PluginUI
                 item.Row.UnlockQuest,
                 item.Row.Hq,
                 item.Row.MaterialIds,
-                item.Row.BuyAlternativeQuest));
+                item.Row.BuyAlternativeQuest,
+                ExchangeSourceFor(line, stepName, slotIndex, item.Row.MaterialIds)?.Component));
 
         MaterialCount Count(ExpansionMaterialRow row, uint need)
         {
             var ids = row.MaterialIds;
             if (ExchangeSourceFor(line, stepName, slotIndex, ids) is var (component, source))
             {
-                need = (uint)((component.Need + source.PerCollectable - 1) / source.PerCollectable);
-                return new(need, Math.Min(need, CollectableCount(source.Collectable, source.MinCollectability)), GetOnCharacterItemCount(component.Item) / (uint)source.PerCollectable);
+                var toward = CollectableValue.Toward(component.Need, source.PerCollectable, GetOnCharacterItemCount(component.Item), HeldValue(source));
+                return new(toward.Need, toward.Held, toward.Credit);
             }
 
             if (ItemExchangeFor(line, stepName, slotIndex, ids) is { } trade)
@@ -419,7 +421,8 @@ public sealed partial class PluginUI
         uint UnlockQuest = 0,
         bool Hq = false,
         IReadOnlyList<uint>? ItemIds = null,
-        uint ShopQuest = 0)
+        uint ShopQuest = 0,
+        ExchangeComponent? Component = null)
     {
         public uint Owned => OwnedInventory + OwnedQuestCredit;
     }

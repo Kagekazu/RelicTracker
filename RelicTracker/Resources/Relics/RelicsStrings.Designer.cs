@@ -1545,6 +1545,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string StageRunsDuties {
+            get {
+                return ResourceManager.GetString("StageRunsDuties", resourceCulture);
+            }
+        }
+
         internal static string StageWaitsForYou {
             get {
                 return ResourceManager.GetString("StageWaitsForYou", resourceCulture);

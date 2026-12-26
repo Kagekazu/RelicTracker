@@ -148,8 +148,26 @@ public sealed partial class PluginUI
         }, SetupStrings.RelicStatTooltip);
     }
 
+    private void DrawDutyGearset()
+    {
+        var progress = config.CurrentCharacterProgress();
+        var chosen = DutyGearset();
+        using var disabled = ImRaii.Disabled(CharacterScope.CurrentContentId == 0);
+        Widgets.ComboRow(SetupStrings.DutyGearset, chosen < 0 ? SetupStrings.Automatic : progress.DutyGearsetName, () =>
+        {
+            if (ImGui.Selectable(SetupStrings.Automatic + "##automatic", chosen < 0))
+            {
+                progress.DutyGearset = -1;
+                config.OnSettingChanged();
+            }
+
+            DrawGearsetChoices(0, chosen, (id, name) => (progress.DutyGearset, progress.DutyGearsetName) = (id, name));
+        }, SetupStrings.DutyGearsetTooltip);
+    }
+
     private void DrawRunSettings()
     {
+        DrawDutyGearset();
         var retries = config.LeveRetries;
         if (Widgets.NumberRow(SetupStrings.LeveRetries, ref retries, 0, 10, help: SetupStrings.LeveRetriesTooltip))
         {

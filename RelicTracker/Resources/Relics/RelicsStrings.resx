@@ -911,4 +911,7 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="ZoneFarmAsTooltip" xml:space="preserve">
     <value>Reliquary puts on this gearset before it farms in Occult Crescent, and your own gear again afterwards.</value>
   </data>
+  <data name="StageRunsDuties" xml:space="preserve">
+    <value>Duties it will run: {0}</value>
+  </data>
 </root>

@@ -89,22 +89,26 @@ public sealed partial class PluginUI
                     config.OnSettingChanged();
                 }
 
-                foreach (var (job, id, itemLevel) in CombatGearsets().Where(set => JobLevel(set.Job) >= OccultLevel).OrderBy(set => set.Id))
-                {
-                    var name = GearsetName(id);
-                    if (ImGui.Selectable($"{id + 1}. {name} ({GameText.Job(job)}, {itemLevel})##{id}", progress.ZoneFarmGearset == id))
-                    {
-                        progress.ZoneFarmGearset = id;
-                        progress.ZoneFarmGearsetName = name;
-                        config.OnSettingChanged();
-                    }
-                }
+                DrawGearsetChoices(OccultLevel, progress.ZoneFarmGearset, (id, name) => (progress.ZoneFarmGearset, progress.ZoneFarmGearsetName) = (id, name));
             }
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
             ImGui.SetTooltip(tooltip);
+        }
+    }
+
+    private void DrawGearsetChoices(int minLevel, int current, Action<int, string> choose)
+    {
+        foreach (var (job, id, itemLevel) in CombatGearsets().Where(set => JobLevel(set.Job) >= minLevel).OrderBy(set => set.Id))
+        {
+            var name = GearsetName(id);
+            if (ImGui.Selectable($"{id + 1}. {name} ({GameText.Job(job)}, {itemLevel})##{id}", current == id))
+            {
+                choose(id, name);
+                config.OnSettingChanged();
+            }
         }
     }
 
