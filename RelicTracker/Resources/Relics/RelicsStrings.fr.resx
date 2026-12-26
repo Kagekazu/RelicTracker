@@ -909,4 +909,10 @@ Si un stade demande quelque chose que vous seul pouvez faire, il prépare les st
   <data name="ArmorGearsetChanged" xml:space="preserve">
     <value>La tenue « {0} » a été déplacée, renommée ou supprimée. Choisissez-la à nouveau sous « Farmer en tant que ».</value>
   </data>
+  <data name="RunnerGearBack" xml:space="preserve">
+    <value>Remettre votre équipement</value>
+  </data>
+  <data name="ZoneFarmAsTooltip" xml:space="preserve">
+    <value>Reliquary équipe cette tenue avant de farmer à l'Île de Lunule, puis remet votre équipement.</value>
+  </data>
 </root>

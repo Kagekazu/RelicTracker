@@ -357,6 +357,12 @@ namespace RelicTracker.Resources.Relics {
             }
         }
 
+        internal static string RunnerGearBack {
+            get {
+                return ResourceManager.GetString("RunnerGearBack", resourceCulture);
+            }
+        }
+
         internal static string RunnerMapBuilding {
             get {
                 return ResourceManager.GetString("RunnerMapBuilding", resourceCulture);
@@ -1770,6 +1776,12 @@ namespace RelicTracker.Resources.Relics {
         internal static string ZodiacProgressHeader {
             get {
                 return ResourceManager.GetString("ZodiacProgressHeader", resourceCulture);
+            }
+        }
+
+        internal static string ZoneFarmAsTooltip {
+            get {
+                return ResourceManager.GetString("ZoneFarmAsTooltip", resourceCulture);
             }
         }
 

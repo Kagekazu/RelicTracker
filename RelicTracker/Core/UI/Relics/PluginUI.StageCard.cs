@@ -10,7 +10,7 @@ public sealed partial class PluginUI
 {
     private const long StagePlanRefreshMs = 5_000;
 
-    private sealed record StagePlan(string Key, long Stamp, bool HasActions, IReadOnlyList<ManualStep> Manual);
+    private sealed record StagePlan(string Key, long Stamp, bool HasActions, IReadOnlyList<ManualStep> Manual, bool FarmsZone);
 
     private StagePlan? stagePlan;
     private bool stagePlanSawRun;
@@ -54,6 +54,11 @@ public sealed partial class PluginUI
                 var plan = GetStagePlan(line, stepName, slot);
                 DrawStagePlan(plan);
                 ImGui.Spacing();
+                if (plan.FarmsZone)
+                {
+                    DrawFarmGearset(RelicsStrings.ZoneFarmAsTooltip);
+                }
+
                 DrawStepRunner(line, stepName, slot, StageHint(plan));
             }
             else
@@ -126,7 +131,9 @@ public sealed partial class PluginUI
         }
 
         var (actions, manual) = TryPlanStep(line, stepName, slot);
-        return stagePlan = new(key, now, actions.Count > 0, manual);
+        var farmsZone = GetStepItems(line, stepName, slot).Any(item => item.Need > item.Owned
+            && catalog.Farming?.Occult.TryGetValue(item.ItemId, out var occult) == true && OccultPluginMissing(occult) is null);
+        return stagePlan = new(key, now, actions.Count > 0, manual, farmsZone);
     }
 
     private void DrawStagePlan(StagePlan plan)

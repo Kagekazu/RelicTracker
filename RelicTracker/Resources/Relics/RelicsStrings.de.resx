@@ -906,4 +906,10 @@ Braucht eine Stufe etwas, das nur du erledigen kannst, bereitet es die späteren
   <data name="ArmorGearsetChanged" xml:space="preserve">
     <value>Das Ausrüstungsset „{0}“ wurde verschoben, umbenannt oder gelöscht. Wähle es unter „Farmen als“ neu aus.</value>
   </data>
+  <data name="RunnerGearBack" xml:space="preserve">
+    <value>Eigene Ausrüstung wieder anlegen</value>
+  </data>
+  <data name="ZoneFarmAsTooltip" xml:space="preserve">
+    <value>Reliquary legt dieses Ausrüstungsset an, bevor es im Kreszentia farmt, und danach wieder deine eigene Ausrüstung.</value>
+  </data>
 </root>

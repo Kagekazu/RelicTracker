@@ -21,9 +21,9 @@ public sealed class CharacterProgress
 
     public Dictionary<uint, int[]> NovusPlans { get; set; } = new();
 
-    public int ArmorFarmGearset { get; set; } = -1;
+    public int ZoneFarmGearset { get; set; } = -1;
 
-    public string ArmorFarmGearsetName { get; set; } = string.Empty;
+    public string ZoneFarmGearsetName { get; set; } = string.Empty;
 }
 
 [Serializable]

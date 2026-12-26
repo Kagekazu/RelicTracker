@@ -50,6 +50,7 @@ Along the way, Reliquary also:
 
 - takes materials you already own from your retainers. If you're visiting another world, it goes home first
 - also goes home to gather items that only appear at certain times
+- farms in Occult Crescent in the gearset you pick under **Farm as**, for relic weapons and armor alike
 - shows what it's doing in a small window, with your progress on books, Nexus light, Mahatma, Anima density and Alexandrite
 - waits a few seconds before it teleports, and fights back if something attacks it on the way to a FATE
 - follows the NPC in escort FATEs that an Animus book asks for

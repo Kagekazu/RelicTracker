@@ -1,3 +1,4 @@
+using Dalamud.Interface.Utility;
 using ECommons;
 using ECommons.ExcelServices;
 using ECommons.UIHelpers.AddonMasterImplementations;
@@ -15,6 +16,8 @@ public sealed partial class PluginUI
 {
     private const long GearRetryMs = 10_000;
     private const long GearAttemptMs = 1_000;
+    private const long GearBackMs = 60_000;
+    private const int OccultLevel = 100;
     private const ushort MainHand = 0;
     private const ushort OffHand = 1;
     private const ushort SoulCrystal = 13;
@@ -62,23 +65,99 @@ public sealed partial class PluginUI
     private static unsafe bool IsInGearset(int gearset)
     {
         var module = RaptureGearsetModule.Instance();
-        return module != null && module->CurrentGearsetIndex == gearset && IsOnJob((Job)module->GetGearset(gearset)->ClassJob);
+        return module != null && module->CurrentGearsetIndex == gearset && module->IsValidGearset(gearset) && IsOnJob((Job)module->GetGearset(gearset)->ClassJob);
     }
 
-    private static StepAction SwitchJobAction(Job job, int gearset) => SwitchGearsetAction(GameText.Job(job), gearset, () => IsOnJob(job));
+    private static StepAction SwitchJobAction(Job job, int gearset) =>
+        SwitchGearsetAction(Loc.Format(RelicsStrings.RunnerSwitchJob, GameText.Job(job)), () => gearset, () => IsOnJob(job));
 
-    private static StepAction SwitchGearsetAction(string name, int gearset, Func<bool> done)
+    private void DrawFarmGearset(string tooltip)
+    {
+        var progress = config.CurrentCharacterProgress();
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextUnformatted(RelicsStrings.ArmorFarmAs);
+        ImGui.SameLine();
+        ImGui.SetNextItemWidth(Math.Min(190f * ImGuiHelpers.GlobalScale, ImGui.GetContentRegionAvail().X));
+        using (ImRaii.Disabled(stepRunner.IsRunning || CharacterScope.CurrentContentId == 0))
+        using (var picker = ImRaii.Combo("##farm_gearset", progress.ZoneFarmGearset < 0 ? RelicsStrings.ArmorCurrentGearset : progress.ZoneFarmGearsetName))
+        {
+            if (picker)
+            {
+                if (ImGui.Selectable(RelicsStrings.ArmorCurrentGearset, progress.ZoneFarmGearset < 0))
+                {
+                    progress.ZoneFarmGearset = -1;
+                    config.OnSettingChanged();
+                }
+
+                foreach (var (job, id, itemLevel) in CombatGearsets().Where(set => JobLevel(set.Job) >= OccultLevel).OrderBy(set => set.Id))
+                {
+                    var name = GearsetName(id);
+                    if (ImGui.Selectable($"{id + 1}. {name} ({GameText.Job(job)}, {itemLevel})##{id}", progress.ZoneFarmGearset == id))
+                    {
+                        progress.ZoneFarmGearset = id;
+                        progress.ZoneFarmGearsetName = name;
+                        config.OnSettingChanged();
+                    }
+                }
+            }
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+        {
+            ImGui.SetTooltip(tooltip);
+        }
+    }
+
+    private bool AddFarmGearset(List<StepAction> actions, List<ManualStep> manual, out StepAction? back)
+    {
+        back = null;
+        var progress = config.CurrentCharacterProgress();
+        var gearset = progress.ZoneFarmGearset;
+        var name = progress.ZoneFarmGearsetName;
+        if (gearset < 0)
+        {
+            return true;
+        }
+
+        if (GearsetName(gearset) != name)
+        {
+            manual.Add(Loc.Format(RelicsStrings.ArmorGearsetChanged, name));
+            return false;
+        }
+
+        var before = -1;
+        var change = SwitchGearsetAction(Loc.Format(RelicsStrings.RunnerSwitchJob, name), () => gearset, () => IsInGearset(gearset));
+        actions.Add(change with
+        {
+            Start = () =>
+            {
+                before = CurrentGearset();
+                return change.Start();
+            },
+        });
+        back = SwitchGearsetAction(RelicsStrings.RunnerGearBack, () => before, () => before < 0 || IsInGearset(before), GearBackMs) with { Quiet = true };
+        return true;
+    }
+
+    private static unsafe int CurrentGearset()
+    {
+        var module = RaptureGearsetModule.Instance();
+        return module != null && IsInGearset(module->CurrentGearsetIndex) ? module->CurrentGearsetIndex : -1;
+    }
+
+    private static StepAction SwitchGearsetAction(string label, Func<int> gearset, Func<bool> done, long giveUpMs = GearRetryMs)
     {
         var change = RetryAction(
-            Loc.Format(RelicsStrings.RunnerSwitchJob, name),
-            () => EquipGearset(gearset),
+            label,
+            () => EquipGearset(gearset()),
             done,
-            RelicsStrings.RunnerCouldntSwitchJob);
+            RelicsStrings.RunnerCouldntSwitchJob,
+            giveUpMs);
         return change with { IsBusy = () => ConfirmMissingMainHand() || change.IsBusy() };
     }
 
     // The game refuses gear and job changes for a moment after crafting, a duty or a conversation.
-    private static StepAction RetryAction(string label, Func<bool> attempt, Func<bool> done, string failure)
+    private static StepAction RetryAction(string label, Func<bool> attempt, Func<bool> done, string failure, long giveUpMs = GearRetryMs)
     {
         var started = 0L;
         var tried = 0L;
@@ -93,7 +172,7 @@ public sealed partial class PluginUI
             () =>
             {
                 var now = Environment.TickCount64;
-                if (done() || now - started > GearRetryMs)
+                if (done() || now - started > giveUpMs)
                 {
                     return false;
                 }

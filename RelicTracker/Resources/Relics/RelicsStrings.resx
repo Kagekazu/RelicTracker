@@ -905,4 +905,10 @@ If a stage needs something only you can do, it prepares the later stages (their 
   <data name="ArmorGearsetChanged" xml:space="preserve">
     <value>The gearset "{0}" was moved, renamed or deleted. Pick it again under "Farm as".</value>
   </data>
+  <data name="RunnerGearBack" xml:space="preserve">
+    <value>Put your own gear back on</value>
+  </data>
+  <data name="ZoneFarmAsTooltip" xml:space="preserve">
+    <value>Reliquary puts on this gearset before it farms in Occult Crescent, and your own gear again afterwards.</value>
+  </data>
 </root>

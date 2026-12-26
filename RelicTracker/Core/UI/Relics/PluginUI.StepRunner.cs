@@ -386,9 +386,18 @@ public sealed partial class PluginUI
         farms.AddRange(dutyDrops.Select(NeedsBagSpace));
         foreach (var ((horn, quest), drops) in occultDrops)
         {
+            if (!AddFarmGearset(farms, manual, out var gearBack))
+            {
+                continue;
+            }
+
             uint[] ids = [.. drops.Select(drop => drop.Id)];
             farms.Add(NeedsBagSpace(OccultAction(horn, quest, [.. ids, .. alsoDropHere.GetValueOrDefault((horn, quest)) ?? []], string.Join(", ", drops.Select(drop => drop.Name)),
                 () => ids.All(id => StepItemRemaining(line, stepName, slot, id) == 0))));
+            if (gearBack is not null)
+            {
+                farms.Add(gearBack);
+            }
         }
 
         if (fateDrops.Count > 0)
@@ -530,7 +539,7 @@ public sealed partial class PluginUI
         }
 
         List<StepAction> jobBack = [];
-        if (handIns.Count + turnIn.Count > 0 && gathers.Count + fish.Count + crafts.Count + dutyDrops.Count > 0 && slot < line.JobList.Count
+        if (handIns.Count + turnIn.Count > 0 && gathers.Count + fish.Count + crafts.Count + dutyDrops.Count + occultDrops.Count > 0 && slot < line.JobList.Count
             && IsJobBound(line, stepName, slot) && GearsetFor(line.JobList[slot]) is var set and >= 0)
         {
             jobBack.Add(SwitchJobAction(line.JobList[slot], set));

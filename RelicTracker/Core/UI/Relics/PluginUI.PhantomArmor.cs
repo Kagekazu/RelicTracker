@@ -1,5 +1,4 @@
 using Dalamud.Game.ClientState.Conditions;
-using Dalamud.Interface.Utility;
 using ECommons;
 using ECommons.ExcelServices;
 using ECommons.UIHelpers.AddonMasterImplementations;
@@ -28,7 +27,6 @@ public sealed partial class PluginUI
     private const uint GoldFixativeShop = 1771029;
     private const uint ReturnGeneralAction = 8;
     private const uint ReturnQuestion = 197;
-    private const int OccultLevel = 100;
     private const uint HighQualityOffset = 1_000_000;
     private const long CampReturnMs = 2 * 60_000;
     private const long LeaveShopMs = 10_000;
@@ -59,7 +57,7 @@ public sealed partial class PluginUI
         }
 
         ImGui.Spacing();
-        DrawArmorFarmGearset();
+        DrawFarmGearset(RelicsStrings.ArmorFarmAsTooltip);
         using (ImRaii.Disabled(stepRunner.IsRunning || armorGroup is null))
         {
             if (Widgets.PrimaryButton(RelicsStrings.DoThisStep + "##armor_step"))
@@ -85,43 +83,6 @@ public sealed partial class PluginUI
         else if (stepRunner.IsRunning)
         {
             Widgets.TextWrapped(RelicsStrings.RunnerAnotherStepIsRunning, MutedColor);
-        }
-    }
-
-    private void DrawArmorFarmGearset()
-    {
-        var progress = config.CurrentCharacterProgress();
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted(RelicsStrings.ArmorFarmAs);
-        ImGui.SameLine();
-        ImGui.SetNextItemWidth(Math.Min(190f * ImGuiHelpers.GlobalScale, ImGui.GetContentRegionAvail().X));
-        using (ImRaii.Disabled(stepRunner.IsRunning || CharacterScope.CurrentContentId == 0))
-        using (var picker = ImRaii.Combo("##armor_farm_gearset", progress.ArmorFarmGearset < 0 ? RelicsStrings.ArmorCurrentGearset : progress.ArmorFarmGearsetName))
-        {
-            if (picker)
-            {
-                if (ImGui.Selectable(RelicsStrings.ArmorCurrentGearset, progress.ArmorFarmGearset < 0))
-                {
-                    progress.ArmorFarmGearset = -1;
-                    config.OnSettingChanged();
-                }
-
-                foreach (var (job, id, itemLevel) in CombatGearsets().Where(set => JobLevel(set.Job) >= OccultLevel).OrderBy(set => set.Id))
-                {
-                    var name = GearsetName(id);
-                    if (ImGui.Selectable($"{id + 1}. {name} ({GameText.Job(job)}, {itemLevel})##{id}", progress.ArmorFarmGearset == id))
-                    {
-                        progress.ArmorFarmGearset = id;
-                        progress.ArmorFarmGearsetName = name;
-                        config.OnSettingChanged();
-                    }
-                }
-            }
-        }
-
-        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-        {
-            ImGui.SetTooltip(RelicsStrings.ArmorFarmAsTooltip);
         }
     }
 
@@ -154,40 +115,19 @@ public sealed partial class PluginUI
                 actions.Clear();
                 manual.Add(NeedsPlugin(title, missing));
             }
-            else if (PlanFarmGearset(actions, manual))
+            else if (AddFarmGearset(actions, manual, out _))
             {
                 actions.Add(ArmorAction(run));
+            }
+            else
+            {
+                actions.Clear();
             }
         }
 
         chainLine = null;
         stepRunnerTitle = title;
         StartRun($"{line.LineName}|{target}|{role}", actions, manual);
-    }
-
-    private bool PlanFarmGearset(List<StepAction> actions, List<ManualStep> manual)
-    {
-        var progress = config.CurrentCharacterProgress();
-        var gearset = progress.ArmorFarmGearset;
-        var name = progress.ArmorFarmGearsetName;
-        if (gearset < 0)
-        {
-            return true;
-        }
-
-        if (GearsetName(gearset) != name)
-        {
-            actions.Clear();
-            manual.Add(Loc.Format(RelicsStrings.ArmorGearsetChanged, name));
-            return false;
-        }
-
-        if (!IsInGearset(gearset))
-        {
-            actions.Add(SwitchGearsetAction(name, gearset, () => IsInGearset(gearset)));
-        }
-
-        return true;
     }
 
     // The way to a retainer leads out of the Horn, so stored pieces come first or are left to the player.

@@ -905,4 +905,10 @@
   <data name="ArmorGearsetChanged" xml:space="preserve">
     <value>套裝「{0}」已被移動、重新命名或刪除。請在「刷取時使用」中重新選擇。</value>
   </data>
+  <data name="RunnerGearBack" xml:space="preserve">
+    <value>換回自己的裝備</value>
+  </data>
+  <data name="ZoneFarmAsTooltip" xml:space="preserve">
+    <value>在 Occult Crescent 刷取前，Reliquary 會換上這個套裝，結束後再換回原來的裝備。</value>
+  </data>
 </root>

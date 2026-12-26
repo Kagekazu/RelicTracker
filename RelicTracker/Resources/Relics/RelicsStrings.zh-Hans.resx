@@ -906,4 +906,10 @@
   <data name="ArmorGearsetChanged" xml:space="preserve">
     <value>套装“{0}”已被移动、重命名或删除。请在“刷取时使用”中重新选择。</value>
   </data>
+  <data name="RunnerGearBack" xml:space="preserve">
+    <value>换回自己的装备</value>
+  </data>
+  <data name="ZoneFarmAsTooltip" xml:space="preserve">
+    <value>在蜃景幻界新月岛刷取前，Reliquary 会换上这个套装，结束后再换回原来的装备。</value>
+  </data>
 </root>

@@ -909,4 +909,10 @@
   <data name="ArmorGearsetChanged" xml:space="preserve">
     <value>장비 세트 "{0}"이(가) 이동, 이름 변경 또는 삭제되었습니다. "파밍할 장비"에서 다시 선택하세요.</value>
   </data>
+  <data name="RunnerGearBack" xml:space="preserve">
+    <value>원래 장비로 되돌리기</value>
+  </data>
+  <data name="ZoneFarmAsTooltip" xml:space="preserve">
+    <value>Occult Crescent에서 파밍하기 전에 이 장비 세트로 바꾸고, 끝나면 원래 장비로 되돌립니다.</value>
+  </data>
 </root>

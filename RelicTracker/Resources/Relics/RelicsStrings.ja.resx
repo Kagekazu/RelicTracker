@@ -909,4 +909,10 @@
   <data name="ArmorGearsetChanged" xml:space="preserve">
     <value>ギアセット「{0}」が移動、名前変更、または削除されました。「周回する装備」で選び直してください。</value>
   </data>
+  <data name="RunnerGearBack" xml:space="preserve">
+    <value>元の装備に戻す</value>
+  </data>
+  <data name="ZoneFarmAsTooltip" xml:space="preserve">
+    <value>クレセントアイルで周回する前にこのギアセットに着替え、終わったら元の装備に戻します。</value>
+  </data>
 </root>
